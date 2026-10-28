@@ -669,8 +669,11 @@
       }
       vPart(g, new THREE.SphereGeometry(0.07, 6, 5), robe, 0.18, 1.16, 0);
       vPart(g, new THREE.SphereGeometry(0.07, 6, 5), robe, -0.18, 1.16, 0);
-      vPart(g, new THREE.CylinderGeometry(0.06, 0.07, 0.55, 5), robeDark, 0.09, 0.28, 0);
-      vPart(g, new THREE.CylinderGeometry(0.06, 0.07, 0.55, 5), robeDark, -0.09, 0.28, 0);
+      /* knee-bent legs: thigh and forward-angled shin read as a stance */
+      vPart(g, new THREE.CylinderGeometry(0.062, 0.075, 0.34, 5), robeDark, 0.09, 0.40, 0);
+      vPart(g, new THREE.CylinderGeometry(0.048, 0.06, 0.30, 5), robeDark, 0.09, 0.14, 0.035, -0.14, 0, 0);
+      vPart(g, new THREE.CylinderGeometry(0.062, 0.075, 0.34, 5), robeDark, -0.09, 0.40, 0);
+      vPart(g, new THREE.CylinderGeometry(0.048, 0.06, 0.30, 5), robeDark, -0.09, 0.14, 0.035, -0.14, 0, 0);
       vPart(g, new THREE.BoxGeometry(0.11, 0.06, 0.2), leatherM, 0.09, 0.03, 0.04);
       vPart(g, new THREE.BoxGeometry(0.11, 0.06, 0.2), leatherM, -0.09, 0.03, 0.04);
       function arm(sx) {
@@ -1184,7 +1187,12 @@
       return g;
     }
 
-    function horse(x, z, ry, dark) {
+    /* horse: a carved mount with its tack. opts.noLegs builds the body only
+       and records the four hip pivots (g.userData.legHips) so a cavalry
+       squadron can swing the legs as instances — the gallop without one
+       merged rigid slide. */
+    function horse(x, z, ry, dark, parent, opts) {
+      opts = opts || {};
       var g = new THREE.Group();
       var bm = new THREE.MeshLambertMaterial({ color: dark ? 0x2a241d : 0x5b4630 });
       var darkM = new THREE.MeshLambertMaterial({ color: 0x201b15 });
@@ -1214,6 +1222,10 @@
       for (var l = 0; l < 4; l++) {
         var sx = l < 2 ? 0.62 : -0.62;
         var sz = l % 2 ? 0.17 : -0.17;
+        if (opts.noLegs) {
+          (g.userData.legHips || (g.userData.legHips = [])).push([sx, 1.26, sz]);
+          continue;
+        }
         var upper = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.62, 7), bm);
         upper.position.set(sx, 0.95, sz); g.add(upper);
         var lower = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.06, 0.58, 7), bm);
@@ -1235,7 +1247,7 @@
       }
       g.position.set(x, 0, z); g.rotation.y = ry;
       g.traverse(function (o) { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-      scene.add(g);
+      (parent || scene).add(g);
       return g;
     }
 
@@ -1549,13 +1561,18 @@
       var blocks = opts.blocks, scene = opts.scene;
       var squadSize = 8;
       var squads = Math.ceil(count / squadSize);
-      var bodyGeo = new THREE.CylinderGeometry(0.16, 0.2, 0.62, 6);
-      var skirtGeo = new THREE.CylinderGeometry(0.2, 0.26, 0.3, 6);
+      var bodyGeo = new THREE.CylinderGeometry(0.175, 0.155, 0.62, 6);
+      var skirtGeo = new THREE.CylinderGeometry(0.19, 0.27, 0.32, 6);
       var beltGeo = new THREE.CylinderGeometry(0.21, 0.21, 0.05, 6);
       var headGeo = new THREE.SphereGeometry(0.13, 6, 5);
-      var legGeo = new THREE.CylinderGeometry(0.055, 0.07, 0.55, 5);
-      var footGeo = new THREE.BoxGeometry(0.11, 0.06, 0.2);
-      var armGeo = new THREE.CylinderGeometry(0.045, 0.05, 0.5, 5);
+      var neckGeo = new THREE.CylinderGeometry(0.05, 0.06, 0.09, 5);
+      var yokeGeo = new THREE.BoxGeometry(0.44, 0.075, 0.15);
+      var tailGeo = new THREE.BoxGeometry(0.09, 0.05, 0.14);
+      var thighGeo = new THREE.CylinderGeometry(0.06, 0.075, 0.32, 5);
+      var shinGeo = new THREE.CylinderGeometry(0.045, 0.058, 0.30, 5);
+      var footGeo = new THREE.BoxGeometry(0.1, 0.055, 0.19);
+      var armUpGeo = new THREE.CylinderGeometry(0.045, 0.05, 0.26, 5);
+      var armLoGeo = new THREE.CylinderGeometry(0.038, 0.045, 0.26, 5);
       var helmGeo = new THREE.SphereGeometry(0.145, 6, 4, 0, Math.PI * 2, 0, Math.PI / 2);
       var turbanGeo = new THREE.CylinderGeometry(0.15, 0.15, 0.08, 6);
       var shaftGeo = new THREE.CylinderGeometry(0.02, 0.028, h, 5);
@@ -1575,28 +1592,36 @@
       var woodC = new THREE.Color(0x6b5c42);
       /* upper body only: the legs are their own instances so the march has a gait */
       var manParts = [
-        { geo: bodyGeo, p: [0, 0.86, 0], c: bodyC },
-        { geo: skirtGeo, p: [0, 0.62, 0], c: bodyC },
+        { geo: bodyGeo, p: [0, 0.88, 0], c: bodyC },
+        { geo: skirtGeo, p: [0, 0.60, 0], c: bodyC },
         (opts.belt === false ? null : { geo: beltGeo, p: [0, 0.79, 0], c: beltC }),
+        { geo: neckGeo, p: [0, 1.225, 0], c: headC },
         { geo: headGeo, p: [0, 1.34, 0], c: headC },
+        { geo: yokeGeo, p: [0, 1.115, 0], c: bodyC },
         side
           ? { geo: helmGeo, p: [0, 1.38, 0], c: ironC }
           : { geo: turbanGeo, p: [0, 1.42, 0], c: clothC },
-        { geo: armGeo, p: [-0.18, 0.9, 0.02], r: [0, 0, 0.22], c: bodyC },
-        { geo: armGeo, p: [0.18, 0.9, 0.02], r: [0, 0, -0.22], c: bodyC }
+        side ? null : { geo: tailGeo, p: [0, 1.325, -0.13], c: clothC },
+        { geo: armUpGeo, p: [-0.185, 1.0, 0], r: [0, 0, 0.22], c: bodyC },
+        { geo: armUpGeo, p: [0.185, 1.0, 0], r: [0, 0, -0.22], c: bodyC },
+        { geo: armLoGeo, p: [-0.14, 0.77, 0.045], r: [-0.35, 0, 0.12], c: bodyC },
+        { geo: armLoGeo, p: [0.14, 0.77, 0.045], r: [-0.35, 0, -0.12], c: bodyC }
       ];
       var manGeo = mergeParts(manParts.filter(Boolean));
       var men = new THREE.InstancedMesh(manGeo, new THREE.MeshLambertMaterial({ vertexColors: true }), count);
       men.castShadow = castCrowd;
-      /* each leg pivots at the hip (y 0.56): leg + foot in one rigid piece */
+      /* each leg pivots at the hip (y 0.56): thigh, knee-bent shin and foot in
+         one rigid piece — the knee reads even at crowd distance */
       var hipY = 0.56;
       var legLGeo = mergeParts([
-        { geo: legGeo, p: [-0.08, 0.28 - hipY, 0], r: [0, 0, 0.04], c: legC },
-        { geo: footGeo, p: [-0.08, 0.03 - hipY, 0.04], c: legC }
+        { geo: thighGeo, p: [-0.08, -0.16, 0], r: [0, 0, 0.04], c: legC },
+        { geo: shinGeo, p: [-0.08, -0.44, 0.03], r: [-0.14, 0, 0.04], c: legC },
+        { geo: footGeo, p: [-0.08, -0.53, 0.05], c: legC }
       ]);
       var legRGeo = mergeParts([
-        { geo: legGeo, p: [0.08, 0.28 - hipY, 0], r: [0, 0, -0.04], c: legC },
-        { geo: footGeo, p: [0.08, 0.03 - hipY, 0.04], c: legC }
+        { geo: thighGeo, p: [0.08, -0.16, 0], r: [0, 0, -0.04], c: legC },
+        { geo: shinGeo, p: [0.08, -0.44, 0.03], r: [-0.14, 0, -0.04], c: legC },
+        { geo: footGeo, p: [0.08, -0.53, 0.05], c: legC }
       ]);
       var legsL = new THREE.InstancedMesh(legLGeo, new THREE.MeshLambertMaterial({ vertexColors: true }), count);
       var legsR = new THREE.InstancedMesh(legRGeo, new THREE.MeshLambertMaterial({ vertexColors: true }), count);
@@ -1789,6 +1814,116 @@
       var t0 = performance.now();
       for (var i = 0; i < (n || 10); i++) ENGINE.crowd.update(env);
       return (performance.now() - t0) / (n || 10);
+    }
+  };
+
+  /* ------------------------------ cavalry.
+     A squadron used to be one merged rigid blob: the riders sat a quarter-turn
+     off the horse's spine and the whole mass slid sideways along its path.
+     The shared builder seats every rider along the spine (horse geometry faces
+     +x), bakes bodies and tack into one draw per squad, and swings the legs as
+     one instanced mesh pivoted at the hip — a gallop, not a slide. update()
+     is deterministic: the scene supplies the anchor, the heading of travel
+     (atan2(-dz, dx)), a speed 0..1 and a clock phase. */
+  var CAVALRY = [];
+  ENGINE.cavalry = {
+    all: function () { return CAVALRY; },
+    build: function (props, cast, opts) {
+      var n = opts.n, cols = opts.cols || Math.ceil(Math.sqrt(n));
+      var dx = opts.dx || 2.0, dz = opts.dz || 2.8, dark = !!opts.dark;
+      var g = new THREE.Group();
+      var mounts = [];
+      var k = 0;
+      for (var r = 0; r < Math.ceil(n / cols); r++) {
+        for (var c = 0; c < cols && k < n; c++, k++) {
+          var jr = (Math.abs(Math.sin(k * 5.3) * 911) % 1 - 0.5) * 0.2;
+          var hs = 0.92 + (Math.abs(Math.sin(k * 5.7) * 917) % 1) * 0.14;
+          var hx = (c - (cols - 1) / 2) * dx + (Math.abs(Math.sin(k * 7.7)) % 1 - 0.5) * 0.5;
+          var hz = r * dz + (c % 2) * 0.5 + (Math.abs(Math.sin(k * 3.1)) % 1 - 0.5) * 0.5;
+          var body = props.horse(0, 0, 0, dark, null, { noLegs: true });
+          opts.scene.remove(body);
+          body.position.set(hx, 0, hz);
+          body.rotation.y = jr;
+          body.scale.setScalar(hs);
+          g.add(body);
+          var rider = cast.makeFighter({
+            x: 0, y: 0, z: 0, ry: 0,
+            robe: dark ? 0x3d362b : 0xcfc6b2, robeDark: dark ? 0x251f18 : 0x8a7a60,
+            weapon: 'spear', shield: true, helmet: dark, scale: 0.9
+          });
+          opts.scene.remove(rider.group);
+          /* seated on the saddle, facing the head: the spine is the seat's axis */
+          rider.group.remove(rider.stump); rider.group.remove(rider.stepLeg);
+          rider.group.position.set(hx - 0.05 * hs, 1.42 * hs, hz);
+          rider.group.rotation.y = jr + Math.PI / 2;
+          g.add(rider.group);
+          var cy = Math.cos(jr), sy = Math.sin(jr);
+          var hips = [];
+          for (var l = 0; l < 4; l++) {
+            var sx = l < 2 ? 0.62 : -0.62, sz = l % 2 ? 0.17 : -0.17;
+            hips.push([
+              hx + hs * (sx * cy + sz * sy),
+              1.26 * hs,
+              hz + hs * (-sx * sy + sz * cy)
+            ]);
+          }
+          mounts.push({ hips: hips, yaw: jr, s: hs, fp: (k * 0.618) % 1 });
+        }
+      }
+      g.traverse(function (o) { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+      ENGINE.merge.mergeMeshList(ENGINE.merge.collectMergeable(g), g, true);
+      /* the legs: thigh, knee-bent shin and hoof, hip at the origin */
+      var legC = new THREE.Color(dark ? 0x2a241d : 0x5b4630);
+      var hoofC = new THREE.Color(0x201b15);
+      var legGeo = ENGINE.merge.mergeParts([
+        { geo: new THREE.CylinderGeometry(0.07, 0.09, 0.62, 6), p: [0, -0.31, 0], c: legC },
+        { geo: new THREE.CylinderGeometry(0.045, 0.06, 0.58, 6), p: [0, -0.9096, 0.029], r: [-0.1, 0, 0], c: legC },
+        { geo: new THREE.CylinderGeometry(0.065, 0.075, 0.11, 6), p: [0, -1.254, 0.063], r: [-0.1, 0, 0], c: hoofC }
+      ]);
+      var legs = new THREE.InstancedMesh(legGeo, new THREE.MeshLambertMaterial({ vertexColors: true }), mounts.length * 4);
+      legs.castShadow = true;
+      if (legs.instanceMatrix.setUsage) legs.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      g.add(legs);
+      g.userData.dynamicRoot = true;
+      opts.scene.add(g);
+      var rec = { group: g, legs: legs, mounts: mounts };
+      CAVALRY.push(rec);
+      return rec;
+    },
+    /* x,z anchor; heading atan2(-dz, dx); speed 0..1; phase radians (clock);
+       dt eases the yaw onto the heading — a riding turn lags its tangent the
+       way a mounted turn does, and a phase cut does not snap the column round */
+    update: function (rec, x, z, heading, speed, phase, heightAt, dt) {
+      var g = rec.group;
+      var sp = Math.max(0, Math.min(1, speed || 0));
+      if (rec._yaw === undefined) rec._yaw = heading;
+      if (dt) {
+        var dA = Math.atan2(Math.sin(heading - rec._yaw), Math.cos(heading - rec._yaw));
+        rec._yaw += dA * Math.min(1, dt * 4.5);
+        if (Math.abs(dA) < 0.004) rec._yaw = heading;
+      } else {
+        rec._yaw = heading;
+      }
+      g.position.set(x, heightAt(x, z) + Math.abs(Math.sin(phase * 2)) * 0.085 * sp, z);
+      g.rotation.set(Math.sin(phase * 4 + 1.1) * 0.03 * sp, rec._yaw, 0);
+      var arr = rec.legs.instanceMatrix.array;
+      var mounts = rec.mounts;
+      var amp = 0.16 + 0.28 * sp;
+      for (var i = 0; i < mounts.length; i++) {
+        var mt = mounts[i];
+        var cy = Math.cos(mt.yaw), sy = Math.sin(mt.yaw), s = mt.s;
+        for (var l = 0; l < 4; l++) {
+          var a = Math.sin(phase * 2 + (l < 2 ? 0 : Math.PI) + mt.fp * 6.283) * amp;
+          var sa = Math.sin(a), ca = Math.cos(a);
+          var o = (i * 4 + l) * 16;
+          /* T · Ry(yaw) · Rx(swing) · S */
+          arr[o] = cy * s; arr[o + 1] = 0; arr[o + 2] = -sy * s; arr[o + 3] = 0;
+          arr[o + 4] = sy * sa * s; arr[o + 5] = ca * s; arr[o + 6] = cy * sa * s; arr[o + 7] = 0;
+          arr[o + 8] = sy * ca * s; arr[o + 9] = -sa * s; arr[o + 10] = cy * ca * s; arr[o + 11] = 0;
+          arr[o + 12] = mt.hips[l][0]; arr[o + 13] = mt.hips[l][1]; arr[o + 14] = mt.hips[l][2]; arr[o + 15] = 1;
+        }
+      }
+      rec.legs.instanceMatrix.needsUpdate = true;
     }
   };
 

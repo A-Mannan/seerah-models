@@ -405,44 +405,14 @@
   mLeft.plan = PLAN_M.left; mCentre.plan = PLAN_M.centre; mRight.plan = PLAN_M.right;
   eLeft.plan = PLAN_E.left; eCentre.plan = PLAN_E.centre; eRight.plan = PLAN_E.right;
 
-  /* ------------------------------ the horse, unnumbered in the sources */
-  function cavalrySquadron(n, cols, dx, dz, side) {
-    var g = new THREE.Group();
-    var k = 0;
-    for (var r = 0; r < Math.ceil(n / cols); r++) {
-      for (var c = 0; c < cols && k < n; c++, k++) {
-        var hs = 0.9 + (Math.abs(Math.sin(k * 5.3) * 911) % 1) * 0.2;
-        var hx = (c - (cols - 1) / 2) * dx + (Math.abs(Math.sin(k * 5.7)) % 1 - 0.5) * 0.5;
-        var hz = r * dz + (c % 2) * 0.55 + (Math.abs(Math.sin(k * 3.1)) % 1 - 0.5) * 0.5;
-        var horse = props.horse(0, 0, 0, side === 1);
-        scene.remove(horse);
-        horse.position.set(hx, 0, hz);
-        horse.rotation.y = (Math.abs(Math.sin(k * 2.1)) % 1 - 0.5) * 0.2;
-        horse.scale.setScalar(hs);
-        g.add(horse);
-        var rider = cast.makeFighter({
-          x: 0, y: 0, z: 0, ry: 0,
-          robe: side ? 0x655a48 : 0xd2c9b4, robeDark: side ? 0x443c30 : 0x8f8168,
-          weapon: 'spear', shield: true, helmet: side === 1, scale: 0.9 * hs
-        });
-        scene.remove(rider.group);
-        rider.group.remove(rider.stump); rider.group.remove(rider.stepLeg);
-        rider.group.position.set(hx - 0.1, 1.5 * hs, hz);
-        rider.group.rotation.y = horse.rotation.y;
-        g.add(rider.group);
-      }
-    }
-    merge.mergeMeshList(merge.collectMergeable(g), g, true);
-    g.userData.dynamicRoot = true;
-    scene.add(g);
-    return g;
-  }
-  var eCavL = cavalrySquadron(8, 4, 2.0, 2.8, 1);
-  var eCavR = cavalrySquadron(8, 4, 2.0, 2.8, 1);
-  var mCav = cavalrySquadron(6, 3, 2.0, 2.8, 0);
-  eCavL.position.set(-78, heightAt(-78, 34), 34);
-  eCavR.position.set(78, heightAt(78, 34), 34);
-  mCav.position.set(62, heightAt(62, -46), -46);
+  /* ------------------------------ the horse, unnumbered in the sources.
+     The shared builder seats the riders along the spine and swings the legs. */
+  var eCavL = ENGINE.cavalry.build(props, cast, { n: 8, cols: 4, dx: 2.0, dz: 2.8, dark: true, scene: scene });
+  var eCavR = ENGINE.cavalry.build(props, cast, { n: 8, cols: 4, dx: 2.0, dz: 2.8, dark: true, scene: scene });
+  var mCav = ENGINE.cavalry.build(props, cast, { n: 6, cols: 3, dx: 2.0, dz: 2.8, dark: false, scene: scene });
+  eCavL.group.position.set(-78, heightAt(-78, 34), 34);
+  eCavR.group.position.set(78, heightAt(78, 34), 34);
+  mCav.group.position.set(62, heightAt(62, -46), -46);
 
   /* ------------------------------ the three command standards (MUT-004).
      Named acts ride on standards: Zayd, then Jaʿfar, then ʿAbdullāh ibn
@@ -879,14 +849,13 @@
     for (var k = 0; k < mBands.length; k++) moveBand(mBands[k], i, t);
     for (var e = 0; e < eBands.length; e++) moveBand(eBands[e], i, t);
 
-    /* the horse rides with its side */
+    /* the horse rides with its side; the flanks shift with the night ruse */
     var ecz = i === 0 ? 34 : i === 1 ? 32 : i === 2 ? 26 : i <= 4 ? 18 : i === 5 ? 24 : 42;
-    eCavL.position.set(-78, heightAt(-78, ecz), ecz);
-    eCavR.position.set(78, heightAt(78, ecz), ecz);
-    eCavL.rotation.y = Math.PI / 2; eCavR.rotation.y = Math.PI / 2;
+    var cavPhase = clock.frac * TOTAL * 7.0;
+    ENGINE.cavalry.update(eCavL, -78, ecz, Math.PI / 2, 0.25, cavPhase, heightAt, clock.dt);
+    ENGINE.cavalry.update(eCavR, 78, ecz, Math.PI / 2, 0.25, cavPhase + 1.3, heightAt, clock.dt);
     var mcz = i === 0 ? -50 : i === 1 ? -48 : i === 2 ? -44 : i <= 4 ? -36 : i === 5 ? -60 : -70;
-    mCav.position.set(70, heightAt(70, mcz), mcz);
-    mCav.rotation.y = -Math.PI / 2;
+    ENGINE.cavalry.update(mCav, 70, mcz, -Math.PI / 2, 0.2, cavPhase + 2.6, heightAt, clock.dt);
 
     /* the three standards fall in sequence (MUT-011 … MUT-014) */
     var zk = i > 3 ? 1 : i === 3 ? clamp01((t - 0.22) / 0.10) : 0;

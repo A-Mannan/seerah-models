@@ -653,39 +653,16 @@
     u._stag = idx * 0.04;
   });
 
-  /* ------------------------------ the horse at the crossing (011/038) */
-  function cavalrySquadron(n, cols, dx, dz, dark) {
-    var g = new THREE.Group();
-    var k = 0;
-    for (var r = 0; r < Math.ceil(n / cols); r++) {
-      for (var c = 0; c < cols && k < n; c++, k++) {
-        var jr = Math.sin(k * 5.3) * 0.11;
-        var hx = (c - (cols - 1) / 2) * dx + (Math.abs(Math.sin(k * 5.7)) % 1 - 0.5) * 0.55;
-        var hz = r * dz + (c % 2) * 0.55 + (Math.abs(Math.sin(k * 3.1)) % 1 - 0.5) * 0.55;
-        var hs = props.horse(0, 0, 0, dark);
-        scene.remove(hs);
-        hs.position.set(hx, 0, hz);
-        hs.rotation.y = jr;
-        g.add(hs);
-        var rider = cast.makeFighter({
-          x: 0, y: 0, z: 0, ry: 0,
-          robe: dark ? 0x3d362b : 0xcfc6b2, robeDark: dark ? 0x251f18 : 0x8a7a60,
-          weapon: 'spear', shield: true, helmet: dark, scale: 0.9
-        });
-        scene.remove(rider.group);
-        rider.group.position.set(hx - 0.1, 1.58, hz);
-        rider.group.rotation.y = jr;
-        g.add(rider.group);
-      }
-    }
-    g.traverse(function (o) { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-    ENGINE.merge.mergeMeshList(ENGINE.merge.collectMergeable(g), g, true);
-    g.userData.dynamicRoot = true;
-    scene.add(g);
-    return { group: g, label: null, entry: null, side: 1, k: 'cav', labelY: 4.0, home: [94, 24] };
-  }
-  var cav = cavalrySquadron(10, 5, 1.9, 2.7, true);
+  /* ------------------------------ the horse at the crossing (011/038).
+     The shared builder seats the riders along the spine and swings the legs;
+     the crossing reads as a forced ride, not a sliding slab. */
+  var cav = ENGINE.cavalry.build(props, cast, {
+    n: 10, cols: 5, dx: 1.9, dz: 2.7, dark: true, scene: scene
+  });
   cav.group.position.set(94, heightAt(94, 24), 24);
+  cav.label = null; cav.entry = null; cav.side = 1; cav.k = 'cav'; cav.labelY = 4.0; cav.home = [94, 24];
+  var CAV_PATH = [[94, 24], [84, 16], [74, 10], [64, 5], [57, 2], [56, -2], [60, -8], [66, -12]];
+  var CAV_BACK = [[66, -12], [60, -8], [57, -2], [58, 3], [66, 8], [78, 16], [90, 22]];
 
   /* ------------------------------ the crossing standards.
      ʿAmr's challenge and ʿAlī's answer are marked by two standards at the
@@ -1112,19 +1089,21 @@
     scouts.rotation.y = i === 5 ? -1.6 : 1.45;
 
     /* the horse: through the neck into the marsh, out again after the duel */
-    var cp, cry;
-    if (i < 3) { cp = [94, 24]; cry = 0; }
+    var cp, chead, cspd = 0;
+    var cavAim = function (p, q) { return Math.atan2(-(q[1] - p[1]), q[0] - p[0]); };
+    if (i < 3) { cp = [94, 24]; chead = Math.PI; }
     else if (i === 3) {
-      cp = pathAt([[94, 24], [84, 16], [74, 10], [64, 5], [57, 2], [56, -2], [60, -8], [66, -12]], easeIO(clamp01((t - 0.04) / 0.78)));
-      cry = 2.25;
+      var cu3 = easeIO(clamp01((t - 0.04) / 0.78));
+      cp = pathAt(CAV_PATH, cu3);
+      chead = cavAim(cp, pathAt(CAV_PATH, Math.min(1, cu3 + 0.02)));
+      cspd = cu3 > 0.001 && cu3 < 0.999 ? 1 : 0;
     } else if (i === 4) {
-      cp = pathAt([[66, -12], [60, -8], [57, -2], [58, 3], [66, 8], [78, 16], [90, 22]], easeIO(t));
-      cry = 0.65;
-    } else { cp = [94, 24]; cry = 0; }
-    var gallop = (i === 3 || i === 4) ? Math.abs(Math.sin(t * 34)) * 0.07 : 0;
-    cav.group.position.set(cp[0], heightAt(cp[0], cp[1]) + gallop, cp[1]);
-    cav.group.rotation.y = cry;
-    cav.group.rotation.z = (i === 3 || i === 4) ? Math.sin(t * 17) * 0.018 : 0;
+      var cu4 = easeIO(t);
+      cp = pathAt(CAV_BACK, cu4);
+      chead = cavAim(cp, pathAt(CAV_BACK, Math.min(1, cu4 + 0.03)));
+      cspd = cu4 > 0.001 && cu4 < 0.999 ? 0.9 : 0;
+    } else { cp = [94, 24]; chead = Math.PI; }
+    ENGINE.cavalry.update(cav, cp[0], cp[1], chead, cspd, clock.frac * TOTAL * 7.0, heightAt, clock.dt);
 
     /* the gate of the Qurayẓa forts opens and stays open */
     var open = i < 4 ? 0 : i === 4 ? easeIO(clamp01((t - 0.08) / 0.18)) : 1;

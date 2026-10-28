@@ -2,6 +2,79 @@
 
 # Progress
 
+## Build ah — the motion pass: cavalry, archers, figures, the gate and the ʿarish (local, not pushed)
+The owner's verdict on the seven fields: "cheap prototypes" — riders sat sideways on their
+horses, Khalid's horse slid sideways around the archers' hill, the Uhud archers came off
+their crest as one rigid slab, and two graded beats were missing or ungrounded. This pass
+rebuilds the moving parts on the shared engine and closes the historical gaps. No ledger
+claim is upgraded; the two new beats enter as REPORTED entries.
+
+### Shipped
+- **The cavalry bug.** Every squadron in Uhud, Khandaq, Khaybar and Muʿtah seated its riders
+  a quarter-turn off the horse's spine (horse geometry faces +x, the fighter faces +z) — the
+  sideways sit the owner flagged. The new `ENGINE.cavalry` builder seats riders along the
+  spine, bakes bodies and tack into one draw per squad, and swings the legs as one instanced
+  mesh pivoted at the hip: thigh, knee-bent shin, hoof. `cavalry.update(rec, x, z, heading,
+  speed, phase, heightAt, dt)` takes the heading of travel (atan2(-dz, dx)) and eases the
+  yaw onto it, so a riding turn lags its tangent and a phase cut never snaps the column.
+  Gallop bob and stride-rock scale with speed. Khandaq's return ride, which previously faced
+  backwards (rotation 0.65 against a north-west path), now faces its travel.
+- **Khalid's wheel.** The old path cut across the archers' hill's skirt (the column read as
+  climbing it); the wheel now keeps outside the spur ([78,6] → [70,-22] → [52,-33] → [22,-32]),
+  faces along the tangent, and Muʿtah's and Khaybar's squadrons ride the same builder.
+- **The Uhud archers descend man by man.** Each squad is now four instanced meshes (men,
+  two legs, bows); forty men walk down the south-west slope with staggered starts, per-man
+  scatter, swinging legs and a walking bob, and the nine who stay fall where they stood,
+  man by man, not as one tipping slab (UHUD-022). A portrait endpoint frames the descent
+  corridor at 390×844.
+- **The station ring forms when the rear is struck.** The ring of seven faceless Companions
+  around the standard at the defile (UHUD-025/027/039) now appears at the flank's rear beat
+  (phase 4, t 0.55) and holds through the turn — the encircled defence the owner asked for
+  instead of a mark that pops in a phase later.
+- **The ʿarish on its rise (BADR-020A, new REPORTED entry).** A low sand knoll now carries
+  the ʿarish behind Badr's line, with the guard squad of Helpers ringed around it facing the
+  field (BADR-020, spine p. 135); the fourteen martyrs' graves moved east onto flat ground
+  and sample the terrain. The elevation detail is graded REPORTED with the spine's ʿarish +
+  guard account verified at p. 135.
+- **Bilāl's (RA) pursuit re-staged (BADR-041).** ʻUmayyah's standard flees north-west along
+  the rout on a curved path, Bilāl's cuts the corner on the intercept, dust lifts through
+  the chase, and the fall lands with Bilāl's standing over it.
+- **ʿAlī (RA) carries the gate (KHY-022, new REPORTED entry).** After al-Qamūṣ's gates swing
+  (force or terms, KHY-013 reports differ), a leaf tears free, lifts off its hinge, and is
+  carried down as a shield by the faceless duel champion, then planted at the wall — ʿAlī is
+  named by label only, never a face. The spine's Khaybar pages (233–239) carry the assault
+  but not the gate; the entry cites Ibn Hishām's account as REPORTED and renders "· reported".
+- **Figures rebuilt, not reskinned.** The shared crowd man gains a neck, a shoulder yoke,
+  two-segment arms, a turban tail on the Muslim side, and knee-bent legs (thigh, angled shin,
+  foot) baked into the instanced geometry — the gait reads even at crowd distance. The
+  makeFighter champion body gains the same knee-bent stance.
+- Perf kept in budget: Uhud 110 calls / 2.10M tris (was 92 / 1.67M), Badr 259 / 0.88M after
+  merging the guard squad into the static batch, Khaybar 125 / 0.98M, Muʿtah 96 / 4.72M,
+  Makkah 125 / 1.61M, Ḥunayn 47 / 6.00M; benchMass 1.3–7.7 ms desktop profiles.
+
+### Verified
+- Screenshot sweep, every phase of all seven scenes at 1440×900 (`.taste-skill/inspect/build-ah/`)
+  plus 390×844 spot checks on Uhud's descent/flank/charge and Badr's duel: zero console errors.
+- Close probe of the station ring at the turn: seven shield-bearers ring the standard, al-Mihras
+  and the defile shelf read, nothing floats.
+- Route regression: all seven generated routes boot with `?v=20261028ah`, correct phase counts,
+  zero 404s, zero console errors.
+- `node --check` clean on every touched script; lint **0 FAIL / 13 WARN** (the standing glass,
+  atlas-kicker and em-dash aggregates); inspect **0 FAIL / 0 WARN** on all seven model pages.
+- Ledger JSON valid after the two insertions; `data.js` regenerated (75 entries).
+- Perf probes: benchMass Uhud 2.53 ms, Badr 1.37, Khaybar 1.28, Muʿtah 7.65, Makkah 2.23,
+  Ḥunayn 6.67 ms at 1× (headless RAF is not a perf signal).
+
+### Known limits
+- Horse legs are one instanced mesh per squadron pivoting at the hip: the gallop reads at
+  maquette distance, not a skinned gait in close-up.
+- BADR-020A and KHY-022 are REPORTED with the elevation and gate details carried from the
+  wider sīrah (Ibn Hishām, online reproduction); both say so on the card, and both ledger
+  files remain `awaiting_owner_review` like the six later ledgers.
+- The carried gate leaf and the planted leaf are maquette props; the reports differ on the
+  gate's manner and the model stages only the carry, marked "· reported".
+- Build ah is committed locally only; no push until owner approval.
+
 ## Build ag — the sound library rebuilt to a professional bar (local, not pushed)
 The owner's verdict on the first library: "the sounds are pathetic… sword clashes
 look like a ringtone, people talking in English." It deserved it: picks were chosen

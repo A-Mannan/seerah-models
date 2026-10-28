@@ -233,9 +233,9 @@
   /* ------------------------------ the archers' hill.
      Fifty archers under ʻAbdullāh ibn Jubayr (UHUD-011/012): four squads leave
      the hill for the spoils, one squad of ten — nine and their leader — holds
-     (UHUD-022). Each squad is one instanced mesh, so the hill costs five draws
-     and moving a squad is a group transform. Bows face the enemy, strings out,
-     and no figure shows a face. */
+     (UHUD-022). Each squad is four instanced meshes (men, two legs, bows): the
+     descent walks man by man, legs swinging under each, instead of one rigid
+     slab sliding down the slope. Bows face the enemy; no figure shows a face. */
   function bowGeo() {
     var wood = new THREE.Color(0x50452f), gut = new THREE.Color(0xd6ccb0);
     var parts = [];
@@ -264,68 +264,66 @@
   }
   var BOW_GEO = bowGeo();
 
+  /* the archer body shares the crowd's gait: legs are separate instances that
+     pivot at the hip, knee bent, so the descent reads as walking */
   function archerSquad(count, x, z, cols, dx, dz, ry) {
-    var g = new THREE.Group();
-    var bodyGeo = new THREE.CylinderGeometry(0.15, 0.19, 0.55, 6);
-    var skirtGeo = new THREE.CylinderGeometry(0.19, 0.29, 0.44, 6);
-    var headGeo = new THREE.SphereGeometry(0.115, 6, 5);
-    var hoodGeo = new THREE.SphereGeometry(0.145, 6, 5, 0, Math.PI * 2, 0, Math.PI * 0.62);
-    var bandGeo = new THREE.CylinderGeometry(0.147, 0.147, 0.055, 6);
-    var legGeo = new THREE.CylinderGeometry(0.048, 0.058, 0.52, 5);
-    var footGeo = new THREE.BoxGeometry(0.1, 0.055, 0.19);
-    var armGeo = new THREE.CylinderGeometry(0.038, 0.045, 0.44, 4);
-    var quiverGeo = new THREE.CylinderGeometry(0.055, 0.045, 0.34, 5);
     var robeC = new THREE.Color(0xc3b89d), darkC = new THREE.Color(0x8e8069);
     var headC = new THREE.Color(0xa89b81), woodC = new THREE.Color(0x50452f);
-    var parts = [
-      { geo: bodyGeo, p: [0, 1.03, 0], c: robeC },
-      { geo: skirtGeo, p: [0, 0.62, 0], c: darkC },
-      { geo: headGeo, p: [0, 1.36, 0], c: headC },
+    var bodyGeo = ENGINE.merge.mergeParts([
+      { geo: new THREE.CylinderGeometry(0.14, 0.165, 0.55, 6), p: [0, 1.03, 0], c: robeC },
+      { geo: new THREE.CylinderGeometry(0.17, 0.26, 0.44, 6), p: [0, 0.62, 0], c: darkC },
+      { geo: new THREE.CylinderGeometry(0.05, 0.06, 0.09, 5), p: [0, 1.325, 0], c: headC },
       /* a cloth hood over the head and neck: no face is ever shown */
-      { geo: hoodGeo, p: [0, 1.38, -0.01], c: robeC },
-      { geo: bandGeo, p: [0, 1.29, -0.01], c: darkC },
-      { geo: legGeo, p: [-0.07, 0.28, 0], c: darkC },
-      { geo: legGeo, p: [0.07, 0.28, 0], c: darkC },
-      { geo: footGeo, p: [-0.07, 0.03, 0.04], c: darkC },
-      { geo: footGeo, p: [0.07, 0.03, 0.04], c: darkC },
+      { geo: new THREE.SphereGeometry(0.115, 6, 5), p: [0, 1.36, 0], c: headC },
+      { geo: new THREE.SphereGeometry(0.145, 6, 5, 0, Math.PI * 2, 0, Math.PI * 0.62), p: [0, 1.38, -0.01], c: robeC },
+      { geo: new THREE.CylinderGeometry(0.147, 0.147, 0.055, 6), p: [0, 1.29, -0.01], c: darkC },
+      { geo: new THREE.BoxGeometry(0.36, 0.07, 0.13), p: [0, 1.12, 0], c: robeC },
       /* the bow arm reaches forward, the draw arm is bent at the shoulder */
-      { geo: armGeo, p: [-0.17, 1.10, 0.13], r: [-1.15, 0, 0.1], c: robeC },
-      { geo: armGeo, p: [0.17, 1.10, 0.02], r: [-0.35, 0, -0.2], c: robeC },
+      { geo: new THREE.CylinderGeometry(0.038, 0.045, 0.3, 4), p: [-0.17, 1.09, 0.10], r: [-1.05, 0, 0.1], c: robeC },
+      { geo: new THREE.CylinderGeometry(0.034, 0.04, 0.26, 4), p: [-0.17, 1.03, 0.22], r: [-1.35, 0, 0.08], c: robeC },
+      { geo: new THREE.CylinderGeometry(0.038, 0.045, 0.3, 4), p: [0.17, 1.09, 0.02], r: [-0.35, 0, -0.2], c: robeC },
+      { geo: new THREE.CylinderGeometry(0.034, 0.04, 0.24, 4), p: [0.14, 0.99, 0.10], r: [-0.7, 0, -0.18], c: robeC },
       /* a quiver on the back, shafts showing */
-      { geo: quiverGeo, p: [0.12, 1.02, -0.17], r: [0.32, 0, 0.24], c: woodC }
-    ];
-    var geo = ENGINE.merge.mergeParts(parts);
-    var mesh = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true }), count);
-    mesh.castShadow = true;
+      { geo: new THREE.CylinderGeometry(0.055, 0.045, 0.34, 5), p: [0.12, 1.02, -0.17], r: [0.32, 0, 0.24], c: woodC }
+    ]);
+    var hipY = 0.62;
+    function legGeo(sx) {
+      return ENGINE.merge.mergeParts([
+        { geo: new THREE.CylinderGeometry(0.05, 0.062, 0.34, 5), p: [sx, hipY - 0.17, 0], r: [0, 0, sx > 0 ? -0.04 : 0.04], c: darkC },
+        { geo: new THREE.CylinderGeometry(0.038, 0.05, 0.32, 5), p: [sx, hipY - 0.47, 0.035], r: [-0.15, 0, sx > 0 ? -0.04 : 0.04], c: darkC },
+        { geo: new THREE.BoxGeometry(0.09, 0.05, 0.18), p: [sx, hipY - 0.60, 0.06], c: darkC }
+      ]);
+    }
+    var men = new THREE.InstancedMesh(bodyGeo, new THREE.MeshLambertMaterial({ vertexColors: true }), count);
+    var legL = new THREE.InstancedMesh(legGeo(-0.075), new THREE.MeshLambertMaterial({ vertexColors: true }), count);
+    var legR = new THREE.InstancedMesh(legGeo(0.075), new THREE.MeshLambertMaterial({ vertexColors: true }), count);
     var bows = new THREE.InstancedMesh(BOW_GEO, new THREE.MeshLambertMaterial({ vertexColors: true }), count);
-    bows.castShadow = true;
-    var m = new THREE.Matrix4(), q = new THREE.Quaternion(), pos = new THREE.Vector3(), sc = new THREE.Vector3();
-    var up = new THREE.Vector3(0, 1, 0);
+    [men, legL, legR, bows].forEach(function (m) {
+      m.castShadow = true;
+      if (m.instanceMatrix.setUsage) m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    });
+    var mans = [];
     for (var i = 0; i < count; i++) {
       var r = Math.floor(i / cols), c = i % cols;
-      var jr = (Math.abs(Math.sin(i * 3.7) * 917) % 1 - 0.5) * 0.24;
-      var hs = 0.95 + (Math.abs(Math.sin(i * 2.3) * 719) % 1) * 0.11;
-      var px = c * dx - (cols - 1) * dx / 2 + (Math.abs(Math.sin(i * 5.1)) % 1 - 0.5) * 0.1;
-      var pz = r * dz + (Math.abs(Math.sin(i * 7.3)) % 1 - 0.5) * 0.14;
-      pos.set(px, 0, pz);
-      q.setFromAxisAngle(up, jr);
-      sc.setScalar(hs);
-      m.compose(pos, q, sc);
-      mesh.setMatrixAt(i, m);
-      /* the bow sits in the forward hand, upright, a little out to the side */
-      pos.set(px - 0.24 * Math.cos(jr), 1.03 * hs, pz + 0.16 + 0.24 * Math.sin(-jr));
-      q.setFromAxisAngle(up, jr);
-      m.compose(pos, q, sc);
-      bows.setMatrixAt(i, m);
+      mans.push({
+        px: c * dx - (cols - 1) * dx / 2 + (Math.abs(Math.sin(i * 5.1) * 9123) % 1 - 0.5) * 0.14,
+        pz: r * dz + (Math.abs(Math.sin(i * 7.3) * 917) % 1 - 0.5) * 0.16,
+        hs: 0.95 + (Math.abs(Math.sin(i * 2.3) * 719) % 1) * 0.11,
+        jr: (Math.abs(Math.sin(i * 3.7) * 917) % 1 - 0.5) * 0.24,
+        fp: (Math.abs(Math.sin(i * 5.17) * 1931) % 1) * 6.283,
+        stag: ((i * 0.37) % 1),
+        scx: (Math.abs(Math.sin(i * 1.91) * 331) % 1 - 0.5) * 4.0,
+        scz: (Math.abs(Math.sin(i * 2.53) * 517) % 1 - 0.5) * 3.2
+      });
     }
-    mesh.instanceMatrix.needsUpdate = true;
-    bows.instanceMatrix.needsUpdate = true;
-    g.add(mesh); g.add(bows);
-    g.position.set(x, heightAt(x, z) + 0.02, z);
-    g.rotation.y = ry || 0;
+    var g = new THREE.Group();
+    g.add(men); g.add(legL); g.add(legR); g.add(bows);
     g.userData.dynamicRoot = true;
     scene.add(g);
-    return { group: g, home: [x, z], y: heightAt(x, z) + 0.02, count: count };
+    return {
+      group: g, men: men, legL: legL, legR: legR, bows: bows,
+      home: [x, z], count: count, cols: cols, dx: dx, dz: dz, ry: ry || 0, mans: mans
+    };
   }
   /* five squads on the crest in two ranks, facing the approach from the south */
   var ARCHERS = [
@@ -337,42 +335,17 @@
   ];
 
   /* ------------------------------ cavalry.
-     One merged horse-and-rider per mount; ten to a squadron, merged again to a
-     single draw call. Khalid's 200 horse is the force whose wheel decides the
-     day (UHUD-002/014/023); the model carries the mass, not the thousands. */
+     Khalid's 200 horse is the force whose wheel decides the day (UHUD-002/014/023);
+     the model carries the mass, not the thousands. The shared builder seats the
+     riders along the spine and swings the legs, so the wheel reads as riding. */
   function cavalrySquadron(n, cols, dx, dz, dark) {
-    var g = new THREE.Group();
-    var k = 0;
-    for (var r = 0; r < Math.ceil(n / cols); r++) {
-      for (var c = 0; c < cols && k < n; c++, k++) {
-        var hx = (c - (cols - 1) / 2) * dx + (Math.abs(Math.sin(k * 5.7)) % 1 - 0.5) * 0.3;
-        var hz = r * dz + (Math.abs(Math.sin(k * 3.1)) % 1 - 0.5) * 0.3;
-        var hs = props.horse(0, 0, 0, dark);
-        scene.remove(hs);
-        hs.position.set(hx, 0, hz);
-        hs.rotation.y = 0;
-        g.add(hs);
-        var rider = cast.makeFighter({
-          x: 0, y: 0, z: 0, ry: 0,
-          robe: dark ? 0x3d362b : 0xcfc6b2, robeDark: dark ? 0x251f18 : 0x8a7a60,
-          weapon: 'spear', shield: true, helmet: dark, scale: 0.9
-        });
-        scene.remove(rider.group);
-        rider.group.position.set(hx - 0.1, 1.58, hz);
-        rider.group.rotation.y = 0;
-        g.add(rider.group);
-      }
-    }
-    g.traverse(function (o) { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-    ENGINE.merge.mergeMeshList(ENGINE.merge.collectMergeable(g), g, true);
-    g.userData.dynamicRoot = true;
-    scene.add(g);
-    return { group: g, home: [0, 0], label: null, entry: null, side: 1, k: 'cav', labelY: 3.6 };
+    return ENGINE.cavalry.build(props, cast, {
+      n: n, cols: cols, dx: dx, dz: dz, dark: dark, scene: scene
+    });
   }
   var khalid = cavalrySquadron(10, 5, 1.9, 2.7, true);
-  khalid.k = 'cav';
   var ikrimahHorse = cavalrySquadron(10, 5, 1.9, 2.7, true);
-  ikrimahHorse.k = 'cavWest';
+  khalid.home = [78, 6]; ikrimahHorse.home = [-56, 18];
   khalid.group.position.set(78, heightAt(78, 6), 6);
   ikrimahHorse.group.position.set(-56, heightAt(-56, 18), 18);
 
@@ -731,7 +704,8 @@
       { t0: 0.58, t1: 1.001, p0: [32, 6.4, -22], p1: [26, 5.4, -14], l0: [-2, 1.6, 12], l1: [-2, 1.4, 18] }
     ],
     spoils: [
-      { t0: 0, t1: 0.55, p0: [38, 26, 24], p1: [44, 22, 16], l0: [54, 6, -6], l1: [54, 5, -10] },
+      { t0: 0, t1: 0.55, p0: [38, 26, 24], p1: [44, 22, 16], l0: [54, 6, -6], l1: [54, 5, -10],
+        portrait: { p0: [42, 19, 27], p1: [47, 15, 17], l0: [52, 3, -4], l1: [52, 2, -8] } },
       { t0: 0.55, t1: 1.001, p0: [32, 8, 8], p1: [24, 6, 14], l0: [0, 2.2, 18], l1: [-6, 1.8, 26] }
     ],
     flank: [
@@ -777,6 +751,68 @@
     return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * k, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * k];
   }
 
+  /* Khalid's wheel keeps outside the archers' hill's skirt: the old line cut
+     across the spur's foot and the column read as climbing it (UHUD-023) */
+  var KHALID_PATH = [[78, 6], [75, -6], [70, -22], [52, -33], [32, -35], [22, -32]];
+
+  /* the archers, man by man: T·Rx·Ry·S per instance, legs pivoting at the hip */
+  function writeA(arr, o, tx, ty, tz, ax, yaw, hs) {
+    var sa = Math.sin(ax), ca = Math.cos(ax), cy = Math.cos(yaw), sy = Math.sin(yaw);
+    arr[o] = cy; arr[o + 1] = sa * sy; arr[o + 2] = -ca * sy; arr[o + 3] = 0;
+    arr[o + 4] = 0; arr[o + 5] = ca * hs; arr[o + 6] = sa * hs; arr[o + 7] = 0;
+    arr[o + 8] = sy; arr[o + 9] = -sa * cy; arr[o + 10] = ca * cy; arr[o + 11] = 0;
+    arr[o + 12] = tx; arr[o + 13] = ty; arr[o + 14] = tz; arr[o + 15] = 1;
+  }
+  function updateArchers(pi, t) {
+    var gaitPh = clock.frac * TOTAL * 0.9 * 6.283;
+    var leave = pi > 3 ? 1 : (pi === 3 ? easeIO(clamp01((t - 0.14) / 0.52)) : 0);
+    var stayT = pi === 4 && t > 0.55 ? (t - 0.55) : (pi > 4 ? 9 : -1);
+    for (var a = 0; a < ARCHERS.length; a++) {
+      var sq = ARCHERS[a];
+      var hx = sq.home[0], hz = sq.home[1];
+      var cy0 = Math.cos(sq.ry), sy0 = Math.sin(sq.ry);
+      var tgtX = 46 + a * 3.2, tgtZ = 14 + (a % 2) * 6.0;
+      var menA = sq.men.instanceMatrix.array;
+      var llA = sq.legL.instanceMatrix.array, lrA = sq.legR.instanceMatrix.array;
+      var bwA = sq.bows.instanceMatrix.array;
+      for (var m2 = 0; m2 < sq.count; m2++) {
+        var man = sq.mans[m2];
+        var o = m2 * 16;
+        var wx0 = hx + man.px * cy0 + man.pz * sy0;
+        var wz0 = hz - man.px * sy0 + man.pz * cy0;
+        var ml = 0, wx = wx0, wz = wz0;
+        if (a !== 4) {
+          ml = easeIO(clamp01((leave * 1.3 - man.stag * 0.3) / 0.85));
+          wx = wx0 + (tgtX + man.scx - wx0) * ml;
+          wz = wz0 + (tgtZ + man.scz - wz0) * ml;
+        }
+        var walking = ml > 0.002 && ml < 0.998;
+        var amp = walking ? 0.5 : 0.045;
+        var gait = Math.sin(gaitPh + man.fp);
+        var bob = walking ? Math.abs(Math.cos(gaitPh + man.fp)) * 0.055 : Math.sin(gaitPh * 0.4 + man.fp) * 0.012;
+        var yaw = sq.ry + man.jr;
+        var lean = walking ? 0.10 : 0;
+        var fall = 0;
+        if (a === 4 && stayT >= 0) fall = easeIO(clamp01((stayT - man.stag * 0.22) / 0.20));
+        var fx = 1.42 * fall;
+        var cy2 = Math.cos(yaw), sy2 = Math.sin(yaw);
+        var gy = heightAt(wx, wz) + 0.02;
+        writeA(menA, o, wx, gy + bob - 0.06 * fall, wz + 0.12 * fall, fx + lean, yaw, man.hs);
+        var hipY = 0.62 * man.hs;
+        var hipYw = gy + bob + hipY * Math.cos(fx + lean);
+        var hipZw = wz + 0.12 * fall + hipY * Math.sin(fx + lean);
+        writeA(llA, o, wx - 0.075 * cy2, hipYw, hipZw + 0.075 * sy2, fx + lean + gait * amp * (1 - fall), yaw, man.hs);
+        writeA(lrA, o, wx + 0.075 * cy2, hipYw, hipZw - 0.075 * sy2, fx + lean - gait * amp * (1 - fall), yaw, man.hs);
+        writeA(bwA, o, wx - 0.24 * cy2, gy + bob + 1.03 * man.hs * Math.cos(fx) - 0.06 * fall,
+          wz + 0.12 * fall + 0.16 - 0.24 * sy2 + 1.03 * man.hs * Math.sin(fx), fx, yaw, man.hs);
+      }
+      sq.men.instanceMatrix.needsUpdate = true;
+      sq.legL.instanceMatrix.needsUpdate = true;
+      sq.legR.instanceMatrix.needsUpdate = true;
+      sq.bows.instanceMatrix.needsUpdate = true;
+    }
+  }
+
   function applyFrac(frac) {
     var info = director.phaseInfo(frac);
     var i = info.i, t = info.t;
@@ -819,51 +855,61 @@
     abdDar.group.position.y = 0.16 * drop;
     abdDar.labelY = 4.4 - 2.5 * drop;
 
-    /* archers: four squads leave the hill for the spoils; one squad of ten
-       holds the crest (UHUD-022). At the flank the stayers fall where they stood. */
-    var leave = i > 3 ? 1 : (i === 3 ? easeIO(clamp01((t - 0.14) / 0.52)) : 0);
-    for (var a = 0; a < ARCHERS.length; a++) {
-      var sq = ARCHERS[a];
-      if (a === 4) {
-        /* nine and their leader: they never leave the hill */
-        var stay = i > 4 ? 1 : 0;
-        sq.group.position.set(sq.home[0], sq.y - 0.10 * stay, sq.home[1]);
-        sq.group.rotation.z = 0.9 * stay;
-        continue;
-      }
-      /* down the south-west slope into the vacated ground, clear of the
-         Quraysh line, which has already broken for its camp */
-      var tx = 46 + a * 3.2, tz = 14 + (a % 2) * 6.0;
-      var bx = sq.home[0] + (tx - sq.home[0]) * leave;
-      var bz = sq.home[1] + (tz - sq.home[1]) * leave;
-      var gy = heightAt(bx, bz) + 0.02;
-      sq.group.position.set(bx, sq.y + (gy - sq.y) * leave, bz);
-      sq.group.rotation.y = (a === 0 ? -0.16 : a === 1 ? -0.08 : a === 2 ? 0.02 : -0.12) - 0.5 * leave;
-    }
+    /* archers: four squads leave the hill for the spoils man by man; one squad
+       of ten holds the crest (UHUD-022) and falls where it stood at the flank */
+    updateArchers(i, t);
 
     /* cavalry: the wheel around the empty hill, the rear, the press, the withdrawal */
-    var kp;
-    if (i < 2) kp = [78, 6];
+    var kp, khead, kspd = 0;
+    var cavAim = function (p, q) { return Math.atan2(-(q[1] - p[1]), q[0] - p[0]); };
+    if (i < 2) { kp = [78, 6]; khead = Math.PI; }
     else if (i === 2) {
       var probe = Math.sin(clamp01(t) * Math.PI * 2);
       kp = [78 - probe * 5.0, 6 + probe * 6.0];
-    } else if (i === 3) kp = [78, 6];
+      khead = Math.PI - probe * 0.4; kspd = 0.5;
+    } else if (i === 3) { kp = [78, 6]; khead = Math.PI; }
     else if (i === 4) {
-      kp = pathAt([[78, 6], [74, -6], [64, -24], [46, -34], [28, -34], [20, -32]], easeIO(clamp01((t - 0.05) / 0.9)));
-    } else if (i === 5) kp = pathAt([[20, -32], [16, -25], [12, -18]], easeIO(t));
-    else kp = pathAt([[12, -18], [26, 0], [44, 18]], easeIO(t));
-    khalid.group.position.set(kp[0], heightAt(kp[0], kp[1]), kp[1]);
-    khalid.group.rotation.y = i === 4 ? -1.05 * easeIO(clamp01((t - 0.05) / 0.6)) : 0;
+      var ku = easeIO(clamp01((t - 0.05) / 0.9));
+      kp = pathAt(KHALID_PATH, ku);
+      khead = cavAim(kp, pathAt(KHALID_PATH, Math.min(1, ku + 0.02)));
+      kspd = ku > 0.001 && ku < 0.999 ? 1 : 0;
+    } else if (i === 5) {
+      var iu5 = easeIO(t);
+      kp = pathAt([[20, -32], [16, -25], [12, -18]], iu5);
+      khead = cavAim(kp, pathAt([[20, -32], [16, -25], [12, -18]], Math.min(1, iu5 + 0.04)));
+      kspd = iu5 > 0.001 && iu5 < 0.999 ? 0.8 : 0;
+    } else {
+      var iu6 = easeIO(t);
+      kp = pathAt([[12, -18], [26, 0], [44, 18]], iu6);
+      khead = cavAim(kp, pathAt([[12, -18], [26, 0], [44, 18]], Math.min(1, iu6 + 0.03)));
+      kspd = iu6 > 0.001 && iu6 < 0.999 ? 0.9 : 0;
+    }
+    ENGINE.cavalry.update(khalid, kp[0], kp[1], khead, kspd, clock.frac * TOTAL * 7.0, heightAt, clock.dt);
 
-    var ip;
-    if (i < 4) ip = [-56, 18];
-    else if (i === 4) ip = pathAt([[-56, 18], [-48, 8], [-36, 0], [-26, -4]], easeIO(clamp01((t - 0.22) / 0.78)));
-    else if (i === 5) ip = pathAt([[-26, -4], [-28, -12], [-30, -18]], easeIO(t));
-    else ip = pathAt([[-30, -18], [-34, 6], [-42, 26]], easeIO(t));
-    ikrimahHorse.group.position.set(ip[0], heightAt(ip[0], ip[1]), ip[1]);
+    var ip, ihead, ispd = 0;
+    if (i < 4) { ip = [-56, 18]; ihead = Math.PI; }
+    else if (i === 4) {
+      var iu = easeIO(clamp01((t - 0.22) / 0.78));
+      ip = pathAt([[-56, 18], [-48, 8], [-36, 0], [-26, -4]], iu);
+      ihead = cavAim(ip, pathAt([[-56, 18], [-48, 8], [-36, 0], [-26, -4]], Math.min(1, iu + 0.03)));
+      ispd = iu > 0.001 && iu < 0.999 ? 1 : 0;
+    } else if (i === 5) {
+      var ju = easeIO(t);
+      ip = pathAt([[-26, -4], [-28, -12], [-30, -18]], ju);
+      ihead = cavAim(ip, pathAt([[-26, -4], [-28, -12], [-30, -18]], Math.min(1, ju + 0.05)));
+      ispd = ju > 0.001 && ju < 0.999 ? 0.7 : 0;
+    } else {
+      var lu = easeIO(t);
+      ip = pathAt([[-30, -18], [-34, 6], [-42, 26]], lu);
+      ihead = cavAim(ip, pathAt([[-30, -18], [-34, 6], [-42, 26]], Math.min(1, lu + 0.04)));
+      ispd = lu > 0.001 && lu < 0.999 ? 0.8 : 0;
+    }
+    ENGINE.cavalry.update(ikrimahHorse, ip[0], ip[1], ihead, ispd, clock.frac * TOTAL * 7.0 + 2.1, heightAt, clock.dt);
 
-    /* the station stands from the turn onward; the centre of the ring is empty */
-    prophetMark.visible = i >= 5;
+    /* the station stands when the rear is struck and holds through the turn:
+       the ring of Companions closes around the standard as the field breaks
+       (UHUD-025/027/039) */
+    prophetMark.visible = (i === 4 && t > 0.55) || i >= 5;
 
     /* the field: spoils, graves */
     spoilMark.visible = i === 3;

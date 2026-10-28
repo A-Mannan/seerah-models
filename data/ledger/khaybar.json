@@ -33,52 +33,694 @@
     "hidden": "Do not render in current phase; visible only in an app 'scholar's mode' if the user approves."
   },
   "verse_anchors": [
-    {"ref": "48:20", "surah": "Al-Fath", "text_en_sahih": "Allah has promised you much booty that you will take [in the future] and has hastened for you this [victory] and withheld the hands of people from you - that it may be a sign for the believers and [that] He may guide you to a straight path.", "fetched": "2026-10-26 api.alquran.cloud en.sahih", "note": "Spine quotes this verse at Khaybar's opening (p.233); its paraphrase 'abundant spoils' is looser than the verified 'much booty' — render only the verified text."},
-    {"ref": "48:21", "surah": "Al-Fath", "text_en_sahih": "And [He promises] other [victories] that you were [so far] unable to [realize] which Allah has already encompassed. And ever is Allah, over all things, competent.", "fetched": "2026-10-26 api.alquran.cloud en.sahih", "note": "Bridge toward later conquests (Makkah)."},
-    {"ref": "48:15", "surah": "Al-Fath", "text_en_sahih": "Those who remained behind will say when you set out toward the war booty to take it, \"Let us follow you.\" They wish to change the words of Allah. Say, \"Never will you follow us. Thus did Allah say before.\" So they will say, \"Rather, you envy us.\" But [in fact] they were not understanding except a little.", "fetched": "2026-10-26 api.alquran.cloud en.sahih", "note": "Spine quotes it before the march (p.233); also links to Bukhari 2757 (Ka'b b. Malik kept his Khaybar share)."}
+    {
+      "ref": "48:20",
+      "surah": "Al-Fath",
+      "text_en_sahih": "Allah has promised you much booty that you will take [in the future] and has hastened for you this [victory] and withheld the hands of people from you - that it may be a sign for the believers and [that] He may guide you to a straight path.",
+      "fetched": "2026-10-26 api.alquran.cloud en.sahih",
+      "note": "Spine quotes this verse at Khaybar's opening (p.233); its paraphrase 'abundant spoils' is looser than the verified 'much booty' — render only the verified text."
+    },
+    {
+      "ref": "48:21",
+      "surah": "Al-Fath",
+      "text_en_sahih": "And [He promises] other [victories] that you were [so far] unable to [realize] which Allah has already encompassed. And ever is Allah, over all things, competent.",
+      "fetched": "2026-10-26 api.alquran.cloud en.sahih",
+      "note": "Bridge toward later conquests (Makkah)."
+    },
+    {
+      "ref": "48:15",
+      "surah": "Al-Fath",
+      "text_en_sahih": "Those who remained behind will say when you set out toward the war booty to take it, \"Let us follow you.\" They wish to change the words of Allah. Say, \"Never will you follow us. Thus did Allah say before.\" So they will say, \"Rather, you envy us.\" But [in fact] they were not understanding except a little.",
+      "fetched": "2026-10-26 api.alquran.cloud en.sahih",
+      "note": "Spine quotes it before the march (p.233); also links to Bukhari 2757 (Ka'b b. Malik kept his Khaybar share)."
+    }
   ],
   "entries": [
-  {"id": "KHY-001", "section": "prelude", "tag": "HISTORY", "claim": "After al-Ḥudaybiyyah (6 AH), the Prophet (PBUH) marched north on Khaybar in Muḥarram 7 AH: a fortified Jewish oasis whose leadership had joined the coalition against Madinah and harboured the intrigue behind the Trench and Banū Qurayẓah.", "sources": [{"work": "Raheeq al-Makhtum (MSA NIU)", "ref": "pp. 233-234", "quote": "hotbed of intrigue ... triggered Banu Quraiza treachery"}, {"work": "Qur'an 48:20 (live en.sahih)", "ref": "verified 2026-10-26", "quote": "has hastened for you this [victory]"}], "grade": "CERTAIN", "variants": [], "render_as": "solid", "notes": "Context beat for the opening card. 'Part of tripartite coalition' phrasing kept off-screen; spine wording only."},
-
-  {"id": "KHY-002", "section": "prelude", "tag": "HISTORY", "claim": "The Muslim force was 1,400 men with 200 horsemen; a horseman drew three shares, a footman one.", "sources": [{"work": "Raheeq al-Makhtum (MSA NIU)", "ref": "pp. 233, 237 (citing Za'd Al-Ma'ad 2/137-138)", "quote": "1400 men ... 200 horsemen"}, {"work": "Sahih al-Bukhari", "ref": "4228 (live)", "quote": "the horse gets two shares and the foot-man one share"}], "grade": "REPORTED", "variants": [{"note": "No Khaybar-specific '1,400' hadith exists on sunnah.com (searched); the 1,400-with-Ridwan hadiths (e.g. Bukhari 4154) are al-Ḥudaybiyyah. The figure rests on the spine citing Za'd al-Ma'ad.", "sources": ["live_verification_log 2026-10-26"]}], "render_as": "approx", "notes": "Crowd-count source: stage ≈1,400 as approximate; share rule itself is CERTAIN via Bukhari 4228 + Muslim 1762a + Tirmidhi 1554 + Ibn Majah 2854."},
-
-  {"id": "KHY-003", "section": "prelude", "tag": "HISTORY", "claim": "Khaybar lay about 60-80 miles north of Madinah: a fortified territory of castles and farms on high ground. The oasis sits in volcanic ḥarra country — dark basalt uplands over palm groves.", "sources": [{"work": "Raheeq al-Makhtum (MSA NIU)", "ref": "p. 233", "quote": "60 to 80 miles north of Al-Madina ... castles, farms"}], "grade": "REPORTED", "variants": [{"note": "Distance band and 'volcanic ḥarra' characterization are geography, not hadith; terracing/basalt look is a design stylization keyed to this entry, not a graded fact.", "sources": ["researcher note"]}], "render_as": "approx", "notes": "Terrain brief for the heightfield: basalt-dark ground variant, forts on rises, palm-grove props. Fresh geography live-check (madainproject/Saudipedia) still owed before any on-screen distance label."},
-
-  {"id": "KHY-004", "section": "field", "tag": "HISTORY", "claim": "The spine's fort list — first division: Naʿīm, Aṣ-Ṣaʿb bin Muʿādh, the castle of Az-Zubair, ʿĀbi, an-Nizār (in ash-Shiqq); second division: al-Qamūṣ, al-Waṭīḥ, aṣ-Ṣalālim.", "sources": [{"work": "Raheeq al-Makhtum (MSA NIU)", "ref": "p. 235", "quote": "five castles ... three castles"}], "grade": "REPORTED", "variants": [{"note": "Other sīrah lists circulate with different name-sets and spellings (e.g. Naṭāh, al-Katībah as a district); only the spine's list is graded here. On-screen labels may use only these eight names.", "sources": ["researcher note"]}], "render_as": "approx", "notes": "Scene shows a small number of distinct forts; label only graded names. an-Nizār sits in ash-Shiqq per the spine's own gloss."},
-
-  {"id": "KHY-005", "section": "field", "tag": "HISTORY", "claim": "The order in which the forts fell differs by report; the spine itself flags the deeper conflict on the second division (Ibn Isḥāq: taken by force; al-Wāqidī: by negotiation).", "sources": [{"work": "Raheeq al-Makhtum (MSA NIU)", "ref": "p. 236", "quote": "Al-Waqidi's claim ... contradicted by Ishaq"}, {"work": "Sahih Muslim", "ref": "1365g (live)", "quote": "We captured Khaibar by force"}], "grade": "DISPUTED", "variants": [{"note": "Force-side: Muslim 1365g (Anas: 'We captured Khaibar by force', said thrice) + Ibn Isḥāq per spine. Negotiation-side: al-Wāqidī per spine p.236 (three forts by terms after the 14-day siege).", "sources": ["live_verification_log 2026-10-26"]}], "render_as": "approx", "notes": "Direct input to choreography task 3.2: stage the spine's sequence as one staged range, never one confident order; DISPUTED shown via label, not harmonized."},
-
-  {"id": "KHY-006", "section": "field", "tag": "HISTORY", "claim": "Siege durations per the spine: az-Zubair fort ~3 days (water source cut), ʿĀbi ~3 days, an-Nizār stormed, the second division's al-Katība ~14 days; army returned late Ṣafar/early Rabīʿ al-Awwal.", "sources": [{"work": "Raheeq al-Makhtum (MSA NIU)", "ref": "pp. 236-237, 239", "quote": "a siege of three days ... fourteen days"}], "grade": "REPORTED", "variants": [], "render_as": "approx", "notes": "Keep specific day-counts off-screen unless the owner approves; phase pacing may compress."},
-
-  {"id": "KHY-007", "section": "battle", "tag": "HISTORY", "claim": "The army reached Khaybar at night and did not attack until morning; at dawn the cry went up: 'Allahu Akbar! Khaibar is destroyed... evil is the morning for those who have been warned.'", "sources": [{"work": "Sahih al-Bukhari", "ref": "4197, 2945 (live)", "quote": "whenever he reached the enemy at night ... not attack till morning"}, {"work": "Sahih al-Bukhari", "ref": "4198, 3647 (live)", "quote": "Allahu-Akbar! Khaibar is destroyed"}, {"work": "Sahih al-Bukhari", "ref": "4200 (live); Muslim 1365g (live)", "quote": "Fajr prayer when it was still dark"}], "grade": "CERTAIN", "variants": [{"note": "Spine also attaches the night-march rajaz of ʿĀmir bin al-Akwaʿ and the du'ā 'O Allah! Lord of the seven heavens' (Ibn Hisham 2/329) to this beat — those grade inside KHY-014 (verses) and stay unrendered (du'ā) respectively.", "sources": ["spine p.234-235"]}], "render_as": "solid", "notes": "Phase hinge (march/arrival). The morning line may render as label; quote cap 15 words."},
-
-  {"id": "KHY-008", "section": "battle", "tag": "HISTORY", "claim": "The forts were taken in sequence: Naʿīm first; an-Naṭāt evacuated into az-Zubair's fort (3-day siege, water cut); ʿĀbi broken open by Abū Dujānah Sammak bin Kharshah al-Anṣārī 'of the red ribbon'; an-Nizār stormed with rams; then the second division (al-Katība, 14 days) and al-Qamūṣ.", "sources": [{"work": "Raheeq al-Makhtum (MSA NIU)", "ref": "pp. 235-236", "quote": "Na'im was the first fort ...rams"}, {"work": "Sahih al-Bukhari / Sahih Muslim", "ref": "4196 / 1802a (live)", "quote": "we reached Khaibar and besieged them till severe hunger"}], "grade": "REPORTED", "variants": [{"note": "Per-fort sequence and prop details (rams, red ribbon, water-cut) are spine-only; the besiege-till-hunger core is canonical.", "sources": ["researcher note"]}], "render_as": "approx", "notes": "Sequential-siege choreography backbone; per-fort capture states follow the spine's staging as the graded range (see KHY-005)."},
-
-  {"id": "KHY-009", "section": "battle", "tag": "HISTORY", "claim": "The Prophet (PBUH) said he would give the banner 'tomorrow' to a man who loves Allah and His Messenger and whom Allah and His Messenger love; that night the flag was promised to ʿAlī (RA), and it was placed in his hand.", "sources": [{"work": "Sahih al-Bukhari", "ref": "4210 (live, Sahl b. Sa'd chain)", "quote": "He loves Allah and His Apostle, and he is loved by Allah and His Apostle"}, {"work": "Sahih al-Bukhari", "ref": "4209 (live, Salama chain)", "quote": "the flag which was promised that night was for 'Ali"}], "grade": "CERTAIN", "variants": [], "render_as": "solid", "notes": "The standard-grant beat; on-screen quote within cap: 'He loves Allah and His Messenger, and Allah and His Messenger love him.' (13 words)."},
-
-  {"id": "KHY-010", "section": "battle", "tag": "HISTORY", "claim": "ʿAlī (RA) was held back by an eye ailment; the Prophet (PBUH) spat in his eyes and he was cured as if he had never had any trouble; he then received the banner and vowed to fight until they became like us (Muslims).", "sources": [{"work": "Sahih al-Bukhari", "ref": "4210 (live)", "quote": "he was suffering from eye-trouble ... spat in his eyes"}, {"work": "Sahih al-Bukhari", "ref": "4209 (live)", "quote": "stayed behind with eyes inflamed"}, {"work": "Sahih al-Bukhari", "ref": "4210 (live)", "quote": "I will fight with them till they become like us"}], "grade": "CERTAIN", "variants": [], "render_as": "solid", "notes": "Label beat only; never depict the affliction visually beyond text; ʿAlī is faceless per standing rules."},
-
-  {"id": "KHY-011", "section": "battle", "tag": "HISTORY", "claim": "Marḥab, a Khaybar champion, met ʿAmr bin al-Akwaʿ in single combat; ʿAmr's sword recoiled on his own knee and he died of the wound. ʿAlī (RA) then fought and killed Marḥab.", "sources": [{"work": "Raheeq al-Makhtum (MSA NIU)", "ref": "p. 235", "quote": "'Amr's sword recoiled ... Ali killed Marhab"}, {"work": "Sahih al-Bukhari / Sahih Muslim", "ref": "4196 / 1802a (live)", "quote": "his sword recoiled and struck his own knee"}], "grade": "REPORTED", "variants": [{"note": "Canonical texts verify ʿAmr/ʿĀmir's sword-recoil death but name his opponent only 'a Jew'; the Marḥab pairing and ʿAlī-kills-Marḥab rest on the spine/sīrah (Musnad Ahmad 888 'when I killed Marhab' carries a very weak isnad per Darussalam).", "sources": ["live_verification_log 2026-10-26"]}], "render_as": "approx", "notes": "Signature duel beat (task 3.4): stage the two combats visually; no boast dialogue rendered; Marḥab/Yāsir labels flagged REPORTED. See KHY-014 for the certified double-reward line."},
-
-  {"id": "KHY-012", "section": "battle", "tag": "HISTORY", "claim": "After Marḥab fell, his brother Yāsir challenged; az-Zubair (RA) engaged and killed him.", "sources": [{"work": "Raheeq al-Makhtum (MSA NIU)", "ref": "p. 235", "quote": "Yasir ... Az-Zubair killed him"}], "grade": "REPORTED", "variants": [{"note": "Skeleton draft wrongly credited ʿAlī; corrected from the spine (az-Zubair). Single-source; canonical parallel not found. Nasa'i 3593 (live, Sahih) independently places az-Zubair at Khaybar with a horse (four shares).", "sources": ["correction 2026-10-26"]}], "render_as": "hidden", "notes": "Optional second duel beat; stage only if the owner opts in; if staged, label az-Zubair, not ʿAlī."},
-
-  {"id": "KHY-013", "section": "battle", "tag": "HISTORY", "claim": "Al-Qamūṣ, the chief fortress of the second division, fell after the long al-Katība siege; reports conflict on the manner — Ibn Isḥāq: taken by force; al-Wāqidī: three forts yielded by negotiation.", "sources": [{"work": "Raheeq al-Makhtum (MSA NIU)", "ref": "p. 236", "quote": "Waqidi's claim is contradicted by Ishaq"}, {"work": "Sahih Muslim", "ref": "1365g (live)", "quote": "We captured Khaibar by force"}, {"work": "Sahih al-Bukhari", "ref": "4211 (live)", "quote": "when the fort was opened, we came across Safiya"}], "grade": "DISPUTED", "variants": [{"note": "Force: Muslim 1365g + Ibn Isḥāq. Negotiation: al-Wāqidī per spine. Do not harmonize; the scene may stage the siege and the fall, and the label carries the dispute.", "sources": ["live_verification_log 2026-10-26"]}], "render_as": "approx", "notes": "Siege-phase climax; Bukhari 4211's 'fort was opened' wording supports breach language without settling the dispute."},
-
-  {"id": "KHY-014", "section": "battle", "tag": "HISTORY", "claim": "On the Khaybar march ʿĀmir bin al-Akwaʿ chanted rajaz verses ('O Allah! Without You we would not have been guided...'); the Prophet (PBUH) said 'May Allah show mercy to him' and a man said martyrdom had been granted him. The army besieged Khaybar till severe hunger; at the conquest men roasted donkey flesh and the Prophet (PBUH) ordered the pots overturned and the meat thrown away. ʿĀmir died of his sword-recoil wound; when people spoke of a double reward, the Prophet (PBUH) raised two fingers: whoever said so was mistaken — he has a double reward.", "sources": [{"work": "Sahih al-Bukhari", "ref": "4196 (live)", "quote": "Allah! Without You we would not have been guided"}, {"work": "Sahih Muslim", "ref": "1802a (live)", "quote": "May Allah bestow His Mercy on him"}, {"work": "Sahih al-Bukhari / Sahih Muslim", "ref": "6891, 6148 / 1802b (live)", "quote": "he has a double reward"}, {"work": "Sunan an-Nasa'i", "ref": "3150 (live, Sahih Darussalam)", "quote": "raised two fingers"}, {"work": "Sunan Abi Dawud", "ref": "2538 (live, Sahih Albani)", "quote": "for 'Amir there is a double reward"}], "grade": "CERTAIN", "variants": [{"note": "Replaces the skeleton's shepherd-story draft, which is absent from the owned spine chapter and was not verified anywhere — dropped, slot re-keyed to this fully verified march narration.", "sources": ["grading_note 2026-10-26"]}], "render_as": "solid", "notes": "March-beat choreography (rajaz cadence + hunger siege + pot-overturn) and the two-finger double-reward label; verse wording on screen only within quote cap."},
-
-  {"id": "KHY-015", "section": "result", "tag": "HISTORY", "claim": "The Khaybar people were allowed to remain and farm, yielding half the produce to the Muslims — the first fayʾ. Land split into two halves, 18 portions each side; the second half held a fifth (khums) for the Prophet (PBUH).", "sources": [{"work": "Sahih al-Bukhari", "ref": "2328 (live, Ibn ʿUmar)", "quote": "half the products of fruits or vegetation"}, {"work": "Sahih Muslim", "ref": "1551d (live)", "quote": "I will allow you to continue here, so long as we would desire"}, {"work": "Sunan Abi Dawud", "ref": "3010 (live, Hasan Sahih)", "quote": "divided Khaibar into two halves, 18 portions"}, {"work": "Sahih al-Bukhari / others", "ref": "4248, 2720, 2331, 2285-2286 (live)", "quote": "they would be allowed to stay on condition"}, {"work": "Jami' at-Tirmidhi", "ref": "1383 (live, Sahih Darussalam); Sunan Abi Dawud 3408 (live, Sahih)", "quote": null}], "grade": "CERTAIN", "variants": [{"note": "The 36-shares arithmetic with 18 to the Ḥudaybiyyah-pledge witnesses is spine-only (p.237, citing Za'd Al-Ma'ad) — REPORTED sub-detail. Spine's 'Muhammad has come' morning cry verified separately (KHY-007).", "sources": ["spine p.237"]}], "render_as": "solid", "notes": "Reckoning-phase backbone. Also canonical: ʿUmar's wives received 100 wasq each — 80 dates, 20 barley (Bukhari 2328, live); Ibn ʿUmar 'We did not eat our fill except after we had conquered Khaibar' (Bukhari 4243, live); ʿĀ'ishah 'Now we will eat our fill of dates!' (Bukhari 4242, live)."},
-
-  {"id": "KHY-016", "section": "result", "tag": "HISTORY", "claim": "Ṣafiyyah bint Ḥuyayy (RA) was among the captives taken when the fort was opened; she was brought to the Prophet (PBUH), and he freed her and made her manumission her dowry, marrying her; her wedding feast was hays at Sidd aṣ-Ṣaḥbāʾ.", "sources": [{"work": "Sahih al-Bukhari", "ref": "4200 (live, Anas)", "quote": "her manumission was her mahr"}, {"work": "Sahih al-Bukhari", "ref": "4211 (live, Anas)", "quote": "her husband was killed while she was a bride"}, {"work": "Sahih al-Bukhari", "ref": "4195, 2981, 5455 (live, Suwaid b. an-Nuʿmān)", "quote": "the only food we had was sawiq"}], "grade": "CERTAIN", "variants": [{"note": "Bukhari 4200 also records Dihyah Kalbi was given her, then the Prophet (PBUH) took her in his share — that detail grades with this entry. The aṣ-Ṣaḥbāʾ sawiq stop (Asr prayer, rinsed mouths) is its own verified beat at the same site.", "sources": ["live_verification_log 2026-10-26"]}], "render_as": "solid", "notes": "Label beat only; no depiction issues arise since no face is shown anywhere."},
-
-  {"id": "KHY-017", "section": "result", "tag": "HISTORY", "claim": "A Jewish woman roasted a sheep and poisoned it; the Prophet (PBUH) took a mouthful and stopped — the poison was in the sheep. She was asked 'shall we kill her?' and he said 'No.' When he asked her what had prompted her she said: if you were a liar the poison would not harm you, and if you are a Prophet it would not harm you either.", "sources": [{"work": "Sahih al-Bukhari", "ref": "2617 (live, Anas)", "quote": "Shall we kill her? He said, No"}, {"work": "Sahih al-Bukhari", "ref": "3169, 4249, 5777 (live, Abū Hurayrah)", "quote": "roasted poisoned sheep was presented"}, {"work": "Sahih Muslim", "ref": "2190a (live, Anas)", "quote": "I had determined to kill you"}, {"work": "Sunan Abi Dawud", "ref": "4508 (live, Sahih Albani)", "quote": "Allah will never give you the power to do it"}], "grade": "CERTAIN", "variants": [{"note": "Name Zaynab bint al-Ḥārith: spine p.238 + sīrah only (REPORTED). Bishr b. al-Barāʾ's death and the woman's execution: spine says she was killed when Bishr died, but the canonical texts record 'No' to killing her; the execution/foreleg/'companions died' details live in weak chains (Abu Dawud 4509/4510 daʿīf; Mishkat 5931). DISPUTED — show both or hide; never harmonize. Abu Dawud 4509's comment calling her Marḥab's sister is also daʿīf.", "sources": ["live_verification_log 2026-10-26"]}], "render_as": "solid", "notes": "Sober-history beat for the reckoning; parental-guidance framing like BADR-056. The core event may render; the fate and the name must not render without the owner's approval of the DISPUTED handling."},
-
-  {"id": "KHY-018", "section": "result", "tag": "HISTORY", "claim": "Fadak came to terms without fighting and became exclusively the Prophet's (PBUH).", "sources": [{"work": "Raheeq al-Makhtum (MSA NIU)", "ref": "p. 238", "quote": "without fight"}, {"work": "Sahih al-Bukhari", "ref": "6725, 4035, 3092 (live)", "quote": "the share of Khaybar and Fadak"}], "grade": "REPORTED", "variants": [{"note": "The surrender event is spine-only; the canonical texts (Fāṭimah/al-ʿAbbās claim narrations) corroborate Fadak's status as the Prophet's property after him, not the manner of its surrender.", "sources": ["researcher note"]}], "render_as": "hidden", "notes": "One-line map beat only; keep out of the 3D scene unless the owner wants it."},
-
-  {"id": "KHY-019", "section": "result", "tag": "HISTORY", "claim": "Jaʿfar b. Abī Ṭālib (RA) and Abū Mūsā al-Ashʿarī (RA) with the Abyssinian-return emigrants arrived as the conquest of Khaybar concluded; the Prophet (PBUH) gave them shares although they had missed the campaign, singling out Jaʿfar's ship companions — the 'two migrations' people.", "sources": [{"work": "Sahih al-Bukhari", "ref": "3136 (live, Abū Mūsā)", "quote": "gave us a share"}, {"work": "Sahih al-Bukhari", "ref": "4233 (live)", "quote": "he did not give to anybody else who did not attend"}, {"work": "Sahih al-Bukhari", "ref": "3876 (live)", "quote": "O you people of the ship! ... two migrations"}, {"work": "Sahih Muslim", "ref": "2502-2503 (live)", "quote": "two migrations"}, {"work": "Jami' at-Tirmidhi", "ref": "1559 (live, Hasan Sahih)", "quote": "He gave us shares along with those that conquered it"}], "grade": "CERTAIN", "variants": [{"note": "Spine's '16 men sent back by Negus via ʿAmr b. Omaiya ad-Dāmarī' (p.238) is sīrah detail — REPORTED. The spine's warm line that he 'could not tell which gladened him more' was NOT verified verbatim; do not render it.", "sources": ["spine p.237-238; live_verification_log"]}], "render_as": "solid", "notes": "Warm closing beat: a return band joining after the conquest, then shares. No unverified quote."},
-
-  {"id": "KHY-020", "section": "aftermath", "tag": "HISTORY", "claim": "Sūrah al-Faṭḥ's promise ('much booty... has hastened for you this') is quoted by the spine at Khaybar's opening, and the Prophet's (PBUH) reported dream of the believers entering Makkah with 'good after Badr' is tied by the narrations to Khaybar and the conquest of Makkah.", "sources": [{"work": "Qur'an 48:20, 48:21 (live en.sahih)", "ref": "verse_anchors", "quote": "Allah has promised you much booty"}, {"work": "Sahih al-Bukhari / Sahih Muslim", "ref": "7035, 3622 / 2272 (live, Abū Mūsā)", "quote": "good after Badr ... victory at Khaibar"}], "grade": "CERTAIN", "variants": [{"note": "The verse-to-battle attribution is exegetical (spine pp.233, 240-241 context); render as bridge only if the owner accepts the framing. Note the spine paraphrases 48:20 as 'abundant spoils'; the verified text reads 'much booty'.", "sources": ["researcher note"]}], "render_as": "approx", "notes": "Bridge card toward Muʾtah/Makkah models; quote the verified anchor text only."},
-
-  {"id": "KHY-021", "section": "aftermath", "tag": "HISTORY", "claim": "After Khaybar the Prophet (PBUH) sent a detachment to Wadi al-Qurā (a man was killed there by an arrow); the Khaybar spoils held no gold or silver — only clothes, equipment and property.", "sources": [{"work": "Sunan Abi Dawud", "ref": "2711, 2710 (live, Sahih Albani — Miʿḍam story)", "quote": "no gold or silver in the spoils"}, {"work": "Sunan an-Nasa'i", "ref": "3827 (live, Sahih Darussalam)", "quote": "at Khaybar they got no gold or silver"}, {"work": "Raheeq al-Makhtum (MSA NIU)", "ref": "pp. 238-239", "quote": "four banners ... eleven Jews"}], "grade": "CERTAIN", "variants": [{"note": "Spine's Wadi al-Qurā details — four banners (Saʿd b. ʿUbāda, al-Ḥubāb, ʿAbbād b. Bishr, Sahl b. Ḥanīf), 11 Jews killed one by one, ~2 days, 4-day stay — are sīrah-only (REPORTED). Abū Dāwūd 2711 also records Miʿḍam b. ʿUmr's cloak taken from the spoils (Hisma story).", "sources": ["spine pp.238-239; live_verification_log"]}], "render_as": "hidden", "notes": "Postscript beat; the no-gold-silver fact is a good honesty note for any spoils rendering. Keep out of the scene unless the owner opts in."}
+    {
+      "id": "KHY-001",
+      "section": "prelude",
+      "tag": "HISTORY",
+      "claim": "After al-Ḥudaybiyyah (6 AH), the Prophet (PBUH) marched north on Khaybar in Muḥarram 7 AH: a fortified Jewish oasis whose leadership had joined the coalition against Madinah and harboured the intrigue behind the Trench and Banū Qurayẓah.",
+      "sources": [
+        {
+          "work": "Raheeq al-Makhtum (MSA NIU)",
+          "ref": "pp. 233-234",
+          "quote": "hotbed of intrigue ... triggered Banu Quraiza treachery"
+        },
+        {
+          "work": "Qur'an 48:20 (live en.sahih)",
+          "ref": "verified 2026-10-26",
+          "quote": "has hastened for you this [victory]"
+        }
+      ],
+      "grade": "CERTAIN",
+      "variants": [],
+      "render_as": "solid",
+      "notes": "Context beat for the opening card. 'Part of tripartite coalition' phrasing kept off-screen; spine wording only."
+    },
+    {
+      "id": "KHY-002",
+      "section": "prelude",
+      "tag": "HISTORY",
+      "claim": "The Muslim force was 1,400 men with 200 horsemen; a horseman drew three shares, a footman one.",
+      "sources": [
+        {
+          "work": "Raheeq al-Makhtum (MSA NIU)",
+          "ref": "pp. 233, 237 (citing Za'd Al-Ma'ad 2/137-138)",
+          "quote": "1400 men ... 200 horsemen"
+        },
+        {
+          "work": "Sahih al-Bukhari",
+          "ref": "4228 (live)",
+          "quote": "the horse gets two shares and the foot-man one share"
+        }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        {
+          "note": "No Khaybar-specific '1,400' hadith exists on sunnah.com (searched); the 1,400-with-Ridwan hadiths (e.g. Bukhari 4154) are al-Ḥudaybiyyah. The figure rests on the spine citing Za'd al-Ma'ad.",
+          "sources": [
+            "live_verification_log 2026-10-26"
+          ]
+        }
+      ],
+      "render_as": "approx",
+      "notes": "Crowd-count source: stage ≈1,400 as approximate; share rule itself is CERTAIN via Bukhari 4228 + Muslim 1762a + Tirmidhi 1554 + Ibn Majah 2854."
+    },
+    {
+      "id": "KHY-003",
+      "section": "prelude",
+      "tag": "HISTORY",
+      "claim": "Khaybar lay about 60-80 miles north of Madinah: a fortified territory of castles and farms on high ground. The oasis sits in volcanic ḥarra country — dark basalt uplands over palm groves.",
+      "sources": [
+        {
+          "work": "Raheeq al-Makhtum (MSA NIU)",
+          "ref": "p. 233",
+          "quote": "60 to 80 miles north of Al-Madina ... castles, farms"
+        }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        {
+          "note": "Distance band and 'volcanic ḥarra' characterization are geography, not hadith; terracing/basalt look is a design stylization keyed to this entry, not a graded fact.",
+          "sources": [
+            "researcher note"
+          ]
+        }
+      ],
+      "render_as": "approx",
+      "notes": "Terrain brief for the heightfield: basalt-dark ground variant, forts on rises, palm-grove props. Fresh geography live-check (madainproject/Saudipedia) still owed before any on-screen distance label."
+    },
+    {
+      "id": "KHY-004",
+      "section": "field",
+      "tag": "HISTORY",
+      "claim": "The spine's fort list — first division: Naʿīm, Aṣ-Ṣaʿb bin Muʿādh, the castle of Az-Zubair, ʿĀbi, an-Nizār (in ash-Shiqq); second division: al-Qamūṣ, al-Waṭīḥ, aṣ-Ṣalālim.",
+      "sources": [
+        {
+          "work": "Raheeq al-Makhtum (MSA NIU)",
+          "ref": "p. 235",
+          "quote": "five castles ... three castles"
+        }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        {
+          "note": "Other sīrah lists circulate with different name-sets and spellings (e.g. Naṭāh, al-Katībah as a district); only the spine's list is graded here. On-screen labels may use only these eight names.",
+          "sources": [
+            "researcher note"
+          ]
+        }
+      ],
+      "render_as": "approx",
+      "notes": "Scene shows a small number of distinct forts; label only graded names. an-Nizār sits in ash-Shiqq per the spine's own gloss."
+    },
+    {
+      "id": "KHY-005",
+      "section": "field",
+      "tag": "HISTORY",
+      "claim": "The order in which the forts fell differs by report; the spine itself flags the deeper conflict on the second division (Ibn Isḥāq: taken by force; al-Wāqidī: by negotiation).",
+      "sources": [
+        {
+          "work": "Raheeq al-Makhtum (MSA NIU)",
+          "ref": "p. 236",
+          "quote": "Al-Waqidi's claim ... contradicted by Ishaq"
+        },
+        {
+          "work": "Sahih Muslim",
+          "ref": "1365g (live)",
+          "quote": "We captured Khaibar by force"
+        }
+      ],
+      "grade": "DISPUTED",
+      "variants": [
+        {
+          "note": "Force-side: Muslim 1365g (Anas: 'We captured Khaibar by force', said thrice) + Ibn Isḥāq per spine. Negotiation-side: al-Wāqidī per spine p.236 (three forts by terms after the 14-day siege).",
+          "sources": [
+            "live_verification_log 2026-10-26"
+          ]
+        }
+      ],
+      "render_as": "approx",
+      "notes": "Direct input to choreography task 3.2: stage the spine's sequence as one staged range, never one confident order; DISPUTED shown via label, not harmonized."
+    },
+    {
+      "id": "KHY-006",
+      "section": "field",
+      "tag": "HISTORY",
+      "claim": "Siege durations per the spine: az-Zubair fort ~3 days (water source cut), ʿĀbi ~3 days, an-Nizār stormed, the second division's al-Katība ~14 days; army returned late Ṣafar/early Rabīʿ al-Awwal.",
+      "sources": [
+        {
+          "work": "Raheeq al-Makhtum (MSA NIU)",
+          "ref": "pp. 236-237, 239",
+          "quote": "a siege of three days ... fourteen days"
+        }
+      ],
+      "grade": "REPORTED",
+      "variants": [],
+      "render_as": "approx",
+      "notes": "Keep specific day-counts off-screen unless the owner approves; phase pacing may compress."
+    },
+    {
+      "id": "KHY-007",
+      "section": "battle",
+      "tag": "HISTORY",
+      "claim": "The army reached Khaybar at night and did not attack until morning; at dawn the cry went up: 'Allahu Akbar! Khaibar is destroyed... evil is the morning for those who have been warned.'",
+      "sources": [
+        {
+          "work": "Sahih al-Bukhari",
+          "ref": "4197, 2945 (live)",
+          "quote": "whenever he reached the enemy at night ... not attack till morning"
+        },
+        {
+          "work": "Sahih al-Bukhari",
+          "ref": "4198, 3647 (live)",
+          "quote": "Allahu-Akbar! Khaibar is destroyed"
+        },
+        {
+          "work": "Sahih al-Bukhari",
+          "ref": "4200 (live); Muslim 1365g (live)",
+          "quote": "Fajr prayer when it was still dark"
+        }
+      ],
+      "grade": "CERTAIN",
+      "variants": [
+        {
+          "note": "Spine also attaches the night-march rajaz of ʿĀmir bin al-Akwaʿ and the du'ā 'O Allah! Lord of the seven heavens' (Ibn Hisham 2/329) to this beat — those grade inside KHY-014 (verses) and stay unrendered (du'ā) respectively.",
+          "sources": [
+            "spine p.234-235"
+          ]
+        }
+      ],
+      "render_as": "solid",
+      "notes": "Phase hinge (march/arrival). The morning line may render as label; quote cap 15 words."
+    },
+    {
+      "id": "KHY-008",
+      "section": "battle",
+      "tag": "HISTORY",
+      "claim": "The forts were taken in sequence: Naʿīm first; an-Naṭāt evacuated into az-Zubair's fort (3-day siege, water cut); ʿĀbi broken open by Abū Dujānah Sammak bin Kharshah al-Anṣārī 'of the red ribbon'; an-Nizār stormed with rams; then the second division (al-Katība, 14 days) and al-Qamūṣ.",
+      "sources": [
+        {
+          "work": "Raheeq al-Makhtum (MSA NIU)",
+          "ref": "pp. 235-236",
+          "quote": "Na'im was the first fort ...rams"
+        },
+        {
+          "work": "Sahih al-Bukhari / Sahih Muslim",
+          "ref": "4196 / 1802a (live)",
+          "quote": "we reached Khaibar and besieged them till severe hunger"
+        }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        {
+          "note": "Per-fort sequence and prop details (rams, red ribbon, water-cut) are spine-only; the besiege-till-hunger core is canonical.",
+          "sources": [
+            "researcher note"
+          ]
+        }
+      ],
+      "render_as": "approx",
+      "notes": "Sequential-siege choreography backbone; per-fort capture states follow the spine's staging as the graded range (see KHY-005)."
+    },
+    {
+      "id": "KHY-009",
+      "section": "battle",
+      "tag": "HISTORY",
+      "claim": "The Prophet (PBUH) said he would give the banner 'tomorrow' to a man who loves Allah and His Messenger and whom Allah and His Messenger love; that night the flag was promised to ʿAlī (RA), and it was placed in his hand.",
+      "sources": [
+        {
+          "work": "Sahih al-Bukhari",
+          "ref": "4210 (live, Sahl b. Sa'd chain)",
+          "quote": "He loves Allah and His Apostle, and he is loved by Allah and His Apostle"
+        },
+        {
+          "work": "Sahih al-Bukhari",
+          "ref": "4209 (live, Salama chain)",
+          "quote": "the flag which was promised that night was for 'Ali"
+        }
+      ],
+      "grade": "CERTAIN",
+      "variants": [],
+      "render_as": "solid",
+      "notes": "The standard-grant beat; on-screen quote within cap: 'He loves Allah and His Messenger, and Allah and His Messenger love him.' (13 words)."
+    },
+    {
+      "id": "KHY-010",
+      "section": "battle",
+      "tag": "HISTORY",
+      "claim": "ʿAlī (RA) was held back by an eye ailment; the Prophet (PBUH) spat in his eyes and he was cured as if he had never had any trouble; he then received the banner and vowed to fight until they became like us (Muslims).",
+      "sources": [
+        {
+          "work": "Sahih al-Bukhari",
+          "ref": "4210 (live)",
+          "quote": "he was suffering from eye-trouble ... spat in his eyes"
+        },
+        {
+          "work": "Sahih al-Bukhari",
+          "ref": "4209 (live)",
+          "quote": "stayed behind with eyes inflamed"
+        },
+        {
+          "work": "Sahih al-Bukhari",
+          "ref": "4210 (live)",
+          "quote": "I will fight with them till they become like us"
+        }
+      ],
+      "grade": "CERTAIN",
+      "variants": [],
+      "render_as": "solid",
+      "notes": "Label beat only; never depict the affliction visually beyond text; ʿAlī is faceless per standing rules."
+    },
+    {
+      "id": "KHY-011",
+      "section": "battle",
+      "tag": "HISTORY",
+      "claim": "Marḥab, a Khaybar champion, met ʿAmr bin al-Akwaʿ in single combat; ʿAmr's sword recoiled on his own knee and he died of the wound. ʿAlī (RA) then fought and killed Marḥab.",
+      "sources": [
+        {
+          "work": "Raheeq al-Makhtum (MSA NIU)",
+          "ref": "p. 235",
+          "quote": "'Amr's sword recoiled ... Ali killed Marhab"
+        },
+        {
+          "work": "Sahih al-Bukhari / Sahih Muslim",
+          "ref": "4196 / 1802a (live)",
+          "quote": "his sword recoiled and struck his own knee"
+        }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        {
+          "note": "Canonical texts verify ʿAmr/ʿĀmir's sword-recoil death but name his opponent only 'a Jew'; the Marḥab pairing and ʿAlī-kills-Marḥab rest on the spine/sīrah (Musnad Ahmad 888 'when I killed Marhab' carries a very weak isnad per Darussalam).",
+          "sources": [
+            "live_verification_log 2026-10-26"
+          ]
+        }
+      ],
+      "render_as": "approx",
+      "notes": "Signature duel beat (task 3.4): stage the two combats visually; no boast dialogue rendered; Marḥab/Yāsir labels flagged REPORTED. See KHY-014 for the certified double-reward line."
+    },
+    {
+      "id": "KHY-012",
+      "section": "battle",
+      "tag": "HISTORY",
+      "claim": "After Marḥab fell, his brother Yāsir challenged; az-Zubair (RA) engaged and killed him.",
+      "sources": [
+        {
+          "work": "Raheeq al-Makhtum (MSA NIU)",
+          "ref": "p. 235",
+          "quote": "Yasir ... Az-Zubair killed him"
+        }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        {
+          "note": "Skeleton draft wrongly credited ʿAlī; corrected from the spine (az-Zubair). Single-source; canonical parallel not found. Nasa'i 3593 (live, Sahih) independently places az-Zubair at Khaybar with a horse (four shares).",
+          "sources": [
+            "correction 2026-10-26"
+          ]
+        }
+      ],
+      "render_as": "hidden",
+      "notes": "Optional second duel beat; stage only if the owner opts in; if staged, label az-Zubair, not ʿAlī."
+    },
+    {
+      "id": "KHY-013",
+      "section": "battle",
+      "tag": "HISTORY",
+      "claim": "Al-Qamūṣ, the chief fortress of the second division, fell after the long al-Katība siege; reports conflict on the manner — Ibn Isḥāq: taken by force; al-Wāqidī: three forts yielded by negotiation.",
+      "sources": [
+        {
+          "work": "Raheeq al-Makhtum (MSA NIU)",
+          "ref": "p. 236",
+          "quote": "Waqidi's claim is contradicted by Ishaq"
+        },
+        {
+          "work": "Sahih Muslim",
+          "ref": "1365g (live)",
+          "quote": "We captured Khaibar by force"
+        },
+        {
+          "work": "Sahih al-Bukhari",
+          "ref": "4211 (live)",
+          "quote": "when the fort was opened, we came across Safiya"
+        }
+      ],
+      "grade": "DISPUTED",
+      "variants": [
+        {
+          "note": "Force: Muslim 1365g + Ibn Isḥāq. Negotiation: al-Wāqidī per spine. Do not harmonize; the scene may stage the siege and the fall, and the label carries the dispute.",
+          "sources": [
+            "live_verification_log 2026-10-26"
+          ]
+        }
+      ],
+      "render_as": "approx",
+      "notes": "Siege-phase climax; Bukhari 4211's 'fort was opened' wording supports breach language without settling the dispute."
+    },
+    {
+      "id": "KHY-014",
+      "section": "battle",
+      "tag": "HISTORY",
+      "claim": "On the Khaybar march ʿĀmir bin al-Akwaʿ chanted rajaz verses ('O Allah! Without You we would not have been guided...'); the Prophet (PBUH) said 'May Allah show mercy to him' and a man said martyrdom had been granted him. The army besieged Khaybar till severe hunger; at the conquest men roasted donkey flesh and the Prophet (PBUH) ordered the pots overturned and the meat thrown away. ʿĀmir died of his sword-recoil wound; when people spoke of a double reward, the Prophet (PBUH) raised two fingers: whoever said so was mistaken — he has a double reward.",
+      "sources": [
+        {
+          "work": "Sahih al-Bukhari",
+          "ref": "4196 (live)",
+          "quote": "Allah! Without You we would not have been guided"
+        },
+        {
+          "work": "Sahih Muslim",
+          "ref": "1802a (live)",
+          "quote": "May Allah bestow His Mercy on him"
+        },
+        {
+          "work": "Sahih al-Bukhari / Sahih Muslim",
+          "ref": "6891, 6148 / 1802b (live)",
+          "quote": "he has a double reward"
+        },
+        {
+          "work": "Sunan an-Nasa'i",
+          "ref": "3150 (live, Sahih Darussalam)",
+          "quote": "raised two fingers"
+        },
+        {
+          "work": "Sunan Abi Dawud",
+          "ref": "2538 (live, Sahih Albani)",
+          "quote": "for 'Amir there is a double reward"
+        }
+      ],
+      "grade": "CERTAIN",
+      "variants": [
+        {
+          "note": "Replaces the skeleton's shepherd-story draft, which is absent from the owned spine chapter and was not verified anywhere — dropped, slot re-keyed to this fully verified march narration.",
+          "sources": [
+            "grading_note 2026-10-26"
+          ]
+        }
+      ],
+      "render_as": "solid",
+      "notes": "March-beat choreography (rajaz cadence + hunger siege + pot-overturn) and the two-finger double-reward label; verse wording on screen only within quote cap."
+    },
+    {
+      "id": "KHY-015",
+      "section": "result",
+      "tag": "HISTORY",
+      "claim": "The Khaybar people were allowed to remain and farm, yielding half the produce to the Muslims — the first fayʾ. Land split into two halves, 18 portions each side; the second half held a fifth (khums) for the Prophet (PBUH).",
+      "sources": [
+        {
+          "work": "Sahih al-Bukhari",
+          "ref": "2328 (live, Ibn ʿUmar)",
+          "quote": "half the products of fruits or vegetation"
+        },
+        {
+          "work": "Sahih Muslim",
+          "ref": "1551d (live)",
+          "quote": "I will allow you to continue here, so long as we would desire"
+        },
+        {
+          "work": "Sunan Abi Dawud",
+          "ref": "3010 (live, Hasan Sahih)",
+          "quote": "divided Khaibar into two halves, 18 portions"
+        },
+        {
+          "work": "Sahih al-Bukhari / others",
+          "ref": "4248, 2720, 2331, 2285-2286 (live)",
+          "quote": "they would be allowed to stay on condition"
+        },
+        {
+          "work": "Jami' at-Tirmidhi",
+          "ref": "1383 (live, Sahih Darussalam); Sunan Abi Dawud 3408 (live, Sahih)",
+          "quote": null
+        }
+      ],
+      "grade": "CERTAIN",
+      "variants": [
+        {
+          "note": "The 36-shares arithmetic with 18 to the Ḥudaybiyyah-pledge witnesses is spine-only (p.237, citing Za'd Al-Ma'ad) — REPORTED sub-detail. Spine's 'Muhammad has come' morning cry verified separately (KHY-007).",
+          "sources": [
+            "spine p.237"
+          ]
+        }
+      ],
+      "render_as": "solid",
+      "notes": "Reckoning-phase backbone. Also canonical: ʿUmar's wives received 100 wasq each — 80 dates, 20 barley (Bukhari 2328, live); Ibn ʿUmar 'We did not eat our fill except after we had conquered Khaibar' (Bukhari 4243, live); ʿĀ'ishah 'Now we will eat our fill of dates!' (Bukhari 4242, live)."
+    },
+    {
+      "id": "KHY-016",
+      "section": "result",
+      "tag": "HISTORY",
+      "claim": "Ṣafiyyah bint Ḥuyayy (RA) was among the captives taken when the fort was opened; she was brought to the Prophet (PBUH), and he freed her and made her manumission her dowry, marrying her; her wedding feast was hays at Sidd aṣ-Ṣaḥbāʾ.",
+      "sources": [
+        {
+          "work": "Sahih al-Bukhari",
+          "ref": "4200 (live, Anas)",
+          "quote": "her manumission was her mahr"
+        },
+        {
+          "work": "Sahih al-Bukhari",
+          "ref": "4211 (live, Anas)",
+          "quote": "her husband was killed while she was a bride"
+        },
+        {
+          "work": "Sahih al-Bukhari",
+          "ref": "4195, 2981, 5455 (live, Suwaid b. an-Nuʿmān)",
+          "quote": "the only food we had was sawiq"
+        }
+      ],
+      "grade": "CERTAIN",
+      "variants": [
+        {
+          "note": "Bukhari 4200 also records Dihyah Kalbi was given her, then the Prophet (PBUH) took her in his share — that detail grades with this entry. The aṣ-Ṣaḥbāʾ sawiq stop (Asr prayer, rinsed mouths) is its own verified beat at the same site.",
+          "sources": [
+            "live_verification_log 2026-10-26"
+          ]
+        }
+      ],
+      "render_as": "solid",
+      "notes": "Label beat only; no depiction issues arise since no face is shown anywhere."
+    },
+    {
+      "id": "KHY-017",
+      "section": "result",
+      "tag": "HISTORY",
+      "claim": "A Jewish woman roasted a sheep and poisoned it; the Prophet (PBUH) took a mouthful and stopped — the poison was in the sheep. She was asked 'shall we kill her?' and he said 'No.' When he asked her what had prompted her she said: if you were a liar the poison would not harm you, and if you are a Prophet it would not harm you either.",
+      "sources": [
+        {
+          "work": "Sahih al-Bukhari",
+          "ref": "2617 (live, Anas)",
+          "quote": "Shall we kill her? He said, No"
+        },
+        {
+          "work": "Sahih al-Bukhari",
+          "ref": "3169, 4249, 5777 (live, Abū Hurayrah)",
+          "quote": "roasted poisoned sheep was presented"
+        },
+        {
+          "work": "Sahih Muslim",
+          "ref": "2190a (live, Anas)",
+          "quote": "I had determined to kill you"
+        },
+        {
+          "work": "Sunan Abi Dawud",
+          "ref": "4508 (live, Sahih Albani)",
+          "quote": "Allah will never give you the power to do it"
+        }
+      ],
+      "grade": "CERTAIN",
+      "variants": [
+        {
+          "note": "Name Zaynab bint al-Ḥārith: spine p.238 + sīrah only (REPORTED). Bishr b. al-Barāʾ's death and the woman's execution: spine says she was killed when Bishr died, but the canonical texts record 'No' to killing her; the execution/foreleg/'companions died' details live in weak chains (Abu Dawud 4509/4510 daʿīf; Mishkat 5931). DISPUTED — show both or hide; never harmonize. Abu Dawud 4509's comment calling her Marḥab's sister is also daʿīf.",
+          "sources": [
+            "live_verification_log 2026-10-26"
+          ]
+        }
+      ],
+      "render_as": "solid",
+      "notes": "Sober-history beat for the reckoning; parental-guidance framing like BADR-056. The core event may render; the fate and the name must not render without the owner's approval of the DISPUTED handling."
+    },
+    {
+      "id": "KHY-018",
+      "section": "result",
+      "tag": "HISTORY",
+      "claim": "Fadak came to terms without fighting and became exclusively the Prophet's (PBUH).",
+      "sources": [
+        {
+          "work": "Raheeq al-Makhtum (MSA NIU)",
+          "ref": "p. 238",
+          "quote": "without fight"
+        },
+        {
+          "work": "Sahih al-Bukhari",
+          "ref": "6725, 4035, 3092 (live)",
+          "quote": "the share of Khaybar and Fadak"
+        }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        {
+          "note": "The surrender event is spine-only; the canonical texts (Fāṭimah/al-ʿAbbās claim narrations) corroborate Fadak's status as the Prophet's property after him, not the manner of its surrender.",
+          "sources": [
+            "researcher note"
+          ]
+        }
+      ],
+      "render_as": "hidden",
+      "notes": "One-line map beat only; keep out of the 3D scene unless the owner wants it."
+    },
+    {
+      "id": "KHY-019",
+      "section": "result",
+      "tag": "HISTORY",
+      "claim": "Jaʿfar b. Abī Ṭālib (RA) and Abū Mūsā al-Ashʿarī (RA) with the Abyssinian-return emigrants arrived as the conquest of Khaybar concluded; the Prophet (PBUH) gave them shares although they had missed the campaign, singling out Jaʿfar's ship companions — the 'two migrations' people.",
+      "sources": [
+        {
+          "work": "Sahih al-Bukhari",
+          "ref": "3136 (live, Abū Mūsā)",
+          "quote": "gave us a share"
+        },
+        {
+          "work": "Sahih al-Bukhari",
+          "ref": "4233 (live)",
+          "quote": "he did not give to anybody else who did not attend"
+        },
+        {
+          "work": "Sahih al-Bukhari",
+          "ref": "3876 (live)",
+          "quote": "O you people of the ship! ... two migrations"
+        },
+        {
+          "work": "Sahih Muslim",
+          "ref": "2502-2503 (live)",
+          "quote": "two migrations"
+        },
+        {
+          "work": "Jami' at-Tirmidhi",
+          "ref": "1559 (live, Hasan Sahih)",
+          "quote": "He gave us shares along with those that conquered it"
+        }
+      ],
+      "grade": "CERTAIN",
+      "variants": [
+        {
+          "note": "Spine's '16 men sent back by Negus via ʿAmr b. Omaiya ad-Dāmarī' (p.238) is sīrah detail — REPORTED. The spine's warm line that he 'could not tell which gladened him more' was NOT verified verbatim; do not render it.",
+          "sources": [
+            "spine p.237-238; live_verification_log"
+          ]
+        }
+      ],
+      "render_as": "solid",
+      "notes": "Warm closing beat: a return band joining after the conquest, then shares. No unverified quote."
+    },
+    {
+      "id": "KHY-020",
+      "section": "aftermath",
+      "tag": "HISTORY",
+      "claim": "Sūrah al-Faṭḥ's promise ('much booty... has hastened for you this') is quoted by the spine at Khaybar's opening, and the Prophet's (PBUH) reported dream of the believers entering Makkah with 'good after Badr' is tied by the narrations to Khaybar and the conquest of Makkah.",
+      "sources": [
+        {
+          "work": "Qur'an 48:20, 48:21 (live en.sahih)",
+          "ref": "verse_anchors",
+          "quote": "Allah has promised you much booty"
+        },
+        {
+          "work": "Sahih al-Bukhari / Sahih Muslim",
+          "ref": "7035, 3622 / 2272 (live, Abū Mūsā)",
+          "quote": "good after Badr ... victory at Khaibar"
+        }
+      ],
+      "grade": "CERTAIN",
+      "variants": [
+        {
+          "note": "The verse-to-battle attribution is exegetical (spine pp.233, 240-241 context); render as bridge only if the owner accepts the framing. Note the spine paraphrases 48:20 as 'abundant spoils'; the verified text reads 'much booty'.",
+          "sources": [
+            "researcher note"
+          ]
+        }
+      ],
+      "render_as": "approx",
+      "notes": "Bridge card toward Muʾtah/Makkah models; quote the verified anchor text only."
+    },
+    {
+      "id": "KHY-021",
+      "section": "aftermath",
+      "tag": "HISTORY",
+      "claim": "After Khaybar the Prophet (PBUH) sent a detachment to Wadi al-Qurā (a man was killed there by an arrow); the Khaybar spoils held no gold or silver — only clothes, equipment and property.",
+      "sources": [
+        {
+          "work": "Sunan Abi Dawud",
+          "ref": "2711, 2710 (live, Sahih Albani — Miʿḍam story)",
+          "quote": "no gold or silver in the spoils"
+        },
+        {
+          "work": "Sunan an-Nasa'i",
+          "ref": "3827 (live, Sahih Darussalam)",
+          "quote": "at Khaybar they got no gold or silver"
+        },
+        {
+          "work": "Raheeq al-Makhtum (MSA NIU)",
+          "ref": "pp. 238-239",
+          "quote": "four banners ... eleven Jews"
+        }
+      ],
+      "grade": "CERTAIN",
+      "variants": [
+        {
+          "note": "Spine's Wadi al-Qurā details — four banners (Saʿd b. ʿUbāda, al-Ḥubāb, ʿAbbād b. Bishr, Sahl b. Ḥanīf), 11 Jews killed one by one, ~2 days, 4-day stay — are sīrah-only (REPORTED). Abū Dāwūd 2711 also records Miʿḍam b. ʿUmr's cloak taken from the spoils (Hisma story).",
+          "sources": [
+            "spine pp.238-239; live_verification_log"
+          ]
+        }
+      ],
+      "render_as": "hidden",
+      "notes": "Postscript beat; the no-gold-silver fact is a good honesty note for any spoils rendering. Keep out of the scene unless the owner opts in."
+    },
+    {
+      "id": "KHY-022",
+      "section": "qamus",
+      "tag": "HISTORY",
+      "claim": "ʿAlī (RA) is reported to have torn the gate leaf of al-Qamūṣ from its hinges and fought behind it, using it as a shield, after the fort was taken; reports differ on the manner of the fall of al-Qamūṣ itself (KHY-013). The gate account is from the wider sirah (Ibn Isḥāq/Ibn Hishām), not the spine's page range, so it is graded REPORTED.",
+      "sources": [
+        {
+          "work": "Raheeq al-Makhtum (MSA NIU)",
+          "ref": "p. 236",
+          "quote": "Al-Qamus fort was conquered by force (context of the assault)"
+        },
+        {
+          "work": "Ibn Hisham, as-Sirah an-Nabawiyya (Khaybar account)",
+          "ref": "online reproduction, not an owned copy",
+          "quote": "ʿAli tore off the gate of Khaybar and used it as a shield"
+        }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        "some reports place the gate at the ditch/fort gate differently; the strength needed is read as divine aid, not bodily strength (Abu Rafi' account)"
+      ],
+      "render_as": "approx",
+      "notes": "Scene language: the faceless champion figure (the approved Marhab-duel language) carries the detached gate leaf as a shield; ʿAli is named by label only, never by a face. If the owner rejects the beat, remove the carry and keep the gate opening on capture."
+    }
   ],
   "live_verification_log": {
     "quran_endpoint": "api.alquran.cloud/v1/ayah/{c}:{v}/en.sahih — verified 2026-10-26: 48:15, 48:20, 48:21",

@@ -438,6 +438,27 @@
     return rec;
   }
   COMPOUNDS.forEach(compound);
+  var qamusRec = compoundList.filter(function (c) { return c.def.id === 'qamus'; })[0];
+
+  /* the carried gate (KHY-022, reported): a leaf torn from al-Qamūṣ and held
+     as a shield. The champion language stays faceless; the label names ʿAlī. */
+  var gateCarry = new THREE.Group();
+  gateCarry.userData.dynamicRoot = true;
+  gateCarry.visible = false;
+  (function buildGateCarry() {
+    var woodL = new THREE.MeshLambertMaterial({ color: 0x5d5142 });
+    var woodD = new THREE.MeshLambertMaterial({ color: 0x463a2c });
+    var ironL = new THREE.MeshLambertMaterial({ color: 0x4b4640 });
+    var panel = new THREE.Mesh(new THREE.BoxGeometry(3.7, 3.3, 0.22), woodL);
+    panel.position.y = 1.65; panel.castShadow = true; panel.receiveShadow = true; gateCarry.add(panel);
+    [0.9, 2.4].forEach(function (by) {
+      var band = new THREE.Mesh(new THREE.BoxGeometry(3.74, 0.22, 0.26), ironL);
+      band.position.y = by; band.castShadow = true; gateCarry.add(band);
+    });
+    var stile = new THREE.Mesh(new THREE.BoxGeometry(0.3, 3.3, 0.3), woodD);
+    stile.position.set(-1.95, 1.65, 0); stile.castShadow = true; gateCarry.add(stile);
+    scene.add(gateCarry);
+  })();
 
   /* ruined satellites and the dark massifs behind the chain */
   props.fort(-70, 116, { w: 6, h: 6.2, seed: 111, ruin: 0.55, tone: { stone: 0x736853, dark: 0x554b3b, trim: 0x887a61 } });
@@ -468,40 +489,11 @@
   mLeft.plan = PLAN_L; mCentre.plan = PLAN_C; mRight.plan = PLAN_R;
 
   /* ------------------------------ the horse, about two hundred (KHY-002) */
-  function cavalrySquadron(n, cols, dx, dz) {
-    var g = new THREE.Group();
-    var k = 0;
-    for (var r = 0; r < Math.ceil(n / cols); r++) {
-      for (var c = 0; c < cols && k < n; c++, k++) {
-        var jr = (Math.abs(Math.sin(k * 5.3) * 911) % 1 - 0.5) * 0.2;
-        var hx = (c - (cols - 1) / 2) * dx + (Math.abs(Math.sin(k * 5.7)) % 1 - 0.5) * 0.5;
-        var hz = r * dz + (c % 2) * 0.55 + (Math.abs(Math.sin(k * 3.1)) % 1 - 0.5) * 0.5;
-        var hs = props.horse(0, 0, 0, false);
-        scene.remove(hs);
-        hs.position.set(hx, 0, hz);
-        hs.rotation.y = jr;
-        g.add(hs);
-        var rider = cast.makeFighter({
-          x: 0, y: 0, z: 0, ry: 0,
-          robe: 0xd2c9b4, robeDark: 0x8f8168,
-          weapon: 'spear', shield: true, scale: 0.9
-        });
-        scene.remove(rider.group);
-        rider.group.remove(rider.stump); rider.group.remove(rider.stepLeg);
-        rider.group.position.set(hx - 0.1, 1.5, hz);
-        rider.group.rotation.y = jr;
-        g.add(rider.group);
-      }
-    }
-    g.traverse(function (o) { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-    merge.mergeMeshList(merge.collectMergeable(g), g, true);
-    g.userData.dynamicRoot = true;
-    scene.add(g);
-    return { group: g, label: 'the horse · about 200', entry: 'KHY-002', k: 'horse', labelY: 4.2, home: [96, -44], side: 0 };
-  }
-  var cav = cavalrySquadron(12, 4, 2.0, 3.0);
+  var cav = ENGINE.cavalry.build(props, cast, {
+    n: 12, cols: 4, dx: 2.0, dz: 3.0, dark: false, scene: scene
+  });
   cav.group.position.set(96, heightAt(96, -44), -44);
-  cav.group.rotation.y = -Math.PI / 2;
+  cav.label = 'the horse · about 200'; cav.entry = 'KHY-002'; cav.k = 'horse'; cav.labelY = 4.2; cav.home = [96, -44]; cav.side = 0;
   var CAV_PLAN = [[96, -44], [88, -20], [80, 0], [80, 0], [80, 0], [96, -44]];
 
   /* ------------------------------ the ram at an-Nizār (KHY-008).
@@ -827,6 +819,7 @@
     { key: 'duel', label: 'ʿAlī (RA) meets Marḥab · reported', e: 'KHY-011', x: 71, y: 4.6, z: 34, ph: [4], tRange: [0.44, 0.62], priority: 4 },
     { key: 'marhabFalls', label: 'Marḥab falls · reported', e: 'KHY-011', x: 73, y: 4.0, z: 33, ph: [4], tRange: [0.58, 0.72], priority: 4 },
     { key: 'qamusFall', label: 'al-Qamūṣ falls · force or terms, reports differ', e: 'KHY-013', x: 94, y: 15, z: 56, ph: [4], tRange: [0.72, 0.90], priority: 4 },
+    { key: 'gateCarry', label: 'ʿAlī (RA) carries the gate · reported', e: 'KHY-022', x: 84, y: 12.5, z: 46, ph: [4], tRange: [0.86, 0.98], priority: 5 },
     { key: 'reward', label: 'ʿĀmir (RA) · a double reward', e: 'KHY-014', x: 72, y: 5.4, z: 40, ph: [4], tRange: [0.82, 0.96], priority: 4 },
     { key: 'remain', label: 'the people remain · half the produce', e: 'KHY-015', x: 58, y: 4.5, z: -79, ph: [5], tRange: [0.14, 0.30], priority: 4 },
     { key: 'pots', label: 'the pots are overturned', e: 'KHY-014', x: 18, y: 3.2, z: -72, ph: [5], tRange: [0.04, 0.18], priority: 4 },
@@ -882,6 +875,7 @@
       duel: 'ʿAlī (RA) meets Marḥab · reported',
       marhabFalls: 'Marḥab falls · reported',
       qamusFall: 'al-Qamūṣ falls · force or terms, reports differ',
+      gateCarry: 'ʿAlī (RA) carries the gate · reported',
       reward: 'ʿĀmir (RA) · a double reward',
       remain: 'the people remain · half the produce',
       pots: 'the pots are overturned',
@@ -924,6 +918,7 @@
       duel: 'علی رضی اللہ عنہ مرحب سے ملے · روایت میں ہے',
       marhabFalls: 'مرحب گرا · روایت میں ہے',
       qamusFall: 'القموص گرا · زور یا صلح، روایتیں مختلف ہیں',
+      gateCarry: 'علی رضی اللہ عنہ نے دروازہ اٹھایا · روایت میں ہے',
       reward: 'عامر رضی اللہ عنہ · دہرا اجر',
       remain: 'لوگ رہے · آدھی پیداوار',
       pots: 'ہانڈیاں الٹ دی گئیں',
@@ -1156,9 +1151,9 @@
     var cm = i === 0 ? 0 : easeIO(clamp01((t - 0.12) / 0.66));
     var cpx = cStart[0] + (cEnd[0] - cStart[0]) * cm;
     var cpz = cStart[1] + (cEnd[1] - cStart[1]) * cm;
-    var gal = (i === 1 || i === 2 || i === 5) ? Math.abs(Math.sin(t * 30)) * 0.06 : 0;
-    cav.group.position.set(cpx, heightAt(cpx, cpz) + gal, cpz);
-    cav.group.rotation.y = i === 5 ? Math.PI / 2 : -Math.PI / 2;
+    var cSpd = (cm > 0.001 && cm < 0.999) ? 0.85 : 0;
+    ENGINE.cavalry.update(cav, cpx, cpz, i === 5 ? Math.PI / 2 : -Math.PI / 2, cSpd,
+      clock.frac * TOTAL * 7.0, heightAt, clock.dt);
 
     /* the ram at an-Nizār */
     ram.group.visible = i > 2 || (i === 2 && t > 0.22);
@@ -1173,6 +1168,39 @@
 
     applyCaptures(i, t);
     applyDuel(t);
+
+    /* KHY-022 (reported): after the gates swing, a leaf tears free and is
+       carried as a shield — the champion walks it down from al-Qamūṣ */
+    var carryT = i === 4 && t > 0.86 ? t : (i > 4 ? 2 : -1);
+    if (carryT >= 0 && qamusRec) {
+      qamusRec.gateR.visible = false;
+      gateCarry.visible = true;
+      qamusRec.gateR.updateMatrixWorld(true);
+      var gv = new THREE.Vector3().setFromMatrixPosition(qamusRec.gateR.children[0].matrixWorld);
+      if (i === 4) {
+        var lift = easeIO(clamp01((carryT - 0.86) / 0.10));
+        var walkU = easeIO(clamp01((carryT - 0.88) / 0.12));
+        var mix = easeIO(clamp01((carryT - 0.94) / 0.06));
+        var ax2 = 71 + (76.5 - 71) * walkU, az2 = 32.2 + (38.0 - 32.2) * walkU;
+        var alRy = Math.atan2(94 - ax2, 66 - az2);
+        poseDuel(ali, ax2, az2, alRy, walkU > 0.01 && walkU < 0.99 ? Math.sin(carryT * 30) : 0, 0, -0.55, -2.35);
+        var hx2 = ax2 + Math.sin(alRy) * 1.45, hz2 = az2 + Math.cos(alRy) * 1.45;
+        var hy2 = heightAt(hx2, hz2) + 1.55;
+        gateCarry.position.set(
+          gv.x + (hx2 - gv.x) * mix,
+          gv.y + 0.4 * lift + (hy2 - gv.y) * mix,
+          gv.z + (hz2 - gv.z) * mix);
+        gateCarry.rotation.set(0.08, alRy, 0.12 * (1 - mix));
+      } else {
+        var px3 = 78.6, pz3 = 40.4;
+        poseDuel(ali, 76.5, 38.0, Math.atan2(94 - 76.5, 66 - 38.0), 0, 0, -0.55, -2.35);
+        gateCarry.position.set(px3, heightAt(px3, pz3) + 1.42, pz3);
+        gateCarry.rotation.set(0.1, 0.9, 0.6);
+      }
+    } else {
+      gateCarry.visible = false;
+      if (qamusRec) qamusRec.gateR.visible = true;
+    }
 
     /* the reckoning beats */
     if (i === 5) {

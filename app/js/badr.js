@@ -30,7 +30,7 @@
   });
   /* the lamp at the ʻarish and a glow at the wells */
   var brassLight = new THREE.PointLight(0xffb54d, 0.5, 14, 2);
-  brassLight.position.set(-7.5, 2.6, 20.5);
+  brassLight.position.set(-7.5, heightAt(-7.5, 23.5) + 2.6, 23.5);
   scene.add(brassLight);
   var wellLight = new THREE.PointLight(0xffb54d, 0.3, 11, 2);
   wellLight.position.set(-5.8, 1.8, 2.6);
@@ -51,6 +51,9 @@
     /* framing mounds at the near corners */
     h += 3.2 * Math.exp(-Math.pow((x + 28) / 16, 2) - Math.pow((z - 36) / 12, 2));
     h += 3.0 * Math.exp(-Math.pow((x - 28) / 16, 2) - Math.pow((z - 34) / 12, 2));
+    /* the ʿarish knoll: a low rise behind the line, the watch the station gave
+       (BADR-020A, reported) — kept clear of the crowd's footprint */
+    h += 2.0 * Math.exp(-Math.pow((x + 7.5) / 3.4, 2) - Math.pow((z - 23.5) / 2.6, 2));
     /* the valley walls lift toward the horizon */
     var r = Math.hypot(x, z + 4);
     h += Math.max(0, r - 125) * 0.05 * (0.6 + 0.4 * fbm(x * 0.011, z * 0.011, 2));
@@ -112,7 +115,7 @@
   var lamp = new THREE.Mesh(new THREE.SphereGeometry(0.15, 10, 8), new THREE.MeshLambertMaterial({ color: 0xffc766, emissive: 0xffa93c, emissiveIntensity: 0.9 }));
   lamp.position.set(0.5, 2.0, 1.15);
   arish.add(lamp);
-  arish.position.set(-7.5, 0, 20.5);
+  arish.position.set(-7.5, heightAt(-7.5, 23.5), 23.5);
   scene.add(arish);
 
   var aftermathGroup = new THREE.Group();
@@ -156,16 +159,17 @@
     bodyBundle(kx, kz, Math.random() * Math.PI, aftermathGroup);
   }
 
-  /* fourteen graves on the near bank (BADR-047) */
+  /* fourteen graves on the near bank (BADR-047), east of the ʿarish knoll */
   var graveM = new THREE.MeshLambertMaterial({ color: 0x6b6254 });
   var moundM = new THREE.MeshLambertMaterial({ color: 0xb09a78 });
   for (var gm = 0; gm < 14; gm++) {
-    var gx = -6.5 + gm;
+    var gx = 1.0 + gm;
+    var gmy = heightAt(gx, 22);
     var mound = new THREE.Mesh(new THREE.SphereGeometry(0.52, 6, 4, 0, Math.PI * 2, 0, Math.PI / 2), moundM);
-    mound.scale.set(1, 0.22, 0.72); mound.position.set(gx, 0.02, 22);
+    mound.scale.set(1, 0.22, 0.72); mound.position.set(gx, gmy + 0.02, 22);
     mound.receiveShadow = true; aftermathGroup.add(mound);
     var stone = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.55, 0.18), graveM);
-    stone.position.set(gx, 0.28, 22.55); stone.rotation.y = (Math.random() - 0.5) * 0.18;
+    stone.position.set(gx, gmy + 0.28, 22.55); stone.rotation.y = (Math.random() - 0.5) * 0.18;
     stone.castShadow = true; stone.receiveShadow = true; aftermathGroup.add(stone);
   }
 
@@ -383,7 +387,7 @@
   chestBox.position.set(26.5, 0.25, 11.5); chestBox.castShadow = true; chestBox.receiveShadow = true; aftermathGroup.add(chestBox);
   props.camel(23.5, 13.2, 0.6, aftermathGroup); props.camel(26.5, 12.4, -0.4, aftermathGroup);
 
-  var martyrsMark = new THREE.Group(); martyrsMark.position.set(0, 0, 18);
+  var martyrsMark = new THREE.Group(); martyrsMark.position.set(8, 0, 20);
   var killedMark = new THREE.Group(); killedMark.position.set(-18, 0, -16);
   var captivesMark = new THREE.Group(); captivesMark.position.set(-18, 0, 22);
   var spoilsMark = new THREE.Group(); spoilsMark.position.set(24, 0, 12);
@@ -510,6 +514,17 @@
     ikrimah.group.position.y = ikrimah.baseY;
   }
 
+  /* the guard squad of Helpers around the ʿarish (BADR-020): faceless,
+     spears out, ringed facing the field — the station is held, not empty.
+     They never move, so the static merge folds them into the world batch. */
+  for (var agr = 0; agr < 6; agr++) {
+    var aga = (agr / 6) * Math.PI * 2 + 0.35;
+    var agx = -7.5 + Math.cos(aga) * 3.5, agz = 23.5 + Math.sin(aga) * 3.1;
+    makeFighter({
+      x: agx, y: heightAt(agx, agz), z: agz, ry: Math.PI / 2 - aga,
+      robe: 0xd3cab5, robeDark: 0x8f8168, weapon: 'spear', shield: true, scale: 1.0
+    });
+  }
   /* ------------------------------ the duel figures: the same faceless
      maquette fighters as the Abu Jahl vignette (the owner's reference — no
      async assets, nothing to fail). Each champion walks out with his
@@ -612,7 +627,7 @@
     { w: [20, 0.6, 17], t: 'al-ʻUdwat ad-Dunya · the near bank', e: 'BADR-019', k: 'near', cls: 'is-land-name is-far' },
     { w: [-24, 0.4, -32], t: 'al-Quswa · the far bank', e: 'BADR-019', k: 'far', cls: 'is-land-name is-far' },
     { w: [9.2, 2.6, 3.8], t: 'wells of Badr', e: 'BADR-019', k: 'wells', cls: 'is-tap' },
-    { w: [-7.5, 2.6, 21.1], t: 'the ʻarish · the Prophet’s station (PBUH)', e: 'BADR-020', k: 'arish', cls: 'is-tap' },
+    { w: [-7.5, heightAt(-7.5, 23.5) + 3.6, 23.5], t: 'the ʻarish · the Prophet’s station (PBUH)', e: 'BADR-020', k: 'arish', cls: 'is-tap' },
     { w: [36, 2.6, 8], t: 'al-Qalib · the 24 leaders thrown into the well', e: 'BADR-049', k: 'well24', cls: 'is-tap is-event', ph: [6] },
     { w: [0, 8.4, 1], t: 'the angels · 8:9', e: 'BADR-031', k: 'angels', cls: 'is-land-name is-event', ph: [3, 4], tRange: [0.12, 0.9] }
   ];
@@ -795,6 +810,16 @@
   var UNITS = champs.concat(mBands, qBands);
   var curPhaseIdx = 0;
   var curPhaseT = 0;
+  /* the pursuit (BADR-041): ʻUmayyah's flight along the rout, Bilāl's cut */
+  var U_PATH = [[8.5, 5.0], [2.0, -2.0], [-7.0, -9.0], [-15.0, -13.5]];
+  var BILAL_PATH = [[0, 8.0], [-3.2, 0.5], [-8.6, -6.4], [-13.8, -12.0]];
+  function pathAtB(pts, u) {
+    var n = pts.length - 1;
+    var f = clamp01(u) * n;
+    var i = Math.min(n - 1, Math.floor(f));
+    var k = f - i;
+    return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * k, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * k];
+  }
   function applyFrac(frac) {
     var info = director.phaseInfo(frac);
     var i = info.i, t = info.t;
@@ -845,22 +870,23 @@
     ANSAR_MARKS.forEach(function (m) { m.position.z = ansarZ; });
 
     /* the Bilāl (RA) / ʻUmayyah reckoning belongs to the rout (BADR-041):
-       ʻUmayyah tries to slip away with the fleeing army, Bilāl's standard
-       pursues along the rout path and the crowd reaches him — his standard
-       falls; Bilāl's stands over it */
+       ʻUmayyah slips away north-west along the rout with the fleeing army,
+       Bilāl's standard cuts the corner on the pursuit, and the crowd reaches
+       him — his standard falls; Bilāl's stands over it */
     if (i >= 5) {
       bilalMark.visible = true;
       umayyahMark.visible = true;
-      var chase = i > 5 ? 1 : clamp01((t - 0.05) / 0.40);
-      var fall = i > 5 ? 1 : easeIO(clamp01((t - 0.50) / 0.12));
-      var ux = 8.5 + (-4.0 - 8.5) * easeIO(clamp01(chase * 1.05));
-      var uz = 5.0 + (-8.0 - 5.0) * easeIO(clamp01(chase * 1.05));
-      umayyahMark.position.set(ux, 0.18 * fall, uz);
+      var chase = i > 5 ? 1 : clamp01((t - 0.05) / 0.46);
+      var cu = easeIO(chase);
+      var up = pathAtB(U_PATH, cu);
+      var fall = i > 5 ? 1 : easeIO(clamp01((t - 0.52) / 0.12));
+      umayyahMark.position.set(up[0], 0.18 * fall, up[1]);
+      umayyahMark.rotation.y = -0.85 * cu;
       umayyahMark.rotation.z = 1.25 * fall;
       if (umayyahEntry) umayyahEntry.labelY = 2.4 - 1.7 * fall;
-      var bx = 0 + (-5.4 - 0) * easeIO(chase);
-      var bz = 8.0 + (-6.2 - 8.0) * easeIO(chase);
-      bilalMark.position.set(bx, 0, bz);
+      var bp2 = pathAtB(BILAL_PATH, Math.min(1, cu * 1.05));
+      bilalMark.position.set(bp2[0], 0, bp2[1]);
+      bilalMark.rotation.y = 1.0 * cu;
     } else {
       bilalMark.visible = false;
       umayyahMark.visible = false;
@@ -885,6 +911,7 @@
 
     /* the sand: from ʻUtbah-side cast of the Prophet (PBUH) toward the Quraysh */
     var dustAmt = (i === 4) ? Math.sin(clamp01(t) * Math.PI) : (i === 5 && t < 0.35 ? (1 - t / 0.35) * 0.5 : 0);
+    if (i === 5 && t > 0.05 && t < 0.6) dustAmt = Math.max(dustAmt, 0.22 + 0.16 * Math.sin(t * 9));
     particles.dust.update(dustAmt);
 
     /* the angels: gold motes over the Muslim line through the clash */
