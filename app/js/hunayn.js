@@ -424,7 +424,7 @@
   mCentre.k = 'army'; mCentre.labelY = 6.8;
   var mMass = ENGINE.crowd.build({
     side: 0, count: 12000, cols: 46, dxS: 1.55, dzS: 1.5, z0: -128, h: 1.9,
-    blocks: mBands, scene: scene, divFiles: 23, divPitch: 40, figLite: true
+    blocks: mBands, scene: scene, divFiles: 23, divPitch: 40, figLite: true, flipFront: true
   });
 
   var eLeft = cast.band(1, -22, 40, null, null);
@@ -434,7 +434,7 @@
   eCentre.k = 'enemy'; eCentre.labelY = 7.6;
   var eMass = ENGINE.crowd.build({
     side: 1, count: 5000, cols: 36, dxS: 1.6, dzS: 1.5, z0: 40, h: 2.15,
-    blocks: eBands, scene: scene, divFiles: 18, divPitch: 30, figLite: true
+    blocks: eBands, scene: scene, divFiles: 18, divPitch: 30, figLite: true, flipFront: true
   });
 
   /* the rally: about a hundred answer the call first (HUN-016, reported) */
@@ -443,7 +443,7 @@
   rallyBand.group.userData.dynamicRoot = true;
   var rMass = ENGINE.crowd.build({
     side: 0, count: 100, cols: 9, dxS: 1.3, dzS: 1.5, z0: -24, h: 1.9,
-    blocks: [rallyBand], scene: scene
+    blocks: [rallyBand], scene: scene, flipFront: true
   });
 
   var MASS_KEYS = ['men', 'legsL', 'legsR', 'spears', 'shields', 'rims', 'swords', 'guards', 'helms'];
@@ -1058,8 +1058,11 @@
     break: [
       { t0: 0, t1: 0.30, p0: [8, 20, -58], p1: [26, 15, -36], l0: [22, 6, 18], l1: [38, 5, 28],
         portrait: { p0: [12, 14, -18], p1: [22, 12, -6], l0: [26, 6, 26], l1: [34, 6, 32] } },
-      { t0: 0.30, t1: 1.001, p0: [44, 15, -8], p1: [68, 13, 4], l0: [96, 9, 18], l1: [106, 8, 12],
-        portrait: { p0: [62, 13, 6], p1: [78, 11, 10], l0: [92, 7, 20], l1: [102, 7, 22] } }
+      { t0: 0.30, t1: 0.62, p0: [44, 15, -8], p1: [62, 13.5, -2], l0: [96, 9, 18], l1: [102, 8.5, 14],
+        portrait: { p0: [62, 13, 6], p1: [74, 12, 2], l0: [92, 7, 20], l1: [100, 7, 18] } },
+      /* in at Awtas: the force arrives at the tents and the cairn */
+      { t0: 0.62, t1: 1.001, p0: [72, 13, -12], p1: [80, 11, -2], l0: [104, 4.5, 12], l1: [108, 3.6, 7],
+        portrait: { p0: [66, 17, -20], p1: [74, 14, -8], l0: [104, 4.8, 12], l1: [108, 4, 7] } }
     ],
     taif: [
       { t0: 0, t1: 1.001, p0: [64, 30, 44], p1: [86, 26, 62], l0: [128, 26, 132], l1: [134, 25, 138],

@@ -710,11 +710,11 @@
      around x = 0, then shifted by the band plans onto the ditch axis. */
   ENGINE.crowd.build({
     side: 0, count: 3000, cols: 54, dxS: 1.9, dzS: 1.9, z0: -19, h: 1.9,
-    divFiles: 18, divPitch: 56, blocks: mBands, scene: scene, figLite: true
+    divFiles: 18, divPitch: 56, blocks: mBands, scene: scene, figLite: true, flipFront: true
   });
   ENGINE.crowd.build({
     side: 1, count: 10000, cols: 90, dxS: 1.9, dzS: 1.9, z0: 28, h: 2.15,
-    divFiles: 30, divPitch: 62, blocks: qBands, scene: scene, figLite: true
+    divFiles: 30, divPitch: 62, blocks: qBands, scene: scene, figLite: true, flipFront: true
   });
   var ENEMY_MASS = ENGINE.crowd.all().filter(function (M) { return M.side === 1; });
 

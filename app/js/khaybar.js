@@ -481,7 +481,7 @@
   mCentre.labelY = 5.4;
   ENGINE.crowd.build({
     side: 0, count: 1400, cols: 48, dxS: 1.82, dzS: 1.9, z0: -58, h: 1.9,
-    divFiles: 16, divPitch: 34, blocks: mBands, scene: scene
+    divFiles: 16, divPitch: 34, blocks: mBands, scene: scene, flipFront: true
   });
   var PLAN_L = [[-34, -58], [-34, -34], [-30, 10], [-28, 12], [-26, 14], [-26, -48]];
   var PLAN_C = [[0, -58], [0, -34], [4, 10], [2, 12], [2, 14], [0, -48]];

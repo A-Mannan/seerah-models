@@ -1114,15 +1114,15 @@
   var campCrowdR = campCrowd();
   var campMass = ENGINE.crowd.build({
     side: 0, count: MOBILE ? 500 : 780, cols: 24, dxS: 2.0, dzS: 1.95, z0: 0, h: 1.9,
-    blocks: [{ group: campCrowdC }], scene: scene
+    blocks: [{ group: campCrowdC }], scene: scene, flipFront: true
   });
   var campMassL = ENGINE.crowd.build({
     side: 0, count: MOBILE ? 240 : 380, cols: 14, dxS: 2.05, dzS: 2.0, z0: 0, h: 1.9,
-    blocks: [{ group: campCrowdL }], scene: scene
+    blocks: [{ group: campCrowdL }], scene: scene, flipFront: true
   });
   var campMassR = ENGINE.crowd.build({
     side: 0, count: MOBILE ? 210 : 340, cols: 13, dxS: 2.05, dzS: 2.0, z0: 0, h: 1.9,
-    blocks: [{ group: campCrowdR }], scene: scene
+    blocks: [{ group: campCrowdR }], scene: scene, flipFront: true
   });
   var CAMP_CROWDS = [campCrowdC, campCrowdL, campCrowdR];
   var CAMP_MASSES = [campMass, campMassL, campMassR];
@@ -1152,7 +1152,7 @@
   function colMass(b, count) {
     return ENGINE.crowd.build({
       side: 0, count: count, cols: 6, dxS: 2.1, dzS: 3.2, z0: b._z0, h: 1.9,
-      blocks: [b], scene: scene
+      blocks: [b], scene: scene, flipFront: true
     });
   }
   var colSouthMass = colMass(colSouth, MOBILE ? 440 : 760);
@@ -1168,7 +1168,7 @@
   diehards.labelY = 5.0;
   var dieMass = ENGINE.crowd.build({
     side: 1, count: 80, cols: 8, dxS: 1.7, dzS: 1.5, z0: 0, h: 1.9,
-    blocks: [diehards], scene: scene
+    blocks: [diehards], scene: scene, flipFront: true
   });
 
   var cityBlock = new THREE.Group();
@@ -1177,7 +1177,7 @@
   scene.add(cityBlock);
   var cityMass = ENGINE.crowd.build({
     side: 0, count: MOBILE ? 180 : 300, cols: 15, dxS: 2.0, dzS: 1.8, z0: 0, h: 1.9,
-    blocks: [{ group: cityBlock }], scene: scene
+    blocks: [{ group: cityBlock }], scene: scene, flipFront: true
   });
 
   /* the road east: a standard and a supply train leave for Ḥunayn */

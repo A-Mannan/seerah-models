@@ -2,6 +2,34 @@
 
 # Progress
 
+## Build ai fixup — the black wheel found and fixed; light, wear, and the last cuts (local, not pushed)
+The owner reported "a spinning black wheel" over Uhud and Fatḥ Makkah. Found it: the
+engine's under-floor lid — a dark disc that backs holes in the ground — was 600 units
+across, far wider than any terrain, so from high cameras it poked past the terrain's
+silhouette and hung at the horizon like a great dark wheel that turned with the camera.
+The first patch (a smaller disc) still poked past the edge midpoints; the real fix is a
+square lid exactly the terrain's footprint — it can never leave the ground again. Cache
+token `20261029ai2` so reloads pick it up. Verified through a plain `http.server` fresh
+load paused at 0:00 on Makkah and Uhud: clean horizons.
+
+Also in this pass:
+- **Light travels.** Badr's dawn climbs into the morning through the seven phases — stars
+  and moon fade, the sun lifts and hardens, the field runs in full light by the rout.
+  Uhud's morning hardens more quietly. The sky handles are kept (`var sky = ENGINE.sky`).
+- **The ground remembers.** Worn trample baked into the vertex colours along the actual
+  movement corridors: Badr's fighting line, the wells' rings and the rout track; Uhud's
+  charge corridor, Khalid's wheel line and the archers' descent; Muʿtah's wādī crossing
+  and the standards' ground.
+- **The last re-cuts.** Badr's wells phase drops low over the closing ranks at the half;
+  Ḥunayn's break ends in at Awtas (tents, camels, the cairn); Muʿtah's fall shot pulled
+  back a step; Ḥunayn's thrown dust reads as a handful.
+- **The shield fronts.** The crowd's kit (front shields, rims, helm racks, swords, the
+  lunge and spear lean) was authored on Badr's axis — in the five fields whose enemy
+  stands on +z it hung on the enemy's rear flank like orphaned wheels. `flipFront` fixes
+  every mass in Uhud, Khandaq, Khaybar, Muʿtah, Ḥunayn and Makkah; every line now carries
+  its shield wall facing its actual enemy.
+- `BATTLE.scene` exposed for debug probes.
+
 ## Build ai — the atlas sheet: a quiet rail, and the seven fields on one screen (local, not pushed)
 The owner flagged the battles sheet: the scrollbar was ugly, and the list scrolled when it did
 not need to. This pass is CSS plus one focus fix in the shell; no scene, no camera, no copy.

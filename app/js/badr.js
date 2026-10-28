@@ -19,7 +19,7 @@
 
   /* ------------------------------ night-to-dawn sky and lights (build q)
      The palette is Badr's; the dome, moon, stars and rig are the engine's. */
-  ENGINE.sky(ctx, {
+  var sky = ENGINE.sky(ctx, {
     zenith: 0x24304a, horizon: 0x9a7850,
     stars: 520, starOpacity: 0.22,
     moonPos: [-160, 62, -240], moonOpacity: 0.3,
@@ -28,6 +28,34 @@
     fillColor: 0x7d8ea8, fill: 0.2, fillPos: [-40, 30, 40],
     rimColor: 0xffd9b0, rim: 0.3, rimPos: [10, 14, 60]
   });
+  /* the day arrives: the battle is fought into the morning, so the key climbs
+     through the timeline — the night sky loses its stars and moon, the sun
+     lifts and hardens, and by the rout the field runs in full light. */
+  var dayBase = {
+    sun: sky.sun.intensity, hemi: sky.hemi.intensity, fill: sky.fill.intensity,
+    sunY: sky.sun.position.y, starO: sky.stars.material.opacity,
+    moonO: sky.moonDisk.material.opacity, glowO: sky.moonGlow.material.opacity
+  };
+  function dayK(i, t) {
+    if (i === 0) return 0.10 + 0.10 * t;
+    if (i === 1) return 0.20 + 0.18 * t;
+    if (i === 2) return 0.38 + 0.20 * t;
+    if (i === 3) return 0.58 + 0.18 * t;
+    if (i === 4) return 0.76 + 0.12 * t;
+    return 0.88 + 0.12 * Math.min(1, i - 4);
+  }
+  function applyDay(k) {
+    sky.dome.material.color.setRGB(0.92 + 0.10 * k, 0.90 + 0.13 * k, 0.88 + 0.20 * k);
+    sky.sun.intensity = dayBase.sun * (1 + 0.20 * k);
+    sky.hemi.intensity = dayBase.hemi * (1 + 0.14 * k);
+    sky.fill.intensity = dayBase.fill * (1 + 0.15 * k);
+    sky.sun.position.y = dayBase.sunY + 9 * k;
+    var fade = 1 - clamp01((k - 0.2) / 0.55);
+    sky.stars.material.opacity = dayBase.starO * fade;
+    sky.moonDisk.material.opacity = dayBase.moonO * fade;
+    sky.moonGlow.material.opacity = dayBase.glowO * fade;
+  }
+
   /* the lamp at the ʻarish and a glow at the wells */
   var brassLight = new THREE.PointLight(0xffb54d, 0.5, 14, 2);
   brassLight.position.set(-7.5, heightAt(-7.5, 23.5) + 2.6, 23.5);
@@ -61,10 +89,40 @@
     h += (fbm(x * 0.35, z * 0.35, 2) - 0.5) * 0.05 * (1 - out);
     return Math.max(-5, h);
   }
-  /* build q's sand: the engine paints the texture and seats the heightfield */
+  /* build q's sand: the engine paints the texture and seats the heightfield.
+     The ground is also worn: trampled corridors where the two lines closed,
+     rings where the army drew at the wells, the rout's track north-west —
+     the field remembers the battle. */
+  var WEAR_T = new THREE.Color(0x9a815c);
+  function segDist(x, z, ax, az, bx, bz) {
+    var dx = bx - ax, dz = bz - az;
+    var L = dx * dx + dz * dz;
+    var t = L ? clamp01(((x - ax) * dx + (z - az) * dz) / L) : 0;
+    return Math.hypot(x - (ax + dx * t), z - (az + dz * t));
+  }
+  function wearAt(x, z) {
+    var w = 0.15 * (1 - smoothN(Math.abs(z - 2), 6, 15)) * (1 - smoothN(Math.abs(x), 26, 44));
+    var dw = Math.hypot(x - 9, z - 3.8);
+    w += 0.17 * (1 - smoothN(dw, 3.5, 9));
+    var dq = Math.hypot(x - 36, z - 8);
+    w += 0.10 * (1 - smoothN(dq, 3, 7));
+    var rd = Math.min(
+      segDist(x, z, 4, -2, -10, -10),
+      segDist(x, z, -10, -10, -26, -24),
+      segDist(x, z, 8.5, 5, -8, -7)
+    );
+    w += 0.11 * (1 - smoothN(rd, 2.5, 7));
+    return w * (0.55 + 0.45 * fbm(x * 0.09, z * 0.09, 3));
+  }
+  function colorAt(x, z, y, base) {
+    var w = wearAt(x, z);
+    if (w < 0.015) return null;
+    return base.clone().lerp(WEAR_T, Math.min(0.34, w));
+  }
   ENGINE.ground(ctx, heightAt, {
     base: '#eee6d4', repeat: 26, bumpScale: 0.12,
-    sand: 0xd3bf9b, crest: 0xe0cda8, trough: 0xb3a284, grit: 0xc4b393
+    sand: 0xd3bf9b, crest: 0xe0cda8, trough: 0xb3a284, grit: 0xc4b393,
+    colorAt: colorAt
   });
 
   /* distant ridges: the valley closes against the horizon */
@@ -787,7 +845,9 @@
       { t0: 0, t1: 1.001, p0: [34, 20, 22], p1: [24, 15, 8], l0: [-2, 1, 0], l1: [-4, 1, -2] }
     ],
     clash: [
-      { t0: 0, t1: 1.001, p0: [30, 13, 20], p1: [20, 9, 8], l0: [-2, 1, 0], l1: [-4, 1, -2] }
+      { t0: 0, t1: 0.5, p0: [30, 13, 20], p1: [20, 9, 8], l0: [-2, 1, 0], l1: [-4, 1, -2] },
+      /* low over the closing ranks: the lines meet at the wells */
+      { t0: 0.5, t1: 1.001, p0: [16, 4.5, 13], p1: [11, 3.2, 9.5], l0: [5, 1.4, 1], l1: [2, 1.2, -2] }
     ],
     turn: [
       { t0: 0, t1: 1.001, p0: [24, 16, 26], p1: [12, 13, 18], l0: [-4, 1, -4], l1: [-8, 1, -8] }
@@ -924,6 +984,9 @@
     });
     particles.arrows.update(clock.dt || 0);
     particles.arrows.setAllVisible(true);
+
+    /* the day arrives */
+    applyDay(dayK(i, t));
 
     /* the sand: from ʻUtbah-side cast of the Prophet (PBUH) toward the Quraysh */
     var dustAmt = (i === 4) ? 0.7 * Math.sin(clamp01(t) * Math.PI) : (i === 5 && t < 0.35 ? (1 - t / 0.35) * 0.5 : 0);

@@ -306,8 +306,11 @@
     }
     groundGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
     groundGeo.computeVertexNormals();
-    /* under-floor lid: a huge disc below the sand so nothing shows beneath the terrain */
-    var lid = new THREE.Mesh(new THREE.CircleGeometry(opts.lidR || 600, 48), new THREE.MeshBasicMaterial({ color: opts.lidColor || 0x2a251d }));
+    /* under-floor lid: a square exactly the terrain's footprint, so holes in
+       the ground — the trench, the wādī cuts — read dark and the lid can
+       never poke past the terrain's silhouette, where a wider disc used to
+       hang past the ridgeline like a great dark wheel */
+    var lid = new THREE.Mesh(new THREE.PlaneGeometry(T, T), new THREE.MeshBasicMaterial({ color: opts.lidColor || 0x2a251d }));
     lid.rotation.x = -Math.PI / 2;
     lid.position.y = opts.lidY || -6.5;
     ctx.scene.add(lid);
@@ -1737,7 +1740,10 @@
       [men, legsL, legsR, spears, shields, rims, swords, guards, helms].forEach(function (mesh) {
         if (mesh.instanceMatrix && mesh.instanceMatrix.setUsage) mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       });
-      var M = { men: men, legsL: legsL, legsR: legsR, spears: spears, shields: shields, rims: rims, swords: swords, guards: guards, helms: helms, shieldsPer: shieldsPer, sq: sq, recs: recs, blocks: blocks, h: h, side: side, full: false };
+      /* flipFront: the kit offsets (front shields, helm rack, sword) were
+         authored on Badr's axis, enemy at -z. A scene whose enemy stands on
+         +z flips the front so the shield wall faces its actual enemy. */
+      var M = { men: men, legsL: legsL, legsR: legsR, spears: spears, shields: shields, rims: rims, swords: swords, guards: guards, helms: helms, shieldsPer: shieldsPer, sq: sq, recs: recs, blocks: blocks, h: h, side: side, flipFront: !!opts.flipFront, full: false };
       MASS.push(M);
       return M;
     },
@@ -1757,7 +1763,8 @@
       var gaitAmp = env.gaitAmp * march;
       for (var m = 0; m < MASS.length; m++) {
         var M = MASS[m];
-        var dir = M.side ? 1 : -1;
+        var front = M.flipFront ? -1 : 1;
+        var dir = (M.side ? 1 : -1) * front;
         /* two flat anchor buffers, reused every frame: the old array-of-pairs
            allocated one small array per squad per frame and fed the GC */
         var anchorX = M._anchorX || (M._anchorX = new Float32Array(M.sq.length));
@@ -1807,7 +1814,7 @@
           var si = s2 * M.shieldsPer;
           for (var k = 0; k < M.shieldsPer; k++) {
             var off = (k - (M.shieldsPer - 1) / 2) * 0.62;
-            var face = M.side ? 0.58 : -0.58;
+            var face = (M.side ? 0.58 : -0.58) * front;
             var shieldLift = fight * (0.06 + 0.06 * Math.sin(now * 6 + sqv.hsh * 6));
             dm.position.set(ax2 + off, 0.62 * sv + shieldLift, az2 + face);
             dm.rotation.set(Math.PI / 2 - 0.08 - fight * 0.12, 0.03, 0);
@@ -1822,14 +1829,14 @@
             }
           }
           /* the squad's helm-rack behind the shields */
-          dm.position.set(ax2 - (M.side ? 0.8 : -0.8), 0.14, az2 - (M.side ? 0.5 : -0.5));
+          dm.position.set(ax2 - (M.side ? 0.8 : -0.8) * front, 0.14, az2 - (M.side ? 0.5 : -0.5) * front);
           dm.rotation.set(0, 0.3 * sqv.hsh, 0);
           dm.scale.set(sv, 1, sv);
           dm.updateMatrix();
           M.helms.setMatrixAt(s2, dm.matrix);
           /* the sword held hilt-up at the front man's side */
           var swing = fight * Math.sin(now * 7 + sqv.hsh * 6);
-          dm.position.set(ax2 + 0.4, 0.72, az2 + (M.side ? -0.5 : 0.5));
+          dm.position.set(ax2 + 0.4, 0.72, az2 + (M.side ? -0.5 : 0.5) * front);
           dm.rotation.set(0.03 + swing * 0.28, 0.3, 0.04 + swing * 0.85);
           dm.updateMatrix();
           M.swords.setMatrixAt(s2, dm.matrix);
@@ -2620,6 +2627,7 @@
       setLang: o.setLang || function () {},
       info: function () { return { calls: renderer.info.render.calls, tris: renderer.info.render.triangles, geoms: renderer.info.memory.geometries }; },
       sceneStats: sceneStats,
+      scene: scene,
       benchMass: o.crowdEnv ? function (n) { return ENGINE.crowd.bench(o.crowdEnv(), n); } : function () { return 0; },
       isExplore: function () { return director.isExplore(); },
       setCam: function (p, l) {

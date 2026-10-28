@@ -21,7 +21,7 @@
   /* ------------------------------ a later, harder morning than Badr.
      The sun is already up and south-east: the massif's south face takes a
      raking light, the plain runs pale, the haze thins out toward Madinah. */
-  ENGINE.sky(ctx, {
+  var sky = ENGINE.sky(ctx, {
     zenith: 0x2b5478, horizon: 0xa48a68, skyCurve: 0.42,
     stars: 0, starOpacity: 0,
     moon: false,
@@ -30,6 +30,14 @@
     fillColor: 0x8ba1bb, fill: 0.34, fillPos: [-58, 22, -40],
     rimColor: 0xffdcb2, rim: 0.22, rimPos: [8, 16, -66]
   });
+
+  /* the morning hardens: the sun lifts a hand and takes the key up as the
+     field runs from the charge to the reckoning */
+  var uhudSun0 = 0.92, uhudHemi0 = 0.62;
+  function applyDay(k) {
+    sky.sun.intensity = uhudSun0 + 0.12 * k;
+    sky.hemi.intensity = uhudHemi0 + 0.05 * k;
+  }
 
   /* ------------------------------ the ground of Uhud.
      Axes: +x east, +z south, -z toward the mountain. The Muslim line faces
@@ -107,13 +115,38 @@
   }
 
   /* rock above the talus line, sand below it: the massif and the hill cap are
-     stone; the plain and the corridor keep the sand ramp. */
+     stone; the plain and the corridor keep the sand ramp — worn where the
+     battle actually moved. */
   var ROCK_LO = new THREE.Color(0x4a4a44);
   var ROCK_HI = new THREE.Color(0x7d7767);
   var ROCK = new THREE.Color();
+  var WEAR_T = new THREE.Color(0x74624a);
+  function segDist(x, z, ax, az, bx, bz) {
+    var dx = bx - ax, dz = bz - az;
+    var L = dx * dx + dz * dz;
+    var t = L ? clamp01(((x - ax) * dx + (z - az) * dz) / L) : 0;
+    return Math.hypot(x - (ax + dx * t), z - (az + dz * t));
+  }
+  function wearAt(x, z) {
+    /* the charge corridor between the lines */
+    var w = 0.12 * (1 - smoothN(Math.abs(z - 2), 9, 19)) * (1 - smoothN(Math.abs(x), 38, 58));
+    /* Khalid's wheel around the hill, and Ikrimah's west ride */
+    var rd = 1e9;
+    var KP = [[78, 6], [75, -6], [70, -22], [52, -33], [32, -35], [22, -32]];
+    for (var k = 0; k < KP.length - 1; k++) rd = Math.min(rd, segDist(x, z, KP[k][0], KP[k][1], KP[k + 1][0], KP[k + 1][1]));
+    var IP = [[-56, 18], [-48, 8], [-36, 0], [-26, -4], [-30, -18], [-34, 6], [-42, 26]];
+    for (var k2 = 0; k2 < IP.length - 1; k2++) rd = Math.min(rd, segDist(x, z, IP[k2][0], IP[k2][1], IP[k2 + 1][0], IP[k2 + 1][1]));
+    w += 0.13 * (1 - smoothN(rd, 2.5, 6.5));
+    /* the archers' descent off the spur */
+    w += 0.09 * (1 - smoothN(segDist(x, z, 54, -10, 52, 17), 2.5, 6.5));
+    return w * (0.55 + 0.45 * fbm(x * 0.09, z * 0.09, 3));
+  }
   function colorAt(x, z, y, base) {
     var t = smoothN(y, 1.5, 6.0);
-    if (t < 0.02) return null;
+    var c = base.clone();
+    var w = wearAt(x, z) * (1 - t);
+    if (w > 0.015) c.lerp(WEAR_T, Math.min(0.3, w));
+    if (t < 0.02) return w > 0.015 ? c : null;
     var strata = 0.5 + 0.5 * Math.sin(y * 1.25 + fbm(x * 0.045, z * 0.045, 2) * 4.2);
     var grain = fbm(x * 0.21, z * 0.21, 2);
     ROCK.copy(ROCK_LO).lerp(ROCK_HI, 0.26 + 0.44 * strata + 0.12 * grain);
@@ -121,7 +154,7 @@
     ROCK.lerp(new THREE.Color(0x7a6a52), 0.14 * strata);
     var mass = smoothN(y, 26, 54);
     ROCK.multiplyScalar(0.9 - 0.10 * mass);
-    return base.clone().lerp(ROCK, t);
+    return c.lerp(ROCK, t);
   }
 
   ENGINE.ground(ctx, heightAt, {
@@ -508,13 +541,13 @@
   /* ------------------------------ the crowd */
   ENGINE.crowd.build({
     side: 0, count: 700, cols: 30, dxS: 1.9, dzS: 1.9, z0: -27.2, h: 1.9,
-    divFiles: 10, divPitch: 26, blocks: mBands, scene: scene
+    divFiles: 10, divPitch: 26, blocks: mBands, scene: scene, flipFront: true
   });
   /* three wings of a thousand, the deep ranks mailed: rims, belts and spears
      keep the mass reading as men instead of a carpet */
   ENGINE.crowd.build({
     side: 1, count: 3000, cols: 54, dxS: 1.9, dzS: 1.9, z0: 24.0, h: 2.15,
-    divFiles: 18, divPitch: 42, blocks: qBands, scene: scene
+    divFiles: 18, divPitch: 42, blocks: qBands, scene: scene, flipFront: true
   });
 
   /* ------------------------------ labels */
@@ -924,6 +957,9 @@
     particles.arrows.update(clock.dt || 0);
     particles.arrows.setAllVisible(true);
     stuckArrows.visible = i >= 2;
+
+    /* the morning hardens */
+    applyDay(clock.frac);
 
     /* dust: the charge, the wheel, the withdrawal; never a fog of particles */
     var dust = (i === 2 ? Math.sin(clamp01(t) * Math.PI) * 0.7 : 0)

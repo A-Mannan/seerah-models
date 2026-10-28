@@ -72,6 +72,7 @@
 
   var ROCK_LO = new THREE.Color(0x7a756a);
   var ROCK_HI = new THREE.Color(0xb9b2a1);
+  var WEAR_T = new THREE.Color(0x746c58);
   var WADI_COL = new THREE.Color(0x847f73);
   var TELL_COL = new THREE.Color(0xc9bb9b);
   var PAVE_COL = new THREE.Color(0xaaa392);
@@ -79,6 +80,13 @@
   var ROCK = new THREE.Color();
   function colorAt(x, z, y, base) {
     var c = base.clone();
+    /* the ground is worn: the crossing at the wadi and the ground the three
+       standards held, where three commanders fell one after another */
+    var wear = 0.13 * (1 - smoothN(Math.abs(z - wadiZ(x) - 4), 5, 12)) * (1 - smoothN(Math.abs(x), 32, 52));
+    var dw = Math.hypot(x, z + 11);
+    wear += 0.11 * (1 - smoothN(dw, 6, 13));
+    wear *= (0.55 + 0.45 * fbm(x * 0.09, z * 0.09, 3));
+    if (wear > 0.015) c.lerp(WEAR_T, Math.min(0.28, wear));
     /* limestone pavement breaks through the dry grass */
     var pave = fbm(x * 0.032 + 7.2, z * 0.032 + 1.4, 3);
     if (pave > 0.56) c.lerp(PAVE_COL, (pave - 0.56) * 1.6);
@@ -379,7 +387,7 @@
   mCentre.k = 'army'; mCentre.labelY = 5.6;
   ENGINE.crowd.build({
     side: 0, count: 3000, cols: 24, dxS: 1.7, dzS: 1.65, z0: -112, h: 1.9,
-    blocks: mBands, scene: scene, figLite: true
+    blocks: mBands, scene: scene, figLite: true, flipFront: true
   });
 
   var eLeft = cast.band(1, -40, 36, null, null);
@@ -389,7 +397,7 @@
   eCentre.k = 'enemy'; eCentre.labelY = 5.9;
   ENGINE.crowd.build({
     side: 1, count: 6000, cols: 30, dxS: 1.8, dzS: 1.65, z0: 36, h: 2.15,
-    blocks: eBands, scene: scene, figLite: true
+    blocks: eBands, scene: scene, figLite: true, flipFront: true
   });
 
   var PLAN_M = {
