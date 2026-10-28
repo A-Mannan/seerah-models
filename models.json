@@ -1,7 +1,7 @@
 {
   "name": "The Seerah Atlas",
   "updated": "2026-10-28",
-  "order": ["badr", "uhud", "khandaq", "khaybar", "mutah", "hunayn"],
+  "order": ["badr", "uhud", "khandaq", "khaybar", "mutah", "makkah", "hunayn"],
   "models": [
     {
       "slug": "badr",
@@ -67,6 +67,19 @@
       "ledger_refs": ["MUT-003", "MUT-016", "MUT-018"],
       "plate": "assets/landing/img/mutah-field-1400.webp",
       "plate_alt": "Muʿtah in 3D: the Muslim army and the reported enemy host on either side of the dry wādī, the three command standards between them, the village on its tell and the olive groves beyond."
+    },
+    {
+      "slug": "makkah",
+      "title": "Makkah",
+      "title_ar": "مكة",
+      "hook": "The city was opened. What was said at the door?",
+      "hook_ref": "MAK-021",
+      "status": "live",
+      "route": "makkah/",
+      "ledger": "data/ledger/makkah.json",
+      "ledger_refs": ["MAK-021", "MAK-012", "MAK-026"],
+      "plate": "assets/landing/img/makkah-field-1400.webp",
+      "plate_alt": "Makkah in 3D: the valley city at dawn, the Kaʿbah in the open Ḥaram at its centre, the houses around it and the two mountains above."
     },
     {
       "slug": "hunayn",

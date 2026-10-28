@@ -22,6 +22,7 @@
     khandaq: { year: '5 AH', name: 'Khandaq', place: 'the trench' },
     khaybar: { year: '7 AH', name: 'Khaybar', place: 'the forts' },
     mutah: { year: '8 AH', name: 'Muʿtah', place: 'the wādī' },
+    makkah: { year: '8 AH', name: 'Makkah', place: 'the opened city' },
     hunayn: { year: '8 AH', name: 'Ḥunayn', place: 'the valley' }
   };
 

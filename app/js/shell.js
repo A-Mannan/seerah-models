@@ -20,7 +20,7 @@
   var ARROW = '<svg viewBox="0 0 30 16" aria-hidden="true" focusable="false"><path d="M0 8h27M20 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
   var SIGIL = '<svg viewBox="0 0 20 22" aria-hidden="true" focusable="false"><rect x="8.6" y="1" width="1.8" height="20" fill="currentColor"/><rect x="10.4" y="3" width="8.6" height="6" fill="currentColor"/></svg>';
 
-  /* the six live fields: the only shared content in the shell */
+  /* the seven live fields: the only shared content in the shell */
   var ATLAS = [
     {
       key: 'badr', href: '../badr/index.html', ar: 'بدر',
@@ -53,6 +53,12 @@
       place: { en: 'the dry wādī', ur: 'خشک وادی' }
     },
     {
+      key: 'makkah', href: '../makkah/index.html', ar: 'مكة',
+      year: { en: '8 AH', ur: '۸ ہجری' },
+      name: { en: 'Makkah', ur: 'مکہ' },
+      place: { en: 'the opened city', ur: 'شہرِ فتح' }
+    },
+    {
       key: 'hunayn', href: '../hunayn/index.html', ar: 'حنين',
       year: { en: '8 AH', ur: '۸ ہجری' },
       name: { en: 'Ḥunayn', ur: 'حنین' },
@@ -67,13 +73,13 @@
       sound: 'sound', lang: 'اردو', battles: 'battles',
       restart: 'restart', speed: 'playback speed',
       close: 'close', here: 'here',
-      homeAria: 'The Seerah Atlas — all six battles',
+      homeAria: 'The Seerah Atlas — all seven battles',
       fieldKey: 'field key', tools: 'experience tools',
       timeline: 'battle timeline: drag to scrub',
       hint: 'drag to look · scroll or pinch to zoom',
       atlasKicker: 'the seerah atlas',
-      atlasTitle: 'the six fields',
-      atlasNote: '2–8 AH · six battlefields, six models',
+      atlasTitle: 'the seven fields',
+      atlasNote: '2–8 AH · seven battlefields, seven models',
       ethic: 'Faceless figures throughout; the Prophet <span class="hon" lang="ar">ﷺ</span> is never depicted.',
       keys: '<b>space</b> play · <b>← →</b> scrub · <b>b</b> battles · <b>esc</b> close',
       brand: 'badr <em>· the battle</em>',
@@ -87,13 +93,13 @@
       sound: 'آواز', lang: 'EN', battles: 'معرکے',
       restart: 'دوبارہ شروع', speed: 'رفتار',
       close: 'بند کریں', here: 'یہاں',
-      homeAria: 'اطلسِ سیرت — چھ معرکے',
+      homeAria: 'اطلسِ سیرت — سات معرکے',
       fieldKey: 'میدان کی علامات', tools: 'تجربے کے اختیارات',
       timeline: 'میدان کی ٹائم لائن: گھسیٹ کر آگے پیچھے کریں',
       hint: 'دیکھنے کے لیے گھمائیں · زوم کے لیے اسکرول یا دو انگلیوں کا اشارہ',
       atlasKicker: 'اطلسِ سیرت',
-      atlasTitle: 'چھ میدان',
-      atlasNote: '۲–۸ ہجری · چھ میدان، چھ نمونے',
+      atlasTitle: 'سات میدان',
+      atlasNote: '۲–۸ ہجری · سات میدان، سات نمونے',
       ethic: 'تمام شکلیں بے چہرہ ہیں؛ نبی <span class="hon" lang="ar">ﷺ</span> کو کبھی نہیں دکھایا گیا۔',
       keys: '<b>اسپیس</b> چلائیں · <b>← →</b> آگے پیچھے · <b>b</b> معرکے · <b>esc</b> بند',
       brand: 'بدر <em>· معرکۂ بدر</em>',

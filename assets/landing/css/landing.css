@@ -216,6 +216,7 @@ svg { display: block; }
 .gate[data-battle="khandaq"] .stage-layer--khandaq,
 .gate[data-battle="khaybar"] .stage-layer--khaybar,
 .gate[data-battle="mutah"] .stage-layer--mutah,
+.gate[data-battle="makkah"] .stage-layer--makkah,
 .gate[data-battle="hunayn"] .stage-layer--hunayn {
   opacity: 1;
   transform: scale(1.025);
@@ -243,6 +244,7 @@ svg { display: block; }
 .stage-layer--khandaq img { object-position: 50% 45%; }
 .stage-layer--khaybar img { object-position: 50% 46%; }
 .stage-layer--mutah img { object-position: 50% 52%; }
+.stage-layer--makkah img { object-position: 50% 50%; }
 .stage-layer--hunayn img { object-position: 50% 50%; }
 
 .day-frame {
@@ -318,6 +320,7 @@ svg { display: block; }
 .field-plate[data-field="khandaq"] .plan--khandaq,
 .field-plate[data-field="khaybar"] .plan--khaybar,
 .field-plate[data-field="mutah"] .plan--mutah,
+.field-plate[data-field="makkah"] .plan--makkah,
 .field-plate[data-field="hunayn"] .plan--hunayn { opacity: 1; }
 
 .field-plate-year {
@@ -370,7 +373,7 @@ svg { display: block; }
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
@@ -387,7 +390,7 @@ svg { display: block; }
   flex-direction: column;
   justify-content: flex-start;
   min-height: clamp(248px, 27svh, 286px);
-  padding: clamp(20px, 2vw, 28px) clamp(18px, 1.8vw, 26px) clamp(16px, 1.5vw, 21px);
+  padding: clamp(20px, 2vw, 28px) clamp(14px, 1.35vw, 20px) clamp(16px, 1.5vw, 21px);
   overflow: hidden;
   color: var(--ink);
   cursor: pointer;
@@ -404,6 +407,7 @@ svg { display: block; }
 .gate[data-battle="khandaq"] .door--khandaq,
 .gate[data-battle="khaybar"] .door--khaybar,
 .gate[data-battle="mutah"] .door--mutah,
+.gate[data-battle="makkah"] .door--makkah,
 .gate[data-battle="hunayn"] .door--hunayn {
   background: rgba(58, 98, 80, 0.06);
 }
@@ -443,6 +447,7 @@ svg { display: block; }
 .gate[data-battle="khandaq"] .door--khandaq::after,
 .gate[data-battle="khaybar"] .door--khaybar::after,
 .gate[data-battle="mutah"] .door--mutah::after,
+.gate[data-battle="makkah"] .door--makkah::after,
 .gate[data-battle="hunayn"] .door--hunayn::after {
   transform: scaleX(1);
 }
@@ -511,6 +516,7 @@ svg { display: block; }
 .gate[data-battle="khandaq"] .door--khandaq:not(:hover):not(:focus-visible) .door-num,
 .gate[data-battle="khaybar"] .door--khaybar:not(:hover):not(:focus-visible) .door-num,
 .gate[data-battle="mutah"] .door--mutah:not(:hover):not(:focus-visible) .door-num,
+.gate[data-battle="makkah"] .door--makkah:not(:hover):not(:focus-visible) .door-num,
 .gate[data-battle="hunayn"] .door--hunayn:not(:hover):not(:focus-visible) .door-num {
   color: var(--accent-deep);
 }
@@ -541,6 +547,7 @@ svg { display: block; }
 .gate[data-battle="khandaq"] .door--khandaq:not(:hover):not(:focus-visible) .door-plan,
 .gate[data-battle="khaybar"] .door--khaybar:not(:hover):not(:focus-visible) .door-plan,
 .gate[data-battle="mutah"] .door--mutah:not(:hover):not(:focus-visible) .door-plan,
+.gate[data-battle="makkah"] .door--makkah:not(:hover):not(:focus-visible) .door-plan,
 .gate[data-battle="hunayn"] .door--hunayn:not(:hover):not(:focus-visible) .door-plan {
   color: rgba(58, 98, 80, 0.72);
 }
@@ -561,7 +568,7 @@ svg { display: block; }
 
 .door-en {
   font-family: var(--serif);
-  font-size: clamp(36px, 4vw, 58px);
+  font-size: clamp(30px, 3vw, 44px);
   font-weight: 400;
   line-height: 0.8;
   letter-spacing: -0.045em;
@@ -618,6 +625,7 @@ svg { display: block; }
 .door--khandaq .door-media img { object-position: 50% 52%; }
 .door--khaybar .door-media img { object-position: 50% 58%; }
 .door--mutah .door-media img { object-position: 50% 70%; }
+.door--makkah .door-media img { object-position: 50% 58%; }
 .door--hunayn .door-media img { object-position: 50% 52%; }
 
 /* the field on show is the one whose ground is fully lit */
@@ -626,6 +634,7 @@ svg { display: block; }
 .gate[data-battle="khandaq"] .door--khandaq .door-media img,
 .gate[data-battle="khaybar"] .door--khaybar .door-media img,
 .gate[data-battle="mutah"] .door--mutah .door-media img,
+.gate[data-battle="makkah"] .door--makkah .door-media img,
 .gate[data-battle="hunayn"] .door--hunayn .door-media img {
   opacity: 1;
   filter: saturate(0.96) contrast(1.06) brightness(1.05);
@@ -680,6 +689,7 @@ svg { display: block; }
 .gate[data-battle="khandaq"] .door--khandaq:not(:hover):not(:focus-visible) .door-arrow,
 .gate[data-battle="khaybar"] .door--khaybar:not(:hover):not(:focus-visible) .door-arrow,
 .gate[data-battle="mutah"] .door--mutah:not(:hover):not(:focus-visible) .door-arrow,
+.gate[data-battle="makkah"] .door--makkah:not(:hover):not(:focus-visible) .door-arrow,
 .gate[data-battle="hunayn"] .door--hunayn:not(:hover):not(:focus-visible) .door-arrow {
   color: var(--accent-deep);
 }
@@ -805,8 +815,10 @@ svg { display: block; }
   .js .door--khaybar .door-cta { animation-delay: 0.42s; }
   .js .door--mutah .door-top { animation-delay: 0.4s; }
   .js .door--mutah .door-cta { animation-delay: 0.48s; }
-  .js .door--hunayn .door-top { animation-delay: 0.46s; }
-  .js .door--hunayn .door-cta { animation-delay: 0.54s; }
+  .js .door--makkah .door-top { animation-delay: 0.46s; }
+  .js .door--makkah .door-cta { animation-delay: 0.54s; }
+  .js .door--hunayn .door-top { animation-delay: 0.52s; }
+  .js .door--hunayn .door-cta { animation-delay: 0.6s; }
 }
 
 .door:hover .door-plan .draw,
@@ -916,6 +928,7 @@ svg { display: block; }
   .gate[data-battle="khandaq"] .door--khandaq::after,
   .gate[data-battle="khaybar"] .door--khaybar::after,
   .gate[data-battle="mutah"] .door--mutah::after,
+  .gate[data-battle="makkah"] .door--makkah::after,
   .gate[data-battle="hunayn"] .door--hunayn::after {
     transform: scaleY(1);
   }
@@ -1098,12 +1111,12 @@ svg { display: block; }
   .masthead-ar { font-size: 15px; }
   .masthead-note { display: none; }
 
-  .doors { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .doors { grid-template-columns: repeat(7, minmax(0, 1fr)); }
 
   .door {
     display: flex;
     min-height: 0;
-    padding: 11px 14px 24px;
+    padding: 11px 10px 24px;
   }
 
   .door-cell:first-child .door { padding-left: 14px; }
@@ -1125,6 +1138,7 @@ svg { display: block; }
   .gate[data-battle="khandaq"] .door--khandaq::after,
   .gate[data-battle="khaybar"] .door--khaybar::after,
   .gate[data-battle="mutah"] .door--mutah::after,
+  .gate[data-battle="makkah"] .door--makkah::after,
   .gate[data-battle="hunayn"] .door--hunayn::after {
     transform: scaleX(1);
   }
@@ -1132,7 +1146,7 @@ svg { display: block; }
   .door-plan { display: none; }
   .door-meta { font-size: 13px; line-height: 1.35; }
   .door-name { margin-top: 4px; gap: 7px; }
-  .door-en { font-size: clamp(22px, 3vw, 28px); }
+  .door-en { font-size: clamp(20px, 2.6vw, 26px); }
   .door-ar { font-size: 15px; }
   .door-cta { position: static; flex-direction: row; padding-top: 9px; }
   .door-arrow svg { width: 20px; height: 24px; }

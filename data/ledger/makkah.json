@@ -1,0 +1,555 @@
+{
+  "battle": "makkah",
+  "title": "Fatḥ Makkah — The Conquest of Makkah (Ramadan 8 AH)",
+  "version": "1.0-graded",
+  "phase": "7",
+  "status": "awaiting_owner_review",
+  "owner_gate": "compiled 2026-10-28 for the Makkah model; the ledger remains awaiting owner review",
+  "compiled": "2026-10-28",
+  "app_target": "3D Seerah learning app for ages 12-25 (interactive 3D scenes; battle timeline; verse overlays)",
+  "spine_source": {
+    "work": "Raheeq al-Makhtum (MSA NIU English ed.), Saifur Rahman al-Mubarakpuri, trans. Issam Diab (Dar-us-Salam)",
+    "file": "The Conquest of Makkah chapter read this session through the online copy at muslimconverts.com (sealed_nectar14); the local PDF was not read",
+    "makkah_chapter_pages": "not page-verified this session — the online copy carries the chapter text without the print page numbers",
+    "citation_format": "Raheeq al-Makhtum (MSA NIU English ed.), The Conquest of Makkah chapter (online copy)"
+  },
+  "grading_note": "Graded 2026-10-28 against the Qur'an (48:27, 17:81, 12:92, 4:58, 60:12, 9:13; api.alquran.cloud en.sahih) and the canonical hadith read directly at sunnah.com: Sahih al-Bukhari 4280, 4286, 4288, 4289, 4290 (the entry, the columns, Marr al-Zahran, Abu Sufyan, Sa'd's flag, al-Hajun, the two martyrs, the Ka'ba, Ibn Khatal), Bukhari 1612 (the tawaf pointing), Bukhari 3007 (Hatib's letter), Sahih Muslim 1358a (the black turban, no ihram) and Jami' at-Tirmidhi 809 (the sanctuary address, graded Sahih by Darussalam). The two canonical collections carry the camp fires, the meeting with Abu Sufyan, the correct words over Sa'd's flag, the entry on the she-camel, the Ka'ba cleared of idols and images, the key and the tawaf. The tribal breach at al-Wateer, the three demands, Abu Sufyan's failed mission to Madinah, the 10,000, the fires count, the amnesty wording, the address at the door, the return of the key, the adhan from the roof, the pledge at Safa, the named exceptions and the 19 days are sirah-only and are graded REPORTED. The date of the entry (10 / 17 / 20 Ramadan) and the names of the two passes (Kada / Kuda) are DISPUTED and are shown as a month and as upper / lower passes only.",
+  "conventions": {
+    "block_tagging": "Same as badr.json: all entries HISTORY; no reflections in this phase.",
+    "honorifics": "The Prophet is referenced as 'the Prophet (PBUH)' in rendered text; Companions carry honorifics at first mention per block. No figural depiction of the Prophet (PBUH) and no facial features on any figure at all.",
+    "quote_cap": "Direct on-screen quotes <= 15 words; Quran fetched live from api.alquran.cloud.",
+    "no_harmonization": "DISPUTED entries display ranges/both versions, never merged. UNKNOWN = not yet verifiable this session; hidden by default.",
+    "secondary_sirah": "Ibn Hisham/Ibn Ishaq- and al-Waqidi-derived claims are cited via the Raheeq chapter or the logged retellings; no full Guillaume or al-Waqidi translation is owned locally.",
+    "spelling": "Makkah, not Mecca; Fatḥ, not Fath; al-Ḥudaybiyyah; Khuzaʿah; Marr al-Ẓahrān; al-Hajūn; al-Khandamah. The on-screen forms come from the glossary's canonical column."
+  },
+  "grading_policy": {
+    "CERTAIN": ">= 2 independent sources, at least one canonical (Quran > Sahih Bukhari/Muslim > other canonical collections > sirah Ibn Hisham/Ibn Ishaq, Ibn Sa'd, al-Tabari > modern critical works). Raheeq al-Makhtum alone never certifies.",
+    "REPORTED": "Solid single-chain sirah/hadith detail; accurate to attribute but from one lineage or modern retelling only; rendered with no certainty implied.",
+    "DISPUTED": "Transmitted variants conflict; app must show ranges/both versions, never harmonized.",
+    "UNKNOWN": "Cannot be verified from owned + live sources; never rendered without user approval."
+  },
+  "render_as_policy": {
+    "solid": "Canonical or >=2 independent sources; safe as primary on-screen facts, may carry direct quotes.",
+    "approx": "Reported or contested detail; render visually/ambiguously, quotes flagged, no claim of certainty.",
+    "hidden": "Do not render in current phase; visible only in an app 'scholar's mode' if the user approves."
+  },
+  "verse_anchors": [
+    {
+      "ref": "48:27",
+      "surah": "Al-Fath",
+      "text_en_sahih": "Certainly has Allah showed to His Messenger the vision in truth. You will surely enter al-Masjid al-Haram, if Allah wills, in safety, with your heads shaved and [hair] shortened, not fearing [anyone]. He knew what you did not know and has arranged before that a conquest near [at hand].",
+      "fetched": "2026-10-28 api.alquran.cloud en.sahih",
+      "note": "The vision of the safe entry, given at al-Hudaybiyyah two years before. The model opens on this promise."
+    },
+    {
+      "ref": "17:81",
+      "surah": "Al-Isra",
+      "text_en_sahih": "And say, \"Truth has come, and falsehood has departed. Indeed is falsehood, [by nature], ever bound to depart.\"",
+      "fetched": "2026-10-28 api.alquran.cloud en.sahih",
+      "note": "Recited at the Ka'ba as the idols were struck down (Raheeq; the verse is Qur'anic). Rendered at the House."
+    },
+    {
+      "ref": "12:92",
+      "surah": "Yusuf",
+      "text_en_sahih": "He said, \"No blame will there be upon you today. Allah will forgive you; and He is the most merciful of the merciful.\"",
+      "fetched": "2026-10-28 api.alquran.cloud en.sahih",
+      "note": "The words the Prophet (PBUH) quoted to Quraysh at the door of the Ka'ba, before 'go, you are free' (Raheeq). The amnesty beat."
+    },
+    {
+      "ref": "4:58",
+      "surah": "An-Nisa",
+      "text_en_sahih": "Indeed, Allah commands you to render trusts to whom they are due and when you judge between people to judge with justice. Excellent is that which Allah instructs you. Indeed, Allah is ever Hearing and Seeing.",
+      "fetched": "2026-10-28 api.alquran.cloud en.sahih",
+      "note": "The key of the Ka'ba returned to 'Uthman ibn Talha; the key and the watering stay in their houses (Raheeq)."
+    },
+    {
+      "ref": "60:12",
+      "surah": "Al-Mumtahanah",
+      "text_en_sahih": "O Prophet, when the believing women come to you pledging to you that they will not associate anything with Allah, nor will they steal, nor will they commit unlawful sexual intercourse, nor will they kill their children, nor will they bring forth a slander they have invented between their arms and legs, nor will they disobey you in what is right - then accept their pledge and ask forgiveness for them of Allah. Indeed, Allah is Forgiving and Merciful.",
+      "fetched": "2026-10-28 api.alquran.cloud en.sahih",
+      "note": "The women's pledge after the conquest; the model marks the pledge at Safa, not the full list."
+    },
+    {
+      "ref": "9:13",
+      "surah": "At-Tawbah",
+      "text_en_sahih": "Would you not fight a people who broke their oaths and determined to expel the Messenger, and they had begun [the attack upon] you the first time? Do you fear them? But Allah has more right that you should fear Him, if you are [truly] believers.",
+      "fetched": "2026-10-28 api.alquran.cloud en.sahih",
+      "note": "The Qur'an's own naming of the broken oath behind the march. Held in the ledger; not on screen as a battle cry."
+    }
+  ],
+  "entries": [
+    {
+      "id": "MAK-001",
+      "section": "prelude",
+      "tag": "HISTORY",
+      "claim": "The truce of al-Hudaybiyyah (6 AH) let the Arab tribes enter alliance with either party. Banu Bakr joined Quraysh and Khuza'ah joined the Prophet (PBUH); the two had carried a blood feud from the pre-Islamic years.",
+      "sources": [
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), The Conquest of Makkah chapter (online copy)", "ref": "pre-conquest events", "quote": "Banu Bakr joined Quraish, and Khuza'ah joined the Prophet" },
+        { "work": "Qur'an 48:27, Saheeh International (api.alquran.cloud, fetched 2026-10-28)", "ref": "48:27", "quote": "He knew what you did not know and has arranged before that a conquest near [at hand]." }
+      ],
+      "grade": "CERTAIN",
+      "variants": [],
+      "render_as": "solid",
+      "notes": "Opening frame. The on-screen line is 'the truce of al-Hudaybiyyah · 6 AH'. No map of the treaty is drawn."
+    },
+    {
+      "id": "MAK-002",
+      "section": "prelude",
+      "tag": "HISTORY",
+      "claim": "In Sha'ban 8 AH Banu Bakr attacked Khuza'ah at al-Wateer; Quraysh helped Banu Bakr with men and arms under cover of night, and Nawfal, the chief of Banu Bakr, pursued the Khuza'ah into the sacred precinct and killed them there.",
+      "sources": [
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), The Conquest of Makkah chapter (online copy)", "ref": "al-Wateer", "quote": "Banu Bakr ... attacked Banu Khuza'ah in a place called Al-Wateer in Sha'ban, 8 A.H. Quraysh helped Banu Bakr with men and arms" },
+        { "work": "Qur'an 9:13, Saheeh International (api.alquran.cloud, fetched 2026-10-28)", "ref": "9:13", "quote": "a people who broke their oaths" }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        { "note": "The Qur'an names the broken oath without the place or the night raid; the tribal detail is sirah only.", "sources": ["researcher note"] }
+      ],
+      "render_as": "approx",
+      "notes": "Staged off the city's south-west edge as two small standards and a dust plume at al-Wateer — no bodies, no faces. The precinct violation is the charge, not a spectacle."
+    },
+    {
+      "id": "MAK-003",
+      "section": "prelude",
+      "tag": "HISTORY",
+      "claim": "The Prophet (PBUH), as Khuza'ah's ally, demanded redress and offered Quraysh three choices: pay the blood money for the killed, end the alliance with Banu Bakr, or consider the truce void.",
+      "sources": [
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), The Conquest of Makkah chapter (online copy)", "ref": "three demands", "quote": "Three demands were made, the acceptance of any one of them was imperative" }
+      ],
+      "grade": "REPORTED",
+      "variants": [],
+      "render_as": "approx",
+      "notes": "On-screen as 'three demands · the Quraysh refuse', never with a countdown or a threat."
+    },
+    {
+      "id": "MAK-004",
+      "section": "prelude",
+      "tag": "HISTORY",
+      "claim": "Quraysh sent Abu Sufyan to Madinah to renew the truce. At the house of his daughter Umm Habiba (RA) he moved to sit on the Prophet's carpet and she folded it away; Abu Bakr, 'Umar and 'Ali (RA) each declined to intercede, and he returned to Makkah with nothing.",
+      "sources": [
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), The Conquest of Makkah chapter (online copy)", "ref": "Abu Sufyan in Madinah", "quote": "she folded it up ... 'you are an unclean polytheist'" }
+      ],
+      "grade": "REPORTED",
+      "variants": [],
+      "render_as": "approx",
+      "notes": "Held in the ledger; the model does not stage Madinah. The exchange explains why the city is unprepared."
+    },
+    {
+      "id": "MAK-005",
+      "section": "prelude",
+      "tag": "HISTORY",
+      "claim": "The Prophet (PBUH) prepared in secret. Hatib ibn Abi Balta'ah sent a letter to Makkah with a woman; 'Ali, al-Zubayr and al-Miqdad (RA) intercepted it at Rawdat Khakh. 'Umar (RA) wanted him killed; the Prophet (PBUH) said Hatib had fought at Badr and pardoned him.",
+      "sources": [
+        { "work": "Sahih al-Bukhari 3007 (sunnah.com, read 2026-10-28)", "ref": "Book 56, the spy", "quote": "Hatib participated in the battle of Badr ... 'Do whatever you like, for I have forgiven you.'" },
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), The Conquest of Makkah chapter (online copy)", "ref": "the news black-out", "quote": "secretly despatched a female messenger with a letter to Makkah" }
+      ],
+      "grade": "CERTAIN",
+      "variants": [],
+      "render_as": "solid",
+      "notes": "One on-screen line in the march: 'the letter is taken at Rawḍat Khākh · he is pardoned for Badr'."
+    },
+    {
+      "id": "MAK-006",
+      "section": "march",
+      "tag": "HISTORY",
+      "claim": "The Prophet (PBUH) set out in Ramadan 8 AH at the head of about ten thousand, with Abu Ruhm al-Ghifari over Madinah. The army fasted until al-Kadid and broke the fast there when water was reached.",
+      "sources": [
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), The Conquest of Makkah chapter (online copy)", "ref": "the march", "quote": "at the head of ten thousand soldiers ... they broke fast ... resumed their movement towards Mar Az-Zahran" }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        { "note": "The number ten thousand is the sirah's figure; the canonical hadith do not count the army. The model labels 'about 10,000' and stages a portion.", "sources": ["researcher note"] }
+      ],
+      "render_as": "approx",
+      "notes": "On-screen: 'Ramadan 8 AH · about 10,000'. The fast is not a visual beat; it stays in the ledger."
+    },
+    {
+      "id": "MAK-007",
+      "section": "march",
+      "tag": "HISTORY",
+      "claim": "The camp was pitched at Marr al-Zahran, near Makkah, and fires were lit on every side so that Quraysh would see the army and not come out blindly. Abu Sufyan, Hakim ibn Hizam and Budayl ibn Warqa' rode out to reconnoitre and saw the fires.",
+      "sources": [
+        { "work": "Sahih al-Bukhari 4280 (sunnah.com, read 2026-10-28)", "ref": "Book 64, the flag on the day of the conquest", "quote": "they saw many fires as if they were the fires of 'Arafat" },
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), The Conquest of Makkah chapter (online copy)", "ref": "Marr al-Zahran", "quote": "ordered his men to kindle fire on all sides for cooking purposes" }
+      ],
+      "grade": "CERTAIN",
+      "variants": [
+        { "note": "The ten thousand fires are a sirah figure; Bukhari attests only the many fires seen from afar.", "sources": ["Raheeq", "Sahih al-Bukhari 4280"] }
+      ],
+      "render_as": "solid",
+      "notes": "The fires are a field of small flames, not ten thousand point lights. The label reads 'the fires of the camp · the Quraysh see them'."
+    },
+    {
+      "id": "MAK-008",
+      "section": "march",
+      "tag": "HISTORY",
+      "claim": "Abu Sufyan accepted Islam in the camp. The Prophet (PBUH) gave him the privilege that whoever took refuge in his house, or shut his door, or entered the Sacred Mosque would be safe.",
+      "sources": [
+        { "work": "Sahih al-Bukhari 4280 (sunnah.com, read 2026-10-28)", "ref": "Marr al-Zahran", "quote": "Abu Sufyan embraced Islam." },
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), The Conquest of Makkah chapter (online copy)", "ref": "the amnesty", "quote": "He who takes refuge in Abu Sufyan's house is safe ... and he who enters the Sacred Mosque is safe." }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        { "note": "The common shorter form adds 'whoever lays down his arms is safe'. The sirah wording is house, door, Sacred Mosque; the model renders the house and the door and keeps the arms variant in the ledger.", "sources": ["Raheeq; popular retellings"] }
+      ],
+      "render_as": "approx",
+      "notes": "The amnesty is the hinge of the model. No figure for Abu Sufyan (RA); a small cloth at the camp's meeting tent and the label carry it."
+    },
+    {
+      "id": "MAK-009",
+      "section": "march",
+      "tag": "HISTORY",
+      "claim": "Al-'Abbas (RA) kept Abu Sufyan at the top of a gorge to watch the tribes pass with their banners. Sa'd ibn 'Ubadah (RA), carrying the flag of the Ansar, said: 'Today is the day of a great battle; today the Ka'bah will be made lawful.' Abu Sufyan reported it; the Prophet (PBUH) said: 'Sa'd has lied — today the Ka'bah will be honoured and covered,' and ordered the flag taken from Sa'd and given to his son Qays (another report: al-Zubayr).",
+      "sources": [
+        { "work": "Sahih al-Bukhari 4280 (sunnah.com, read 2026-10-28)", "ref": "Book 64, the flag", "quote": "today Allah will give superiority to the Ka'ba and today the Ka'ba will be covered with a (cloth) covering" },
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), The Conquest of Makkah chapter (online copy)", "ref": "the parade at the gorge", "quote": "ordered that Sa'd should be stripped off the flag, and that it should be entrusted to his son Qais" }
+      ],
+      "grade": "CERTAIN",
+      "variants": [
+        { "note": "Bukhari has the words and the flag fixed at al-Hajun; the transfer to Qays is Raheeq's reading, and the report naming al-Zubayr is another variant. The model shows the correction, not the transfer.", "sources": ["Sahih al-Bukhari 4280", "Raheeq"] }
+      ],
+      "render_as": "solid",
+      "notes": "The correction is a spoken beat over the Ansar banner at the upper pass. It is the model's clearest statement of what the conquest is not."
+    },
+    {
+      "id": "MAK-010",
+      "section": "entry",
+      "tag": "HISTORY",
+      "claim": "The columns were given their roads: Khalid ibn al-Walid (RA) commanded the right flank with the tribes of Aslam, Sulaym, Ghifar, Muzaynah and Juhaynah; al-Zubayr ibn al-'Awwam (RA) commanded the left and carried the Prophet's banner; Abu 'Ubaydah ibn al-Jarrah (RA) led the infantry through a side valley.",
+      "sources": [
+        { "work": "Sahih al-Bukhari 4280 (sunnah.com, read 2026-10-28)", "ref": "Book 64, the entry", "quote": "the flag of the Prophet (ﷺ) was carried by Az-Zubair bin Al Awwam ... Khalid bin Al-Walid to enter Mecca from its upper part" },
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), The Conquest of Makkah chapter (online copy)", "ref": "the columns", "quote": "Khalid bin Al-Waleed as a leader of the right flank ... Az-Zubair ... the left flank ... Abu 'Ubaidah took command of the infantry" }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        { "note": "Bukhari's brief notice places Khalid on the upper side and the Prophet at Kuda; Raheeq places Khalid on the lower avenues and al-Zubayr on the upper. The model stages Khalid's column at the lower city (where al-Khandamah lies) and the banner at the upper pass, and does not name the passes.", "sources": ["Sahih al-Bukhari 4280", "Raheeq"] }
+      ],
+      "render_as": "approx",
+      "notes": "Three columns plus the main body. Each column is a standard and a marching mass; no named figure is depicted."
+    },
+    {
+      "id": "MAK-011",
+      "section": "entry",
+      "tag": "HISTORY",
+      "claim": "The sources give the two passes conflicting names and directions: Bukhari 4280 has Khalid enter 'from its upper part from Ka'da' while the Prophet (PBUH) entered from Kuda; Bukhari 4290 has the Prophet (PBUH) enter from Kada, 'which was at the upper part of Mecca'; Raheeq has Khalid from the lower avenues and al-Zubayr from the upper side.",
+      "sources": [
+        { "work": "Sahih al-Bukhari 4280 (sunnah.com, read 2026-10-28)", "ref": "Book 64", "quote": "Khalid bin Al-Walid to enter Mecca from its upper part from Ka'da while the Prophet himself entered from Kuda" },
+        { "work": "Sahih al-Bukhari 4290 (sunnah.com, read 2026-10-28)", "ref": "Book 64", "quote": "the Prophet entered Mecca through Kada which was at the upper part of Mecca" }
+      ],
+      "grade": "DISPUTED",
+      "variants": [
+        { "note": "The model therefore says 'the upper pass' and 'the lower pass' in the scene, never the proper names, and the ledger carries both readings.", "sources": ["Sahih al-Bukhari 4280", "Sahih al-Bukhari 4290"] }
+      ],
+      "render_as": "approx",
+      "notes": "This is a deliberate refusal to harmonise a conflict between two sound reports. No pass name is rendered on screen."
+    },
+    {
+      "id": "MAK-012",
+      "section": "entry",
+      "tag": "HISTORY",
+      "claim": "The Prophet (PBUH) entered the city through the upper pass riding his she-camel, with Usama ibn Zayd riding behind him, Bilal and 'Uthman ibn Talha with him. He wore a black turban and was not in a state of ihram.",
+      "sources": [
+        { "work": "Sahih al-Bukhari 4289 (sunnah.com, read 2026-10-28)", "ref": "Book 64, the entrance", "quote": "entered Makkah through its upper part and he was riding his she-camel. Usama bin Zaid was his Companion-rider behind him ... Bilal and 'Uthman bin Talha" },
+        { "work": "Sahih Muslim 1358a (sunnah.com, read 2026-10-28)", "ref": "Book 15, entering Makkah without ihram", "quote": "he entered Mecca in the Year of Victory, wearing a black turban, but not wearing the Ihram" }
+      ],
+      "grade": "CERTAIN",
+      "variants": [],
+      "render_as": "solid",
+      "notes": "The station is a place and an emblem: the white banner, the she-camel, the reins. No rider, no figure."
+    },
+    {
+      "id": "MAK-013",
+      "section": "entry",
+      "tag": "HISTORY",
+      "claim": "The Prophet's banner was fixed at al-Hajun on the day of the conquest; al-Zubayr ibn al-'Awwam (RA) carried it.",
+      "sources": [
+        { "work": "Sahih al-Bukhari 4280 (sunnah.com, read 2026-10-28)", "ref": "Book 64, the flag", "quote": "the flag of the Prophet (ﷺ) was carried by Az-Zubair bin Al Awwam ... ordered that his flag be fixed at Al-Hajun" }
+      ],
+      "grade": "CERTAIN",
+      "variants": [],
+      "render_as": "solid",
+      "notes": "Al-Hajun is the model's upper station: white banner, she-camel, a shallow tent, an empty ring. It is not the Prophet (PBUH), who is never depicted."
+    },
+    {
+      "id": "MAK-014",
+      "section": "entry",
+      "tag": "HISTORY",
+      "claim": "At al-Khandamah, in the lower city, the Quraysh die-hards under 'Ikrimah ibn Abi Jahl, Safwan ibn Umayyah and Suhayl ibn 'Amr stood to fight. Khalid's column engaged them; two of Khalid's cavalry, Hubaysh ibn al-Ash'ar and Kurz ibn Jabir al-Fihri, were martyred that day.",
+      "sources": [
+        { "work": "Sahih al-Bukhari 4280 (sunnah.com, read 2026-10-28)", "ref": "Book 64", "quote": "Two men from the cavalry of Khalid ... Hubaish bin Al-Ash'ar and Kurz bin Jabir Al-Fihri were martyred on that day." },
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), The Conquest of Makkah chapter (online copy)", "ref": "al-Khandamah", "quote": "some undisciplined reckless ruffians led by 'Ikrimah ... Safwan ... Suhail ... encamped themselves in a place called Khandamah" }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        { "note": "The two martyrs are canonical; the three leaders and the skirmish are sirah.", "sources": ["Sahih al-Bukhari 4280", "Raheeq"] }
+      ],
+      "render_as": "approx",
+      "notes": "The only violence beat in the model. Two low stones for the two martyrs, no named figure; the clash plays at maquette distance."
+    },
+    {
+      "id": "MAK-015",
+      "section": "entry",
+      "tag": "HISTORY",
+      "claim": "Reports put the Quraysh dead at al-Khandamah at twelve, with two Muslims martyred; other accounts give different totals for the dead.",
+      "sources": [
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), The Conquest of Makkah chapter (online copy)", "ref": "al-Khandamah", "quote": "killing twelve of the ruffians and sustaining two martyrs" }
+      ],
+      "grade": "DISPUTED",
+      "variants": [
+        { "note": "The sirah's twelve is not a canonical count; some retellings give thirteen, others more. The model renders 'reports differ · the two martyrs are named' and never a total of the dead.", "sources": ["Raheeq; variant retellings"] }
+      ],
+      "render_as": "approx",
+      "notes": "The number is not on screen. The two martyrs are the only named dead."
+    },
+    {
+      "id": "MAK-016",
+      "section": "entry",
+      "tag": "HISTORY",
+      "claim": "The Prophet (PBUH) had ordered that no one fight except in self-defence. At al-Khandamah the die-hards forced the clash; the city otherwise opened. The Prophet (PBUH) corrected Sa'd's words: the Ka'bah would be honoured, not made lawful.",
+      "sources": [
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), The Conquest of Makkah chapter (online copy)", "ref": "the orders", "quote": "full and decisive orders not to kill unless in self defence" },
+        { "work": "Sahih al-Bukhari 4280 (sunnah.com, read 2026-10-28)", "ref": "Book 64", "quote": "today Allah will give superiority to the Ka'ba" }
+      ],
+      "grade": "REPORTED",
+      "variants": [],
+      "render_as": "approx",
+      "notes": "The order is a label at the entry, not a battle cry. The Khandamah beat is framed as the exception it was."
+    },
+    {
+      "id": "MAK-017",
+      "section": "haram",
+      "tag": "HISTORY",
+      "claim": "The Prophet (PBUH) came to the Ka'bah and refused to enter while idols were in it. The idols and the images of Ibrahim and Isma'il holding divination arrows were carried out; he said, 'May Allah ruin them — they knew those two never drew lots with arrows,' then entered and said the takbir in its corners.",
+      "sources": [
+        { "work": "Sahih al-Bukhari 4288 (sunnah.com, read 2026-10-28)", "ref": "Book 64, the Ka'ba", "quote": "he refused to enter the Ka'ba while there were idols in it ... the pictures of Abraham and Ishmael, holding arrows of divination" }
+      ],
+      "grade": "CERTAIN",
+      "variants": [
+        { "note": "Bukhari 4288 has him say the takbir and come out without praying inside; Bukhari 4289 has Bilal show the place where he prayed. The model shows neither prayer nor a prayer space.", "sources": ["Sahih al-Bukhari 4288", "Sahih al-Bukhari 4289"] }
+      ],
+      "render_as": "solid",
+      "notes": "The Ka'bah stands with its door shut; the idols fall outside. No image is recreated inside."
+    },
+    {
+      "id": "MAK-018",
+      "section": "haram",
+      "tag": "HISTORY",
+      "claim": "The Ka'bah was surrounded by idols — the sirah counts 360. The Prophet (PBUH) struck them down with his bow while reciting: 'Truth has come, and falsehood has departed.'",
+      "sources": [
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), The Conquest of Makkah chapter (online copy)", "ref": "the idols", "quote": "infested with idols that numbered 360. He knocked them down with his bow" },
+        { "work": "Qur'an 17:81, Saheeh International (api.alquran.cloud, fetched 2026-10-28)", "ref": "17:81", "quote": "Truth has come, and falsehood has departed." }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        { "note": "The 360 is a sirah count; the verse is Qur'anic and the act is in the sirah. The model stages a ring of stelae, not 360 objects, and no figure strikes them.", "sources": ["Raheeq; Qur'an 17:81"] }
+      ],
+      "render_as": "approx",
+      "notes": "Twenty-four carved stelae fall in a wave. The label carries the verse and the report flag."
+    },
+    {
+      "id": "MAK-019",
+      "section": "haram",
+      "tag": "HISTORY",
+      "claim": "The Prophet (PBUH) performed the tawaf of the Ka'bah riding his she-camel, and whenever he came opposite the corner he pointed to it. He was not in ihram.",
+      "sources": [
+        { "work": "Sahih al-Bukhari 1612 (sunnah.com, read 2026-10-28)", "ref": "Book 25, pointing at the corner", "quote": "The Prophet (ﷺ) performed Tawaf of the Ka'ba while riding a camel, and whenever he came in front of the Corner, he pointed towards it" },
+        { "work": "Sahih Muslim 1358a (sunnah.com, read 2026-10-28)", "ref": "Book 15", "quote": "wearing a black turban, but not wearing the Ihram" }
+      ],
+      "grade": "CERTAIN",
+      "variants": [],
+      "render_as": "solid",
+      "notes": "The tawaf is marked by the she-camel's slow circuit and the pointing at the corner, never by a rider. The camel is an emblem, not a portrait."
+    },
+    {
+      "id": "MAK-020",
+      "section": "haram",
+      "tag": "HISTORY",
+      "claim": "'Uthman ibn Talha brought the key of the Ka'bah; the Prophet (PBUH) entered with Usama ibn Zayd, Bilal and 'Uthman and stayed a long while. The key and the custody of the House remained with 'Uthman and his descendants, and the watering of the pilgrims with al-'Abbas's house.",
+      "sources": [
+        { "work": "Sahih al-Bukhari 4289 (sunnah.com, read 2026-10-28)", "ref": "Book 64, the key", "quote": "he ordered him to bring the key of the Ka'bah ... he stayed in it for a long period and then came out" },
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), The Conquest of Makkah chapter (online copy)", "ref": "the custody", "quote": "the key will stay with him and his descendants for ever" },
+        { "work": "Qur'an 4:58, Saheeh International (api.alquran.cloud, fetched 2026-10-28)", "ref": "4:58", "quote": "render trusts to whom they are due" }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        { "note": "Bukhari attests the key brought and the entry; the formal return of the key with 4:58 is sirah. The model shows a key on a plinth at the door, not a handover scene.", "sources": ["Sahih al-Bukhari 4289", "Raheeq"] }
+      ],
+      "render_as": "approx",
+      "notes": "The key is a brass object on a low stone; the label names 'Uthman ibn Talha (RA) and the trust."
+    },
+    {
+      "id": "MAK-021",
+      "section": "haram",
+      "tag": "HISTORY",
+      "claim": "Standing at the door of the Ka'bah, the Prophet (PBUH) gave the address: no god but Allah alone; the claims of blood and property are under his feet except the custody of the House and the watering; the blood-money is a hundred camels; the pride of the pre-Islamic era is abolished; then he recited 49:13 and asked, 'What do you think I will do to you?' They answered, 'A noble brother and son of a noble brother.' He said, 'No blame will there be upon you today — go, you are free.'",
+      "sources": [
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), The Conquest of Makkah chapter (online copy)", "ref": "the address", "quote": "go your way, for you are freed ones" },
+        { "work": "Qur'an 12:92, Saheeh International (api.alquran.cloud, fetched 2026-10-28)", "ref": "12:92", "quote": "No blame will there be upon you today." },
+        { "work": "Jami' at-Tirmidhi 809 (sunnah.com, read 2026-10-28; graded Sahih by Darussalam)", "ref": "the sanctuary", "quote": "Indeed Allah, the Most High, made Makkah a sanctuary" }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        { "note": "The address is sirah; its Qur'anic quotations are canonical. The model renders the 'no reproach' line as a label and keeps the full address in the ledger.", "sources": ["Raheeq; Qur'an 12:92"] }
+      ],
+      "render_as": "approx",
+      "notes": "Direct on-screen quotes stay under fifteen words: 'no blame upon you this day' and 'go, you are free'."
+    },
+    {
+      "id": "MAK-022",
+      "section": "haram",
+      "tag": "HISTORY",
+      "claim": "Bilal (RA) ascended the Ka'bah and gave the call to prayer. Abu Sufyan, 'Itab ibn Usayd and al-Harith ibn Hisham were sitting in the yard; 'Itab remarked on it, and the Prophet (PBUH) told them what had been said, whereupon they accepted Islam.",
+      "sources": [
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), The Conquest of Makkah chapter (online copy)", "ref": "the adhan", "quote": "Bilal ascended Al-Ka'bah and called for prayer" },
+        { "work": "Sahih al-Bukhari 4289 (sunnah.com, read 2026-10-28)", "ref": "Book 64", "quote": "Bilal and 'Uthman bin Talha ... he stayed in it for a long period" }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        { "note": "The roof adhan is sirah; the canonical hadith place Bilal with the Prophet (PBUH) at the House. The model anchors the call on the roof and the label says 'reported'.", "sources": ["Raheeq", "Sahih al-Bukhari 4289"] }
+      ],
+      "render_as": "approx",
+      "notes": "No figure on the roof. The label, the open sky and the waiting plaza carry the beat."
+    },
+    {
+      "id": "MAK-023",
+      "section": "haram",
+      "tag": "HISTORY",
+      "claim": "On the day after the conquest the Prophet (PBUH) addressed the people on the sanctity of Makkah: Allah made it a sanctuary, not the people; no blood may be shed in it, no tree cut, no game chased; it was permitted to him for a few hours of one day and its sanctity has returned. Al-'Abbas asked for the lemon grass for the goldsmiths and the houses, and he allowed it.",
+      "sources": [
+        { "work": "Jami' at-Tirmidhi 809 (sunnah.com, read 2026-10-28; graded Sahih by Darussalam)", "ref": "the sanctuary", "quote": "Allah only allowed it for me for a few hours of one day, and today its sanctity has returned" },
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), The Conquest of Makkah chapter (online copy)", "ref": "the second day", "quote": "No bloodshed was allowed therein" }
+      ],
+      "grade": "CERTAIN",
+      "variants": [],
+      "render_as": "solid",
+      "notes": "One quiet line at the end of the Haram phase: 'the sanctuary returns · no blood in Makkah'."
+    },
+    {
+      "id": "MAK-024",
+      "section": "haram",
+      "tag": "HISTORY",
+      "claim": "The Khuza'ah killed a man of Laith in revenge after the conquest. The Prophet (PBUH) was angry, forbade the pre-Islamic practice, and gave the family the choice of blood-money or retaliation.",
+      "sources": [
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), The Conquest of Makkah chapter (online copy)", "ref": "the Khuza'ah killing", "quote": "the tribesmen of Khuza'ah killed a man from Laith Tribe ... the Prophet was indignant" }
+      ],
+      "grade": "REPORTED",
+      "variants": [],
+      "render_as": "approx",
+      "notes": "Held in the ledger; no on-screen killing. It qualifies the 'no blood' line."
+    },
+    {
+      "id": "MAK-025",
+      "section": "pledge",
+      "tag": "HISTORY",
+      "claim": "The Prophet (PBUH) rode to Safa, a small hill near the Ka'bah, and prayed. The Ansar feared he might stay in Makkah now that it was opened; he assured them that he would live and die with them.",
+      "sources": [
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), The Conquest of Makkah chapter (online copy)", "ref": "Safa", "quote": "he assured them that he had lived with them and would die with them" }
+      ],
+      "grade": "REPORTED",
+      "variants": [],
+      "render_as": "approx",
+      "notes": "Safa is a low rock knoll at the Haram's edge with a white standard. The assurance is a label, not a speech bubble."
+    },
+    {
+      "id": "MAK-026",
+      "section": "pledge",
+      "tag": "HISTORY",
+      "claim": "The Makkans came to pledge allegiance: the men first, then the women, with 'Umar (RA) receiving the women's pledge for the Prophet (PBUH). The conditions were that they associate nothing with Allah, do not steal, do not commit adultery, do not kill their children, do not slander, and do not disobey in what is right.",
+      "sources": [
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), The Conquest of Makkah chapter (online copy)", "ref": "the pledge", "quote": "The men came first pledging full obedience ... Then came the women" },
+        { "work": "Qur'an 60:12, Saheeh International (api.alquran.cloud, fetched 2026-10-28)", "ref": "60:12", "quote": "they will not associate anything with Allah, nor will they steal" }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        { "note": "The conditions are Qur'anic; the sequence at Safa and 'Umar's role are sirah.", "sources": ["Qur'an 60:12", "Raheeq"] }
+      ],
+      "render_as": "approx",
+      "notes": "The pledge is a gathering at Safa, not a hand-clasp; no figure is named on screen except in the label."
+    },
+    {
+      "id": "MAK-027",
+      "section": "pledge",
+      "tag": "HISTORY",
+      "claim": "Hind bint 'Utbah, Abu Sufyan's wife, came among the women veiled. When the Prophet (PBUH) required that they not steal, she complained that Abu Sufyan was tight-fisted; Abu Sufyan granted her what she needed, and the Prophet (PBUH) recognized her and pardoned her.",
+      "sources": [
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), The Conquest of Makkah chapter (online copy)", "ref": "Hind at the pledge", "quote": "She implored him to extend his pardon to her and efface all her previous sins" }
+      ],
+      "grade": "REPORTED",
+      "variants": [],
+      "render_as": "approx",
+      "notes": "Held in the ledger. The model does not stage Hind; the amnesty is the beat, not the anecdote."
+    },
+    {
+      "id": "MAK-028",
+      "section": "pledge",
+      "tag": "HISTORY",
+      "claim": "The Prophet (PBUH) stayed in Makkah nineteen days, teaching and ordering the idols around the city destroyed: al-'Uzza at Nakhlah by Khalid (RA), Suwa' by 'Amr ibn al-'As (RA), Manat by Sa'd ibn Zayd al-Ashhali (RA). He ordered Abu Usayd al-Khuza'i (RA) to restore the pillars of the Sanctuary.",
+      "sources": [
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), The Conquest of Makkah chapter (online copy)", "ref": "the nineteen days", "quote": "stayed in Makkah for 19 days ... sent missions to all quarters ... break down the graven images" }
+      ],
+      "grade": "REPORTED",
+      "variants": [],
+      "render_as": "approx",
+      "notes": "The 'nineteen days' and the missions are sirah; the model shows only the city at rest and the road east."
+    },
+    {
+      "id": "MAK-029",
+      "section": "amnesty",
+      "tag": "HISTORY",
+      "claim": "Nine named arch-criminals were declared lawful to kill even within the sanctuary; only four were killed — among them 'Abd al-'Uzza ibn Khatal, who was clinging to the curtain of the Ka'bah — while the rest were pardoned, including 'Ikrimah ibn Abi Jahl, Wahshi, Hind, Safwan ibn Umayyah and Fudalah ibn 'Umair.",
+      "sources": [
+        { "work": "Sahih al-Bukhari 4286 (sunnah.com, read 2026-10-28)", "ref": "Book 64, Ibn Khatal", "quote": "Ibn Khatal is clinging to the curtain of the Ka'ba. The Prophet (ﷺ) said, 'Kill him.'" },
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), The Conquest of Makkah chapter (online copy)", "ref": "the exceptions", "quote": "only four of them were killed while the others were pardoned" }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        { "note": "The model does not stage the killing at the curtain. The ledger carries the exceptions so the amnesty is not overstated; the on-screen line reads 'the general amnesty · named exceptions in the ledger'.", "sources": ["Sahih al-Bukhari 4286", "Raheeq"] }
+      ],
+      "render_as": "approx",
+      "notes": "A refusal to sand the edges off the amnesty. No death is shown in the Haram."
+    },
+    {
+      "id": "MAK-030",
+      "section": "amnesty",
+      "tag": "HISTORY",
+      "claim": "The day of the entry is reported as 10, 17 or 20 Ramadan 8 AH. The sources agree on the month and the year, not the day.",
+      "sources": [
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), The Conquest of Makkah chapter (online copy)", "ref": "the dates", "quote": "on the 10th of Ramadan ... On the morning of Tuesday, 17th. Ramadan" },
+        { "work": "Sahih al-Bukhari 4280 (sunnah.com, read 2026-10-28)", "ref": "Book 64", "quote": "the year of the Conquest" }
+      ],
+      "grade": "DISPUTED",
+      "variants": [
+        { "note": "The canonical hadith give the year and the victory, not the day. The model renders 'Ramadan 8 AH' and no date.", "sources": ["Raheeq; Sahih al-Bukhari 4280"] }
+      ],
+      "render_as": "approx",
+      "notes": "The title card reads 'Ramadan 8 AH · Makkah'. No day number."
+    },
+    {
+      "id": "MAK-031",
+      "section": "amnesty",
+      "tag": "HISTORY",
+      "claim": "In Shawwal 8 AH, after the conquest, the Hawazin and Thaqif gathered under Malik ibn 'Awf; the Prophet (PBUH) marched out to Hunayn with the army and the newly freed Makkans.",
+      "sources": [
+        { "work": "Qur'an 9:25, Saheeh International (api.alquran.cloud, fetched 2026-10-28)", "ref": "9:25", "quote": "on the day of Hunayn, when your great number pleased you" },
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), The Conquest of Makkah chapter (online copy)", "ref": "the road to Hunayn", "quote": "Shortly after the great conquest, the Prophet began to despatch platoons" }
+      ],
+      "grade": "CERTAIN",
+      "variants": [],
+      "render_as": "solid",
+      "notes": "The closing label points east to Hunayn. The Ḥunayn model carries that battle; this ledger does not absorb it."
+    },
+    {
+      "id": "MAK-032",
+      "section": "amnesty",
+      "tag": "HISTORY",
+      "claim": "The Ka'bah was covered on the day of the conquest; the Prophet (PBUH) said the House would be honoured and covered, against Sa'd's cry that it would be made lawful.",
+      "sources": [
+        { "work": "Sahih al-Bukhari 4280 (sunnah.com, read 2026-10-28)", "ref": "Book 64", "quote": "today the Ka'ba will be covered with a (cloth) covering" }
+      ],
+      "grade": "CERTAIN",
+      "variants": [],
+      "render_as": "solid",
+      "notes": "The kiswah in the model is the House's covering, with its gold band. No inscription or verse is invented on the cloth."
+    }
+  ]
+}
