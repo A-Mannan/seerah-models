@@ -57,9 +57,9 @@ The source pages remain at `app/index.html`, `app/uhud.html`, `app/khandaq.html`
   from the muster to the reckoning; its ledger is `awaiting_owner_review`.
 - Muʿtah: live model on the shared engine — the wādī, the three standards, the nine swords and the
   ordered withdrawal; its ledger is `awaiting_owner_review`.
-- Makkah: live model on the shared engine — the valley city, the truce at al-Ḥudaybiyah, the entry
-  at al-Khandamah, the call at the door, the House cleared of the idols and the road to Ḥunayn;
-  its ledger is `awaiting_owner_review`.
+- Makkah: live model on the shared engine — the valley city, the broken truce, the camp at Marr
+  al-Ẓahrān, the entry, al-Khandamah, the House cleared of the idols, the call at the door and the
+  road to Ḥunayn; its ledger is `awaiting_owner_review`.
 - Ḥunayn: live model on the shared engine — the ambush in the valley, the stand at the station, the
   call to the Anṣār, the siege of Ṭāʾif and the spoils at Jiʿrānah; its ledger is
   `awaiting_owner_review`.
