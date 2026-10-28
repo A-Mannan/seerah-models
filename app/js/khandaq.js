@@ -149,6 +149,9 @@
   });
 
   var props = ENGINE.props(ctx, heightAt);
+  /* the marsh pools sit wide in the storm light: mute the shared teal toward
+     grey-green so the crossing never reads as open water */
+  props.mats.waterM.color.setHex(0x39413b);
   var cast = ENGINE.cast(ctx);
   var WAVERS = cast.wavers;
   var brassM = cast.mats.brassM;
@@ -707,11 +710,11 @@
      around x = 0, then shifted by the band plans onto the ditch axis. */
   ENGINE.crowd.build({
     side: 0, count: 3000, cols: 54, dxS: 1.9, dzS: 1.9, z0: -19, h: 1.9,
-    divFiles: 18, divPitch: 56, blocks: mBands, scene: scene
+    divFiles: 18, divPitch: 56, blocks: mBands, scene: scene, figLite: true
   });
   ENGINE.crowd.build({
     side: 1, count: 10000, cols: 90, dxS: 1.9, dzS: 1.9, z0: 28, h: 2.15,
-    divFiles: 30, divPitch: 62, blocks: qBands, scene: scene
+    divFiles: 30, divPitch: 62, blocks: qBands, scene: scene, figLite: true
   });
   var ENEMY_MASS = ENGINE.crowd.all().filter(function (M) { return M.side === 1; });
 

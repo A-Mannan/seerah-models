@@ -379,7 +379,7 @@
   mCentre.k = 'army'; mCentre.labelY = 5.6;
   ENGINE.crowd.build({
     side: 0, count: 3000, cols: 24, dxS: 1.7, dzS: 1.65, z0: -112, h: 1.9,
-    blocks: mBands, scene: scene
+    blocks: mBands, scene: scene, figLite: true
   });
 
   var eLeft = cast.band(1, -40, 36, null, null);
@@ -389,7 +389,7 @@
   eCentre.k = 'enemy'; eCentre.labelY = 5.9;
   ENGINE.crowd.build({
     side: 1, count: 6000, cols: 30, dxS: 1.8, dzS: 1.65, z0: 36, h: 2.15,
-    blocks: eBands, scene: scene
+    blocks: eBands, scene: scene, figLite: true
   });
 
   var PLAN_M = {

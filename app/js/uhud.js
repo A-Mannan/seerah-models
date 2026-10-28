@@ -706,7 +706,7 @@
     spoils: [
       { t0: 0, t1: 0.55, p0: [38, 26, 24], p1: [44, 22, 16], l0: [54, 6, -6], l1: [54, 5, -10],
         portrait: { p0: [42, 19, 27], p1: [47, 15, 17], l0: [52, 3, -4], l1: [52, 2, -8] } },
-      { t0: 0.55, t1: 1.001, p0: [32, 8, 8], p1: [24, 6, 14], l0: [0, 2.2, 18], l1: [-6, 1.8, 26] }
+      { t0: 0.55, t1: 1.001, p0: [16, 7, 4], p1: [8, 5.5, 12], l0: [-26, 2, 26], l1: [-34, 2, 36] }
     ],
     flank: [
       { t0: 0, t1: 0.5, p0: [60, 34, 32], p1: [52, 26, 20], l0: [64, 3, -16], l1: [58, 3, -24] },
@@ -1006,7 +1006,7 @@
     api: {
       archers: function () {
         return ARCHERS.map(function (a) {
-          return { pos: a.group.position.toArray().map(function (v) { return +v.toFixed(1); }), count: a.count };
+          return { home: [a.home[0], +heightAt(a.home[0], a.home[1]).toFixed(1), a.home[1]], count: a.count };
         });
       },
       cavalry: function () {

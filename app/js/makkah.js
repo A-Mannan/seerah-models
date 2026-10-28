@@ -798,7 +798,9 @@
   }
   var HOUSE_GEOS = [houseGeo(0), houseGeo(1), houseGeo(2), houseGeo(3)];
   var HOUSE_DIMS = [[7.2, 6.2], [8.0, 6.4], [9.6, 6.8], [8.4, 7.4]];
-  var houseTint = [0xf3e4cc, 0xe6d3b6, 0xf8ead4, 0xdecbae, 0xe9d8bd];
+  /* the palest tints are pulled back a step: under the dawn key they blew out
+     to white and two houses read as floodlit against their neighbours */
+  var houseTint = [0xe8d9bd, 0xdcc9ab, 0xe9dabb, 0xd6c2a2, 0xdecdb0];
 
   (function planTown() {
     var laneZ = [-60, -73, -86, -99, -112];

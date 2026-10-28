@@ -993,8 +993,8 @@
         portrait: { p0: [14, 40, -36], p1: [48, 34, 8], l0: [90, 14, 54], l1: [94, 17, 62] } }
     ],
     duel: [
-      { t0: 0, t1: 1.001, p0: [46, 20, -12], p1: [60, 26, 4], l0: [68, 5, 32], l1: [80, 8, 50],
-        portrait: { p0: [40, 46, -46], p1: [56, 56, -30], l0: [68, 6, 34], l1: [80, 8, 52] } }
+      { t0: 0, t1: 1.001, p0: [46, 20, -12], p1: [54, 18, -2], l0: [68, 5, 32], l1: [78, 7, 46],
+        portrait: { p0: [40, 46, -46], p1: [52, 48, -34], l0: [68, 6, 34], l1: [78, 8, 48] } }
     ],
     reckoning: [
       { t0: 0, t1: 1.001, p0: [104, 74, 30], p1: [52, 22, -46], l0: [40, 6, -58], l1: [32, 4, -88],
@@ -1055,8 +1055,9 @@
       var cap = rec.def.cap;
       var k = i > cap[0] ? 1 : (i === cap[0] ? clamp01((t - cap[1]) / 0.10) : 0);
       rec.captured = k > 0.5;
-      rec.gateL.rotation.y = -1.22 * k;
-      rec.gateR.rotation.y = 1.22 * k;
+      /* 0.95 keeps the opened leaf reading as a door, not a floating beam */
+      rec.gateL.rotation.y = -0.95 * k;
+      rec.gateR.rotation.y = 0.95 * k;
       rec.gateFlag.visible = k < 0.42;
       rec.garrison.visible = k < 0.42;
       rec.whiteFlag.visible = k > 0.30;
@@ -1188,9 +1189,10 @@
         var hy2 = heightAt(hx2, hz2) + 1.55;
         gateCarry.position.set(
           gv.x + (hx2 - gv.x) * mix,
-          gv.y + 0.4 * lift + (hy2 - gv.y) * mix,
+          gv.y + 0.9 * lift + (hy2 - gv.y) * mix,
           gv.z + (hz2 - gv.z) * mix);
-        gateCarry.rotation.set(0.08, alRy, 0.12 * (1 - mix));
+        /* angled off the fort bearing so the leaf's face reads from the duel camera */
+        gateCarry.rotation.set(0.08, alRy - 0.55, 0.12 * (1 - mix));
       } else {
         var px3 = 78.6, pz3 = 40.4;
         poseDuel(ali, 76.5, 38.0, Math.atan2(94 - 76.5, 66 - 38.0), 0, 0, -0.55, -2.35);

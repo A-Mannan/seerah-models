@@ -424,7 +424,7 @@
   mCentre.k = 'army'; mCentre.labelY = 6.8;
   var mMass = ENGINE.crowd.build({
     side: 0, count: 12000, cols: 46, dxS: 1.55, dzS: 1.5, z0: -128, h: 1.9,
-    blocks: mBands, scene: scene, divFiles: 23, divPitch: 40
+    blocks: mBands, scene: scene, divFiles: 23, divPitch: 40, figLite: true
   });
 
   var eLeft = cast.band(1, -22, 40, null, null);
@@ -434,7 +434,7 @@
   eCentre.k = 'enemy'; eCentre.labelY = 7.6;
   var eMass = ENGINE.crowd.build({
     side: 1, count: 5000, cols: 36, dxS: 1.6, dzS: 1.5, z0: 40, h: 2.15,
-    blocks: eBands, scene: scene, divFiles: 18, divPitch: 30
+    blocks: eBands, scene: scene, divFiles: 18, divPitch: 30, figLite: true
   });
 
   /* the rally: about a hundred answer the call first (HUN-016, reported) */

@@ -192,7 +192,10 @@
   props.campClutter(-21.5, -25.2); props.campClutter(-6.5, -25.4); props.campClutter(9.5, -25.2); props.campClutter(21.5, -25.5);
   props.campClutter(-14.5, -31.2); props.campClutter(4.5, -31.4);
 
-  var particles = ENGINE.particles(ctx, heightAt);
+  var particles = ENGINE.particles(ctx, heightAt, {
+    /* the sand beat sits close to the camera: a full-strength field whites out */
+    dustGain: 0.16, dustSize: 2.2
+  });
   particles.smoke.add(-19, 16.6); particles.smoke.add(20.6, 16.8);
   particles.smoke.add(-11.5, -24.6); particles.smoke.add(6.5, -25.0);
 
@@ -453,16 +456,18 @@
   var VIGNETTE = [abdur, muadh, muawwidh, abujahl, ikrimah];
   VIGNETTE.forEach(function (f) { f.group.userData.dynamicRoot = true; });
   EVENT_MARKS.push(
-    { group: abdur.group, side: 0, label: 'ʿAbdur-Raḥmān ibn ʿAwf (RA)', k: 'abdur', labelY: 3.6, event: true, priority: 4, labelAlways: true, ph: [2, 3, 4, 5, 6] },
-    { group: muadh.group, side: 0, label: 'Muʿādh (RA)', k: 'muadhFig', labelY: 2.35, event: true, priority: 3, labelAlways: true, ph: [2, 3, 4, 5, 6] },
-    { group: muawwidh.group, side: 0, label: 'Muʿawwidh (RA)', k: 'muawwidhFig', labelY: 2.35, event: true, priority: 3, labelAlways: true, ph: [2, 3, 4, 5, 6] },
-    { group: abujahl.group, side: 1, label: 'Abū Jahl', k: 'abujahlFig', labelY: 2.35, event: true, priority: 3, labelAlways: true, ph: [2, 3, 4, 5, 6] },
-    { group: ikrimah.group, side: 1, label: 'Ikrimah ibn Abi Jahl', k: 'ikrimahFig', labelY: 2.35, event: true, priority: 3, labelAlways: true, ph: [2, 3, 4, 5, 6] }
+    { group: abdur.group, side: 0, label: 'ʿAbdur-Raḥmān ibn ʿAwf (RA)', k: 'abdur', labelY: 3.6, event: true, priority: 4, labelAlways: true, ph: [4, 5, 6] },
+    { group: muadh.group, side: 0, label: 'Muʿādh (RA)', k: 'muadhFig', labelY: 2.35, event: true, priority: 3, labelAlways: true, ph: [4, 5, 6] },
+    { group: muawwidh.group, side: 0, label: 'Muʿawwidh (RA)', k: 'muawwidhFig', labelY: 2.35, event: true, priority: 3, labelAlways: true, ph: [4, 5, 6] },
+    { group: abujahl.group, side: 1, label: 'Abū Jahl', k: 'abujahlFig', labelY: 2.35, event: true, priority: 3, labelAlways: true, ph: [4, 5, 6] },
+    { group: ikrimah.group, side: 1, label: 'Ikrimah ibn Abi Jahl', k: 'ikrimahFig', labelY: 2.35, event: true, priority: 3, labelAlways: true, ph: [4, 5, 6] }
   );
   var muawwidhMark = null, abujahlMark = null;
   EVENT_MARKS.forEach(function (m) { if (m.k === 'muawwidhFig') muawwidhMark = m; if (m.k === 'abujahlFig') abujahlMark = m; });
   function updateVignette(i, t) {
-    var show = i >= 2;
+    /* the vignette belongs to the sand and the rout: five figures standing on
+       an invisible plinth through the advance read as strays */
+    var show = i >= 4;
     VIGNETTE.forEach(function (f) { f.group.visible = show; });
     if (!show) return;
     /* the two youths run from the near edge of the plinth into Abu Jahl's guard */
@@ -910,7 +915,7 @@
     particles.arrows.setAllVisible(true);
 
     /* the sand: from ʻUtbah-side cast of the Prophet (PBUH) toward the Quraysh */
-    var dustAmt = (i === 4) ? Math.sin(clamp01(t) * Math.PI) : (i === 5 && t < 0.35 ? (1 - t / 0.35) * 0.5 : 0);
+    var dustAmt = (i === 4) ? 0.7 * Math.sin(clamp01(t) * Math.PI) : (i === 5 && t < 0.35 ? (1 - t / 0.35) * 0.5 : 0);
     if (i === 5 && t > 0.05 && t < 0.6) dustAmt = Math.max(dustAmt, 0.22 + 0.16 * Math.sin(t * 9));
     particles.dust.update(dustAmt);
 

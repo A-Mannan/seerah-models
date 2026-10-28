@@ -1590,23 +1590,28 @@
       var clothC = new THREE.Color(side ? 0x6b5f4c : 0xd8cfba);
       var ironC = new THREE.Color(side ? 0x565043 : 0x9a9382);
       var woodC = new THREE.Color(0x6b5c42);
-      /* upper body only: the legs are their own instances so the march has a gait */
+      /* upper body only: the legs are their own instances so the march has a gait.
+         figLite drops the close-up dress (yoke, turban tail, two-segment arms)
+         for the mega crowds — at their viewing distance only the gait reads */
+      var lite = !!opts.figLite;
+      var armSoloGeo = lite ? new THREE.CylinderGeometry(0.045, 0.05, 0.5, 5) : null;
       var manParts = [
         { geo: bodyGeo, p: [0, 0.88, 0], c: bodyC },
         { geo: skirtGeo, p: [0, 0.60, 0], c: bodyC },
         (opts.belt === false ? null : { geo: beltGeo, p: [0, 0.79, 0], c: beltC }),
         { geo: neckGeo, p: [0, 1.225, 0], c: headC },
         { geo: headGeo, p: [0, 1.34, 0], c: headC },
-        { geo: yokeGeo, p: [0, 1.115, 0], c: bodyC },
+        lite ? null : { geo: yokeGeo, p: [0, 1.115, 0], c: bodyC },
         side
           ? { geo: helmGeo, p: [0, 1.38, 0], c: ironC }
           : { geo: turbanGeo, p: [0, 1.42, 0], c: clothC },
-        side ? null : { geo: tailGeo, p: [0, 1.325, -0.13], c: clothC },
-        { geo: armUpGeo, p: [-0.185, 1.0, 0], r: [0, 0, 0.22], c: bodyC },
-        { geo: armUpGeo, p: [0.185, 1.0, 0], r: [0, 0, -0.22], c: bodyC },
+        (side || lite) ? null : { geo: tailGeo, p: [0, 1.325, -0.13], c: clothC },
+        lite ? { geo: armSoloGeo, p: [-0.185, 0.9, 0.02], r: [0, 0, 0.22], c: bodyC } : { geo: armUpGeo, p: [-0.185, 1.0, 0], r: [0, 0, 0.22], c: bodyC },
+        lite ? { geo: armSoloGeo, p: [0.185, 0.9, 0.02], r: [0, 0, -0.22], c: bodyC } : { geo: armUpGeo, p: [0.185, 1.0, 0], r: [0, 0, -0.22], c: bodyC }
+      ].concat(lite ? [] : [
         { geo: armLoGeo, p: [-0.14, 0.77, 0.045], r: [-0.35, 0, 0.12], c: bodyC },
         { geo: armLoGeo, p: [0.14, 0.77, 0.045], r: [-0.35, 0, -0.12], c: bodyC }
-      ];
+      ]);
       var manGeo = mergeParts(manParts.filter(Boolean));
       var men = new THREE.InstancedMesh(manGeo, new THREE.MeshLambertMaterial({ vertexColors: true }), count);
       men.castShadow = castCrowd;

@@ -75,6 +75,38 @@ claim is upgraded; the two new beats enter as REPORTED entries.
   gate's manner and the model stages only the carry, marked "· reported".
 - Build ah is committed locally only; no push until owner approval.
 
+### Polish (ah fixup — the self-audit pass)
+A dense frame sweep of every phase at three points (168 stills in
+`.taste-skill/inspect/build-ah2/`) plus snapped re-shoots found and fixed what the first
+pass missed. The sweep also learned that a paused seek glides the turntable onto its shot
+over ~2 s, so probe stills must `snapCam()` — several early "bad camera" reads were
+mid-glide frames, not authored shots.
+- **Badr's Abu Jahl vignette stood on an invisible plinth** through the advance and the
+  wells (figures shown from phase 2, the stage from phase 4). Both now belong to the sand
+  and the rout, labels with them (ph 4-6).
+- **The sand beat whited out.** The dust field sat in front of the camera at full gain —
+  a wall of white cotton over the Quraysh centre. Gain 0.30 → 0.16, dot size 2.6 → 2.2,
+  and the sand amount capped at 0.7; the beat now reads as a drifting haze through the
+  banners.
+- **Uhud's spoils shot collapsed into an empty plain.** Its second move now holds the
+  Quraysh camp with the Muslim line before it and the fallen ʿAbd ad-Dār standard in frame.
+- **Khaybar's opened gate leaf read as a floating beam** edge-on (1.22 rad swing, face
+  away from the duel camera). The swing is 0.95, the carried leaf is angled off the fort
+  bearing so its face reads, and the duel shot's end pulls back less so the duel ground
+  stays in frame with the gate.
+- **Khandaq's marsh** went grey-green; its perfect teal ellipses read as open water in the
+  storm light. **Makkah's palest house tints** stepped down one value; two houses flooded
+  out to white against their neighbours.
+- **`figLite` crowds.** Khandaq, Ḥunayn and Muʿtah (9k-17k men) drop the close-up dress
+  (yoke, turban tail, two-segment arms) and keep the knee-bent gait legs: Khandaq
+  6.9 → 6.05M tris, Ḥunayn 6.0 → 5.15M, Muʿtah 4.7 → 4.2M, against baselines of 5.27 /
+  4.43 / 3.68M. Badr, Uhud, Khaybar and Makkah keep the full figure.
+- Makkah's idols were re-checked on the snapped frame: they fall outward, away from the
+  House, as the comment says — no change.
+- Gates re-run: lint **0 FAIL / 13 WARN** (standing), inspect **0 FAIL / 0 WARN** on the
+  touched pages, all seven routes boot clean at `?v=20261028ah`, chip/deep-link state
+  verified after a paused seek.
+
 ## Build ag — the sound library rebuilt to a professional bar (local, not pushed)
 The owner's verdict on the first library: "the sounds are pathetic… sword clashes
 look like a ringtone, people talking in English." It deserved it: picks were chosen
