@@ -843,7 +843,7 @@
       }
       var fallen = 0;
       if (fPhase >= 0) fallen = fPhase < i ? 1 : clamp01((t - u.plan[fPhase].fallAt) / 0.14);
-      applyPose(u, p, fallen);
+      applyPose(u, p, fallen, ENGINE.crowd.walkK(start, end, t, PHASES[i].dur, w0), k);
     }
 
     /* the standard of ʻAbd ad-Dār falls in the spoils and is raised for the
@@ -935,14 +935,19 @@
     director.applyCamera(i, t);
   }
 
-  function applyPose(u, p, fallen) {
+  function applyPose(u, p, fallen, walkK, k) {
     var g = u.group;
     var fr = easeIO(clamp01(fallen));
     g.position.x = p.x;
     g.position.z = p.z;
     g.position.y = -0.1 * fr;
     g.rotation.x = -1.42 * fr;
-    if (!fr && p.tilt) g.rotation.x = p.tilt;
+    if (!fr) {
+      /* weight: Muslims advance toward +z, Quraysh toward -z */
+      var leanDir = u.side ? -1 : 1;
+      g.rotation.x = (p.tilt || 0) + leanDir * 0.05 * (walkK || 0);
+      g.position.y = Math.abs(Math.sin(clock.frac * TOTAL * 7 + (k || 0) * 1.13)) * 0.045 * (walkK || 0);
+    }
   }
 
   /* crowd env: gait matched to travel speed per phase */
@@ -950,6 +955,10 @@
     var ph = curPhaseIdx;
     var marching = ph === 2 || ph === 3 || ph === 5;
     var fight = ph === 4 ? 1 : ph === 2 ? 0.45 : ph === 5 ? 0.7 : ph === 3 ? 0.15 : 0;
+    var marchK = Math.max(
+      ENGINE.crowd.marchK(mBands, ph, curPhaseT, PHASES[ph] ? PHASES[ph].dur : 10),
+      ENGINE.crowd.marchK(qBands, ph, curPhaseT, PHASES[ph] ? PHASES[ph].dur : 10)
+    );
     return {
       ph: ph,
       frac: clock.frac,
@@ -957,6 +966,7 @@
       fight: fight,
       disp: ph === 2 ? 0.9 : ph === 3 ? 2.4 : ph === 4 ? 0.7 : ph === 5 ? 0.85 : ph === 6 ? 0.3 : 0,
       marching: marching,
+      marchK: marchK,
       gaitHz: ph === 5 ? 1.35 : ph === 3 ? 0.95 : ph === 2 ? 0.7 : 1.0,
       gaitAmp: marching ? (ph === 5 ? 0.62 : 0.5) : (fight > 0 ? 0 : 0.04),
       leanRun: ph === 5 ? 0.22 : ph === 3 ? 0.12 : 0,

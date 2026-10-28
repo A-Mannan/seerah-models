@@ -1481,14 +1481,20 @@
         portrait: { p0: [-128, 12, -176], p1: [-86, 44, -202], l0: [-112, 4, -152], l1: [-78, 7, -118] } }
     ],
     camp: [
-      { t0: 0, t1: 1.001, p0: [-104, 5, 118], p1: [-84, 34, 120], l0: [-152, 4, 164], l1: [-160, 6, 186],
-        portrait: { p0: [-92, 16, 96], p1: [-60, 58, 96], l0: [-152, 5, 164], l1: [-160, 7, 186] } }
+      { t0: 0, t1: 0.5, p0: [-104, 5, 118], p1: [-84, 34, 120], l0: [-152, 4, 164], l1: [-160, 6, 186],
+        portrait: { p0: [-92, 16, 96], p1: [-60, 58, 96], l0: [-152, 5, 164], l1: [-160, 7, 186] } },
+      /* down into the fires: the meeting tent where Abu Sufyan comes in */
+      { t0: 0.5, t1: 1.001, p0: [-138, 7, 160], p1: [-144, 5, 152], l0: [-148, 3, 146], l1: [-148, 2.4, 147],
+        portrait: { p0: [-132, 12, 150], p1: [-138, 9, 144], l0: [-148, 3.4, 146], l1: [-148, 2.8, 147] } }
     ],
     entry: [
       /* low beside the upper column at the pass, then a rise and pull-back that
          holds the pass, the station and the House in one stack */
-      { t0: 0, t1: 1.001, p0: [-58, 7, 196], p1: [-96, 60, 256], l0: [-34, 5, 178], l1: [-20, 8, 96],
-        portrait: { p0: [-38, 11, 210], p1: [-40, 72, 270], l0: [-34, 5, 174], l1: [-30, 7, 110] } }
+      { t0: 0, t1: 0.55, p0: [-58, 7, 196], p1: [-70, 22, 216], l0: [-34, 5, 178], l1: [-30, 6, 140],
+        portrait: { p0: [-38, 11, 210], p1: [-39, 34, 232], l0: [-34, 5, 174], l1: [-32, 6, 150] } },
+      /* the white banner at al-Hajun, then the pan to the House below */
+      { t0: 0.55, t1: 1.001, p0: [-14, 8, 116], p1: [-22, 9, 104], l0: [-28, 4, 80], l1: [-8, 5, 20],
+        portrait: { p0: [-12, 10, 122], p1: [-19, 11, 112], l0: [-28, 4.4, 80], l1: [-8, 5, 24] } }
     ],
     khandama: [
       /* above the lane roofs, so the band stands clear with the House behind */
@@ -1569,15 +1575,16 @@
     west: [[-60, -158], [-60, -158], [-60, -158], [-58, -96], [-56, -44], [-50, -18], [-50, -18], [-50, -18]],
     ansar: [[-2, 188], [-2, 188], [-2, 188], [-2, 128], [-2, 104], [-2, 100], [-2, 100], [-2, 100]]
   };
-  function placeColumn(b, plan, i, t, hidden) {
+  function placeColumn(b, plan, i, t, hidden, k) {
     var start = i === 0 ? plan[0] : plan[i - 1];
     var end = plan[i];
     var w0 = i === 3 ? 0.05 : 0.06;
     var w1 = i === 3 ? 0.92 : 0.86;
-    var k = easeIO(clamp01((t - w0) / (w1 - w0)));
-    b.group.position.x = start[0] + (end[0] - start[0]) * k;
-    b.group.position.z = start[1] + (end[1] - start[1]) * k;
-    b.group.position.y = 0;
+    var kk = easeIO(clamp01((t - w0) / (w1 - w0)));
+    var wk = ENGINE.crowd.walkK(start, end, t, PHASES[i].dur, w0);
+    b.group.position.x = start[0] + (end[0] - start[0]) * kk;
+    b.group.position.z = start[1] + (end[1] - start[1]) * kk;
+    b.group.position.y = Math.abs(Math.sin(clock.frac * TOTAL * 7 + k * 1.13)) * 0.045 * wk;
     b.group.rotation.z = 0;
     b.group.visible = !hidden;
   }
@@ -1610,10 +1617,10 @@
 
     /* the four entry blocks; they march from their staging outside the pass */
     var colOn = i >= 3;
-    placeColumn(colSouth, COL_PLANS.south, i, t, !colOn);
-    placeColumn(colUpper, COL_PLANS.upper, i, t, !colOn);
-    placeColumn(colWest, COL_PLANS.west, i, t, !colOn);
-    placeColumn(colAnsar, COL_PLANS.ansar, i, t, !colOn);
+    placeColumn(colSouth, COL_PLANS.south, i, t, !colOn, 0);
+    placeColumn(colUpper, COL_PLANS.upper, i, t, !colOn, 1);
+    placeColumn(colWest, COL_PLANS.west, i, t, !colOn, 2);
+    placeColumn(colAnsar, COL_PLANS.ansar, i, t, !colOn, 3);
     COL_MASSES.forEach(function (M) { setMassVisible(M, colOn); });
 
     stationStd.group.visible = i >= 3;
@@ -1650,6 +1657,12 @@
   function crowdEnv() {
     var ph = curPhaseIdx;
     var marching = ph === 3 || ph === 4;
+    var marchK = 0;
+    for (var key in COL_PLANS) {
+      var plan = COL_PLANS[key];
+      var wk = ENGINE.crowd.walkK(plan[ph === 0 ? 0 : ph - 1], plan[ph], curPhaseT, PHASES[ph].dur, ph === 3 ? 0.05 : 0.06);
+      if (wk > marchK) marchK = wk;
+    }
     return {
       ph: ph,
       frac: clock.frac,
@@ -1657,6 +1670,7 @@
       fight: ph === 4 ? (curPhaseT > 0.14 && curPhaseT < 0.64 ? 0.66 : 0.10) : ph === 3 ? 0.04 : 0.02,
       disp: ph === 0 ? 0.05 : ph === 2 ? 0.18 : ph === 3 ? 0.30 : ph === 4 ? 0.56 : 0.26,
       marching: marching,
+      marchK: marchK,
       gaitHz: 1.0,
       gaitAmp: marching ? 0.42 : 0.06,
       leanRun: 0,

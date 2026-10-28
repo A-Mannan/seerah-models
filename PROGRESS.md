@@ -107,6 +107,36 @@ mid-glide frames, not authored shots.
   touched pages, all seven routes boot clean at `?v=20261028ah`, chip/deep-link state
   verified after a paused seek.
 
+### The cinematic pass (ah, second fixup)
+The owner's verdict after the first pass: still a prototype. Within the approved maquette
+language the gap was cinematography and motion weight, and this pass closes it at the
+engine level so every field inherits it.
+- **Gait follows velocity, not the phase table.** `ENGINE.crowd.marchK()` reads the bands'
+  actual movement each frame (both plan shapes) and the crowd's stride, bob, spear lean and
+  run-lean scale with it. A holding line plants its feet — Khandaq's siege no longer
+  marches in place — and every march settles as it arrives.
+- **Moving standards carry weight.** `ENGINE.crowd.walkK()` derives each unit's
+  instantaneous stride from its own plan move; every standard in all seven fields leans
+  into its march and steps, and settles. Badr's six champions stride with a step-bob under
+  the duel walk-out.
+- **No printed grids.** Every crowd squad now sits a deterministic beat off its printed
+  place (±0.45 m), so ranks and flanks read as men, not as a stamped rectangle.
+- **The film cut.** The long single-move phases are re-cut: Badr's duel drops to sword
+  height at the half (the champions at eye level, standards towering), Khaybar's duel goes
+  low over the champions then rises to keep the gate, Muʿtah's standards beat cuts to a low
+  angle behind the falling banner with the host bearing down, Ḥunayn's call closes on the
+  station (the mule, the reins, the hundred answering), Makkah's camp drops into the fires
+  at the meeting tent and its entry pans from the white banner to the House, Khandaq's
+  storm holds the line at the cut in the rain. Camera knocks land on Marḥab's fall, the
+  gate's tear, Muʿtah's three falls and Ḥunayn's ambush (Badr keeps its approved steady
+  camera).
+- **Dress**: Ḥunayn's thrown dust (9:18) reads as a handful, not cotton — size 2.6 → 1.6,
+  opacity 0.42; the film grade (warm cast, grain, vignette) verified mounted on every page.
+- Phone framing of the new low shots verified at 390×844 (duel lane, standards fall, the
+  charge): zero console errors.
+- Gates re-run: all seven routes boot clean, lint **0 FAIL / 13 WARN** (standing), inspect
+  **0 FAIL / 0 WARN** × 7, phase-chip state verified with the exact probe flow.
+
 ## Build ag — the sound library rebuilt to a professional bar (local, not pushed)
 The owner's verdict on the first library: "the sounds are pathetic… sword clashes
 look like a ringtone, people talking in English." It deserved it: picks were chosen

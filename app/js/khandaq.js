@@ -966,7 +966,9 @@
     ],
     storm: [
       { t0: 0, t1: 0.5, p0: [38, 12, 132], p1: [26, 8, 114], l0: [2, 4, 100], l1: [-4, 2.6, 92] },
-      { t0: 0.5, t1: 1.001, p0: [-86, 4.6, 6], p1: [-60, 3.4, 3], l0: [10, 1, 0], l1: [46, 1, 1.5] }
+      /* the line holds at the cut in the rain, then the patrol finds them gone */
+      { t0: 0.5, t1: 0.78, p0: [-44, 6.5, 26], p1: [-36, 5, 20], l0: [-18, 2.2, -2], l1: [-18, 1.8, -6] },
+      { t0: 0.78, t1: 1.001, p0: [-86, 4.6, 6], p1: [-60, 3.4, 3], l0: [10, 1, 0], l1: [46, 1, 1.5] }
     ],
     reckoning: [
       { t0: 0, t1: 0.44, p0: [64, 28, -74], p1: [36, 17, -46], l0: [-4, 4, 28], l1: [-2, 3, 48] },
@@ -1061,7 +1063,7 @@
         p.x += Math.sin(t * 8 + k * 1.7) * 0.10;
         p.z += Math.cos(t * 6 + k * 2.1) * 0.07;
       }
-      applyPose(u, p, 0);
+      applyPose(u, p, 0, ENGINE.crowd.walkK(start, end, t, PHASES[i].dur, w0), k);
     }
 
     /* the standards at the crossing: ʿAlī steps to the neck, ʿAmr falls */
@@ -1158,20 +1160,29 @@
     director.applyCamera(i, t);
   }
 
-  function applyPose(u, p, fallen) {
+  function applyPose(u, p, fallen, walkK, k) {
     var g = u.group;
     var fr = easeIO(clamp01(fallen));
     g.position.x = p.x;
     g.position.z = p.z;
     g.position.y = -0.1 * fr;
     g.rotation.x = -1.42 * fr;
-    if (!fr && p.tilt) g.rotation.x = p.tilt;
+    if (!fr) {
+      /* weight: Muslims face +z here, the Confederates face -z */
+      var leanDir = u.side ? -1 : 1;
+      g.rotation.x = (p.tilt || 0) + leanDir * 0.05 * (walkK || 0);
+      g.position.y = Math.abs(Math.sin(clock.frac * TOTAL * 7 + (k || 0) * 1.13)) * 0.045 * (walkK || 0);
+    }
   }
 
   function crowdEnv() {
     var ph = curPhaseIdx;
     var marching = ph === 1 || ph === 2 || (ph === 5 && curPhaseT > 0.15) || ph === 6;
     var fight = ph === 2 ? 0.18 : ph === 3 ? 0.4 : ph === 4 ? 0.08 : 0;
+    var marchK = Math.max(
+      ENGINE.crowd.marchK(mBands, ph, curPhaseT, PHASES[ph] ? PHASES[ph].dur : 10),
+      ENGINE.crowd.marchK(qBands, ph, curPhaseT, PHASES[ph] ? PHASES[ph].dur : 10)
+    );
     return {
       ph: ph,
       frac: clock.frac,
@@ -1179,6 +1190,7 @@
       fight: fight,
       disp: ph === 1 ? 0.8 : ph === 2 ? 0.35 : ph === 3 ? 0.25 : ph === 4 ? 0.55 : ph === 5 ? 0.5 : 0,
       marching: marching,
+      marchK: marchK,
       gaitHz: ph === 5 ? 1.1 : ph === 1 ? 0.8 : 1.0,
       gaitAmp: marching ? 0.45 : 0.03,
       leanRun: ph === 5 ? 0.12 : 0,

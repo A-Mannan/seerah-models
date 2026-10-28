@@ -993,15 +993,21 @@
         portrait: { p0: [14, 40, -36], p1: [48, 34, 8], l0: [90, 14, 54], l1: [94, 17, 62] } }
     ],
     duel: [
-      { t0: 0, t1: 1.001, p0: [46, 20, -12], p1: [54, 18, -2], l0: [68, 5, 32], l1: [78, 7, 46],
-        portrait: { p0: [40, 46, -46], p1: [52, 48, -34], l0: [68, 6, 34], l1: [78, 8, 48] } }
+      { t0: 0, t1: 0.5, p0: [46, 20, -12], p1: [52, 18, -6], l0: [68, 5, 32], l1: [72, 6, 38],
+        portrait: { p0: [40, 46, -46], p1: [48, 42, -38], l0: [68, 6, 34], l1: [72, 7, 40] } },
+      /* down over the champions, rising to keep the gate in the upper frame */
+      { t0: 0.5, t1: 1.001, p0: [60, 6.5, 22], p1: [55, 10, 12], l0: [72, 3, 34], l1: [79, 8, 45],
+        portrait: { p0: [58, 12, 6], p1: [52, 16, -2], l0: [72, 4, 36], l1: [79, 8, 46] } }
     ],
     reckoning: [
       { t0: 0, t1: 1.001, p0: [104, 74, 30], p1: [52, 22, -46], l0: [40, 6, -58], l1: [32, 4, -88],
         portrait: { p0: [122, 118, 4], p1: [46, 48, -78], l0: [38, 7, -58], l1: [30, 4, -90] } }
     ]
   };
-  var IMPACTS = [];
+  var IMPACTS = [
+    { ph: 4, t: 0.58, amp: 0.06 },
+    { ph: 4, t: 0.88, amp: 0.05 }
+  ];
   var PRESETS = {
     ground: { p: [-55, 46, -128], l: [14, 12, 60] },
     aerial: { p: [30, 175, 150], l: [20, 10, 40] },
@@ -1133,17 +1139,18 @@
     var i = info.i, t = info.t;
     curPhaseIdx = i; curPhaseT = t;
 
-    /* the three divisions */
+    /* the three divisions, with weight: a marching column leans and steps */
     for (var k = 0; k < mBands.length; k++) {
       var u = mBands[k];
       var start = i === 0 ? u.plan[0] : u.plan[i - 1];
       var end = u.plan[i];
       var w0 = i === 0 ? 0 : 0.10;
       var mm = easeIO(clamp01((t - w0) / (0.86 - w0)));
+      var wk = ENGINE.crowd.walkK(start, end, t, PHASES[i].dur, w0);
       u.group.position.x = start[0] + (end[0] - start[0]) * mm;
       u.group.position.z = start[1] + (end[1] - start[1]) * mm;
-      u.group.position.y = 0;
-      u.group.rotation.x = 0;
+      u.group.position.y = Math.abs(Math.sin(clock.frac * TOTAL * 7 + k * 1.13)) * 0.045 * wk;
+      u.group.rotation.x = 0.05 * wk; /* the Muslims face +z here */
     }
 
     /* the horse */
@@ -1239,6 +1246,7 @@
   function crowdEnv() {
     var ph = curPhaseIdx;
     var marching = ph === 1 || ph === 2 || ph === 5;
+    var marchK = ENGINE.crowd.marchK(mBands, ph, curPhaseT, PHASES[ph] ? PHASES[ph].dur : 10);
     return {
       ph: ph,
       frac: clock.frac,
@@ -1246,6 +1254,7 @@
       fight: ph === 2 ? 0.45 : ph === 3 ? 0.20 : ph === 4 ? 0.35 : 0.06,
       disp: ph === 0 ? 0.10 : ph === 1 ? 0.70 : ph === 2 ? 0.50 : ph === 3 ? 0.20 : ph === 4 ? 0.40 : 0.55,
       marching: marching,
+      marchK: marchK,
       gaitHz: ph === 4 ? 0.7 : ph === 1 ? 0.9 : 1.0,
       gaitAmp: marching ? 0.45 : 0.05,
       leanRun: marching ? 0.04 : 0,

@@ -774,8 +774,11 @@
         portrait: { p0: [34, 74, -204], p1: [16, 46, -146], l0: [0, 5, -30], l1: [0, 4, -10] } }
     ],
     standards: [
-      { t0: 0, t1: 1.001, p0: [8, 14, -50], p1: [6, 11, -38], l0: [0, 3, -14], l1: [0, 2, -12],
-        portrait: { p0: [10, 34, -72], p1: [8, 24, -54], l0: [0, 3, -12], l1: [0, 3, -11] } }
+      { t0: 0, t1: 0.55, p0: [8, 14, -50], p1: [6, 11, -38], l0: [0, 3, -14], l1: [0, 2, -12],
+        portrait: { p0: [10, 34, -72], p1: [8, 24, -54], l0: [0, 3, -12], l1: [0, 3, -11] } },
+      /* low behind the standards: the host the reports speak of bears down */
+      { t0: 0.55, t1: 1.001, p0: [-7.5, 2.8, -24], p1: [-5.5, 2.4, -21], l0: [2.5, 2.8, -12], l1: [3.5, 2.6, -9.5],
+        portrait: { p0: [-9, 6.5, -32], p1: [-6.5, 5.5, -28], l0: [2.5, 3, -12], l1: [3.5, 2.8, -9.5] } }
     ],
     swords: [
       { t0: 0, t1: 1.001, p0: [22, 9, -30], p1: [18, 7, -20], l0: [17, 2, -9], l1: [17, 1.6, -7],
@@ -790,7 +793,11 @@
         portrait: { p0: [10, 44, -104], p1: [6, 24, -66], l0: [0, 4, -24], l1: [1, 3, -18] } }
     ]
   };
-  var IMPACTS = [];
+  var IMPACTS = [
+    { ph: 3, t: 0.26, amp: 0.045 },
+    { ph: 3, t: 0.62, amp: 0.05 },
+    { ph: 3, t: 0.78, amp: 0.05 }
+  ];
   var PRESETS = {
     ground: { p: [0, 32, -216], l: [2, 4, 44] },
     aerial: { p: [40, 190, 120], l: [10, 8, 30] },
@@ -830,15 +837,17 @@
     particles.smoke.list.forEach(function (s) { s.pts.material.opacity = 0.13 * (1 - 0.55 * n); });
   }
 
-  function moveBand(u, i, t) {
+  function moveBand(u, i, t, k) {
     var start = i === 0 ? u.plan[0] : u.plan[i - 1];
     var end = u.plan[i];
     var w0 = i === 0 ? 0.06 : 0.08;
     var mm = easeIO(clamp01((t - w0) / (0.84 - w0)));
+    var wk = ENGINE.crowd.walkK(start, end, t, PHASES[i].dur, w0);
     u.group.position.x = start[0] + (end[0] - start[0]) * mm;
     u.group.position.z = start[1] + (end[1] - start[1]) * mm;
-    u.group.position.y = 0;
-    u.group.rotation.x = 0;
+    /* weight: the Muslims face +z here, the enemy host faces -z */
+    u.group.position.y = Math.abs(Math.sin(clock.frac * TOTAL * 7 + k * 1.13)) * 0.045 * wk;
+    u.group.rotation.x = (u.side ? -0.05 : 0.05) * wk;
   }
 
   function applyFrac(frac) {
@@ -846,8 +855,8 @@
     var i = info.i, t = info.t;
     curPhaseIdx = i; curPhaseT = t;
 
-    for (var k = 0; k < mBands.length; k++) moveBand(mBands[k], i, t);
-    for (var e = 0; e < eBands.length; e++) moveBand(eBands[e], i, t);
+    for (var k = 0; k < mBands.length; k++) moveBand(mBands[k], i, t, k);
+    for (var e = 0; e < eBands.length; e++) moveBand(eBands[e], i, t, e);
 
     /* the horse rides with its side; the flanks shift with the night ruse */
     var ecz = i === 0 ? 34 : i === 1 ? 32 : i === 2 ? 26 : i <= 4 ? 18 : i === 5 ? 24 : 42;
@@ -890,6 +899,10 @@
   function crowdEnv() {
     var ph = curPhaseIdx;
     var marching = ph === 1 || ph === 2 || ph === 5 || ph === 6;
+    var marchK = Math.max(
+      ENGINE.crowd.marchK(mBands, ph, curPhaseT, PHASES[ph] ? PHASES[ph].dur : 10),
+      ENGINE.crowd.marchK(eBands, ph, curPhaseT, PHASES[ph] ? PHASES[ph].dur : 10)
+    );
     return {
       ph: ph,
       frac: clock.frac,
@@ -897,6 +910,7 @@
       fight: ph === 3 ? 0.62 : ph === 4 ? 0.40 : ph === 2 ? 0.12 : 0.06,
       disp: ph === 0 ? 0.08 : ph === 1 ? 0.52 : ph === 2 ? 0.40 : ph === 3 ? 0.62 : ph === 4 ? 0.42 : ph === 5 ? 0.30 : 0.34,
       marching: marching,
+      marchK: marchK,
       gaitHz: 1.0,
       gaitAmp: marching ? 0.45 : 0.08,
       leanRun: ph === 5 ? 0.02 : 0,

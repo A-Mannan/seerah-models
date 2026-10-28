@@ -779,7 +779,9 @@
       { t0: 0, t1: 1.001, p0: [0, 30, 44], p1: [4, 27, 40], l0: [0, 1.4, 0], l1: [0, 1.4, -1] }
     ],
     duel: [
-      { t0: 0, t1: 1.001, p0: [15, 6, 10], p1: [9, 3.4, 4.5], l0: [0, 1.2, 1.6], l1: [0, 1.3, 1.2] }
+      { t0: 0, t1: 0.5, p0: [15, 6, 10], p1: [9, 3.4, 4.5], l0: [0, 1.2, 1.6], l1: [0, 1.3, 1.2] },
+      /* the lane: down at sword height with the pairs as the film cuts in */
+      { t0: 0.5, t1: 1.001, p0: [7.5, 2.6, 6.5], p1: [3.5, 1.9, 3.0], l0: [-1.5, 1.3, -0.5], l1: [0.5, 1.1, -1.2] }
     ],
     advance: [
       { t0: 0, t1: 1.001, p0: [34, 20, 22], p1: [24, 15, 8], l0: [-2, 1, 0], l1: [-4, 1, -2] }
@@ -838,6 +840,7 @@
       var end = u.plan[i] || u.plan[u.plan.length - 1];
       var w0 = 0.12 + (u._stag || 0);
       var mm = easeIO(clamp01((t - w0) / (0.84 - w0)));
+      var walkK = ENGINE.crowd.walkK(start, end, t, PHASES[i].dur, w0);
       var p = {
         x: start.x + (end.x - start.x) * mm,
         z: start.z + (end.z - start.z) * mm,
@@ -859,7 +862,15 @@
       if (u._wound && (i > u._wound.i || (i === u._wound.i && t >= u._wound.at))) {
         p.tilt = Math.max(p.tilt, u._wound.tilt);
       }
-      applyPose(u, p, fallen);
+      applyPose(u, p, fallen, walkK, k);
+      /* the champions stride out with their standards: a step-bob under the
+         walk, settling as they arrive */
+      if (u.figure) {
+        var moving = walkK > 0.02 && fallen < 0.02;
+        u.figure.group.position.y = moving
+          ? Math.abs(Math.sin(clock.frac * TOTAL * 8.5 + k * 1.31)) * 0.07 * walkK
+          : 0;
+      }
     }
 
     updateDuelArms(i, t);
@@ -917,6 +928,7 @@
     /* the sand: from ʻUtbah-side cast of the Prophet (PBUH) toward the Quraysh */
     var dustAmt = (i === 4) ? 0.7 * Math.sin(clamp01(t) * Math.PI) : (i === 5 && t < 0.35 ? (1 - t / 0.35) * 0.5 : 0);
     if (i === 5 && t > 0.05 && t < 0.6) dustAmt = Math.max(dustAmt, 0.22 + 0.16 * Math.sin(t * 9));
+    if (i === 2) dustAmt = Math.max(dustAmt, 0.12);
     particles.dust.update(dustAmt);
 
     /* the angels: gold motes over the Muslim line through the clash */
@@ -930,13 +942,19 @@
     director.applyCamera(i, t);
   }
 
-  function applyPose(u, p, fallen) {
+  function applyPose(u, p, fallen, walkK, k) {
     var g = u.group;
     g.position.x = p.x; g.position.z = p.z;
     var fr = easeIO(clamp01(fallen));
+    /* weight: a moving standard leans into its march and steps — Muslims
+       advance toward -z, Quraysh toward +z */
+    var leanDir = u.side ? 1 : -1;
     g.rotation.x = -1.42 * fr; /* a fallen standard lies flat, its figure with it */
     g.position.y = -0.1 * fr;
-    if (!fr && u === chU) g.rotation.x = 0.55 * p.tilt; /* the wounded ʻUbaydah's grievous kneel */
+    if (!fr) {
+      g.rotation.x = (u === chU ? 0.55 * p.tilt : (p.tilt || 0)) + leanDir * 0.05 * (walkK || 0);
+      g.position.y = Math.abs(Math.sin(clock.frac * TOTAL * 7 + (k || 0) * 1.13)) * 0.045 * (walkK || 0);
+    }
   }
 
   /* the crowd env: computed once per frame, reused by benchMass.
@@ -947,6 +965,10 @@
     var ph = curPhaseIdx;
     var fight = ph === 3 ? 1 : ph === 4 ? 0.75 : ph === 2 ? 0.35 : ph === 5 ? 0.25 : 0;
     var marching = ph === 2 || ph === 5;
+    var marchK = Math.max(
+      ENGINE.crowd.marchK(mBands, ph, curPhaseT, PHASES[ph] ? PHASES[ph].dur : 10),
+      ENGINE.crowd.marchK(qBands, ph, curPhaseT, PHASES[ph] ? PHASES[ph].dur : 10)
+    );
     return {
       ph: ph,
       frac: clock.frac,
@@ -954,6 +976,7 @@
       fight: fight,
       disp: ph === 2 ? 1 : ph === 3 ? 0.7 : ph === 4 ? 0.3 : ph === 5 ? 0.75 : 0,
       marching: marching,
+      marchK: marchK,
       gaitHz: ph === 5 ? 1.35 : ph === 2 ? 0.55 : 1.0,
       gaitAmp: marching ? (ph === 5 ? 0.62 : 0.5) : (fight > 0 ? 0 : 0.045),
       leanRun: ph === 5 ? 0.22 : 0,

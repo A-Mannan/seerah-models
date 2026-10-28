@@ -15,6 +15,8 @@
   /* ------------------------------ small utils */
   ENGINE.util = {
     easeIO: function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; },
+    /* the derivative of easeIO: the instantaneous speed of a plan move */
+    dEaseIO: function (t) { return t < 0.5 ? 12 * t * t : 3 * (2 - 2 * t) * (2 - 2 * t); },
     clamp01: function (t) { return Math.max(0, Math.min(1, t)); },
     hash2: function (x, y) { var s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); },
     smoothN: function (x, a, b) { var t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
@@ -1555,6 +1557,28 @@
   var CROWD_DM = new THREE.Object3D();
   ENGINE.crowd = {
     all: function () { return MASS; },
+    /* how fast a battle's bands are actually moving right now, 0..1: the gait
+       scales with this, so a holding line plants its feet instead of marching
+       in place, and a column's stride settles as it arrives. Handles both plan
+       shapes (P objects and [x, z] arrays). */
+    marchK: function (bands, i, t, dur) {
+      var s = 0;
+      for (var k = 0; k < bands.length; k++) {
+        var u = bands[k];
+        var a = i === 0 ? u.plan[0] : u.plan[i - 1];
+        var b = u.plan[i] || u.plan[u.plan.length - 1];
+        if (!a || !b) continue;
+        var ax = a.x !== undefined ? a.x : a[0], az = a.z !== undefined ? a.z : a[1];
+        var bx = b.x !== undefined ? b.x : b[0], bz = b.z !== undefined ? b.z : b[1];
+        var dist = Math.hypot(bx - ax, bz - az);
+        if (dist < 0.01) continue;
+        var w = 0.1 + (u._stag || 0);
+        var tt = U.clamp01((t - w) / (0.86 - w));
+        var sp = dist * U.dEaseIO(tt) / ((0.86 - w) * (dur || 10));
+        if (sp > s) s = sp;
+      }
+      return U.clamp01(s / 0.9);
+    },
     build: function (opts) {
       var side = opts.side, count = opts.count, cols = opts.cols;
       var dxS = opts.dxS, dzS = opts.dzS, z0 = opts.z0, h = opts.h;
@@ -1686,7 +1710,12 @@
           if (d < bd) { bd = d; best = b; }
         }
         var an = blocks[best].group.position;
-        sq.push({ lx: cx - an.x, lz: cz - an.z, block: best, hsh: hsh });
+        /* permanent raggedness: no real formation holds a printed grid — each
+           squad sits a beat off its printed place, so the mass edges and ranks
+           read as men, not as a stamped rectangle */
+        var ragX = (U.hash2(s * 3.17 + 11, 17) - 0.5) * 0.9;
+        var ragZ = (U.hash2(s * 7.71 + 5, 23) - 0.5) * 0.6;
+        sq.push({ lx: cx - an.x + ragX, lz: cz - an.z + ragZ, block: best, hsh: hsh });
         for (var m = 0; m < squadSize && idx < count; m++, idx++) {
           var recRy = (Math.abs(Math.sin(idx * 1.7) * 537) % 1) * 0.3 - 0.15;
           recs.push({
@@ -1712,16 +1741,20 @@
       MASS.push(M);
       return M;
     },
-    /* env: { ph, frac, total, fight, disp, marching, gaitHz, gaitAmp } */
+    /* env: { ph, frac, total, fight, disp, marching, gaitHz, gaitAmp, marchK }.
+       marchK (0..1, from ENGINE.crowd.marchK) is the honest gait driver: the
+       legs swing, the body bobs and the spears lean only as fast as the mass
+       is actually moving, so a holding line plants its feet. */
     update: function (env) {
       var dm = CROWD_DM;
       var ph = env.ph;
       var fight = env.fight, disp = env.disp, marching = env.marching;
+      var march = env.marchK !== undefined ? Math.max(0, Math.min(1, env.marchK)) : (marching ? 1 : 0);
       var lod = !!env.lod;
       var parity = lod ? (LOD_FLIP ^= 1) : 0;
       var now = performance.now() / 1000;
       var gaitPh = env.frac * env.total * env.gaitHz * 6.283;
-      var gaitAmp = env.gaitAmp;
+      var gaitAmp = env.gaitAmp * march;
       for (var m = 0; m < MASS.length; m++) {
         var M = MASS[m];
         var dir = M.side ? 1 : -1;
@@ -1751,9 +1784,9 @@
           var lunge = fight * 0.18 * thrust * dir;
           /* the hit ripple: a stagger wave travelling back through the ranks */
           var ripple = fight * Math.sin(now * 9 - rec.row * 1.05);
-          var lean = fight * 0.1 * thrust * dir + ripple * 0.09 + (env.leanRun || 0);
+          var lean = fight * 0.1 * thrust * dir + ripple * 0.09 + (env.leanRun || 0) * march;
           var gait = Math.sin(gaitPh + rec.fp);
-          var bob = marching * Math.abs(Math.cos(gaitPh + rec.fp)) * 0.05 * (gaitAmp / 0.5)
+          var bob = march * Math.abs(Math.cos(gaitPh + rec.fp)) * 0.05 * (gaitAmp / 0.5)
             + fight * Math.abs(Math.sin(now * 6 + rec.fp)) * 0.045;
           var cy = rec.cy, sy = rec.sy;
           var o = i * 16;
@@ -1762,7 +1795,7 @@
           writeTRxRyS(menArr, o, px, bob, pz + lunge, lean, cy, sy, rec.hs);
           writeTRxRyS(legLArr, o, px - 0.08 * cy, bob + hipY, pz + lunge + 0.08 * sy, lean + swL, cy, sy, rec.hs);
           writeTRxRyS(legRArr, o, px + 0.08 * cy, bob + hipY, pz + lunge - 0.08 * sy, lean - swL, cy, sy, rec.hs);
-          var spLean = dir * (0.15 + fight * (0.5 + 0.25 * thrust)) + (marching ? 0.18 : 0);
+          var spLean = dir * (0.15 + fight * (0.5 + 0.25 * thrust)) + 0.18 * march;
           writeTRxRyS(spArr, o,
             px + 0.22 * cy + 0.06 * sy, bob + 1.0 * rec.hs, pz + lunge - 0.22 * sy + 0.06 * cy,
             spLean, cy, sy, 1);
@@ -1819,6 +1852,18 @@
       var t0 = performance.now();
       for (var i = 0; i < (n || 10); i++) ENGINE.crowd.update(env);
       return (performance.now() - t0) / (n || 10);
+    },
+    /* the walk-weight of a plan move at time t: 0 standing, 1 at full stride.
+       Scenes feed it to a unit's lean and bob so banners carry weight instead
+       of gliding. planA/planB take either shape (P object or [x, z] pair). */
+    walkK: function (planA, planB, t, dur, w0) {
+      w0 = w0 === undefined ? 0.1 : w0;
+      var ax = planA.x !== undefined ? planA.x : planA[0], az = planA.z !== undefined ? planA.z : planA[1];
+      var bx = planB.x !== undefined ? planB.x : planB[0], bz = planB.z !== undefined ? planB.z : planB[1];
+      var dist = Math.hypot(bx - ax, bz - az);
+      if (dist < 0.01) return 0;
+      var tt = U.clamp01((t - w0) / (0.86 - w0));
+      return U.clamp01(dist * U.dEaseIO(tt) / ((0.86 - w0) * (dur || 10)) / 2.2);
     }
   };
 

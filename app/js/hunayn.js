@@ -1049,8 +1049,11 @@
         portrait: { p0: [11, 10, -72], p1: [11, 9, -60], l0: [11, 5, -28], l1: [11, 5, -22] } }
     ],
     call: [
-      { t0: 0, t1: 1.001, p0: [16, 10, -62], p1: [12, 8, -52], l0: [8, 4, -30], l1: [8, 3.6, -26],
-        portrait: { p0: [6, 10, -62], p1: [6, 9, -52], l0: [6, 5, -32], l1: [6, 4.6, -28] } }
+      { t0: 0, t1: 0.55, p0: [16, 10, -62], p1: [12, 8, -52], l0: [8, 4, -30], l1: [8, 3.6, -26],
+        portrait: { p0: [6, 10, -62], p1: [6, 9, -52], l0: [6, 5, -32], l1: [6, 4.6, -28] } },
+      /* the station: the mule held, the reins hanging, the hundred answering */
+      { t0: 0.55, t1: 1.001, p0: [14, 4.2, -40], p1: [12, 3.4, -37], l0: [9, 2.2, -31], l1: [9.5, 2.0, -29.5],
+        portrait: { p0: [13, 5.4, -38], p1: [11.5, 4.4, -36], l0: [9, 2.4, -31], l1: [9.5, 2.2, -29.5] } }
     ],
     break: [
       { t0: 0, t1: 0.30, p0: [8, 20, -58], p1: [26, 15, -36], l0: [22, 6, 18], l1: [38, 5, 28],
@@ -1071,7 +1074,9 @@
         portrait: { p0: [-2, 16, -146], p1: [0, 14, -140], l0: [-4, 4, -190], l1: [-4, 4, -202] } }
     ]
   };
-  var IMPACTS = [];
+  var IMPACTS = [
+    { ph: 2, t: 0.05, amp: 0.08 }
+  ];
   var PRESETS = {
     ground: { p: [0, 34, -222], l: [0, 4, 20] },
     aerial: { p: [80, 190, 130], l: [40, 8, 20] },
@@ -1115,15 +1120,17 @@
     particles.smoke.list.forEach(function (s) { s.pts.material.opacity = 0.13 * (1 - 0.45 * n); });
   }
 
-  function moveBand(u, i, t) {
+  function moveBand(u, i, t, k) {
     var start = i === 0 ? u.plan[0] : u.plan[i - 1];
     var end = u.plan[i];
     var w0 = i === 0 ? 0.06 : 0.08;
     var mm = easeIO(clamp01((t - w0) / (0.84 - w0)));
+    var wk = ENGINE.crowd.walkK(start, end, t, PHASES[i].dur, w0);
     u.group.position.x = start[0] + (end[0] - start[0]) * mm;
     u.group.position.z = start[1] + (end[1] - start[1]) * mm;
-    u.group.position.y = 0;
-    u.group.rotation.x = 0;
+    /* weight: the Muslims face +z here, the enemy faces -z */
+    u.group.position.y = Math.abs(Math.sin(clock.frac * TOTAL * 7 + k * 1.13)) * 0.045 * wk;
+    u.group.rotation.x = (u.side ? -0.05 : 0.05) * wk;
   }
 
   /* the handful of dust thrown at the enemy's faces (HUN-018): a particle beat,
@@ -1144,7 +1151,7 @@
   }
   dustThrowGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(DUST_N * 3), 3));
   var dustThrow = new THREE.Points(dustThrowGeo, new THREE.PointsMaterial({
-    color: 0xe8d8b6, size: MOBILE ? 2.0 : 2.6, map: particles.softDot(),
+    color: 0xe8d8b6, size: MOBILE ? 1.3 : 1.6, map: particles.softDot(),
     transparent: true, opacity: 0, depthWrite: false
   }));
   dustThrow.visible = false;
@@ -1155,7 +1162,7 @@
     dustThrow.visible = on;
     if (!on) return;
     var u = clamp01((t - 0.60) / 0.30);
-    dustThrow.material.opacity = Math.max(0, Math.sin(Math.PI * Math.min(1, u * 1.08)) * 0.55);
+    dustThrow.material.opacity = Math.max(0, Math.sin(Math.PI * Math.min(1, u * 1.08)) * 0.42);
     var arr = dustThrow.geometry.attributes.position;
     for (var p = 0; p < DTV.length; p++) {
       var d = DTV[p];
@@ -1173,8 +1180,8 @@
     var i = info.i, t = info.t;
     curPhaseIdx = i; curPhaseT = t;
 
-    for (var k = 0; k < mBands.length; k++) moveBand(mBands[k], i, t);
-    for (var e = 0; e < eBands.length; e++) moveBand(eBands[e], i, t);
+    for (var k = 0; k < mBands.length; k++) moveBand(mBands[k], i, t, k);
+    for (var e = 0; e < eBands.length; e++) moveBand(eBands[e], i, t, e);
 
     /* the enemy hidden in the valley appears only when it springs (HUN-004, HUN-012) */
     var enemyOn = i >= 2 && i <= 4;
@@ -1225,10 +1232,15 @@
   function crowdEnv() {
     var ph = curPhaseIdx;
     var marching = ph === 1 || ph === 2 || ph === 4 || ph === 5 || ph === 6 || ph === 7;
+    var marchK = Math.max(
+      ENGINE.crowd.marchK(mBands, ph, curPhaseT, PHASES[ph] ? PHASES[ph].dur : 10),
+      ENGINE.crowd.marchK(eBands, ph, curPhaseT, PHASES[ph] ? PHASES[ph].dur : 10)
+    );
     return {
       ph: ph,
       frac: clock.frac,
       total: TOTAL,
+      marchK: marchK,
       fight: ph === 3 ? 0.58 : ph === 2 ? 0.14 : ph === 4 ? 0.34 : 0.03,
       disp: ph === 0 ? 0.08 : ph === 1 ? 0.34 : ph === 2 ? 0.62 : ph === 3 ? 0.52 :
         ph === 4 ? 0.40 : ph === 5 ? 0.22 : ph === 6 ? 0.30 : 0.26,
