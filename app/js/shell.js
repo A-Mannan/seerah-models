@@ -166,6 +166,9 @@
     atlas.setAttribute('aria-labelledby', 'atlasTitle');
 
     var sheet = el('div', 'atlas-sheet');
+    /* focusable only as a landing target: showModal() would otherwise put the
+       keyboard ring on the close button the moment the sheet opens */
+    sheet.setAttribute('tabindex', '-1');
     var head = el('div', 'atlas-head');
     var headText = el('div', 'atlas-heading');
     var kicker = el('p', 'atlas-kicker');
@@ -241,6 +244,7 @@
       if (battlesBtn) battlesBtn.setAttribute('aria-expanded', 'true');
       if (typeof atlas.showModal === 'function') atlas.showModal();
       else atlas.setAttribute('open', '');
+      sheet.focus({ preventScroll: true });
     }
     function closeAtlas() {
       if (!atlas.open) return;

@@ -2,6 +2,27 @@
 
 # Progress
 
+## Build ai — the atlas sheet: a quiet rail, and the seven fields on one screen (local, not pushed)
+The owner flagged the battles sheet: the scrollbar was ugly, and the list scrolled when it did
+not need to. This pass is CSS plus one focus fix in the shell; no scene, no camera, no copy.
+
+- **A quiet rail.** Chromium gets a 14px gutter with a transparent track, no arrow buttons and a
+  6px rounded thumb at 16% bone that warms to brass on hover. The standard `scrollbar-width` /
+  `scrollbar-color` properties are kept behind `@supports not selector(::-webkit-scrollbar)`:
+  setting them in Chromium silently drops the `::-webkit` rail and brings the OS arrows back.
+  The rail is desktop/tablet only (`min-width: 701px`) — phones keep their own overlay bar, since
+  a reserved gutter there would only eat the sheet's width.
+- **It fits.** Title 68→56px, row padding 19→clamp(10px, 1.5vh, 16px), names 50→44px, list and
+  foot gaps pulled in; phone closes further (title 36.7px, rows 84px). Measured scroll heights
+  now equal the viewport at 1440×900, 1280×720 and 390×844, so the sheet only scrolls when the
+  window is genuinely short (1280×600 still does, with the rail).
+- **No stray brass frame.** `showModal()` picks the close button as its focus target, which drew
+  a keyboard ring around it on open and, before, around the whole dialog. The sheet is now the
+  focus landing (`tabindex="-1"`, already ring-suppressed) and Tab still walks close → rows.
+- Verified: screenshots at 1440×900, 1280×720, 1280×600, 390×844, 390×667 with scrollbars
+  rendered (`.taste-skill/inspect/atlas-*.png`); lint 0 fail / 13 pre-existing warns; inspect
+  0 findings; every touched script passes `node --check`; routes regenerated at `?v=20261029ai`.
+
 ## Build ah — the motion pass: cavalry, archers, figures, the gate and the ʿarish (local, not pushed)
 The owner's verdict on the seven fields: "cheap prototypes" — riders sat sideways on their
 horses, Khalid's horse slid sideways around the archers' hill, the Uhud archers came off
