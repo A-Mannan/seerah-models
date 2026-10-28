@@ -1,5 +1,50 @@
 # Progress
 
+# Progress
+
+## Build ag — the sound library rebuilt to a professional bar (local, not pushed)
+The owner's verdict on the first library: "the sounds are pathetic… sword clashes
+look like a ringtone, people talking in English." It deserved it: picks were chosen
+by text-match ranking, not by character. The rebuild comes from professional
+libraries and a hard curation bar. Cache-bust `?v=20261028ag`; routes regenerated.
+
+### Shipped
+- **Professional sources.** 23 files from the Sonniss GDC bundles (royalty-free
+  commercial; archive.org mirror): Coll Anderson's real battle-crowd field
+  recordings, SmartSoundFX/3maze medieval metal, Soundopolis Nature's Fury
+  (rain, thunder), Mechanical Wave's storm, Olivier Girardot's desert-wind loop,
+  Alex Lane's resonant impacts, Kinoton's whooshes. Freesound CC0 survives only
+  as a rating-sorted gap-filler (campfire, body-fall, whooshes, digs).
+- **The bar, enforced by tooling.** No intelligible speech anywhere — the Unrest
+  Murmur bed was rejected for "people talking in the background" and the fighting
+  loop is cut from its clean window after a 0.75-speech stretch was found at
+  0:39. No bell/ringtone metal — the clash now reads Clang 0.48 / Ding 0.07 at a
+  1705 Hz centroid (the old clang sat at 3572 Hz). No fake horns — every CC0
+  "war horn" read car horn / cow moo / glass harp / synth music, so the horn cue
+  is gone and the army's rally is the real battle-cry swell.
+- **Mastering.** 70–120 Hz high-pass, ≈10.5 kHz hiss cap, crowd distance treatment
+  at ≈3 kHz, mono-safe, peak-normalized to role targets after encode, loop seam
+  fades; multi-take files sliced by measured RMS (13 whooshes → 3 arrows; the
+  battle cry → an 8 s roar window; 2 thunder windows).
+- **Levels by measurement.** Bed gains set from per-file LUFS to in-chain targets,
+  then one ear-judged step; the wells/sand mix pattern measures −34.0 LUFS with
+  −10.6 dBTP hits ~20 dB over the bed.
+
+### Verification
+- 7/7 model pages boot the full audio graph over http and sweep every phase with
+  zero console errors; file:// boots through the element fallback and fires
+  one-shots; the render-to-WAV probe was used earlier to verify the hosted site
+  as a visitor.
+- Full per-file report, the curation rejects, and the owner's five-moment listen
+  list: `openspec/changes/battle-real-audio/verify.md`.
+- `node --check` clean on touched scripts; lint 0 FAIL (standing WARNs).
+
+### Known limits
+- Meters cannot judge taste: the five-moment listen list is the owner's gate —
+  the new clash family first, then the crowd bed, the roar, the Khandaq storm,
+  and wind alone.
+- Build ag is committed locally only; no push until owner approval.
+
 ## Build af — Makkah, the seventh field (local, not pushed)
 The city is opened: Makkah joins the shared engine as a full model — the valley city and its
 mountains, the broken truce at al-Wateer, the camp at Marr al-Ẓahrān, the entry at al-Khandamah,

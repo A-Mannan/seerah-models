@@ -29,3 +29,12 @@
 - [x] 4.3 Headless probe: all seven model pages load, boot the full audio graph, sweep every phase — zero console errors; file:// pass boots through the element fallback.
 - [x] 4.4 Per-file report: earshot realness + measured peak/mean in `verify.md`; the five-moment "check by ear" list for the owner.
 - [x] 4.5 PROGRESS.md build ab entry; routes rebuilt; local commit.
+
+## Rebuild pass (build ag — the owner's verdict on the first library)
+
+- [x] R.1 Sonniss GDC professional packs downloaded (23 files, ~530 MB) from the archive.org mirror; Freesound kept only as rating-sorted gap-filler.
+- [x] R.2 Hard curation bar applied by ear-character: no intelligible speech (Unrest Murmur rejected; Battle Steady Fighting cut from its clean window after its 0:39–0:49 stretch scored Speech 0.75), no bell character (Fienup sword hit rejected — "lego bricks, coins"), no fake horns (all CC0 "war horns" read car horn / cow moo / glass harp / synth music — the horn cue dropped).
+- [x] R.3 New library: Coll Anderson battle-crowd bed + battle-cry roar, SmartSoundFX/3maze metal clashes (Clang 0.48 / Ding 0.07, 1705 Hz), Kinoton whooshes as arrows, Alex Lane resonant ram, Soundopolis rain/thunder, Mechanical Wave storm, Girardot desert wind; Freesound survivors (campfire, thud, whooshes, digs).
+- [x] R.4 Mastering chain: 70–120 Hz high-pass, ≈10.5 kHz hiss cap, ≈3 kHz crowd distance treatment, peak-normalized after encode, loop seam fades, multi-take slicing by measured RMS.
+- [x] R.5 Uhud/Ḥunayn "the call"/hook switched from the dropped horn to the battle-cry swell.
+- [x] R.6 Full verification: 7/7 pages boot the graph, zero console errors, file:// fallback fires one-shots, mix measured −34.0 LUFS / −10.6 dBTP, listen list regenerated in `verify.md`.

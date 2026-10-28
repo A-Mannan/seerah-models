@@ -1,7 +1,7 @@
 /* Uhud · the page descriptor. Copy, sound cues and the build tag for the shell. */
 window.BATTLE_PAGE = {
   key: 'uhud',
-  build: 'build af · Uhud on the shared engine',
+  build: 'build ag · Uhud on the shared engine',
   speeds: [0.5, 1, 1.5, 2],
   copy: {
     en: {
@@ -25,7 +25,7 @@ window.BATTLE_PAGE = {
   },
   /* the hill holds, the volleys start, the horse comes round, the field goes quiet */
   cue: [
-    { rumble: 0, sfx: 'horn' },
+    { rumble: 0, sfx: 'roar' },
     { rumble: 0.06, time: 0.7, bed: { wind: 0.6 } },
     { rumble: 0.24, time: 0.8 },
     { rumble: 0.1, time: 0.7 },

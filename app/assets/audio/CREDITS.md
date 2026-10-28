@@ -1,37 +1,37 @@
 # Audio credits
 
-Every file under `app/assets/audio/` is a real recording, not a synthesis.
-Sources are Freesound uploads under **CC0 1.0** (public domain); each candidate's
-license page was verified before download, and `earshot realness` scored every
-shipped file (report in `openspec/changes/battle-real-audio/`).
+Every file under `app/assets/audio/` is a real recording. Two sources:
 
-| Cue | Recording | Author | License |
+1. **Sonniss GDC Game Audio Bundle** (via the archive.org mirror `gameaudiogdc-part1through7`)
+   — professional sound-design libraries released royalty-free for commercial use, no
+   attribution required (bundle licence: `Licensing` file in the bundle). Files were
+   selected per pack, cut to the needed take, and mastered.
+2. **Freesound** uploads under **CC0 1.0** (public domain), license verified per file,
+   surviving the professional curation bar.
+
+| Cue | Recording | Source / author | Licence |
 | --- | --- | --- | --- |
-| `arrow` | [Longbow Release 2.wav](https://freesound.org/sounds/394179/) | saturdaysoundguy | CC0 1.0 |
-| `arrow` | [Bow Release Hit](https://freesound.org/sounds/536068/) | EminYILDIRIM | CC0 1.0 |
-| `arrow` | [Whoosh Bamboo 1](https://freesound.org/sounds/706676/) | Sadiquecat | CC0 1.0 |
-| `clash` | [Swords Clash - High Quality #3](https://freesound.org/sounds/364531/) | Christopherderp | CC0 1.0 |
-| `clash` | [Sword block combo.wav](https://freesound.org/sounds/440069/) | ethanchase7744 | CC0 1.0 |
-| `clash` | [Sword_Clash (7).wav](https://freesound.org/sounds/326868/) | JohnBuhr | CC0 1.0 |
-| `crowd` (bed) | [Crowd Murmuring](https://freesound.org/sounds/444900/) | DigestContent | CC0 1.0 |
-| `dig` | [Digging in wet course sand (2)](https://freesound.org/sounds/651293/) | f3bbbo | CC0 1.0 |
-| `dig` | [Digging in wet course sand (1)](https://freesound.org/sounds/651292/) | f3bbbo | CC0 1.0 |
-| `fire` (bed) | [Campfire deer camp — adding kindling — med wind — part 4](https://freesound.org/sounds/660298/) | Ambient-X | CC0 1.0 |
-| `horn` | [war horn.wav](https://freesound.org/sounds/539956/) | adharca | CC0 1.0 |
-| `rain` (bed) | [rainfall](https://freesound.org/sounds/323427/) | seth-m | CC0 1.0 |
-| `ram` | [S10-24 Battering ram hits castle door; big wooden hit](https://freesound.org/sounds/675970/) | craigsmith | CC0 1.0 |
-| `roar` | [People screaming in agony when charging into battle](https://freesound.org/sounds/563011/) | florianreichelt | CC0 1.0 |
-| `storm` (bed) | [Montana Summer Evening (light rain, crickets, thunder, distant crowd)](https://freesound.org/sounds/867938/) | i_o_i | CC0 1.0 |
-| `thud` | [BODY FALL — V HVY — DIRT](https://freesound.org/sounds/504626/) | leonelmail | CC0 1.0 |
-| `thud` | [G24-11 Single Body Fall on Wood](https://freesound.org/sounds/438311/) | craigsmith | CC0 1.0 |
-| `thunder` | [Big Thunder And Distant Thunder, Rain, Birds](https://freesound.org/sounds/474162/) | morvei01 | CC0 1.0 |
-| `thunder` | [Distant Thunder 4](https://freesound.org/sounds/581125/) | Fission9 | CC0 1.0 |
-| `whoosh` | [Clean fast Swoosh](https://freesound.org/sounds/507466/) | Danjocross | CC0 1.0 |
-| `whoosh` | [quick woosh](https://freesound.org/sounds/683101/) | florianreichelt | CC0 1.0 |
-| `wind` (bed) | [Looping Gentle Wind Ambience on an Open Desert Plain](https://freesound.org/sounds/697217/) | dhallcomposer | CC0 1.0 |
+| `wind` (bed) | Desert Soundscape — Wind — Loop | Olivier Girardot (Sonniss GDC) | bundle licence |
+| `crowd` (bed) | EFX EXT GROUP Battle Steady Fighting 03 | Coll Anderson (Sonniss GDC) | bundle licence |
+| `rain` (bed) | Rain Medium — Nature's Fury | Soundopolis (Sonniss GDC) | bundle licence |
+| `storm` (bed) | Heavy Wind Thunder Rain | Mechanical Wave (Sonniss GDC) | bundle licence |
+| `fire` (bed) | [Campfire crackle](https://freesound.org/sounds/660298/) | Ambient-X (Freesound) | CC0 1.0 |
+| `clash` ×3 | Impact Metal Short Slam / Scratchy Punch / Metal Hit | SmartSoundFX, 3maze (Sonniss GDC) | bundle licence |
+| `whoosh` ×2 | [Clean fast swoosh](https://freesound.org/sounds/507466/), [quick woosh](https://freesound.org/sounds/683101/) | Danjocross, florianreichelt (Freesound) | CC0 1.0 |
+| `arrow` ×3 | Short Whoosh 13× — takes 1–3 | Kinoton (Sonniss GDC) | bundle licence |
+| `thud` ×2 | [Body fall, very heavy, dirt](https://freesound.org/sounds/504626/); Resonant impact soft | leonelmail (Freesound); Alex Lane (Sonniss GDC) | CC0 / bundle |
+| `ram` | Resonant Rusty Door — impact hard | Alex Lane (Sonniss GDC) | bundle licence |
+| `roar` | EFX EXT GROUP Battle Cry 03 | Coll Anderson (Sonniss GDC) | bundle licence |
+| `dig` ×2 | [Digging in wet course sand](https://freesound.org/sounds/651293/) | f3bbbo (Freesound) | CC0 1.0 |
+| `thunder` ×2 | Thunder Boom — Nature's Fury; distant thunder | Soundopolis, Mechanical Wave (Sonniss GDC) | bundle licence |
 
-Processing: onset-trimmed, mono-summed (antiphase stereo guarded), peak-normalized
-to role targets after encode (hit −4 dBFS, whoosh −9, arrow −8, thud −5, ram −6,
-horn −10, roar −12, dig −10, thunder −14; beds −14 peak, level set by the
-manifest gains), beds loop with 25 ms seam fades. Long multi-event recordings
-(ram, roar, thunder) were cut to the loudest single event by measured RMS.
+Rejected during curation (the bar that caught them): a crowd murmur whose top reads
+included "people talking in the background"; a sword hit that read "triangle hit, lego
+bricks, coins dropping"; every CC0 "war horn" (all read car horn / cow moo / glass harp /
+synth-pad music — the horn cue was dropped, the army's rally is the battle-cry swell);
+a march bed that read "old typewriter"; a warrior scream that read "rooster".
+
+Processing: onset-trimmed, mono-summed (antiphase guarded), 70–120 Hz high-pass and
+≈ 10.5 kHz hiss cap, crowd at ≈ 3 kHz distance treatment, peak-normalized to role
+targets after encode, beds loop with 25 ms seam fades, multi-take files cut to the
+chosen events by measured RMS.

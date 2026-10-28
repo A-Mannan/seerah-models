@@ -1,7 +1,7 @@
 /* Ḥunayn · the page descriptor. Copy, sound cues and the build tag for the shell. */
 window.BATTLE_PAGE = {
   key: 'hunayn',
-  build: 'build af · Ḥunayn on the shared engine',
+  build: 'build ag · Ḥunayn on the shared engine',
   speeds: [0.5, 1, 1.5, 2],
   copy: {
     en: {
@@ -29,7 +29,7 @@ window.BATTLE_PAGE = {
     { rumble: 0.10, time: 1.3, bed: { wind: 0.6 } },
     { rumble: 0.26, time: 0.8, sfx: 'roar' },
     { rumble: 0.38, time: 0.5, crack: true },
-    { rumble: 0.30, time: 0.7, sfx: 'horn' },
+    { rumble: 0.30, time: 0.7, sfx: 'roar' },
     { rumble: 0.20, time: 1.0 },
     { rumble: 0.10, time: 1.2, bed: { fire: 0.45 } },
     { rumble: 0.06, time: 1.5, bed: { fire: 0, wind: 0.5 } }

@@ -29,6 +29,27 @@ Primary recording source: **Freesound CC0 search** (reachable; public preview MP
 
 Badr wells/sand = the clash + volley peak; Uhud = archer volleys then the mêlée; Khandaq = picks, the crossing duel, then rain+thunder in the storm; Khaybar = arrows + the ram at the forts, the Marḥab duel; Muʿtah = the small force's stand (clash, sparse — they are outnumbered), night withdrawal; Ḥunayn = ambush volleys, the stand, then the horn that rallies ("the call" — currently a sword clang, which is wrong).
 
+## Rebuild bar (build ae aftermath — the owner's verdict on the first library)
+
+The first library failed on three counts: clashes read as a ringtone, the crowd
+bed carried intelligible English speech, and the mixes were noisy. The rebuild
+sources and rules:
+
+- **Sources**: Sonniss GDC professional packs (archive.org mirror, royalty-free
+  commercial): Coll Anderson's battle-crowd field recordings, 344 Audio's
+  Medieval Battle, SmartSoundFX's medieval steel and weather, Soundopolis
+  Nature's Fury (rain, thunder), Olivier Girardot's desert-wind loop, Alex Lane
+  resonant impacts, AudioVille wooden staff fight. Freesound CC0 top-rated only
+  as a gap-filler (arrows, horn), re-vetted.
+- **Hard rules, checked by tooling**: no intelligible speech anywhere (AudioSet
+  speech/conversation tags reject a file); no bell/ding/notification character
+  in metal (tag reject + measured ring: no >2 kHz energy persisting past the
+  hit without low-band body); beds must be steady (no digital silence, sane
+  LRA); every file mono-summed, antiphase-guarded, high-passed at 70 Hz, hiss
+  capped at 10.5 kHz; crowd beds get distance treatment (lowpass ≈ 3 kHz).
+- **Verification**: the mix is measured (LUFS/true peak) before anything ships,
+  and the five-moment listen list is regenerated for the owner.
+
 ## Verification honesty
 
 `earshot` cannot hear taste; it ranks, tags and measures. The change ships with the realness/level table and a five-moment listen list for the owner. No "sounds good" claims without the owner's ear.
