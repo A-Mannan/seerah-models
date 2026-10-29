@@ -1,6 +1,48 @@
 # Progress
 
-# Progress
+## Build aj — the free camera: the envelope opened, the sand as floor, the viewer in the film (local, not pushed)
+The owner's complaint was a wall around the model: "we cant go after some limit ... we have to
+give immersive real experience". The director's orbit was clamped at polar 0.1–1.45 rad, radius
+9–240 and a ±48 target pan; its pointer and wheel handlers returned early while the reel played;
+and the paused turntable pulled the framing back to the shot every frame. This pass opens all four.
+
+- **The envelope.** Polar 0.04–1.53 rad (a plan view to a near-horizontal eye-line), radius 6–300
+  (a figure's shoulder to the fogged edge of the plain), pan ±120. A scene may pass `limits`
+  through the runner. The 300-wide frame needs the 1500 far plane from the previous fixup;
+  without it the sky-dome cap returned.
+- **The sand is the floor.** `ENGINE.heightfield` keeps its sampler (`ctx.heightAt`), and the
+  orbit camera stands on the terrain under it (`+0.8`) instead of the old absolute y=1.4.
+  Dragging low follows a dune or a hill instead of clipping through it; at the grazing clamp the
+  seven fields sit +2.2 (Uhud) to +36.8 (Khaybar) above their own ground.
+- **The viewer may take the camera mid-film.** Pointerdown, wheel and pinch no longer return
+  while playing: the first gesture hands the camera to the turntable without a jump
+  (`takeCamera`), the film keeps running, and play hands the camera back with the usual
+  interpolation. A tap does not stop the reel.
+- **Zoom is aimed.** Wheel zoom intersects the terrain (two passes onto the heightfield), not a
+  y=0 plane, and uses the canvas rect rather than the window. A grazing ray that meets the
+  horizon is ignored, so the pivot never leaps a hundred units to the skyline. Pinch zooms
+  toward the midpoint of the fingers.
+- **Double-click / double-tap** returns the framing to the current shot. The turntable no longer
+  fights a user zoom or pan: the shot goal is set only when the shot actually changes (a scrub),
+  not every frame. Idle drift 0.09 → 0.05 rad/s; the grab cursor now stays during playback.
+
+### Verified
+- Badr at 1440×900: polar reaches 1.53 and 0.04; wheel zoom moves the pivot ~3.9 units over
+  three notches at a grazing angle; 300-wide frames clean low and plan; deep zoom clamps with the
+  floor intact; drag during playback holds the view while the clock runs; double-click sets the
+  shot goal and glides home. Zero console errors.
+- All seven fields at frac 0.35, dragged to the grazing clamp: polar 1.53, floor margins +2.2 to
+  +36.8, zero errors.
+- Phone 390×844: one-finger drag reaches the 1.53 clamp; two-finger pinch 24.7 → 9.5 and pivots
+  onto the hill under the fingers; `touch-action:none` unchanged.
+- `node --check` clean; lint 0 FAIL / 13 standing WARN; inspect 0 FAIL / 0 WARN on Khandaq;
+  routes regenerated at `?v=20261029aj`.
+
+### Known limits
+- No prop collision: at the closest radii the camera can pass through a wall. Keep-out volumes
+  are a later pass.
+- At radius 6 a close orbit can enter a crowd; the figures read at maquette distance, not as
+  skinned close-ups.
 
 ## Build ai fixup — the black wheel found and fixed; light, wear, and the last cuts (local, not pushed)
 The owner reported "a spinning black wheel" over Uhud and Fatḥ Makkah. Root cause found

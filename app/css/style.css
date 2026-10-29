@@ -50,7 +50,6 @@ svg { display: block; }
 
 #gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
 #gl.is-dragging { cursor: grabbing; }
-#gl.is-playing { cursor: default; }
 
 /* ------------------------------ post grade: warm dawn cast, grain, vignette.
    CSS-only (no render passes); sits above the canvas, below every UI layer. */

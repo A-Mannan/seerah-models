@@ -2083,7 +2083,7 @@
        9–240, pan ±48) held the viewer on a narrow shelf above the sand; these
        let them drop to the ground's own height, rise to a plan view and walk
        out to the field's edge. A scene may pass tighter limits. */
-    var LIMITS = { polMin: 0.04, polMax: 1.53, rMin: 5, rMax: 300, pan: 120, yClear: 0.8 };
+    var LIMITS = { polMin: 0.04, polMax: 1.53, rMin: 6, rMax: 300, pan: 120, yClear: 0.8 };
     function terrainY(x, z) {
       if (!ctx.heightAt) return 0;
       var y = ctx.heightAt(x, z);
@@ -2268,6 +2268,10 @@
         plane.constant = -terrainY(hit.x, hit.z);
         if (!ray.ray.intersectPlane(plane, hit)) return null;
       }
+      /* a grazing ray meets the plain very far away: that is the horizon, not
+         the thing under the cursor — never yank the pivot out to it */
+      var hx = hit.x - camera.position.x, hy = hit.y - camera.position.y, hz = hit.z - camera.position.z;
+      if (Math.sqrt(hx * hx + hy * hy + hz * hz) > orbit.r * 2.2) return null;
       orbit.target.x += (hit.x - orbit.target.x) * k;
       orbit.target.z += (hit.z - orbit.target.z) * k;
       orbit.target.x = Math.max(-LIMITS.pan, Math.min(LIMITS.pan, orbit.target.x));
@@ -2328,6 +2332,8 @@
     });
     /* a double click/tap hands the framing back to the current shot */
     function recentre() {
+      dragging = false;
+      canvas.classList.remove('is-dragging');
       if (clock.playing) { camState.mode = 'phase'; shotGoal = null; return; }
       var info = phaseInfo(clock.frac);
       camState.mode = 'orbit';
