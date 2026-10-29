@@ -1,7 +1,7 @@
 /* Ḥunayn · the page descriptor. Copy, sound cues and the build tag for the shell. */
 window.BATTLE_PAGE = {
   key: 'hunayn',
-  build: 'build ai · Ḥunayn on the shared engine',
+  build: 'build ak · Ḥunayn on the shared engine',
   speeds: [0.5, 1, 1.5, 2],
   copy: {
     en: {
@@ -19,7 +19,7 @@ window.BATTLE_PAGE = {
       brand: 'حنین <em>· معرکۂ حنین</em>',
       legendM: '<b>مسلمان</b> · سیرت میں تقریباً ۱۲٬۰۰۰',
       legendQ: '<b>ہوازن اور ثقیف</b> · وادی میں چھپے ہوئے',
-      hint: 'دیکھنے کے لیے گھمائیں · زوم کے لیے اسکرول یا دو انگلیوں کا اشارہ',
+      hint: 'دیکھنے کے لیے گھمائیں · زوم کے لیے دو انگلیاں · مڑنے کے لیے انگلیاں گھمائیں',
       phases: ['وادی', 'رات کا کوچ', 'گھات', 'پکار', 'شکست', 'طائف', 'مالِ غنیمت', 'واپسی']
     }
   },

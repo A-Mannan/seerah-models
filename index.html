@@ -25,7 +25,8 @@
 <link rel="preload" as="image" href="assets/landing/img/makkah-field-1400.webp" imagesrcset="assets/landing/img/makkah-field-800.webp 800w, assets/landing/img/makkah-field-1400.webp 1400w" imagesizes="100vw">
 <link rel="preload" as="image" href="assets/landing/img/hunayn-field-1400.webp" imagesrcset="assets/landing/img/hunayn-field-800.webp 800w, assets/landing/img/hunayn-field-1400.webp 1400w" imagesizes="100vw">
 <link rel="stylesheet" href="assets/landing/fonts/fonts.css">
-<link rel="stylesheet" href="assets/landing/css/landing.css?v=20261029aj">
+<link rel="stylesheet" href="assets/landing/css/landing.css?v=20261029ak">
+<link rel="stylesheet" href="app/css/hijaz-map.css?v=20261029ak">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -353,6 +354,10 @@
       </h2>
       <p class="ahead-line">
         the <span class="ahead-field">Hijrah <span class="ahead-ar" lang="ar" dir="rtl">هجرة</span></span> under study
+        <span class="ahead-sep" aria-hidden="true">·</span>
+        <button class="ahead-map" id="mapBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="hmapDialog">
+          the survey map <span class="ahead-ar" lang="ar" dir="rtl">الخريطة</span>
+        </button>
       </p>
     </section>
 
@@ -360,6 +365,7 @@
 
 </main>
 
-<script src="assets/landing/js/landing.js?v=20261029aj" defer></script>
+<script src="app/js/hijaz-map.js?v=20261029ak" defer></script>
+<script src="assets/landing/js/landing.js?v=20261029ak" defer></script>
 </body>
 </html>

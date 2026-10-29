@@ -1007,9 +1007,9 @@
 
   function setEnemyVisible(v) {
     ENEMY_MASS.forEach(function (M) {
-      M.men.visible = v; M.legsL.visible = v; M.legsR.visible = v; M.spears.visible = v;
+      M.men.visible = v; M.legsL.visible = v; M.legsR.visible = v; M.spears.visible = v; M.arms.visible = v;
       M.shields.visible = v; M.rims.visible = v; M.swords.visible = v;
-      M.guards.visible = v; M.helms.visible = v;
+      M.helms.visible = v;
     });
     qBands.forEach(function (b) { b.group.visible = v; });
     cav.group.visible = v;

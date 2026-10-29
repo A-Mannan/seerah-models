@@ -1262,7 +1262,8 @@
       return g;
     }
 
-    function camel(x, z, ry, parent) {
+    function camel(x, z, ry, parent, opts) {
+      opts = opts || {};
       var g = new THREE.Group();
       var m = new THREE.MeshLambertMaterial({ color: 0xb59a6d });
       var darkM = new THREE.MeshLambertMaterial({ color: 0x7a6446 });
@@ -1292,6 +1293,10 @@
       rope.rotation.x = Math.PI / 2; rope.position.set(-0.5, 1.62, 0); g.add(rope);
       for (var l = 0; l < 4; l++) {
         var sx = l < 2 ? 0.58 : -0.58, sz = l % 2 ? 0.19 : -0.19;
+        if (opts.noLegs) {
+          (g.userData.legHips || (g.userData.legHips = [])).push([sx, 1.36, sz]);
+          continue;
+        }
         var upper = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.075, 0.72, 6), m);
         upper.position.set(sx, 1.0, sz); g.add(upper);
         var lower = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.055, 0.7, 6), m);
@@ -1556,7 +1561,11 @@
   /* ------------------------------ instanced crowd with a leg gait */
   var MASS = [];
   function writeTRxRyS(arr, o, tx, ty, tz, ax, cy, sy, hs) {
-    var sa = Math.sin(ax), ca = Math.cos(ax);
+    writeTRxRySsc(arr, o, tx, ty, tz, Math.sin(ax), Math.cos(ax), cy, sy, hs);
+  }
+  /* the hot path: sin and cos are shared, not recomputed — one man's five
+     matrices all hang off the same two or three angles */
+  function writeTRxRySsc(arr, o, tx, ty, tz, sa, ca, cy, sy, hs) {
     arr[o] = cy; arr[o + 1] = sa * sy; arr[o + 2] = -ca * sy; arr[o + 3] = 0;
     arr[o + 4] = 0; arr[o + 5] = ca * hs; arr[o + 6] = sa * hs; arr[o + 7] = 0;
     arr[o + 8] = sy; arr[o + 9] = -sa * cy; arr[o + 10] = ca * cy; arr[o + 11] = 0;
@@ -1606,6 +1615,7 @@
       var footGeo = new THREE.BoxGeometry(0.1, 0.055, 0.19);
       var armUpGeo = new THREE.CylinderGeometry(0.045, 0.05, 0.26, 5);
       var armLoGeo = new THREE.CylinderGeometry(0.038, 0.045, 0.26, 5);
+      var handGeo = new THREE.SphereGeometry(0.05, 5, 4);
       var helmGeo = new THREE.SphereGeometry(0.145, 6, 4, 0, Math.PI * 2, 0, Math.PI / 2);
       var turbanGeo = new THREE.CylinderGeometry(0.15, 0.15, 0.08, 6);
       var shaftGeo = new THREE.CylinderGeometry(0.02, 0.028, h, 5);
@@ -1623,7 +1633,8 @@
       var clothC = new THREE.Color(side ? 0x6b5f4c : 0xd8cfba);
       var ironC = new THREE.Color(side ? 0x565043 : 0x9a9382);
       var woodC = new THREE.Color(0x6b5c42);
-      /* upper body only: the legs are their own instances so the march has a gait.
+      /* upper body only: the legs and the arms are their own instances so the
+         march has a gait and the fight has swings.
          figLite drops the close-up dress (yoke, turban tail, two-segment arms)
          for the mega crowds — at their viewing distance only the gait reads */
       var lite = !!opts.figLite;
@@ -1639,12 +1650,10 @@
           ? { geo: helmGeo, p: [0, 1.38, 0], c: ironC }
           : { geo: turbanGeo, p: [0, 1.42, 0], c: clothC },
         (side || lite) ? null : { geo: tailGeo, p: [0, 1.325, -0.13], c: clothC },
-        lite ? { geo: armSoloGeo, p: [-0.185, 0.9, 0.02], r: [0, 0, 0.22], c: bodyC } : { geo: armUpGeo, p: [-0.185, 1.0, 0], r: [0, 0, 0.22], c: bodyC },
-        lite ? { geo: armSoloGeo, p: [0.185, 0.9, 0.02], r: [0, 0, -0.22], c: bodyC } : { geo: armUpGeo, p: [0.185, 1.0, 0], r: [0, 0, -0.22], c: bodyC }
-      ].concat(lite ? [] : [
-        { geo: armLoGeo, p: [-0.14, 0.77, 0.045], r: [-0.35, 0, 0.12], c: bodyC },
-        { geo: armLoGeo, p: [0.14, 0.77, 0.045], r: [-0.35, 0, -0.12], c: bodyC }
-      ]);
+        /* the off arm stays baked on the lite crowds; the weapon arm is always
+           an instance so the march swings and the fight poses */
+        lite ? { geo: armSoloGeo, p: [-0.185, 0.9, 0.02], r: [0, 0, 0.22], c: bodyC } : null
+      ];
       var manGeo = mergeParts(manParts.filter(Boolean));
       var men = new THREE.InstancedMesh(manGeo, new THREE.MeshLambertMaterial({ vertexColors: true }), count);
       men.castShadow = castCrowd;
@@ -1672,6 +1681,31 @@
       ]);
       var spears = new THREE.InstancedMesh(spearGeo, new THREE.MeshLambertMaterial({ vertexColors: true }), count);
       spears.castShadow = castCrowd;
+      /* the weapon arm, one instance per man (pivot at the shoulder): it swings
+         with the march and carries the fight — the chop, the thrust, the guard */
+      var armGeo = lite
+        ? mergeParts([{ geo: armSoloGeo, p: [0, -0.25, 0.02], r: [-0.18, 0, 0], c: bodyC }])
+        : mergeParts([
+            { geo: armUpGeo, p: [0, -0.13, 0], c: bodyC },
+            { geo: armLoGeo, p: [0, -0.39, 0.045], r: [-0.3, 0, 0], c: bodyC },
+            { geo: handGeo, p: [0, -0.54, 0.07], c: bodyC }
+          ]);
+      /* a lite crowd keeps its off arm baked into the body: only the weapon
+         arm is instanced, so a 3,000-man field pays for 3,000, not 6,000 */
+      var armCount = lite ? count : count * 2;
+      var arms = new THREE.InstancedMesh(armGeo, new THREE.MeshLambertMaterial({ vertexColors: true }), armCount);
+      arms.castShadow = castCrowd;
+      /* the sword, one per man who draws it, point-down at the hip when calm
+         and only in the hand during the fight: blade, guard and grip in one
+         instanced piece. The slots exist only for the sword men. */
+      var swordC = new THREE.Color(0xc9c4b6);
+      var sGuardC = new THREE.Color(side ? 0x565043 : 0xc39a33);
+      var gripC = new THREE.Color(0x4a3a28);
+      var swordGeo = mergeParts([
+        { geo: new THREE.BoxGeometry(0.042, 0.6, 0.013), p: [0, -0.4, 0], c: swordC },
+        { geo: new THREE.BoxGeometry(0.15, 0.03, 0.05), p: [0, -0.07, 0], c: sGuardC },
+        { geo: new THREE.CylinderGeometry(0.022, 0.026, 0.14, 5), p: [0, 0.02, 0], c: gripC }
+      ]);
       var shieldsPer = side ? 3 : 2;
       var shields = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.34, 0.34, 0.04, 12), new THREE.MeshLambertMaterial({ color: 0xffffff }), squads * shieldsPer);
       if (shields.setColorAt) {
@@ -1684,11 +1718,9 @@
       }
       var rims = new THREE.InstancedMesh(new THREE.TorusGeometry(0.345, 0.02, 5, 14), new THREE.MeshLambertMaterial({ color: side ? 0x565043 : 0xc39a33 }), opts.rims === false ? 1 : squads * shieldsPer);
       rims.visible = opts.rims !== false;
-      var swords = new THREE.InstancedMesh(new THREE.BoxGeometry(0.045, 0.72, 0.013), new THREE.MeshLambertMaterial({ color: 0xc9c4b6 }), squads);
-      var guards = new THREE.InstancedMesh(new THREE.BoxGeometry(0.2, 0.03, 0.05), new THREE.MeshLambertMaterial({ color: side ? 0x565043 : 0xc39a33 }), squads);
       var helms = new THREE.InstancedMesh(new THREE.SphereGeometry(0.145, 8, 6, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshLambertMaterial({ color: side ? 0x565043 : 0x9a9382 }), squads);
-      shields.castShadow = castCrowd; swords.castShadow = castCrowd;
-      var sq = [], recs = [], idx = 0;
+      shields.castShadow = castCrowd;
+      var sq = [], recs = [], idx = 0, swIdx = 0;
       for (var s = 0; s < squads; s++) {
         var rk = Math.floor(s / cols), cl = s % cols;
         var hsh = Math.abs(Math.sin(s * 12.9898) * 43758.5453) % 1;
@@ -1737,19 +1769,28 @@
             cy: Math.cos(recRy),
             sy: Math.sin(recRy),
             tilt: (Math.abs(Math.sin(idx * 2.3) * 719) % 1 - 0.5) * 0.05,
-            fp: (Math.abs(Math.sin(idx * 5.17) * 1931) % 1) * 6.283
+            fp: (Math.abs(Math.sin(idx * 5.17) * 1931) % 1) * 6.283,
+            /* the mêlée mix: roughly three spears to every drawn sword, per man,
+               so the fight reads as men fighting, not one weapon per squad.
+               A lite crowd allocates sword slots only for the men who draw. */
+            sw: (Math.abs(Math.sin(idx * 9.37) * 4517) % 1) < 0.3 ? 1 : 0,
+            si: -1
           });
+          if (recs[recs.length - 1].sw) recs[recs.length - 1].si = swIdx++;
         }
       }
-      scene.add(men); scene.add(legsL); scene.add(legsR); scene.add(spears); scene.add(shields); scene.add(rims); scene.add(swords); scene.add(guards); scene.add(helms);
+      /* the sword slots: exactly the men who draw one — nothing more */
+      var swords = new THREE.InstancedMesh(swordGeo, new THREE.MeshLambertMaterial({ vertexColors: true }), swIdx);
+      swords.castShadow = castCrowd;
+      scene.add(men); scene.add(legsL); scene.add(legsR); scene.add(spears); scene.add(arms); scene.add(swords); scene.add(shields); scene.add(rims); scene.add(helms);
       /* these matrices are rewritten every frame: tell the driver to expect it */
-      [men, legsL, legsR, spears, shields, rims, swords, guards, helms].forEach(function (mesh) {
+      [men, legsL, legsR, spears, arms, swords, shields, rims, helms].forEach(function (mesh) {
         if (mesh.instanceMatrix && mesh.instanceMatrix.setUsage) mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       });
       /* flipFront: the kit offsets (front shields, helm rack, sword) were
          authored on Badr's axis, enemy at -z. A scene whose enemy stands on
          +z flips the front so the shield wall faces its actual enemy. */
-      var M = { men: men, legsL: legsL, legsR: legsR, spears: spears, shields: shields, rims: rims, swords: swords, guards: guards, helms: helms, shieldsPer: shieldsPer, sq: sq, recs: recs, blocks: blocks, h: h, side: side, flipFront: !!opts.flipFront, full: false };
+      var M = { men: men, legsL: legsL, legsR: legsR, spears: spears, arms: arms, swords: swords, shields: shields, rims: rims, helms: helms, shieldsPer: shieldsPer, sq: sq, recs: recs, blocks: blocks, h: h, side: side, lite: lite, flipFront: !!opts.flipFront, full: false, /* sheathe on the first calm pass: fresh instances sit at identity */ swordsDrawn: true };
       MASS.push(M);
       return M;
     },
@@ -1784,20 +1825,45 @@
         var legLArr = M.legsL.instanceMatrix.array;
         var legRArr = M.legsR.instanceMatrix.array;
         var spArr = M.spears.instanceMatrix.array;
+        var armArr = M.arms.instanceMatrix.array;
+        var swArr = M.swords.instanceMatrix.array;
         /* on a phone the crowd updates half its men each frame: the motion is
            still 30 Hz, the frame keeps its budget, and the first pass fills all */
         var full = !M.full;
         M.full = true;
+        /* the fight reads only while there is a fight: the per-man swords draw
+           once the line closes and are written away (zero scale) once it ends */
+        var drawSwords = fight > 0.012;
+        /* per-mass constants: the spear's lean and the guard raise are the same
+           for every man, so their trig is hoisted out of the march */
+        var spA = dir * (0.15 + fight * 0.5) + 0.18 * march;
+        var spS = Math.sin(spA), spC = Math.cos(spA);
+        var spBS = Math.sin(dir * 0.12), spBC = Math.cos(dir * 0.12);
+        var gL = -dir * 0.32, gLS = Math.sin(gL), gLC = Math.cos(gL);
+        var C03 = Math.cos(0.3), S03 = Math.sin(0.3);
+        var sway = disp > 0.004;
         for (var i = 0; i < M.recs.length; i++) {
           if (lod && !full && (i & 1) !== parity) continue;
           var rec = M.recs[i];
-          var px = anchorX[rec.s] + rec.ox * (1 + 0.45 * disp) + Math.sin(rec.fp * 2.7 + now * 0.35) * 0.1 * disp;
-          var pz = anchorZ[rec.s] + rec.oz + Math.sin(rec.fp * 1.9 + now * 0.3) * 0.14 * disp;
-          var thrust = fight * (0.5 + 0.5 * Math.sin(now * 9 + rec.fp));
-          var lunge = fight * 0.18 * thrust * dir;
+          var px = anchorX[rec.s] + rec.ox * (1 + 0.45 * disp);
+          var pz = anchorZ[rec.s] + rec.oz;
+          if (sway) {
+            px += Math.sin(rec.fp * 2.7 + now * 0.35) * 0.1 * disp;
+            pz += Math.sin(rec.fp * 1.9 + now * 0.3) * 0.14 * disp;
+          }
+          /* the thrust is a shaped pulse, not a vibration: draw the spear back,
+             lunge through, hold the reach, withdraw — each man on his own beat */
+          var tk = 0;
+          if (fight > 0.012) {
+            var tp = (now * 0.42 + rec.fp * 0.16) % 1;
+            if (tp < 0.3) { var td = tp / 0.3; tk = -0.25 * td * (2 - td); }
+            else if (tp < 0.42) { var ts = (tp - 0.3) / 0.12; tk = -0.25 + 0.9 * (1 - (1 - ts) * (1 - ts)); }
+            else if (tp < 0.8) { var tw = (tp - 0.42) / 0.38; tk = 0.65 * (1 - tw * (3 - 2 * tw)); }
+          }
+          var lunge = fight * dir * (tk > 0 ? tk * 0.3 : 0);
           /* the hit ripple: a stagger wave travelling back through the ranks */
-          var ripple = fight * Math.sin(now * 9 - rec.row * 1.05);
-          var lean = fight * 0.1 * thrust * dir + ripple * 0.09 + (env.leanRun || 0) * march;
+          var ripple = fight > 0.004 ? fight * Math.sin(now * 9 - rec.row * 1.05) : 0;
+          var lean = fight * 0.1 * Math.max(0, tk) * dir + ripple * 0.09 + (env.leanRun || 0) * march;
           var gait = Math.sin(gaitPh + rec.fp);
           var bob = march * Math.abs(Math.cos(gaitPh + rec.fp)) * 0.05 * (gaitAmp / 0.5)
             + fight * Math.abs(Math.sin(now * 6 + rec.fp)) * 0.045;
@@ -1805,14 +1871,69 @@
           var o = i * 16;
           var hipY = 0.56 * rec.hs;
           var swL = gait * gaitAmp;
-          writeTRxRyS(menArr, o, px, bob, pz + lunge, lean, cy, sy, rec.hs);
-          writeTRxRyS(legLArr, o, px - 0.08 * cy, bob + hipY, pz + lunge + 0.08 * sy, lean + swL, cy, sy, rec.hs);
-          writeTRxRyS(legRArr, o, px + 0.08 * cy, bob + hipY, pz + lunge - 0.08 * sy, lean - swL, cy, sy, rec.hs);
-          var spLean = dir * (0.15 + fight * (0.5 + 0.25 * thrust)) + 0.18 * march;
-          writeTRxRyS(spArr, o,
-            px + 0.22 * cy + 0.06 * sy, bob + 1.0 * rec.hs, pz + lunge - 0.22 * sy + 0.06 * cy,
-            spLean, cy, sy, 1);
+          /* one man, three angles: the body's lean, the stride, the arm — the
+             legs are lean ± stride, so their trig is two multiplies, not four */
+          var sl = Math.sin(lean), cl = Math.cos(lean);
+          var sw = Math.sin(swL), cw = Math.cos(swL);
+          writeTRxRySsc(menArr, o, px, bob, pz + lunge, sl, cl, cy, sy, rec.hs);
+          var saL2 = sl * cw + cl * sw, caL2 = cl * cw - sl * sw;
+          var saR2 = sl * cw - cl * sw, caR2 = cl * cw + sl * sw;
+          writeTRxRySsc(legLArr, o, px - 0.08 * cy, bob + hipY, pz + lunge + 0.08 * sy, saL2, caL2, cy, sy, rec.hs);
+          writeTRxRySsc(legRArr, o, px + 0.08 * cy, bob + hipY, pz + lunge - 0.08 * sy, saR2, caR2, cy, sy, rec.hs);
+          /* the arms: the off arm swings against the legs; the weapon arm either
+             thrusts the spear on the man's own beat or chops the sword */
+          var shY = bob + 1.16 * rec.hs;
+          var aR = 0.55 * swL, aS = 0.55 * sw, aC = 1 - 0.151 * swL * swL;
+          var aLs = -aS, aLc = aC;
+          var spS2 = spS, spC2 = spC;
+          var spSlide = 0;
+          var swingSword = drawSwords && rec.sw;
+          if (swingSword) {
+            /* the sword arc: guard, windup over the shoulder, the chop through,
+               a beat of follow-through, back to guard; the spear stands braced */
+            var wq = (now * 0.59 + rec.fp * 0.11) % 1;
+            if (wq < 0.34) { var wu = wq / 0.34; aR = -0.35 - 1.85 * wu * (3 - 2 * wu) / 2; }
+            else if (wq < 0.55) { var st = (wq - 0.34) / 0.21; var so = 1 - (1 - st) * (1 - st); aR = -2.2 + 2.6 * so; }
+            else aR = -0.35;
+            aS = Math.sin(aR); aC = Math.cos(aR);
+            aLs = gLS; aLc = gLC;
+            spS2 = spBS; spC2 = spBC;
+          } else if (drawSwords) {
+            aR = -dir * (0.18 + 0.95 * Math.max(0, tk) * fight);
+            aS = Math.sin(aR); aC = Math.cos(aR);
+            aLs = gLS; aLc = gLC;
+            spSlide = dir * tk * 0.52 * fight;
+          }
+          if (M.lite) {
+            /* a lite crowd instances only the weapon arm: the off arm is baked */
+            writeTRxRySsc(armArr, i * 16, px + 0.185 * cy, shY, pz + lunge - 0.185 * sy, aS, aC, cy, sy, rec.hs);
+          } else {
+            var ol = i * 32, orr = ol + 16;
+            writeTRxRySsc(armArr, ol, px - 0.185 * cy, shY, pz + lunge + 0.185 * sy, aLs, aLc, cy, sy, rec.hs);
+            writeTRxRySsc(armArr, orr, px + 0.185 * cy, shY, pz + lunge - 0.185 * sy, aS, aC, cy, sy, rec.hs);
+          }
+          writeTRxRySsc(spArr, o,
+            px + 0.22 * cy + 0.06 * sy, bob + 1.0 * rec.hs, pz + lunge - 0.22 * sy + 0.06 * cy + spSlide,
+            spS2, spC2, cy, sy, 1);
+          if (swingSword) {
+            /* the sword rides the hand: grip at the fist, blade along the arm;
+               the wrist cock is aR + 0.3, so its trig comes from the arm's */
+            var hy = (-0.54 * aC - 0.07 * aS) * rec.hs;
+            var hz = (-0.54 * aS + 0.07 * aC) * rec.hs * dir;
+            var bladeS = -dir * (aS * C03 + aC * S03);
+            var bladeC = aC * C03 - aS * S03;
+            writeTRxRySsc(swArr, rec.si * 16, px + 0.185 * cy + hz * sy, shY + hy, pz + lunge - 0.185 * sy + hz * cy, bladeS, bladeC, cy, sy, 1);
+          }
         }
+        if (!drawSwords && M.swordsDrawn) {
+          /* the line has parted: sheathe every drawn sword in one pass */
+          var swTotal = M.swords.count;
+          for (var zi = 0; zi < swTotal * 16; zi += 16) {
+            for (var zj = 0; zj < 15; zj++) swArr[zi + zj] = 0;
+            swArr[zi + 15] = 1;
+          }
+        }
+        M.swordsDrawn = drawSwords;
         for (var s2 = 0; s2 < M.sq.length; s2++) {
           if (lod && !full && (s2 & 1) !== parity) continue;
           var ax2 = anchorX[s2], az2 = anchorZ[s2];
@@ -1840,24 +1961,15 @@
           dm.scale.set(sv, 1, sv);
           dm.updateMatrix();
           M.helms.setMatrixAt(s2, dm.matrix);
-          /* the sword held hilt-up at the front man's side */
-          var swing = fight * Math.sin(now * 7 + sqv.hsh * 6);
-          dm.position.set(ax2 + 0.4, 0.72, az2 + (M.side ? -0.5 : 0.5) * front);
-          dm.rotation.set(0.03 + swing * 0.28, 0.3, 0.04 + swing * 0.85);
-          dm.updateMatrix();
-          M.swords.setMatrixAt(s2, dm.matrix);
-          dm.position.y = 1.05;
-          dm.updateMatrix();
-          M.guards.setMatrixAt(s2, dm.matrix);
         }
         M.men.instanceMatrix.needsUpdate = true;
         M.legsL.instanceMatrix.needsUpdate = true;
         M.legsR.instanceMatrix.needsUpdate = true;
         M.spears.instanceMatrix.needsUpdate = true;
+        M.arms.instanceMatrix.needsUpdate = true;
         M.shields.instanceMatrix.needsUpdate = true;
         if (M.rims.visible) M.rims.instanceMatrix.needsUpdate = true;
         M.swords.instanceMatrix.needsUpdate = true;
-        M.guards.instanceMatrix.needsUpdate = true;
         M.helms.instanceMatrix.needsUpdate = true;
       }
     },
@@ -1955,7 +2067,10 @@
     },
     /* x,z anchor; heading atan2(-dz, dx); speed 0..1; phase radians (clock);
        dt eases the yaw onto the heading — a riding turn lags its tangent the
-       way a mounted turn does, and a phase cut does not snap the column round */
+       way a mounted turn does, and a phase cut does not snap the column round.
+       The gait is a transverse gallop, not a trot: hind-left, hind-right, then
+       fore-left, fore-right inside one stride, with the bob and the pitch rock
+       locked to the same cycle and the whole gait scaling with speed. */
     update: function (rec, x, z, heading, speed, phase, heightAt, dt) {
       var g = rec.group;
       var sp = Math.max(0, Math.min(1, speed || 0));
@@ -1967,16 +2082,21 @@
       } else {
         rec._yaw = heading;
       }
-      g.position.set(x, heightAt(x, z) + Math.abs(Math.sin(phase * 2)) * 0.085 * sp, z);
-      g.rotation.set(Math.sin(phase * 4 + 1.1) * 0.03 * sp, rec._yaw, 0);
+      var cyc = phase * 2; /* one stride per cycle */
+      var bob = Math.abs(Math.cos(cyc + 0.5)) * (0.012 + 0.075 * sp);
+      g.position.set(x, heightAt(x, z) + bob, z);
+      g.rotation.set(Math.sin(cyc + 2.4) * (0.012 + 0.042 * sp), rec._yaw, Math.sin(cyc) * 0.016 * sp);
       var arr = rec.legs.instanceMatrix.array;
       var mounts = rec.mounts;
-      var amp = 0.16 + 0.28 * sp;
+      /* footfalls as fractions of the stride: hind pair fires first, the lead
+         foreleg lands last — l 0,1 are the forelegs, l 2,3 the hinds */
+      var GAIT_OFF = [0.52, 0.66, 0.0, 0.14];
+      var amp = 0.07 + 0.3 * sp;
       for (var i = 0; i < mounts.length; i++) {
         var mt = mounts[i];
         var cy = Math.cos(mt.yaw), sy = Math.sin(mt.yaw), s = mt.s;
         for (var l = 0; l < 4; l++) {
-          var a = Math.sin(phase * 2 + (l < 2 ? 0 : Math.PI) + mt.fp * 6.283) * amp;
+          var a = Math.sin(cyc + GAIT_OFF[l] * 6.283 + mt.fp * 6.283) * amp;
           var sa = Math.sin(a), ca = Math.cos(a);
           var o = (i * 4 + l) * 16;
           /* T · Ry(yaw) · Rx(swing) · S */
@@ -2083,7 +2203,7 @@
        9–240, pan ±48) held the viewer on a narrow shelf above the sand; these
        let them drop to the ground's own height, rise to a plan view and walk
        out to the field's edge. A scene may pass tighter limits. */
-    var LIMITS = { polMin: 0.04, polMax: 1.53, rMin: 6, rMax: 300, pan: 120, yClear: 0.8 };
+    var LIMITS = { polMin: 0.04, polMax: 1.545, rMin: 4.5, rMax: 300, pan: 120, yClear: 0.8 };
     function terrainY(x, z) {
       if (!ctx.heightAt) return 0;
       var y = ctx.heightAt(x, z);
@@ -2251,6 +2371,14 @@
       var a = pointers[ids[0]], b = pointers[ids[1]];
       return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
     }
+    /* two-finger twist: turning the hand spins the field, the way a map turns */
+    var prevTwist = 0;
+    function twistAngle() {
+      var ids = Object.keys(pointers);
+      if (ids.length < 2) return prevTwist;
+      var a = pointers[ids[0]], b = pointers[ids[1]];
+      return Math.atan2(b.y - a.y, b.x - a.x);
+    }
     /* aim the orbit at the ground under a screen point; two passes settle the
        ray on the terrain's own height instead of the y=0 plane */
     function focusAt(cx, cy, k) {
@@ -2287,6 +2415,7 @@
         pinchBase = pinchDist();
         pinchR0 = orbit.r;
         pinchR = orbit.r;
+        prevTwist = twistAngle();
         canvas.classList.remove('is-dragging');
       } else if (Object.keys(pointers).length === 1) {
         /* the viewer may take the camera at any time, even mid-film */
@@ -2307,6 +2436,14 @@
       if (Object.keys(pointers).length >= 2) {
         var d = pinchDist();
         if (pinchBase > 0 && d > 0) {
+          /* the twist: turning two fingers spins the azimuth, like a map */
+          var ta = twistAngle();
+          var tD = Math.atan2(Math.sin(ta - prevTwist), Math.cos(ta - prevTwist));
+          prevTwist = ta;
+          if (tD) {
+            orbit.az -= tD;
+            lastInteract = performance.now();
+          }
           var nr = Math.max(LIMITS.rMin, Math.min(LIMITS.rMax, pinchR0 * (pinchBase / d)));
           /* spreading the fingers zooms toward the point between them */
           if (nr < pinchR) {

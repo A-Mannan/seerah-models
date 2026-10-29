@@ -76,12 +76,19 @@
       homeAria: 'The Seerah Atlas — all seven battles',
       fieldKey: 'field key', tools: 'experience tools',
       timeline: 'battle timeline: drag to scrub',
-      hint: 'drag to look · scroll or pinch to zoom',
+      hint: 'drag to look · pinch or scroll to zoom · twist to turn',
       atlasKicker: 'the seerah atlas',
       atlasTitle: 'the seven fields',
       atlasNote: '2–8 AH · seven battlefields, seven models',
+      map: 'map',
+      mapKicker: 'the seerah atlas',
+      mapTitle: 'the seven fields · a survey',
+      mapNote: 'bearings true to the country · distances compressed · Muʿtah continues on the Levant sheet',
+      mapWhole: 'the whole road',
+      mapHere: 'your field',
+      mapFoot: 'the Hijrah follows the sea-shore road the guide took (HIJ-015) · every ledger on this map awaits owner review',
       ethic: 'Faceless figures throughout; the Prophet <span class="hon" lang="ar">ﷺ</span> is never depicted.',
-      keys: '<b>space</b> play · <b>← →</b> scrub · <b>b</b> battles · <b>esc</b> close',
+      keys: '<b>space</b> play · <b>← →</b> scrub · <b>b</b> battles · <b>m</b> map · <b>esc</b> close',
       brand: 'badr <em>· the battle</em>',
       legendM: '<b>Muslims</b><span class="legend-detail"> · lightly equipped</span>',
       legendQ: '<b>Quraysh</b><span class="legend-detail"> · fully equipped</span>',
@@ -96,12 +103,19 @@
       homeAria: 'اطلسِ سیرت — سات معرکے',
       fieldKey: 'میدان کی علامات', tools: 'تجربے کے اختیارات',
       timeline: 'میدان کی ٹائم لائن: گھسیٹ کر آگے پیچھے کریں',
-      hint: 'دیکھنے کے لیے گھمائیں · زوم کے لیے اسکرول یا دو انگلیوں کا اشارہ',
+      hint: 'دیکھنے کے لیے گھمائیں · زوم کے لیے دو انگلیاں · مڑنے کے لیے انگلیاں گھمائیں',
       atlasKicker: 'اطلسِ سیرت',
       atlasTitle: 'سات میدان',
       atlasNote: '۲–۸ ہجری · سات میدان، سات نمونے',
+      map: 'نقشہ',
+      mapKicker: 'اطلسِ سیرت',
+      mapTitle: 'سات میدان — نقشہ',
+      mapNote: 'سمتیں ملک کے مطابق · فاصلے مختصر کیے گئے ہیں · مؤتہ شام کے شیٹ پر جاری ہے',
+      mapWhole: 'پورا نقشہ',
+      mapHere: 'آپ کا میدان',
+      mapFoot: 'ہجرت اُسی ساحل کے راستے پر ہے جو رہنما نے اختیار کیا (HIJ-015) · رجسٹر جائزۂِ مالک کے منتظر ہیں',
       ethic: 'تمام شکلیں بے چہرہ ہیں؛ نبی <span class="hon" lang="ar">ﷺ</span> کو کبھی نہیں دکھایا گیا۔',
-      keys: '<b>اسپیس</b> چلائیں · <b>← →</b> آگے پیچھے · <b>b</b> معرکے · <b>esc</b> بند',
+      keys: '<b>اسپیس</b> چلائیں · <b>← →</b> آگے پیچھے · <b>b</b> معرکے · <b>m</b> نقشہ · <b>esc</b> بند',
       brand: 'بدر <em>· معرکۂ بدر</em>',
       legendM: '<b>مسلمان</b><span class="legend-detail"> · ہلکے اسلحے سے</span>',
       legendQ: '<b>قریش</b><span class="legend-detail"> · مکمل اسلحے سے</span>',
@@ -268,6 +282,144 @@
       if (e.target === atlas) closeAtlas();
     });
 
+    /* ------------------------------ the survey map.
+       The sheet itself is the shared module (hijaz-map.js): the Ḥijāz drawn
+       once. It opens where you stand — the current field framed and lit, the
+       head saying so like a plate caption — and one control gives the whole
+       road back. Every other marker is a door. */
+    var mapBtn = $('#mapBtn');
+    var mapApi = null;
+    var openMapFn = null;
+    var paintMapHeadFn = null;
+    var mapMode = 'focus';
+    if (mapBtn && window.HIJAZ_MAP) {
+      var mapDialog = el('dialog', 'hmap');
+      mapDialog.id = 'hmapDialog';
+      mapDialog.setAttribute('aria-labelledby', 'hmapTitle');
+      var mapSheet = el('div', 'hmap-sheet');
+      mapSheet.setAttribute('tabindex', '-1');
+      var mapHead = el('div', 'hmap-head');
+      var mapHeading = el('div', 'hmap-heading');
+      var mapKicker = el('p', 'hmap-kicker');
+      /* taste-skill-ignore: the sheet's kicker is the atlas sheet's own pattern */
+      mapKicker.innerHTML = SIGIL + '<span class="hmap-kicker-txt"></span>';
+      var mapTitleEl = el('h2', 'hmap-title');
+      mapTitleEl.id = 'hmapTitle';
+      var mapNote = el('p', 'hmap-note');
+      /* the field you stand on: year, name, arabic, place — the page's own */
+      var mapHere = el('p', 'hmap-here');
+      var hereYear = el('span', 'hmap-here-year');
+      var hereName = el('span', 'hmap-here-name');
+      var herePlace = el('span', 'hmap-here-place');
+      mapHere.appendChild(hereYear);
+      mapHere.appendChild(hereName);
+      mapHere.appendChild(herePlace);
+      mapHeading.appendChild(mapKicker);
+      mapHeading.appendChild(mapTitleEl);
+      mapHeading.appendChild(mapNote);
+      mapHeading.appendChild(mapHere);
+      var mapActions = el('div', 'hmap-head-actions');
+      var mapModeBtn = el('button', 'hmap-mode');
+      mapModeBtn.type = 'button';
+      mapModeBtn.setAttribute('aria-pressed', 'false');
+      var mapClose = el('button', 'hmap-close');
+      mapClose.type = 'button';
+      mapClose.innerHTML = '<svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M1 1l12 12M13 1L1 13" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
+      mapActions.appendChild(mapModeBtn);
+      mapActions.appendChild(mapClose);
+      mapHead.appendChild(mapHeading);
+      mapHead.appendChild(mapActions);
+      var mapFrame = el('div', 'hmap-frame');
+      var mapFoot = el('div', 'hmap-foot');
+      var mapFootP = el('p', 'hmap-foot-note');
+      mapFoot.appendChild(mapFootP);
+      mapSheet.appendChild(mapHead);
+      mapSheet.appendChild(mapFrame);
+      mapSheet.appendChild(mapFoot);
+      mapDialog.appendChild(mapSheet);
+      document.body.appendChild(mapDialog);
+
+      var links = {};
+      ATLAS.forEach(function (b) { links[b.key] = b.href; });
+      mapApi = window.HIJAZ_MAP.mount(mapFrame, {
+        links: links,
+        current: page.key || 'badr',
+        lang: lang,
+        onMode: function (m) {
+          mapMode = m;
+          if (paintMapHeadFn) paintMapHeadFn();
+        }
+      });
+
+      var hereMeta = null;
+      ATLAS.forEach(function (b) { if (b.key === (page.key || 'badr')) hereMeta = b; });
+
+      function paintMapHead() {
+        var t = T();
+        if (mapMode === 'focus' && hereMeta) {
+          mapTitleEl.textContent = t.mapTitle;
+          mapNote.textContent = t.mapNote;
+          hereYear.textContent = hereMeta.year[lang];
+          hereName.textContent = hereMeta.name[lang];
+          herePlace.textContent = '· ' + hereMeta.place[lang];
+          mapHere.style.display = '';
+          mapModeBtn.textContent = t.mapWhole;
+          mapModeBtn.setAttribute('aria-pressed', 'false');
+        } else {
+          mapTitleEl.textContent = t.mapTitle;
+          mapNote.textContent = t.mapNote;
+          mapHere.style.display = 'none';
+          mapModeBtn.textContent = t.mapHere;
+          mapModeBtn.setAttribute('aria-pressed', 'true');
+        }
+        mapFootP.textContent = t.mapFoot;
+      }
+      function setMapMode(mode, instant) {
+        mapMode = mode;
+        if (!mapApi) return;
+        if (mode === 'focus') mapApi.focus(page.key || 'badr', instant);
+        else mapApi.survey(instant);
+        paintMapHead();
+      }
+      function openMap() {
+        if (mapDialog.open) return;
+        closeSpeed();
+        if (battlesBtn) battlesBtn.setAttribute('aria-expanded', 'false');
+        closeAtlas();
+        if (mapBtn) mapBtn.setAttribute('aria-expanded', 'true');
+        setMapMode('focus', !mapDialog.open);
+        if (typeof mapDialog.showModal === 'function') mapDialog.showModal();
+        else mapDialog.setAttribute('open', '');
+        mapSheet.focus({ preventScroll: true });
+      }
+      function closeMap() {
+        if (!mapDialog.open) return;
+        if (typeof mapDialog.close === 'function') mapDialog.close();
+        else mapDialog.removeAttribute('open');
+      }
+      openMapFn = openMap;
+      paintMapHeadFn = paintMapHead;
+      if (mapBtn) {
+        mapBtn.addEventListener('click', function () {
+          if (mapDialog.open) closeMap();
+          else openMap();
+        });
+      }
+      mapModeBtn.addEventListener('click', function () {
+        setMapMode(mapMode === 'focus' ? 'survey' : 'focus', false);
+      });
+      mapClose.addEventListener('click', closeMap);
+      mapDialog.addEventListener('close', function () {
+        if (mapBtn) {
+          mapBtn.setAttribute('aria-expanded', 'false');
+          mapBtn.focus({ preventScroll: true });
+        }
+      });
+      mapDialog.addEventListener('click', function (e) {
+        if (e.target === mapDialog) closeMap();
+      });
+    }
+
     /* ------------------------------ timeline */
     (B.phases || []).forEach(function (ph, idx) {
       var s = el('button', 'seg');
@@ -336,6 +488,13 @@
         b._els.place.textContent = b.place[lang];
         if (b._els.here) b._els.here.textContent = t.here;
       });
+      if (mapApi) {
+        var mk = document.querySelector('.hmap-kicker-txt');
+        if (mk) mk.textContent = t.mapKicker;
+        if (mapClose) mapClose.setAttribute('aria-label', t.close);
+        mapApi.setLang(lang);
+        if (paintMapHeadFn) paintMapHeadFn();
+      }
 
       if (playTxt) playTxt.textContent = B.isPlaying() ? t.pause : (B.frac() >= 1 ? t.replay : t.play);
       renderSpeed();
@@ -607,6 +766,7 @@
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.code === 'Space') { e.preventDefault(); togglePlay(); return; }
       if (e.code === 'KeyB') { e.preventDefault(); openAtlas(); return; }
+      if (e.code === 'KeyM' && openMapFn) { e.preventDefault(); openMapFn(); return; }
       var back = lang === 'ur' ? 'ArrowRight' : 'ArrowLeft';
       var fwd = lang === 'ur' ? 'ArrowLeft' : 'ArrowRight';
       if (e.code === fwd) B.seek(Math.min(1, B.frac() + 0.02));

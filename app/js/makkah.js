@@ -41,11 +41,13 @@
      eastern saddle. (MAK-001 … MAK-013) */
   var HARAM = { x0: -60, x1: 60, z0: -48, z1: 48 };
   var SAFA = { x: 40, z: -30 };
+  var MARWAH = { x: 46, z: 30 };
   var HAJUN = { x: -28, z: 80 };
   var CAMP = { x: -160, z: 176 };
   var WATEER = { x: -112, z: -152 };
   var UPPER = { x: -34, z: 168 };
   var LOWER = { x: 8, z: -168 };
+  var MARKET = { x: 24, z: -50 };
 
   function cityMask(x, z) {
     return 1 - smoothN(Math.max(Math.abs(x) / 154, Math.abs(z - 2) / 188), 0.82, 1.04);
@@ -519,52 +521,85 @@
   })();
   scene.add(callMarker);
 
-  /* Marwah: the second low spur, north-east of the House */
-  (function marwah() {
+  /* Ṣafā and Marwah: the two rock hills at the Ḥaram's edge, not boulder piles.
+     A carved massif with a broken granite apron, a short stair on the saʿī side
+     and a cairn at the stair head; the path between them is the saʿī. MAK-025. */
+  function ridgePeak(m) {
+    m.updateMatrixWorld(true);
+    var pos = m.geometry.attributes.position;
+    var v = new THREE.Vector3(), best = -1e9, out = { x: m.position.x, y: 0, z: m.position.z };
+    for (var i = 0; i < pos.count; i++) {
+      v.fromBufferAttribute(pos, i);
+      m.localToWorld(v);
+      if (v.y > best) { best = v.y; out.x = v.x; out.y = v.y; out.z = v.z; }
+    }
+    return out;
+  }
+  function holyHill(cx, cz, sx, sy, rot, tone) {
+    var m = props.ridge(cx, cz, sx, sy, tone);
+    m.rotation.y = rot;
+    /* a shoulder and a spur break the dome into a craggy crest */
+    var sh = props.ridge(cx + sx * 0.30, cz + sx * 0.22, sx * 0.58, sy * 0.72, tone - 0x050403);
+    sh.rotation.y = rot + 1.15;
+    var sp = props.ridge(cx + sx * 0.05, cz - sx * 0.30, sx * 0.48, sy * 0.58, tone - 0x0a0806);
+    sp.rotation.y = rot - 1.05;
+    var peak = ridgePeak(m);
+    /* the apron: the massif grows out of the paving instead of sitting on it */
+    [[-0.86, 0.22, 1.9], [-0.6, -0.52, 1.5], [0.72, 0.34, 2.2], [0.54, -0.6, 1.6], [0.05, 0.78, 1.4]].forEach(function (q) {
+      props.rock(cx + q[0] * sx, cz + q[1] * sx * 0.55, q[2]);
+    });
     var g = new THREE.Group();
     g.userData.dynamicRoot = true;
-    var rockM = new THREE.MeshLambertMaterial({ color: 0x928872, flatShading: true });
-    for (var i = 0; i < 4; i++) {
-      var r = new THREE.Mesh(new THREE.DodecahedronGeometry(1.9 - i * 0.2, 0), rockM);
-      r.position.set(48 + (i % 2 ? 1.3 : -1.0), 0.7 + i * 0.48, 32 + (i % 3 - 1) * 1.5);
-      r.rotation.set(i * 0.8, i * 2.1, i * 0.3);
-      r.scale.set(1.0, 0.66, 0.92);
-      r.castShadow = true; r.receiveShadow = true;
-      g.add(r);
-    }
     var stepM = new THREE.MeshLambertMaterial({ color: 0xa89b82 });
-    for (var s = 0; s < 3; s++) {
-      var step = new THREE.Mesh(new THREE.BoxGeometry(6 - s * 0.6, 0.28, 1.4), stepM);
-      step.position.set(48, 0.14 + s * 0.26, 26.4 + s * 0.4);
-      step.receiveShadow = true; step.castShadow = true;
+    for (var s = 0; s < 6; s++) {
+      var step = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.3, 4.6 - s * 0.3), stepM);
+      step.position.set(cx - sx * 0.72 + s * 0.62, 0.15 + s * 0.27, cz + (s % 2 ? 0.18 : -0.18));
+      step.castShadow = true; step.receiveShadow = true;
       g.add(step);
+    }
+    /* the cairn at the stair head: three worn stones, no structure */
+    var cairnM = new THREE.MeshLambertMaterial({ color: 0x8a7f6a, flatShading: true });
+    for (var c = 0; c < 3; c++) {
+      var st = new THREE.Mesh(new THREE.DodecahedronGeometry(0.42 - c * 0.09, 0), cairnM);
+      st.position.set(cx - sx * 0.45, 1.72 + c * 0.24, cz);
+      st.rotation.set(c * 1.1, c * 0.7, 0);
+      st.scale.set(1.2, 0.7, 1.0);
+      st.castShadow = true; st.receiveShadow = true;
+      g.add(st);
     }
     merge.mergeMeshList(merge.collectMergeable(g), g, true);
     scene.add(g);
-  })();
+    return peak;
+  }
+  var SAFA_PEAK = holyHill(SAFA.x, SAFA.z, 13.5, 21, 0.18, 0xa2947a);
+  var MARWAH_PEAK = holyHill(MARWAH.x, MARWAH.z, 12, 19, -0.14, 0x9a8c72);
 
-  /* Ṣafā: a low rock spur at the south-east edge of the open square */
-  (function safa() {
-    var g = new THREE.Group();
-    g.userData.dynamicRoot = true;
-    var rockM = new THREE.MeshLambertMaterial({ color: 0x8e8571, flatShading: true });
-    for (var i = 0; i < 5; i++) {
-      var r = new THREE.Mesh(new THREE.DodecahedronGeometry(2.4 - i * 0.22, 0), rockM);
-      r.position.set(SAFA.x + (i % 2 ? 1.5 : -1.2), 0.9 + i * 0.55, SAFA.z + (i % 3 - 1) * 1.7);
-      r.rotation.set(i * 0.7, i * 1.9, i * 0.4);
-      r.scale.set(1.0, 0.72, 0.9);
-      r.castShadow = true; r.receiveShadow = true;
-      g.add(r);
+  /* the saʿī: the worn path between the two hills, laid on the paving */
+  (function saiPath() {
+    var pts = [[31, -26], [39, -10], [40, 6], [38, 26]];
+    var pos = [], nor = [], idx = [];
+    for (var i = 0; i < pts.length; i++) {
+      var p = pts[i];
+      var q = pts[Math.min(pts.length - 1, i + 1)];
+      var o = pts[Math.max(0, i - 1)];
+      var tx = q[0] - o[0], tz = q[1] - o[1];
+      var l = Math.hypot(tx, tz) || 1;
+      var nx = -tz / l, nz = tx / l;
+      pos.push(p[0] + nx * 2.6, 0.14, p[1] + nz * 2.6);
+      pos.push(p[0] - nx * 2.6, 0.14, p[1] - nz * 2.6);
+      nor.push(0, 1, 0, 0, 1, 0);
     }
-    var stepM = new THREE.MeshLambertMaterial({ color: 0xa89b82 });
-    for (var s = 0; s < 3; s++) {
-      var step = new THREE.Mesh(new THREE.BoxGeometry(7 - s * 0.7, 0.3, 1.5), stepM);
-      step.position.set(SAFA.x, 0.15 + s * 0.28, SAFA.z - 4.2 - s * -0.35);
-      step.receiveShadow = true; step.castShadow = true;
-      g.add(step);
+    for (var k = 0; k < pts.length - 1; k++) {
+      var a = k * 2;
+      idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
     }
-    merge.mergeMeshList(merge.collectMergeable(g), g, true);
-    scene.add(g);
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+    geo.setIndex(idx);
+    var m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: 0xd8c9ac }));
+    m.receiveShadow = true;
+    scene.add(m);
   })();
 
   /* ------------------------------ standards.
@@ -634,15 +669,19 @@
   stationStd.k = 'station';
   stationStd.label = 'the white banner · al-Zubayr (RA)';
   stationStd.labelY = 6.1;
-  var camGroup = props.camel(HAJUN.x + 10, HAJUN.z - 5, 2.25);
+  /* the white standard at Ṣafā (MAK-025): a clean foot, no weapon heap */
+  var safaStd = standard(SAFA.x - 9, SAFA.z + 9, 0xf7f2e4, { weapons: false, width: 1.6, height: 1.0 });
+  safaStd.k = 'safaStd';
+  safaStd.labelY = 4.6;
+  var camGroup = props.camel(HAJUN.x + 10, HAJUN.z - 5, 1.4);
   camGroup.position.y = heightAt(HAJUN.x + 10, HAJUN.z - 5);
   camGroup.userData.dynamicRoot = true;
-  var saddle = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.18, 1.15), new THREE.MeshLambertMaterial({ color: 0xe8dfcb }));
-  saddle.position.set(0, 2.2, 0); camGroup.add(saddle);
-  var blanket = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.08, 1.4), new THREE.MeshLambertMaterial({ color: 0xa3422e }));
-  blanket.position.set(0, 2.08, 0); camGroup.add(blanket);
-  var lead = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 2.4, 4), new THREE.MeshLambertMaterial({ color: 0x6a5a40 }));
-  lead.position.set(1.9, 1.2, 0.5); lead.rotation.z = 0.9; camGroup.add(lead);
+  var saddle = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.14, 0.9), new THREE.MeshLambertMaterial({ color: 0xe8dfcb }));
+  saddle.position.set(-0.05, 2.64, 0); camGroup.add(saddle);
+  var blanket = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.07, 1.1), new THREE.MeshLambertMaterial({ color: 0xa3422e }));
+  blanket.position.set(-0.05, 2.5, 0); camGroup.add(blanket);
+  var lead = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 2.8, 4), new THREE.MeshLambertMaterial({ color: 0x6a5a40 }));
+  lead.position.set(1.82, 1.27, 0.1); lead.rotation.z = 0.43; camGroup.add(lead);
   var stationTent = props.ridgeTent(HAJUN.x - 13, HAJUN.z + 4, true, 5.8, 6.8, 1.8);
   stationTent.position.y = heightAt(HAJUN.x - 13, HAJUN.z + 4);
   stationTent.userData.dynamicRoot = true;
@@ -774,6 +813,26 @@
     /* the stair head on the roof */
     box(1.45, 1.25, 1.55, -W / 2 + 1.15, H + 0.62, -D / 2 + 1.15, H_UPPER);
     box(1.62, 0.13, 1.72, -W / 2 + 1.15, H + 1.3, -D / 2 + 1.15, H_ROOF);
+    /* roof life: a grain bin, a water jar, a drying rack, a lean-to */
+    if (kind === 0 || kind === 2) {
+      p.push({ geo: new THREE.CylinderGeometry(0.52, 0.58, 0.85, 8), p: [W * 0.24, H + 0.55, -D * 0.16], c: H_UPPER });
+      p.push({ geo: new THREE.ConeGeometry(0.6, 0.3, 8), p: [W * 0.24, H + 1.12, -D * 0.16], c: H_ROOF });
+      p.push({ geo: new THREE.SphereGeometry(0.24, 7, 5), p: [W * 0.05, H + 0.34, -D * 0.3], c: H_COURT });
+    }
+    if (kind === 1) {
+      box(2.0, 0.07, 1.6, W * 0.24, H + 1.45, D * 0.08, H_WOOD);
+      box(0.08, 1.45, 0.08, W * 0.24 - 0.9, H + 0.78, D * 0.08 - 0.72, H_WOOD);
+      box(0.08, 1.45, 0.08, W * 0.24 + 0.9, H + 0.78, D * 0.08 - 0.72, H_WOOD);
+      box(0.08, 1.45, 0.08, W * 0.24 - 0.9, H + 0.78, D * 0.08 + 0.72, H_WOOD);
+      box(0.08, 1.45, 0.08, W * 0.24 + 0.9, H + 0.78, D * 0.08 + 0.72, H_WOOD);
+    }
+    if (kind === 3) {
+      /* a short ladder at the parapet */
+      box(0.5, 1.7, 0.07, W * 0.34, H + 0.85, D / 2 + 0.32, H_WOOD);
+      p.push({ geo: new THREE.BoxGeometry(0.44, 0.06, 0.08), p: [W * 0.34, H + 0.35, D / 2 + 0.37], c: H_PARA });
+      p.push({ geo: new THREE.BoxGeometry(0.44, 0.06, 0.08), p: [W * 0.34, H + 0.75, D / 2 + 0.37], c: H_PARA });
+      p.push({ geo: new THREE.BoxGeometry(0.44, 0.06, 0.08), p: [W * 0.34, H + 1.15, D / 2 + 0.37], c: H_PARA });
+    }
     /* the door, its lintel and step, on the lane face (+z) */
     box(1.0, 1.95, 0.12, 0, 0.98, D / 2 + 0.03, H_DOOR);
     box(1.55, 0.26, 0.18, 0, 2.06, D / 2 + 0.06, H_WOOD);
@@ -798,9 +857,9 @@
   }
   var HOUSE_GEOS = [houseGeo(0), houseGeo(1), houseGeo(2), houseGeo(3)];
   var HOUSE_DIMS = [[7.2, 6.2], [8.0, 6.4], [9.6, 6.8], [8.4, 7.4]];
-  /* the palest tints are pulled back a step: under the dawn key they blew out
-     to white and two houses read as floodlit against their neighbours */
-  var houseTint = [0xe8d9bd, 0xdcc9ab, 0xe9dabb, 0xd6c2a2, 0xdecdb0];
+  /* the palest tints are pulled back two steps: under the dawn key the first
+     pass blew out to white and a few houses read as floodlit against the rest */
+  var houseTint = [0xd6c4a5, 0xcbb794, 0xd8c6a6, 0xc4ad8b, 0xcfbb99];
 
   (function planTown() {
     var laneZ = [-60, -73, -86, -99, -112];
@@ -811,6 +870,7 @@
         var w = HOUSE_DIMS[kind][0], d = HOUSE_DIMS[kind][1];
         var x = q[0];
         if (Math.abs(x) < 4 && Math.abs(z + 86) < 26) x += 6; /* keep the road mouth */
+        if (Math.hypot(x - MARKET.x, z - MARKET.z) < 26) return; /* the south-gate market */
         if (!townFree(x, z, w, d, q[1])) return;
         if (heightAt(x, z) > 6) return;
         HOUSES.push({ x: x, z: z, ry: q[1], kind: kind, s: 0.9 + U.hash2(i + 40, x + 7) * 0.16, tint: houseTint[(i + kind) % houseTint.length] });
@@ -837,6 +897,7 @@
       if (Math.hypot(x - WATEER.x, z - WATEER.z) < TOWN_CLEAR.wateer) continue;
       if (Math.hypot(x - CAMP.x, z - CAMP.z) < TOWN_CLEAR.camp) continue;
       if (Math.hypot(x - SAFA.x, z - SAFA.z) < TOWN_CLEAR.safa) continue;
+      if (Math.hypot(x - MARKET.x, z - MARKET.z) < 26) continue;
       if (heightAt(x, z) > 4.6) continue;
       var kind = Math.floor(U.hash2(i, 21) * 4);
       var w = HOUSE_DIMS[kind][0], d = HOUSE_DIMS[kind][1];
@@ -913,24 +974,41 @@
   roadRibbon(RING, 5.4, 0xcbbc9f);
   TOWN_LANES.forEach(function (pts, i) { roadRibbon(pts, i % 2 ? 2.6 : 3.1, 0xc6b699); });
 
-  /* market awnings at the south gate of the Ḥaram */
+  /* the market at the south gate of the Ḥaram: awnings, crates, sacks, palms */
   (function awnings() {
     var g = new THREE.Group();
-    var cloths = [0x9c5a3c, 0xd7c4a0, 0x6d7250, 0xb08350];
-    [[20, -52], [-6, -53], [30, -44], [34, -56]].forEach(function (p, i) {
+    var cloths = [0x9c5a3c, 0xd7c4a0, 0x6d7250, 0xb08350, 0x8a4a36, 0xc2a678];
+    var crateM = new THREE.MeshLambertMaterial({ color: 0x6b5438 });
+    var sackM = new THREE.MeshLambertMaterial({ color: 0xb9a179 });
+    [[20, -52], [-6, -53], [30, -44], [34, -56], [12, -47], [40, -49], [2, -58]].forEach(function (p, i) {
       var poleM = new THREE.MeshLambertMaterial({ color: 0x5c4f3a });
       [[-1.4, -1.4], [1.4, -1.4], [-1.4, 1.4], [1.4, 1.4]].forEach(function (q) {
         var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.045, 2.3, 5), poleM);
         pole.position.set(p[0] + q[0], heightAt(p[0] + q[0], p[1] + q[1]) + 1.15, p[1] + q[1]);
         pole.castShadow = true; g.add(pole);
       });
-      var canopy = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.09, 3.5), new THREE.MeshLambertMaterial({ color: cloths[i] }));
+      var canopy = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.09, 3.5), new THREE.MeshLambertMaterial({ color: cloths[i % cloths.length] }));
       canopy.position.set(p[0], heightAt(p[0], p[1]) + 2.3, p[1]);
       canopy.rotation.z = 0.05; canopy.castShadow = true; canopy.receiveShadow = true;
       g.add(canopy);
+      /* goods under the shade: two crates and a sack */
+      var c1 = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.5, 0.62), crateM);
+      c1.position.set(p[0] - 0.7, heightAt(p[0] - 0.7, p[1] + 0.5) + 0.25, p[1] + 0.5);
+      c1.rotation.y = i * 0.4; c1.castShadow = true; c1.receiveShadow = true; g.add(c1);
+      var c2 = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.4, 0.5), crateM);
+      c2.position.set(p[0] + 0.6, heightAt(p[0] + 0.6, p[1] + 0.6) + 0.2, p[1] + 0.6);
+      c2.rotation.y = -i * 0.3; c2.castShadow = true; c2.receiveShadow = true; g.add(c2);
+      var sack = new THREE.Mesh(new THREE.SphereGeometry(0.34, 7, 5), sackM);
+      sack.scale.set(1.0, 0.78, 0.9);
+      sack.position.set(p[0] + 0.15, heightAt(p[0] + 0.15, p[1] - 0.7) + 0.27, p[1] - 0.7);
+      sack.castShadow = true; sack.receiveShadow = true; g.add(sack);
     });
     merge.mergeMeshList(merge.collectMergeable(g), g, true);
     scene.add(g);
+    /* a few date palms at the gate, the green note against the stone */
+    props.palm(46, -62, 6.4, 0.08);
+    props.palm(8, -62, 5.8, -0.06);
+    props.palm(34, -62, 6.8, 0.05);
   })();
 
   /* ------------------------------ al-Wateer: the breach of the truce (MAK-002).
@@ -976,7 +1054,7 @@
       var rad = 34 + (Math.abs(Math.sin(i * 4.1) * 917) % 1) * 32;
       var x = CAMP.x + Math.cos(a) * rad;
       var z = CAMP.z + Math.sin(a) * rad * 0.74;
-      if (Math.abs(x - CAMP.x) < 14 && z < CAMP.z + 8) continue;
+      if (Math.abs(x - CAMP.x) < 18 && z < CAMP.z + 8) continue;
       var dark = i % 5 === 0;
       var t = props.ridgeTent(x, z, dark, 4.6 + (i % 3) * 0.55, 5.4 + (i % 2) * 0.6, 1.6);
       t.position.y = heightAt(x, z);
@@ -990,15 +1068,15 @@
     var ca2 = props.camel(CAMP.x - 58, CAMP.z + 6, 2.4); ca2.position.y = heightAt(CAMP.x - 58, CAMP.z + 6);
     var ho = props.horse(CAMP.x - 48, CAMP.z - 18, 2.1, false); ho.position.y = heightAt(CAMP.x - 48, CAMP.z - 18);
     var ho2 = props.horse(CAMP.x + 36, CAMP.z - 34, 1.2, true); ho2.position.y = heightAt(CAMP.x + 36, CAMP.z - 34);
-    /* the meeting tent: Abu Sufyan comes in (MAK-008) */
-    var meeting = props.ridgeTent(CAMP.x + 12, CAMP.z - 30, false, 7.4, 8.2, 2.0);
-    meeting.position.y = heightAt(CAMP.x + 12, CAMP.z - 30);
+    /* the meeting tent, centred in the lane: Abu Sufyan comes in (MAK-008) */
+    var meeting = props.ridgeTent(CAMP.x + 2, CAMP.z - 30, false, 7.4, 8.2, 2.0);
+    meeting.position.y = heightAt(CAMP.x + 2, CAMP.z - 30);
     meeting.userData.dynamicRoot = true;
     var mast = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 3.4, 5), cast.mats.poleM);
-    mast.position.set(CAMP.x + 16.6, heightAt(CAMP.x + 16.6, CAMP.z - 31) + 1.7, CAMP.z - 31);
+    mast.position.set(CAMP.x + 6.6, heightAt(CAMP.x + 6.6, CAMP.z - 31) + 1.7, CAMP.z - 31);
     mast.castShadow = true; scene.add(mast);
     var marker = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.5), new THREE.MeshLambertMaterial({ color: 0xe8dfca, side: THREE.DoubleSide }));
-    marker.position.set(CAMP.x + 17.1, heightAt(CAMP.x + 16.6, CAMP.z - 31) + 3.05, CAMP.z - 31);
+    marker.position.set(CAMP.x + 7.1, heightAt(CAMP.x + 6.6, CAMP.z - 31) + 3.05, CAMP.z - 31);
     marker.rotation.y = 0.5; scene.add(marker);
   })();
 
@@ -1022,7 +1100,9 @@
       var rad = 5 + Math.pow(U.hash2(i, 31), 0.62) * 56;
       var x = CAMP.x + Math.cos(a) * rad;
       var z = CAMP.z + Math.sin(a) * rad * 0.76;
-      if (Math.abs(x - CAMP.x) < 12 && z < CAMP.z - 20) { x += 22; }
+      /* keep the lane to the meeting tent and the tent itself clear of fires */
+      if (Math.abs(x - CAMP.x) < 11 && z > CAMP.z - 38 && z < CAMP.z + 14) x += 22;
+      if (Math.hypot(x - (CAMP.x + 2), z - (CAMP.z - 30)) < 9) x -= 20;
       var y = heightAt(x, z);
       firePts.push([x, y, z]);
       var s = 0.7 + U.hash2(i, 37) * 0.75;
@@ -1063,14 +1143,13 @@
     fires.userData.glow = fireGlow;
 
     /* the heat on the tents and the host: three lights, no shadows */
-    for (var li = 0; li < 3; li++) {
-      var lx = CAMP.x + (li - 1) * 38, lz = CAMP.z + 8 - li * 10;
+    [[-196, 168], [-130, 166], [-160, 132]].forEach(function (p) {
       var pl = new THREE.PointLight(0xff9a50, 0, 74, 2);
-      pl.position.set(lx, heightAt(lx, lz) + 4.0, lz);
+      pl.position.set(p[0], heightAt(p[0], p[1]) + 4.0, p[1]);
       scene.add(pl);
       if (!fires.userData.lights) fires.userData.lights = [];
       fires.userData.lights.push(pl);
-    }
+    });
   })();
 
   /* ------------------------------ particles: cooking smoke and field dust */
@@ -1113,19 +1192,26 @@
   var campCrowdL = campCrowd();
   var campCrowdR = campCrowd();
   var campMass = ENGINE.crowd.build({
-    side: 0, count: MOBILE ? 500 : 780, cols: 24, dxS: 2.0, dzS: 1.95, z0: 0, h: 1.9,
+    side: 0, count: MOBILE ? 340 : 520, cols: 20, dxS: 2.0, dzS: 1.95, z0: 0, h: 1.9,
     blocks: [{ group: campCrowdC }], scene: scene, flipFront: true
   });
   var campMassL = ENGINE.crowd.build({
-    side: 0, count: MOBILE ? 240 : 380, cols: 14, dxS: 2.05, dzS: 2.0, z0: 0, h: 1.9,
+    side: 0, count: MOBILE ? 190 : 280, cols: 13, dxS: 2.05, dzS: 2.0, z0: 0, h: 1.9,
     blocks: [{ group: campCrowdL }], scene: scene, flipFront: true
   });
   var campMassR = ENGINE.crowd.build({
-    side: 0, count: MOBILE ? 210 : 340, cols: 13, dxS: 2.05, dzS: 2.0, z0: 0, h: 1.9,
+    side: 0, count: MOBILE ? 110 : 160, cols: 11, dxS: 2.05, dzS: 2.0, z0: 0, h: 1.9,
     blocks: [{ group: campCrowdR }], scene: scene, flipFront: true
   });
   var CAMP_CROWDS = [campCrowdC, campCrowdL, campCrowdR];
   var CAMP_MASSES = [campMass, campMassL, campMassR];
+  CAMP_MASSES.forEach(function (M) { M._noSpear = true; });
+  /* the camp host is seen by firelight, not the white noon of the entry */
+  CAMP_MASSES.forEach(function (M) {
+    ['men', 'legsL', 'legsR', 'spears', 'shields', 'rims', 'swords', 'arms', 'helms'].forEach(function (k) {
+      if (M[k] && M[k].material) M[k].material.color.setHex(0xb3a891);
+    });
+  });
 
   function column(side, z0) {
     var b = bannerBand(0, 0, null, null, side === undefined ? 0 : side);
@@ -1201,9 +1287,12 @@
   })();
 
   function setMassVisible(M, on) {
-    M.men.visible = on; M.legsL.visible = on; M.legsR.visible = on; M.spears.visible = on;
+    M.men.visible = on; M.legsL.visible = on; M.legsR.visible = on;
+    /* a camp at rest stacks its spears: the host reads as men at the fires,
+       not a hedge of upright shafts in rows */
+    M.spears.visible = on && !M._noSpear;
     M.shields.visible = on; M.rims.visible = on; M.swords.visible = on;
-    M.guards.visible = on; M.helms.visible = on;
+    M.arms.visible = on; M.helms.visible = on;
   }
   CAMP_MASSES.forEach(function (M) { setMassVisible(M, false); });
   COL_MASSES.forEach(function (M) { setMassVisible(M, false); });
@@ -1228,10 +1317,11 @@
     { w: [-96, 16, 222], t: 'the road to Madīnah', e: 'MAK-006', k: 'madinah', cls: 'is-land-name is-far', ph: [0] },
     { w: [166, 18, 44], t: 'the road to Ḥunayn', e: 'MAK-031', k: 'hunayn', cls: 'is-land-name', ph: [0, 7] },
     { w: [WATEER.x, 8.4, WATEER.z], t: 'al-Wateer · the truce broken', e: 'MAK-002', k: 'wateer', cls: 'is-land-name', ph: [1] },
-    { w: [SAFA.x, 8.0, SAFA.z], t: 'Ṣafā', e: 'MAK-025', k: 'safa', cls: 'is-land-name', ph: [0] },
+    { w: [SAFA_PEAK.x, SAFA_PEAK.y + 1.4, SAFA_PEAK.z], t: 'Ṣafā', e: 'MAK-025', k: 'safa', cls: 'is-land-name', ph: [0, 6] },
+    { w: [MARWAH_PEAK.x, MARWAH_PEAK.y + 1.3, MARWAH_PEAK.z], t: 'al-Marwah', e: 'MAK-025', k: 'marwah', cls: 'is-land-name', ph: [0, 6] },
     { w: [HAJUN.x, 12, HAJUN.z], t: 'al-Ḥajūn · the station', e: 'MAK-013', k: 'hajun', cls: 'is-land-name', ph: [3] },
     { w: [12, 12, -68], t: 'al-Khandamah', e: 'MAK-014', k: 'khandama', cls: 'is-land-name', ph: [4] },
-    { w: [46, 8.0, -32], t: 'the people of Makkah', e: 'MAK-026', k: 'people', cls: 'is-land', ph: [6] }
+    { w: [20, 6.0, -34], t: 'the people of Makkah', e: 'MAK-026', k: 'people', cls: 'is-land', ph: [6] }
   ];
   var LANDL = LAND.map(function (l) {
     var node = mkLabel(l.t, l.cls);
@@ -1271,16 +1361,16 @@
     { key: 'evDemands', label: 'three demands · the Quraysh refuse', e: 'MAK-003', x: -84, y: 13, z: -112, ph: [1], tRange: [0.55, 0.76], priority: 4 },
     { key: 'evLetter', label: 'the letter is taken at Rawḍat Khākh · he is pardoned', e: 'MAK-005', x: -58, y: 15, z: -96, ph: [1], tRange: [0.72, 0.88], priority: 4 },
     { key: 'evAbuBack', label: 'Abū Sufyān returns from Madīnah with nothing', e: 'MAK-004', x: -82, y: 12, z: -126, ph: [1], tRange: [0.86, 0.98], priority: 4 },
-    { key: 'evFires', label: 'fires on every side · the Quraysh see them', e: 'MAK-007', x: CAMP.x + 4, y: 15, z: CAMP.z + 6, ph: [2], tRange: [0.03, 0.30], priority: 5 },
-    { key: 'evAbuSufyan', label: 'Abū Sufyān comes to the camp · he accepts Islam', e: 'MAK-008', x: CAMP.x + 18, y: 12, z: CAMP.z - 14, ph: [2], tRange: [0.32, 0.56], priority: 5 },
-    { key: 'evSafeHouse', label: 'whoever enters his house is safe · whoever shuts his door', e: 'MAK-008', x: CAMP.x + 6, y: 17, z: CAMP.z - 4, ph: [2], tRange: [0.55, 0.78], priority: 5 },
-    { key: 'evSafeHaram', label: 'whoever enters the Sacred Mosque is safe', e: 'MAK-008', x: CAMP.x - 4, y: 20, z: CAMP.z + 4, ph: [2], tRange: [0.76, 0.94], priority: 5 },
-    { key: 'evColumns', label: 'the columns take their roads at dawn', e: 'MAK-010', x: UPPER.x, y: 18, z: UPPER.z - 30, ph: [3], tRange: [0.02, 0.22], priority: 4 },
+    { key: 'evFires', label: 'fires on every side · the Quraysh see them', e: 'MAK-007', x: CAMP.x + 30, y: 12, z: CAMP.z + 2, ph: [2], tRange: [0.03, 0.30], priority: 5 },
+    { key: 'evAbuSufyan', label: 'Abū Sufyān comes to the camp · he accepts Islam', e: 'MAK-008', x: CAMP.x + 2, y: 4.4, z: CAMP.z - 30, ph: [2], tRange: [0.32, 0.54], priority: 5 },
+    { key: 'evSafeHouse', label: 'whoever enters his house is safe · whoever shuts his door', e: 'MAK-008', x: CAMP.x + 2, y: 4.9, z: CAMP.z - 28, ph: [2], tRange: [0.54, 0.76], priority: 5 },
+    { key: 'evSafeHaram', label: 'whoever enters the Sacred Mosque is safe', e: 'MAK-008', x: CAMP.x + 2, y: 5.4, z: CAMP.z - 26, ph: [2], tRange: [0.76, 0.94], priority: 5 },
+    { key: 'evColumns', label: 'the columns take their roads at dawn', e: 'MAK-010', x: UPPER.x, y: 14, z: UPPER.z + 10, ph: [3], tRange: [0.02, 0.22], priority: 4 },
     { key: 'evHajun', label: 'the white banner is fixed at al-Ḥajūn', e: 'MAK-013', x: HAJUN.x, y: 13, z: HAJUN.z, ph: [3], tRange: [0.22, 0.40], priority: 5 },
     { key: 'evSad', label: 'Saʿd ibn ʿUbādah (RA) · “today the Kaʿbah is made lawful”', e: 'MAK-009', x: -2, y: 11, z: 96, ph: [3], tRange: [0.40, 0.56], priority: 5 },
     { key: 'evHonour', label: 'the Prophet (PBUH) · “today the Kaʿbah is honoured”', e: 'MAK-009', x: -28, y: 15, z: 92, ph: [3], tRange: [0.55, 0.72], priority: 5 },
     { key: 'evEntry', label: 'the upper pass · the Prophet (PBUH) enters on al-Qaṣwāʾ', e: 'MAK-012', x: UPPER.x, y: 15, z: UPPER.z - 8, ph: [3], tRange: [0.70, 0.87], priority: 5 },
-    { key: 'evNoIhram', label: 'not in iḥrām · a black turban', e: 'MAK-012', x: UPPER.x + 8, y: 12, z: UPPER.z - 20, ph: [3], tRange: [0.85, 0.97], priority: 4 },
+    { key: 'evNoIhram', label: 'not in iḥrām · a black turban', e: 'MAK-012', x: UPPER.x, y: 12, z: 92, ph: [3], tRange: [0.85, 0.97], priority: 4 },
     { key: 'evDiehards', label: 'the die-hards stand at al-Khandamah', e: 'MAK-014', x: 12, y: 11, z: -70, ph: [4], tRange: [0.02, 0.24], priority: 5 },
     { key: 'evMartyrs', label: 'two of Khālid’s horse are martyred', e: 'MAK-014', x: 11, y: 6.2, z: -78, ph: [4], tRange: [0.24, 0.48], priority: 5 },
     { key: 'evDeadDiff', label: 'reports differ on the dead', e: 'MAK-015', x: 10, y: 8.4, z: -82, ph: [4], tRange: [0.46, 0.64], priority: 4 },
@@ -1293,15 +1383,15 @@
     { key: 'evVerse', label: '17:81 · “truth has come”', e: 'MAK-018', x: -6, y: 13.0, z: 14, ph: [5], tRange: [0.42, 0.62], priority: 5 },
     { key: 'evTawaf', label: 'the tawāf · the corner is pointed to', e: 'MAK-019', x: 0, y: 16.0, z: 2, ph: [5], tRange: [0.60, 0.78], priority: 5 },
     { key: 'evImages', label: 'the images are carried out', e: 'MAK-017', x: 0, y: 12.0, z: 10, ph: [5], tRange: [0.76, 0.94], priority: 4 },
-    { key: 'evAdhan', label: 'the adhān from the roof · reported', e: 'MAK-022', x: 0, y: 15.0, z: 0, ph: [6], tRange: [0.03, 0.28], priority: 5 },
-    { key: 'evKey', label: 'the key returns to ʿUthmān ibn Ṭalḥa (RA)', e: 'MAK-020', x: 7.4, y: 8.6, z: 8.4, ph: [6], tRange: [0.26, 0.48], priority: 5 },
-    { key: 'evPledge', label: 'the pledge at Ṣafā · the men, then the women', e: 'MAK-026', x: SAFA.x, y: 9.2, z: SAFA.z, ph: [6], tRange: [0.46, 0.66], priority: 5 },
-    { key: 'evNoBlame', label: 'no blame upon you this day · 12:92', e: 'MAK-021', x: 0, y: 12.6, z: 12, ph: [6], tRange: [0.62, 0.80], priority: 5 },
-    { key: 'evFree', label: 'go, you are free · reported', e: 'MAK-021', x: 4, y: 11.0, z: 16, ph: [6], tRange: [0.78, 0.94], priority: 5 },
+    { key: 'evAdhan', label: 'the adhān from the roof · reported', e: 'MAK-022', x: 0, y: 15.0, z: 0, ph: [6], tRange: [0.02, 0.18], priority: 5 },
+    { key: 'evKey', label: 'the key returns to ʿUthmān ibn Ṭalḥa (RA)', e: 'MAK-020', x: 7.4, y: 3.8, z: 8.4, ph: [6], tRange: [0.18, 0.36], priority: 5 },
+    { key: 'evPledge', label: 'the pledge at Ṣafā · the men, then the women', e: 'MAK-026', x: SAFA_PEAK.x, y: SAFA_PEAK.y + 2.0, z: SAFA_PEAK.z, ph: [6], tRange: [0.70, 0.94], priority: 5 },
+    { key: 'evNoBlame', label: 'no blame upon you this day · 12:92', e: 'MAK-021', x: 4.5, y: 5.2, z: 9.5, ph: [6], tRange: [0.38, 0.55], priority: 5 },
+    { key: 'evFree', label: 'go, you are free · reported', e: 'MAK-021', x: 5.5, y: 4.6, z: 10.5, ph: [6], tRange: [0.56, 0.66], priority: 5 },
     { key: 'evAfter', label: 'the city after · the idols are gone', e: 'MAK-028', x: 0, y: 13.0, z: 24, ph: [7], tRange: [0.03, 0.26], priority: 4 },
-    { key: 'evSanctuary', label: 'the sanctuary returns · no blood in Makkah', e: 'MAK-023', x: 0, y: 15.0, z: 6, ph: [7], tRange: [0.26, 0.52], priority: 5 },
-    { key: 'evHunayn', label: 'Shawwāl 8 AH · the army marches out', e: 'MAK-031', x: 150, y: 16, z: 42, ph: [7], tRange: [0.52, 0.78], priority: 5 },
-    { key: 'evOpened', label: 'the city is opened', e: 'MAK-001', x: 0, y: 10.4, z: 30, ph: [7], tRange: [0.78, 0.97], priority: 4 }
+    { key: 'evSanctuary', label: 'the sanctuary returns · no blood in Makkah', e: 'MAK-023', x: 0, y: 15.0, z: 6, ph: [7], tRange: [0.26, 0.40], priority: 5 },
+    { key: 'evHunayn', label: 'the road to Ḥunayn · Shawwāl 8 AH', e: 'MAK-031', x: 150, y: 16, z: 42, ph: [7], tRange: [0.36, 0.58], priority: 5 },
+    { key: 'evOpened', label: 'the city is opened', e: 'MAK-001', x: 0, y: 12, z: 30, ph: [7], tRange: [0.74, 0.94], priority: 4 }
   ];
   EVENT_MARKS.forEach(function (m) {
     var g = new THREE.Group();
@@ -1323,7 +1413,7 @@
       upper: 'the upper pass', lower: 'the lower pass',
       camp: 'Marr al-Ẓahrān · the camp', madinah: 'the road to Madīnah',
       hunayn: 'the road to Ḥunayn', wateer: 'al-Wateer · the truce broken',
-      safa: 'Ṣafā', hajun: 'al-Ḥajūn · the station', khandama: 'al-Khandamah',
+      safa: 'Ṣafā', marwah: 'al-Marwah', hajun: 'al-Ḥajūn · the station', khandama: 'al-Khandamah',
       people: 'the people of Makkah',
       campStd: 'the Muslims · about 10,000',
       station: 'the white banner · al-Zubayr (RA)',
@@ -1379,7 +1469,7 @@
       upper: 'بالائی درہ', lower: 'زیریں درہ',
       camp: 'مر الظہران · کیمپ', madinah: 'مدینہ کا راستہ',
       hunayn: 'حنین کا راستہ', wateer: 'الوطیر · عہد ٹوٹا',
-      safa: 'صفا', hajun: 'الحجون · مقام', khandama: 'خندمہ',
+      safa: 'صفا', marwah: 'مروہ', hajun: 'الحجون · مقام', khandama: 'خندمہ',
       people: 'اہل مکہ',
       campStd: 'مسلمان · تقریباً ۱۰٬۰۰۰',
       station: 'سفید پرچم · زبیر رضی اللہ عنہ',
@@ -1476,16 +1566,18 @@
         portrait: { p0: [238, 156, -258], p1: [158, 92, -188], l0: [0, 32, 16], l1: [0, 14, 16] } }
     ],
     truce: [
-      /* low on the two standards at al-Wateer, then rise with the town behind */
-      { t0: 0, t1: 1.001, p0: [-124, 5.5, -170], p1: [-62, 32, -198], l0: [-113, 3.4, -153], l1: [-72, 6, -116],
-        portrait: { p0: [-128, 12, -176], p1: [-86, 44, -202], l0: [-112, 4, -152], l1: [-78, 7, -118] } }
+      /* low inside the al-Wateer clearing on the two standards, then a rise
+         that clears the roofs and holds the town for the demands and the letter */
+      { t0: 0, t1: 1.001, p0: [-124, 4.6, -166], p1: [-96, 26, -190], l0: [-113, 3.2, -151], l1: [-66, 8, -116],
+        portrait: { p0: [-126, 10, -172], p1: [-84, 36, -196], l0: [-113, 4, -151], l1: [-70, 9, -118] } }
     ],
     camp: [
-      { t0: 0, t1: 0.5, p0: [-104, 5, 118], p1: [-84, 34, 120], l0: [-152, 4, 164], l1: [-160, 6, 186],
-        portrait: { p0: [-92, 16, 96], p1: [-60, 58, 96], l0: [-152, 5, 164], l1: [-160, 7, 186] } },
-      /* down into the fires: the meeting tent where Abu Sufyan comes in */
-      { t0: 0.5, t1: 1.001, p0: [-138, 7, 160], p1: [-144, 5, 152], l0: [-148, 3, 146], l1: [-148, 2.4, 147],
-        portrait: { p0: [-132, 12, 150], p1: [-138, 9, 144], l0: [-148, 3.4, 146], l1: [-148, 2.8, 147] } }
+      /* high over the fire field: the camp reads as a place, not a white carpet */
+      { t0: 0, t1: 0.46, p0: [-56, 28, 108], p1: [-96, 24, 134], l0: [-156, 8, 176], l1: [-154, 7, 168],
+        portrait: { p0: [-46, 38, 92], p1: [-86, 32, 120], l0: [-156, 9, 176], l1: [-154, 8, 168] } },
+      /* down the clear lane to the meeting tent where Abu Sufyan comes in */
+      { t0: 0.46, t1: 1.001, p0: [-152, 5.6, 171], p1: [-155, 4.0, 164], l0: [-154, 3.4, 154], l1: [-158, 2.7, 147],
+        portrait: { p0: [-150, 8.4, 176], p1: [-154, 5.6, 168], l0: [-154, 4.0, 154], l1: [-158, 3.2, 147] } }
     ],
     entry: [
       /* low beside the upper column at the pass, then a rise and pull-back that
@@ -1506,20 +1598,24 @@
         portrait: { p0: [56, 26, 70], p1: [-44, 36, 62], l0: [0, 7, 0], l1: [0, 7, 0] } }
     ],
     call: [
-      /* the roof and the key at the House... */
-      { t0: 0, t1: 0.56, p0: [18, 24, 42], p1: [30, 22, -6], l0: [0, 12, 0], l1: [0, 9, 0],
-        portrait: { p0: [24, 38, 64], p1: [40, 34, -4], l0: [0, 13, 0], l1: [0, 9, 0] } },
-      /* ...then the pledge at Ṣafā, closing in on the House for the amnesty */
-      { t0: 0.56, t1: 1.001, p0: [58, 24, -66], p1: [34, 18, -26], l0: [10, 6, 0], l1: [6, 7, 2],
-        portrait: { p0: [70, 34, -92], p1: [44, 28, -44], l0: [10, 7, 0], l1: [6, 7, 0] } }
+      /* the roof pennant at the adhan, then the camera drops to the key at the
+         door for the amnesty — one move, the House holding both beats */
+      { t0: 0, t1: 0.66, p0: [16, 19.5, 21], p1: [10.5, 3.4, 14.5], l0: [3.2, 12.4, 0.7], l1: [7.4, 1.7, 8.4],
+        portrait: { p0: [17, 30, 34], p1: [11.5, 5, 19], l0: [3.2, 13, 0.7], l1: [7.4, 2.2, 8.4] } },
+      /* the pledge at Ṣafā: the hill, the standard and the people at its foot */
+      { t0: 0.66, t1: 1.001, p0: [8, 16, 6], p1: [18, 10, -12], l0: [SAFA_PEAK.x, 9.5, SAFA_PEAK.z], l1: [SAFA_PEAK.x, 9.5, SAFA_PEAK.z],
+        portrait: { p0: [6, 24, 10], p1: [16, 13, -12], l0: [SAFA_PEAK.x, 10, SAFA_PEAK.z], l1: [SAFA_PEAK.x, 10, SAFA_PEAK.z] } }
     ],
     road: [
       /* the empty House after the idols... */
-      { t0: 0, t1: 0.50, p0: [30, 15, 40], p1: [58, 26, 54], l0: [0, 7, 4], l1: [0, 7, 2],
-        portrait: { p0: [40, 26, 56], p1: [66, 40, 72], l0: [0, 7, 4], l1: [0, 7, 2] } },
-      /* ...then the train on the Ḥunayn road, the town behind it */
-      { t0: 0.50, t1: 1.001, p0: [178, 10, 34], p1: [210, 46, 10], l0: [142, 5, 38], l1: [80, 7, 34],
-        portrait: { p0: [186, 20, 42], p1: [206, 52, 48], l0: [142, 5, 38], l1: [96, 7, 34] } }
+      { t0: 0, t1: 0.34, p0: [34, 13, 44], p1: [56, 22, 52], l0: [0, 7, 4], l1: [0, 7, 2],
+        portrait: { p0: [42, 24, 58], p1: [64, 36, 70], l0: [0, 7, 4], l1: [0, 7, 2] } },
+      /* ...then the train on the Ḥunayn road, moving east... */
+      { t0: 0.34, t1: 0.62, p0: [120, 8, 20], p1: [132, 12, 30], l0: [146, 5, 38], l1: [154, 5, 42],
+        portrait: { p0: [118, 16, 12], p1: [130, 20, 24], l0: [146, 6, 38], l1: [154, 6, 42] } },
+      /* ...and a pull-back over the town: the train ahead, the opened city behind */
+      { t0: 0.62, t1: 1.001, p0: [170, 10, 48], p1: [116, 76, -18], l0: [148, 6, 44], l1: [26, 9, 18],
+        portrait: { p0: [176, 20, 54], p1: [112, 92, -30], l0: [148, 6, 44], l1: [28, 10, 18] } }
     ]
   };
   var IMPACTS = [];
@@ -1528,9 +1624,9 @@
     aerial: { p: [120, 210, 120], l: [0, 8, 10] },
     haram: { p: [30, 10, 30], l: [0, 6.2, 0] },
     kaaba: { p: [20, 12, 24], l: [0, 6, 0] },
-    camp: { p: [-84, 34, 120], l: [-160, 6, 186] },
-    wateer: { p: [-96, 44, -176], l: [-70, 6, -96] },
-    safa: { p: [44, 18, -4], l: [44, 5, -30] },
+    camp: { p: [-64, 46, 108], l: [-158, 6, 176] },
+    wateer: { p: [-118, 22, -184], l: [-72, 8, -116] },
+    safa: { p: [16, 14, -6], l: [SAFA_PEAK.x, 9.5, SAFA_PEAK.z] },
     hajun: { p: [-8, 16, 106], l: [-26, 4, 82] },
     khandama: { p: [11, 10, -108], l: [14, 4, -66] }
   };
@@ -1554,9 +1650,10 @@
     if (sky.stars) sky.stars.material.opacity = 0.58 * n;
     if (sky.moonDisk) sky.moonDisk.material.opacity = 0.34 * n;
     if (sky.moonGlow) sky.moonGlow.material.opacity = 0.30 * n;
-    sky.hemi.intensity = 0.50 * (1 - 0.52 * n);
-    sky.sun.intensity = 1.14 * (1 - 0.86 * n);
-    sky.fill.intensity = 0.24 * (1 - 0.34 * n);
+    sky.hemi.intensity = 0.50 * (1 - 0.58 * n);
+    sky.sun.intensity = 1.14 * (1 - 0.90 * n);
+    /* a cool moon fill at night separates the tents from the firelight */
+    sky.fill.intensity = 0.24 * (1 + 0.55 * n);
     sky.rim.intensity = 0.26 * (1 - 0.42 * n);
     scene.fog.color.copy(FOG_DAY).lerp(FOG_NIGHT, n);
     scene.fog.near = 265 - 110 * n;
@@ -1564,7 +1661,7 @@
     fireMat.opacity = 0.45 + 0.5 * n;
     fireMatIn.opacity = 0.5 + 0.48 * n;
     if (fires.userData.glow) fires.userData.glow.material.opacity = 0.15 + 0.58 * n;
-    if (fires.userData.lights) fires.userData.lights.forEach(function (l) { l.intensity = 1.15 * n; });
+    if (fires.userData.lights) fires.userData.lights.forEach(function (l) { l.intensity = 1.9 * n; });
     particles.smoke.list.forEach(function (s) { s.pts.material.opacity = 0.12 * (0.4 + 0.6 * n); });
   }
 
@@ -1611,9 +1708,10 @@
     placeCamp(campL, CAMP.x - 38, CAMP.z + 4, campOn);
     placeCamp(campC, CAMP.x, CAMP.z + 8, campOn);
     placeCamp(campR, CAMP.x + 38, CAMP.z + 4, campOn);
-    campCrowdC.position.set(CAMP.x, 0, CAMP.z - 42);
-    campCrowdL.position.set(CAMP.x - 46, 0, CAMP.z - 18);
-    campCrowdR.position.set(CAMP.x + 40, 0, CAMP.z - 14);
+    /* three clan masses, with the lane to the meeting tent left open */
+    campCrowdC.position.set(CAMP.x - 34, 0, CAMP.z - 36);
+    campCrowdL.position.set(CAMP.x + 34, 0, CAMP.z - 26);
+    campCrowdR.position.set(CAMP.x, 0, CAMP.z - 50);
 
     /* the four entry blocks; they march from their staging outside the pass */
     var colOn = i >= 3;
@@ -1630,12 +1728,21 @@
     diehards.group.position.set(12, 0, -78);
     diehards.group.visible = i === 4;
     setMassVisible(dieMass, i === 4 && t < 0.82);
-    cityBlock.position.set(46, 0, -36);
+    cityBlock.position.set(8, 0, -32);
     setMassVisible(cityMass, i >= 6);
     keyGroup.visible = i >= 6;
     callMarker.visible = i === 6;
     roadStd.group.visible = i === 7;
     roadTrain.visible = i === 7;
+    if (i === 7) {
+      /* the train pulls out east while the camera holds it, then recedes */
+      var rk = easeIO(t);
+      roadTrain.position.x = 22 * rk;
+      roadTrain.position.z = 6 * rk;
+    } else {
+      roadTrain.position.x = 0;
+      roadTrain.position.z = 0;
+    }
 
     /* the idols fall outward in a wave through the House phase (MAK-018) */
     var wave = 0;

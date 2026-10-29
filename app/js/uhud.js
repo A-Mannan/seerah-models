@@ -311,11 +311,10 @@
       { geo: new THREE.SphereGeometry(0.145, 6, 5, 0, Math.PI * 2, 0, Math.PI * 0.62), p: [0, 1.38, -0.01], c: robeC },
       { geo: new THREE.CylinderGeometry(0.147, 0.147, 0.055, 6), p: [0, 1.29, -0.01], c: darkC },
       { geo: new THREE.BoxGeometry(0.36, 0.07, 0.13), p: [0, 1.12, 0], c: robeC },
-      /* the bow arm reaches forward, the draw arm is bent at the shoulder */
+      /* the bow arm reaches forward and stays baked; the draw arm is an
+         instance so the line nocks, draws, holds and looses on its own beat */
       { geo: new THREE.CylinderGeometry(0.038, 0.045, 0.3, 4), p: [-0.17, 1.09, 0.10], r: [-1.05, 0, 0.1], c: robeC },
       { geo: new THREE.CylinderGeometry(0.034, 0.04, 0.26, 4), p: [-0.17, 1.03, 0.22], r: [-1.35, 0, 0.08], c: robeC },
-      { geo: new THREE.CylinderGeometry(0.038, 0.045, 0.3, 4), p: [0.17, 1.09, 0.02], r: [-0.35, 0, -0.2], c: robeC },
-      { geo: new THREE.CylinderGeometry(0.034, 0.04, 0.24, 4), p: [0.14, 0.99, 0.10], r: [-0.7, 0, -0.18], c: robeC },
       /* a quiver on the back, shafts showing */
       { geo: new THREE.CylinderGeometry(0.055, 0.045, 0.34, 5), p: [0.12, 1.02, -0.17], r: [0.32, 0, 0.24], c: woodC }
     ]);
@@ -331,7 +330,14 @@
     var legL = new THREE.InstancedMesh(legGeo(-0.075), new THREE.MeshLambertMaterial({ vertexColors: true }), count);
     var legR = new THREE.InstancedMesh(legGeo(0.075), new THREE.MeshLambertMaterial({ vertexColors: true }), count);
     var bows = new THREE.InstancedMesh(BOW_GEO, new THREE.MeshLambertMaterial({ vertexColors: true }), count);
-    [men, legL, legR, bows].forEach(function (m) {
+    /* the draw arm: one instance per man pivoting at the right shoulder */
+    var drawArmGeo = ENGINE.merge.mergeParts([
+      { geo: new THREE.CylinderGeometry(0.038, 0.045, 0.3, 4), p: [0, -0.15, 0], c: robeC },
+      { geo: new THREE.CylinderGeometry(0.034, 0.04, 0.24, 4), p: [0, -0.36, -0.045], r: [0.55, 0, 0], c: robeC },
+      { geo: new THREE.SphereGeometry(0.05, 5, 4), p: [0, -0.45, -0.075], c: headC }
+    ]);
+    var drawArms = new THREE.InstancedMesh(drawArmGeo, new THREE.MeshLambertMaterial({ vertexColors: true }), count);
+    [men, legL, legR, bows, drawArms].forEach(function (m) {
       m.castShadow = true;
       if (m.instanceMatrix.setUsage) m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     });
@@ -350,11 +356,11 @@
       });
     }
     var g = new THREE.Group();
-    g.add(men); g.add(legL); g.add(legR); g.add(bows);
+    g.add(men); g.add(legL); g.add(legR); g.add(bows); g.add(drawArms);
     g.userData.dynamicRoot = true;
     scene.add(g);
     return {
-      group: g, men: men, legL: legL, legR: legR, bows: bows,
+      group: g, men: men, legL: legL, legR: legR, bows: bows, drawArms: drawArms,
       home: [x, z], count: count, cols: cols, dx: dx, dz: dz, ry: ry || 0, mans: mans
     };
   }
@@ -800,6 +806,9 @@
     var gaitPh = clock.frac * TOTAL * 0.9 * 6.283;
     var leave = pi > 3 ? 1 : (pi === 3 ? easeIO(clamp01((t - 0.14) / 0.52)) : 0);
     var stayT = pi === 4 && t > 0.55 ? (t - 0.55) : (pi > 4 ? 9 : -1);
+    /* the draw cycle runs on the battle clock, ~3.6 s per arrow, each man on
+       his own beat: nock, draw to the ear, hold, loose, settle */
+    var tSec = clock.frac * TOTAL;
     for (var a = 0; a < ARCHERS.length; a++) {
       var sq = ARCHERS[a];
       var hx = sq.home[0], hz = sq.home[1];
@@ -808,6 +817,7 @@
       var menA = sq.men.instanceMatrix.array;
       var llA = sq.legL.instanceMatrix.array, lrA = sq.legR.instanceMatrix.array;
       var bwA = sq.bows.instanceMatrix.array;
+      var daA = sq.drawArms.instanceMatrix.array;
       for (var m2 = 0; m2 < sq.count; m2++) {
         var man = sq.mans[m2];
         var o = m2 * 16;
@@ -838,11 +848,25 @@
         writeA(lrA, o, wx + 0.075 * cy2, hipYw, hipZw - 0.075 * sy2, fx + lean - gait * amp * (1 - fall), yaw, man.hs);
         writeA(bwA, o, wx - 0.24 * cy2, gy + bob + 1.03 * man.hs * Math.cos(fx) - 0.06 * fall,
           wz + 0.12 * fall + 0.16 - 0.24 * sy2 + 1.03 * man.hs * Math.sin(fx), fx, yaw, man.hs);
+        /* the draw arm: raised to the bow, drawn to the ear, the loose snap */
+        var reach = 0;
+        if (!walking && fall <= 0) {
+          var du = (tSec / 3.6 + man.fp * 0.09) % 1;
+          if (du < 0.2) reach = 1.25 * easeIO(du / 0.2);
+          else if (du < 0.55) reach = 1.25 + 0.3 * easeIO((du - 0.2) / 0.35);
+          else if (du < 0.68) reach = 1.55 + Math.sin(tSec * 14 + man.fp) * 0.012;
+          else if (du < 0.74) { var dk = (du - 0.68) / 0.06; reach = 1.55 - 1.0 * dk; }
+          else reach = 0.55 * (1 - easeIO(clamp01((du - 0.74) / 0.26)));
+        }
+        var daAx = fx + lean * 0.6 - reach - gait * amp * 0.35 * (walking ? 1 : 0);
+        writeA(daA, o, wx + 0.17 * cy2, gy + bob + 1.16 * man.hs * Math.cos(fx) - 0.06 * fall,
+          wz + 0.12 * fall + 0.03 - 0.17 * sy2 + 1.16 * man.hs * Math.sin(fx), daAx, yaw, man.hs);
       }
       sq.men.instanceMatrix.needsUpdate = true;
       sq.legL.instanceMatrix.needsUpdate = true;
       sq.legR.instanceMatrix.needsUpdate = true;
       sq.bows.instanceMatrix.needsUpdate = true;
+      sq.drawArms.instanceMatrix.needsUpdate = true;
     }
   }
 

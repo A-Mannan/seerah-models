@@ -773,6 +773,21 @@ svg { display: block; }
 .ahead-tail { display: inline-block; }
 .ahead--orphan .ahead-sep { display: none; }
 
+/* the survey map rides on the same line: a quiet underlined door */
+.ahead-map {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: rgba(11, 16, 14, 0.78);
+  background: none; border: 0; padding: 0 0 1px; margin: 0;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(11, 16, 14, 0.26);
+  transition: color 180ms var(--ease), border-color 180ms var(--ease);
+}
+.ahead-map:hover { color: var(--ink); border-color: var(--accent-deep); }
+.ahead-map .ahead-ar { font-size: 13px; margin-left: 0.3em; }
+
 /* ------------------------------ the desk reading: one plan, stacked names */
 
 @media (min-width: 901px) {

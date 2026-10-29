@@ -1,7 +1,7 @@
 /* Muʿtah · the page descriptor. Copy, sound cues and the build tag for the shell. */
 window.BATTLE_PAGE = {
   key: 'mutah',
-  build: 'build ai · Muʿtah on the shared engine',
+  build: 'build ak · Muʿtah on the shared engine',
   speeds: [0.5, 1, 1.5, 2],
   copy: {
     en: {
@@ -19,7 +19,7 @@ window.BATTLE_PAGE = {
       brand: 'مؤتہ <em>· معرکۂ مؤتہ</em>',
       legendM: '<b>مسلمان</b> · تقریباً ۳۰۰۰',
       legendQ: '<b>دشمن لشکر</b> · روایات کے مطابق ۱۰۰٬۰۰۰–۲۰۰٬۰۰۰',
-      hint: 'دیکھنے کے لیے گھمائیں · زوم کے لیے اسکرول یا دو انگلیوں کا اشارہ',
+      hint: 'دیکھنے کے لیے گھمائیں · زوم کے لیے دو انگلیاں · مڑنے کے لیے انگلیاں گھمائیں',
       phases: ['زمین', 'شمال کا کوچ', 'میدان', 'تین پرچم', 'نو تلواریں', 'منظم پسپائی', 'حساب']
     }
   },

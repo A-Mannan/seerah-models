@@ -1,5 +1,66 @@
 # Progress
 
+## Build ak — the motion pass and the survey map (local, not pushed)
+The owner asked for three things: a map that shows where each field actually sits,
+figures that fight like men and not like Minecraft toys, and an unhindered eye on the
+model. This build answers all three at the engine level, so every field inherits them.
+
+### Shipped
+- **The survey map.** A hand-drawn Ḥijāz sheet (`app/js/hijaz-map.js` + `app/css/hijaz-map.css`,
+  shared by the gate and all seven model pages): the Red Sea coast with water-lining, the
+  caravan road north with a survey break where it leaves the sheet, Makkah, Madinah, Ṭāʾif,
+  the dune hatches, and the seven fields as brass markers — Muʿtah continues on its own
+  Levant sheet, the way a survey carries what does not fit the frame. The Hijrah is drawn
+  along the sea-shore road the guide took (HIJ-015, CERTAIN). The sheet is an instrument:
+  it opens **framed on the field you stand on** (a viewBox move, so a phone gets the same
+  close framing), the head carries the field's own plate ("2 AH · Badr · the wells"),
+  every other mark steps back, and one control gives the whole road back. It is
+  **draggable and zoomable** — one-finger pan, wheel zoom to the cursor, pinch, and a
+  double-click carries it home; pan away and it hands itself to you. Every marker is a
+  door to its model. English, Arabic and Urdu (labels swap on the language switch).
+  Gate: the register line carries "the survey map" and opens the same sheet.
+- **The fight, per man.** The crowd gains instanced weapon arms (one per man; the mega
+  crowds instance only the weapon arm, the off arm stays baked) that swing against the
+  legs on the march. In the fight each man is his own weapon: the spear thrust is a
+  shaped pulse — drawn back, lunged through, held, withdrawn, each man on his own beat —
+  and roughly one man in three draws a per-man sword (blade, guard and grip in one
+  instanced piece) through a full arc: guard, windup over the shoulder, the chop through,
+  follow-through, back to guard. The old one-sword-per-squad decoration is gone.
+- **The gallop.** `ENGINE.cavalry` rides a transverse gallop: hind-left, hind-right,
+  fore-left, fore-right inside one stride, with the bob and the pitch rock locked to the
+  same cycle and the whole gait scaling with speed; at a halt the column stands.
+- **The archers draw.** Uhud's fifty archers gain a draw arm: nock, draw to the ear,
+  hold with a tremble, the loose snap, settle — each man on his own beat, on the battle
+  clock so every seek lands the same.
+- **The eye.** Orbit limits opened one more step (polar to 1.545, radius down to 4.5) and
+  touch gains a two-finger **twist to turn** — the field spins like a map under the hand.
+- **Perf held.** Khandaq's 13,000 men bench at 5.9–6.3 ms (was 4.6 with no arm motion),
+  Ḥunayn's 17,100 at 7.4 ms, Badr 1.1 ms; the crowd's trig is shared per man (angle
+  addition for the legs, per-mass constants for the spear lean) and sword slots exist
+  only for the men who draw. Draw calls unchanged (per-man arms and swords replaced the
+  squad sword and guard): Badr 189 / 936k tris at the wells clash.
+
+### Verified
+- Probe sweep (`probe-build-ak.mjs`): all seven model pages and the gate boot with zero
+  console errors; the map opens focused on each field with the right plate and framing,
+  toggles to the whole sheet and back, drag hands it to the viewer, double-click returns
+  home, Urdu swaps every label; the gate keeps one screen and the markers carry the
+  doors' own hrefs; phone 390×844 opens the same sheet with no overflow.
+- Screenshots in `.taste-skill/inspect/build-ak/` (map sheets EN/UR, the wells clash,
+  the archers' staggered draw, Khalid's ride, the storm).
+- Gates: `node --check` clean on every touched script; lint **0 FAIL / 13 standing WARN**;
+  inspect **0 FAIL / 0 WARN** on Khandaq and Badr, **0 FAIL / 3 standing WARN** on the gate.
+- Routes regenerated at `?v=20261029ak`; descriptors at `build ak`.
+
+### Known limits
+- The horse legs stay one rigid instanced piece per squad: the gallop cycle now reads,
+  but the knee still does not flex in close-up.
+- The champions' duel swings remain scene-driven (Badr's authored beats); the crowd's
+  per-man mêlée is procedural, not ledger-choreographed.
+- The map's positions are true to bearing, not a projection; distances are compressed
+  and the sheet says so. The Hijrah line follows the ledgers; the six later ledgers
+  remain `awaiting_owner_review`.
+
 ## Build aj — the free camera: the envelope opened, the sand as floor, the viewer in the film (local, not pushed)
 The owner's complaint was a wall around the model: "we cant go after some limit ... we have to
 give immersive real experience". The director's orbit was clamped at polar 0.1–1.45 rad, radius

@@ -1,7 +1,7 @@
 /* Badr · the page descriptor. Copy, sound cues and the build tag for the shell. */
 window.BATTLE_PAGE = {
   key: 'badr',
-  build: 'build ai · Badr on the shared engine',
+  build: 'build ak · Badr on the shared engine',
   speeds: [0.5, 1, 1.5, 2],
   copy: {
     en: {
@@ -10,7 +10,7 @@ window.BATTLE_PAGE = {
       brand: 'badr <em>· the battle</em>',
       legendM: '<b>Muslims</b><span class="legend-detail"> · lightly equipped</span>',
       legendQ: '<b>Quraysh</b><span class="legend-detail"> · fully equipped</span>',
-      hint: 'drag to look · scroll or pinch to zoom',
+      hint: 'drag to look · pinch or scroll to zoom · twist to turn',
       phases: ['the ground', '3 v 3', 'the advance', 'the wells', 'the sand', 'the rout', 'the reckoning']
     },
     ur: {
@@ -19,7 +19,7 @@ window.BATTLE_PAGE = {
       brand: 'بدر <em>· معرکۂ بدر</em>',
       legendM: '<b>مسلمان</b><span class="legend-detail"> · ہلکے اسلحے سے</span>',
       legendQ: '<b>قریش</b><span class="legend-detail"> · مکمل اسلحے سے</span>',
-      hint: 'دیکھنے کے لیے گھمائیں · زوم کے لیے اسکرول یا دو انگلیوں کا اشارہ',
+      hint: 'دیکھنے کے لیے گھمائیں · زوم کے لیے دو انگلیاں · مڑنے کے لیے انگلیاں گھمائیں',
       phases: ['زمین', 'تین کے مقابل تین', 'پیش قدمی', 'کنویں', 'ریت', 'بھگدڑ', 'حساب']
     }
   },

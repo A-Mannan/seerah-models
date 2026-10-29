@@ -156,17 +156,150 @@
   var ahead = document.querySelector('.ahead');
   var aheadLine = ahead ? ahead.querySelector('.ahead-line') : null;
   var aheadTail = ahead ? ahead.querySelector('.ahead-tail') : null;
+  var mapBtn = document.getElementById('mapBtn');
 
   function fitAhead() {
-    if (!aheadLine || !aheadTail) return;
-    var line = aheadLine.getBoundingClientRect();
-    var tail = aheadTail.getBoundingClientRect();
-    ahead.classList.toggle('ahead--orphan', tail.left - line.left < 12);
+    var orphan = false;
+    if (aheadLine && aheadTail) {
+      var line = aheadLine.getBoundingClientRect();
+      var tail = aheadTail.getBoundingClientRect();
+      orphan = tail.left - line.left < 12;
+    }
+    /* the map button is part of the same line: hide the separator if it wraps */
+    if (aheadLine && mapBtn) {
+      var lb = aheadLine.getBoundingClientRect();
+      var bb = mapBtn.getBoundingClientRect();
+      if (bb.left - lb.left < 12) orphan = true;
+    }
+    if (ahead) ahead.classList.toggle('ahead--orphan', orphan);
   }
 
   fitAhead();
   window.addEventListener('resize', fitAhead, { passive: true });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAhead);
+
+  /* ------------------------------ the survey map.
+     The same Ḥijāz sheet the model pages carry, opened from the register.
+     It opens on the field the gate is showing, framed and lit; the doors' own
+     hrefs are the markers' targets, so the map can never drift from the doors
+     it stands beside. One control gives the whole road back. */
+  if (mapBtn && window.HIJAZ_MAP) {
+    var links = {};
+    Array.prototype.forEach.call(document.querySelectorAll('a[data-door]'), function (a) {
+      links[a.getAttribute('data-door')] = a.getAttribute('href');
+    });
+    var dialog = document.createElement('dialog');
+    dialog.className = 'hmap';
+    dialog.id = 'hmapDialog';
+    dialog.setAttribute('aria-labelledby', 'hmapTitle');
+    var sheet = document.createElement('div');
+    sheet.className = 'hmap-sheet';
+    sheet.setAttribute('tabindex', '-1');
+    var head = document.createElement('div');
+    head.className = 'hmap-head';
+    var heading = document.createElement('div');
+    heading.className = 'hmap-heading';
+    var kicker = document.createElement('p');
+    kicker.className = 'hmap-kicker';
+    kicker.innerHTML = '<svg viewBox="0 0 20 22" aria-hidden="true" focusable="false"><rect x="8.6" y="1" width="1.8" height="20" fill="currentColor"/><rect x="10.4" y="3" width="8.6" height="6" fill="currentColor"/></svg><span>the seerah atlas</span>';
+    var title = document.createElement('h2');
+    title.className = 'hmap-title';
+    title.id = 'hmapTitle';
+    title.textContent = 'the seven fields · a survey';
+    var note = document.createElement('p');
+    note.className = 'hmap-note';
+    note.textContent = 'bearings true to the country · distances compressed · Muʿtah continues on the Levant sheet';
+    var here = document.createElement('p');
+    here.className = 'hmap-here';
+    var hereYear = document.createElement('span');
+    hereYear.className = 'hmap-here-year';
+    var hereName = document.createElement('span');
+    hereName.className = 'hmap-here-name';
+    var herePlace = document.createElement('span');
+    herePlace.className = 'hmap-here-place';
+    here.appendChild(hereYear);
+    here.appendChild(hereName);
+    here.appendChild(herePlace);
+    heading.appendChild(kicker);
+    heading.appendChild(title);
+    heading.appendChild(note);
+    heading.appendChild(here);
+    var actions = document.createElement('div');
+    actions.className = 'hmap-head-actions';
+    var modeBtn = document.createElement('button');
+    modeBtn.className = 'hmap-mode';
+    modeBtn.type = 'button';
+    modeBtn.setAttribute('aria-pressed', 'false');
+    modeBtn.textContent = 'the whole road';
+    var close = document.createElement('button');
+    close.className = 'hmap-close';
+    close.type = 'button';
+    close.setAttribute('aria-label', 'close');
+    close.innerHTML = '<svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M1 1l12 12M13 1L1 13" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
+    actions.appendChild(modeBtn);
+    actions.appendChild(close);
+    head.appendChild(heading);
+    head.appendChild(actions);
+    var frame = document.createElement('div');
+    frame.className = 'hmap-frame';
+    var foot = document.createElement('div');
+    foot.className = 'hmap-foot';
+    var footP = document.createElement('p');
+    footP.textContent = 'the Hijrah follows the sea-shore road the guide took (HIJ-015) · every ledger on this map awaits owner review';
+    foot.appendChild(footP);
+    sheet.appendChild(head);
+    sheet.appendChild(frame);
+    sheet.appendChild(foot);
+    dialog.appendChild(sheet);
+    document.body.appendChild(dialog);
+    var map = window.HIJAZ_MAP.mount(frame, {
+      links: links,
+      current: active,
+      lang: 'en',
+      onMode: function (m) {
+        mapMode = m;
+        paintHead();
+      }
+    });
+    var mapMode = 'focus';
+    function paintHead() {
+      var field = FIELDS[mapMode === 'focus' ? active : 'badr'];
+      if (mapMode === 'focus' && field) {
+        hereYear.textContent = field.year;
+        hereName.textContent = field.name;
+        herePlace.textContent = '· ' + field.place;
+        here.style.display = '';
+        modeBtn.textContent = 'the whole road';
+        modeBtn.setAttribute('aria-pressed', 'false');
+      } else {
+        here.style.display = 'none';
+        modeBtn.textContent = 'your field';
+        modeBtn.setAttribute('aria-pressed', 'true');
+      }
+    }
+    function setMode(mode, instant) {
+      mapMode = mode;
+      if (mode === 'focus') map.focus(active, instant);
+      else map.survey(instant);
+      paintHead();
+    }
+    mapBtn.addEventListener('click', function () {
+      setMode('focus', true);
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else dialog.setAttribute('open', '');
+      sheet.focus({ preventScroll: true });
+    });
+    modeBtn.addEventListener('click', function () {
+      setMode(mapMode === 'focus' ? 'survey' : 'focus', false);
+    });
+    close.addEventListener('click', function () {
+      if (typeof dialog.close === 'function') dialog.close();
+      else dialog.removeAttribute('open');
+    });
+    dialog.addEventListener('click', function (e) {
+      if (e.target === dialog) close.click();
+    });
+  }
 
   /* Warm the alternate fields once the page is quiet, so a door never opens onto black. */
   function warm() {

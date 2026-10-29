@@ -1,7 +1,7 @@
 /* Uhud · the page descriptor. Copy, sound cues and the build tag for the shell. */
 window.BATTLE_PAGE = {
   key: 'uhud',
-  build: 'build ai · Uhud on the shared engine',
+  build: 'build ak · Uhud on the shared engine',
   speeds: [0.5, 1, 1.5, 2],
   copy: {
     en: {
@@ -10,7 +10,7 @@ window.BATTLE_PAGE = {
       brand: 'uhud <em>· the battle</em>',
       legendM: '<b>Muslims</b><span class="legend-detail"> · three battalions</span>',
       legendQ: '<b>Quraysh</b><span class="legend-detail"> · horse and foot</span>',
-      hint: 'drag to look · scroll or pinch to zoom',
+      hint: 'drag to look · pinch or scroll to zoom · twist to turn',
       phases: ['the ground', 'the archers’ hill', 'the charge', 'the spoils', 'the flank', 'the turn', 'the reckoning']
     },
     ur: {
@@ -19,7 +19,7 @@ window.BATTLE_PAGE = {
       brand: 'اُحد <em>· معرکۂ اُحد</em>',
       legendM: '<b>مسلمان</b><span class="legend-detail"> · تین دستے</span>',
       legendQ: '<b>قریش</b><span class="legend-detail"> · سوار اور پیادہ</span>',
-      hint: 'دیکھنے کے لیے گھمائیں · زوم کے لیے اسکرول یا دو انگلیوں کا اشارہ',
+      hint: 'دیکھنے کے لیے گھمائیں · زوم کے لیے دو انگلیاں · مڑنے کے لیے انگلیاں گھمائیں',
       phases: ['زمین', 'تیر اندازوں کی پہاڑی', 'حملہ', 'مالِ غنیمت', 'پہلو سے حملہ', 'پلٹ کر وار', 'حساب']
     }
   },

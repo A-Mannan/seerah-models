@@ -1,7 +1,7 @@
 /* Khandaq · the page descriptor. Copy, sound cues and the build tag for the shell. */
 window.BATTLE_PAGE = {
   key: 'khandaq',
-  build: 'build ai · Khandaq on the shared engine',
+  build: 'build ak · Khandaq on the shared engine',
   speeds: [0.5, 1, 1.5, 2],
   copy: {
     en: {
@@ -10,7 +10,7 @@ window.BATTLE_PAGE = {
       brand: 'khandaq <em>· the battle</em>',
       legendM: '<b>Muslims</b><span class="legend-detail"> · about three thousand</span>',
       legendQ: '<b>Confederates</b><span class="legend-detail"> · about ten thousand</span>',
-      hint: 'drag to look · scroll or pinch to zoom',
+      hint: 'drag to look · pinch or scroll to zoom · twist to turn',
       phases: ['the ground', 'the trench', 'the siege', 'the crossing', 'the covenant', 'the storm', 'the reckoning']
     },
     ur: {
@@ -19,7 +19,7 @@ window.BATTLE_PAGE = {
       brand: 'خندق <em>· معرکۂ خندق</em>',
       legendM: '<b>مسلمان</b><span class="legend-detail"> · تقریباً تین ہزار</span>',
       legendQ: '<b>احزاب</b><span class="legend-detail"> · تقریباً دس ہزار</span>',
-      hint: 'دیکھنے کے لیے گھمائیں · زوم کے لیے اسکرول یا دو انگلیوں کا اشارہ',
+      hint: 'دیکھنے کے لیے گھمائیں · زوم کے لیے دو انگلیاں · مڑنے کے لیے انگلیاں گھمائیں',
       phases: ['زمین', 'خندق', 'محاصرہ', 'عبور', 'عہد', 'طوفان', 'حساب']
     }
   },

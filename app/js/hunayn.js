@@ -446,7 +446,7 @@
     blocks: [rallyBand], scene: scene, flipFront: true
   });
 
-  var MASS_KEYS = ['men', 'legsL', 'legsR', 'spears', 'shields', 'rims', 'swords', 'guards', 'helms'];
+  var MASS_KEYS = ['men', 'legsL', 'legsR', 'spears', 'arms', 'shields', 'rims', 'swords', 'helms'];
   function setMassVisible(M, on) {
     for (var i = 0; i < MASS_KEYS.length; i++) M[MASS_KEYS[i]].visible = on;
   }
