@@ -3,14 +3,17 @@
 # Progress
 
 ## Build ai fixup — the black wheel found and fixed; light, wear, and the last cuts (local, not pushed)
-The owner reported "a spinning black wheel" over Uhud and Fatḥ Makkah. Found it: the
-engine's under-floor lid — a dark disc that backs holes in the ground — was 600 units
-across, far wider than any terrain, so from high cameras it poked past the terrain's
-silhouette and hung at the horizon like a great dark wheel that turned with the camera.
-The first patch (a smaller disc) still poked past the edge midpoints; the real fix is a
-square lid exactly the terrain's footprint — it can never leave the ground again. Cache
-token `20261029ai2` so reloads pick it up. Verified through a plain `http.server` fresh
-load paused at 0:00 on Makkah and Uhud: clean horizons.
+The owner reported "a spinning black wheel" over Uhud and Fatḥ Makkah. Root cause found
+after the owner's aerial screenshot pinned it: **the camera far plane clipped the sky
+dome.** The dome is a 620-unit sphere around the origin and the camera sat 300+ out, so
+the dome's far side crossed the old 900 far plane — and where the dome was missing, the
+renderer's clear colour (dark navy `0x232936`) showed as a hard-edged dark cap in the
+sky, sliding opposite the camera as it drifted. Far plane 900 → 1500; the cap is gone
+from every bearing. Two earlier partial fixes were made along the way and are kept for
+their own sake: the under-floor lid is now a square exactly the terrain's footprint (a
+600-unit disc poked past the silhouette at the edge midpoints — a second, smaller dark
+disc), and the token was bumped (`20261029ai3`) so reloads cannot serve a stale engine.
+Verified from high orbits on four bearings on Makkah and Uhud: clean horizons.
 
 Also in this pass:
 - **Light travels.** Badr's dawn climbs into the morning through the seven phases — stars

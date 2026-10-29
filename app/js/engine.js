@@ -72,7 +72,11 @@
     scene.fog = opts.linearFog
       ? new THREE.Fog(opts.fogColor || 0x8a7355, opts.fogNear || 130, opts.fogFar || 460)
       : new THREE.FogExp2(opts.fogColor || 0xc39a6e, opts.fogDensity || (MOBILE ? 0.0046 : 0.0038));
-    var camera = new THREE.PerspectiveCamera(opts.fov || 36, 1, 0.1, opts.far || 900);
+    /* far 1500: the sky dome is r=620 around the origin and the camera can
+       sit 300+ out, so the dome's far side used to cross the old 900 far
+       plane and get clipped — the clear colour showed as a dark cap in the
+       sky (the owner's 'spinning black wheel') */
+    var camera = new THREE.PerspectiveCamera(opts.fov || 36, 1, 0.1, opts.far || 1500);
     return { canvas: canvas, labelBox: labelBox, reduce: reduce, MOBILE: MOBILE, renderer: renderer, scene: scene, camera: camera };
   };
 
@@ -280,6 +284,8 @@
   }
   ENGINE.heightfield = function (ctx, heightAt, opts) {
     opts = opts || {};
+    /* the director reads this to keep the free camera above the actual sand */
+    ctx.heightAt = heightAt;
     var T = opts.size || 420, SEG = opts.seg || 168;
     var groundGeo = new THREE.PlaneGeometry(T, T, SEG, SEG);
     groundGeo.rotateX(-Math.PI / 2);
@@ -2073,6 +2079,16 @@
     var clock = { playing: false, speed: 1, frac: 0, last: performance.now(), dt: 0.016 };
     var PHASES = [], SHOTS = {}, IMPACTS = [], PRESETS = {};
     var PORTRAIT = { cap: 2.1 };
+    /* the free camera's envelope. The old clamps (polar 0.1–1.45, radius
+       9–240, pan ±48) held the viewer on a narrow shelf above the sand; these
+       let them drop to the ground's own height, rise to a plan view and walk
+       out to the field's edge. A scene may pass tighter limits. */
+    var LIMITS = { polMin: 0.04, polMax: 1.53, rMin: 5, rMax: 300, pan: 120, yClear: 0.8 };
+    function terrainY(x, z) {
+      if (!ctx.heightAt) return 0;
+      var y = ctx.heightAt(x, z);
+      return isFinite(y) ? y : 0;
+    }
     var camState = { mode: 'phase', preset: null };
     var orbit = { az: 0, pol: 0.42, r: 66, target: new THREE.Vector3(0, 0, 0) };
     var curCam = { p: new THREE.Vector3(0, 40, 58), l: new THREE.Vector3(0, 0.8, 0) };
@@ -2140,7 +2156,8 @@
       var shot = shots[kShot];
       var u = U.clamp01((t - shot.t0) / (shot.t1 - shot.t0));
       var key = PHASES[i].id + ':' + kShot;
-      var cut = key !== lastShotKey;
+      var shotChanged = key !== lastShotKey;
+      var cut = shotChanged;
       lastShotKey = key;
       var tgt = {
         p: [
@@ -2182,10 +2199,10 @@
         ];
       }
       /* paused and handed to the turntable: a scrub must still carry the view
-         to the new shot, so gliding the orbit onto it is the shot's job here */
+         to the new shot, so gliding the orbit onto it is the shot's job here;
+         an unchanged shot leaves the viewer's own framing alone */
       if (camState.mode === 'orbit') {
-        if (!dragging && !clock.playing) shotGoal = { p: tgt.p.slice(), l: tgt.l.slice() };
-        lastShotKey = key;
+        if (shotChanged && !dragging && !clock.playing) shotGoal = { p: tgt.p.slice(), l: tgt.l.slice() };
         return;
       }
       if (cut || snap) {
@@ -2205,9 +2222,10 @@
     var lastInteract = performance.now();
     var dragBaseAz = 0, dragBasePol = 0, dragDownX = 0, dragDownY = 0;
     var dragLastX = 0, dragLastT = 0, flingV = 0;
+    var tapT = 0, tapX = 0, tapY = 0, tapMoved = 0, lastTap = 0;
     function orbitFromCam() {
       var o = camera.position.clone().sub(curCam.l);
-      orbit.r = Math.max(12, o.length());
+      orbit.r = Math.max(LIMITS.rMin, o.length());
       orbit.pol = Math.acos(Math.max(-1, Math.min(1, o.y / orbit.r)));
       orbit.az = Math.atan2(o.z, o.x);
       /* hand over without a jump: the turntable starts exactly where the shot left off */
@@ -2215,32 +2233,67 @@
       camSm.p.copy(camera.position);
       camSm.l.copy(curCam.l);
     }
+    function takeCamera() {
+      if (camState.mode !== 'orbit') { camState.mode = 'orbit'; orbitFromCam(); }
+    }
     /* pinch zoom: two pointers, spread/pinch maps to radius */
     var pointers = {};
-    var pinchBase = 0, pinchR0 = 0;
+    var pinchBase = 0, pinchR0 = 0, pinchR = 0;
     function pinchDist() {
       var ids = Object.keys(pointers);
       if (ids.length < 2) return 0;
       var a = pointers[ids[0]], b = pointers[ids[1]];
       return Math.hypot(a.x - b.x, a.y - b.y);
     }
+    function pinchMid() {
+      var ids = Object.keys(pointers);
+      if (ids.length < 2) return null;
+      var a = pointers[ids[0]], b = pointers[ids[1]];
+      return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+    }
+    /* aim the orbit at the ground under a screen point; two passes settle the
+       ray on the terrain's own height instead of the y=0 plane */
+    function focusAt(cx, cy, k) {
+      var rect = canvas.getBoundingClientRect();
+      var ndc = new THREE.Vector2(
+        ((cx - rect.left) / rect.width) * 2 - 1,
+        -((cy - rect.top) / rect.height) * 2 + 1
+      );
+      var ray = new THREE.Raycaster();
+      ray.setFromCamera(ndc, camera);
+      var plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+      var hit = new THREE.Vector3();
+      if (!ray.ray.intersectPlane(plane, hit)) return null;
+      for (var pass = 0; pass < 2; pass++) {
+        plane.constant = -terrainY(hit.x, hit.z);
+        if (!ray.ray.intersectPlane(plane, hit)) return null;
+      }
+      orbit.target.x += (hit.x - orbit.target.x) * k;
+      orbit.target.z += (hit.z - orbit.target.z) * k;
+      orbit.target.x = Math.max(-LIMITS.pan, Math.min(LIMITS.pan, orbit.target.x));
+      orbit.target.z = Math.max(-LIMITS.pan, Math.min(LIMITS.pan, orbit.target.z));
+      return hit;
+    }
     canvas.addEventListener('pointerdown', function (e) {
-      if (clock.playing) return;
       pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
       if (Object.keys(pointers).length === 2) {
         /* second finger: switch to pinch mode, freeze orbit drag */
         dragging = false;
+        takeCamera();
         pinchBase = pinchDist();
         pinchR0 = orbit.r;
+        pinchR = orbit.r;
         canvas.classList.remove('is-dragging');
       } else if (Object.keys(pointers).length === 1) {
-        if (camState.mode !== 'orbit') { camState.mode = 'orbit'; orbitFromCam(); }
+        /* the viewer may take the camera at any time, even mid-film */
+        takeCamera();
         dragging = true;
         canvas.classList.add('is-dragging');
         dragDownX = e.clientX; dragDownY = e.clientY;
         dragBaseAz = orbit.az; dragBasePol = orbit.pol;
         dragLastX = e.clientX; dragLastT = performance.now();
         flingV = 0;
+        tapT = performance.now(); tapX = e.clientX; tapY = e.clientY; tapMoved = 0;
       }
       lastInteract = performance.now();
       canvas.setPointerCapture(e.pointerId);
@@ -2250,23 +2303,45 @@
       if (Object.keys(pointers).length >= 2) {
         var d = pinchDist();
         if (pinchBase > 0 && d > 0) {
-          orbit.r = Math.max(9, Math.min(240, pinchR0 * (pinchBase / d)));
+          var nr = Math.max(LIMITS.rMin, Math.min(LIMITS.rMax, pinchR0 * (pinchBase / d)));
+          /* spreading the fingers zooms toward the point between them */
+          if (nr < pinchR) {
+            var mid = pinchMid();
+            if (mid) focusAt(mid.x, mid.y, (pinchR - nr) / pinchR);
+          }
+          pinchR = nr;
+          orbit.r = nr;
           lastInteract = performance.now();
         }
         return;
       }
       if (!dragging) return;
       var dx = e.clientX - dragDownX, dy = e.clientY - dragDownY;
+      tapMoved = Math.max(tapMoved, Math.abs(e.clientX - tapX) + Math.abs(e.clientY - tapY));
       orbit.az = dragBaseAz + dx * 0.011; /* 1:1 with the hand */
-      orbit.pol = Math.max(0.1, Math.min(1.45, dragBasePol - dy * 0.005));
+      orbit.pol = Math.max(LIMITS.polMin, Math.min(LIMITS.polMax, dragBasePol - dy * 0.005));
       var tnow = performance.now();
       var vx = (e.clientX - dragLastX) / Math.max(1, tnow - dragLastT);
       flingV = Math.max(-0.12, Math.min(0.12, vx * 0.011));
       dragLastX = e.clientX; dragLastT = tnow;
       lastInteract = tnow;
     });
+    /* a double click/tap hands the framing back to the current shot */
+    function recentre() {
+      if (clock.playing) { camState.mode = 'phase'; shotGoal = null; return; }
+      var info = phaseInfo(clock.frac);
+      camState.mode = 'orbit';
+      shotGoal = null;
+      lastShotKey = '';
+      applyCamera(info.i, info.t);
+    }
     function dropPointer(e) {
+      var wasSingle = Object.keys(pointers).length === 1;
       delete pointers[e.pointerId];
+      if (wasSingle && dragging && tapMoved < 12 && performance.now() - tapT < 320) {
+        if (performance.now() - lastTap < 380) { recentre(); lastTap = 0; }
+        else lastTap = performance.now();
+      }
       if (Object.keys(pointers).length === 0) {
         dragging = false;
         canvas.classList.remove('is-dragging');
@@ -2287,33 +2362,19 @@
     /* zoom toward the point under the cursor; pivot follows when you zoom deep */
     var pendingFocus = null;
     canvas.addEventListener('wheel', function (e) {
-      if (clock.playing) return;
       e.preventDefault();
-      if (camState.mode !== 'orbit') { camState.mode = 'orbit'; orbitFromCam(); }
-      var ndc = new THREE.Vector2(
-        (e.clientX / window.innerWidth) * 2 - 1,
-        -(e.clientY / window.innerHeight) * 2 + 1
-      );
-      var ray = new THREE.Raycaster();
-      ray.setFromCamera(ndc, camera);
-      var plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
-      var hit = new THREE.Vector3();
-      var f = Math.pow(1.09, Math.sign(e.deltaY) || 1);
-      var nr = Math.max(9, Math.min(240, orbit.r * f));
-      if (ray.ray.intersectPlane(plane, hit) && nr !== orbit.r) {
-        var k = 1 - nr / orbit.r;
-        orbit.target.x += (hit.x - orbit.target.x) * k;
-        orbit.target.z += (hit.z - orbit.target.z) * k;
-        orbit.target.x = Math.max(-48, Math.min(48, orbit.target.x));
-        orbit.target.z = Math.max(-48, Math.min(48, orbit.target.z));
-        if (nr < 30) pendingFocus = { x: hit.x, z: hit.z };
+      takeCamera();
+      var dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 100 : 1);
+      var f = Math.pow(1.09, Math.sign(dy) || 1);
+      var nr = Math.max(LIMITS.rMin, Math.min(LIMITS.rMax, orbit.r * f));
+      if (nr < orbit.r) {
+        var hit = focusAt(e.clientX, e.clientY, 1 - nr / orbit.r);
+        if (hit && nr < 30) pendingFocus = { x: hit.x, y: terrainY(hit.x, hit.z), z: hit.z };
       }
       orbit.r = nr;
       lastInteract = performance.now();
     }, { passive: false });
-    canvas.addEventListener('dblclick', function () {
-      if (camState.mode === 'orbit') { orbitFromCam(); orbit.target.set(0, 0, 0); }
-    });
+    canvas.addEventListener('dblclick', function () { recentre(); });
 
     /* adaptive quality: hold the frame rate by stepping the pixel ratio down,
        never up. The first window waits out shader compile; a stall (tab switch,
@@ -2368,6 +2429,9 @@
       setup: function (opts) {
         PHASES = opts.phases; SHOTS = opts.shots; IMPACTS = opts.impacts || []; PRESETS = opts.presets || {};
         PORTRAIT.cap = (opts.portrait && opts.portrait.cap) || 2.1;
+        if (opts.limits) for (var lk in opts.limits) {
+          if (opts.limits[lk] !== undefined) LIMITS[lk] = opts.limits[lk];
+        }
       },
       applyCamera: applyCamera,
       lerpCam: lerpCam,
@@ -2386,7 +2450,7 @@
       curCam: curCam,
       camSm: camSm,
       camInfo: function () {
-        return { fov: camera.fov, aspect: +camera.aspect.toFixed(3), p: camera.position.toArray().map(function (n) { return +n.toFixed(1); }), l: curCam.l.toArray().map(function (n) { return +n.toFixed(1); }), mode: camState.mode, tgt: orbit.target.toArray().map(function (n) { return +n.toFixed(1); }), r: +orbit.r.toFixed(1), az: +orbit.az.toFixed(2), pol: +orbit.pol.toFixed(2), goal: shotGoal ? shotGoal.p.map(function (n) { return +n.toFixed(1); }) : null, playing: clock.playing };
+        return { fov: camera.fov, aspect: +camera.aspect.toFixed(3), p: camera.position.toArray().map(function (n) { return +n.toFixed(1); }), l: curCam.l.toArray().map(function (n) { return +n.toFixed(1); }), mode: camState.mode, tgt: orbit.target.toArray().map(function (n) { return +n.toFixed(1); }), r: +orbit.r.toFixed(1), az: +orbit.az.toFixed(2), pol: +orbit.pol.toFixed(2), goal: shotGoal ? shotGoal.p.map(function (n) { return +n.toFixed(1); }) : null, playing: clock.playing, limits: LIMITS };
       },
       isExplore: function () { return camState.mode === 'orbit'; },
       isInteracting: function () { return dragging || (performance.now() - lastInteract < 500); },
@@ -2403,7 +2467,7 @@
         if (playing) shotGoal = null;
         if (shotGoal && dragging) shotGoal = null;
         if (pendingFocus && !dragging) {
-          var pf = new THREE.Vector3(pendingFocus.x, 0, pendingFocus.z);
+          var pf = new THREE.Vector3(pendingFocus.x, pendingFocus.y || 0, pendingFocus.z);
           orbit.target.lerp(pf, 0.04);
           if (orbit.target.distanceTo(pf) < 0.2) pendingFocus = null;
         }
@@ -2411,7 +2475,7 @@
           orbit.az += flingV * dt * 60;
           flingV *= Math.pow(0.06, dt);
         }
-        if (!dragging && !playing && !reduce && !shotGoal) orbit.az += dt * 0.09;
+        if (!dragging && !playing && !reduce && !shotGoal) orbit.az += dt * 0.05;
         /* a paused scrub: glide the turntable onto the shot, then drift again */
         if (shotGoal) {
           var g = shotGoal;
@@ -2431,7 +2495,8 @@
             shotGoal = null;
           }
         }
-        if (orbit.pol > 1.45) orbit.pol = 1.45; /* the Y-floor below keeps us above the sand */
+        orbit.pol = Math.max(LIMITS.polMin, Math.min(LIMITS.polMax, orbit.pol));
+        orbit.r = Math.max(LIMITS.rMin, Math.min(LIMITS.rMax, orbit.r));
         var sp = new THREE.Vector3(
           orbit.target.x + orbit.r * Math.sin(orbit.pol) * Math.cos(orbit.az),
           orbit.target.y + orbit.r * Math.cos(orbit.pol),
@@ -2439,7 +2504,9 @@
         );
         camSm.p.lerp(sp, 0.1);
         camSm.l.lerp(orbit.target, 0.1);
-        if (camSm.p.y < 1.4) camSm.p.y = 1.4; /* hard floor above the sand */
+        /* the sand is the floor: grazing angles follow the actual terrain */
+        var floorY = terrainY(camSm.p.x, camSm.p.z) + LIMITS.yClear;
+        if (camSm.p.y < floorY) camSm.p.y = floorY;
         camera.position.copy(camSm.p);
         camera.lookAt(camSm.l);
       }
@@ -2456,7 +2523,7 @@
     var renderer = ctx.renderer, scene = ctx.scene, camera = ctx.camera, canvas = ctx.canvas;
     var MOBILE = ctx.MOBILE, reduce = ctx.reduce;
     var director = o.director || ENGINE.director(ctx);
-    director.setup({ phases: o.phases, shots: o.shots, impacts: o.impacts || [], presets: o.presets || {}, portrait: o.portrait });
+    director.setup({ phases: o.phases, shots: o.shots, impacts: o.impacts || [], presets: o.presets || {}, portrait: o.portrait, limits: o.limits });
     var clock = director.clock;
     var TOTAL = o.total || director.total();
     var tickCb = null;
@@ -2641,6 +2708,7 @@
         director.applyCamera(ph.i, ph.t, true);
       },
       camInfo: function () { return director.camInfo(); },
+      groundAt: function (x, z) { return ctx.heightAt ? ctx.heightAt(x, z) : 0; },
       ray: function (nx, ny) {
         var ray = new THREE.Raycaster();
         ray.setFromCamera(new THREE.Vector2(nx, ny), camera);
