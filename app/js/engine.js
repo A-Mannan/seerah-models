@@ -1317,6 +1317,9 @@
 
     function makeArrow() {
       var g = new THREE.Group();
+      /* yaw then pitch: the default XYZ order pitches around the world axis
+         after the yaw, and an arrow mid-arc reads sideways — a quarter turn */
+      g.rotation.order = 'YXZ';
       var wood = new THREE.MeshLambertMaterial({ color: 0x8a744f });
       var iron = new THREE.MeshLambertMaterial({ color: 0xb9b4a6 });
       var fletch = new THREE.MeshLambertMaterial({ color: 0xe8e2d2 });
@@ -2987,7 +2990,11 @@
     function makeArrowPool(makeArrow, n) {
       for (var ai = 0; ai < n; ai++) {
         var am = makeArrow();
-        am.visible = false; scene.add(am);
+        am.visible = false;
+        /* these are flight props, not scenery: a scene's static merge would
+           otherwise swallow their meshes and leave the pool an empty husk */
+        am.userData.keep = true;
+        scene.add(am);
         arrows.push({ m: am, live: false, t: 0, from: new THREE.Vector3(), to: new THREE.Vector3(), dir: new THREE.Vector3(), len: 0 });
       }
     }

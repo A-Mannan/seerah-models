@@ -155,9 +155,16 @@
 
   var arish = new THREE.Group();
   var aPosts = [[-1.7, -1.3], [1.7, -1.3], [-1.7, 1.3], [1.7, 1.3]];
+  var arishGroundY = heightAt(-7.5, 23.5);
+  /* the knoll curves: each post seats on the ground it actually stands on and
+     runs up to the roof plane — a booth on a rise has posts of different
+     exposure, not four legs of one length floating at a corner */
   aPosts.forEach(function (p) {
-    var post = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.12, 2.35, 6), woodM);
-    post.position.set(p[0], 1.17, p[1]);
+    var gx = -7.5 + p[0], gz = 23.5 + p[1];
+    var baseRel = heightAt(gx, gz) - arishGroundY - 0.12;
+    var h = 2.42 - baseRel;
+    var post = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.12, h, 6), woodM);
+    post.position.set(p[0], baseRel + h / 2, p[1]);
     post.castShadow = true;
     arish.add(post);
   });
@@ -726,7 +733,7 @@
       shaybah: 'شیبہ', walid: 'ولید', utbah: 'عتبہ',
       musab: 'مصعب کا سفید پرچم رضی اللہ عنہ', command: 'ابو جہل کا پرچم',
       near: 'العدوۃ الدنیا · قریب کا کنارہ', far: 'القصوی · دور کا کنارہ',
-      basin: 'حوض', wells: 'بدر کے کنویں', arish: 'عرش · مقامِ نبوی ﷺ',
+      basin: 'حوض', wells: 'بدر کے کنویں', arish: 'عریش · مقامِ نبوی ﷺ',
       well24: 'القليب · ۲۴ سردار کنویں میں ڈالے گئے', katheeb: 'کتیبة الحنان (جدید نام)',
       bilal: 'بلال رضی اللہ عنہ', umayyah: 'امیہ بن خلف', ansarTrio: 'تین انصاری (رضی اللہ عنہم)', angels: 'فرشتے · ۸:۹',
       qurayshRefuse: 'قریش نے انکار کیا', martyrs: '۱۴ شہید (رضی اللہ عنہم)', killed: '۷۰ قریشی مارے گئے',

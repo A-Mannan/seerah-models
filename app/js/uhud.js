@@ -304,7 +304,9 @@
     var headC = new THREE.Color(0xa89b81), woodC = new THREE.Color(0x50452f);
     var bodyGeo = ENGINE.merge.mergeParts([
       { geo: new THREE.CylinderGeometry(0.14, 0.165, 0.55, 6), p: [0, 1.03, 0], c: robeC },
-      { geo: new THREE.CylinderGeometry(0.17, 0.26, 0.44, 6), p: [0, 0.62, 0], c: darkC },
+      /* a short, narrow skirt: the thighs read below it, the men stop reading
+         as robed cones on sticks */
+      { geo: new THREE.CylinderGeometry(0.165, 0.215, 0.34, 6), p: [0, 0.70, 0], c: darkC },
       { geo: new THREE.CylinderGeometry(0.05, 0.06, 0.09, 5), p: [0, 1.325, 0], c: headC },
       /* a cloth hood over the head and neck: no face is ever shown */
       { geo: new THREE.SphereGeometry(0.115, 6, 5), p: [0, 1.36, 0], c: headC },
@@ -313,28 +315,30 @@
       { geo: new THREE.BoxGeometry(0.36, 0.07, 0.13), p: [0, 1.12, 0], c: robeC },
       /* the bow arm reaches forward and stays baked; the draw arm is an
          instance so the line nocks, draws, holds and looses on its own beat */
-      { geo: new THREE.CylinderGeometry(0.038, 0.045, 0.3, 4), p: [-0.17, 1.09, 0.10], r: [-1.05, 0, 0.1], c: robeC },
-      { geo: new THREE.CylinderGeometry(0.034, 0.04, 0.26, 4), p: [-0.17, 1.03, 0.22], r: [-1.35, 0, 0.08], c: robeC },
+      { geo: new THREE.CylinderGeometry(0.038, 0.045, 0.3, 4), p: [-0.17, 1.12, 0.13], r: [-1.22, 0, 0.1], c: robeC },
+      { geo: new THREE.CylinderGeometry(0.034, 0.04, 0.26, 4), p: [-0.17, 1.07, 0.27], r: [-1.45, 0, 0.08], c: robeC },
       /* a quiver on the back, shafts showing */
       { geo: new THREE.CylinderGeometry(0.055, 0.045, 0.34, 5), p: [0.12, 1.02, -0.17], r: [0.32, 0, 0.24], c: woodC }
     ]);
     var hipY = 0.62;
     function legGeo(sx) {
       return ENGINE.merge.mergeParts([
-        { geo: new THREE.CylinderGeometry(0.05, 0.062, 0.34, 5), p: [sx, hipY - 0.17, 0], r: [0, 0, sx > 0 ? -0.04 : 0.04], c: darkC },
-        { geo: new THREE.CylinderGeometry(0.038, 0.05, 0.32, 5), p: [sx, hipY - 0.47, 0.035], r: [-0.15, 0, sx > 0 ? -0.04 : 0.04], c: darkC },
-        { geo: new THREE.BoxGeometry(0.09, 0.05, 0.18), p: [sx, hipY - 0.60, 0.06], c: darkC }
+        { geo: new THREE.CylinderGeometry(0.055, 0.068, 0.34, 5), p: [sx, hipY - 0.17, 0], r: [0, 0, sx > 0 ? -0.04 : 0.04], c: darkC },
+        { geo: new THREE.CylinderGeometry(0.042, 0.055, 0.32, 5), p: [sx, hipY - 0.47, 0.035], r: [-0.15, 0, sx > 0 ? -0.04 : 0.04], c: darkC },
+        { geo: new THREE.BoxGeometry(0.1, 0.055, 0.19), p: [sx, hipY - 0.60, 0.06], c: darkC }
       ]);
     }
     var men = new THREE.InstancedMesh(bodyGeo, new THREE.MeshLambertMaterial({ vertexColors: true }), count);
-    var legL = new THREE.InstancedMesh(legGeo(-0.075), new THREE.MeshLambertMaterial({ vertexColors: true }), count);
-    var legR = new THREE.InstancedMesh(legGeo(0.075), new THREE.MeshLambertMaterial({ vertexColors: true }), count);
+    var legL = new THREE.InstancedMesh(legGeo(-0.095), new THREE.MeshLambertMaterial({ vertexColors: true }), count);
+    var legR = new THREE.InstancedMesh(legGeo(0.095), new THREE.MeshLambertMaterial({ vertexColors: true }), count);
     var bows = new THREE.InstancedMesh(BOW_GEO, new THREE.MeshLambertMaterial({ vertexColors: true }), count);
-    /* the draw arm: one instance per man pivoting at the right shoulder */
+    /* the draw arm: one instance per man pivoting at the right shoulder. The
+       forearm bends FORWARD, so when the arm rises the hand comes to the
+       cheek — an elbow that bends backward reads as broken at the crest */
     var drawArmGeo = ENGINE.merge.mergeParts([
-      { geo: new THREE.CylinderGeometry(0.038, 0.045, 0.3, 4), p: [0, -0.15, 0], c: robeC },
-      { geo: new THREE.CylinderGeometry(0.034, 0.04, 0.24, 4), p: [0, -0.36, -0.045], r: [0.55, 0, 0], c: robeC },
-      { geo: new THREE.SphereGeometry(0.05, 5, 4), p: [0, -0.45, -0.075], c: headC }
+      { geo: new THREE.CylinderGeometry(0.038, 0.045, 0.3, 4), p: [0, -0.15, 0.01], r: [0.12, 0, 0], c: robeC },
+      { geo: new THREE.CylinderGeometry(0.034, 0.04, 0.24, 4), p: [0, -0.36, 0.055], r: [-0.5, 0, 0], c: robeC },
+      { geo: new THREE.SphereGeometry(0.05, 5, 4), p: [0, -0.46, 0.105], c: headC }
     ]);
     var drawArms = new THREE.InstancedMesh(drawArmGeo, new THREE.MeshLambertMaterial({ vertexColors: true }), count);
     [men, legL, legR, bows, drawArms].forEach(function (m) {
@@ -372,6 +376,16 @@
     archerSquad(10, 50.6, -9.8, 5, 0.92, 0.88, -0.12),
     archerSquad(10, 55.4, -10.6, 5, 0.92, 0.88, -0.04)
   ];
+  /* each squad's way down: crest, the skirt of the hill, the plain, the line */
+  ARCHERS.forEach(function (sq, a) {
+    var hx = sq.home[0], hz = sq.home[1];
+    sq.path = [
+      [hx, hz],
+      [hx - 7, hz + 8],
+      [hx - 13, hz + 17],
+      [46 + a * 3.2, 14 + (a % 2) * 6.0]
+    ];
+  });
 
   /* ------------------------------ cavalry.
      Khalid's 200 horse is the force whose wheel decides the day (UHUD-002/014/023);
@@ -468,6 +482,23 @@
   abdDar.plan[6] = P(-10, 30.0, { tilt: 0.05 });
   abdDar.dropAt = 0.38;
 
+  /* Musʻab carries the Muhājirūn standard; at the turn he is killed carrying
+     it, and the rumour that the Prophet ﷺ is slain spreads (UHUD-028) */
+  musab.plan[5].fallAt = 0.10;
+
+  /* the station is not untouched: a Quraysh file presses the defile when the
+     rear breaks and recoils when the line recovers (UHUD-023/027) */
+  var assaultBand = cast.band(1, 16, -4);
+  assaultBand.plan = [
+    P(16, -4), P(16, -4), P(14, -2), P(18, 14),
+    P(16, -14), P(18.5, -31.5), P(24, 14)
+  ];
+  assaultBand._stag = 0.06;
+  /* the standard taken up at the station when the rumour dies (UHUD-028) */
+  var raisedStd = cast.eventStandard(17.6, -38.2, 0, 0, false);
+  raisedStd.position.y = heightAt(17.6, -38.2) - 0.1;
+  raisedStd.visible = false;
+
   /* ------------------------------ event marks. No named person is figured:
      a standard, a weapon-mass, a ring or a grave marks the act. */
   function stationRing(x, z) {
@@ -482,19 +513,26 @@
     std.group.scale.setScalar(1.12);
     g.add(std.group);
     /* seven faceless Companions form a shield wall around it, facing outward,
-       leaving the centre empty (UHUD-025/027/039) */
+       leaving the centre empty (UHUD-025/027/039). Their refs stay live: when
+       the rear breaks, the ring fights and two fall in succession (UHUD-027). */
+    var ring = [];
     var n = 7;
     for (var i = 0; i < n; i++) {
       var a = (i / n) * Math.PI * 2 + 0.32;
       var rr = 3.1;
+      var fx = x + Math.cos(a) * rr, fz = z + Math.sin(a) * rr;
       var f = cast.makeFighter({
-        x: Math.cos(a) * rr, y: heightAt(x + Math.cos(a) * rr, z + Math.sin(a) * rr), z: Math.sin(a) * rr,
+        x: Math.cos(a) * rr, y: heightAt(fx, fz), z: Math.sin(a) * rr,
         ry: -a + Math.PI / 2, robe: 0xd3cab5, robeDark: 0x8f8168, weapon: 'sword', shield: true, scale: 0.98
       });
       scene.remove(f.group);
       g.add(f.group);
       f.group.userData.dynamicRoot = false;
+      ring.push({ f: f, baseY: f.group.position.y });
     }
+    ring[2].fallAt = 0.34;
+    ring[5].fallAt = 0.52;
+    g.userData.ring = ring;
     return g;
   }
   var prophetMark = stationRing(20.0, -42.4);
@@ -593,6 +631,9 @@
     { key: 'leave', label: '40 leave the hill · 9 stay', x: 54, y: 12.0, z: -12, ph: [3], tRange: [0.2, 1], priority: 4 },
     { key: 'wheel', label: 'Khalid wheels the empty hill', x: 62, y: 9.0, z: -18, ph: [4], tRange: [0.06, 0.62], priority: 4 },
     { key: 'rear', label: 'the rear is struck', x: 26, y: 5.0, z: -32, ph: [4], tRange: [0.52, 1], priority: 4 },
+    { key: 'stdfall', label: 'Musʻab’s (RA) standard falls · the rumour begins', x: -16, y: 5.2, z: -35.4, ph: [5], tRange: [0.08, 0.52], priority: 4 },
+    { key: 'rumour', label: 'the rumour: “the Messenger of Allah (PBUH) is slain” · it is false', x: 10, y: 8.0, z: -28, ph: [5], tRange: [0.18, 0.7], priority: 5 },
+    { key: 'stdrise', label: 'ʻAli (RA) carries the standard · the line recovers', x: 17.6, y: 6.4, z: -38.2, ph: [5], tRange: [0.64, 1], priority: 4 },
     { key: 'station', label: 'the station holds (PBUH)', x: 20.0, y: 5.6, z: -42.4, ph: [5], tRange: [0.16, 0.98], priority: 4 },
     { key: 'qdead', label: '22–37 Quraysh killed', x: -6, y: 3.2, z: 30, ph: [6], priority: 4 }
   ];
@@ -630,6 +671,9 @@
       madinah: 'Madinah · beyond the pass', archers: 'the archers · 50 · ʻAbdullāh ibn Jubayr (RA)',
       orders: 'hold the hill, whatever happens', leave: '40 leave the hill · 9 stay',
       wheel: 'Khalid wheels the empty hill', rear: 'the rear is struck',
+      stdfall: 'Musʻab’s (RA) standard falls · the rumour begins',
+      rumour: 'the rumour: “the Messenger of Allah (PBUH) is slain” · it is false',
+      stdrise: 'ʻAli (RA) carries the standard · the line recovers',
       station: 'the station holds (PBUH)', qdead: '22–37 Quraysh killed'
     },
     ur: {
@@ -644,6 +688,9 @@
       madinah: 'مدینہ · درے کے پار', archers: 'تیر انداز · ۵۰ · عبداللہ بن جبیر رضی اللہ عنہ',
       orders: 'پہاڑی پر جمے رہو، جو بھی ہو', leave: '۴۰ نے پہاڑی چھوڑی · ۹ رہے',
       wheel: 'خالد خالی پہاڑی کا چکر لگاتا ہے', rear: 'پچھواڑے پر وار',
+      stdfall: 'مصعب رضی اللہ عنہ کا پرچم گرا · افواہ پھیلی',
+      rumour: 'افواہ: «رسول اللہ ﷺ شہید ہو گئے» — یہ جھوٹ تھا',
+      stdrise: 'علی رضی اللہ عنہ نے پرچم اٹھایا · صف سنبھلی',
       station: 'مقام قائم رہا ﷺ', qdead: '۲۲–۳۷ قریشی مارے گئے'
     }
   };
@@ -654,7 +701,10 @@
   }
 
   /* ------------------------------ arrows: the archers' volleys */
-  particles.arrows.makePool(props.makeArrow, 54);
+  particles.arrows.makePool(props.makeArrow, 96);
+  /* the volley must read from the framing cameras: a fifth larger than the
+     loose prop, so a stick at 60 units still draws as an arrow */
+  particles.arrows.pool.forEach(function (a) { a.m.scale.setScalar(1.35); });
   /* spent arrows: a dark shaft and head, no pale fletching — at maquette
      distance the fletching alone reads as a field of little flags */
   var stuckShaft = new THREE.CylinderGeometry(0.012, 0.016, 0.5, 4);
@@ -779,7 +829,7 @@
   var clock = director.clock;
 
   /* ------------------------------ applying a frame */
-  var UNITS = mBands.concat(qBands, [abdDar]);
+  var UNITS = mBands.concat(qBands, [abdDar], [assaultBand]);
   var curPhaseIdx = 0, curPhaseT = 0;
 
   function pathAt(pts, u) {
@@ -802,13 +852,17 @@
     arr[o + 8] = sy; arr[o + 9] = -sa * cy; arr[o + 10] = ca * cy; arr[o + 11] = 0;
     arr[o + 12] = tx; arr[o + 13] = ty; arr[o + 14] = tz; arr[o + 15] = 1;
   }
+  /* the descent: after the charge, the forty walk their own curve down the
+     slope on the battle clock — about 1.7 units a second, a walk with weight,
+     not the old straight-line slide */
+  var DESC_T0 = 30.5, DESC_DUR = 17.0;
+
   function updateArchers(pi, t) {
     var gaitPh = clock.frac * TOTAL * 0.9 * 6.283;
-    var leave = pi > 3 ? 1 : (pi === 3 ? easeIO(clamp01((t - 0.14) / 0.52)) : 0);
+    var tSec = clock.frac * TOTAL;
     var stayT = pi === 4 && t > 0.55 ? (t - 0.55) : (pi > 4 ? 9 : -1);
     /* the draw cycle runs on the battle clock, ~3.6 s per arrow, each man on
        his own beat: nock, draw to the ear, hold, loose, settle */
-    var tSec = clock.frac * TOTAL;
     for (var a = 0; a < ARCHERS.length; a++) {
       var sq = ARCHERS[a];
       var hx = sq.home[0], hz = sq.home[1];
@@ -825,9 +879,18 @@
         var wz0 = hz - man.px * sy0 + man.pz * cy0;
         var ml = 0, wx = wx0, wz = wz0;
         if (a !== 4) {
-          ml = easeIO(clamp01((leave * 1.3 - man.stag * 0.3) / 0.85));
-          wx = wx0 + (tgtX + man.scx - wx0) * ml;
-          wz = wz0 + (tgtZ + man.scz - wz0) * ml;
+          /* each man starts on his own beat and walks the squad's curve:
+             crest, the skirt of the hill, the plain, the line */
+          var u = clamp01((tSec - DESC_T0 - man.stag * 2.4) / DESC_DUR);
+          ml = u;
+          if (u > 0 && u < 1) {
+            var pp = pathAt(sq.path, u);
+            wx = pp[0] + man.scx * 0.35 + man.px * 0.4;
+            wz = pp[1] + man.scz * 0.3 + man.pz * 0.4;
+          } else if (u >= 1) {
+            wx = tgtX + man.scx;
+            wz = tgtZ + man.scz;
+          }
         }
         var walking = ml > 0.002 && ml < 0.998;
         var amp = walking ? 0.5 : 0.045;
@@ -844,10 +907,10 @@
         var hipY = 0.62 * man.hs;
         var hipYw = gy + bob + hipY * Math.cos(fx + lean);
         var hipZw = wz + 0.12 * fall + hipY * Math.sin(fx + lean);
-        writeA(llA, o, wx - 0.075 * cy2, hipYw, hipZw + 0.075 * sy2, fx + lean + gait * amp * (1 - fall), yaw, man.hs);
-        writeA(lrA, o, wx + 0.075 * cy2, hipYw, hipZw - 0.075 * sy2, fx + lean - gait * amp * (1 - fall), yaw, man.hs);
-        writeA(bwA, o, wx - 0.24 * cy2, gy + bob + 1.03 * man.hs * Math.cos(fx) - 0.06 * fall,
-          wz + 0.12 * fall + 0.16 - 0.24 * sy2 + 1.03 * man.hs * Math.sin(fx), fx, yaw, man.hs);
+        writeA(llA, o, wx - 0.095 * cy2, hipYw, hipZw + 0.095 * sy2, fx + lean + gait * amp * (1 - fall), yaw, man.hs);
+        writeA(lrA, o, wx + 0.095 * cy2, hipYw, hipZw - 0.095 * sy2, fx + lean - gait * amp * (1 - fall), yaw, man.hs);
+        writeA(bwA, o, wx - 0.24 * cy2, gy + bob + 1.10 * man.hs * Math.cos(fx) - 0.06 * fall,
+          wz + 0.12 * fall + 0.20 - 0.24 * sy2 + 1.10 * man.hs * Math.sin(fx), fx, yaw, man.hs);
         /* the draw arm: raised to the bow, drawn to the ear, the loose snap */
         var reach = 0;
         if (!walking && fall <= 0) {
@@ -968,15 +1031,46 @@
        (UHUD-025/027/039) */
     prophetMark.visible = (i === 4 && t > 0.55) || i >= 5;
 
+    /* the assault on the station: the ring fights, two of the seven fall in
+       succession (UHUD-027), the standard wavers — and the rumour that the
+       Prophet ﷺ is slain beats against them and fails (UHUD-028) */
+    var tSecR = clock.frac * TOTAL;
+    var attack = i === 5 ? Math.min(1, Math.max(0, (t - 0.05) / 0.1)) * (1 - clamp01((t - 0.68) / 0.14)) : 0;
+    var ring = prophetMark.userData.ring;
+    for (var ri = 0; ri < ring.length; ri++) {
+      var rf = ring[ri];
+      var fr = 0;
+      if (rf.fallAt !== undefined && (i > 5 || (i === 5 && t >= rf.fallAt))) {
+        fr = easeIO(clamp01(((i === 5 ? t : 1) - rf.fallAt) / 0.14));
+      }
+      rf.f.group.rotation.x = -1.42 * fr;
+      rf.f.group.position.y = rf.baseY - 0.1 * fr;
+      rf.f.armR.rotation.x = fr ? -0.4 : -0.3 - (0.5 + 0.5 * Math.sin(tSecR * 7 + ri * 1.9)) * 1.25 * attack;
+    }
+    prophetMark.children[0].rotation.z = Math.sin(tSecR * 5.2) * 0.055 * attack;
+    /* Musʻab's standard lies; the standard is taken up and the line recovers */
+    raisedStd.visible = (i === 5 && t > 0.62) || i === 6;
+    raisedStd.scale.y = 0.01 + 0.99 * (i === 5 ? easeIO(clamp01((t - 0.62) / 0.14)) : 1);
+
     /* the field: spoils, graves */
     spoilMark.visible = i === 3;
     graveGroup.visible = i === 6;
 
-    /* arrows: the archers' volleys through the charge and the first spoils */
+    /* arrows: the archers' volleys through the charge and the first spoils.
+       Every arrow leaves a bow: it spawns at a real archer's position and
+       flies along his squad's facing toward the Quraysh — never a cloud that
+       happens to sit above the hill */
     var volley = (i === 1 && t > 0.62) || (i === 2 && t < 0.8) || (i === 3 && t < 0.2);
-    if (volley && !reduce) particles.arrows.spawn(clock.dt || 0, clock.speed, function (ar) {
-      ar.from.set(50 + Math.random() * 9, heightAt(54, -10) + 1.6 + Math.random() * 1.2, -14 + Math.random() * 6);
-      ar.to.set(-30 + Math.random() * 52, 0.9, 6 + Math.random() * 18);
+    if (volley && !reduce) particles.arrows.spawn(clock.dt || 0, (clock.speed || 1) * 1.9, function (ar) {
+      var sq = ARCHERS[(Math.random() * ARCHERS.length) | 0];
+      var mi = (Math.random() * sq.count) | 0;
+      var yaw = sq.ry + (Math.random() - 0.5) * 0.34;
+      var fx = Math.sin(yaw), fz = Math.cos(yaw);
+      var ox = sq.home[0] + (mi % 5 - 2) * 0.92;
+      var oz = sq.home[1] + Math.floor(mi / 5) * 0.92;
+      ar.from.set(ox + fx * 0.6, heightAt(ox, oz) + 1.45, oz + fz * 0.6);
+      var d = 15 + Math.random() * 17;
+      ar.to.set(ox + fx * d + (Math.random() - 0.5) * 8, 0.9, oz + fz * d + (Math.random() - 0.5) * 8);
     });
     particles.arrows.update(clock.dt || 0);
     particles.arrows.setAllVisible(true);

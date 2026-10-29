@@ -1,5 +1,66 @@
 # Progress
 
+## Build al — the owner's field pass: archers, the ring under assault, the ʿarish, the gate (local, not pushed)
+The owner walked the fields and named five failures: the Uhud archers read as robed cones
+with no legs and wrong arms; the arrows did not come from the bows and flew at a bearing
+the archers do not face; the descent from the hill was a fast straight-line slide; the
+station ring at the defile was never attacked and the graded rumour beat was missing; the
+Badr ʿarish floated above its knoll and the Urdu label said ʿarsh (عرش, the Throne) for
+ʿarīsh (عریش, the booth). And on Khaybar, the gate-carry beat was invisible.
+
+### Shipped
+- **The archers rebuilt.** The skirt is shorter and narrower so the thighs, shins and feet
+  read below it; the stance widened, the legs thickened; the baked bow arm raised to eye
+  height; and the draw arm's forearm now bends **forward**, so when the arm rises the hand
+  comes to the cheek — an elbow that bent backward read as broken at the crest.
+- **Arrows leave the bows.** The volley spawns at a real archer's position and flies along
+  his squad's facing toward the Quraysh (yaw of the squad, jittered) — never a cloud that
+  happens to sit above the hill. The engine's flight pose was fixed too: the default XYZ
+  Euler order pitched the arrow around the world axis after the yaw, so an arrow mid-arc
+  read sideways — a quarter turn; arrows now fly yaw-then-pitch. The Uhud volley is massed
+  for legibility: pool 54 → 96, rate ×1.9, arrows ×1.35. Verified in flight: 26 arrows
+  airborne on the archers' own bearing.
+- **The descent walks.** The forty leave the hill over ~17 s on the battle clock (was a
+  ~5 s slide), each man on his own beat, down a per-squad curve — crest, the skirt of the
+  hill, the plain, the line — terrain-following, with the gait tied to the walk.
+- **The station is attacked (UHUD-023/027/028).** A Quraysh file presses the defile during
+  the turn and recoils when the line recovers; the ring of seven fights (procedural arm
+  swings while engaged) and two fall in succession and stay fallen; the standard wavers.
+  Musʻab's (RA) standard falls at the turn, the graded rumour appears as an event label —
+  'the rumour: "the Messenger of Allah (PBUH) is slain" · it is false' (UHUD-028, CERTAIN;
+  the false words are quoted as the rumour, never narrated) — and ʻAlī's (RA) standard
+  rises at the station as the line recovers. All three new labels carry English and Urdu.
+- **The ʿarish sits.** Each post seats on the ground it actually stands on and runs up to
+  the roof plane — a booth on a rise has posts of different exposure, not four legs of one
+  length floating at a corner. The Urdu label reads عریش · مقامِ نبوی ﷺ.
+- **The gate-carry reads (KHY-022, reported).** The beat held only the last 14% of the
+  duel — about 2.5 s at 1×, a blink. It now starts at t 0.66 (after Marḥab falls): lift,
+  and the leaf comes to the champion's hands early in a longer walk, so the beat reads as
+  a man carrying a gate, not a beam chasing him. The label window opens with the lift.
+- **Arrow pools are flight props now.** `makeArrowPool` marks its groups keep, so a
+  scene's static merge can never adopt them.
+
+### Verified
+- Uhud crest close-up (1440 and 390): legs and feet read, draw arms at the cheek on
+  staggered beats, bows strung and held out. The descent frame: men walking their own
+  curves down the slope, spread along it, terrain-following. The turn: the rumour label
+  live, the ring fighting, the falling order, the raised standard at the rally.
+- Khaybar duel at t 0.78: the leaf on the champion, Marḥab fallen, the wall and open gate
+  behind; label live from the lift.
+- Flight check: 26 arrows airborne mid-volley, positions on the crest's x-band, mid-arc,
+  flying +z along the facing; zero console errors on Uhud, Khaybar, Badr, and the four
+  remaining fields plus the badr route and the gate.
+- Gates: `node --check` clean; lint **0 FAIL / 13 standing WARN**; inspect **0 FAIL / 0
+  WARN** on Uhud, Khaybar and Badr. Routes regenerated at `?v=20261030al`; descriptors at
+  `build al`.
+
+### Known limits
+- The rumour's visual is the standard's fall and the label's words; the reports of the
+  wounding and the defence are staged at the station, never on a figure.
+- The two fallen ring figures stay fallen through the reckoning — the ring reads as
+  diminished, not destroyed (UHUD-036 carries the station's continuity).
+- The gate-carry remains a REPORTED beat and says so on its label.
+
 ## Build ak — the motion pass and the survey map (local, not pushed)
 The owner asked for three things: a map that shows where each field actually sits,
 figures that fight like men and not like Minecraft toys, and an unhindered eye on the

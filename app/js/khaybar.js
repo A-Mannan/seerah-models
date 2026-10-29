@@ -819,7 +819,7 @@
     { key: 'duel', label: 'ʿAlī (RA) meets Marḥab · reported', e: 'KHY-011', x: 71, y: 4.6, z: 34, ph: [4], tRange: [0.44, 0.62], priority: 4 },
     { key: 'marhabFalls', label: 'Marḥab falls · reported', e: 'KHY-011', x: 73, y: 4.0, z: 33, ph: [4], tRange: [0.58, 0.72], priority: 4 },
     { key: 'qamusFall', label: 'al-Qamūṣ falls · force or terms, reports differ', e: 'KHY-013', x: 94, y: 15, z: 56, ph: [4], tRange: [0.72, 0.90], priority: 4 },
-    { key: 'gateCarry', label: 'ʿAlī (RA) carries the gate · reported', e: 'KHY-022', x: 84, y: 12.5, z: 46, ph: [4], tRange: [0.86, 0.98], priority: 5 },
+    { key: 'gateCarry', label: 'ʿAlī (RA) carries the gate · reported', e: 'KHY-022', x: 84, y: 12.5, z: 46, ph: [4], tRange: [0.68, 0.98], priority: 5 },
     { key: 'reward', label: 'ʿĀmir (RA) · a double reward', e: 'KHY-014', x: 72, y: 5.4, z: 40, ph: [4], tRange: [0.82, 0.96], priority: 4 },
     { key: 'remain', label: 'the people remain · half the produce', e: 'KHY-015', x: 58, y: 4.5, z: -79, ph: [5], tRange: [0.14, 0.30], priority: 4 },
     { key: 'pots', label: 'the pots are overturned', e: 'KHY-014', x: 18, y: 3.2, z: -72, ph: [5], tRange: [0.04, 0.18], priority: 4 },
@@ -1178,22 +1178,27 @@
     applyDuel(t);
 
     /* KHY-022 (reported): after the gates swing, a leaf tears free and is
-       carried as a shield — the champion walks it down from al-Qamūṣ */
-    var carryT = i === 4 && t > 0.86 ? t : (i > 4 ? 2 : -1);
+       carried as a shield — the champion walks it down from al-Qamūṣ. The
+       beat gets a third of the duel's back stretch, not its last blink:
+       lift, walk, plant. */
+    var carryT = i === 4 && t > 0.66 ? t : (i > 4 ? 2 : -1);
     if (carryT >= 0 && qamusRec) {
       qamusRec.gateR.visible = false;
       gateCarry.visible = true;
       qamusRec.gateR.updateMatrixWorld(true);
       var gv = new THREE.Vector3().setFromMatrixPosition(qamusRec.gateR.children[0].matrixWorld);
       if (i === 4) {
-        var lift = easeIO(clamp01((carryT - 0.86) / 0.10));
-        var walkU = easeIO(clamp01((carryT - 0.88) / 0.12));
-        var mix = easeIO(clamp01((carryT - 0.94) / 0.06));
+        var lift = easeIO(clamp01((carryT - 0.66) / 0.10));
+        var walkU = easeIO(clamp01((carryT - 0.70) / 0.20));
+        /* the leaf tears free and comes to the champion's hands early in the
+           walk, so the long stretch reads as a man carrying it, not a beam
+           chasing him */
+        var mix = easeIO(clamp01((carryT - 0.74) / 0.14));
         var ax2 = 71 + (76.5 - 71) * walkU, az2 = 32.2 + (38.0 - 32.2) * walkU;
         var alRy = Math.atan2(94 - ax2, 66 - az2);
         poseDuel(ali, ax2, az2, alRy, walkU > 0.01 && walkU < 0.99 ? Math.sin(carryT * 30) : 0, 0, -0.55, -2.35);
-        var hx2 = ax2 + Math.sin(alRy) * 1.45, hz2 = az2 + Math.cos(alRy) * 1.45;
-        var hy2 = heightAt(hx2, hz2) + 1.55;
+        var hx2 = ax2 + Math.sin(alRy) * 1.15, hz2 = az2 + Math.cos(alRy) * 1.15;
+        var hy2 = heightAt(hx2, hz2) + 1.15;
         gateCarry.position.set(
           gv.x + (hx2 - gv.x) * mix,
           gv.y + 0.9 * lift + (hy2 - gv.y) * mix,
