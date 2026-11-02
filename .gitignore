@@ -1,3 +1,7 @@
 .taste-skill/
 .DS_Store
 .agents/skills/.openspec-target
+
+# review evidence (landing/design screenshots) stays local: the app never
+# references it and it is tens of megabytes of rendered stills
+docs/
