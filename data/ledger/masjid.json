@@ -1,0 +1,1767 @@
+{
+  "model": "masjid-nabawi",
+  "title": "Al-Masjid an-Nabawī — The Prophet's Mosque, 1 AH to the present",
+  "ledger_kind": "architecture",
+  "version": "0.1-seeded",
+  "phase": "1",
+  "status": "awaiting_owner_review",
+  "owner_gate": "Seeded 2026-11-02 from a verification pass. Awaits owner review before any geometry is built (task 1.9).",
+  "compiled": "2026-11-02",
+  "app_target": "3D Seerah learning app for ages 12-25 (interactive 3D scenes; timeline; verse overlays)",
+  "spine_source": {
+    "work": "A verification pass assembled 2026-10-30 from an official Saudi encyclopedia (Saudipedia, Ministry of Media), Al Jazeera Encyclopedia, scholarly works cited through English and Arabic Wikipedia (Ariffin, Architectural Conservation in Islam, UTM 2005; Munt, Holy City of Medina, CUP 2014; Hillenbrand 1994; Bacharach, Muqarnas 13, 1996; Bloom, The Minaret, EUP 2013; Ettinghausen-Grabar-Jenkins-Madina 2001; EI2 'Mihrab', Fehervari; Meinecke 1993), al-Samhudi's Wafa' al-Wafa' as cited by Arabic Wikipedia, and the Madain Project.",
+    "not_reached": "Creswell, Early Muslim Architecture; Sauvaget 1947; Munt 2014; Meinecke 1993; EI2; Bloom 2013 and Essam Ayyad, 'The House of the Prophet or the Mosque of the Prophet?', JIS 24:3 (2013) were NOT read directly. Claims from them reached this pass only through secondary citation. This is the reason most entries below are graded REPORTED rather than CERTAIN."
+  },
+  "grading_note": "This is an architecture ledger, not a report ledger. The series' canonical-source ladder (Quran > Sahih Bukhari/Muslim > sirah > modern critical) does not answer 'when did the niche mihrab first appear' or 'how wide was the courtyard in 17 AH'. The grades below therefore mean what grading_policy_architecture says they mean, and the source class is stated inside each source's work string.",
+  "conventions": {
+    "block_tagging": "Entries are tagged HISTORY for events and dates, ARCHITECTURE for building fabric, dimensions and features. Both are ledger entries; neither is an opinion.",
+    "honorifics": "The Prophet is referenced as 'the Prophet (PBUH)' in rendered text; Companions carry (may Allah be pleased with them) where named. No figural depiction of the Prophet (PBUH) or any Companion.",
+    "no_harmonization": "DISPUTED entries display ranges or both versions. UNKNOWN entries are not rendered. Incompatible area figures are never averaged or reconciled by preference.",
+    "negative_findings": "A finding that a commonly repeated claim could NOT be verified is recorded as an entry in its own right (see MAS-030, MAS-026). The series does not silently follow a popular account.",
+    "measurement": "Metre figures in the sources are usually conversions of cubit figures whose cubit basis is unstated. Where the basis is unstated the entry says so and the figure is rendered as approximate.",
+    "no_interior": "The burial chamber has no entry recording its interior, because no verified visual record of it exists. Its absence from this ledger is the reason the model shows no interior (see MAS-036)."
+  },
+  "grading_policy_architecture": {
+    "CERTAIN": "Anchored in the Quran or a canonical hadith collection where those are the evidence, or stated consistently by two or more independent classes of source on an uncontroversial point. Modern retellings alone never certify.",
+    "REPORTED": "Carried by one credible class of source only, or reached only through secondary citation. Accurate to attribute; implies no certainty on screen.",
+    "DISPUTED": "Sources give incompatible figures or dates. Both are recorded and rendered as a range; never harmonized.",
+    "UNKNOWN": "No source reached establishes it. Not rendered until an owner-approved source is added."
+  },
+  "render_as_policy": {
+    "solid": "CERTAIN or well-attested: safe as a primary on-screen fact.",
+    "approx": "REPORTED or contested: render, but imply no certainty.",
+    "range": "DISPUTED numbers: render as an explicit range.",
+    "hidden": "UNKNOWN: do not render."
+  },
+  "verse_anchors": [
+    {
+      "ref": "Q 2:144",
+      "use": "The changing of the qiblah toward the Sacred Mosque: the anchor for the turning era (MAS-005, MAS-006)."
+    }
+  ],
+  "elements": [
+    {
+      "id": "EL-court",
+      "element": "the open courtyard (sahn)",
+      "introduced_ah": 1,
+      "introduced_ce": 622,
+      "era": 1,
+      "render": "from-era",
+      "ref": "MAS-003",
+      "grade": "CERTAIN"
+    },
+    {
+      "id": "EL-north-qibla",
+      "element": "the qibla wall on the north side, facing Bayt al-Maqdis",
+      "introduced_ah": 1,
+      "introduced_ce": 622,
+      "era": 1,
+      "render": "from-era",
+      "ref": "MAS-003",
+      "grade": "CERTAIN",
+      "superseded_by": "EL-south-qibla",
+      "note": "Stops being the qibla at era 2, but the wall itself remains fabric."
+    },
+    {
+      "id": "EL-north-bays",
+      "element": "the roofed bays on the north side",
+      "introduced_ah": 1,
+      "introduced_ce": 622,
+      "era": 1,
+      "render": "from-era",
+      "ref": "MAS-003",
+      "grade": "CERTAIN"
+    },
+    {
+      "id": "EL-three-doors",
+      "element": "three doors",
+      "introduced_ah": 1,
+      "introduced_ce": 622,
+      "era": 1,
+      "render": "from-era",
+      "ref": "MAS-003",
+      "grade": "CERTAIN",
+      "superseded_by": "EL-six-doors"
+    },
+    {
+      "id": "EL-adobe",
+      "element": "stone footings and mud-brick (labin) walls",
+      "introduced_ah": 1,
+      "introduced_ce": 622,
+      "era": 1,
+      "render": "from-era",
+      "ref": "MAS-004",
+      "grade": "REPORTED",
+      "superseded_by": "EL-dressed-stone"
+    },
+    {
+      "id": "EL-palm-columns",
+      "element": "palm-trunk columns",
+      "introduced_ah": 1,
+      "introduced_ce": 622,
+      "era": 1,
+      "render": "from-era",
+      "ref": "MAS-004",
+      "grade": "REPORTED"
+    },
+    {
+      "id": "EL-frond-roof",
+      "element": "a palm-frond roof",
+      "introduced_ah": 1,
+      "introduced_ce": 622,
+      "era": 1,
+      "render": "from-era",
+      "ref": "MAS-004",
+      "grade": "REPORTED",
+      "superseded_by": "EL-teak-roof"
+    },
+    {
+      "id": "EL-hujurat",
+      "element": "the chambers of the Prophet's household (hujurat)",
+      "introduced_ah": 1,
+      "introduced_ce": 622,
+      "era": 1,
+      "render": "from-era",
+      "ref": "MAS-014",
+      "grade": "CERTAIN",
+      "removed_at_era": 6,
+      "note": "First two soon after the Hijrah; the rest followed. Absorbed into the mosque in era 6 (88-91 AH). Exterior volumes only, no interior."
+    },
+    {
+      "id": "EL-south-qibla",
+      "element": "the qibla wall on the south side, facing the Ka'bah",
+      "introduced_ah": 2,
+      "introduced_ce": 624,
+      "era": 2,
+      "render": "from-era",
+      "ref": "MAS-006",
+      "grade": "CERTAIN",
+      "note": "The building is not rotated. The function moves to the existing south wall, the south door closes and a north door opens."
+    },
+    {
+      "id": "EL-north-door",
+      "element": "a north door, opened at the turning",
+      "introduced_ah": 2,
+      "introduced_ce": 624,
+      "era": 2,
+      "render": "from-era",
+      "ref": "MAS-006",
+      "grade": "CERTAIN"
+    },
+    {
+      "id": "EL-palm-trunk",
+      "element": "the palm trunk (jadh') the Prophet (PBUH) addressed the people from",
+      "introduced_ah": 1,
+      "introduced_ce": 622,
+      "era": 1,
+      "render": "from-era",
+      "ref": "MAS-028",
+      "grade": "REPORTED",
+      "note": "The trunk is attested. The minbar that replaced it has no established year and is not rendered (see EL-prophet-minbar)."
+    },
+    {
+      "id": "EL-prophet-minbar",
+      "element": "the three-step minbar made for the Prophet (PBUH)",
+      "introduced_ah": null,
+      "introduced_ce": null,
+      "era": null,
+      "render": "hidden",
+      "ref": "MAS-028",
+      "grade": "UNKNOWN",
+      "note": "7 and 8 AH are both reported. No agreed year, so no era can safely place it."
+    },
+    {
+      "id": "EL-six-doors",
+      "element": "six doors",
+      "introduced_ah": 17,
+      "introduced_ce": 638,
+      "era": 4,
+      "render": "from-era",
+      "ref": "MAS-009",
+      "grade": "REPORTED"
+    },
+    {
+      "id": "EL-pebble-floor",
+      "element": "a pebbled floor from al-Aqiq",
+      "introduced_ah": 17,
+      "introduced_ce": 638,
+      "era": 4,
+      "render": "from-era",
+      "ref": "MAS-009",
+      "grade": "REPORTED"
+    },
+    {
+      "id": "EL-suffah",
+      "element": "the suffah, the raised covered platform at the rear",
+      "introduced_ah": null,
+      "introduced_ce": null,
+      "era": 2,
+      "render": "from-era",
+      "ref": "MAS-039",
+      "grade": "REPORTED",
+      "note": "Attested in the Prophetic era but with no construction year. Placed at the rear from the turning onward; the year is never asserted."
+    },
+    {
+      "id": "EL-dressed-stone",
+      "element": "walls in dressed stone and gypsum",
+      "introduced_ah": 29,
+      "introduced_ce": 649,
+      "era": 5,
+      "render": "from-era",
+      "ref": "MAS-011",
+      "grade": "REPORTED"
+    },
+    {
+      "id": "EL-teak-roof",
+      "element": "a teak roof on iron- and lead-reinforced columns",
+      "introduced_ah": 29,
+      "introduced_ce": 649,
+      "era": 5,
+      "render": "from-era",
+      "ref": "MAS-011",
+      "grade": "REPORTED"
+    },
+    {
+      "id": "EL-maqsura",
+      "element": "a maqsura",
+      "introduced_ah": 29,
+      "introduced_ce": 649,
+      "era": 5,
+      "render": "from-era",
+      "ref": "MAS-011",
+      "grade": "REPORTED"
+    },
+    {
+      "id": "EL-concave-mihrab",
+      "element": "a concave (recessed) mihrab niche",
+      "introduced_ah": 88,
+      "introduced_ce": 707,
+      "era": 6,
+      "render": "from-era",
+      "ref": "MAS-015",
+      "grade": "CERTAIN",
+      "note": "The first concave mihrab in Islamic architecture is made here. No recess may appear in any era before 6; before this the mihrab is flat."
+    },
+    {
+      "id": "EL-first-minarets",
+      "element": "four corner minaret towers, about 30 m by 4 m",
+      "introduced_ah": 88,
+      "introduced_ce": 707,
+      "era": 6,
+      "render": "from-era",
+      "ref": "MAS-016",
+      "grade": "CERTAIN",
+      "note": "No minaret may appear before era 6. One tower comes down at 96-99 AH, leaving three; counts diverge thereafter."
+    },
+    {
+      "id": "EL-marble-facing",
+      "element": "marble, gold and mosaic wall facing",
+      "introduced_ah": 88,
+      "introduced_ce": 707,
+      "era": 6,
+      "render": "from-era",
+      "ref": "MAS-017",
+      "grade": "REPORTED"
+    },
+    {
+      "id": "EL-gilded-ceiling",
+      "element": "a gilded ceiling",
+      "introduced_ah": 88,
+      "introduced_ce": 707,
+      "era": 6,
+      "render": "from-era",
+      "ref": "MAS-017",
+      "grade": "REPORTED"
+    },
+    {
+      "id": "EL-porticoes",
+      "element": "porticoes",
+      "introduced_ah": 88,
+      "introduced_ce": 707,
+      "era": 6,
+      "render": "from-era",
+      "ref": "MAS-017",
+      "grade": "REPORTED"
+    },
+    {
+      "id": "EL-trapezoid",
+      "element": "the trapezoidal plan, long side about 101.76 m",
+      "introduced_ah": 88,
+      "introduced_ce": 707,
+      "era": 6,
+      "render": "from-era",
+      "ref": "MAS-017",
+      "grade": "REPORTED"
+    },
+    {
+      "id": "EL-wooden-dome",
+      "element": "the first dome over the burial chamber, of wood",
+      "introduced_ah": 678,
+      "introduced_ce": 1279,
+      "era": 7,
+      "render": "from-era",
+      "ref": "MAS-020",
+      "grade": "CERTAIN",
+      "removed_at_era": 7,
+      "note": "No dome over the chamber before era 7: for the first 677 years there is none."
+    },
+    {
+      "id": "EL-masonry-dome",
+      "element": "a masonry dome over the burial chamber, in brick and lead",
+      "introduced_ah": 887,
+      "introduced_ce": 1482,
+      "era": 7,
+      "render": "from-era",
+      "ref": "MAS-022",
+      "grade": "REPORTED"
+    },
+    {
+      "id": "EL-qaitbay-minbar",
+      "element": "Qaitbay's white marble minbar",
+      "introduced_ah": 888,
+      "introduced_ce": 1483,
+      "era": 7,
+      "render": "from-era",
+      "ref": "MAS-022",
+      "grade": "REPORTED"
+    },
+    {
+      "id": "EL-current-dome",
+      "element": "the dome structure standing today over the chamber",
+      "introduced_ah": 1230,
+      "introduced_ce": 1817,
+      "era": 8,
+      "render": "from-era",
+      "ref": "MAS-024",
+      "grade": "CERTAIN"
+    },
+    {
+      "id": "EL-green-paint",
+      "element": "the dome painted green",
+      "introduced_ah": 1252,
+      "introduced_ce": 1837,
+      "era": 8,
+      "render": "from-era",
+      "ref": "MAS-025",
+      "grade": "CERTAIN",
+      "note": "Before this the dome is blue, then white. A green dome in any earlier era is an anachronism and must not render."
+    },
+    {
+      "id": "EL-ottoman-roof",
+      "element": "the Ottoman roof of about 170 lead-covered domes, walls about 11 m",
+      "introduced_ah": 1265,
+      "introduced_ce": 1849,
+      "era": 8,
+      "render": "from-era",
+      "ref": "MAS-027",
+      "grade": "REPORTED"
+    },
+    {
+      "id": "EL-five-minarets",
+      "element": "five minarets of 47.5 to 60 m",
+      "introduced_ah": 1265,
+      "introduced_ce": 1849,
+      "era": 8,
+      "render": "from-era",
+      "ref": "MAS-027",
+      "grade": "REPORTED",
+      "superseded_by": "EL-four-minarets"
+    },
+    {
+      "id": "EL-four-minarets",
+      "element": "four minarets at about 72 m",
+      "introduced_ah": 1372,
+      "introduced_ce": 1952,
+      "era": 9,
+      "render": "from-era",
+      "ref": "MAS-029",
+      "grade": "REPORTED",
+      "superseded_by": "EL-ten-minarets"
+    },
+    {
+      "id": "EL-piazza",
+      "element": "the first modern paved piazza, west of the mosque",
+      "introduced_ah": 1393,
+      "introduced_ce": 1973,
+      "era": 9,
+      "render": "from-era",
+      "ref": "MAS-031",
+      "grade": "REPORTED",
+      "note": "Out of frame by design Decision 11: the piazza is recorded but the model's final era shows the mosque's own fabric only."
+    },
+    {
+      "id": "EL-sliding-domes",
+      "element": "27 retractable domes of about 18 m on iron tracks",
+      "introduced_ah": 1406,
+      "introduced_ce": 1985,
+      "era": 10,
+      "render": "from-era",
+      "ref": "MAS-032",
+      "grade": "REPORTED"
+    },
+    {
+      "id": "EL-ten-minarets",
+      "element": "ten minarets at about 104 m",
+      "introduced_ah": 1406,
+      "introduced_ce": 1985,
+      "era": 10,
+      "render": "from-era",
+      "ref": "MAS-032",
+      "grade": "REPORTED"
+    },
+    {
+      "id": "EL-marble-columns",
+      "element": "2,028 marble columns with copper crowns",
+      "introduced_ah": 1406,
+      "introduced_ce": 1985,
+      "era": 10,
+      "render": "from-era",
+      "ref": "MAS-032",
+      "grade": "REPORTED"
+    },
+    {
+      "id": "EL-crenellations",
+      "element": "crenellated parapets",
+      "introduced_ah": null,
+      "introduced_ce": null,
+      "era": null,
+      "render": "hidden",
+      "ref": "MAS-040",
+      "grade": "UNKNOWN",
+      "note": "Attributed to the Umayyad rebuild by one unverified snippet. Not rendered in any era until a source is confirmed."
+    },
+    {
+      "id": "EL-chamber-interior",
+      "element": "the interior of the burial chamber",
+      "introduced_ah": null,
+      "introduced_ce": null,
+      "era": null,
+      "render": "hidden",
+      "ref": "MAS-036",
+      "grade": "UNKNOWN",
+      "note": "No verified visual record exists. This element is never rendered in any era, and the camera never enters the chamber. Its absence is the design rule."
+    },
+    {
+      "id": "EL-abbasid-north",
+      "element": "the Abbasid northward extension, about 30 m, with 24 doors",
+      "introduced_ah": 161,
+      "introduced_ce": 779,
+      "era": 7,
+      "render": "from-era",
+      "ref": "MAS-044",
+      "grade": "REPORTED",
+      "note": "Introduced 161-165 AH but placed at era 7 because the spine gives the Abbasid work no era of its own. Present from era 7 onward; never shown as its own beat. Flagged at the owner gate."
+    }
+  ],
+  "entries": [
+    {
+      "id": "MAS-001",
+      "section": "first-build",
+      "tag": "HISTORY",
+      "claim": "The mosque was built in the first year after the Hijrah on the mirbad (date-drying ground) that belonged to Sahl and Suhayl, the land bought for ten dinars paid by Abu Bakr. Construction began in Rabi' al-Awwal 1 AH and took about seven months.",
+      "sources": [
+        {
+          "work": "Saudipedia (official Saudi encyclopedia, Ministry of Media)",
+          "ref": "Prophet's Mosque, first construction",
+          "quote": "the first construction of the Prophet's Mosque"
+        },
+        {
+          "work": "Al Jazeera Encyclopedia (2015), al-Masjid al-Nabawi",
+          "ref": "the purchase",
+          "quote": "ten dinars, paid by Abu Bakr"
+        },
+        {
+          "work": "Ariffin, Architectural Conservation in Islam (UTM, 2005), via English Wikipedia",
+          "ref": "the first build",
+          "quote": "seven months"
+        }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        {
+          "note": "English Wikipedia attributes the purchase payment to Abu Ayyub rather than Abu Bakr; Abu Ayyub housed the Prophet (PBUH), and the majority report has Abu Bakr pay. Recorded as a variant, not resolved by preference.",
+          "sources": [
+            "English Wikipedia, Prophet's Mosque"
+          ]
+        }
+      ],
+      "render_as": "solid",
+      "notes": "Rendered as the founding beat, without a claim of certainty on the month."
+    },
+    {
+      "id": "MAS-002",
+      "section": "first-build",
+      "tag": "ARCHITECTURE",
+      "claim": "The first mosque was roughly 30 by 35 metres, about 1,050-1,086 square metres. The reports agree in substance but disagree on which dimension is which, on the exact figures, and on the area.",
+      "sources": [
+        {
+          "work": "Arabic Wikipedia, al-Masjid al-Nabawi (citing al-Samhudi and 20th-century Arabic studies)",
+          "ref": "dimensions",
+          "quote": "35 m x 30 m"
+        },
+        {
+          "work": "Ariffin, via English Wikipedia",
+          "ref": "dimensions",
+          "quote": "30.5 x 35.62 m"
+        },
+        {
+          "work": "Madain Project, History of Masjid Nabawi",
+          "ref": "dimensions in cubits",
+          "quote": "70 x 60 cubits"
+        }
+      ],
+      "grade": "DISPUTED",
+      "variants": [
+        {
+          "note": "70 by 60 cubits and 30.5 by 35.62 m reconcile only if the cubit is approximately 0.51 m. That reconciliation is arithmetic, not a sourced claim; no source states its cubit basis.",
+          "sources": [
+            "comparison of the Madain and Ariffin figures"
+          ]
+        }
+      ],
+      "render_as": "range",
+      "notes": "The model builds at approximately 30 x 35 m and says the figure is approximate. Do not present any single area as settled."
+    },
+    {
+      "id": "MAS-003",
+      "section": "first-build",
+      "tag": "ARCHITECTURE",
+      "claim": "The first mosque faced north, toward Bayt al-Maqdis. The qibla wall was the north wall and the roofed portion was on that side. It had three doors and an open courtyard.",
+      "sources": [
+        {
+          "work": "English Wikipedia, Prophet's Mosque (citing Ariffin)",
+          "ref": "orientation",
+          "quote": "the qiblah wall on the north"
+        },
+        {
+          "work": "Arabic Wikipedia and Al Jazeera Encyclopedia",
+          "ref": "orientation",
+          "quote": "facing Bayt al-Maqdis"
+        }
+      ],
+      "grade": "CERTAIN",
+      "variants": [],
+      "render_as": "solid",
+      "notes": "Directly implied by the 2 AH change: a building that had always faced the Ka'bah would have had nothing to turn. The axis is a fact, not a reconstruction."
+    },
+    {
+      "id": "MAS-004",
+      "section": "first-build",
+      "tag": "ARCHITECTURE",
+      "claim": "The fabric was stone footings, mud-brick (labin) walls, palm-trunk columns and a palm-frond roof, partially roofed on the north side with the courtyard open to the sky.",
+      "sources": [
+        {
+          "work": "Raheeq al-Makhtum (MSA NIU English ed.), Life in Madinah, pp. 108-109, as carried in the Hijrah ledger (HIJ-029)",
+          "ref": "the fabric",
+          "quote": "the mosque was built of adobe bricks ... palm trunks"
+        },
+        {
+          "work": "Arabic Wikipedia, citing al-Samhudi",
+          "ref": "the fabric",
+          "quote": "labin, palm trunks, palm fronds"
+        }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        {
+          "note": "The same caveat as HIJ-029: the building fabric is sirah and hadith-adjacent but was not read in a canonical text. Carried across so the two representations of this building reconcile in one place.",
+          "sources": [
+            "HIJ-029"
+          ]
+        }
+      ],
+      "render_as": "solid",
+      "notes": "This entry supersedes the fabric note in HIJ-029 for any future mosque work. The Hijrah scene is unchanged."
+    },
+    {
+      "id": "MAS-005",
+      "section": "turning",
+      "tag": "HISTORY",
+      "claim": "The qiblah was changed from Bayt al-Maqdis to the Ka'bah in 2 AH, about sixteen or seventeen months after the Hijrah (commonly Rajab 2 AH). The Quran anchors it at 2:144.",
+      "sources": [
+        {
+          "work": "Q 2:144",
+          "ref": "the turning",
+          "quote": "turn your face toward the Sacred Mosque"
+        },
+        {
+          "work": "Saudipedia (official) and Al Jazeera Encyclopedia",
+          "ref": "the interval",
+          "quote": "sixteen or seventeen months"
+        },
+        {
+          "work": "Madain Project",
+          "ref": "the month",
+          "quote": "Rajab 2 AH"
+        }
+      ],
+      "grade": "CERTAIN",
+      "variants": [
+        {
+          "note": "The precise day is not established. Rajab 2 AH is the commonest, so December 623 to February 624 is the honest range.",
+          "sources": [
+            "Saudipedia",
+            "Madain Project"
+          ]
+        }
+      ],
+      "render_as": "solid",
+      "notes": "The era label carries 2 AH; the exact day is not asserted."
+    },
+    {
+      "id": "MAS-006",
+      "section": "turning",
+      "tag": "ARCHITECTURE",
+      "claim": "The building was not rotated. The qibla wall became the south wall, the south door was closed and a north door opened, and the roofed bays were extended toward the new qibla.",
+      "sources": [
+        {
+          "work": "Arabic Wikipedia, citing al-Samhudi",
+          "ref": "the doors",
+          "quote": "a door was opened in the north and the southern door was closed"
+        },
+        {
+          "work": "Madain Project",
+          "ref": "the roofed bays",
+          "quote": "three rows of columns toward the new qibla"
+        },
+        {
+          "work": "Al Jazeera Encyclopedia",
+          "ref": "the walls",
+          "quote": "the qibla wall became the south wall"
+        }
+      ],
+      "grade": "REPORTED",
+      "variants": [],
+      "render_as": "solid",
+      "notes": "A model that rotates the rectangle to face the Ka'bah would be wrong. The turning is staged as a change of function on an unchanged plan: the strongest architectural beat in the whole timeline."
+    },
+    {
+      "id": "MAS-007",
+      "section": "enlargement",
+      "tag": "HISTORY",
+      "claim": "The mosque was enlarged in Muharram 7 AH, after Khaybar. The land was bought by Uthman b. Affan (RA), the roofed area was extended, and the columns were arranged in three rows.",
+      "sources": [
+        {
+          "work": "Arabic Wikipedia, citing al-Samhudi",
+          "ref": "the enlargement",
+          "quote": "the land bought by Uthman"
+        },
+        {
+          "work": "English Wikipedia, Prophet's Mosque (citing Ariffin)",
+          "ref": "the enlargement",
+          "quote": "three rows of columns"
+        },
+        {
+          "work": "Madain Project, Expansion Chronology",
+          "ref": "the date",
+          "quote": "7 AH, after Khaybar"
+        }
+      ],
+      "grade": "REPORTED",
+      "variants": [],
+      "render_as": "solid",
+      "notes": "The date is the same year as the Khaybar model in this series. The two can be cross-referenced visually."
+    },
+    {
+      "id": "MAS-008",
+      "section": "enlargement",
+      "tag": "ARCHITECTURE",
+      "claim": "The 7 AH footprint is given as about 2,475 square metres, an increase of roughly 136 percent. A competing report describes the result as a square of 100 by 100 cubits.",
+      "sources": [
+        {
+          "work": "Arabic Wikipedia (table of expansions)",
+          "ref": "the area",
+          "quote": "2,475 square metres"
+        },
+        {
+          "work": "Al Jazeera Encyclopedia",
+          "ref": "the shape",
+          "quote": "a square of 100 by 100 cubits"
+        }
+      ],
+      "grade": "DISPUTED",
+      "variants": [
+        {
+          "note": "A 100 by 100 cubit square at approximately 0.51 m per cubit would be about 51 by 51 m, roughly 2,600 square metres, which is close to but not identical with the 2,475 figure. The two reports are not reconciled here.",
+          "sources": [
+            "comparison of the Arabic Wikipedia and Al Jazeera figures"
+          ]
+        }
+      ],
+      "render_as": "range",
+      "notes": "Render the growth, not a precise area."
+    },
+    {
+      "id": "MAS-009",
+      "section": "umar",
+      "tag": "HISTORY",
+      "claim": "Umar b. al-Khattab (RA) expanded the mosque in 17 AH. He bought the surrounding houses except the chambers of the Prophet's household, and al-Abbas donated his house on the qibla side. The southern side grew about 5 m, the northern about 15 m and the western about 10 m; the eastern side did not grow because the chambers stood there. Foundations were stone, the floor was pebbled from al-Aqiq, and the mosque had six doors.",
+      "sources": [
+        {
+          "work": "Arabic Wikipedia, citing al-Samhudi, Wafa' al-Wafa' (DKI, vol. 2)",
+          "ref": "the expansion",
+          "quote": "the houses were bought except the chambers"
+        },
+        {
+          "work": "English Wikipedia, Prophet's Mosque",
+          "ref": "the doors",
+          "quote": "six doors"
+        },
+        {
+          "work": "Madain Project, Expansion Chronology",
+          "ref": "the works",
+          "quote": "stone foundations and a pebbled floor"
+        }
+      ],
+      "grade": "REPORTED",
+      "variants": [],
+      "render_as": "solid",
+      "notes": "The eastern side is left alone precisely because the chambers stand there. That is the architectural reason the chambers survive another seventy years."
+    },
+    {
+      "id": "MAS-010",
+      "section": "umar",
+      "tag": "ARCHITECTURE",
+      "claim": "The 17 AH footprint is reported three incompatible ways: as 70 m north-south by 60 m, which is about 4,200 square metres; as 3,575 square metres; and as 57.49 by 66.14 m.",
+      "sources": [
+        {
+          "work": "Arabic Wikipedia, prose and table",
+          "ref": "both figures",
+          "quote": "70 x 60 m; 3,575 square metres"
+        },
+        {
+          "work": "Ariffin, via English Wikipedia",
+          "ref": "metres",
+          "quote": "57.49 x 66.14 m"
+        }
+      ],
+      "grade": "DISPUTED",
+      "variants": [
+        {
+          "note": "The prose figure and the table figure on the same page are mutually inconsistent (70 x 60 gives about 4,200 square metres, not 3,575). Ariffin's figures belong to a different metric tradition. None is adopted.",
+          "sources": [
+            "Arabic Wikipedia",
+            "Ariffin"
+          ]
+        }
+      ],
+      "render_as": "range",
+      "notes": "Do not average these. The model renders the growth direction and magnitude, with no precise area claim."
+    },
+    {
+      "id": "MAS-011",
+      "section": "uthman",
+      "tag": "HISTORY",
+      "claim": "Uthman b. Affan (RA) demolished and rebuilt the mosque between Rabi' al-Awwal 29 and Muharram 30 AH. It was built in dressed stone and gypsum, the columns were reinforced with iron and lead, the roof was teak, and a maqsura was added. The eastern side was again left untouched because of the chambers. The work took about ten months.",
+      "sources": [
+        {
+          "work": "Arabic Wikipedia, citing al-Samhudi",
+          "ref": "the rebuild",
+          "quote": "dressed stone and gypsum, a teak roof"
+        },
+        {
+          "work": "English Wikipedia, Prophet's Mosque (citing Ariffin)",
+          "ref": "the maqsura",
+          "quote": "a maqsura was built"
+        },
+        {
+          "work": "Al Jazeera Encyclopedia",
+          "ref": "the duration",
+          "quote": "ten months"
+        }
+      ],
+      "grade": "REPORTED",
+      "variants": [],
+      "render_as": "solid",
+      "notes": "First use of dressed stone and the first maqsura. The fabric changes character here, before the Umayyad monumentality."
+    },
+    {
+      "id": "MAS-012",
+      "section": "uthman",
+      "tag": "ARCHITECTURE",
+      "claim": "The 29-30 AH area is given as either 4,071 square metres or 5,094 square metres. A Saudi architectural-history source reports that the preponderant view is a length of 160 cubits, about 81 m.",
+      "sources": [
+        {
+          "work": "Arabic Wikipedia (table)",
+          "ref": "the area",
+          "quote": "4,071 square metres"
+        },
+        {
+          "work": "Ariffin, via English Wikipedia",
+          "ref": "the area and dimensions",
+          "quote": "5,094 square metres; 81.40 x 62.58 m"
+        },
+        {
+          "work": "Masaha.org, Ma'alim al-Madina",
+          "ref": "the rajih view",
+          "quote": "160 cubits, approximately 81 m"
+        }
+      ],
+      "grade": "DISPUTED",
+      "variants": [
+        {
+          "note": "The two area figures differ by about 25 percent. The 160-cubit length is consistent with Ariffin's 81.40 m only if the cubit is about 0.51 m, the same basis that reconciles the 1 AH figures.",
+          "sources": [
+            "comparison of the three sources"
+          ]
+        }
+      ],
+      "render_as": "range",
+      "notes": "Part of the pattern: every pre-modern area in this ledger arrives in two incompatible sets."
+    },
+    {
+      "id": "MAS-013",
+      "section": "umayyad",
+      "tag": "HISTORY",
+      "claim": "Al-Walid b. Abd al-Malik rebuilt the mosque between Rabi' al-Awwal 88 and 91 AH (707-710 CE), the work carried out by Umar b. Abd al-Aziz as governor of Madinah. All four sides were extended: the west by about 10 m to its final limit, the east by about 15 m and the north by about 20 m.",
+      "sources": [
+        {
+          "work": "Arabic Wikipedia, citing al-Samhudi",
+          "ref": "the rebuilding",
+          "quote": "88 to 91 AH"
+        },
+        {
+          "work": "English Wikipedia, Prophet's Mosque (citing Hillenbrand and Ariffin)",
+          "ref": "the rebuilding",
+          "quote": "al-Walid, executed by Umar b. Abd al-Aziz"
+        },
+        {
+          "work": "Saudipedia (official)",
+          "ref": "the rebuilding",
+          "quote": "the Umayyad expansion"
+        }
+      ],
+      "grade": "CERTAIN",
+      "variants": [
+        {
+          "note": "The rebuilding is commonly dated 88-96 AH. 96 AH is the end of al-Walid's reign, not the end of the work; the sources that give detail place the work in 88-91. The 88-96 form is recorded here as the imprecise variant.",
+          "sources": [
+            "widely repeated secondary accounts"
+          ]
+        }
+      ],
+      "render_as": "solid",
+      "notes": "This era is the hinge of the whole model: courtyard becomes monument. Use 88-91 AH, not 88-96."
+    },
+    {
+      "id": "MAS-014",
+      "section": "umayyad",
+      "tag": "ARCHITECTURE",
+      "claim": "In the same campaign the chambers of the Prophet's household were bought from their owners and absorbed into the mosque on the eastern and northern sides, and the burial chamber of A'ishah (RA) was enclosed and walled. The demolition of the household's living quarters drew local objection, which al-Walid dismissed.",
+      "sources": [
+        {
+          "work": "Arabic Wikipedia, citing al-Samhudi",
+          "ref": "the chambers",
+          "quote": "al-Walid bought the chambers and incorporated them"
+        },
+        {
+          "work": "Kennedy, Bacharach and Munt, as cited by English Wikipedia",
+          "ref": "the objection",
+          "quote": "the demolition of the living quarters of the Prophet's wives"
+        },
+        {
+          "work": "Madain Project, History of Masjid Nabawi",
+          "ref": "the absorption",
+          "quote": "the chambers were absorbed into the mosque"
+        }
+      ],
+      "grade": "CERTAIN",
+      "variants": [
+        {
+          "note": "Number of chambers at the Prophet's death is commonly given as nine, but no firm count was verified in a primary source this pass. The count is therefore not asserted.",
+          "sources": [
+            "Arabic Wikipedia",
+            "Madain Project"
+          ]
+        }
+      ],
+      "render_as": "solid",
+      "notes": "THIS IS THE REMOVAL BEAT, and it belongs here, not in the twentieth century. The chambers ceased to stand as separate buildings in 88-91 AH. See MAS-030 for the negative finding that settles the popular alternative."
+    },
+    {
+      "id": "MAS-015",
+      "section": "umayyad",
+      "tag": "ARCHITECTURE",
+      "claim": "The first concave (recessed) mihrab in Islamic architecture was made here in the Umayyad rebuilding of 88-91 AH. Before it, the mihrab was a flat or unmarked position.",
+      "sources": [
+        {
+          "work": "EI2, 'Mihrab' (Fehervari), as cited by English Wikipedia",
+          "ref": "the first niche",
+          "quote": "the first concave mihrab"
+        },
+        {
+          "work": "Saudipedia, mihrab article (official)",
+          "ref": "the first niche",
+          "quote": "the first recessed mihrab, 707-710"
+        },
+        {
+          "work": "Al Jazeera Encyclopedia",
+          "ref": "the first niche",
+          "quote": "the first niche mihrab"
+        }
+      ],
+      "grade": "CERTAIN",
+      "variants": [
+        {
+          "note": "Other early candidates are discussed in the literature; the Nabawi niche is the standard 'earliest'. The claim is recorded as standard, not as beyond dispute in every detail.",
+          "sources": [
+            "EI2"
+          ]
+        }
+      ],
+      "render_as": "solid",
+      "notes": "Critical for the anachronism filter: no niche mihrab may appear in any era before 88 AH. The 1 AH mosque must have no recess."
+    },
+    {
+      "id": "MAS-016",
+      "section": "umayyad",
+      "tag": "ARCHITECTURE",
+      "claim": "The first minarets at the mosque were four corner towers of about 30 m, roughly 4 by 4 m, built in the same Umayyad campaign. Ibn Rusta reports four towers and calls them possibly the first minarets in Islam.",
+      "sources": [
+        {
+          "work": "Arabic Wikipedia, citing al-Samhudi",
+          "ref": "the towers",
+          "quote": "four corner towers, about 30 m, 4 x 4 m"
+        },
+        {
+          "work": "Bloom, The Minaret (EUP, 2013), via English Wikipedia",
+          "ref": "Ibn Rusta",
+          "quote": "possibly the first minarets in Islam"
+        }
+      ],
+      "grade": "CERTAIN",
+      "variants": [
+        {
+          "note": "One tower was demolished under Sulayman b. Abd al-Malik at 96-99 AH, leaving three. Counts diverge between three, four and five across later eras.",
+          "sources": [
+            "Arabic Wikipedia",
+            "Bloom"
+          ]
+        }
+      ],
+      "render_as": "solid",
+      "notes": "No minaret may appear before 88 AH. The 1 AH mosque had none."
+    },
+    {
+      "id": "MAS-017",
+      "section": "umayyad",
+      "tag": "ARCHITECTURE",
+      "claim": "The Umayyad building carried the first marble, gold and mosaic wall decoration and a gilded ceiling, with twenty doors and porticoes. The plan became trapezoidal, with a long side of about 101.76 m.",
+      "sources": [
+        {
+          "work": "Arabic Wikipedia and Al Jazeera Encyclopedia",
+          "ref": "the decoration",
+          "quote": "marble, gold and mosaic"
+        },
+        {
+          "work": "Ariffin, via English Wikipedia",
+          "ref": "the plan",
+          "quote": "101.76 m"
+        }
+      ],
+      "grade": "REPORTED",
+      "variants": [],
+      "render_as": "solid",
+      "notes": "The trapezoid is a real, modelable change of plan and should read against the earlier rectangles."
+    },
+    {
+      "id": "MAS-018",
+      "section": "umayyad",
+      "tag": "ARCHITECTURE",
+      "claim": "The Umayyad area is given as either 6,440 square metres or 8,672 square metres, a difference of about 35 percent.",
+      "sources": [
+        {
+          "work": "Arabic Wikipedia (table) and Al Jazeera Encyclopedia",
+          "ref": "the area",
+          "quote": "6,440 square metres"
+        },
+        {
+          "work": "Ariffin, via English Wikipedia",
+          "ref": "the area",
+          "quote": "8,672 square metres"
+        }
+      ],
+      "grade": "DISPUTED",
+      "variants": [
+        {
+          "note": "The larger figure implies a 58 percent increase on the 5,094 m2 Uthmanid figure; the smaller implies far less. The discrepancy is unresolved in the sources reached.",
+          "sources": [
+            "Arabic Wikipedia",
+            "Ariffin"
+          ]
+        }
+      ],
+      "render_as": "range",
+      "notes": "Do not average. Render the transformation, not the number."
+    },
+    {
+      "id": "MAS-019",
+      "section": "mamluk",
+      "tag": "HISTORY",
+      "claim": "A fire on the night of Friday 1 Ramadan 654 AH (22 September 1256) began with a forgotten lamp in the storeroom. It destroyed the roof, the original minbar, the doors, the cupboards and the chamber curtains, and part of the chamber roof fell.",
+      "sources": [
+        {
+          "work": "Arabic Wikipedia, citing al-Samhudi, Wafa' al-Wafa' vol. 2",
+          "ref": "the fire",
+          "quote": "a forgotten lamp in the storeroom"
+        },
+        {
+          "work": "Madain Project",
+          "ref": "the fire",
+          "quote": "1 Ramadan 654 AH"
+        },
+        {
+          "work": "English Wikipedia, Prophet's Mosque",
+          "ref": "the fire",
+          "quote": "the original minbar was destroyed"
+        }
+      ],
+      "grade": "CERTAIN",
+      "variants": [],
+      "render_as": "solid",
+      "notes": "The original minbar is lost here. Any later minbar is a replacement, never the Prophet's (PBUH) own."
+    },
+    {
+      "id": "MAS-020",
+      "section": "mamluk",
+      "tag": "ARCHITECTURE",
+      "claim": "The first dome over the burial chamber was built in 678 AH (1279) under the Mamluk sultan al-Mansur Qalawun. It was of wood, square below and octagonal above, carried on the columns around the chamber, with lead sheets over the wood, and it was unpainted.",
+      "sources": [
+        {
+          "work": "Arabic Wikipedia, 'al-Qubba al-Khadra', citing Ali Hafiz, Fusul, pp. 127-129",
+          "ref": "the first dome",
+          "quote": "678 AH, wood, square below and octagonal above"
+        },
+        {
+          "work": "English Wikipedia, Green Dome (citing ArchNet and Meinecke)",
+          "ref": "the first dome",
+          "quote": "the first dome over the chamber"
+        },
+        {
+          "work": "Madain Project",
+          "ref": "the first dome",
+          "quote": "1279, Qalawun"
+        }
+      ],
+      "grade": "CERTAIN",
+      "variants": [
+        {
+          "note": "Renewed in 765 AH under al-Ashraf Sha'ban and repaired in 881 AH under Qaitbay. Some sources name 'al-Nasir Muhammad b. Qalawun', which is an anachronistic confusion.",
+          "sources": [
+            "Arabic Wikipedia"
+          ]
+        }
+      ],
+      "render_as": "solid",
+      "notes": "No dome over the chamber may appear before 678 AH. For the first 677 years of the building's life there is none."
+    },
+    {
+      "id": "MAS-021",
+      "section": "mamluk",
+      "tag": "HISTORY",
+      "claim": "A second fire on the night of 13 Ramadan 886 AH (November 1481) was started by lightning striking the main south-eastern minaret. The chief muezzin died and the roof, doors, book cupboards and Qur'ans were burnt.",
+      "sources": [
+        {
+          "work": "Arabic Wikipedia, citing al-Samhudi",
+          "ref": "the fire",
+          "quote": "lightning struck the main minaret"
+        },
+        {
+          "work": "Arabic Wikipedia, 'al-Qubba al-Khadra'",
+          "ref": "the fire",
+          "quote": "886 AH"
+        },
+        {
+          "work": "Madain Project",
+          "ref": "the fire",
+          "quote": "13 Ramadan 886 AH"
+        }
+      ],
+      "grade": "CERTAIN",
+      "variants": [
+        {
+          "note": "The day is given variously as 1, 2, 12 or 13 Ramadan 886.",
+          "sources": [
+            "Arabic Wikipedia"
+          ]
+        }
+      ],
+      "render_as": "solid",
+      "notes": "The month is solid; the day is a range."
+    },
+    {
+      "id": "MAS-022",
+      "section": "mamluk",
+      "tag": "HISTORY",
+      "claim": "Sultan Qaitbay rebuilt the mosque after the fire, 887-888 AH (1482-1483), the dome top reaching 892 AH. The eastern side was widened about 1.2 m, a single roof was laid at 11 m, the chamber dome was rebuilt in brick and lead, the chamber and qibla wall were re-faced in marble, and a marble minbar and muezzin platform were installed.",
+      "sources": [
+        {
+          "work": "Arabic Wikipedia, citing al-Samhudi",
+          "ref": "the rebuild",
+          "quote": "887-888 AH"
+        },
+        {
+          "work": "English Wikipedia, Prophet's Mosque",
+          "ref": "the rebuild",
+          "quote": "the dome rebuilt, the chamber re-marbled"
+        },
+        {
+          "work": "Meinecke (1993), via English Wikipedia, Green Dome",
+          "ref": "the dome",
+          "quote": "rebuilt in brick"
+        }
+      ],
+      "grade": "REPORTED",
+      "variants": [],
+      "render_as": "solid",
+      "notes": "Qaitbay's dome is the first masonry dome over the chamber. The wooden 1279 dome is replaced, not repaired."
+    },
+    {
+      "id": "MAS-023",
+      "section": "mamluk",
+      "tag": "ARCHITECTURE",
+      "claim": "The date of the first masonry dome over the chamber is contested: one source places a stone dome in 1476, before the 1481 fire, while the fire-and-rebuild accounts place the brick dome after 1481.",
+      "sources": [
+        {
+          "work": "Petersen, via English Wikipedia, Green Dome",
+          "ref": "the stone dome",
+          "quote": "a stone dome in 1476"
+        },
+        {
+          "work": "Meinecke (1993) and al-Samhudi-based accounts",
+          "ref": "the brick dome",
+          "quote": "rebuilt in brick after the 1481 fire"
+        }
+      ],
+      "grade": "DISPUTED",
+      "variants": [
+        {
+          "note": "A stone dome standing in 1476 is difficult to reconcile with the 1481 fire destroying part of the chamber roof. The fire logic favours the post-1481 brick dome, but the 1476 report is recorded rather than discarded.",
+          "sources": [
+            "Petersen",
+            "Meinecke"
+          ]
+        }
+      ],
+      "render_as": "solid",
+      "notes": "The model shows one masonry dome from this era, not two. The dispute affects the date, not the silhouette."
+    },
+    {
+      "id": "MAS-024",
+      "section": "ottoman",
+      "tag": "ARCHITECTURE",
+      "claim": "The dome structure standing today over the burial chamber was built in 1230-1233 AH (1815-1818) under Sultan Mahmud II, after the upper dome cracked. The top was demolished and rebuilt.",
+      "sources": [
+        {
+          "work": "Arabic Wikipedia, 'al-Qubba al-Khadra', citing Ali Hafiz",
+          "ref": "the rebuild",
+          "quote": "1817-1818"
+        },
+        {
+          "work": "Petersen, via English Wikipedia, Green Dome",
+          "ref": "the rebuild",
+          "quote": "Mahmud II"
+        },
+        {
+          "work": "Madain Project",
+          "ref": "the rebuild",
+          "quote": "1818"
+        }
+      ],
+      "grade": "CERTAIN",
+      "variants": [
+        {
+          "note": "Al Jazeera places a dome renewal in 1228 AH (1813). Recorded as a variant; the 1817-18 date is carried by the majority.",
+          "sources": [
+            "Al Jazeera Encyclopedia"
+          ]
+        }
+      ],
+      "render_as": "solid",
+      "notes": "The dome's present silhouette is a nineteenth-century structure, not a Mamluk one."
+    },
+    {
+      "id": "MAS-025",
+      "section": "ottoman",
+      "tag": "ARCHITECTURE",
+      "claim": "The dome was painted green in 1252-1253 AH (1837-1838) under Mahmud II. Before that it had been blue, then white.",
+      "sources": [
+        {
+          "work": "Ariffin, via English Wikipedia, Green Dome",
+          "ref": "the paint",
+          "quote": "painted green in 1837"
+        },
+        {
+          "work": "Arabic Wikipedia, 'al-Qubba al-Khadra'",
+          "ref": "the paint",
+          "quote": "1253 AH, the first to paint it green"
+        },
+        {
+          "work": "Madain Project",
+          "ref": "the paint",
+          "quote": "1837"
+        }
+      ],
+      "grade": "CERTAIN",
+      "variants": [
+        {
+          "note": "Al Jazeera gives 1228 AH (1813) for the green, and another Arabic source 1228/1817. The majority places it 1837-38. The colour is a nineteenth-century choice under any date.",
+          "sources": [
+            "Al Jazeera Encyclopedia"
+          ]
+        }
+      ],
+      "render_as": "solid",
+      "notes": "The single most recognisable feature of the mosque is a nineteenth-century paint job. The model must not show a green dome before this date — including in the Ottoman era's own earlier phases."
+    },
+    {
+      "id": "MAS-026",
+      "section": "ottoman",
+      "tag": "HISTORY",
+      "claim": "NEGATIVE FINDING: no destructive fire of the mosque in the Ottoman period could be verified. Only two major fires are attested, in 654 AH (1256) and 886 AH (1481), both pre-Ottoman. The nineteenth-century rebuild is attributed to structural decay and an 1846 petition, not to fire.",
+      "sources": [
+        {
+          "work": "Arabic Wikipedia and Madain Project (the two attested fires)",
+          "ref": "the fires",
+          "quote": "654 AH and 886 AH only"
+        },
+        {
+          "work": "Turkpress, on the Majidi expansion",
+          "ref": "the cause",
+          "quote": "a petition by Shaykh al-Haram Dawud Pasha, 1846"
+        },
+        {
+          "work": "Saudipedia (official)",
+          "ref": "a later fire",
+          "quote": "the 1977 fire in the area south-west of the mosque, not in the mosque"
+        }
+      ],
+      "grade": "CERTAIN",
+      "variants": [
+        {
+          "note": "If an Ottoman fire is real it is most likely a conflation with the 886 AH fire or with the 1805-1813 Wahhabi despoliation, in which the tombs were stripped but the dome was spared.",
+          "sources": [
+            "English Wikipedia",
+            "Green Dome"
+          ]
+        }
+      ],
+      "render_as": "hidden",
+      "notes": "Recorded so that no later pass invents an Ottoman fire to explain the rebuild. The model must not stage one."
+    },
+    {
+      "id": "MAS-027",
+      "section": "ottoman",
+      "tag": "HISTORY",
+      "claim": "The largest Ottoman rebuild ran 1265-1277 AH (1849-1860) under Abd al-Majid I. The northern sections were demolished and rebuilt while the southern qibli hall was retained — the fabric that survives today as the Ottoman prayer hall. It carried 170 lead-covered domes, walls about 11 m high and five minarets of 47.5 to 60 m.",
+      "sources": [
+        {
+          "work": "Arabic Wikipedia, citing Ali Hafiz",
+          "ref": "the rebuild",
+          "quote": "1265-1277 AH"
+        },
+        {
+          "work": "Al Jazeera Encyclopedia",
+          "ref": "the rebuild",
+          "quote": "the largest Ottoman expansion"
+        },
+        {
+          "work": "Madain Project",
+          "ref": "the rebuild",
+          "quote": "1848-1860"
+        }
+      ],
+      "grade": "REPORTED",
+      "variants": [],
+      "render_as": "solid",
+      "notes": "Five minarets here, four after the first Saudi expansion, ten after the second. The count is a property of the era, not of the building."
+    },
+    {
+      "id": "MAS-028",
+      "section": "ottoman",
+      "tag": "ARCHITECTURE",
+      "claim": "The Prophet (PBUH) first addressed the people from a palm trunk. A three-step minbar of tamarisk was later made for him, but the year is not established: 7 and 8 AH are both given.",
+      "sources": [
+        {
+          "work": "English Wikipedia, citing al-Saffarini, Sharh Thulathiyyat Musnad Ahmad",
+          "ref": "the minbar",
+          "quote": "a three-step minbar, dated 629 CE"
+        },
+        {
+          "work": "Madain Project",
+          "ref": "the minbar",
+          "quote": "the palm trunk, then the minbar"
+        },
+        {
+          "work": "Al Jazeera Encyclopedia",
+          "ref": "the minbar",
+          "quote": "the minbar was made later"
+        }
+      ],
+      "grade": "UNKNOWN",
+      "variants": [
+        {
+          "note": "7 AH and 8 AH are both reported; 629 CE is the commonest single date. No agreed Hijri year was established.",
+          "sources": [
+            "English Wikipedia",
+            "Madain Project"
+          ]
+        }
+      ],
+      "render_as": "hidden",
+      "notes": "Because the year is unknown, no minbar may be rendered in any era before 88 AH except the plain palm trunk. The register records the trunk as attested and the minbar's introduction as unknown."
+    },
+    {
+      "id": "MAS-029",
+      "section": "saudi",
+      "tag": "HISTORY",
+      "claim": "The first Saudi expansion was announced in 1949, founded on 13 Rabi' al-Awwal 1372 (1952) and opened in October 1955. New eastern and western wings were built, the mosque reaching about 16,326 square metres. Of five minarets, three were demolished and two built, leaving four at about 72 m. The old buildings around the mosque were removed.",
+      "sources": [
+        {
+          "work": "Saudipedia (official), first Saudi expansion",
+          "ref": "the expansion",
+          "quote": "opened 5 Rabi' al-Awwal 1375"
+        },
+        {
+          "work": "Arabic Wikipedia (table)",
+          "ref": "the area and minarets",
+          "quote": "16,326 square metres; four minarets"
+        },
+        {
+          "work": "Arab News (2012) and the Saudi Press Agency",
+          "ref": "the works",
+          "quote": "the surrounding old buildings were removed"
+        }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        {
+          "note": "The minaret account is ambiguous between 'two added' and 'four in total'. Arab News says four minarets were added; Saudipedia says the two new minarets doubled the number to four. The total of four is consistent across the sources; the 'added' figure is not.",
+          "sources": [
+            "Arab News",
+            "Saudipedia"
+          ]
+        }
+      ],
+      "render_as": "solid",
+      "notes": "This is the era where the old city around the mosque disappears, not the era where the chambers disappear."
+    },
+    {
+      "id": "MAS-030",
+      "section": "saudi",
+      "tag": "ARCHITECTURE",
+      "claim": "CORRECTION: no standing chambers of the Prophet's household were demolished in the 1952-1955 works. The chambers had already ceased to exist as separate buildings in the Umayyad campaign of 88-91 AH (MAS-014), when they were absorbed into the mosque and the burial chamber was walled. What the mid-twentieth-century works removed was the old housing and quarters around the mosque.",
+      "sources": [
+        {
+          "work": "Arabic Wikipedia, citing al-Samhudi (the 88-91 absorption)",
+          "ref": "the absorption",
+          "quote": "al-Walid bought the chambers and incorporated them"
+        },
+        {
+          "work": "Saudipedia (official), first Saudi expansion",
+          "ref": "what was removed",
+          "quote": "the old and dilapidated buildings in the vicinity were removed"
+        },
+        {
+          "work": "Madain Project, History of Masjid Nabawi",
+          "ref": "the absorption",
+          "quote": "absorbed in the Umayyad expansion"
+        }
+      ],
+      "grade": "CERTAIN",
+      "variants": [
+        {
+          "note": "A widely repeated account places the demolition of the chambers, and sometimes of a house attributed to Fatimah (RA), in the 1950s. No source reached in this pass supports it, and the 88-91 AH evidence contradicts it. The related 'Bayt Fatima demolished in the 1950s' story is separately recorded as unverified at MAS-043.",
+          "sources": [
+            "widely repeated secondary accounts",
+            "heritage-demolition literature"
+          ]
+        }
+      ],
+      "render_as": "solid",
+      "notes": "This entry exists so that the model corrects the popular account rather than repeating it. It is the single most important correction in this ledger."
+    },
+    {
+      "id": "MAS-031",
+      "section": "saudi",
+      "tag": "ARCHITECTURE",
+      "claim": "The first modern piazza was made in 1393 AH (1973-1974) under King Faysal: the area west of the mosque was cleared, paved and shaded with canopies, about 35,000 square metres.",
+      "sources": [
+        {
+          "work": "Arabic Wikipedia",
+          "ref": "the piazza",
+          "quote": "the area west of the mosque, cleared and paved"
+        },
+        {
+          "work": "Saudipedia (official)",
+          "ref": "the piazza",
+          "quote": "about 35,000 square metres"
+        },
+        {
+          "work": "English Wikipedia",
+          "ref": "the area",
+          "quote": "40,440 square metres in 1974"
+        }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        {
+          "note": "The area is given as about 35,000 square metres, with a second phase of 5,550, and separately as 40,440 in 1974. Recorded as a range.",
+          "sources": [
+            "Saudipedia",
+            "English Wikipedia"
+          ]
+        }
+      ],
+      "render_as": "range",
+      "notes": "Piazzas are out of frame in the model (design Decision 11). This entry exists so the era's ground treatment is not invented later."
+    },
+    {
+      "id": "MAS-032",
+      "section": "saudi",
+      "tag": "HISTORY",
+      "claim": "The second Saudi expansion ran 1406-1414 AH (1985-1994) under King Fahd: about 82,000 square metres added east, west and north, 2,028 marble columns, 27 retractable domes of about 18 m diameter on iron tracks, and six new minarets bringing the total to ten at about 104 m.",
+      "sources": [
+        {
+          "work": "Saudipedia (official), second Saudi expansion",
+          "ref": "the expansion",
+          "quote": "completed 1993"
+        },
+        {
+          "work": "Arabic Wikipedia",
+          "ref": "the expansion",
+          "quote": "1406-1414 AH"
+        },
+        {
+          "work": "Arab News (2012)",
+          "ref": "the works",
+          "quote": "27 sliding domes"
+        }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        {
+          "note": "Courtyard areas are given as 135,000 square metres by Saudipedia and 235,000 by Arab News and the Saudi Press Agency.",
+          "sources": [
+            "Saudipedia",
+            "Arab News"
+          ]
+        }
+      ],
+      "render_as": "solid",
+      "notes": "The retractable domes are second-Saudi, not Ottoman. English Wikipedia's attribution of 27 sliding domes to the Ottoman hall is a conflation and is not followed."
+    },
+    {
+      "id": "MAS-033",
+      "section": "saudi",
+      "tag": "HISTORY",
+      "claim": "The third Saudi expansion began with the foundation stone on 24 September 2012 under King Abdullah and continues under King Salman. It is planned at about 1,020,500 square metres including courtyards and associated buildings.",
+      "sources": [
+        {
+          "work": "Saudipedia (official), third Saudi expansion",
+          "ref": "the expansion",
+          "quote": "foundation stone 24 September 2012"
+        },
+        {
+          "work": "Arab News (2012)",
+          "ref": "the plan",
+          "quote": "1,020,500 square metres"
+        },
+        {
+          "work": "English Wikipedia",
+          "ref": "the status",
+          "quote": "ongoing"
+        }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        {
+          "note": "No completion could be confirmed. Capacity figures circulate between 1.6 and 2 million and are not asserted.",
+          "sources": [
+            "Saudipedia",
+            "Arab News"
+          ]
+        }
+      ],
+      "render_as": "approx",
+      "notes": "The model shows the mosque's own fabric only. The expansion's planned extent is recorded but not staged."
+    },
+    {
+      "id": "MAS-034",
+      "section": "chamber",
+      "tag": "HISTORY",
+      "claim": "Three are buried within the chamber. The Prophet (PBUH) died in 11 AH (632) and was buried in the chamber of A'ishah (RA). Abu Bakr al-Siddiq (RA) died in 13 AH (634). Umar b. al-Khattab (RA) died in 23 AH (644); one source gives 24 AH.",
+      "sources": [
+        {
+          "work": "English Wikipedia, Green Dome (citing ArchNet and standard accounts)",
+          "ref": "the burials",
+          "quote": "the Prophet, Abu Bakr and Umar"
+        },
+        {
+          "work": "Al Jazeera Encyclopedia",
+          "ref": "the burials",
+          "quote": "11, 13 and 24 AH"
+        },
+        {
+          "work": "Arabic Wikipedia",
+          "ref": "the burials",
+          "quote": "the three graves"
+        }
+      ],
+      "grade": "CERTAIN",
+      "variants": [
+        {
+          "note": "Umar's death is given as 23 AH by most and 24 AH by Al Jazeera. The model renders the entries in order and does not assert a day.",
+          "sources": [
+            "Al Jazeera Encyclopedia"
+          ]
+        }
+      ],
+      "render_as": "solid",
+      "notes": "The order and the years are solid. The model marks the presence; it does not show the graves."
+    },
+    {
+      "id": "MAS-035",
+      "section": "chamber",
+      "tag": "ARCHITECTURE",
+      "claim": "The chamber was enclosed by a pentagonal wall built under Umar b. Abd al-Aziz, deliberately made non-rectangular so as not to resemble the Ka'bah. It has been sealed since Qaitbay's reconstruction; only its outer southern wall, hung with green cloth, is visible.",
+      "sources": [
+        {
+          "work": "English Wikipedia, Green Dome",
+          "ref": "the enclosure",
+          "quote": "a pentagonal wall, deliberately not rectangular"
+        },
+        {
+          "work": "Arabic Wikipedia, citing al-Samhudi",
+          "ref": "the enclosure",
+          "quote": "the wall of the chamber"
+        }
+      ],
+      "grade": "REPORTED",
+      "variants": [],
+      "render_as": "solid",
+      "notes": "The pentagon is a meaningful shape in the model, not a detail: it is the builders' deliberate statement of what this space is not."
+    },
+    {
+      "id": "MAS-036",
+      "section": "chamber",
+      "tag": "ARCHITECTURE",
+      "claim": "UNKNOWN: no verified visual record of the interior of the burial chamber exists, and none has been accessible since the chamber was sealed. Any interior geometry would be invention.",
+      "sources": [
+        {
+          "work": "The verification pass of 2026-10-30 (this ledger's spine_source)",
+          "ref": "the interior",
+          "quote": "no verified visual record of the interior exists"
+        }
+      ],
+      "grade": "UNKNOWN",
+      "variants": [
+        {
+          "note": "Early textual descriptions exist in the historical literature but are not a visual record and were not read directly in this pass. They are not treated as a basis for reconstruction.",
+          "sources": [
+            "later sirah and topographic literature"
+          ]
+        }
+      ],
+      "render_as": "hidden",
+      "notes": "This entry's absence of content is the design rule: the chamber is a closed volume with no modelled interior (spec requirement 'Burial chamber is a closed volume'). The camera approaches, holds and withdraws."
+    },
+    {
+      "id": "MAS-037",
+      "section": "rawdah",
+      "tag": "HISTORY",
+      "claim": "The Rawdah is defined by the hadith that between the Prophet's (PBUH) house and his minbar is a garden of the gardens of Paradise.",
+      "sources": [
+        {
+          "work": "Sahih al-Bukhari 6588",
+          "ref": "the Rawdah",
+          "quote": "between my house and my minbar is a garden"
+        },
+        {
+          "work": "Sahih Muslim 1394",
+          "ref": "the Rawdah",
+          "quote": "between my house and my minbar"
+        },
+        {
+          "work": "Muwatta Malik 14.5.11",
+          "ref": "the Rawdah",
+          "quote": "between my house and my pulpit"
+        }
+      ],
+      "grade": "CERTAIN",
+      "variants": [],
+      "render_as": "solid",
+      "notes": "Three canonical collections carry it. This is the strongest anchor in the ledger."
+    },
+    {
+      "id": "MAS-038",
+      "section": "rawdah",
+      "tag": "ARCHITECTURE",
+      "claim": "The Rawdah has no canonical measurement: the hadith gives none. Its present demarcation, roughly 22 by 15 m from the chamber wall to the minbar, is customary and administrative, kept by the mosque administration and marked by a carpet, not a wall.",
+      "sources": [
+        {
+          "work": "Madain Project, Rawdah",
+          "ref": "the extent",
+          "quote": "about 22 by 15 m, a conventional figure"
+        },
+        {
+          "work": "English Wikipedia, Prophet's Mosque",
+          "ref": "the demarcation",
+          "quote": "green carpet, access by permit"
+        },
+        {
+          "work": "Sahih al-Bukhari 6588 (the definition)",
+          "ref": "no measurement",
+          "quote": "the hadith gives no dimension"
+        }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        {
+          "note": "One source gives a 26.5 m east-west rectangle with part lying inside the chamber, leaving about 22 m accessible. These are conventional figures, not a survey.",
+          "sources": [
+            "Madain Project"
+          ]
+        }
+      ],
+      "render_as": "approx",
+      "notes": "The model may present the Rawdah as a walkable marked floor, but must not present its extent as canonical. This is why the spec requires the extent to come from a graded entry rather than an assumption."
+    },
+    {
+      "id": "MAS-039",
+      "section": "features",
+      "tag": "ARCHITECTURE",
+      "claim": "UNKNOWN: the construction date of the suffah, the raised covered platform for the people of the suffah, was not established. It stood at the rear, north, side after the qiblah change.",
+      "sources": [
+        {
+          "work": "Madain Project and Arabic Wikipedia (context)",
+          "ref": "the suffah",
+          "quote": "at the rear, north side"
+        }
+      ],
+      "grade": "UNKNOWN",
+      "variants": [],
+      "render_as": "hidden",
+      "notes": "Render the platform without asserting the year in any era plate."
+    },
+    {
+      "id": "MAS-040",
+      "section": "features",
+      "tag": "ARCHITECTURE",
+      "claim": "UNKNOWN: crenellated parapets are attributed to the Umayyad rebuilding, but by a single source seen only as a search snippet. The attribution is not established.",
+      "sources": [
+        {
+          "work": "Saudi Press Agency history feature (unverified snippet)",
+          "ref": "the parapets",
+          "quote": "shurafat on the roof, al-Walid"
+        }
+      ],
+      "grade": "UNKNOWN",
+      "variants": [],
+      "render_as": "hidden",
+      "notes": "A single snippet cannot carry a building feature. If a later pass verifies it, add the source and re-grade."
+    },
+    {
+      "id": "MAS-041",
+      "section": "features",
+      "tag": "ARCHITECTURE",
+      "claim": "The mihrab's position moved with the expansions: Umar moved it to the end of his southern extension, and Uthman moved it to the position of the Uthmani mihrab, where the imam prays today. The present Nabawi mihrab is a nineteenth-century marble construction.",
+      "sources": [
+        {
+          "work": "Saudipedia (official), mihrab article",
+          "ref": "the positions",
+          "quote": "Umar moved it, Uthman to the Uthmani position"
+        },
+        {
+          "work": "English Wikipedia, Prophet's Mosque",
+          "ref": "the present mihrab",
+          "quote": "a nineteenth-century marble construction"
+        }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        {
+          "note": "The Madain Project asserts that imams led from the Uthmani mihrab until December 2017. This could not be verified and is not carried.",
+          "sources": [
+            "Madain Project"
+          ]
+        }
+      ],
+      "render_as": "solid",
+      "notes": "A moving mihrab is a real, modelable consequence of each expansion: the niche tracks the new qibla wall."
+    },
+    {
+      "id": "MAS-042",
+      "section": "unknowns",
+      "tag": "HISTORY",
+      "claim": "UNKNOWN: a reported tradition holds that a fourth place in the chamber is reserved for Isa (AS). Its chain was not graded in this pass.",
+      "sources": [
+        {
+          "work": "English Wikipedia, Green Dome, and Al Jazeera Encyclopedia",
+          "ref": "the fourth place",
+          "quote": "a place reserved for Isa"
+        }
+      ],
+      "grade": "UNKNOWN",
+      "variants": [],
+      "render_as": "hidden",
+      "notes": "Not rendered. Recorded so a later pass neither invents nor silently denies it."
+    },
+    {
+      "id": "MAS-043",
+      "section": "unknowns",
+      "tag": "HISTORY",
+      "claim": "UNKNOWN: the claim that a house attributed to Fatimah (RA) was demolished in the mid-twentieth century could not be verified, and no source reached places it there.",
+      "sources": [
+        {
+          "work": "The verification pass of 2026-10-30",
+          "ref": "the claim",
+          "quote": "no evidence found"
+        },
+        {
+          "work": "Essam Ayyad, 'The House of the Prophet or the Mosque of the Prophet?', Journal of Islamic Studies 24:3 (2013) — NOT READ, identified as the source most likely to settle it",
+          "ref": "the question",
+          "quote": "identified but not reached"
+        }
+      ],
+      "grade": "UNKNOWN",
+      "variants": [],
+      "render_as": "hidden",
+      "notes": "The model does not stage this claim. Task group 1 should read Ayyad before any later pass adds it."
+    },
+    {
+      "id": "MAS-044",
+      "section": "abbasid",
+      "tag": "HISTORY",
+      "claim": "The Abbasid caliph al-Mahdi expanded the mosque northward in 161-165 AH (779-782), adding about 30 m and roughly 2,450 square metres, reaching 8,890 square metres. He replaced al-Walid's two northern minarets at the new northern corners and the mosque had 24 doors. He considered shortening the minbar and abandoned the idea.",
+      "sources": [
+        {
+          "work": "Arabic Wikipedia, citing al-Samhudi",
+          "ref": "the expansion",
+          "quote": "161-165 AH, the northern expansion"
+        },
+        {
+          "work": "English Wikipedia, Prophet's Mosque (citing Bloom)",
+          "ref": "the minarets",
+          "quote": "the two northern minarets replaced at the new corners"
+        },
+        {
+          "work": "Al Jazeera Encyclopedia",
+          "ref": "the area",
+          "quote": "8,890 square metres"
+        }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        {
+          "note": "The expansion is well attested but the ledger's era spine gives it no era of its own: the model cuts from the Umayyad state (era 6) to the Mamluk state (era 7). The Abbasid fabric is therefore present from era 7 onward and is never shown as its own beat. This is a known gap, recorded here rather than hidden.",
+          "sources": [
+            "design.md Decision 3"
+          ]
+        }
+      ],
+      "render_as": "solid",
+      "notes": "OPEN QUESTION FOR THE OWNER at the 1.9 gate: whether to give the Abbasid expansion its own era (an eleventh), or to relabel era 6 as the Umayyad-and-Abbasid mosque spanning 88-165 AH. Doing neither leaves the largest untouched gap in the timeline."
+    }
+  ]
+}
