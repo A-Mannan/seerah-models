@@ -17,6 +17,7 @@
   var plateTimer = null;
 
   var FIELDS = {
+    hijrah: { year: '1 AH', name: 'Hijrah', place: 'the migration' },
     badr: { year: '2 AH', name: 'Badr', place: 'the wells' },
     uhud: { year: '3 AH', name: 'Uhud', place: 'the archers’ hill' },
     khandaq: { year: '5 AH', name: 'Khandaq', place: 'the trench' },
@@ -205,7 +206,7 @@
     var title = document.createElement('h2');
     title.className = 'hmap-title';
     title.id = 'hmapTitle';
-    title.textContent = 'the seven fields · a survey';
+    title.textContent = 'the eight fields · a survey';
     var note = document.createElement('p');
     note.className = 'hmap-note';
     note.textContent = 'bearings true to the country · distances compressed · Muʿtah continues on the Levant sheet';

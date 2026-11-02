@@ -23,6 +23,12 @@
   /* the seven live fields: the only shared content in the shell */
   var ATLAS = [
     {
+      key: 'hijrah', href: '../hijrah/index.html', ar: 'الهجرة',
+      year: { en: '1 AH', ur: '۱ ہجری' },
+      name: { en: 'Hijrah', ur: 'ہجرت' },
+      place: { en: 'the migration', ur: 'ہجرت' }
+    },
+    {
       key: 'badr', href: '../badr/index.html', ar: 'بدر',
       year: { en: '2 AH', ur: '۲ ہجری' },
       name: { en: 'Badr', ur: 'بدر' },
@@ -73,19 +79,21 @@
       sound: 'sound', lang: 'اردو', battles: 'battles',
       restart: 'restart', speed: 'playback speed',
       close: 'close', here: 'here',
-      homeAria: 'The Seerah Atlas — all seven battles',
+      homeAria: 'The Seerah Atlas — all eight fields',
       fieldKey: 'field key', tools: 'experience tools',
       timeline: 'battle timeline: drag to scrub',
       hint: 'drag to look · pinch or scroll to zoom · twist to turn',
       atlasKicker: 'the seerah atlas',
-      atlasTitle: 'the seven fields',
-      atlasNote: '2–8 AH · seven battlefields, seven models',
+      atlasTitle: 'the eight fields',
+      atlasNote: '1–8 AH · eight fields, eight models',
       map: 'map',
+      map3d: '3D survey',
       mapKicker: 'the seerah atlas',
-      mapTitle: 'the seven fields · a survey',
+      mapTitle: 'the eight fields · a survey',
       mapNote: 'bearings true to the country · distances compressed · Muʿtah continues on the Levant sheet',
       mapWhole: 'the whole road',
       mapHere: 'your field',
+      mapRoute: 'the route',
       mapFoot: 'the Hijrah follows the sea-shore road the guide took (HIJ-015) · every ledger on this map awaits owner review',
       ethic: 'Faceless figures throughout; the Prophet <span class="hon" lang="ar">ﷺ</span> is never depicted.',
       keys: '<b>space</b> play · <b>← →</b> scrub · <b>b</b> battles · <b>m</b> map · <b>esc</b> close',
@@ -100,19 +108,21 @@
       sound: 'آواز', lang: 'EN', battles: 'معرکے',
       restart: 'دوبارہ شروع', speed: 'رفتار',
       close: 'بند کریں', here: 'یہاں',
-      homeAria: 'اطلسِ سیرت — سات معرکے',
+      homeAria: 'اطلسِ سیرت — آٹھ میدان',
       fieldKey: 'میدان کی علامات', tools: 'تجربے کے اختیارات',
       timeline: 'میدان کی ٹائم لائن: گھسیٹ کر آگے پیچھے کریں',
       hint: 'دیکھنے کے لیے گھمائیں · زوم کے لیے دو انگلیاں · مڑنے کے لیے انگلیاں گھمائیں',
       atlasKicker: 'اطلسِ سیرت',
-      atlasTitle: 'سات میدان',
-      atlasNote: '۲–۸ ہجری · سات میدان، سات نمونے',
+      atlasTitle: 'آٹھ میدان',
+      atlasNote: '۱–۸ ہجری · آٹھ میدان، آٹھ نمونے',
       map: 'نقشہ',
+      map3d: '3D نقشہ',
       mapKicker: 'اطلسِ سیرت',
-      mapTitle: 'سات میدان — نقشہ',
+      mapTitle: 'آٹھ میدان — نقشہ',
       mapNote: 'سمتیں ملک کے مطابق · فاصلے مختصر کیے گئے ہیں · مؤتہ شام کے شیٹ پر جاری ہے',
       mapWhole: 'پورا نقشہ',
       mapHere: 'آپ کا میدان',
+      mapRoute: 'راہ',
       mapFoot: 'ہجرت اُسی ساحل کے راستے پر ہے جو رہنما نے اختیار کیا (HIJ-015) · رجسٹر جائزۂِ مالک کے منتظر ہیں',
       ethic: 'تمام شکلیں بے چہرہ ہیں؛ نبی <span class="hon" lang="ar">ﷺ</span> کو کبھی نہیں دکھایا گیا۔',
       keys: '<b>اسپیس</b> چلائیں · <b>← →</b> آگے پیچھے · <b>b</b> معرکے · <b>m</b> نقشہ · <b>esc</b> بند',
@@ -319,6 +329,14 @@
       mapHeading.appendChild(mapNote);
       mapHeading.appendChild(mapHere);
       var mapActions = el('div', 'hmap-head-actions');
+      /* the Hijrah is the one field with a second map: the sheet is the drawing,
+         the survey is the model. The door between them sits in this head. */
+      var map3d = null;
+      if ((page.key || 'badr') === 'hijrah' && window.BATTLE && BATTLE.setMap) {
+        map3d = el('button', 'hmap-mode hmap-3d');
+        map3d.type = 'button';
+        mapActions.appendChild(map3d);
+      }
       var mapModeBtn = el('button', 'hmap-mode');
       mapModeBtn.type = 'button';
       mapModeBtn.setAttribute('aria-pressed', 'false');
@@ -369,7 +387,7 @@
           mapTitleEl.textContent = t.mapTitle;
           mapNote.textContent = t.mapNote;
           mapHere.style.display = 'none';
-          mapModeBtn.textContent = t.mapHere;
+          mapModeBtn.textContent = (page.key === 'hijrah') ? t.mapRoute : t.mapHere;
           mapModeBtn.setAttribute('aria-pressed', 'true');
         }
         mapFootP.textContent = t.mapFoot;
@@ -387,7 +405,9 @@
         if (battlesBtn) battlesBtn.setAttribute('aria-expanded', 'false');
         closeAtlas();
         if (mapBtn) mapBtn.setAttribute('aria-expanded', 'true');
-        setMapMode('focus', !mapDialog.open);
+        /* the Hijrah is a road, not a point: on a desk its sheet opens on the
+           whole road; on a phone the portrait route crop fills the frame */
+        setMapMode((page.key === 'hijrah' && window.innerWidth > 700) ? 'survey' : 'focus', !mapDialog.open);
         if (typeof mapDialog.showModal === 'function') mapDialog.showModal();
         else mapDialog.setAttribute('open', '');
         mapSheet.focus({ preventScroll: true });
@@ -408,6 +428,18 @@
       mapModeBtn.addEventListener('click', function () {
         setMapMode(mapMode === 'focus' ? 'survey' : 'focus', false);
       });
+      if (map3d) {
+        map3d.addEventListener('click', function () {
+          closeMap();
+          if (window.BATTLE && BATTLE.setMap) BATTLE.setMap(true);
+          /* the dialog's close event returns focus to the map button; give it a
+             beat, then put focus on the survey that has just opened */
+          window.setTimeout(function () {
+            var vb = document.getElementById('viewBtn');
+            if (vb) vb.focus({ preventScroll: true });
+          }, 0);
+        });
+      }
       mapClose.addEventListener('click', closeMap);
       mapDialog.addEventListener('close', function () {
         if (mapBtn) {
@@ -492,6 +524,7 @@
         var mk = document.querySelector('.hmap-kicker-txt');
         if (mk) mk.textContent = t.mapKicker;
         if (mapClose) mapClose.setAttribute('aria-label', t.close);
+        if (map3d) map3d.textContent = t.map3d;
         mapApi.setLang(lang);
         if (paintMapHeadFn) paintMapHeadFn();
       }

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b100e">
+<meta name="color-scheme" content="dark">
+<title>Hijrah · The Seerah Atlas</title>
+<meta name="description" content="The Hijrah as an interactive 3D terrain model: the night departure from Makkah, the two she-camels in the lane, the cave of Jabal Thawr with its mouth left empty, the search below the ledge, the sea-shore road with ʿĀmir ibn Fuhayrah walking ahead, the noon halt at Umm Maʿbad's tent, Suraqah sinking in the sand, Qubāʾ and the first mosque, the entry into Madīnah and the welcome. Faceless figures; the Prophet ﷺ is never depicted.">
+<link rel="icon" href="../assets/landing/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/landing/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/landing/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/landing/fonts/fonts.css?v=20261102am">
+<link rel="stylesheet" href="../app/css/style.css?v=20261102am">
+<link rel="stylesheet" href="../app/css/hijaz-map.css?v=20261102am">
+<style>
+  /* the warm post grade is a daylight grade; under the stars it turns the blue
+     night to sepia, so the scene drops it while the night key is up */
+  body.is-night .grade-warm { opacity: 0; }
+
+  /* a field name over basalt or shadow needs the bone ink: the shared muted
+     ink disappears on Thawr's rock and on the mosque roof */
+  .hud-label.is-land-name { color: #efe6d2; background: rgba(14, 12, 10, 0.66); }
+  .hud-label.is-land { color: #efe6d2; background: rgba(14, 12, 10, 0.5); padding: 2px 6px; }
+
+  /* the survey: the model seen whole. A brass road over the relief, a pip at
+     every station, and the caravan token walking the line as the reel plays. */
+  .tool-view { gap: 7px; }
+  .tool-view .tool-icon { width: 15px; height: 15px; }
+  .tool-view[aria-pressed="true"] { color: var(--bone); background: rgba(200, 168, 75, 0.16); }
+  .view-short { display: none; }
+  @media (max-width: 700px) {
+    .brand em { display: none; }
+    .view-long { display: none; }
+    .view-short { display: inline; }
+  }
+  .map-stage { position: fixed; inset: 0; z-index: 6; pointer-events: none; }
+  .map-stage[hidden] { display: none; }
+  .map-plate {
+    position: absolute; left: var(--edge); top: calc(70px + env(safe-area-inset-top, 0px));
+    max-width: 344px; padding: 12px 15px 13px;
+    background: linear-gradient(180deg, rgba(249, 243, 229, 0.86), rgba(243, 235, 217, 0.74)); /* taste-skill-ignore: the survey plate is a paper scrim over the model */
+    border: 1px solid rgba(120, 94, 42, 0.20);
+    box-shadow: 0 3px 22px rgba(58, 42, 18, 0.13), inset 0 0 0 1px rgba(255, 252, 244, 0.55);
+    backdrop-filter: blur(7px);
+  }
+  .map-kicker {
+    margin: 0 0 4px; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: #7d5f22; text-shadow: 0 1px 0 rgba(248, 241, 225, 0.72);
+  }
+  .map-title {
+    margin: 0; font-family: var(--display); font-weight: 400; font-size: 32px; line-height: 1.1;
+    color: #241f16; letter-spacing: -0.01em;
+    text-shadow: 0 1px 0 rgba(250, 244, 230, 0.55);
+  }
+  .map-sub {
+    margin: 6px 0 0; font-size: 12px; color: #574b38;
+    text-shadow: 0 1px 0 rgba(250, 244, 230, 0.6);
+  }
+  .map-legend {
+    position: absolute; left: var(--edge); bottom: calc(132px + env(safe-area-inset-bottom, 0px));
+    display: grid; gap: 6px; font-size: 11.5px; color: #4f4432;
+    padding: 9px 12px 10px;
+    background: rgba(247, 240, 224, 0.72);
+    border: 1px solid rgba(120, 94, 42, 0.18);
+    backdrop-filter: blur(6px);
+  }
+  .map-legend p { margin: 0; display: flex; align-items: center; gap: 8px; }
+  .map-key-route { width: 18px; height: 2px; background: #8a6a28; box-shadow: 0 0 6px rgba(138, 106, 40, 0.55); }
+  .map-key-stop { width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid #8a6a28; background: rgba(247, 240, 224, 0.8); }
+  .map-key-token { width: 7px; height: 7px; transform: rotate(45deg); background: #8a6a28; }
+  .map-actions {
+    position: absolute; right: var(--edge); bottom: calc(132px + env(safe-area-inset-bottom, 0px));
+    pointer-events: auto;
+  }
+  .map-btn {
+    appearance: none; border: 1px solid rgba(120, 94, 42, 0.34); background: rgba(247, 240, 224, 0.82);
+    color: #2c261b; font: inherit; font-size: 12px; padding: 9px 14px; border-radius: 2px;
+    cursor: pointer; backdrop-filter: blur(6px);
+    box-shadow: 0 1px 12px rgba(50, 38, 18, 0.12);
+  }
+  .map-btn:hover { border-color: rgba(120, 94, 42, 0.65); background: #fbf5e6; }
+  .map-hint {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    bottom: calc(120px + env(safe-area-inset-bottom, 0px));
+    margin: 0; font-size: 11px; color: #4f4432; white-space: nowrap;
+    padding: 5px 11px; background: rgba(247, 240, 224, 0.66);
+    border: 1px solid rgba(120, 94, 42, 0.14); backdrop-filter: blur(5px);
+  }
+  .map-labels { position: absolute; inset: 0; }
+  .map-stop {
+    position: absolute; transform: translate(-50%, -50%);
+    appearance: none; border: 1px solid rgba(120, 94, 42, 0.24); border-radius: 2px;
+    background: rgba(247, 240, 224, 0.78); box-shadow: 0 1px 4px rgba(50, 38, 18, 0.14);
+    padding: 3px 8px 3px 7px; margin: 0;
+    color: #2c261b; font: inherit; font-size: 12px; font-weight: 500; letter-spacing: 0.005em;
+    cursor: pointer; pointer-events: auto; white-space: nowrap;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .map-stop::before {
+    content: ""; width: 6px; height: 6px; flex: none; border-radius: 50%;
+    border: 1.4px solid #8a6a28; background: #f7f0e0;
+    transition: background 0.15s, transform 0.15s;
+  }
+  .map-stop:hover, .map-stop:focus-visible {
+    color: #14110c; background: #fbf5e6; border-color: rgba(120, 94, 42, 0.55); outline: none;
+  }
+  .map-stop:hover::before, .map-stop:focus-visible::before { background: #8a6a28; transform: scale(1.2); }
+  .map-stop.is-now { color: #14110c; background: rgba(240, 218, 163, 0.94); border-color: rgba(138, 106, 40, 0.6); }
+  .map-stop.is-now::before { background: #8a6a28; box-shadow: 0 0 10px rgba(138, 106, 40, 0.75); }
+  .map-stop.is-now::after {
+    content: ""; position: absolute; left: 7px; top: 50%; width: 6px; height: 6px;
+    margin-top: -3px; border-radius: 50%; border: 1px solid rgba(138, 106, 40, 0.7);
+    animation: mapPulse 2.4s ease-out infinite;
+  }
+  @keyframes mapPulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(4.2); opacity: 0; }
+  }
+  body.is-map .hud-label, body.is-map .legend { display: none; }
+  body.is-map .map-plate, body.is-map .map-legend { animation: mapIn 0.6s ease both; }
+  @keyframes mapIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 700px) {
+    .map-title { font-size: 24px; }
+    .map-plate { top: calc(62px + env(safe-area-inset-top, 0px)); max-width: 250px; }
+    .map-sub { font-size: 11px; }
+    .map-legend { display: none; }
+    .map-actions { right: auto; left: var(--edge); bottom: calc(126px + env(safe-area-inset-bottom, 0px)); }
+    .map-hint { display: none; }
+    .map-stop { font-size: 11px; padding: 3px 7px 3px 6px; }
+  }
+  body.is-ur .map-title { font-family: var(--urdu); font-size: 30px; line-height: 1.6; }
+  body.is-ur .map-stop { font-family: var(--urdu); font-size: 13px; line-height: 1.55; }
+  @media (max-width: 700px) { body.is-ur .map-title { font-size: 24px; } }
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<div id="errBanner" class="err-banner" hidden></div>
+<script>
+  window.addEventListener('error', function (e) {
+    var b = document.getElementById('errBanner');
+    if (!b) return;
+    b.hidden = false;
+    b.textContent = 'Script error: ' + (e.message || 'unknown') + (e.filename ? ' \u2014 ' + e.filename.split('/').pop() + ':' + e.lineno : '');
+  });
+</script>
+
+<canvas id="gl" aria-label="Interactive 3D model of the Hijrah: Makkah at night and the lane with the two laden she-camels, Jabal Thawr and the empty cave, the search of the Quraysh below the ledge, the sea-shore road with the guide walking ahead, the noon halt at Umm Maʿbad's tent, Suraqah's horse sinking in the sand, Qubāʾ and the first mosque, the entry into Madīnah and the welcome, with faceless stylized figures. The Prophet ﷺ is never depicted."></canvas>
+
+<div class="grade grade-warm"></div>
+<div class="grade grade-grain"></div>
+<div class="grade grade-vignette"></div>
+
+<header class="bar">
+  <h1 class="brand">
+    <a class="brand-link" href="../index.html" aria-label="The Seerah Atlas — all eight fields" data-i18n-aria="homeAria">
+      <svg class="mark" viewBox="0 0 20 22" aria-hidden="true" focusable="false"><rect x="8.6" y="1" width="1.8" height="20" fill="currentColor"/><rect x="10.4" y="3" width="8.6" height="6" fill="currentColor"/></svg>
+      <span class="brand-name" data-i18n="brand">hijrah <em>· the migration</em></span>
+    </a>
+  </h1>
+  <nav class="bar-tools" aria-label="Experience tools" data-i18n-aria="tools">
+    <button id="viewBtn" class="tool tool-view" type="button" aria-pressed="false" aria-label="3D survey of the migration" data-i18n-aria="surveyAria">
+      <svg class="tool-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5 14 4.6v6.8L8 14.5 2 11.4V4.6zM2 4.6l6 3.1 6-3.1M8 7.7v6.8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      <span class="view-long" data-i18n="survey">3D survey</span>
+      <span class="view-short" data-i18n="surveyShort">3D</span>
+    </button>
+    <button id="battlesBtn" class="tool tool-battles" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="atlasDialog">
+      <svg class="tool-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.5 1.5h5v5h-5zM9.5 1.5h5v5h-5zM1.5 9.5h5v5h-5zM9.5 9.5h5v5h-5z"/></svg>
+      <span data-i18n="battles">battles</span>
+      <svg class="chev" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+    </button>
+    <button id="mapBtn" class="tool tool-map" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="hmapDialog">
+      <svg class="tool-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.5 3.8l4.3-1.9 4.4 1.9 4.3-1.9v10.3l-4.3 1.9-4.4-1.9-4.3 1.9zM5.8 1.9v10.3M10.2 3.8v10.3" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      <span data-i18n="map">map</span>
+    </button>
+    <button id="soundBtn" class="tool tool-icon-btn" type="button" aria-pressed="false" aria-label="sound off">
+      <svg class="sound-on" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 7.5h3L10 4v12l-4-3.5H3z" fill="currentColor"/><path d="M13 7.5c1.4 1.4 1.4 3.6 0 5M15.6 5c2.7 2.7 2.7 7.3 0 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <svg class="sound-off" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 7.5h3L10 4v12l-4-3.5H3z" fill="currentColor"/><path d="M12.5 7.5l5 5M17.5 7.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <span class="sound-label">sound off</span>
+    </button>
+    <button id="langBtn" class="tool tool-lang" type="button" aria-pressed="false" lang="ur">اردو</button>
+  </nav>
+</header>
+
+<div class="labels" id="labels"></div>
+
+<section class="map-stage" id="mapStage" hidden aria-label="Survey map of the migration" data-i18n-aria="surveyAria">
+  <div class="map-plate">
+    <p class="map-kicker" data-i18n="surveyKicker">the migration · a survey</p>
+    <h2 class="map-title" data-i18n="surveyTitle">Makkah to Madīnah</h2>
+    <p class="map-sub" data-i18n="surveySub">the sea-shore road · Rabīʿ al-Awwal, 1 AH</p>
+  </div>
+  <div class="map-legend" aria-hidden="true">
+    <p><span class="map-key-route"></span><span data-i18n="surveyLegendRoute">the road</span></p>
+    <p><span class="map-key-stop"></span><span data-i18n="surveyLegendStop">a station</span></p>
+    <p><span class="map-key-token"></span><span data-i18n="surveyLegendToken">the caravan</span></p>
+  </div>
+  <div class="map-labels" id="mapLabels"></div>
+  <div class="map-actions">
+    <button id="mapSheet" class="map-btn" type="button" data-i18n="surveySheet">the drawn sheet</button>
+    <button id="mapFilm" class="map-btn" type="button" data-i18n="surveyFilm">return to the journey</button>
+  </div>
+  <p class="map-hint" data-i18n="surveyHint">drag to turn the sheet · scroll to zoom · choose a station</p>
+</section>
+
+<div class="legend" role="group" aria-label="field key" data-i18n-aria="fieldKey">
+    <p class="legend-row legend-m"><span class="swatch"></span><span data-i18n="legendM"><b>the two she-camels</b> · laden, in the lane</span></p>
+    <p class="legend-row legend-q"><span class="swatch"></span><span data-i18n="legendQ"><b>the pursuit</b> · Quraysh riders on the road</span></p>
+</div>
+
+<footer class="deck" id="deck">
+  <div class="deck-row">
+    <button id="playBtn" class="play" type="button" aria-pressed="false">
+      <span class="glyph" aria-hidden="true">
+        <svg class="i-play" viewBox="0 0 12 14" focusable="false"><path d="M1 1l10 6-10 6z"/></svg>
+        <svg class="i-pause" viewBox="0 0 12 14" focusable="false"><path d="M2 1h3v12H2zM7 1h3v12H7z"/></svg>
+      </span>
+      <span class="txt">play</span>
+    </button>
+    <div class="timeline" id="timeline" aria-label="journey timeline: drag to scrub" data-i18n-aria="timeline">
+      <div class="segs" id="segs"></div>
+      <div class="scrub-head" id="scrubHead"></div>
+    </div>
+    <div class="speed">
+      <button id="speedBtn" class="deck-btn speed-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="speedMenu" aria-label="playback speed" data-i18n-aria="speed">
+        <span class="speed-val">1×</span>
+        <svg class="chev" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+      </button>
+      <div class="speed-menu" id="speedMenu" role="menu" aria-label="playback speed" data-i18n-aria="speed" hidden></div>
+    </div>
+    <button id="resetBtn" class="deck-btn icon-btn" type="button" aria-label="restart" data-i18n-aria="restart">
+      <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M14.8 8.2a6.2 6.2 0 1 1-1.9-3.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 2.6v4.4h-4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <div class="deck-caption">
+    <p class="deck-phase is-hint" id="deckPhase" aria-live="polite">drag to look · scroll or pinch to zoom</p>
+    <span class="deck-time" id="deckTime" dir="ltr" aria-hidden="true"><span class="t-now">0:00</span> / <span class="t-total">0:00</span></span>
+  </div>
+</footer>
+
+<noscript>
+  <p class="noscript-note">The 3D journey needs JavaScript and WebGL. The model replays the Hijrah in eight phases:
+  the night in Makkah and the two laden she-camels; the cave of Jabal Thawr with its mouth left empty; the sea-shore
+  road with the guide walking ahead; the noon halt and Suraqah's horse sinking in the sand; the tent of Umm Maʿbad;
+  Qubāʾ and the first mosque; the entry into Madīnah; the welcome and the household's arrival. Figures are faceless;
+  the Prophet ﷺ is never depicted. Every claim traces to data/ledger/hijrah.json.</p>
+</noscript>
+
+<script src="../app/assets/three.min.js?v=20261102am"></script>
+<script src="../app/js/audio.js?v=20261102am" defer></script>
+<script src="../app/js/engine.js?v=20261102am" defer></script>
+<script src="../app/js/hijrah.js?v=20261102am" defer></script>
+<script src="../app/js/hijrah-page.js?v=20261102am" defer></script>
+<script src="../app/js/hijaz-map.js?v=20261102am" defer></script>
+<script src="../app/js/shell.js?v=20261102am" defer></script>
+</body>
+</html>

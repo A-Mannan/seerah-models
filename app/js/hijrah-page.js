@@ -1,7 +1,7 @@
 /* Hijrah · the page descriptor. Copy, sound cues and the build tag for the shell. */
 window.BATTLE_PAGE = {
   key: 'hijrah',
-  build: 'build al · the Hijrah on the shared engine',
+  build: 'build am · the Hijrah on the shared engine',
   speeds: [0.5, 1, 1.5, 2],
   copy: {
     en: {
@@ -11,6 +11,13 @@ window.BATTLE_PAGE = {
       legendM: '<b>the two she-camels</b> · laden, in the lane',
       legendQ: '<b>the pursuit</b> · Quraysh riders on the road',
       hint: 'drag to look around · scroll to zoom',
+      map: 'map',
+      survey: '3D survey', surveyShort: '3D', surveyAria: '3D survey of the migration',
+      surveyKicker: 'the migration · a survey', surveyTitle: 'Makkah to Madīnah',
+      surveySub: 'the sea-shore road · Rabīʿ al-Awwal, 1 AH',
+      surveyLegendRoute: 'the road', surveyLegendStop: 'a station', surveyLegendToken: 'the caravan',
+      surveyFilm: 'return to the journey', surveySheet: 'the drawn sheet',
+      surveyHint: 'drag to turn the sheet · scroll to zoom · choose a station',
       phases: ['the night', 'the cave', 'the road', 'Suraqah', 'the tent', 'Qubāʾ', 'the entry', 'Madīnah']
     },
     ur: {
@@ -20,6 +27,13 @@ window.BATTLE_PAGE = {
       legendM: '<b>دو اونٹنیاں</b> · لدی ہوئی، گلی میں',
       legendQ: '<b>تعاقب</b> · راستے پر قریش کے سوار',
       hint: 'دیکھنے کے لیے گھمائیں · زوم کے لیے دو انگلیاں · مڑنے کے لیے انگلیاں گھمائیں',
+      map: 'نقشہ',
+      survey: '3D نقشہ', surveyShort: '3D', surveyAria: 'ہجرت کا 3D نقشہ',
+      surveyKicker: 'ہجرت · ایک نقشہ', surveyTitle: 'مکہ سے مدینہ',
+      surveySub: 'ساحلی راستہ · ربیع الاول، ۱ ہجری',
+      surveyLegendRoute: 'راستہ', surveyLegendStop: 'منزل', surveyLegendToken: 'قافلہ',
+      surveyFilm: 'سفر پر واپس', surveySheet: 'کھلا نقشہ',
+      surveyHint: 'شیٹ گھمانے کے لیے گھمائیں · زوم کے لیے اسکرول · منزل چنیں',
       phases: ['رات', 'غار', 'راستہ', 'سراقہ', 'خیمہ', 'قبا', 'داخلہ', 'مدینہ']
     }
   },

@@ -12,7 +12,8 @@
       {"canonical": "Badr", "display_en": "Badr", "reject": ["Bedr", "Badr (Hunayn) in label", "Tabuk"], "note": "The battle/wells site; name of the battle."},
       {"canonical": "Yawm al-Furqan", "display_en": "Day of al-Furqan (The Criterion)", "reject": ["Yawmul Furqaan", "day of Furqan (without al-)"], "note": "Traditional name of Badr day; label with Quran 8:41 link ('the day of al-Furqan')."},
       {"canonical": "Mu'tah", "display_en": "Muʿtah", "reject": ["Muta", "Mutah (bare in HUD)", "Mootah"], "note": "The expedition of Jumada al-Ula 8 AH at the village in al-Balqa' (MUT-001). HUD label 'Muʿtah'."},
-      {"canonical": "Hunayn", "display_en": "Ḥunayn", "reject": ["Hunain (spelling)", "Honein", "Hunayn (Hunain) in HUD"], "note": "The battle of Shawwal 8 AH in the valley on the Makkah-Ta'if road (HUN-005). HUD label 'Ḥunayn'."}
+      {"canonical": "Hunayn", "display_en": "Ḥunayn", "reject": ["Hunain (spelling)", "Honein", "Hunayn (Hunain) in HUD"], "note": "The battle of Shawwal 8 AH in the valley on the Makkah-Ta'if road (HUN-005). HUD label 'Ḥunayn'."},
+      {"canonical": "Hijrah", "display_en": "Hijrah", "reject": ["Hegira", "Hijra (bare)", "Migration in HUD", "Hijrat"], "note": "The migration of Rabi' al-Awwal 1 AH (HIJ-001..032). HUD label 'Hijrah'; the year is printed as 'Rabi' al-Awwal · 1 AH', never with a day (HIJ-031)."}
     ],
     "places": [
       {"canonical": "Makkah", "reject": ["Mecca", "Makkah al-Mukarramah in HUD"], "note": "Quraish's city."},
@@ -53,7 +54,13 @@
       {"canonical": "Nakhlah", "reject": ["Nakhla (bare)", "Nakhlah al-Yamaniyah in HUD"], "note": "The track taken by fleeing enemy troops; the sirah places Durayd's death on this road, Bukhari at Awtas (HUN-021 variant)."},
       {"canonical": "Dhat Anwat", "reject": ["Dhat al-Anwat", "Zat Anwat", "Dat Anwat"], "note": "The great green nabk tree on the Hunayn march where weapons were hung; the request for a similar tree was rebuked (HUN-009, REPORTED)."},
       {"canonical": "Laiyah", "reject": ["Layyah", "Laiya (bare)"], "note": "Site of Malik ibn 'Awf's castle on the Ta'if road; demolished on the march (spine, REPORTED)."},
-      {"canonical": "samurah", "reject": ["Samura tree (spelling)", "Samrah (bare)", "Ridwan tree (as the call's wording)"], "note": "The tree of the Ridwan pledge at Hudaybiyah; al-'Abbas's canonical call is 'O companions of the samurah tree' (Muslim 1775b). Label 'the samurah tree' with the hadith ref."}
+      {"canonical": "samurah", "reject": ["Samura tree (spelling)", "Samrah (bare)", "Ridwan tree (as the call's wording)"], "note": "The tree of the Ridwan pledge at Hudaybiyah; al-'Abbas's canonical call is 'O companions of the samurah tree' (Muslim 1775b). Label 'the samurah tree' with the hadith ref."},
+      {"canonical": "Thawr", "reject": ["Thaur (spine spelling ok in quote)", "Jabal Thawr (bare in HUD)", "Mount Thor"], "note": "The mountain south of Makkah and its cave; three nights there (Bukhari 3905, HIJ-010..014). HUD label 'the cave of Thawr'."},
+      {"canonical": "Quba'", "reject": ["Quba (bare)", "Qubaa", "Kuba"], "note": "The palm village on the southern lip of the Madinah basin; four days and the first mosque (HIJ-022..025, Qur'an 9:108). HUD label 'Quba''."},
+      {"canonical": "al-Harrah", "reject": ["Al-Harra (bare)", "Harrah (bare)", "the lava field in HUD"], "note": "The black basalt tract at Madinah's edge, named in the dream (Bukhari 3905) and at the Ansar's meeting (Bukhari 3911, HIJ-026). HUD label 'the Harra'."},
+      {"canonical": "Rabi' al-Awwal", "reject": ["Rabi al-Awal", "Rabi' I (HUD)", "Rabiul Awwal"], "note": "The month of the arrival. The day is DISPUTED (8 vs 12, HIJ-031); the HUD shows the month and the year only."},
+      {"canonical": "the sea-shore road", "reject": ["the coastal highway", "the Red Sea coast road (HUD)", "the Tihama road"], "note": "The guide's route after Thawr (Bukhari 3905 'the guide led them along the sea-shore'); label as 'the sea-shore road'."},
+      {"canonical": "Umm Ma'bad's tent", "reject": ["Umm Maabad tent (bare)", "the Bedouin tent", "Umm Ma'bad's camp"], "note": "The solitary tent on the road where the goat gave milk (HIJ-019, REPORTED); no figure of the woman is rendered."}
     ],
     "khaybar_people": [
       {"canonical": "Marhab", "reject": ["Merhab", "Marhab bin Zayd (unsourced kunya)"], "note": "Khaybar champion; duel pairing with 'Ali is REPORTED (KHY-011); no boast dialogue rendered."},
@@ -89,6 +96,20 @@
       {"canonical": "Mas'ud ibn 'Amr al-Ghifari", "reject": ["Masud bin Amr", "Mas'ud al-Ghifari (bare)"], "note": "In charge of the spoils depot at Ji'ranah (HUN-022, REPORTED)."},
       {"canonical": "Rabi'ah ibn Rafi'", "reject": ["Rabi'a bin Rafi", "Rabi'ah (bare)"], "note": "Named in the sirah as Durayd's killer on the Nakhlah road (HUN-021 variant). Hidden from on-screen labels."},
       {"canonical": "Abu Bakrah", "reject": ["Abu Bakra (spelling)", "Abu Bakr (WRONG PERSON)", "Nufay' ibn al-Harith (bare)"], "note": "(RA); came down from the Ta'if wall to the Prophet (PBUH) and was freed (HUN-024, Bukhari 4326-4327); the well-wheel descent is sirah (HUN-025). GLOSSARY-CRITICAL: not Abu Bakr as-Siddiq."}
+    ],
+    "hijrah_people": [
+      {"canonical": "Abu Bakr as-Siddiq", "reject": ["Abu Baker", "Abu-Bakr (hyphen)"], "note": "(RA); the companion of the cave (Qur'an 9:40; Bukhari 3905, 3922). Never depicted; carried in the model by the second camel and the labels."},
+      {"canonical": "'Ali ibn Abi Talib", "reject": ["Ali bin Abi Talib (inconsistent style ok in ledger)", "Ali (bare in HUD)"], "note": "(RA); slept in the mantle and returned the trusts (HIJ-009, HIJ-024). No figure."},
+      {"canonical": "Asma' bint Abi Bakr", "reject": ["Asmaa bint Abu Bakr", "Asma bint Abi Bakr (missing ')", "Dhat an-Nitaqayn (in HUD)"], "note": "(RA); the two belts and the birth at Quba' (Bukhari 3905, 3907, 3909). No figure; the tied bag and the knotted fronds stand for her."},
+      {"canonical": "'Abdullah ibn Abi Bakr", "reject": ["Abdullah bin Abu Bakr (style variant)", "Abdullah bin Abi-Bakr"], "note": "(RA); the night visits at Thawr (Bukhari 3905, HIJ-011). No figure."},
+      {"canonical": "'Amir ibn Fuhayrah", "reject": ["Amir bin Fuhaira (spine spelling in quote)", "Aamir ibn Fuhayrah"], "note": "(RA); the milch sheep at Thawr and the guide's token (Bukhari 3905, HIJ-011). No figure."},
+      {"canonical": "'Abdullah ibn Urayqit", "reject": ["Abdullah bin Uraiquit (spine spelling in quote)", "Urayqit (bare)"], "note": "The hired guide of Bani ad-Dil, not yet a Muslim, trusted by Abu Bakr (Bukhari 3905; Raheeq p. 105). No figure."},
+      {"canonical": "Suraqah ibn Malik", "reject": ["Suraqa bin Malik (HUD)", "Surakah", "Suraqa (bare in HUD)"], "note": "The pursuer whose horse sank; forgiven and turned protector (Bukhari 3908, 3911). Rendered as one faceless rider at a distance."},
+      {"canonical": "Umm Ma'bad al-Khuza'iyyah", "reject": ["Umm Maabad", "Umm Ma'bad (bare in HUD)", "the milk woman"], "note": "The woman of the roadside tent (HIJ-019, REPORTED). Not depicted; the tent, goat and vessel carry the beat."},
+      {"canonical": "Abu Buraydah", "reject": ["Abu Buraidah (HUD)", "Buraydah (bare)"], "note": "Met the caravan and embraced Islam with his men; the turban on the lance (HIJ-020, REPORTED). No figure."},
+      {"canonical": "Kulthum ibn al-Hadm", "reject": ["Kulthum bin Al-Hadm (spine spelling in quote)", "Kulthum (bare)"], "note": "The host at Quba' for the four days (HIJ-022, REPORTED). No figure."},
+      {"canonical": "Abu Ayyub al-Ansari", "reject": ["Abu Ayub (spine spelling in hadith quote)", "Abu Ayoub"], "note": "(RA); the house where the camel knelt (Bukhari 3911; Raheeq p. 108). No figure; the gate and the courtyard stand for the house."},
+      {"canonical": "the Ansar", "reject": ["Helpers (HUD)", "Ansari (bare)", "al-Ansar (inconsistent article)"], "note": "The people of Madinah who came out with their arms (Bukhari 3911, HIJ-026); the Qur'an names them in 59:9. Faceless bands only."}
     ],
     "muslim_side": [
       {"canonical": "Muhammad (PBUH)", "reject": ["Mohammed", "Mohamed", "Muhammed", "Mahomet"], "note": "Always rendered as 'the Prophet (PBUH)'; never depicted."},

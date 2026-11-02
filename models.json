@@ -1,8 +1,21 @@
 {
   "name": "The Seerah Atlas",
-  "updated": "2026-10-28",
-  "order": ["badr", "uhud", "khandaq", "khaybar", "mutah", "makkah", "hunayn"],
+  "updated": "2026-11-02",
+  "order": ["hijrah", "badr", "uhud", "khandaq", "khaybar", "mutah", "makkah", "hunayn"],
   "models": [
+    {
+      "slug": "hijrah",
+      "title": "Hijrah",
+      "title_ar": "الهجرة",
+      "hook": "They left by night. Who showed them the way?",
+      "hook_ref": "HIJ-017",
+      "status": "live",
+      "route": "hijrah/",
+      "ledger": "data/ledger/hijrah.json",
+      "ledger_refs": ["HIJ-003", "HIJ-017", "HIJ-031"],
+      "plate": "assets/landing/img/hijrah-field-1400.webp",
+      "plate_alt": "The Hijrah in 3D: Jabal Thawr above the sea-shore road at dawn, the bench-cut cave mouth left empty, the two laden she-camels on the road and the guide walking ahead."
+    },
     {
       "slug": "badr",
       "title": "Badr",

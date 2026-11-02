@@ -287,6 +287,23 @@
     /* the director reads this to keep the free camera above the actual sand */
     ctx.heightAt = heightAt;
     var T = opts.size || 420, SEG = opts.seg || 168;
+    /* the mesh, not the map: figures and props must seat on the sand as it is
+       rendered. The ground is a grid of bilinear faces, so the raw function —
+       whose finest noise and shelf steps the grid cannot resolve — diverges
+       from the visible surface between vertices, and a man seated on it
+       floats (the Uhud archers hung above the hill's shelf edges). This
+       sampler rebuilds the mesh's own bilinear answer. */
+    var gStep = T / SEG, gHalf = T / 2;
+    ctx.groundAt = function (x, z) {
+      var gx = Math.min(SEG - 0.0001, Math.max(0, (x + gHalf) / gStep));
+      var gz = Math.min(SEG - 0.0001, Math.max(0, (z + gHalf) / gStep));
+      var i = Math.floor(gx), k = Math.floor(gz), f = gx - i, g = gz - k;
+      var x0 = -gHalf + i * gStep, x1 = x0 + gStep;
+      var z0 = -gHalf + k * gStep, z1 = z0 + gStep;
+      var y00 = heightAt(x0, z0), y10 = heightAt(x1, z0);
+      var y01 = heightAt(x0, z1), y11 = heightAt(x1, z1);
+      return (y00 * (1 - f) + y10 * f) * (1 - g) + (y01 * (1 - f) + y11 * f) * g;
+    };
     var groundGeo = new THREE.PlaneGeometry(T, T, SEG, SEG);
     groundGeo.rotateX(-Math.PI / 2);
     var pos = groundGeo.attributes.position;
@@ -294,21 +311,30 @@
     var cSand = new THREE.Color(opts.sand || 0x8a5c31), cCrest = new THREE.Color(opts.crest || 0xc0905c),
       cTrough = new THREE.Color(opts.trough || 0x46301c), cGrit = new THREE.Color(opts.grit || 0x6f5030);
     var tmp = new THREE.Color();
-    for (var i = 0; i < pos.count; i++) {
-      var x = pos.getX(i), z = pos.getZ(i);
-      var y = heightAt(x, z);
-      pos.setY(i, y);
+    /* heights first, so the colour pass can read the built mesh's own slope */
+    for (var i = 0; i < pos.count; i++) pos.setY(i, heightAt(pos.getX(i), pos.getZ(i)));
+    var row = SEG + 1;
+    for (var j = 0; j < pos.count; j++) {
+      var x = pos.getX(j), z = pos.getZ(j), y = pos.getY(j);
       var v = fbm(x * 0.07 + 3, z * 0.07 + 5, 3);
       var t = Math.min(1, Math.max(0, y * 0.30 + 0.32 + (v - 0.5) * 0.40));
       tmp.copy(cTrough).lerp(cSand, Math.min(1, t * 1.6)).lerp(cCrest, Math.max(0, t - 0.52) * 1.5);
       tmp.lerp(cGrit, fbm(x * 0.38, z * 0.38, 2) * 0.34);
       /* a battle may recolour by place (rock on the massif, sand on the plain);
-         Badr passes nothing and keeps the plain height ramp */
+         Badr passes nothing and keeps the plain height ramp. The optional
+         fifth argument is tan(slope): cliffs read as rock, flats as sand. */
       if (opts.colorAt) {
-        var over = opts.colorAt(x, z, y, tmp);
+        var slope = 0;
+        if (opts.slopeColor) {
+          var ix = j % row, iz = (j - ix) / row;
+          var yl = ix > 0 ? pos.getY(j - 1) : y, yr = ix < SEG ? pos.getY(j + 1) : y;
+          var yu = iz > 0 ? pos.getY(j - row) : y, yd = iz < SEG ? pos.getY(j + row) : y;
+          slope = Math.max(Math.abs(yr - yl), Math.abs(yd - yu)) / (2 * gStep);
+        }
+        var over = opts.colorAt(x, z, y, tmp, slope);
         if (over) tmp.copy(over);
       }
-      colors[i * 3] = tmp.r; colors[i * 3 + 1] = tmp.g; colors[i * 3 + 2] = tmp.b;
+      colors[j * 3] = tmp.r; colors[j * 3 + 1] = tmp.g; colors[j * 3 + 2] = tmp.b;
     }
     groundGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
     groundGeo.computeVertexNormals();
@@ -374,7 +400,7 @@
       crest: opts.crest === undefined ? 0xe0cda8 : opts.crest,
       trough: opts.trough === undefined ? 0xb3a284 : opts.trough,
       grit: opts.grit === undefined ? 0xc4b393 : opts.grit,
-      colorAt: opts.colorAt,
+      colorAt: opts.colorAt, slopeColor: opts.slopeColor,
       lidColor: opts.lidColor, lidY: opts.lidY
     });
     return { tex: tex, material: mat, ground: field.ground, lid: field.lid };
@@ -2213,6 +2239,7 @@
       return isFinite(y) ? y : 0;
     }
     var camState = { mode: 'phase', preset: null };
+    var driftOn = true;
     var orbit = { az: 0, pol: 0.42, r: 66, target: new THREE.Vector3(0, 0, 0) };
     var curCam = { p: new THREE.Vector3(0, 40, 58), l: new THREE.Vector3(0, 0.8, 0) };
     var camSm = { p: new THREE.Vector3(0, 40, 58), l: new THREE.Vector3(0, 0.8, 0) };
@@ -2583,7 +2610,16 @@
       lerpCam: lerpCam,
       orbitFromCam: orbitFromCam,
       mode: function () { return camState.mode; },
-      setMode: function (m) { camState.mode = m; if (m !== 'orbit') shotGoal = null; },
+      setMode: function (m) { camState.mode = m; shotGoal = null; },
+      /* a survey holds its frame: the idle turntable is a film behaviour */
+      setDrift: function (on) { driftOn = !!on; },
+      /* a scene may widen the camera's envelope for a survey, then restore it */
+      setLimits: function (l) {
+        if (!l) return;
+        for (var k in l) if (l[k] !== undefined) LIMITS[k] = l[k];
+        orbit.pol = Math.max(LIMITS.polMin, Math.min(LIMITS.polMax, orbit.pol));
+        orbit.r = Math.max(LIMITS.rMin, Math.min(LIMITS.rMax, orbit.r));
+      },
       preset: function (name) {
         camState.mode = 'preset';
         camState.preset = PRESETS[name] || PRESETS.ground;
@@ -2610,32 +2646,35 @@
       /* orbit camera: smoothed, with fling inertia and a focus pivot */
       orbitStep: function (dt, playing) {
         if (camState.mode !== 'orbit') return;
+        var steps = Math.min(6, (dt || 0.016) * 60);
+        var kSm = 1 - Math.pow(0.9, steps);
         if (playing) shotGoal = null;
         if (shotGoal && dragging) shotGoal = null;
         if (pendingFocus && !dragging) {
           var pf = new THREE.Vector3(pendingFocus.x, pendingFocus.y || 0, pendingFocus.z);
-          orbit.target.lerp(pf, 0.04);
+          orbit.target.lerp(pf, 1 - Math.pow(0.96, steps));
           if (orbit.target.distanceTo(pf) < 0.2) pendingFocus = null;
         }
         if (!dragging && !reduce && Math.abs(flingV) > 0.0002) {
           orbit.az += flingV * dt * 60;
           flingV *= Math.pow(0.06, dt);
         }
-        if (!dragging && !playing && !reduce && !shotGoal) orbit.az += dt * 0.05;
+        if (!dragging && !playing && !reduce && !shotGoal && driftOn) orbit.az += dt * 0.05;
         /* a paused scrub: glide the turntable onto the shot, then drift again */
         if (shotGoal) {
           var g = shotGoal;
-          orbit.target.x += (g.l[0] - orbit.target.x) * 0.12;
-          orbit.target.y += (g.l[1] - orbit.target.y) * 0.12;
-          orbit.target.z += (g.l[2] - orbit.target.z) * 0.12;
+          var kG = 1 - Math.pow(0.88, steps);
+          orbit.target.x += (g.l[0] - orbit.target.x) * kG;
+          orbit.target.y += (g.l[1] - orbit.target.y) * kG;
+          orbit.target.z += (g.l[2] - orbit.target.z) * kG;
           var gx = g.p[0] - orbit.target.x, gy = g.p[1] - orbit.target.y, gz = g.p[2] - orbit.target.z;
           var gr = Math.max(12, Math.sqrt(gx * gx + gy * gy + gz * gz));
           var gPol = Math.acos(Math.max(-1, Math.min(1, gy / gr)));
           var gAz = Math.atan2(gz, gx);
           var dAz = Math.atan2(Math.sin(gAz - orbit.az), Math.cos(gAz - orbit.az));
-          orbit.az += dAz * 0.12;
-          orbit.pol += (gPol - orbit.pol) * 0.12;
-          orbit.r += (gr - orbit.r) * 0.12;
+          orbit.az += dAz * kG;
+          orbit.pol += (gPol - orbit.pol) * kG;
+          orbit.r += (gr - orbit.r) * kG;
           if (Math.abs(dAz) < 0.012 && Math.abs(gPol - orbit.pol) < 0.012 && Math.abs(gr - orbit.r) < 0.5 &&
             Math.abs(g.l[0] - orbit.target.x) < 0.5 && Math.abs(g.l[1] - orbit.target.y) < 0.5 && Math.abs(g.l[2] - orbit.target.z) < 0.5) {
             shotGoal = null;
@@ -2648,11 +2687,13 @@
           orbit.target.y + orbit.r * Math.cos(orbit.pol),
           orbit.target.z + orbit.r * Math.sin(orbit.pol) * Math.sin(orbit.az)
         );
-        camSm.p.lerp(sp, 0.1);
-        camSm.l.lerp(orbit.target, 0.1);
+        camSm.p.lerp(sp, kSm);
+        camSm.l.lerp(orbit.target, kSm);
         /* the sand is the floor: grazing angles follow the actual terrain */
         var floorY = terrainY(camSm.p.x, camSm.p.z) + LIMITS.yClear;
         if (camSm.p.y < floorY) camSm.p.y = floorY;
+        curCam.p.copy(camSm.p);
+        curCam.l.copy(camSm.l);
         camera.position.copy(camSm.p);
         camera.lookAt(camSm.l);
       }

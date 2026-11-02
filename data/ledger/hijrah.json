@@ -1,0 +1,569 @@
+{
+  "battle": "hijrah",
+  "title": "The Hijrah — The Migration to Madinah (Rabi' al-Awwal 1 AH)",
+  "version": "1.0-graded",
+  "phase": "8",
+  "status": "awaiting_owner_review",
+  "owner_gate": "compiled 2026-10-29 for the Hijrah model; the ledger remains awaiting owner review",
+  "compiled": "2026-10-29",
+  "app_target": "3D Seerah learning app for ages 12-25 (interactive 3D scenes; journey timeline; verse overlays)",
+  "spine_source": {
+    "work": "Raheeq al-Makhtum (MSA NIU English ed.), Saifur Rahman al-Mubarakpuri, trans. Issam Diab (Dar-us-Salam)",
+    "file": "The Migration of the Prophet (PBUH) chapter, print pp. 103-108, read this session from the locally saved book text; the Second 'Aqabah Pledge and the Vanguard of Migration sections (print pp. 95-100) read for the prelude",
+    "hijrah_chapter_pages": "print pp. 103-108 (the migration), with pp. 95-100 for the pledge and the first emigrants",
+    "citation_format": "Raheeq al-Makhtum (MSA NIU English ed.), Migration of the Prophet (PBUH) chapter, print p. N"
+  },
+  "grading_note": "Graded 2026-10-29 against the Qur'an (9:40, 8:30, 36:9, 9:108, 66:4, 4:100, 59:9; api.alquran.cloud en.sahih) and Sahih al-Bukhari's chapter 'The emigration of the Prophet to Al-Madina', numbers 3897-3923, read directly this session through the sounah.com mirror of the sunnah.com numbering: 3905 (the permission, the two she-camels, the cave of Thawr, the three nights, 'Abdullah and 'Amir, the guide, 'the sea-shore'), 3907 (Asma' and the two belts), 3908 (Suraqa, the sinking forelegs, 'Invoke Allah to rescue me'), 3909 and 3910 ('Abdullah b. az-Zubayr born at Quba), 3911 (the ride behind Abu Bakr, 'This man shows me the Way', the Ansar at al-Harra, the alighting at Abu Ayyub), 3917 (the rock at noon, the shepherd's milk, the pursuers), 3922 ('two and Allah is the Third of us'). The core of the journey is therefore canonical. The council at an-Nadwah and the eleven chiefs, 'Ali's mantle and the dust, the cleaning of the cave, the hundred-camel bounty, the four days at Quba, the double-kneeling of the camel, the welcome verses, the fabric of the two mosques, Umm Ma'bad, Abu Buraydah and az-Zubayr's two garments are sirah-only (Raheeq, Ibn Hisham and its refs) and are graded REPORTED. The day of the arrival (Quba on 8 Rabi' al-Awwal vs Madinah on 12 Rabi' al-Awwal) is DISPUTED and is rendered as a month only. The spider and the dove at the cave mouth are NOT in this chapter of Raheeq and NOT in the Bukhari narratives read this session; their isnad could not be verified, so they are UNKNOWN, held in this ledger and excluded from the model.",
+  "conventions": {
+    "block_tagging": "Same as badr.json: all entries HISTORY; no reflections in this phase.",
+    "honorifics": "The Prophet is referenced as 'the Prophet (PBUH)' in rendered text; Companions carry honorifics at first mention per block. No figural depiction of the Prophet (PBUH) and no facial features on any figure at all.",
+    "depiction": "The Prophet (PBUH) is never depicted, and neither is any named person. The travellers are carried by an unridden caravan of laden camels, by standards and tents, and by labels only. The cave is shown empty. Anonymous watchers, searchers and Ansar appear only as faceless maquette bands with no facial features. No figure is placed inside the cave, the house or the mosque.",
+    "quote_cap": "Direct on-screen quotes <= 15 words; Quran fetched live from api.alquran.cloud.",
+    "no_harmonization": "DISPUTED entries display ranges/both versions, never merged. UNKNOWN = not yet verifiable this session; hidden by default.",
+    "secondary_sirah": "Ibn Hisham/Ibn Ishaq- and al-Waqidi-derived claims are cited via the Raheeq chapter or the logged retellings; no full Guillaume or al-Waqidi translation is owned locally.",
+    "spelling": "Hijrah, not Hegira or the bare 'Hijra'; Makkah, not Mecca; Madinah, not Medina; Thawr; Quba'; al-Harrah; Umm Ma'bad; Suraqah; Abu Ayyub; Kulthum b. al-Hadm; 'Abdullah b. Urayqit; 'Amir b. Fuhayrah; Asma' bint Abi Bakr; Abu Buraydah; az-Zubayr b. al-'Awwam. The on-screen forms come from the glossary's canonical column.",
+    "distance": "The journey is compressed. No distance in kilometres is shown; the canonical 'five miles' to Thawr and 'the sea-shore' remain the only route measures, and they are carried in the ledger and the labels, not in a scale bar."
+  },
+  "grading_policy": {
+    "CERTAIN": ">= 2 independent sources, at least one canonical (Quran > Sahih Bukhari/Muslim > other canonical collections > sirah Ibn Hisham/Ibn Ishaq, Ibn Sa'd, al-Tabari > modern critical works). Raheeq al-Makhtum alone never certifies.",
+    "REPORTED": "Solid single-chain sirah/hadith detail; accurate to attribute but from one lineage or modern retelling only; rendered with no certainty implied.",
+    "DISPUTED": "Transmitted variants conflict; app must show ranges/both versions, never harmonized.",
+    "UNKNOWN": "Cannot be verified from owned + live sources; never rendered without user approval."
+  },
+  "render_as_policy": {
+    "solid": "Canonical or >=2 independent sources; safe as primary on-screen facts, may carry direct quotes.",
+    "approx": "Reported or contested detail; render visually/ambiguously, quotes flagged, no claim of certainty.",
+    "hidden": "Do not render in current phase; visible only in an app 'scholar's mode' if the user approves."
+  },
+  "verse_anchors": [
+    {
+      "ref": "9:40",
+      "surah": "At-Tawbah",
+      "text_en_sahih": "If you do not aid the Prophet - Allah has already aided him when those who disbelieved had driven him out [of Makkah] as one of two, when they were in the cave and he said to his companion, \"Do not grieve; indeed Allah is with us.\"",
+      "fetched": "2026-10-29 api.alquran.cloud en.sahih",
+      "note": "The Qur'an's own naming of the cave and the two. The model's calmest line; rendered at Thawr."
+    },
+    {
+      "ref": "8:30",
+      "surah": "Al-Anfal",
+      "text_en_sahih": "And [remember] when the disbelievers plotted against you to imprison you, or to kill you, or to get you out; they were plotting and Allah too was planning, and Allah is the best of the planners.",
+      "fetched": "2026-10-29 api.alquran.cloud en.sahih",
+      "note": "The three options of the council, named in the Qur'an. The night phase opens on this verse."
+    },
+    {
+      "ref": "36:9",
+      "surah": "Ya-Sin",
+      "text_en_sahih": "And We have put before them a barrier and behind them a barrier and covered them, so they do not see.",
+      "fetched": "2026-10-29 api.alquran.cloud en.sahih",
+      "note": "Recited at the door as the Prophet (PBUH) passed the watchers (Raheeq). Rendered as the dust at the threshold, not as a spell."
+    },
+    {
+      "ref": "9:108",
+      "surah": "At-Tawbah",
+      "text_en_sahih": "Do not stand [for prayer] within it - ever. A mosque founded on righteousness from the first day is more worthy for you to stand in.",
+      "fetched": "2026-10-29 api.alquran.cloud en.sahih",
+      "note": "The mosque of Quba', founded in the days of the arrival. Rendered at Quba as the first courses of stone."
+    },
+    {
+      "ref": "66:4",
+      "surah": "At-Tahrim",
+      "text_en_sahih": "then indeed Allah is his protector, and Gabriel and the righteous of the believers and the angels, all are his helpers.",
+      "fetched": "2026-10-29 api.alquran.cloud en.sahih",
+      "note": "Reported as sent down at the halt in Banu 'Amr b. 'Awf (Raheeq, via Ibn al-Qayyim). Held in the ledger; the arrival scene carries no verse overlay."
+    },
+    {
+      "ref": "4:100",
+      "surah": "An-Nisa",
+      "text_en_sahih": "And whoever emigrates for the cause of Allah will find on the earth many [alternative] locations and abundance.",
+      "fetched": "2026-10-29 api.alquran.cloud en.sahih",
+      "note": "The promise the journey rests on. Held in the ledger; shown once at the opening frame as a quiet line."
+    },
+    {
+      "ref": "59:9",
+      "surah": "Al-Hashr",
+      "text_en_sahih": "And [also for] those who were settled in al-Madinah and [adopted] the faith before them. They love those who emigrated to them and find not any want in their breasts of what the emigrants were given but give [them] preference over themselves, even though they are in privation.",
+      "fetched": "2026-10-29 api.alquran.cloud en.sahih",
+      "note": "The Ansar named by the Qur'an itself. The closing frame at Madinah."
+    }
+  ],
+  "entries": [
+    {
+      "id": "HIJ-001",
+      "section": "prelude",
+      "tag": "HISTORY",
+      "claim": "At the second 'Aqabah pledge, seventy-three men and two women of Madinah gave the Prophet (PBUH) their pledge to defend him as they would their own families; twelve deputies were appointed, nine from al-Khazraj and three from al-Aws.",
+      "sources": [
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), The Second 'Aqabah Pledge, print pp. 95-97", "ref": "the pledge", "quote": "We were seventy three men and two women ... twelve deputies" },
+        { "work": "Ibn Hisham 1/440-454, as cited in Raheeq at these pages", "ref": "the pledge", "quote": "your blood will be my blood ... I will fight whom you fight" }
+      ],
+      "grade": "REPORTED",
+      "variants": [],
+      "render_as": "approx",
+      "notes": "The prelude is carried by one label at the Makkah gate: 'the pledge at al-'Aqabah · the road opens'. No pledge scene is staged."
+    },
+    {
+      "id": "HIJ-002",
+      "section": "prelude",
+      "tag": "HISTORY",
+      "claim": "The Prophet (PBUH) was shown in a dream the place of migration: a land of date palms between two stony tracts, and he told the Muslims of it.",
+      "sources": [
+        { "work": "Sahih al-Bukhari 3905 (sounah.com mirror of sunnah.com numbering, read 2026-10-29)", "ref": "the dream", "quote": "In a dream I have been shown your migration place, a land of date palm trees, between two mountains, the two stony tracts" }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        { "note": "One canonical chain; graded REPORTED because the dream is attested in this single narrative, though the wording is Bukhari's.", "sources": ["Sahih al-Bukhari 3905"] }
+      ],
+      "render_as": "solid",
+      "notes": "'Two stony tracts' is the al-Harrah: the model's Madinah sits against the black basalt, and the two lava fields are the horizon of the closing phases."
+    },
+    {
+      "id": "HIJ-003",
+      "section": "prelude",
+      "tag": "HISTORY",
+      "claim": "Abu Bakr (RA) had prepared two she-camels and fed them for four months, but did not leave, because the Prophet (PBUH) told him to wait in the hope that he would be allowed to migrate and Abu Bakr would go with him.",
+      "sources": [
+        { "work": "Sahih al-Bukhari 3905 (sounah.com mirror of sunnah.com numbering, read 2026-10-29)", "ref": "the waiting", "quote": "So Abu Bakr did not migrate for the sake of Allah's Messenger in order to accompany him. He fed two she-camels" },
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), Migration of the Prophet (PBUH), print p. 100", "ref": "the preparation", "quote": "He had purchased two swift camels and had fed them properly for four months" }
+      ],
+      "grade": "CERTAIN",
+      "variants": [],
+      "render_as": "solid",
+      "notes": "Staged only as the two laden camels waiting in the lane at Makkah before the night. No figure beside them."
+    },
+    {
+      "id": "HIJ-004",
+      "section": "prelude",
+      "tag": "HISTORY",
+      "claim": "The first to migrate was Abu Salamah (RA), a year before the great pledge; Suhayb (RA) was allowed to leave only after surrendering his wealth, and the Prophet (PBUH) said of him, 'Suhayb is the winner'; 'Umar (RA) and 'Ayyash (RA) left together, and 'Ayyash was taken back by Abu Jahl and al-Harith by a trick.",
+      "sources": [
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), The Vanguard of Migration, print pp. 98-100", "ref": "the first emigrants", "quote": "The first one to migrate was Abu Salamah ... Suhaib is the winner" },
+        { "work": "Ibn Hisham 1/468, 1/474, 1/477, as cited in Raheeq", "ref": "the first emigrants", "quote": "they agreed to meet at a certain place one morning" }
+      ],
+      "grade": "REPORTED",
+      "variants": [],
+      "render_as": "approx",
+      "notes": "Held in the ledger; the model does not stage the earlier emigrants or Abu Jahl's pursuit. The prelude keeps only the deserted quarters and the road."
+    },
+    {
+      "id": "HIJ-005",
+      "section": "prelude",
+      "tag": "HISTORY",
+      "claim": "Within two months of the pledge, whole quarters of Makkah stood deserted; almost all the Muslims had gone, and only Abu Bakr, 'Ali, the Prophet (PBUH) and those detained or unable to escape remained.",
+      "sources": [
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), The Vanguard of Migration, print p. 100", "ref": "the deserted quarters", "quote": "entire quarters of Makkah were deserted ... except Abu Bakr, 'Ali, the Prophet" },
+        { "work": "Sahih al-Bukhari 3905 (sounah.com mirror of sunnah.com numbering, read 2026-10-29)", "ref": "Abu Bakr waiting", "quote": "most of those people who had previously migrated to the land of Ethiopia, returned to Medina" }
+      ],
+      "grade": "REPORTED",
+      "variants": [],
+      "render_as": "approx",
+      "notes": "The Makkah phase opens on shuttered lanes and dark houses: the emptiness is the argument, before anyone appears."
+    },
+    {
+      "id": "HIJ-006",
+      "section": "night",
+      "tag": "HISTORY",
+      "claim": "The disbelievers plotted to imprison, kill or expel the Prophet (PBUH); the Qur'an names all three designs and answers them: 'they were plotting and Allah too was planning'.",
+      "sources": [
+        { "work": "Qur'an 8:30, Saheeh International (api.alquran.cloud, fetched 2026-10-29)", "ref": "8:30", "quote": "to imprison you, or to kill you, or to get you out" },
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), In An-Nadwah House, print pp. 101-102", "ref": "the council", "quote": "a band of young men, one from each tribe, should strike Muhammad simultaneously" }
+      ],
+      "grade": "CERTAIN",
+      "variants": [
+        { "note": "The three designs are Qur'anic and certain. The council house, the Thursday 26 Safar date, the names of the eleven chiefs and the proposal of one young man from each tribe are sirah-only (Ibn Hisham 1/480-482 via Raheeq) and are rendered only as the watchers in the lane, never as named figures.", "sources": ["Qur'an 8:30", "Raheeq; Ibn Hisham 1/480-482"] }
+      ],
+      "render_as": "solid",
+      "notes": "The verse is the phase's only on-screen text. The council itself is not staged; its fruit — the watchers at the door — is."
+    },
+    {
+      "id": "HIJ-007",
+      "section": "night",
+      "tag": "HISTORY",
+      "claim": "At an unusual hour the Prophet (PBUH) came to Abu Bakr's house with his head covered; Abu Bakr said that he had not come at that hour except for a great matter. The Prophet (PBUH) said, 'I have been given permission to migrate.' Abu Bakr asked to accompany him, and the Prophet (PBUH) accepted one of the two she-camels with payment.",
+      "sources": [
+        { "work": "Sahih al-Bukhari 3905 (sounah.com mirror of sunnah.com numbering, read 2026-10-29)", "ref": "the permission", "quote": "I have been given permission to migrate ... (I will accept it) with payment" },
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), Migration of the Prophet (PBUH), print p. 103", "ref": "the noon visit", "quote": "arranged with him everything for the intended migration" }
+      ],
+      "grade": "CERTAIN",
+      "variants": [],
+      "render_as": "solid",
+      "notes": "The beat is carried by the two camels in the lane and the label 'the permission · the two camels wait'. The house interior is never shown."
+    },
+    {
+      "id": "HIJ-008",
+      "section": "night",
+      "tag": "HISTORY",
+      "claim": "Asma' bint Abi Bakr (RA) prepared the journey food and had nothing to tie the bag with but her waist belt; she tore it in two and was named Dhat an-Nitaqayn, 'she of the two belts'.",
+      "sources": [
+        { "work": "Sahih al-Bukhari 3907 (sounah.com mirror of sunnah.com numbering, read 2026-10-29)", "ref": "the two belts", "quote": "Divide it lengthwise into two ... I was named 'Dhat-un-Nitaqain'" },
+        { "work": "Sahih al-Bukhari 3905 (sounah.com mirror of sunnah.com numbering, read 2026-10-29)", "ref": "the provision bag", "quote": "Asma, Abu Bakr's daughter, cut a piece from her waist belt" }
+      ],
+      "grade": "CERTAIN",
+      "variants": [],
+      "render_as": "solid",
+      "notes": "A small leather bag and a split strap sit at the door of the house in the night phase. No figure."
+    },
+    {
+      "id": "HIJ-009",
+      "section": "night",
+      "tag": "HISTORY",
+      "claim": "'Ali (RA) slept in the Prophet's bed wrapped in his green mantle while the Prophet (PBUH) passed the watchers, casting dust and reciting 36:9; at dawn the watchers found 'Ali and the town was in a stir.",
+      "sources": [
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), Migration of the Prophet (PBUH), print pp. 103-104", "ref": "the mantle and the dust", "quote": "told 'Ali to sleep in his bed and cover himself with his green mantle" },
+        { "work": "Qur'an 36:9, Saheeh International (api.alquran.cloud, fetched 2026-10-29)", "ref": "36:9", "quote": "We have put before them a barrier and behind them a barrier" }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        { "note": "The mantle and the dust are sirah-only (Ibn Hisham 1/483); the recited verse is Qur'anic but the occasion is the sirah's. Rendered as a dust drift at the threshold, with no sleeper shown.", "sources": ["Ibn Hisham 1/483 via Raheeq", "Qur'an 36:9"] }
+      ],
+      "render_as": "approx",
+      "notes": "No figure lies in the bed: the model shows the dark doorway, the watchers, and dust lifting along the lane. The refusal is deliberate."
+    },
+    {
+      "id": "HIJ-010",
+      "section": "thawr",
+      "tag": "HISTORY",
+      "claim": "They went south, the road least expected, about five miles to a rough mountain called Thawr, and took refuge in a cave; Abu Bakr entered first, cleaned it, and closed its gaps with pieces torn from his cloth.",
+      "sources": [
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), Migration of the Prophet (PBUH), print pp. 103-104", "ref": "Thawr", "quote": "he walked along a road least expected lying south of Makkah ... Cave Thawr" },
+        { "work": "Sahih al-Bukhari 3905 (sounah.com mirror of sunnah.com numbering, read 2026-10-29)", "ref": "the cave", "quote": "reached a cave on the mountain of Thaur and stayed there for three nights" }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        { "note": "The cave and the three nights are canonical; the five miles, the southward road and Abu Bakr's cleaning and patching are sirah-only.", "sources": ["Sahih al-Bukhari 3905", "Raheeq; Ibn Hisham 1/483-486"] }
+      ],
+      "render_as": "approx",
+      "notes": "The massif is a dark peak south of Makkah with the cave mouth as a black opening; nothing is placed inside it. The shot looks out from the ledge, not in."
+    },
+    {
+      "id": "HIJ-011",
+      "section": "thawr",
+      "tag": "HISTORY",
+      "claim": "For three nights the two stayed in the cave. 'Abdullah b. Abi Bakr (RA) spent the nights with them and left before dawn to be among Quraysh by morning, bringing back their plans; 'Amir b. Fuhayrah (RA) brought Abu Bakr's milch sheep after nightfall; a guide from Bani ad-Dil was hired and the two she-camels were sent to wait for them after three nights.",
+      "sources": [
+        { "work": "Sahih al-Bukhari 3905 (sounah.com mirror of sunnah.com numbering, read 2026-10-29)", "ref": "the three nights", "quote": "'Abdullah bin Abi Bakr ... 'Amir bin Fuhaira ... hired a man from the tribe of Bani Ad-Dail" },
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), Migration of the Prophet (PBUH), print p. 104", "ref": "the three nights", "quote": "They confined themselves to this cave for three nights, Friday, Saturday and Sunday" }
+      ],
+      "grade": "CERTAIN",
+      "variants": [],
+      "render_as": "solid",
+      "notes": "The label names the three nights and the night visits. On screen only the dark peak and, below it, a faint line of goats being led at dusk — a light echo, not a scene."
+    },
+    {
+      "id": "HIJ-012",
+      "section": "thawr",
+      "tag": "HISTORY",
+      "claim": "When the pursuers reached the mouth of the cave, Abu Bakr feared they would be seen; the Prophet (PBUH) said, 'Do not grieve; indeed Allah is with us' — and to Abu Bakr, 'Two and Allah is the Third of us.'",
+      "sources": [
+        { "work": "Sahih al-Bukhari 3922 (sounah.com mirror of sunnah.com numbering, read 2026-10-29)", "ref": "the two", "quote": "two and Allah is the Third of us" },
+        { "work": "Qur'an 9:40, Saheeh International (api.alquran.cloud, fetched 2026-10-29)", "ref": "9:40", "quote": "Do not grieve; indeed Allah is with us" }
+      ],
+      "grade": "CERTAIN",
+      "variants": [],
+      "render_as": "solid",
+      "notes": "The phase's ceiling line. The searchers are shown below the ledge at a distance; the cave mouth stays empty."
+    },
+    {
+      "id": "HIJ-013",
+      "section": "thawr",
+      "tag": "HISTORY",
+      "claim": "Quraysh set a hundred camels on the head of each of the two, blocked the roads out of Makkah and sent horsemen, footmen and trackers into the country.",
+      "sources": [
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), Migration of the Prophet (PBUH), print p. 104", "ref": "the search", "quote": "A price of 100 camels was set upon the head of each one" },
+        { "work": "Sahih al-Bukhari 3905 (sounah.com mirror of sunnah.com numbering, read 2026-10-29)", "ref": "the search", "quote": "the pursuers were following us" }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        { "note": "The hunt is canonical in outline; the hundred-camel figure is carried by Raheeq's ref to Bukhari 1/554 and was not read in the canonical text this session.", "sources": ["Raheeq, print p. 104", "Sahih al-Bukhari 3905"] }
+      ],
+      "render_as": "approx",
+      "notes": "On screen: a search line of faceless riders and spears crossing the plain below Thawr, no numbers and no bounty in the HUD."
+    },
+    {
+      "id": "HIJ-014",
+      "section": "thawr",
+      "tag": "HISTORY",
+      "claim": "The spider that spun its web across the cave mouth and the dove that nested there are not told in this chapter of Raheeq, nor in the Bukhari narratives read for this ledger, and their isnad could not be verified this session.",
+      "sources": [
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), Migration of the Prophet (PBUH), print pp. 103-108", "ref": "absent", "quote": "no spider or dove passage in the chapter" },
+        { "work": "Sahih al-Bukhari 3897-3923 (sounah.com mirror, read 2026-10-29)", "ref": "absent", "quote": "the cave narratives read here do not mention a web or a dove" }
+      ],
+      "grade": "UNKNOWN",
+      "variants": [
+        { "note": "Popular retellings carry the web and the dove. Under the grading policy an unverified report is not rendered, and the model's cave mouth is deliberately bare. To render it, the owner must approve a graded source.", "sources": ["researcher note"] }
+      ],
+      "render_as": "hidden",
+      "notes": "Recorded here so the refusal is explicit. No web, no dove, no nest in the model or the labels."
+    },
+    {
+      "id": "HIJ-015",
+      "section": "road",
+      "tag": "HISTORY",
+      "claim": "They left the cave with 'Amir b. Fuhayrah and the guide, and the guide led them along the sea-shore, by ways hardly trodden.",
+      "sources": [
+        { "work": "Sahih al-Bukhari 3905 (sounah.com mirror of sunnah.com numbering, read 2026-10-29)", "ref": "the sea-shore", "quote": "the guide led them along the sea-shore" },
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), Migration of the Prophet (PBUH), print p. 105", "ref": "the coastal route", "quote": "led them on hardly ever trodden ways along the coastal route" }
+      ],
+      "grade": "CERTAIN",
+      "variants": [],
+      "render_as": "solid",
+      "notes": "The road phase is the sea on the left and the escarpment on the right: the whole journey's geography in one frame."
+    },
+    {
+      "id": "HIJ-016",
+      "section": "road",
+      "tag": "HISTORY",
+      "claim": "At noon they found a rock with shade; Abu Bakr spread his cloak for the Prophet (PBUH) and went to look for food, met a shepherd boy, milked a sheep and cooled the milk with water for him, while the pursuers were still following.",
+      "sources": [
+        { "work": "Sahih al-Bukhari 3917 (sounah.com mirror of sunnah.com numbering, read 2026-10-29)", "ref": "the rock at noon", "quote": "we perceived a rock ... there was some shade under it ... I poured some water over the milk" }
+      ],
+      "grade": "CERTAIN",
+      "variants": [],
+      "render_as": "solid",
+      "notes": "A single shaded rock at the roadside, a cloak on the sand, a milk bowl, a few sheep — no figures at rest. The pursuers are a dust line on the southern horizon."
+    },
+    {
+      "id": "HIJ-017",
+      "section": "road",
+      "tag": "HISTORY",
+      "claim": "Whoever asked Abu Bakr who his companion was, he answered, 'This man shows me the Way'; they took him for a road guide, while he meant the way of right guidance.",
+      "sources": [
+        { "work": "Sahih al-Bukhari 3911 (sounah.com mirror of sunnah.com numbering, read 2026-10-29)", "ref": "the Way", "quote": "This man shows me the Way" }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        { "note": "One canonical chain, reported on Anas's authority; graded REPORTED rather than CERTAIN for the absence of a second independent source read this session.", "sources": ["Sahih al-Bukhari 3911"] }
+      ],
+      "render_as": "solid",
+      "notes": "Carried as the road label at the point where a rider passes: 'a man who shows the way'. No exchange is staged."
+    },
+    {
+      "id": "HIJ-018",
+      "section": "road",
+      "tag": "HISTORY",
+      "claim": "Suraqah b. Malik pursued them for the reward; his horse's forelegs sank into the ground, he asked the Prophet (PBUH) to invoke Allah for him and promised no harm, and was forgiven; he turned back and screened them from the pursuers.",
+      "sources": [
+        { "work": "Sahih al-Bukhari 3908 (sounah.com mirror of sunnah.com numbering, read 2026-10-29)", "ref": "Suraqa", "quote": "the forelegs of his horse sank into the ground ... Invoke Allah to rescue me, and I will not harm you" },
+        { "work": "Sahih al-Bukhari 3911 (sounah.com mirror of sunnah.com numbering, read 2026-10-29)", "ref": "the protector", "quote": "in the last part of it, he was a protector" }
+      ],
+      "grade": "CERTAIN",
+      "variants": [],
+      "render_as": "solid",
+      "notes": "A lone faceless rider on a horse at the crest, the horse's forelegs deep in the sand, a dust plume. No face, no armour, no weapon raised."
+    },
+    {
+      "id": "HIJ-019",
+      "section": "road",
+      "tag": "HISTORY",
+      "claim": "At the tents of Umm Ma'bad al-Khuza'iyyah, a rainless year had left the flock dry; at the Prophet's touch the goat gave milk, and he gave the household first and left them a full vessel. Her husband, hearing her account, recognised the man Quraysh sought.",
+      "sources": [
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), Migration of the Prophet (PBUH), print pp. 105-106", "ref": "Umm Ma'bad", "quote": "The Prophet touched its udders ... there flowed plenty of milk" }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        { "note": "Not in the Bukhari narratives read for this ledger; the account is sirah-only and its poetry is not rendered.", "sources": ["Raheeq, print pp. 105-106"] }
+      ],
+      "render_as": "approx",
+      "notes": "The tent, the mat, the goat and the full vessel; no woman and no travellers are shown. The label carries 'the milk at Umm Ma'bad's tent'."
+    },
+    {
+      "id": "HIJ-020",
+      "section": "road",
+      "tag": "HISTORY",
+      "claim": "Abu Buraydah, out for the reward, met the Prophet (PBUH), spoke with him and embraced Islam with seventy of his men, and tied his turban to his lance as a banner.",
+      "sources": [
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), Migration of the Prophet (PBUH), print pp. 106-107", "ref": "Abu Buraydah", "quote": "embraced Islam along with seventy of his men. He took off his turban, tied it round his lance" }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        { "note": "Sirah-only (Raheeq's ref: Rahmat al-lil'alameen 1/101); the number seventy is a sirah figure and is not shown on screen.", "sources": ["Raheeq, print pp. 106-107"] }
+      ],
+      "render_as": "approx",
+      "notes": "A single turbaned lance planted at the roadside and a small band of faceless men behind it; no number."
+    },
+    {
+      "id": "HIJ-021",
+      "section": "road",
+      "tag": "HISTORY",
+      "claim": "On the road they met az-Zubayr b. al-'Awwam (RA) at the head of a caravan returning from Syria, and he gave them two white garments.",
+      "sources": [
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), Migration of the Prophet (PBUH), print p. 107", "ref": "az-Zubayr", "quote": "met Az-Zubair at the head of a caravan returning from Syria ... two white garments" },
+        { "work": "Sahih al-Bukhari 1/554, as cited in Raheeq at this page", "ref": "the garments", "quote": "two white garments" }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        { "note": "The canonical ref is Raheeq's; the narrative was not read directly this session, so the entry stays REPORTED.", "sources": ["Raheeq, print p. 107"] }
+      ],
+      "render_as": "approx",
+      "notes": "A northbound caravan of three camels crosses the road phase at a distance; two white cloths hang from a pack. No meeting is staged."
+    },
+    {
+      "id": "HIJ-022",
+      "section": "quba",
+      "tag": "HISTORY",
+      "claim": "On Monday, 8 Rabi' al-Awwal, the Prophet (PBUH) arrived at Quba' and stayed with Kulthum b. al-Hadm for four days, Monday to Thursday.",
+      "sources": [
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), Migration of the Prophet (PBUH), print p. 107", "ref": "Quba", "quote": "On Monday, 8th Rabi' Al-Awwal ... arrived at Quba' ... four days" },
+        { "work": "Sahih al-Bukhari 3909 (sounah.com mirror of sunnah.com numbering, read 2026-10-29)", "ref": "Quba", "quote": "I migrated to Medina ... and alighted at Quba" }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        { "note": "The arrival at Quba' is canonical; the date and the four days with Kulthum b. al-Hadm are sirah-only. The day is DISPUTED against Madinah's 12 Rabi' (HIJ-031); the model shows the month only.", "sources": ["Raheeq, print p. 107", "Sahih al-Bukhari 3909"] }
+      ],
+      "render_as": "approx",
+      "notes": "Quba' is a palm village on the southern lip of the Madinah basin: groves, flat roofs, the first courses of the mosque. No figure in the courtyard."
+    },
+    {
+      "id": "HIJ-023",
+      "section": "quba",
+      "tag": "HISTORY",
+      "claim": "In those days the foundation of the mosque of Quba' was laid, the mosque the Qur'an calls 'founded on righteousness from the first day'.",
+      "sources": [
+        { "work": "Qur'an 9:108, Saheeh International (api.alquran.cloud, fetched 2026-10-29)", "ref": "9:108", "quote": "A mosque founded on righteousness from the first day" },
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), Migration of the Prophet (PBUH), print p. 107", "ref": "the foundation", "quote": "the foundation of Quba' Mosque was laid on the basis of pure piety" }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        { "note": "The verse is certain; its identification with Quba' rests on the sirah and the tafsir tradition, so the claim is REPORTED and the verse is shown without an equation sign.", "sources": ["Qur'an 9:108", "Raheeq, print p. 107"] }
+      ],
+      "render_as": "solid",
+      "notes": "A low wall of stone courses, palm-trunk columns laid ready, a square marked on the ground. The verse overlay sits at Quba'."
+    },
+    {
+      "id": "HIJ-024",
+      "section": "quba",
+      "tag": "HISTORY",
+      "claim": "'Ali (RA) stayed in Makkah three days after the departure to return the trusts the Prophet (PBUH) held, then took the road and caught up with him at Quba'.",
+      "sources": [
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), Migration of the Prophet (PBUH), print p. 107", "ref": "'Ali's return", "quote": "'Ali hung back in Makkah for three days to return the trusts" }
+      ],
+      "grade": "REPORTED",
+      "variants": [],
+      "render_as": "approx",
+      "notes": "A single laden camel entering Quba' from the south late in the phase, a dust trail behind it. The label carries the trusts."
+    },
+    {
+      "id": "HIJ-025",
+      "section": "quba",
+      "tag": "HISTORY",
+      "claim": "Asma' bint Abi Bakr (RA), at full term, alighted at Quba' and gave birth to 'Abdullah b. az-Zubayr (RA), the first child born among the Emigrants in Madinah; he was brought to the Prophet (PBUH), who chewed a date and put its juice in the child's mouth.",
+      "sources": [
+        { "work": "Sahih al-Bukhari 3909 (sounah.com mirror of sunnah.com numbering, read 2026-10-29)", "ref": "the first child", "quote": "alighted at Quba where I gave birth to him ... the first thing that entered the child's stomach was the saliva of Allah's Messenger" },
+        { "work": "Sahih al-Bukhari 3910 (sounah.com mirror of sunnah.com numbering, read 2026-10-29)", "ref": "the first child", "quote": "The first child who was born in the Islamic Land ... amongst the Emigrants, was 'Abdullah bin Az-Zubair" }
+      ],
+      "grade": "CERTAIN",
+      "variants": [],
+      "render_as": "solid",
+      "notes": "The birth is carried by a knot of palm fronds tied at a door in Quba' and one label. No mother and no child are depicted."
+    },
+    {
+      "id": "HIJ-026",
+      "section": "entry",
+      "tag": "HISTORY",
+      "claim": "Near al-Harrah the Ansar came out to meet them with their arms; the Prophet (PBUH) and Abu Bakr rode on, and the people of Madinah came out saying, 'Allah's Prophet has come!'",
+      "sources": [
+        { "work": "Sahih al-Bukhari 3911 (sounah.com mirror of sunnah.com numbering, read 2026-10-29)", "ref": "al-Harra", "quote": "alighted by the side of the Al-Harra and sent a message to the Ansar ... carrying their arms, surrounded them" },
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), Migration of the Prophet (PBUH), print p. 107", "ref": "the watchers", "quote": "crowds came flocking out of Madinah ... Your grandfather has come" }
+      ],
+      "grade": "CERTAIN",
+      "variants": [],
+      "render_as": "solid",
+      "notes": "The entry is the one place in the model with armed men, and they are the Ansar's escort: faceless, spears upright, no fighting. The black harra is the wall behind them."
+    },
+    {
+      "id": "HIJ-027",
+      "section": "entry",
+      "tag": "HISTORY",
+      "claim": "The camel went on with slackened rein and knelt at the site of the mosque in the quarter of Banu an-Najjar; the Prophet (PBUH) said, 'This camel is commanded by Allah; wherever it stops, that will be my abode,' and alighted at the house of Abu Ayyub al-Ansari (RA).",
+      "sources": [
+        { "work": "Sahih al-Bukhari 3911 (sounah.com mirror of sunnah.com numbering, read 2026-10-29)", "ref": "Abu Ayyub", "quote": "the Prophet went on till he alighted near the house of Abu Ayub" },
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), Migration of the Prophet (PBUH), print p. 108", "ref": "the camel", "quote": "This camel is commanded by Allah, wherever it stops, that will be my abode" }
+      ],
+      "grade": "CERTAIN",
+      "variants": [
+        { "note": "The alighting at Abu Ayyub's is canonical; the slackened rein, the double kneeling and the rising again are sirah-only and are staged only as the camel standing at the door, without the double movement.", "sources": ["Sahih al-Bukhari 3911", "Raheeq, print p. 108"] }
+      ],
+      "render_as": "solid",
+      "notes": "An unridden camel stands at a courtyard gate in the palms; the door behind it is open and empty. The camera holds the camel and the gate, never a rider."
+    },
+    {
+      "id": "HIJ-028",
+      "section": "entry",
+      "tag": "HISTORY",
+      "claim": "The girls of Madinah chanted verses of welcome as the procession came in, and the Prophet (PBUH) halted in the vale of Banu Salim and prayed the Friday prayer with a hundred others.",
+      "sources": [
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), Migration of the Prophet (PBUH), print pp. 107-108", "ref": "the welcome", "quote": "The girls of the Madinese used to chant beautiful verses of welcome" },
+        { "work": "Sahih al-Bukhari 1/555, as cited in Raheeq at this page", "ref": "the Friday prayer", "quote": "he performed his Friday prayer with a hundred others" }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        { "note": "The welcome verses (Tala'a al-badru 'alayna) are sirah and later song tradition, not in the two Sahihs; they are named in the ledger and NOT printed in full on screen. The Friday prayer's canonical ref is Raheeq's and was not read directly.", "sources": ["Raheeq, print pp. 107-108"] }
+      ],
+      "render_as": "approx",
+      "notes": "The entry phase's sound bed carries a distant women's chorus of welcome (a recorded take, not synthesized); the lyrics are not displayed. No girls are depicted."
+    },
+    {
+      "id": "HIJ-029",
+      "section": "madinah",
+      "tag": "HISTORY",
+      "claim": "The Prophet (PBUH) stayed in Abu Ayyub's house until the mosque and his rooms were built; the mosque was of adobe bricks, its roof on palm trunks, and he took part in the carrying of the bricks.",
+      "sources": [
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), Life in Madinah, print pp. 108-109, and the mosque passages following", "ref": "the mosque", "quote": "the mosque was built of adobe bricks ... palm trunks" },
+        { "work": "Sahih al-Bukhari 1/555, as cited in Raheeq", "ref": "the stay", "quote": "the Prophet stayed with Abu Ayyub until the mosque was built" }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        { "note": "The building fabric (adobe, palm trunks, the rooms along the east wall) is sirah and hadith-adjacent but was not read in a canonical text this session; graded REPORTED.", "sources": ["Raheeq, Life in Madinah", "later sirah chapters"] }
+      ],
+      "render_as": "approx",
+      "notes": "The mosque phase shows the courtyard, the three gates, the palm-trunk columns, the shaded prayer ground and the row of rooms; it is deliberately plain, with no ornament."
+    },
+    {
+      "id": "HIJ-030",
+      "section": "madinah",
+      "tag": "HISTORY",
+      "claim": "The Prophet's household — Sawdah, Fatimah, Umm Kulthum, Usamah b. Zayd, Umm Ayman and 'A'ishah (RA) with Abu Bakr's household — arrived after him; Zaynab (RA) stayed in Makkah with her husband until Badr. When Abu Bakr and Bilal fell ill with the Madinah fever, the Prophet (PBUH) prayed: 'O Allah, make us love Madinah as we loved Makkah, or more.'",
+      "sources": [
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), Migration of the Prophet (PBUH), print p. 108", "ref": "the household", "quote": "there arrived the Prophet's spouse Sawdah, his two daughters Fatimah and Umm Kulthum" },
+        { "work": "Sahih al-Bukhari 1/588, as cited in Raheeq at this page", "ref": "the prayer for Madinah", "quote": "O Allah, we entreat You to establish in our hearts a strong love for Madinah" }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        { "note": "The household arrivals are sirah; the fever and the prayer are a canonical hadith cited by Raheeq (Bukhari 1/588) but not read directly this session.", "sources": ["Raheeq, print p. 108"] }
+      ],
+      "render_as": "approx",
+      "notes": "The closing city phase carries this as the household's camels coming in at dusk and the palms of Madinah, not as a scene of illness."
+    },
+    {
+      "id": "HIJ-031",
+      "section": "madinah",
+      "tag": "HISTORY",
+      "claim": "The sources differ on the day of the arrival: Quba' on 8 Rabi' al-Awwal and Madinah on 12 Rabi' al-Awwal are both transmitted, and the month is agreed while the day is not.",
+      "sources": [
+        { "work": "Raheeq al-Makhtum (MSA NIU English ed.), Migration of the Prophet (PBUH), print pp. 107-108", "ref": "Quba 8 Rabi' I; Madinah the following Friday", "quote": "On Monday, 8th Rabi' Al-Awwal ... arrived at Quba'" },
+        { "work": "Widely transmitted 12 Rabi' al-Awwal date for the entry into Madinah (sirah and later tradition)", "ref": "the 12th", "quote": "12 Rabi' al-Awwal" }
+      ],
+      "grade": "DISPUTED",
+      "variants": [
+        { "note": "The model therefore says 'Rabi' al-Awwal, 1 AH' in the HUD and never prints a day number. Both readings are held here; neither is harmonised.", "sources": ["Raheeq, print pp. 107-108", "the 12 Rabi' I tradition"] }
+      ],
+      "render_as": "approx",
+      "notes": "This is a deliberate refusal to choose between transmitted days. The timeline shows the month only."
+    },
+    {
+      "id": "HIJ-032",
+      "section": "madinah",
+      "tag": "HISTORY",
+      "claim": "The Hijrah became the epoch of the Muslim calendar; and the Prophet (PBUH) taught that after the conquest of Makkah there is no hijrah, but jihad and good intention.",
+      "sources": [
+        { "work": "Sahih al-Bukhari 3899 (sounah.com mirror of sunnah.com numbering, read 2026-10-29)", "ref": "no hijrah after the conquest", "quote": "There is no more Hijrah (i.e. migration) after the Conquest of Mecca" },
+        { "work": "Sahih al-Bukhari 3900 (sounah.com mirror of sunnah.com numbering, read 2026-10-29)", "ref": "the reward that remains", "quote": "the deeds that are still rewardable ... are Jihad and good intentions" }
+      ],
+      "grade": "CERTAIN",
+      "variants": [
+        { "note": "The epoch (Umar's calendar) is historical fact outside the hadith text read here; the model marks the era as '1 AH' and prints no argument for it.", "sources": ["Sahih al-Bukhari 3899", "Sahih al-Bukhari 3900"] }
+      ],
+      "render_as": "solid",
+      "notes": "The closing frame is the city at dawn with the Qur'an's line on the Ansar (59:9). The 'no hijrah after the conquest' teaching is held here, not shown as a slogan."
+    }
+  ]
+}

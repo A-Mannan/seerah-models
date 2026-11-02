@@ -71,6 +71,8 @@ body.is-ur .hmap-here-place { font-family: var(--urdu); }
   transition: border-color 180ms var(--ease), color 180ms var(--ease);
 }
 .hmap-mode:hover { border-color: var(--brass); color: var(--bone); }
+.hmap-3d { border-color: rgba(200, 168, 75, 0.45); color: var(--brass-soft); }
+.hmap-3d:hover { background: var(--brass-wash); border-color: var(--brass); color: var(--bone); }
 .hmap-head-actions { display: flex; gap: 8px; flex: 0 0 auto; align-items: center; }
 .hmap-close {
   flex: 0 0 auto; width: 40px; height: 40px; border-radius: var(--radius-sm);
@@ -129,6 +131,9 @@ body.is-ur .hmap-foot p { font-family: var(--urdu); line-height: 1.9; }
 }
 .hmap-hijrah-t { font-family: var(--sans); font-size: 10.5px; font-weight: 500; fill: var(--brass-soft); letter-spacing: 0.04em; }
 .hmap-hijrah-ar { font-family: var(--arabic); font-size: 12.5px; fill: var(--brass-soft); }
+.hmap-route-hit { fill: transparent; pointer-events: all; }
+.hmap-route.is-here .hmap-hijrah-t,
+.hmap-route.is-here .hmap-hijrah-ar { fill: #f2d99a; }
 
 .hmap-city circle { fill: none; stroke: rgba(236, 232, 223, 0.66); stroke-width: 1.3; }
 .hmap-en { font-family: var(--sans); font-size: 11px; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; fill: rgba(236, 232, 223, 0.78); }
@@ -168,6 +173,11 @@ body.is-ur .hmap-foot p { font-family: var(--urdu); line-height: 1.9; }
 .hmap-svg.has-focus .hmap-dunes { opacity: 0.5; }
 .hmap-svg.has-focus .hmap-road-t { opacity: 0.5; }
 .hmap-svg.has-focus .hmap-field.is-here { opacity: 1; }
+/* focused on the road: the other fields are not context, they are noise.
+   Makkah stays: it is where the road begins. */
+.hmap-svg.has-focus.is-route .hmap-m:not(.is-here):not([data-key="makkah"]) { opacity: 0; }
+.hmap-svg.has-focus.is-route .hmap-field[data-key="makkah"] { opacity: 0.55; }
+.hmap-svg.has-focus.is-route .hmap-road-t { opacity: 0; }
 .hmap-svg.has-focus .hmap-sea-t,
 .hmap-svg.has-focus .hmap-sea-ar { opacity: 0.6; }
 
@@ -188,22 +198,32 @@ body.is-ur .hmap-foot p { font-family: var(--urdu); line-height: 1.9; }
 .tool-map svg { width: 15px; height: 15px; }
 /* on a narrow bar the map goes icon-only, like the bar's other tools */
 @media (max-width: 480px) {
+  /* three controls in a 320px head: wrap rather than clip the first button */
+  .hmap-head-actions { flex-wrap: wrap; }
+  .hmap-mode { height: 34px; padding: 0 9px; font-size: 11px; }
+  .hmap-close { width: 34px; height: 34px; }
   .tool-map span { display: none; }
   .tool-map { padding: 0 9px; }
 }
 
 @media (max-width: 700px) {
   .hmap-sheet { padding: calc(12px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom)); }
-  .hmap-title { font-size: 24px; }
+  /* the head stacks on a phone: title first, the controls beneath it, so the
+     actions never squeeze the plate into a column of single words */
+  .hmap-head { flex-direction: column; align-items: stretch; gap: 9px; }
+  .hmap-head-actions { justify-content: flex-end; }
+  .hmap-kicker { display: none; }
+  .hmap-title { font-size: 22px; line-height: 1.08; }
   .hmap-note { display: none; }
+  .hmap-here { margin-top: 7px; gap: 8px; }
+  .hmap-here-name { font-size: 18px; }
+  .hmap-mode { height: 36px; padding: 0 10px; font-size: 11.5px; }
+  .hmap-close { width: 36px; height: 36px; }
   /* the viewBox zoom carries the framing: the sheet fills the phone at every
      depth, so nothing pans and nothing needs a scroll rail */
-  .hmap-frame { overflow: hidden; }
-  .hmap-svg { height: 100%; }
-  .hmap-here-name { font-size: 19px; }
-  .hmap-here { gap: 8px; }
-  .hmap-mode { padding: 0 10px; font-size: 12px; }
-  .hmap-foot { flex-direction: column; gap: 2px; }
+  .hmap-frame { overflow: hidden; align-items: center; padding: 8px 0; }
+  .hmap-svg { height: 100%; width: 100%; }
+  .hmap-foot { flex-direction: column; gap: 2px; margin-top: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {

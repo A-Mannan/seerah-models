@@ -17,6 +17,7 @@
 
   /* the seven fields: brass markers; Muʿtah lives on the Levant sheet */
   var FIELDS = [
+    { key: 'hijrah',  x: 200, y: 462, en: 'the Hijrah', ar: 'الهجرة', ur: 'ہجرت', route: true },
     { key: 'badr',    x: 168, y: 326, en: 'Badr',    ar: 'بدر',    ur: 'بدر' },
     { key: 'uhud',    x: 270, y: 218, en: 'Uhud',    ar: 'أُحد',   ur: 'اُحد' },
     { key: 'khandaq', x: 244, y: 268, en: 'Khandaq', ar: 'الخندق', ur: 'خندق' },
@@ -28,6 +29,7 @@
 
   /* where each field's sheet opens: centre and zoom of the viewBox move */
   var FOCUS = {
+    hijrah:  { cx: 212, cy: 386, s: 1.7 },
     badr:    { cx: 172, cy: 330, s: 2.3 },
     uhud:    { cx: 266, cy: 232, s: 2.5 },
     khandaq: { cx: 254, cy: 252, s: 2.6 },
@@ -35,6 +37,11 @@
     makkah:  { cx: 292, cy: 486, s: 2.4 },
     hunayn:  { cx: 300, cy: 482, s: 2.8 },
     mutah:   { cx: 786, cy: 126, s: 2.7 }
+  };
+  /* a portrait crop for the one field that is a road: the sheet on a phone
+     has more height than width, and the migration runs north along the coast */
+  var FOCUS_PHONE = {
+    hijrah: [78, 148, 322, 484]
   };
 
   var T = {
@@ -76,7 +83,9 @@
   function svg(links) {
     var s = '';
     var i;
-    for (i = 0; i < FIELDS.length; i++) s += fieldMarker(FIELDS[i], links[FIELDS[i].key] || '#');
+    for (i = 0; i < FIELDS.length; i++) {
+      if (!FIELDS[i].route) s += fieldMarker(FIELDS[i], links[FIELDS[i].key] || '#');
+    }
     /* the caravan road, drawn twice: once as the line, once as its label rail */
     var ROAD = 'M280,492 C238,466 196,438 164,410 C138,388 120,356 112,334 Q140,324 168,326 C202,306 236,274 262,242 C270,216 276,186 281,158 C286,124 290,90 292,58';
     var coast = 'M50,34 L46,66 L49,96 L58,132 L68,162 L76,190 L84,222 L88,252 L94,284 L101,310 L108,330 L116,352 L124,372 L130,394 L138,424 L146,458 L152,492 L160,528 L170,570 L180,616';
@@ -84,7 +93,7 @@
     var lining = coast.replace(/L(\d+),/g, function (m, x) { return 'L' + (+x + 7) + ','; });
     var lining2 = coast.replace(/L(\d+),/g, function (m, x) { return 'L' + (+x + 16) + ','; });
     return (
-    '<svg class="hmap-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="The Ḥijāz: the Red Sea coast, Makkah and Madinah, and the seven fields of the series">' +
+    '<svg class="hmap-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="The Ḥijāz: the Red Sea coast, Makkah and Madinah, and the eight fields of the series">' +
       '<defs><path id="hmap-roadpath" d="' + ROAD + '" fill="none"/></defs>' +
       /* land, sea, the coast and its lining */
       '<rect class="hmap-land" x="0" y="0" width="' + W + '" height="' + H + '"/>' +
@@ -116,8 +125,14 @@
       '<path class="hmap-spur" d="M281,158 Q290,152 300,150"/>' +
       /* the Hijrah: the shore road the guide took (HIJ-015) */
       '<path class="hmap-hijrah" d="M280,492 C284,502 288,509 290,514 C268,528 228,538 196,528 C174,520 162,506 166,494 C160,478 156,464 150,452 C146,438 148,426 150,414 C152,398 152,384 150,380 C152,368 156,356 168,338 C178,322 196,304 208,292 C218,280 228,268 242,254 C250,248 256,244 262,242"/>' +
-      '<text class="hmap-hijrah-t" x="200" y="462" data-en="the Hijrah · 1 AH" data-ur="ہجرت · ۱ ہجری">the Hijrah · 1 AH</text>' +
-      '<text class="hmap-hijrah-ar" x="200" y="476" lang="ar" dir="rtl">الهجرة</text>' +
+      /* the road is itself a field: its label is the door and the focus mark */
+      '<g class="hmap-m hmap-field hmap-route" data-key="hijrah">' +
+        '<a class="hmap-hit" href="' + (links.hijrah || '#') + '" role="link" aria-label="the Hijrah — open the model">' +
+          '<rect class="hmap-route-hit" x="184" y="444" width="116" height="38"/>' +
+        '</a>' +
+        '<text class="hmap-hijrah-t" x="200" y="462" data-en="the Hijrah · 1 AH" data-ur="ہجرت · ۱ ہجری">the Hijrah · 1 AH</text>' +
+        '<text class="hmap-hijrah-ar" x="200" y="476" lang="ar" dir="rtl">الهجرة</text>' +
+      '</g>' +
       '<path class="hmap-leader" d="M198,458 C182,454 170,450 160,446"/>' +
       '<circle class="hmap-dot" cx="290" cy="514" r="2"/>' +
       text(299, 519, 'hmap-tiny', T.en.thawr, T.ur.thawr, 'start') +
@@ -177,18 +192,22 @@
         else a.removeAttribute('aria-current');
       });
       inset.classList.toggle('is-here-host', !!currentKey && currentKey === 'mutah');
+      root.classList.toggle('is-route', currentKey === 'hijrah');
+      svgEl.classList.toggle('is-route', currentKey === 'hijrah');
     }
     if (opts.current) setCurrent(opts.current);
 
     /* the viewBox is the sheet's camera: it pans, it zooms, it travels */
     function clampBox(box) {
+      /* keep the caller's aspect: a portrait crop is a legitimate sheet */
       var w = Math.max(70, Math.min(W, box[2]));
-      var h = w * (H / W);
+      var h = Math.max(70, Math.min(H, box[3]));
       var x = Math.max(0, Math.min(W - w, box[0]));
       var y = Math.max(0, Math.min(H - h, box[1]));
       return [x, y, w, h];
     }
     function targetBox(key) {
+      if (window.innerWidth <= 700 && FOCUS_PHONE[key]) return clampBox(FOCUS_PHONE[key]);
       var f = FOCUS[key];
       if (!f) return [0, 0, W, H];
       return clampBox([f.cx - W / f.s / 2, f.cy - H / f.s / 2, W / f.s, H / f.s]);
