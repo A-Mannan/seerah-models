@@ -257,36 +257,56 @@
   }, 12, 9);
 
   var kiswaTex = canvasTex(128, 128, function (g) {
+    /* the covering hangs in panels: a seam at the tile edge and a soft sheen
+       down each panel, no inscription and no motif invented */
     g.fillStyle = '#171512'; g.fillRect(0, 0, 128, 128);
-    for (var i = 0; i < 2200; i++) {
-      var a = 0.04 + Math.random() * 0.08;
+    for (var i = 0; i < 1400; i++) {
+      var a = 0.025 + Math.random() * 0.05;
       g.strokeStyle = 'rgba(170,150,110,' + a + ')';
       var x = Math.random() * 128, y = Math.random() * 128;
-      g.beginPath(); g.moveTo(x, y); g.lineTo(x + 5 + Math.random() * 8, y); g.stroke();
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + 4 + Math.random() * 6, y); g.stroke();
     }
-    g.strokeStyle = 'rgba(196,162,82,0.18)';
-    g.lineWidth = 0.6;
-    for (var gy = 0; gy < 128; gy += 8) { g.beginPath(); g.moveTo(0, gy); g.lineTo(128, gy); g.stroke(); }
-  }, 3, 3);
+    /* the panel seam and its lit fold */
+    g.strokeStyle = 'rgba(0,0,0,0.9)'; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(1, 0); g.lineTo(1, 128); g.stroke();
+    g.strokeStyle = 'rgba(206,182,132,0.20)'; g.lineWidth = 4;
+    g.beginPath(); g.moveTo(6, 0); g.lineTo(6, 128); g.stroke();
+    g.strokeStyle = 'rgba(206,182,132,0.14)'; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(122, 0); g.lineTo(122, 128); g.stroke();
+  }, 8, 2);
 
-  var hizamTex = canvasTex(256, 64, function (g) {
-    g.fillStyle = '#b9903f'; g.fillRect(0, 0, 256, 64);
-    g.fillStyle = '#7d5f22';
-    for (var x = 0; x < 256; x += 32) {
-      g.beginPath(); g.moveTo(x + 16, 8); g.lineTo(x + 28, 32); g.lineTo(x + 16, 56); g.lineTo(x + 4, 32); g.closePath(); g.fill();
+  var hizamTex = canvasTex(512, 96, function (g) {
+    /* the belt of the covering: black cloth with gold embroidery. The marks
+       are an interlace, not an inscription — no name or verse is invented. */
+    g.fillStyle = '#15130f'; g.fillRect(0, 0, 512, 96);
+    g.fillStyle = '#c9a24a';
+    g.fillRect(0, 5, 512, 4); g.fillRect(0, 87, 512, 4);
+    g.strokeStyle = 'rgba(233,201,130,0.5)'; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(0, 12.5); g.lineTo(512, 12.5); g.stroke();
+    g.beginPath(); g.moveTo(0, 83.5); g.lineTo(512, 83.5); g.stroke();
+    g.strokeStyle = '#c9a24a'; g.lineWidth = 2.4;
+    for (var x = 12; x < 512; x += 24) {
+      g.beginPath(); g.arc(x, 48, 11, 0, Math.PI * 2); g.stroke();
+      g.beginPath(); g.arc(x + 12, 48, 5, 0.3, Math.PI * 1.7); g.stroke();
     }
-    g.strokeStyle = '#e3c27a'; g.lineWidth = 2;
-    g.strokeRect(1, 1, 254, 62);
-  }, 5, 1);
+    g.fillStyle = '#dcb75f';
+    for (var d = 24; d < 512; d += 48) {
+      g.beginPath(); g.arc(d, 30, 2.0, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(d, 66, 2.0, 0, Math.PI * 2); g.fill();
+    }
+  }, 3, 1);
 
   var sitaraTex = canvasTex(128, 256, function (g) {
-    g.fillStyle = '#191612'; g.fillRect(0, 0, 128, 256);
-    g.strokeStyle = '#c9a24a'; g.lineWidth = 4; g.strokeRect(8, 8, 112, 240);
-    g.strokeStyle = '#e2c483'; g.lineWidth = 1.5;
-    for (var y = 26; y < 240; y += 26) {
-      g.beginPath(); g.moveTo(20, y); g.lineTo(108, y); g.stroke();
-      g.beginPath(); g.arc(64, y + 10, 7, 0, Math.PI * 2); g.stroke();
-    }
+    /* a plain hanging with an embroidered border: no inscription invented */
+    g.fillStyle = '#14110d'; g.fillRect(0, 0, 128, 256);
+    g.strokeStyle = '#b8933f'; g.lineWidth = 2; g.strokeRect(6, 6, 116, 244);
+    g.strokeStyle = 'rgba(216,184,119,0.35)'; g.lineWidth = 1;
+    g.strokeRect(11, 11, 106, 234);
+    g.strokeStyle = '#b8933f'; g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(64, 26); g.lineTo(76, 46); g.lineTo(64, 66); g.lineTo(52, 46); g.closePath(); g.stroke();
+    g.beginPath(); g.moveTo(64, 190); g.lineTo(76, 210); g.lineTo(64, 230); g.lineTo(52, 210); g.closePath(); g.stroke();
+    g.strokeStyle = 'rgba(184,147,63,0.55)'; g.lineWidth = 1;
+    for (var sy = 78; sy < 186; sy += 12) { g.beginPath(); g.moveTo(34, sy); g.lineTo(94, sy); g.stroke(); }
   }, 1, 1);
 
   /* ------------------------------ the Ḥaram floor */
@@ -331,72 +351,143 @@
   kaaba.position.set(0, 0.08, 0);
   kaaba.userData.keep = true;
   var KW = 11.4, KD = 12.4, KH = 10.8;
-  var kiswaM = new THREE.MeshLambertMaterial({ map: kiswaTex, color: 0x2a2721 });
-  var goldM = new THREE.MeshLambertMaterial({ color: 0xc9a24a, emissive: 0x2a1c05 });
-  var goldTexM = new THREE.MeshLambertMaterial({ map: hizamTex, color: 0xd3ad5c, emissive: 0x241804 });
-  var darkWood = new THREE.MeshLambertMaterial({ color: 0x2b2117 });
-  var marble = new THREE.MeshLambertMaterial({ color: 0xbcb3a0 });
+  var KB = 0.34;   /* the shadharwān: the marble base the covering hangs over */
+  /* the covering is cloth over a volume, not a black void: a soft sheen and
+     a barely-there emissive keep the shaded faces readable */
+  var kiswaM = new THREE.MeshStandardMaterial({ map: kiswaTex, color: 0x2a2620, roughness: 0.62, metalness: 0.02, emissive: 0x070605 });
+  var goldM = new THREE.MeshStandardMaterial({ color: 0xd0a94f, roughness: 0.42, metalness: 0.16, emissive: 0x241804 });
+  var goldTexM = new THREE.MeshStandardMaterial({ map: hizamTex, color: 0xffffff, roughness: 0.46, metalness: 0.14, emissive: 0x140e03 });
+  var marble = new THREE.MeshLambertMaterial({ color: 0xb0a58f });
 
   var body = new THREE.Mesh(new THREE.BoxGeometry(KW, KH, KD), kiswaM);
-  body.position.y = KH / 2;
+  body.position.y = KB + KH / 2;
   body.castShadow = true; body.receiveShadow = true;
   kaaba.add(body);
-  /* the plinth the House stands on */
-  var plinth = new THREE.Mesh(new THREE.BoxGeometry(KW + 0.7, 0.28, KD + 0.7), marble);
-  plinth.position.y = 0.02; plinth.castShadow = true; plinth.receiveShadow = true;
-  kaaba.add(plinth);
-  /* the gold band and the top edge */
-  var band = new THREE.Mesh(new THREE.BoxGeometry(KW + 0.12, 0.62, KD + 0.12), goldTexM);
-  band.position.y = 7.25; band.castShadow = true; kaaba.add(band);
-  var capBand = new THREE.Mesh(new THREE.BoxGeometry(KW + 0.14, 0.2, KD + 0.14), goldM);
-  capBand.position.y = KH - 0.14; capBand.castShadow = true; kaaba.add(capBand);
-  /* the mīzāb on the Ḥijr side */
-  var mizab = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.16, 1.5), goldM);
-  mizab.position.set(-1.6, KH + 0.03, -KD / 2 - 0.62);
-  mizab.rotation.x = 0.16; mizab.castShadow = true; kaaba.add(mizab);
+  /* the shadharwān: two shallow marble steps, so the House stands and does not sit */
+  var shad1 = new THREE.Mesh(new THREE.BoxGeometry(KW + 1.7, 0.16, KD + 1.7), new THREE.MeshLambertMaterial({ color: 0xb8ad96 }));
+  shad1.position.y = 0.08; shad1.castShadow = true; shad1.receiveShadow = true; kaaba.add(shad1);
+  var shad2 = new THREE.Mesh(new THREE.BoxGeometry(KW + 0.95, 0.16, KD + 0.95), marble);
+  shad2.position.y = 0.24; shad2.castShadow = true; shad2.receiveShadow = true; kaaba.add(shad2);
+  /* the hem: the covering flares over the base instead of ending in a line */
+  var hem = new THREE.Mesh(new THREE.BoxGeometry(KW + 0.34, 0.60, KD + 0.34),
+    new THREE.MeshStandardMaterial({ color: 0x17140f, roughness: 0.82, metalness: 0.02 }));
+  hem.position.y = KB + 0.30; hem.castShadow = true; hem.receiveShadow = true; kaaba.add(hem);
+  /* the ḥizām: a wide embroidered belt, and the gold selvedge at the top */
+  var band = new THREE.Mesh(new THREE.BoxGeometry(KW + 0.12, 0.92, KD + 0.12), goldTexM);
+  band.position.y = KB + 6.95; band.castShadow = true; kaaba.add(band);
+  var capBand = new THREE.Mesh(new THREE.BoxGeometry(KW + 0.14, 0.22, KD + 0.14), goldM);
+  capBand.position.y = KB + KH - 0.13; capBand.castShadow = true; kaaba.add(capBand);
+  /* the mīzāb on the west wall, over the Ḥijr side */
+  var mizab = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.16, 0.3), goldM);
+  mizab.position.set(-KW / 2 - 0.62, KB + KH + 0.03, -1.7);
+  mizab.rotation.z = -0.13; mizab.castShadow = true; kaaba.add(mizab);
+  var mizabLip = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.22, 0.34), new THREE.MeshLambertMaterial({ color: 0xa07f3a }));
+  mizabLip.position.set(-KW / 2 - 1.36, KB + KH - 0.10, -1.7); kaaba.add(mizabLip);
   /* the door, raised, on the north-east face (+z) */
   var door = new THREE.Group();
-  var doorPanel = new THREE.Mesh(new THREE.BoxGeometry(2.2, 4.3, 0.14), darkWood);
+  var doorGold = new THREE.MeshStandardMaterial({ color: 0xa8843a, roughness: 0.46, metalness: 0.20, emissive: 0x1a1204 });
+  var doorPanel = new THREE.Mesh(new THREE.BoxGeometry(2.2, 4.3, 0.16), doorGold);
   doorPanel.position.set(0, 0, 0.02); door.add(doorPanel);
-  /* a real gold frame: four bars on the face, not a box behind the panel */
-  [[0, 2.2, 2.55, 0.16], [0, -2.2, 2.55, 0.16], [-1.22, 0, 0.16, 4.55], [1.22, 0, 0.16, 4.55]].forEach(function (f) {
-    var bar = new THREE.Mesh(new THREE.BoxGeometry(f[2], f[3], 0.08), goldM);
+  /* the dark chasing: a border and two bands cut into the gold face */
+  var chase = new THREE.MeshLambertMaterial({ color: 0x241a0c });
+  [[0, 2.0, 1.92, 0.07], [0, -2.0, 1.92, 0.07], [-0.93, 0, 0.07, 3.94], [0.93, 0, 0.07, 3.94]].forEach(function (f) {
+    var bar = new THREE.Mesh(new THREE.BoxGeometry(f[2], f[3], 0.05), chase);
     bar.position.set(f[0], f[1], 0.11); door.add(bar);
   });
-  var inset = new THREE.Mesh(new THREE.BoxGeometry(2.0, 4.0, 0.06), new THREE.MeshLambertMaterial({ color: 0x201a12 }));
-  inset.position.set(0, 0, 0.1); door.add(inset);
-  for (var di = 0; di < 3; di++) {
-    var strip = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.06, 0.04), goldM);
-    strip.position.set(0, -1.5 + di * 1.5, 0.14); door.add(strip);
-  }
-  door.position.set(3.0, 2.45, KD / 2 + 0.06);
+  [-0.62, 0.62].forEach(function (yy) {
+    var b = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.09, 0.05), chase);
+    b.position.set(0, yy, 0.11); door.add(b);
+  });
+  /* the leaf's centre joint and the shadow under the lintel */
+  var joint = new THREE.Mesh(new THREE.BoxGeometry(0.07, 3.94, 0.05), chase);
+  joint.position.set(0, 0, 0.12); door.add(joint);
+  var lintelShade = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.16, 0.05), new THREE.MeshLambertMaterial({ color: 0x0f0b06 }));
+  lintelShade.position.set(0, 2.02, 0.12); door.add(lintelShade);
+  /* a gold boss in the middle of the leaf */
+  var boss = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.06, 10), goldM);
+  boss.rotation.x = Math.PI / 2; boss.position.set(0, 1.32, 0.13); door.add(boss);
+  /* the raised gold frame around the leaf */
+  [[0, 2.2, 2.55, 0.16], [0, -2.2, 2.55, 0.16], [-1.22, 0, 0.16, 4.55], [1.22, 0, 0.16, 4.55]].forEach(function (f) {
+    var bar = new THREE.Mesh(new THREE.BoxGeometry(f[2], f[3], 0.08), goldM);
+    bar.position.set(f[0], f[1], 0.13); door.add(bar);
+  });
+  door.position.set(3.0, KB + 2.45, KD / 2 + 0.06);
   kaaba.add(door);
   /* the sitara beside the door */
-  var sitara = new THREE.Mesh(new THREE.BoxGeometry(2.2, 4.8, 0.09), new THREE.MeshLambertMaterial({ map: sitaraTex, color: 0xe0c07c }));
-  sitara.position.set(-0.2, 3.6, KD / 2 + 0.04);
+  var sitara = new THREE.Mesh(new THREE.BoxGeometry(2.5, 5.2, 0.09), new THREE.MeshLambertMaterial({ map: sitaraTex, color: 0xd8b877 }));
+  sitara.position.set(-0.35, KB + 3.55, KD / 2 + 0.04);
+  sitara.rotation.x = 0.012;
   kaaba.add(sitara);
+  /* two fold shadows, so the hanging reads as cloth */
+  [-0.62, 0.55].forEach(function (xx) {
+    var f = new THREE.Mesh(new THREE.BoxGeometry(0.14, 5.2, 0.02), new THREE.MeshLambertMaterial({ color: 0x0d0b08 }));
+    f.position.set(-0.35 + xx, KB + 3.55, KD / 2 + 0.10); f.rotation.x = 0.012; kaaba.add(f);
+  });
+  var fringe = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.07, 0.12), goldM);
+  fringe.position.set(-0.35, KB + 0.95, KD / 2 + 0.09); kaaba.add(fringe);
   /* the Black Stone corner: the eastern corner, nearest the door */
   var stoneFrame = new THREE.Group();
-  var sPost = new THREE.Mesh(new THREE.BoxGeometry(0.26, 2.4, 0.26), goldM);
-  sPost.position.y = 1.6; stoneFrame.add(sPost);
-  var sBand = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.18, 0.32), goldM);
-  sBand.position.y = 2.9; stoneFrame.add(sBand);
-  var sStone = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.42, 0.2), new THREE.MeshLambertMaterial({ color: 0x1b1713 }));
-  sStone.position.y = 2.0; stoneFrame.add(sStone);
-  stoneFrame.position.set(KW / 2 - 0.05, 0, KD / 2 - 0.05);
+  /* the corner band: a gold strip on each face, the stone set in the angle */
+  var sfZ = new THREE.Mesh(new THREE.BoxGeometry(0.34, 1.52, 0.07), goldM);
+  sfZ.position.set(0, 1.55, 0.03); stoneFrame.add(sfZ);
+  var sfX = new THREE.Mesh(new THREE.BoxGeometry(0.07, 1.52, 0.34), goldM);
+  sfX.position.set(0.03, 1.55, 0); stoneFrame.add(sfX);
+  /* the stone is set in a gold plate so it reads against the black cloth */
+  var plate = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.96, 0.10), goldM);
+  plate.position.set(-0.06, 1.55, 0.17); stoneFrame.add(plate);
+  var sStone = new THREE.Mesh(new THREE.BoxGeometry(0.40, 0.62, 0.08), new THREE.MeshLambertMaterial({ color: 0x0d0b08 }));
+  sStone.position.set(-0.06, 1.55, 0.23); stoneFrame.add(sStone);
+  var sShine = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.20, 0.05), new THREE.MeshLambertMaterial({ color: 0x2e2921 }));
+  sShine.position.set(-0.12, 1.66, 0.27); sShine.rotation.z = 0.4; stoneFrame.add(sShine);
+  stoneFrame.position.set(KW / 2 - 0.02, KB, KD / 2 - 0.02);
   kaaba.add(stoneFrame);
   /* roof furniture: the low parapet and the covering's edge */
-  var roof = new THREE.Mesh(new THREE.BoxGeometry(KW - 0.5, 0.1, KD - 0.5), new THREE.MeshLambertMaterial({ color: 0x3a352c }));
-  roof.position.y = KH + 0.06; roof.receiveShadow = true; kaaba.add(roof);
+  /* the roof is pale stone, open to the sky, with a low parapet */
+  var roofStone = new THREE.MeshLambertMaterial({ color: 0x877c68 });
+  var roof = new THREE.Mesh(new THREE.BoxGeometry(KW - 0.16, 0.12, KD - 0.16), roofStone);
+  roof.position.y = KB + KH + 0.02; roof.receiveShadow = true; kaaba.add(roof);
+  [[0, (KD - 0.3) / 2, KW - 0.3, 0.18], [0, -(KD - 0.3) / 2, KW - 0.3, 0.18]].forEach(function (r) {
+    var b = new THREE.Mesh(new THREE.BoxGeometry(r[2], 0.34, r[3]), roofStone);
+    b.position.set(r[0], KB + KH + 0.19, r[1]); b.castShadow = true; kaaba.add(b);
+  });
+  [[(KW - 0.3) / 2, 0, KD - 0.3], [-(KW - 0.3) / 2, 0, KD - 0.3]].forEach(function (r) {
+    var b = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.34, r[2]), roofStone);
+    b.position.set(r[0], KB + KH + 0.19, r[1]); b.castShadow = true; kaaba.add(b);
+  });
   kaaba.traverse(function (o) { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   scene.add(kaaba);
+
+  /* the worn ring of the tawāf: the ground the circuit has polished, not a
+     decorative inlay */
+  (function mataf() {
+    var ring = new THREE.Mesh(new THREE.RingGeometry(15.4, 17.4, 72, 1),
+      new THREE.MeshLambertMaterial({ color: 0xd3c5a8, transparent: true, opacity: 0.55, depthWrite: false }));
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.set(0, 0.108, 0);
+    ring.receiveShadow = true;
+    scene.add(ring);
+    var ring2 = new THREE.Mesh(new THREE.RingGeometry(21.4, 22.2, 72, 1),
+      new THREE.MeshLambertMaterial({ color: 0xbcae92, transparent: true, opacity: 0.5, depthWrite: false }));
+    ring2.rotation.x = -Math.PI / 2;
+    ring2.position.set(0, 0.108, 0);
+    ring2.receiveShadow = true;
+    scene.add(ring2);
+  })();
 
   /* the Ḥijr: the low semicircular wall on the west side, open to the House */
   (function hijr() {
     var g = new THREE.Group();
     g.userData.dynamicRoot = true;
-    var mat = new THREE.MeshLambertMaterial({ color: 0x9d927c });
+    var mat = new THREE.MeshLambertMaterial({ color: 0xcdc3ab });
+    var capM = new THREE.MeshLambertMaterial({ color: 0xb8ad95 });
     var R = 7.4, cx = -3.2, cz = 0;
+    /* the floor of the Ḥijr: pale stone inside the arc */
+    var floor = new THREE.Mesh(new THREE.RingGeometry(5.1, 7.15, 26, 1, Math.PI * 0.62, Math.PI * 0.76),
+      new THREE.MeshLambertMaterial({ color: 0xd8cdb4 }));
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.set(cx, 0.105, cz);
+    floor.receiveShadow = true;
+    g.add(floor);
     for (var i = 0; i < 15; i++) {
       var a = Math.PI * 0.62 + (i / 14) * Math.PI * 0.76;
       var px = cx + Math.cos(a) * R, pz = cz + Math.sin(a) * R;
@@ -406,8 +497,8 @@
       seg.castShadow = true; seg.receiveShadow = true;
       g.add(seg);
       if (i % 3 === 0) {
-        var cap = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.08, 0.66), new THREE.MeshLambertMaterial({ color: 0x8a806b }));
-        cap.position.set(px, 1.46, pz); cap.rotation.y = -a + Math.PI / 2; g.add(cap);
+        var cap = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.10, 0.7), capM);
+        cap.position.set(px, 1.47, pz); cap.rotation.y = -a + Math.PI / 2; g.add(cap);
       }
     }
     merge.mergeMeshList(merge.collectMergeable(g), g, true);
@@ -443,10 +534,14 @@
      A ring of carved stelae; they fall outward in the House phase. No figure
      strikes them and no individual idol is named. MAK-018. */
   var idolGeo = merge.mergeParts([
-    { geo: new THREE.BoxGeometry(0.95, 2.5, 0.6), p: [0, 1.25, 0], c: new THREE.Color(0x6d6352) },
-    { geo: new THREE.ConeGeometry(0.43, 0.55, 4), p: [0, 2.72, 0], r: [0, Math.PI / 4, 0], c: new THREE.Color(0x7c715d) },
-    { geo: new THREE.BoxGeometry(1.35, 0.28, 1.0), p: [0, 0.14, 0], c: new THREE.Color(0x574f42) },
-    { geo: new THREE.BoxGeometry(0.22, 0.22, 0.16), p: [0, 1.85, 0.32], c: new THREE.Color(0x9a8352) }
+    { geo: new THREE.BoxGeometry(1.15, 0.34, 0.9), p: [0, 0.17, 0], c: new THREE.Color(0x574f42) },
+    { geo: new THREE.BoxGeometry(0.78, 2.9, 0.5), p: [0, 1.62, 0], c: new THREE.Color(0x6d6352) },
+    /* the carved shoulders: the slab tapers and breaks at the top */
+    { geo: new THREE.BoxGeometry(0.92, 0.34, 0.58), p: [0, 2.34, 0], c: new THREE.Color(0x7c715d) },
+    { geo: new THREE.ConeGeometry(0.40, 0.62, 4), p: [0, 2.86, 0], r: [0, Math.PI / 4, 0], c: new THREE.Color(0x877b65) },
+    /* a niche cut in the face, and a brass stud */
+    { geo: new THREE.BoxGeometry(0.30, 0.92, 0.10), p: [0, 1.66, 0.27], c: new THREE.Color(0x453e32) },
+    { geo: new THREE.BoxGeometry(0.22, 0.22, 0.14), p: [0, 2.46, 0.28], c: new THREE.Color(0x9a8352) }
   ]);
   var IDOL_N = 24;
   var idols = new THREE.InstancedMesh(idolGeo, new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }), IDOL_N);
@@ -503,7 +598,7 @@
 
   /* the call on the roof: a slim white pennant, no figure (MAK-022) */
   var callMarker = new THREE.Group();
-  callMarker.position.set(KW * 0.28, KH + 0.1, KD * 0.06);
+  callMarker.position.set(KW * 0.28, KB + KH + 0.1, KD * 0.06);
   callMarker.visible = false;
   callMarker.userData.dynamicRoot = true;
   (function buildCall() {
@@ -535,33 +630,107 @@
     }
     return out;
   }
-  function holyHill(cx, cz, sx, sy, rot, tone) {
-    var m = props.ridge(cx, cz, sx, sy, tone);
-    m.rotation.y = rot;
-    /* a shoulder and a spur break the dome into a craggy crest */
-    var sh = props.ridge(cx + sx * 0.30, cz + sx * 0.22, sx * 0.58, sy * 0.72, tone - 0x050403);
-    sh.rotation.y = rot + 1.15;
-    var sp = props.ridge(cx + sx * 0.05, cz - sx * 0.30, sx * 0.48, sy * 0.58, tone - 0x0a0806);
-    sp.rotation.y = rot - 1.05;
-    var peak = ridgePeak(m);
-    /* the apron: the massif grows out of the paving instead of sitting on it */
-    [[-0.86, 0.22, 1.9], [-0.6, -0.52, 1.5], [0.72, 0.34, 2.2], [0.54, -0.6, 1.6], [0.05, 0.78, 1.4]].forEach(function (q) {
-      props.rock(cx + q[0] * sx, cz + q[1] * sx * 0.55, q[2]);
+  var HOLY_GEO = {};
+  function holyGeo(seed) {
+    if (HOLY_GEO[seed]) return HOLY_GEO[seed];
+    /* an icosahedron, but its radius is replaced by a flared hill profile:
+       wide at the foot, broken at the crest. A sphere's own profile reads as
+       a boulder however it is displaced. */
+    var geo = new THREE.IcosahedronGeometry(1, 3);
+    var pos = geo.attributes.position;
+    var col = new Float32Array(pos.count * 3);
+    var lo = new THREE.Color(0x7a6e59), mid = new THREE.Color(0xa3947a), hi = new THREE.Color(0xc0b092);
+    var v = new THREE.Vector3(), c = new THREE.Color();
+    for (var i = 0; i < pos.count; i++) {
+      v.fromBufferAttribute(pos, i);
+      var hn = clamp01((v.y + 1) * 0.5);
+      var ang = Math.atan2(v.z, v.x);
+      var ca = Math.cos(ang), sa = Math.sin(ang);
+      var n1 = fbm(ca * 1.7 + seed, sa * 1.7 + seed * 0.6, 3);
+      var n2 = fbm(ca * 4.4 + seed * 2, sa * 4.4 + seed, 2);
+      var plan = 0.94 + (n1 - 0.5) * 0.46 + (n2 - 0.5) * 0.22;
+      /* a spur swells one flank */
+      var da = Math.atan2(Math.sin(ang - seed * 1.35), Math.cos(ang - seed * 1.35));
+      plan += Math.exp(-da * da / 0.5) * 0.16;
+      /* the flared profile, and a blunt, leaning crest */
+      var prof = 0.13 + 1.02 * Math.pow(1 - hn, 1.25);
+      var r = prof * plan;
+      /* strata: the flank steps out in shelves */
+      var q = Math.round(r / 0.085) * 0.085;
+      r = q * 0.34 + r * 0.66;
+      var y = (hn - 0.5) * 2;
+      if (hn > 0.84) y -= (hn - 0.84) * 0.55;
+      y += 0.10 * Math.cos(ang - 0.6 + seed) * hn * hn;
+      /* the foot is cut flat: the mass sits into the paving, not on a point */
+      if (hn < 0.15) y = -1;
+      v.set(r * ca, y, r * sa);
+      pos.setXYZ(i, v.x, v.y, v.z);
+      /* granite: dark at the foot, bare and pale at the crest, grit between */
+      var t = clamp01((v.y + 0.18) / 0.92);
+      c.copy(lo).lerp(mid, smoothN(t, 0.02, 0.55)).lerp(hi, smoothN(t, 0.55, 0.97));
+      var grit = fbm(v.x * 7.7 + seed, v.z * 7.7 + seed, 2);
+      c.lerp(grit > 0.54 ? hi : lo, 0.14);
+      col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+    }
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    geo.computeBoundingBox();
+    var bb = geo.boundingBox;
+    var s = 1 / (bb.max.y - Math.min(0, bb.min.y));
+    geo.translate(0, -Math.min(0, bb.min.y) * s, 0);
+    geo.scale(1, s, 1);
+    geo.computeVertexNormals();
+    HOLY_GEO[seed] = geo;
+    return geo;
+  }
+  function holyHill(cx, cz, sx, sy, rot, seed) {
+    var mat = new THREE.MeshStandardMaterial({
+      vertexColors: true, flatShading: true, roughness: 1, metalness: 0
     });
+    /* two summits along the ridge, with a low spur at the south foot: the
+       skyline steps twice, it does not dome */
+    var peak = null;
+    [[0, 0, 0.80, 1.0, 0], [0.06, 0.60, 0.56, 0.74, 0.4], [-0.50, -0.34, 0.40, 0.30, 1.1]].forEach(function (L, li) {
+      var m = new THREE.Mesh(holyGeo(seed + li * 0.73), mat);
+      var lx = cx + L[0] * sx, lz = cz + L[1] * sx * 0.66;
+      m.scale.set(sx * L[2], sy * L[3], sx * L[2] * 0.66);
+      m.rotation.y = rot + L[4];
+      m.position.set(lx, heightAt(lx, lz) - 0.18, lz);
+      m.castShadow = true; m.receiveShadow = true;
+      scene.add(m);
+      var pk = ridgePeak(m);
+      if (!peak || pk.y > peak.y) peak = pk;
+    });
+    /* talus: a broken skirt of fallen boulders round the foot */
+    for (var ti = 0; ti < 9; ti++) {
+      var ta = ti / 9 * Math.PI * 2 + seed * 0.7;
+      var tr = sx * (1.04 + U.hash2(ti + seed * 13, 29) * 0.20);
+      props.rock(cx + Math.cos(ta) * tr, cz + Math.sin(ta) * tr * 0.66,
+        0.5 + U.hash2(ti + seed * 7, 31) * 0.9);
+    }
     var g = new THREE.Group();
     g.userData.dynamicRoot = true;
     var stepM = new THREE.MeshLambertMaterial({ color: 0xa89b82 });
-    for (var s = 0; s < 6; s++) {
-      var step = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.3, 4.6 - s * 0.3), stepM);
-      step.position.set(cx - sx * 0.72 + s * 0.62, 0.15 + s * 0.27, cz + (s % 2 ? 0.18 : -0.18));
+    for (var s = 0; s < 5; s++) {
+      var step = new THREE.Mesh(new THREE.BoxGeometry(4.6 - s * 0.34, 0.3, 1.5), stepM);
+      step.position.set(cx - 0.8, 0.15 + s * 0.27, cz + sx * 0.60 - s * 0.52);
       step.castShadow = true; step.receiveShadow = true;
       g.add(step);
     }
+    /* summit outcrops: broken teeth along the crest, not a crown of pebbles */
+    var sumM = new THREE.MeshLambertMaterial({ color: 0x877962, flatShading: true });
+    [[2.2, 0.6, 2.0, -1.5], [-1.8, 1.6, 1.6, -2.0], [1.0, -2.0, 1.8, -1.2], [-0.8, -2.6, 1.2, -2.8]].forEach(function (q, qi) {
+      var b = new THREE.Mesh(new THREE.DodecahedronGeometry(q[2], 0), sumM);
+      b.position.set(peak.x + q[0], peak.y + q[3], peak.z + q[1]);
+      b.rotation.set(qi * 0.9, qi * 1.6, qi * 0.5);
+      b.scale.set(1.15, 0.85, 1.0);
+      b.castShadow = true; b.receiveShadow = true;
+      g.add(b);
+    });
     /* the cairn at the stair head: three worn stones, no structure */
     var cairnM = new THREE.MeshLambertMaterial({ color: 0x8a7f6a, flatShading: true });
     for (var c = 0; c < 3; c++) {
       var st = new THREE.Mesh(new THREE.DodecahedronGeometry(0.42 - c * 0.09, 0), cairnM);
-      st.position.set(cx - sx * 0.45, 1.72 + c * 0.24, cz);
+      st.position.set(cx - 0.8, 1.62 + c * 0.24, cz + sx * 0.40);
       st.rotation.set(c * 1.1, c * 0.7, 0);
       st.scale.set(1.2, 0.7, 1.0);
       st.castShadow = true; st.receiveShadow = true;
@@ -571,8 +740,8 @@
     scene.add(g);
     return peak;
   }
-  var SAFA_PEAK = holyHill(SAFA.x, SAFA.z, 13.5, 21, 0.18, 0xa2947a);
-  var MARWAH_PEAK = holyHill(MARWAH.x, MARWAH.z, 12, 19, -0.14, 0x9a8c72);
+  var SAFA_PEAK = holyHill(SAFA.x, SAFA.z, 14, 11.4, 0.18, 1.7);
+  var MARWAH_PEAK = holyHill(MARWAH.x, MARWAH.z, 12.5, 10.2, -0.14, 3.9);
 
   /* the saʿī: the worn path between the two hills, laid on the paving */
   (function saiPath() {
@@ -670,7 +839,7 @@
   stationStd.label = 'the white banner · al-Zubayr (RA)';
   stationStd.labelY = 6.1;
   /* the white standard at Ṣafā (MAK-025): a clean foot, no weapon heap */
-  var safaStd = standard(SAFA.x - 9, SAFA.z + 9, 0xf7f2e4, { weapons: false, width: 1.6, height: 1.0 });
+  var safaStd = standard(SAFA.x - 12, SAFA.z + 14, 0xf7f2e4, { weapons: false, width: 1.6, height: 1.0 });
   safaStd.k = 'safaStd';
   safaStd.labelY = 4.6;
   var camGroup = props.camel(HAJUN.x + 10, HAJUN.z - 5, 1.4);
@@ -938,37 +1107,51 @@
 
   /* the town's great houses, a head taller than the lanes */
   function greatHouse(x, z, w, d, h, seed) {
-    var g = new THREE.Group();
-    g.position.set(x, heightAt(x, z), z);
-    var stone = new THREE.MeshLambertMaterial({ color: seed % 2 ? 0xb4a186 : 0xa8967b });
-    var trim = new THREE.MeshLambertMaterial({ color: 0x8f7e66 });
-    var body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), stone);
-    body.position.y = h / 2; body.castShadow = true; body.receiveShadow = true; g.add(body);
-    var base = new THREE.Mesh(new THREE.BoxGeometry(w + 0.2, 0.6, d + 0.2), trim);
-    base.position.y = 0.3; base.receiveShadow = true; g.add(base);
-    var upper = new THREE.Mesh(new THREE.BoxGeometry(w * 0.66, h * 0.52, d * 0.6), stone);
-    upper.position.set(w * 0.1, h + h * 0.26, -d * 0.12); upper.castShadow = true; upper.receiveShadow = true; g.add(upper);
-    var roof = new THREE.Mesh(new THREE.BoxGeometry(w + 0.8, 0.22, d + 0.8), trim);
-    roof.position.y = h + 0.11; roof.castShadow = true; g.add(roof);
-    [[0, d / 2 + 0.2], [0, -d / 2 - 0.2]].forEach(function (q) {
-      var par = new THREE.Mesh(new THREE.BoxGeometry(w + 0.8, 0.5, 0.16), trim);
-      par.position.set(q[0], h + 0.42, q[1]); par.castShadow = true; g.add(par);
+    var C_STONE = new THREE.Color(seed % 2 ? 0x8a7a63 : 0x80715b);
+    var C_TRIM = new THREE.Color(0x6b5c49);
+    var C_WOOD = new THREE.Color(0x4e3c29);
+    var C_HOLE = new THREE.Color(0x1b1610);
+    var p = [];
+    function box(bw, bh, bd, px, py, pz, c) {
+      p.push({ geo: new THREE.BoxGeometry(bw, bh, bd), p: [px, py, pz], c: c });
+    }
+    /* the mass, its base course and the roof slab */
+    box(w, h, d, 0, h / 2, 0, C_STONE);
+    box(w + 0.2, 0.6, d + 0.2, 0, 0.3, 0, C_TRIM);
+    box(w + 0.8, 0.22, d + 0.8, 0, h + 0.11, 0, C_TRIM);
+    box(w + 0.8, 0.5, 0.16, 0, h + 0.42, d / 2 + 0.2, C_TRIM);
+    box(w + 0.8, 0.5, 0.16, 0, h + 0.42, -d / 2 - 0.2, C_TRIM);
+    /* the upper storey, set back */
+    box(w * 0.66, h * 0.52, d * 0.6, w * 0.1, h + h * 0.26, -d * 0.12, C_STONE);
+    box(w * 0.66 + 0.4, 0.14, d * 0.6 + 0.4, w * 0.1, h + h * 0.52 + 0.15, -d * 0.12, C_TRIM);
+    box(w * 0.66 + 0.4, 0.4, 0.14, w * 0.1, h + h * 0.52 + 0.36, -d * 0.12 + d * 0.3 + 0.2, C_TRIM);
+    box(w * 0.66 + 0.4, 0.4, 0.14, w * 0.1, h + h * 0.52 + 0.36, -d * 0.12 - d * 0.3 - 0.2, C_TRIM);
+    /* the door, its lintel and the awning over it */
+    box(1.35, 2.2, 0.14, 0, 1.1, d / 2 + 0.05, C_HOLE);
+    box(1.8, 0.2, 0.26, 0, 2.3, d / 2 + 0.1, C_WOOD);
+    p.push({ geo: new THREE.BoxGeometry(2.5, 0.08, 1.1), p: [0, 2.7, d / 2 + 0.55], r: [-0.12, 0, 0], c: C_WOOD });
+    /* two high windows */
+    box(0.42, 0.6, 0.1, -w * 0.22, h * 0.62, d / 2 + 0.02, C_HOLE);
+    box(0.42, 0.6, 0.1, w * 0.28, h * 0.62, d / 2 + 0.02, C_HOLE);
+    /* a timber balcony on the upper floor */
+    box(w * 0.42, 0.1, 0.9, w * 0.04, h * 0.82, d / 2 + 0.45, C_WOOD);
+    for (var bi = -2; bi <= 2; bi++) {
+      box(0.07, 0.75, 0.07, w * 0.04 + bi * w * 0.075, h * 0.82 + 0.42, d / 2 + 0.85, C_WOOD);
+    }
+    box(w * 0.42, 0.08, 0.08, w * 0.04, h * 0.82 + 0.8, d / 2 + 0.85, C_WOOD);
+    /* jars on the roof */
+    [[-w * 0.28, -d * 0.2], [-w * 0.18, -d * 0.3], [w * 0.24, -d * 0.26]].forEach(function (q) {
+      p.push({ geo: new THREE.SphereGeometry(0.29, 7, 5), p: [q[0], h + 0.42, q[1]], r: [0, 0, 0], c: C_TRIM });
     });
-    var door = new THREE.Mesh(new THREE.BoxGeometry(1.35, 2.2, 0.14), new THREE.MeshLambertMaterial({ color: 0x2b2219 }));
-    door.position.set(0, 1.1, d / 2 + 0.05); g.add(door);
-    var wall = new THREE.Mesh(new THREE.BoxGeometry(w + 4.2, 1.3, 0.4), new THREE.MeshLambertMaterial({ color: 0xa2917a }));
-    wall.position.set(0, 0.65, d / 2 + 2.4); wall.castShadow = true; g.add(wall);
-    var post1 = new THREE.Mesh(new THREE.BoxGeometry(0.3, 1.9, 0.44), trim);
-    post1.position.set(-1.4, 0.95, d / 2 + 2.4); g.add(post1);
-    var post2 = post1.clone(); post2.position.x = 1.4; g.add(post2);
-    merge.mergeMeshList(merge.collectMergeable(g), g, true);
-    scene.add(g);
+    /* the courtyard wall at the lane */
+    box(w + 4.2, 1.3, 0.4, 0, 0.65, d / 2 + 2.4, C_TRIM);
+    box(0.3, 1.9, 0.44, -1.4, 0.95, d / 2 + 2.4, C_TRIM);
+    box(0.3, 1.9, 0.44, 1.4, 0.95, d / 2 + 2.4, C_TRIM);
+    var mesh = new THREE.Mesh(merge.mergeParts(p), new THREE.MeshLambertMaterial({ vertexColors: true }));
+    mesh.position.set(x, heightAt(x, z), z);
+    mesh.castShadow = true; mesh.receiveShadow = true;
+    scene.add(mesh);
   }
-  greatHouse(-78, 16, 12, 9, 6.4, 1);
-  greatHouse(76, 28, 11, 9, 6.0, 2);
-  greatHouse(-72, -38, 10, 8, 5.6, 3);
-  greatHouse(92, -78, 12, 9, 6.2, 4);
-  greatHouse(-30, -128, 11, 8, 5.8, 5);
 
   /* the ring road and the quarter lanes, worn pale between the houses */
   roadRibbon(RING, 5.4, 0xcbbc9f);
@@ -1262,7 +1445,8 @@
   cityBlock.userData.dynamicRoot = true;
   scene.add(cityBlock);
   var cityMass = ENGINE.crowd.build({
-    side: 0, count: MOBILE ? 180 : 300, cols: 15, dxS: 2.0, dzS: 1.8, z0: 0, h: 1.9,
+    /* the city's own people: dark robes, not the Muslims' white */
+    side: 1, count: MOBILE ? 180 : 300, cols: 15, dxS: 2.0, dzS: 1.8, z0: 0, h: 1.9,
     blocks: [{ group: cityBlock }], scene: scene, flipFront: true
   });
 
@@ -1321,7 +1505,7 @@
     { w: [MARWAH_PEAK.x, MARWAH_PEAK.y + 1.3, MARWAH_PEAK.z], t: 'al-Marwah', e: 'MAK-025', k: 'marwah', cls: 'is-land-name', ph: [0, 6] },
     { w: [HAJUN.x, 12, HAJUN.z], t: 'al-Ḥajūn · the station', e: 'MAK-013', k: 'hajun', cls: 'is-land-name', ph: [3] },
     { w: [12, 12, -68], t: 'al-Khandamah', e: 'MAK-014', k: 'khandama', cls: 'is-land-name', ph: [4] },
-    { w: [20, 6.0, -34], t: 'the people of Makkah', e: 'MAK-026', k: 'people', cls: 'is-land', ph: [6] }
+    { w: [20, 6.0, -34], t: 'the people of Makkah', e: 'MAK-026', k: 'people', cls: 'is-land', ph: [0, 6] }
   ];
   var LANDL = LAND.map(function (l) {
     var node = mkLabel(l.t, l.cls);
@@ -1568,8 +1752,8 @@
     truce: [
       /* low inside the al-Wateer clearing on the two standards, then a rise
          that clears the roofs and holds the town for the demands and the letter */
-      { t0: 0, t1: 1.001, p0: [-124, 4.6, -166], p1: [-96, 26, -190], l0: [-113, 3.2, -151], l1: [-66, 8, -116],
-        portrait: { p0: [-126, 10, -172], p1: [-84, 36, -196], l0: [-113, 4, -151], l1: [-70, 9, -118] } }
+      { t0: 0, t1: 1.001, p0: [-127, 4.4, -166], p1: [-122, 6.6, -169], l0: [-116, 3.6, -151], l1: [-108, 4.6, -153],
+        portrait: { p0: [-129, 8, -170], p1: [-123, 10.5, -173], l0: [-116, 4.2, -151], l1: [-108, 5, -153] } }
     ],
     camp: [
       /* high over the fire field: the camp reads as a place, not a white carpet */
@@ -1603,8 +1787,8 @@
       { t0: 0, t1: 0.66, p0: [16, 19.5, 21], p1: [10.5, 3.4, 14.5], l0: [3.2, 12.4, 0.7], l1: [7.4, 1.7, 8.4],
         portrait: { p0: [17, 30, 34], p1: [11.5, 5, 19], l0: [3.2, 13, 0.7], l1: [7.4, 2.2, 8.4] } },
       /* the pledge at Ṣafā: the hill, the standard and the people at its foot */
-      { t0: 0.66, t1: 1.001, p0: [8, 16, 6], p1: [18, 10, -12], l0: [SAFA_PEAK.x, 9.5, SAFA_PEAK.z], l1: [SAFA_PEAK.x, 9.5, SAFA_PEAK.z],
-        portrait: { p0: [6, 24, 10], p1: [16, 13, -12], l0: [SAFA_PEAK.x, 10, SAFA_PEAK.z], l1: [SAFA_PEAK.x, 10, SAFA_PEAK.z] } }
+      { t0: 0.66, t1: 1.001, p0: [10, 15, 2], p1: [-2, 21, 17], l0: [38, 7, -28], l1: [40, 7.5, -30],
+        portrait: { p0: [8, 22, 6], p1: [-4, 28, 20], l0: [38, 8, -28], l1: [40, 8.5, -30] } }
     ],
     road: [
       /* the empty House after the idols... */
@@ -1729,7 +1913,7 @@
     diehards.group.visible = i === 4;
     setMassVisible(dieMass, i === 4 && t < 0.82);
     cityBlock.position.set(8, 0, -32);
-    setMassVisible(cityMass, i >= 6);
+    setMassVisible(cityMass, i === 0 || i >= 6);
     keyGroup.visible = i >= 6;
     callMarker.visible = i === 6;
     roadStd.group.visible = i === 7;
@@ -1799,6 +1983,12 @@
       attr.needsUpdate = true;
     }
   }
+
+  greatHouse(-78, 16, 12, 9, 6.4, 1);
+  greatHouse(76, 28, 11, 9, 6.0, 2);
+  greatHouse(-72, -38, 10, 8, 5.6, 3);
+  greatHouse(92, -78, 12, 9, 6.2, 4);
+  greatHouse(-30, -128, 11, 8, 5.8, 5);
 
   updateMass();
 

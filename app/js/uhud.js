@@ -162,6 +162,10 @@
     sand: 0xbca57e, crest: 0xd0b78c, trough: 0x7e6d52, grit: 0xa89272,
     size: 470, seg: 220, colorAt: colorAt
   });
+  /* the rendered mesh's own answer: everything that walks or stands on the
+     hill seats on this, not on the raw function the mesh cannot resolve —
+     the archers hung above the hill's shelf edges on the raw sample */
+  var groundAt = ctx.groundAt;
 
   var props = ENGINE.props(ctx, heightAt);
 
@@ -333,12 +337,12 @@
     var legR = new THREE.InstancedMesh(legGeo(0.095), new THREE.MeshLambertMaterial({ vertexColors: true }), count);
     var bows = new THREE.InstancedMesh(BOW_GEO, new THREE.MeshLambertMaterial({ vertexColors: true }), count);
     /* the draw arm: one instance per man pivoting at the right shoulder. The
-       forearm bends FORWARD, so when the arm rises the hand comes to the
-       cheek — an elbow that bends backward reads as broken at the crest */
+       forearm bends hard FORWARD, so a raised arm shows an elbow and the hand
+       arrives at the cheek — a straight stick reads as a salute, not a draw */
     var drawArmGeo = ENGINE.merge.mergeParts([
-      { geo: new THREE.CylinderGeometry(0.038, 0.045, 0.3, 4), p: [0, -0.15, 0.01], r: [0.12, 0, 0], c: robeC },
-      { geo: new THREE.CylinderGeometry(0.034, 0.04, 0.24, 4), p: [0, -0.36, 0.055], r: [-0.5, 0, 0], c: robeC },
-      { geo: new THREE.SphereGeometry(0.05, 5, 4), p: [0, -0.46, 0.105], c: headC }
+      { geo: new THREE.CylinderGeometry(0.042, 0.05, 0.3, 4), p: [0, -0.15, 0.01], r: [0.14, 0, 0], c: robeC },
+      { geo: new THREE.CylinderGeometry(0.036, 0.042, 0.24, 4), p: [0, -0.36, 0.075], r: [-0.85, 0, 0], c: robeC },
+      { geo: new THREE.SphereGeometry(0.052, 5, 4), p: [0, -0.44, 0.13], c: headC }
     ]);
     var drawArms = new THREE.InstancedMesh(drawArmGeo, new THREE.MeshLambertMaterial({ vertexColors: true }), count);
     [men, legL, legR, bows, drawArms].forEach(function (m) {
@@ -522,7 +526,7 @@
       var rr = 3.1;
       var fx = x + Math.cos(a) * rr, fz = z + Math.sin(a) * rr;
       var f = cast.makeFighter({
-        x: Math.cos(a) * rr, y: heightAt(fx, fz), z: Math.sin(a) * rr,
+        x: Math.cos(a) * rr, y: groundAt(fx, fz), z: Math.sin(a) * rr,
         ry: -a + Math.PI / 2, robe: 0xd3cab5, robeDark: 0x8f8168, weapon: 'sword', shield: true, scale: 0.98
       });
       scene.remove(f.group);
@@ -880,13 +884,16 @@
         var ml = 0, wx = wx0, wz = wz0;
         if (a !== 4) {
           /* each man starts on his own beat and walks the squad's curve:
-             crest, the skirt of the hill, the plain, the line */
+             crest, the skirt of the hill, the plain, the line. The lateral
+             scatter grows with the walk so the arrival lands exactly where
+             he then stands — no snap at the end of the path. */
           var u = clamp01((tSec - DESC_T0 - man.stag * 2.4) / DESC_DUR);
           ml = u;
           if (u > 0 && u < 1) {
             var pp = pathAt(sq.path, u);
-            wx = pp[0] + man.scx * 0.35 + man.px * 0.4;
-            wz = pp[1] + man.scz * 0.3 + man.pz * 0.4;
+            var lat = 0.35 + 0.65 * Math.min(1, u * 1.25);
+            wx = pp[0] + man.scx * lat + man.px * 0.4 * (1 - u);
+            wz = pp[1] + man.scz * lat + man.pz * 0.4 * (1 - u);
           } else if (u >= 1) {
             wx = tgtX + man.scx;
             wz = tgtZ + man.scz;
@@ -902,7 +909,7 @@
         if (a === 4 && stayT >= 0) fall = easeIO(clamp01((stayT - man.stag * 0.22) / 0.20));
         var fx = 1.42 * fall;
         var cy2 = Math.cos(yaw), sy2 = Math.sin(yaw);
-        var gy = heightAt(wx, wz) + 0.02;
+        var gy = groundAt(wx, wz) + 0.02;
         writeA(menA, o, wx, gy + bob - 0.06 * fall, wz + 0.12 * fall, fx + lean, yaw, man.hs);
         var hipY = 0.62 * man.hs;
         var hipYw = gy + bob + hipY * Math.cos(fx + lean);
@@ -911,15 +918,15 @@
         writeA(lrA, o, wx + 0.095 * cy2, hipYw, hipZw - 0.095 * sy2, fx + lean - gait * amp * (1 - fall), yaw, man.hs);
         writeA(bwA, o, wx - 0.24 * cy2, gy + bob + 1.10 * man.hs * Math.cos(fx) - 0.06 * fall,
           wz + 0.12 * fall + 0.20 - 0.24 * sy2 + 1.10 * man.hs * Math.sin(fx), fx, yaw, man.hs);
-        /* the draw arm: raised to the bow, drawn to the ear, the loose snap */
+        /* the draw arm: raised to the bow, drawn to the cheek, the loose snap */
         var reach = 0;
         if (!walking && fall <= 0) {
           var du = (tSec / 3.6 + man.fp * 0.09) % 1;
-          if (du < 0.2) reach = 1.25 * easeIO(du / 0.2);
-          else if (du < 0.55) reach = 1.25 + 0.3 * easeIO((du - 0.2) / 0.35);
-          else if (du < 0.68) reach = 1.55 + Math.sin(tSec * 14 + man.fp) * 0.012;
-          else if (du < 0.74) { var dk = (du - 0.68) / 0.06; reach = 1.55 - 1.0 * dk; }
-          else reach = 0.55 * (1 - easeIO(clamp01((du - 0.74) / 0.26)));
+          if (du < 0.2) reach = 1.1 * easeIO(du / 0.2);
+          else if (du < 0.55) reach = 1.1 + 0.28 * easeIO((du - 0.2) / 0.35);
+          else if (du < 0.68) reach = 1.38 + Math.sin(tSec * 14 + man.fp) * 0.012;
+          else if (du < 0.74) { var dk = (du - 0.68) / 0.06; reach = 1.38 - 0.95 * dk; }
+          else reach = 0.42 * (1 - easeIO(clamp01((du - 0.74) / 0.26)));
         }
         var daAx = fx + lean * 0.6 - reach - gait * amp * 0.35 * (walking ? 1 : 0);
         writeA(daA, o, wx + 0.17 * cy2, gy + bob + 1.16 * man.hs * Math.cos(fx) - 0.06 * fall,

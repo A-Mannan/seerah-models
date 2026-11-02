@@ -1,5 +1,5 @@
 {
- "fetched": "2026-10-22T09:23:18.065Z",
+ "fetched": "2026-10-29T16:59:08.453Z",
  "edition": "en.sahih (Saheeh International) · api.alquran.cloud",
  "verses": {
   "2:217": "They ask you about the sacred month - about fighting therein. Say, \"Fighting therein is great [sin], but averting [people] from the way of Allah and disbelief in Him and [preventing access to] al-Masjid al-Haram and the expulsion of its people therefrom are greater [evil] in the sight of Allah. And fitnah is greater than killing.\" And they will continue to fight you until they turn you back from your religion if they are able. And whoever of you reverts from his religion [to disbelief] and dies while he is a disbeliever - for those, their deeds have become worthless in this world and the Hereafter, and those are the companions of the Fire, they will abide therein eternally.",
@@ -30,7 +30,14 @@
   "22:19": "These are two adversaries who have disputed over their Lord. But those who disbelieved will have cut out for them garments of fire. Poured upon their heads will be scalding water",
   "22:39": "Permission [to fight] has been given to those who are being fought, because they were wronged. And indeed, Allah is competent to give them victory.",
   "47:4": "So when you meet those who disbelieve [in battle], strike [their] necks until, when you have inflicted slaughter upon them, then secure their bonds, and either [confer] favor afterwards or ransom [them] until the war lays down its burdens. That [is the command]. And if Allah had willed, He could have taken vengeance upon them [Himself], but [He ordered armed struggle] to test some of you by means of others. And those who are killed in the cause of Allah - never will He waste their deeds.",
-  "54:45": "[Their] assembly will be defeated, and they will turn their backs [in retreat]."
+  "54:45": "[Their] assembly will be defeated, and they will turn their backs [in retreat].",
+  "9:40": "If you do not aid the Prophet - Allah has already aided him when those who disbelieved had driven him out [of Makkah] as one of two, when they were in the cave and he said to his companion, \"Do not grieve; indeed Allah is with us.\" And Allah sent down his tranquillity upon him and supported him with angels you did not see and made the word of those who disbelieved the lowest, while the word of Allah - that is the highest. And Allah is Exalted in Might and Wise.",
+  "8:30": "And [remember, O Muhammad], when those who disbelieved plotted against you to restrain you or kill you or evict you [from Makkah]. But they plan, and Allah plans. And Allah is the best of planners.",
+  "36:9": "And We have put before them a barrier and behind them a barrier and covered them, so they do not see.",
+  "9:108": "Do not stand [for prayer] within it - ever. A mosque founded on righteousness from the first day is more worthy for you to stand in. Within it are men who love to purify themselves; and Allah loves those who purify themselves.",
+  "66:4": "If you two [wives] repent to Allah, [it is best], for your hearts have deviated. But if you cooperate against him - then indeed Allah is his protector, and Gabriel and the righteous of the believers and the angels, moreover, are [his] assistants.",
+  "4:100": "And whoever emigrates for the cause of Allah will find on the earth many [alternative] locations and abundance. And whoever leaves his home as an emigrant to Allah and His Messenger and then death overtakes him - his reward has already become incumbent upon Allah. And Allah is ever Forgiving and Merciful.",
+  "59:9": "And [also for] those who were settled in al-Madinah and [adopted] the faith before them. They love those who emigrated to them and find not any want in their breasts of what the emigrants were given but give [them] preference over themselves, even though they are in privation. And whoever is protected from the stinginess of his soul - it is those who will be the successful."
  },
  "log": [
   {
@@ -175,6 +182,41 @@
   },
   {
    "ref": "54:45",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "ref": "9:40",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "ref": "8:30",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "ref": "36:9",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "ref": "9:108",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "ref": "66:4",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "ref": "4:100",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "ref": "59:9",
    "status": 200,
    "ok": true
   }
