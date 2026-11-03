@@ -1,7 +1,7 @@
 {
   "name": "The Seerah Atlas",
-  "updated": "2026-11-02",
-  "order": ["hijrah", "badr", "uhud", "khandaq", "khaybar", "mutah", "makkah", "hunayn"],
+  "updated": "2026-11-03",
+  "order": ["hijrah", "badr", "uhud", "khandaq", "khaybar", "mutah", "makkah", "hunayn", "masjid"],
   "models": [
     {
       "slug": "hijrah",
@@ -106,6 +106,19 @@
       "ledger_refs": ["HUN-004", "HUN-013", "HUN-027"],
       "plate": "assets/landing/img/hunayn-field-1400.webp",
       "plate_alt": "Ḥunayn in 3D: the wide valley between its slopes at first light, the enemy bands gathered on the floor, the white standard and the mule at the station, and the road to Ṭāʾif beyond."
+    },
+    {
+      "slug": "masjid",
+      "title": "Masjid an-Nabawī",
+      "title_ar": "المسجد النبوي",
+      "hook": "One building, fourteen centuries. What stood in each year?",
+      "hook_ref": "MAS-003",
+      "status": "live",
+      "route": "masjid/",
+      "ledger": "data/ledger/masjid.json",
+      "ledger_refs": ["MAS-003", "MAS-006", "MAS-020", "MAS-032"],
+      "plate": "assets/landing/img/masjid-field-1400.webp",
+      "plate_alt": "Al-Masjid an-Nabawī in 3D: the present mosque at first light, its ten minarets and the green dome over the burial chamber, the open courtyard at its centre, set in the plain of Madinah."
     }
   ]
 }

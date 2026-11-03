@@ -231,8 +231,8 @@ svg { display: block; }
 }
 .seg:first-child::before { display: none; }
 .seg .name {
-  position: absolute; inset: 4px 0 auto; display: flex; align-items: center; justify-content: center;
-  padding: 0 8px;
+  position: absolute; inset: 4px 0 auto; display: block; text-align: center;
+  padding: 0 6px;
   font-size: 11.5px; line-height: 1; color: var(--faint);
   overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
   transition: color 0.25s var(--ease);
@@ -447,6 +447,9 @@ a.atlas-row:hover .atlas-flag svg { color: var(--brass); transform: translateX(4
   .brand-link { font-size: 29px; }
   .deck-row { gap: 11px; }
   #playBtn { padding: 0 16px; }
+  /* eleven segments will not hold eleven names: below this width the model's
+     own era label carries the name, and the track stays a scrubber */
+  .segs[data-dense="1"] .name { display: none; }
   .atlas-row { grid-template-columns: 62px minmax(0, 1fr) auto 48px; gap: 14px; }
 }
 
@@ -508,6 +511,10 @@ a.atlas-row:hover .atlas-flag svg { color: var(--brass); transform: translateX(4
   .atlas-foot { flex-direction: column; gap: 14px; padding-top: 26px; }
   .atlas-keys { display: none; }
   .atlas-ethic { font-size: 12px; }
+}
+
+@media (max-width: 480px) {
+  .brand em { display: none; }
 }
 
 @media (max-width: 340px) {

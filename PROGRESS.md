@@ -1,5 +1,62 @@
 # Progress
 
+## Build an — Masjid an-Nabawī joins the Atlas: eleven eras of one building (local, not pushed)
+The mosque was built but not public: no page, no route, no plate, no door. This build finishes the
+first pass — eleven eras from the 1 AH enclosure to the present complex — and cuts it as the ninth
+field.
+
+### Shipped
+- **The ninth door.** The Atlas gate carries Masjid an-Nabawī last (09 · 1 AH – today) with its own
+  plate, plan glyph, Arabic name and link to `masjid/`; the sheet is nine columns on the desk and
+  nine rows on the phone, the gate copy reads “nine models · 1 AH – today”, and `models.json`,
+  `scripts/build-routes.mjs` and `shell.js` list nine fields.
+- **The plate.** `assets/landing/img/masjid-field-1400.webp` and `-800` are a real capture of the
+  present era at dawn — the ten minarets, the sliding domes over the courtyard, the green dome over
+  the chamber — not a drawing.
+- **The eleven eras.** first build 1 AH · turning 2 AH · enlargement 7 AH · ʿUmar 17 AH · ʿUthmān
+  29–30 AH · Umayyad 88–91 AH · ʿAbbāsid 161–165 AH · dome read at 888 AH · Ottoman 1265–1277 AH ·
+  first Saudi 1372–1375 AH · present 1406–1414 AH. The building's rectangle never rotates: the
+  turning changes which wall carries the qibla, not the plan.
+- **Doors drafted from the wall, not the origin.** `doorsFor` spaced the later eras' door pattern
+  from `0` instead of the wall midpoint, so eras 6–11 hung lintels past their corners — the white
+  slabs floating off the north-east corner. Doors are now centred on `(W+X)/2` and `(S+N)/2`, and
+  `wallRun` drops any opening that does not sit wholly inside its wall. `node --check` clean.
+- **Minarets on the building.** The era-11 side towers were placed at `z −40`, south of the 27.5
+  wall line, so six shafts stood in the sand. They now spread along the real perimeter
+  (`S+44`, `(S+N)/2`, `N−44`), every tower rising from the wall it serves.
+- **An elevation with a head.** The long blank facades got a projecting door surround (jambs,
+  lintel, sill), a lighter pier rhythm on the modern walls and a cornice under the fascia; the
+  modern doors widened from 3.2 to 4.4 m so they read as portals, not slots.
+- **Chrome.** The shared deck no longer prints eleven truncated phase names between 700 and 900 px —
+  below 900 the model's own era label names the phase and the track stays a scrubber; the phone
+  masthead drops the “· fourteen centuries” suffix under 480 px so it no longer collides with the
+  tools.
+- **Build and docs.** All nine pages at `?v=20261103an`, descriptors at `build an`, routes
+  regenerated; `README.md`, `AGENTS.md` and `models.json` list nine live fields; the change folder
+  records the eleven-era spine in `design.md` Decision 3 and the finished groups in `tasks.md`.
+
+### Verified
+- Real-browser probe, all eleven eras at 1440×875 and 390×844: zero console errors, zero
+  anachronisms, draw calls 6–7, triangles 126,844 (era 1) to 271,124 (era 11).
+- Keep-out: the camera reports `inside:false` in every era, shot and free orbit; the chamber is a
+  closed volume with no interior geometry and the turntable never centres on it.
+- Era-11 plate: the north-east 3/4 at r≈275 frames all ten minarets and the whole roof; no floating
+  lintel, no minaret in the sand.
+- Gates: `node --check` clean; `lint.mjs --app` and `inspect.mjs --app` **0 FAIL** on
+  `app/masjid.html` and the gate with the standing allowances.
+
+### Known limits
+- The mosque ledger remains `awaiting_owner_review`; the field ships for review, not as approved
+  history. Unresolved: the minbar's first year (7 vs 8 AH), minaret counts per era, two
+  incompatible sets of pre-modern areas, the ṣuffah's construction date, the “fourth grave” report's
+  grade, and Fāṭimah's (RA) house (MAS-043, UNKNOWN — deliberately not staged).
+- The ḥujurāt are exterior volumes only (MAS-014); the chamber interior is UNKNOWN and never
+  rendered (MAS-036). There is no cutaway yet — that is the next change, `masjid-anatomy`.
+- Eras crossfade wholesale, so the model shows each finished state but not *what changed*; the
+  named-block diff-build is also `masjid-anatomy`.
+- Portrait era 11 is full-bleed: the footprint is wider than the portrait frame at the camera's
+  maximum radius, so the east corner sits at the edge; the turntable and pinch bring it in.
+
 ## Build am — the Hijrah joins the Atlas: the eighth door and the finished road field (local, not pushed)
 The Hijrah was built but unaccounted for: an eighth model page outside the gate, with a phone
 survey that cropped the Makkah end and a Madīnah phase whose city name fell out of frame on the

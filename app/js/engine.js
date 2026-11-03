@@ -554,12 +554,15 @@
       );
       nm.getNormalMatrix(m);
       var p = g.attributes.position, n = g.attributes.normal;
+      var ao = part.ao;   /* authored occlusion, 1 = open, 0 = fully occluded */
       for (var i = 0; i < p.count; i++) {
         v.fromBufferAttribute(p, i).applyMatrix4(m);
         pos.push(v.x, v.y, v.z);
         v.fromBufferAttribute(n, i).applyMatrix3(nm).normalize();
         norm.push(v.x, v.y, v.z);
-        col.push(part.c.r, part.c.g, part.c.b);
+        if (ao) { var k2 = part.c.r * ao[i], g2 = part.c.g * ao[i], b2 = part.c.b * ao[i];
+          col.push(k2, g2, b2); }
+        else { col.push(part.c.r, part.c.g, part.c.b); }
       }
       if (g.index) {
         for (var k = 0; k < g.index.count; k++) idx.push(g.index.array[k] + off);
@@ -608,7 +611,32 @@
     mesh.castShadow = true;
     return mesh;
   }
-  ENGINE.merge = { isMergeable: isMergeable, collectMergeable: collectMergeable, mergeMeshList: mergeMeshList, mergeParts: mergeParts, bakeToMesh: bakeToMesh };
+  /* kitParts: turn an authored kit (app/assets/parts.js) into mergeParts inputs.
+     The kit supplies shape, pivot and occlusion; the builder supplies the colour, so the
+     palette stays in the scene code where it already lives. Returns null when the kit is
+     absent, which is what lets every builder fall back to its primitives. */
+  function kitParts(key, colors) {
+    var kit = (typeof window !== 'undefined' && window.PARTS && window.PARTS[key]) || null;
+    if (!kit || !kit.length) return null;
+    colors = colors || {};
+    var out = [];
+    for (var i = 0; i < kit.length; i++) {
+      var p = kit[i];
+      var g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(p.position, 3));
+      g.setAttribute('normal', new THREE.BufferAttribute(p.normal, 3));
+      g.setIndex(new THREE.BufferAttribute(p.index, 1));
+      out.push({
+        geo: g,
+        p: p.origin,
+        r: null,
+        c: new THREE.Color(colors[p.role] === undefined ? 0xffffff : colors[p.role]),
+        ao: p.ao
+      });
+    }
+    return out;
+  }
+  ENGINE.merge = { isMergeable: isMergeable, collectMergeable: collectMergeable, mergeMeshList: mergeMeshList, mergeParts: mergeParts, kitParts: kitParts, bakeToMesh: bakeToMesh };
 
   /* ------------------------------ the shared cast.
      A band is a stand of spears under one banner; a champion's standard is the
@@ -2221,6 +2249,153 @@
     }
   };
 
+  /* ------------------------------ built space.
+     The engine was written for battlefields: a camera that could pass through
+     a wall, a shadow box sized to an action zone, and one outdoor key. These
+     three additions are declarable and default-off, so a scene that declares
+     nothing renders exactly as it did before.
+
+     A keep-out volume is an axis-aligned box { x0, x1, z0, z1, y0, y1 }. The
+     camera never comes to rest inside one and never crosses one in a frame:
+     an interior point is pushed out through its nearest face, and a swept
+     test stops a fast drag at the wall it would have tunnelled through. */
+  ENGINE.built = {
+    inside: function (p, b) {
+      return p.x > b.x0 && p.x < b.x1 && p.z > b.z0 && p.z < b.z1 &&
+        p.y > (b.y0 === undefined ? -1e9 : b.y0) && p.y < (b.y1 === undefined ? 1e9 : b.y1);
+    },
+    /* push an interior point out through its nearest face; the axis is sticky
+       so a diagonal crossing cannot flip faces frame to frame */
+    pushOut: function (p, b, margin) {
+      if (!ENGINE.built.inside(p, b)) return false;
+      var m = margin === undefined ? 0.14 : margin;
+      var y0 = b.y0 === undefined ? -1e9 : b.y0;
+      var y1 = b.y1 === undefined ? 1e9 : b.y1;
+      var d = [
+        { k: 'x', v: p.x - b.x0 + m, at: b.x0 - m, axis: 0 },
+        { k: 'x', v: b.x1 - p.x + m, at: b.x1 + m, axis: 0 },
+        { k: 'z', v: p.z - b.z0 + m, at: b.z0 - m, axis: 2 },
+        { k: 'z', v: b.z1 - p.z + m, at: b.z1 + m, axis: 2 },
+        { k: 'y', v: y1 - p.y + m, at: y1 + m, axis: 1 }
+      ];
+      var best = d[0], i;
+      for (i = 1; i < d.length; i++) if (d[i].v < best.v) best = d[i];
+      if (b._ax !== undefined) {
+        for (i = 0; i < d.length; i++) {
+          if (d[i].k === b._ax && d[i].v <= best.v * 1.35) { best = d[i]; break; }
+        }
+      }
+      b._ax = best.k;
+      if (best.axis === 0) p.x = best.at;
+      else if (best.axis === 1) p.y = best.at;
+      else p.z = best.at;
+      return true;
+    },
+    /* slab test: parametric entry of the segment a->b into the box, or null */
+    hit: function (a, b, box) {
+      var tmin = 0, tmax = 1;
+      var axes = [['x', 0], ['y', 1], ['z', 2]];
+      for (var i = 0; i < 3; i++) {
+        var k = axes[i][0], d, lo, hi, av;
+        if (k === 'x') { d = b.x - a.x; lo = box.x0; hi = box.x1; av = a.x; }
+        else if (k === 'y') {
+          d = b.y - a.y; av = a.y;
+          lo = box.y0 === undefined ? -1e9 : box.y0;
+          hi = box.y1 === undefined ? 1e9 : box.y1;
+        } else { d = b.z - a.z; lo = box.z0; hi = box.z1; av = a.z; }
+        if (Math.abs(d) < 1e-9) {
+          if (av < lo || av > hi) return null;
+        } else {
+          var t1 = (lo - av) / d, t2 = (hi - av) / d, s;
+          if (t1 > t2) { s = t1; t1 = t2; t2 = s; }
+          if (t1 > tmin) tmin = t1;
+          if (t2 < tmax) tmax = t2;
+          if (tmin > tmax) return null;
+        }
+      }
+      return tmin;
+    },
+    /* resolve a camera point: push-out plus a swept stop against tunnelling */
+    resolve: function (prev, next, vols) {
+      if (!vols || !vols.length) return next;
+      var p = new THREE.Vector3(next.x, next.y, next.z);
+      for (var pass = 0; pass < 3; pass++) {
+        var moved = false;
+        for (var i = 0; i < vols.length; i++) {
+          var b = vols[i];
+          if (ENGINE.built.pushOut(p, b)) { moved = true; continue; }
+          if (!prev) continue;
+          var t = ENGINE.built.hit(prev, p, b);
+          if (t !== null && t > 0.0001) {
+            var dx = p.x - prev.x, dy = p.y - prev.y, dz = p.z - prev.z;
+            var len = Math.sqrt(dx * dx + dy * dy + dz * dz);
+            var back = Math.max(0.02, t - (len > 0.001 ? Math.min(0.5, 1.6 / len) : 0));
+            p.set(prev.x + dx * back, prev.y + dy * back, prev.z + dz * back);
+            moved = true;
+          }
+        }
+        if (!moved) break;
+      }
+      return p;
+    }
+  };
+
+  /* shadow coverage from a declared structure extent, with its own far plane.
+     Called per era, so the early mosques stay cheap and only the modern hall
+     pays for a box large enough to hold it. */
+  ENGINE.shadowFor = function (sky, extent, opts) {
+    opts = opts || {};
+    if (!sky || !sky.sun || !sky.sun.shadow) return sky;
+    var b = Math.max(12, extent || 72);
+    var cam = sky.sun.shadow.camera;
+    cam.left = -b; cam.right = b; cam.top = b; cam.bottom = -b;
+    cam.near = opts.near || 1;
+    cam.far = opts.far || Math.max(240, b * 3.4);
+    cam.updateProjectionMatrix();
+    if (opts.target && sky.sun.target) {
+      sky.sun.target.position.set(opts.target[0], opts.target[1] || 0, opts.target[2] || 0);
+      sky.sun.target.updateMatrixWorld();
+    }
+    if (opts.map) {
+      var ms = sky.sun.shadow.mapSize;
+      if (ms.x !== opts.map) {
+        ms.set(opts.map, opts.map);
+        if (sky.sun.shadow.map) { sky.sun.shadow.map.dispose(); sky.sun.shadow.map = null; }
+      }
+    }
+    sky.sun.shadow.bias = opts.bias === undefined ? -0.0006 : opts.bias;
+    return sky;
+  };
+
+  /* an interior key: the surfaces under a declared roof read as a change of
+     key, not a different world. The exterior lights are untouched; the
+     interior adds its own ambient and fill and fades them with the camera. */
+  ENGINE.interior = function (ctx, opts) {
+    opts = opts || {};
+    var ambient = new THREE.AmbientLight(opts.color || 0xffe2c0, 0);
+    var key = new THREE.DirectionalLight(opts.keyColor || 0xffd6a0, 0);
+    var from = opts.from || [0, 26, 0];
+    key.position.set(from[0], from[1], from[2]);
+    key.castShadow = false;
+    ctx.scene.add(ambient);
+    ctx.scene.add(key);
+    var k = 0, target = 0;
+    return {
+      lights: { ambient: ambient, key: key },
+      set: function (on, amount) { target = on ? (amount === undefined ? 1 : amount) : 0; },
+      step: function (dt) {
+        k += (target - k) * Math.min(1, (dt || 0.016) * 5);
+        ambient.intensity = (opts.ambient === undefined ? 0.34 : opts.ambient) * k;
+        key.intensity = (opts.key === undefined ? 0.42 : opts.key) * k;
+        if (opts.fog && ctx.scene.fog) {
+          ctx.scene.fog.near = opts.fog.near0 + (opts.fog.near - opts.fog.near0) * k;
+          ctx.scene.fog.far = opts.fog.far0 + (opts.fog.far - opts.fog.far0) * k;
+        }
+      },
+      amount: function () { return k; }
+    };
+  };
+
   /* ------------------------------ director: clock, shots, orbit */
   ENGINE.director = function (ctx) {
     var camera = ctx.camera, canvas = ctx.canvas, reduce = ctx.reduce, MOBILE = ctx.MOBILE;
@@ -2233,6 +2408,7 @@
        let them drop to the ground's own height, rise to a plan view and walk
        out to the field's edge. A scene may pass tighter limits. */
     var LIMITS = { polMin: 0.04, polMax: 1.545, rMin: 4.5, rMax: 300, pan: 120, yClear: 0.8 };
+    var KEEPOUT = [];
     function terrainY(x, z) {
       if (!ctx.heightAt) return 0;
       var y = ctx.heightAt(x, z);
@@ -2294,6 +2470,11 @@
     }
     function applyCamera(i, t, snap) {
       if (camState.mode === 'preset') {
+        if (KEEPOUT.length) {
+          var kp = ENGINE.built.resolve(null,
+            new THREE.Vector3(camState.preset.p[0], camState.preset.p[1], camState.preset.p[2]), KEEPOUT);
+          camState.preset.p = [kp.x, kp.y, kp.z];
+        }
         lerpCam(camState.preset, snap ? 1 : (reduce ? 0.22 : 0.09));
         return;
       }
@@ -2340,6 +2521,11 @@
         ];
       }
       tgt.p[0] += sh.x; tgt.p[1] += sh.y;
+      if (KEEPOUT.length) {
+        var keep = ENGINE.built.resolve((cut || snap) ? null : curCam.p,
+          new THREE.Vector3(tgt.p[0], tgt.p[1], tgt.p[2]), KEEPOUT);
+        tgt.p[0] = keep.x; tgt.p[1] = keep.y; tgt.p[2] = keep.z;
+      }
       if (camera.aspect < 1 && !pr) {
         var k2 = Math.min(PORTRAIT.cap, Math.pow(1 / camera.aspect, 0.9));
         tgt.p = [
@@ -2602,6 +2788,7 @@
       setup: function (opts) {
         PHASES = opts.phases; SHOTS = opts.shots; IMPACTS = opts.impacts || []; PRESETS = opts.presets || {};
         PORTRAIT.cap = (opts.portrait && opts.portrait.cap) || 2.1;
+        if (opts.keepOut) KEEPOUT = opts.keepOut;
         if (opts.limits) for (var lk in opts.limits) {
           if (opts.limits[lk] !== undefined) LIMITS[lk] = opts.limits[lk];
         }
@@ -2613,6 +2800,9 @@
       setMode: function (m) { camState.mode = m; shotGoal = null; },
       /* a survey holds its frame: the idle turntable is a film behaviour */
       setDrift: function (on) { driftOn = !!on; },
+      /* a scene declares the solid volumes of its era; the eye resolves */
+      setKeepOut: function (list) { KEEPOUT = list || []; },
+      keepOut: function () { return KEEPOUT; },
       /* a scene may widen the camera's envelope for a survey, then restore it */
       setLimits: function (l) {
         if (!l) return;
@@ -2687,6 +2877,7 @@
           orbit.target.y + orbit.r * Math.cos(orbit.pol),
           orbit.target.z + orbit.r * Math.sin(orbit.pol) * Math.sin(orbit.az)
         );
+        if (KEEPOUT.length) sp = ENGINE.built.resolve(camSm.p, sp, KEEPOUT);
         camSm.p.lerp(sp, kSm);
         camSm.l.lerp(orbit.target, kSm);
         /* the sand is the floor: grazing angles follow the actual terrain */

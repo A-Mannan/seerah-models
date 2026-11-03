@@ -1,15 +1,15 @@
 # AGENTS.md — seerah-models
 
 ## What this is
-A pure-visual, interactive 3D seerah series. **The Hijrah, Badr, Uhud, Khandaq, Khaybar, Muʿtah, Makkah and Ḥunayn** are live model pages on the shared engine; the Hijrah, Uhud, Khandaq, Khaybar, Muʿtah, Makkah and Ḥunayn ledgers still await owner review. No article, narration, captions, info cards, references, or scholar's mode. The model speaks for itself.
+A pure-visual, interactive 3D seerah series. **The Hijrah, Badr, Uhud, Khandaq, Khaybar, Muʿtah, Makkah, Ḥunayn and Masjid an-Nabawī** are live model pages on the shared engine; the Hijrah, Uhud, Khandaq, Khaybar, Muʿtah, Makkah, Ḥunayn and Masjid an-Nabawī ledgers still await owner review. No article, narration, captions, info cards, references, or scholar's mode. The model speaks for itself.
 
 ## Stack / run
 - Static site, no build step: `python3 -m http.server 8000` → `/app/index.html`.
 - Vanilla JS + Three.js r128; no npm, no bundler, no React in the shipped app.
 - `app/js/engine.js` — the shared engine: renderer, sky, heightfield, props, merge, crowd, labels, camera director, runner.
-- `app/js/hijrah.js`, `app/js/badr.js`, `app/js/uhud.js`, `app/js/khandaq.js`, `app/js/khaybar.js`, `app/js/mutah.js`, `app/js/makkah.js`, `app/js/hunayn.js` — scene modules on that engine (the Hijrah is the road journey; the rest are battle fields).
+- `app/js/hijrah.js`, `app/js/badr.js`, `app/js/uhud.js`, `app/js/khandaq.js`, `app/js/khaybar.js`, `app/js/mutah.js`, `app/js/makkah.js`, `app/js/hunayn.js`, `app/js/masjid.js` — scene modules on that engine (the Hijrah is the road journey; the battles are fields; the mosque is eleven eras of one building).
 - `app/js/shell.js`, `app/js/*-page.js` — the shared UI shell and per-page descriptors. `app/js/audio.js` — real-recording sound (CC0 library under `app/assets/audio/`, credits beside it; never synthesized).
-- Pages `app/hijrah.html`, `app/index.html`, `app/uhud.html`, `app/khandaq.html`, `app/khaybar.html`, `app/mutah.html`, `app/makkah.html`, `app/hunayn.html`; generated routes `hijrah/`, `badr/`, `uhud/`, `khandaq/`, `khaybar/`, `mutah/`, `makkah/`, `hunayn/`; ledgers in `data/ledger/*.json`, bundled to `app/assets/data.js`.
+- Pages `app/hijrah.html`, `app/index.html`, `app/uhud.html`, `app/khandaq.html`, `app/khaybar.html`, `app/mutah.html`, `app/makkah.html`, `app/hunayn.html`, `app/masjid.html`; generated routes `hijrah/`, `badr/`, `uhud/`, `khandaq/`, `khaybar/`, `mutah/`, `makkah/`, `hunayn/`, `masjid/`; ledgers in `data/ledger/*.json`, bundled to `app/assets/data.js`.
 
 ## Before changing anything
 - Read `PROGRESS.md` and the active change under `openspec/changes/`.
@@ -41,7 +41,7 @@ A pure-visual, interactive 3D seerah series. **The Hijrah, Badr, Uhud, Khandaq, 
 - The rigged-GLTF experiment was rejected (chibi, exposed faces); the approved figure language is the faceless procedural maquette. The hero-rig hook stays dormant in the engine.
 - Crowd and field stay procedural/instanced; the crowd must have a gait/thrust, not slide.
 - Portrait framing is part of the look: a scene may cap the shared portrait pull and supply per-shot portrait endpoints. Every phase must be re-shot at 390×844, not assumed from desktop.
-- Build ad is local; no push.
+- Builds are local; no push.
 
 ## Docs roles
 - `openspec/changes/` — the plan and checklist for the current change; archived when accepted.
@@ -51,14 +51,14 @@ A pure-visual, interactive 3D seerah series. **The Hijrah, Badr, Uhud, Khandaq, 
 
 ## Git / release
 - Commit locally. **Never push to GitHub without explicit owner approval.**
-- Cutting a build: bump the build letter in every `app/js/*-page.js` descriptor, bump every `?v=` query in all seven model pages (and the gate), run `node scripts/build-routes.mjs`, and add one entry to the `PROGRESS.md` build log.
+- Cutting a build: bump the build letter in every `app/js/*-page.js` descriptor, bump every `?v=` query in all nine model pages (and the gate), run `node scripts/build-routes.mjs`, and add one entry to the `PROGRESS.md` build log.
 - Do not add a public version string.
 
 ## Architecture / next battles
-- Split done (build r): `app/js/engine.js` is the shared engine (renderer boot, dawn sky, heightfield, props, merge, crowd, labels, camera director with clock/orbit/shots, particles, runner); `hijrah.js`, `badr.js`, `uhud.js`, `khandaq.js`, `khaybar.js`, `mutah.js`, `makkah.js` and `hunayn.js` are scene modules supplying layout, plans, choreography, shots and copy. A new field is a data/scene module on the same engine. React/R3F is optional for the UI shell only — not the instanced 3D engine.
-- The Hijrah, Badr, Uhud, Khandaq, Khaybar, Muʿtah, Makkah and Ḥunayn are live on the shared engine; the Hijrah, Uhud, Khandaq, Khaybar, Muʿtah, Makkah and Ḥunayn ledgers remain `awaiting_owner_review`.
+- Split done (build r): `app/js/engine.js` is the shared engine (renderer boot, dawn sky, heightfield, props, merge, crowd, labels, camera director with clock/orbit/shots, particles, runner, `ENGINE.built` keep-outs and `ENGINE.interior`); `hijrah.js`, `badr.js`, `uhud.js`, `khandaq.js`, `khaybar.js`, `mutah.js`, `makkah.js`, `hunayn.js` and `masjid.js` are scene modules supplying layout, plans, choreography, shots and copy. A new field is a data/scene module on the same engine. React/R3F is optional for the UI shell only — not the instanced 3D engine.
+- The Hijrah, Badr, Uhud, Khandaq, Khaybar, Muʿtah, Makkah, Ḥunayn and Masjid an-Nabawī are live on the shared engine; every later ledger, the mosque included, remains `awaiting_owner_review`.
 - OpenSpec: planning artifacts live in `openspec/changes/<change>/`; implement through the apply workflow; archive when accepted.
 
 ## Current focus
-Build am adds the Hijrah — the first field, 1 AH — to the engine, the Atlas gate and the drawn sheet.
-All eight fields are live on the shared engine; the Hijrah and the six later ledgers await owner review.
+Build an adds Masjid an-Nabawī — eleven eras, 1 AH to today — as the ninth field on the engine, the Atlas gate and the drawn sheet.
+All nine fields are live on the shared engine; the Hijrah, the six later battle ledgers and the mosque ledger await owner review.

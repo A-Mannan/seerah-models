@@ -69,6 +69,12 @@
       year: { en: '8 AH', ur: '۸ ہجری' },
       name: { en: 'Ḥunayn', ur: 'حنین' },
       place: { en: 'the narrow valley', ur: 'تنگ وادی' }
+    },
+    {
+      key: 'masjid', href: '../masjid/index.html', ar: 'المسجد النبوي',
+      year: { en: '1 AH – today', ur: '۱ ہجری – آج' },
+      name: { en: 'Masjid an-Nabawī', ur: 'مسجد نبوی' },
+      place: { en: 'fourteen centuries', ur: 'چودہ صدیاں' }
     }
   ];
 
@@ -79,17 +85,17 @@
       sound: 'sound', lang: 'اردو', battles: 'battles',
       restart: 'restart', speed: 'playback speed',
       close: 'close', here: 'here',
-      homeAria: 'The Seerah Atlas — all eight fields',
+      homeAria: 'The Seerah Atlas — all nine fields',
       fieldKey: 'field key', tools: 'experience tools',
       timeline: 'battle timeline: drag to scrub',
       hint: 'drag to look · pinch or scroll to zoom · twist to turn',
       atlasKicker: 'the seerah atlas',
-      atlasTitle: 'the eight fields',
-      atlasNote: '1–8 AH · eight fields, eight models',
+      atlasTitle: 'the nine fields',
+      atlasNote: '1 AH – today · nine models, one engine',
       map: 'map',
       map3d: '3D survey',
       mapKicker: 'the seerah atlas',
-      mapTitle: 'the eight fields · a survey',
+      mapTitle: 'the nine fields · a survey',
       mapNote: 'bearings true to the country · distances compressed · Muʿtah continues on the Levant sheet',
       mapWhole: 'the whole road',
       mapHere: 'your field',
@@ -108,13 +114,13 @@
       sound: 'آواز', lang: 'EN', battles: 'معرکے',
       restart: 'دوبارہ شروع', speed: 'رفتار',
       close: 'بند کریں', here: 'یہاں',
-      homeAria: 'اطلسِ سیرت — آٹھ میدان',
+      homeAria: 'اطلسِ سیرت — نو میدان',
       fieldKey: 'میدان کی علامات', tools: 'تجربے کے اختیارات',
       timeline: 'میدان کی ٹائم لائن: گھسیٹ کر آگے پیچھے کریں',
       hint: 'دیکھنے کے لیے گھمائیں · زوم کے لیے دو انگلیاں · مڑنے کے لیے انگلیاں گھمائیں',
       atlasKicker: 'اطلسِ سیرت',
-      atlasTitle: 'آٹھ میدان',
-      atlasNote: '۱–۸ ہجری · آٹھ میدان، آٹھ نمونے',
+      atlasTitle: 'نو میدان',
+      atlasNote: '۱ ہجری – آج · نو نمونے، ایک انجن',
       map: 'نقشہ',
       map3d: '3D نقشہ',
       mapKicker: 'اطلسِ سیرت',
@@ -473,10 +479,19 @@
       segsEl.appendChild(s);
       segEls.push(s);
     });
+    /* a dense reel (ten phases or more) cannot print ten names in a cell; the
+       sheet relaxes to a bare scrubber on tablet and stays one on the phone */
+    segsEl.setAttribute('data-dense', B.phases.length >= 10 ? '1' : '0');
 
     function phaseName(i) {
       var names = T().phases || [];
       return names[i] || (B.phases[i] && B.phases[i].name) || '';
+    }
+    /* the timeline is a ruler, the deck is the caption: a long era name can
+       ellipsise in an eleventh-of-the-track cell, so a short label is allowed */
+    function phaseShort(i) {
+      var s = T().phasesShort || [];
+      return s[i] || phaseName(i);
     }
 
     /* ------------------------------ language */
@@ -504,7 +519,7 @@
       if (resetBtn) resetBtn.setAttribute('aria-label', t.restart);
       if (timeline) timeline.setAttribute('aria-label', t.timeline);
 
-      nameEls.forEach(function (n, i) { n.textContent = phaseName(i); });
+      nameEls.forEach(function (n, i) { n.textContent = phaseShort(i); });
       segEls.forEach(function (s, i) { s.setAttribute('aria-label', phaseName(i)); });
 
       kickerTxt.textContent = t.atlasKicker;

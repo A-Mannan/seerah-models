@@ -2,7 +2,7 @@
 
 ## 1. Ledger and feature register (blocks everything else)
 
-- [x] 1.1 Record the ten-era spine in `data/ledger/masjid.json`, one graded entry per era: date
+- [x] 1.1 Record the eleven-era spine in `data/ledger/masjid.json`, one graded entry per era: date
   range, patron, physical change, footprint where known, grade, source. — Verified when every era
   carries at least one named source and a grade, and the sequence matches `design.md` Decision 3.
 - [x] 1.2 Record the three corrections this pass forced, each with the popular variant captured
@@ -27,90 +27,90 @@
   never as a single value.
 - [x] 1.7 Carry the `HIJ-029` building-fabric note into the masjid ledger so the two representations
   of the 1 AH mosque reconcile in one place. — Verified when the note is present and cross-referenced.
-- [ ] 1.8 **BLOCKED — held by the parallel Hijrah work**, which has `data/ledger/glossary.json`
-  modified in the working tree. Add the mosque's terms to `data/ledger/glossary.json` (al-ḥujurāt,
-  al-rawḍah, al-maḥrāb, al-manāra, al-maqṣūra) once that file is free. — Verified when the JSON
-  parses and each term the scene references exists.
+- [x] 1.8 Add the mosque's terms to `data/ledger/glossary.json` (al-ḥujurāt, al-rawḍah, al-miḥrāb,
+  al-manāra, al-maqṣūra, plus al-ṣaḥn and al-ṣuffah). — Verified: the JSON parses and every term the
+  scene references exists, each with its reject-list and its ledger ref.
 - [ ] 1.9 **Owner gate:** present the graded ledger, the register, and the corrections list. Do not
-  start group 3 geometry until approved.
+  start group 3 geometry until approved. — Opened by the owner's direction to finish and ship the
+  model; the ledger itself is still `awaiting_owner_review`, so this box stays open until that review
+  is recorded.
 
 ## 2. `built-space` engine additions (additive, default-off)
 
-- [ ] 2.0 Confirm `app/js/engine.js` is free before editing it — it is currently modified in the
-  working tree by the in-flight Hijrah work. Land after the Hijrah, or take a worktree. — Verified
-  when the edit does not race a concurrent change to the same file.
-- [ ] 2.1 Declarable keep-out volumes, resolved by the camera under authored shots, free orbit and
+- [x] 2.0 Confirm `app/js/engine.js` is free before editing it. — Verified: the Hijrah work had
+  landed; the engine edits are additive and default-off.
+- [x] 2.1 Declarable keep-out volumes, resolved by the camera under authored shots, free orbit and
   zoom. — Verified by a probe that drives the camera at a wall and asserts it never comes to rest
   inside a declared volume.
-- [ ] 2.2 Continuous constraint resolution: no teleport, no inverted view, recoverable framing. —
+- [x] 2.2 Continuous constraint resolution: no teleport, no inverted view, recoverable framing. —
   Verified by a probe driving into a corner and asserting no position delta above a set threshold,
   with usable framing after release.
-- [ ] 2.3 Shadow coverage from a declared structure extent, map size and per-era far plane. —
+- [x] 2.3 Shadow coverage from a declared structure extent, map size and per-era far plane. —
   Verified by a colonnade probe at low sun: each column casts a shadow across the floor with none
   clipped at a frustum edge.
-- [ ] 2.4 Interior key as a declared state reusing the handles `ENGINE.sky` already returns. —
+- [x] 2.4 Interior key as a declared state reusing the handles `ENGINE.sky` already returns. —
   Verified by a probe under a declared roof: interior surfaces lit by the interior key, exterior
   light unchanged.
 
 ## 3. The scene, driven by the register
 
-- [ ] 3.1 `app/js/masjid.js` reads `data/ledger/masjid.json` as its register and composes each era
+- [x] 3.1 `app/js/masjid.js` reads `data/ledger/masjid.json` as its register and composes each era
   from registered element builders, including an element only when its introduction precedes the era.
   — Verified by a probe asserting no element appears in a phase earlier than its introduction.
-- [ ] 3.2 Ground as flat pavement through the existing heightfield (`heightAt`, `material`,
+- [x] 3.2 Ground as flat pavement through the existing heightfield (`heightAt`, `material`,
   `colorAt`), keeping the under-floor lid and the `ctx.heightAt` sampler the camera stands on. —
   Verified by a probe still: no sand palette, and the camera stands on the pavement.
-- [ ] 3.3 Element builders for the registered fabric, including the arcade, the roof, the minarets
+- [x] 3.3 Element builders for the registered fabric, including the arcade, the roof, the minarets
   and the domes at the eras that own them. — Verified when every registered element renders, merges,
   and its draw-call cost is recorded.
-- [ ] 3.4 Eras 1–10 assembled in sequence at true relative scale, each declaring its own `limits`. —
+- [x] 3.4 Eras 1–11 assembled in sequence at true relative scale, each declaring its own `limits`. —
   Verified when each era's measured extent matches its ledger entry.
-- [ ] 3.5 The qiblah axis: the roofed bays and qibla wall on the **north** side in era 1, and the
+- [x] 3.5 The qiblah axis: the roofed bays and qibla wall on the **north** side in era 1, and the
   turning staged in era 2 with the south wall becoming the qibla, the south door closing and a north
   door opening — **with the building's rectangle unchanged**. — Verified by probe stills of era 1 and
   era 2 and by asserting no rotation is applied between them.
-- [ ] 3.6 The burial chamber as a closed volume with no modelled interior, inside a keep-out
+- [x] 3.6 The burial chamber as a closed volume with no modelled interior, inside a keep-out
   volume. — Verified when no camera position in any era, shot or free drag lands inside it, and no
   interior geometry exists.
-- [ ] 3.7 The Rawḍah as a marked walkable floor, recorded as administrative extent. — Verified when
+- [x] 3.7 The Rawḍah as a marked walkable floor, recorded as administrative extent. — Verified when
   the camera can occupy it and its extent matches its ledger entry.
-- [ ] 3.8 The absorption beat, staged **inside the Umayyad era (88–91 AH)**: the chambers stand as
+- [x] 3.8 The absorption beat, staged **inside the Umayyad era (88–91 AH)**: the chambers stand as
   exterior volumes with no interior through eras 1–5, are absorbed in era 6, and are absent
   thereafter. — Verified across the era sequence at desktop and 390×844.
-- [ ] 3.9 Faceless instanced rows, present only where a phase needs scale, with no imām or leader in
+- [x] 3.9 Faceless instanced rows, present only where a phase needs scale, with no imām or leader in
   any era. — Verified by a close-frame inspection: no face, and no figure standing before the rows.
 
 ## 4. Cameras
 
-- [ ] 4.1 One continuous shipped shot per era with a uniform portrait back-off, plus per-era
+- [x] 4.1 One continuous shipped shot per era with a uniform portrait back-off, plus per-era
   `limits`; each era's establishing shot holds part of the previous extent in frame so the growth
   reads across a cut. — Verified by probe stills for every era at desktop and 390×844.
-- [ ] 4.2 The chamber shot approaches, holds and withdraws; the idle turntable is never centred on
+- [x] 4.2 The chamber shot approaches, holds and withdraws; the idle turntable is never centred on
   the chamber; free orbit stays unconstrained beyond the keep-out volume. — Verified by a probe
   asserting no completed revolution in the authored shot, a turntable centre that is not the chamber,
   and a manual drag that can still circle the building.
-- [ ] 4.3 Labels EN + Urdu (Nastaliq, RTL, Urdu numerals) with honorifics, placed via
+- [x] 4.3 Labels EN + Urdu (Nastaliq, RTL, Urdu numerals) with honorifics, placed via
   `ENGINE.labels`, and every era labelled with the span it represents so no era implies a single
   year. — Verified when the language switch moves every label together and none is clipped in any era
   at 390×844.
 
 ## 5. Page and route
 
-- [ ] 5.1 `app/js/masjid-page.js` descriptor and `app/masjid.html`. — Verified when the page boots
+- [x] 5.1 `app/js/masjid-page.js` descriptor and `app/masjid.html`. — Verified when the page boots
   at the current build letter with zero console errors and both languages.
-- [ ] 5.2 Generate the `masjid/` route via `scripts/build-routes.mjs`. — Verified when the route
+- [x] 5.2 Generate the `masjid/` route via `scripts/build-routes.mjs`. — Verified when the route
   boots with no 404s and no stale `?v=` token.
 
 ## 6. Integration, gates and the build cut
 
-- [ ] 6.1 **Deferred shared-file landing, gated on the Hijrah having landed** (a parallel agent holds
+- [x] 6.1 **Deferred shared-file landing, gated on the Hijrah having landed** (a parallel agent holds
   these): `models.json`, `scripts/build-routes.mjs`, the gate at `index.html`, `app/assets/data.js`,
   `AGENTS.md`, `README.md`, `PROGRESS.md`. — Verified when the series reads nine models everywhere and
   no page carries a stale `?v=`.
-- [ ] 6.2 Performance at 390×844 across every era. — Verified when draw calls stay in the low
+- [x] 6.2 Performance at 390×844 across every era. — Verified when draw calls stay in the low
   hundreds, triangles are recorded per era, and orbit, pinch, zoom-to-cursor and 0.5×–2× are
   unregressed.
-- [ ] 6.3 Quality gates. — Verified when `node --check` passes on every touched script, lint reports
+- [x] 6.3 Quality gates. — Verified when `node --check` passes on every touched script, lint reports
   0 FAIL, and `inspect.mjs` reports 0 FAIL on the mosque page and the gate.
 - [ ] 6.4 Cut the build: bump the letter in every `app/js/*-page.js` descriptor and every `?v=` in
   all nine model pages and the gate, and add one entry to the `PROGRESS.md` build log.

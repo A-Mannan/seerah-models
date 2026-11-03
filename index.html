@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>The Seerah Atlas · the Hijrah, Badr, Uhud, Khandaq, Khaybar, Muʿtah, Makkah and Ḥunayn in 3D</title>
-<meta name="description" content="The Hijrah and the seven battles as interactive 3D models. Enter the field, orbit the ground, and follow the road or the day. Eight fields live, 1–8 AH.">
+<title>The Seerah Atlas · the Hijrah, Badr, Uhud, Khandaq, Khaybar, Muʿtah, Makkah, Ḥunayn and the Prophet's Mosque in 3D</title>
+<meta name="description" content="The Hijrah, the seven battles and al-Masjid an-Nabawī as interactive 3D models. Enter the field, orbit the ground, and follow the road, the day, or fourteen centuries of one building. Nine models live, 1 AH to today.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b100e">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Seerah Atlas">
-<meta property="og:description" content="The life of the Prophet ﷺ, mapped in 3D. Eight fields live: the Hijrah, Badr, Uhud, Khandaq, Khaybar, Muʿtah, Makkah and Ḥunayn.">
+<meta property="og:description" content="The life of the Prophet ﷺ, mapped in 3D. Nine models live: the Hijrah, Badr, Uhud, Khandaq, Khaybar, Muʿtah, Makkah, Ḥunayn and al-Masjid an-Nabawī across fourteen centuries.">
 <meta property="og:image" content="assets/landing/img/badr-day-2-1400.webp">
 <meta property="og:image:alt" content="The field of Badr at dawn, rendered as a 3D terrain model.">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,9 +25,10 @@
 <link rel="preload" as="image" href="assets/landing/img/mutah-field-1400.webp" imagesrcset="assets/landing/img/mutah-field-800.webp 800w, assets/landing/img/mutah-field-1400.webp 1400w" imagesizes="100vw">
 <link rel="preload" as="image" href="assets/landing/img/makkah-field-1400.webp" imagesrcset="assets/landing/img/makkah-field-800.webp 800w, assets/landing/img/makkah-field-1400.webp 1400w" imagesizes="100vw">
 <link rel="preload" as="image" href="assets/landing/img/hunayn-field-1400.webp" imagesrcset="assets/landing/img/hunayn-field-800.webp 800w, assets/landing/img/hunayn-field-1400.webp 1400w" imagesizes="100vw">
+<link rel="preload" as="image" href="assets/landing/img/masjid-field-1400.webp" imagesrcset="assets/landing/img/masjid-field-800.webp 800w, assets/landing/img/masjid-field-1400.webp 1400w" imagesizes="100vw">
 <link rel="stylesheet" href="assets/landing/fonts/fonts.css">
-<link rel="stylesheet" href="assets/landing/css/landing.css?v=20261102am">
-<link rel="stylesheet" href="app/css/hijaz-map.css?v=20261102am">
+<link rel="stylesheet" href="assets/landing/css/landing.css?v=20261103an">
+<link rel="stylesheet" href="app/css/hijaz-map.css?v=20261103an">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -43,7 +44,7 @@
   </h1>
   <div class="masthead-side">
     <span class="masthead-ar" lang="ar" dir="rtl">أطلس السيرة</span>
-    <span class="masthead-note">Eight fields live · 1–8 AH</span>
+    <span class="masthead-note">Nine models live · 1 AH – today</span>
   </div>
 </header>
 
@@ -86,6 +87,10 @@
 
       <div class="stage-layer stage-layer--hunayn" data-field="hunayn">
         <img src="assets/landing/img/hunayn-field-1400.webp" srcset="assets/landing/img/hunayn-field-800.webp 800w, assets/landing/img/hunayn-field-1400.webp 1400w" sizes="100vw" width="1400" height="875" alt="" loading="lazy" decoding="async">
+      </div>
+
+      <div class="stage-layer stage-layer--masjid" data-field="masjid">
+        <img src="assets/landing/img/masjid-field-1400.webp" srcset="assets/landing/img/masjid-field-800.webp 800w, assets/landing/img/masjid-field-1400.webp 1400w" sizes="100vw" width="1400" height="875" alt="" loading="lazy" decoding="async">
       </div>
     </div>
 
@@ -142,6 +147,13 @@
           <path class="draw" d="M5 9l24 25M73 9L49 34"/>
           <path class="dash" d="M39 10v24M15 19l10 7M63 19l-10 7"/>
           <path class="draw" d="M39 33v-8M39 25h6v3h-6"/>
+        </g>
+        <g class="plate-plan plan--masjid">
+          <path class="draw" d="M13 35V13h52v22"/>
+          <path class="dash" d="M13 24h52M26 13v22M52 13v22"/>
+          <path class="draw" d="M33 30c0-6 8-6 8 0h-8"/>
+          <path class="draw" d="M8 12v23M70 12v23"/>
+          <circle cx="8" cy="9" r="2"/><circle cx="70" cy="9" r="2"/>
         </g>
       </svg>
     </div>
@@ -383,6 +395,37 @@
         </span>
       </a>
       </li>
+
+      <li class="door-cell"><a class="door door--masjid" href="masjid/index.html" data-door="masjid" aria-label="Enter the Masjid an-Nabawī model, 1 AH to today">
+        <span class="door-top">
+          <span class="door-head">
+            <span class="door-id">
+              <span class="door-num" aria-hidden="true"></span>
+              <span class="door-meta">1 AH – today</span>
+            </span>
+            <svg class="door-plan" viewBox="0 0 78 42" aria-hidden="true" focusable="false">
+              <path class="draw" d="M13 35V13h52v22"/>
+              <path class="dash" d="M13 24h52M26 13v22M52 13v22"/>
+              <path class="draw" d="M33 30c0-6 8-6 8 0h-8"/>
+              <path class="draw" d="M8 12v23M70 12v23"/>
+              <circle cx="8" cy="9" r="2"/><circle cx="70" cy="9" r="2"/>
+            </svg>
+          </span>
+          <span class="door-name">
+            <span class="door-en">Masjid an-Nabawī</span>
+            <span class="door-ar" lang="ar" dir="rtl">المسجد النبوي</span>
+          </span>
+        </span>
+        <span class="door-media" aria-hidden="true">
+          <img src="assets/landing/img/masjid-field-1400.webp" width="1400" height="875" alt="" loading="lazy" decoding="async">
+        </span>
+        <span class="door-cta">
+          <span class="door-arrow" aria-hidden="true">
+            <svg width="30" height="16" viewBox="0 0 30 16" focusable="false"><path d="M0 8h27M20 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </span>
+        </span>
+      </a>
+      </li>
     </ol>
     </nav>
 
@@ -392,7 +435,7 @@
         the whole road
       </h2>
       <p class="ahead-line">
-        eight fields on one drawn sheet, from the Hijrah to Ḥunayn
+        nine models · the eight fields on the drawn sheet, and the mosque they came to
         <span class="ahead-sep" aria-hidden="true">·</span>
         <button class="ahead-map" id="mapBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="hmapDialog">
           the survey map <span class="ahead-ar" lang="ar" dir="rtl">الخريطة</span>
@@ -404,7 +447,7 @@
 
 </main>
 
-<script src="app/js/hijaz-map.js?v=20261102am" defer></script>
-<script src="assets/landing/js/landing.js?v=20261102am" defer></script>
+<script src="app/js/hijaz-map.js?v=20261103an" defer></script>
+<script src="assets/landing/js/landing.js?v=20261103an" defer></script>
 </body>
 </html>

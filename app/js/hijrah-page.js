@@ -1,7 +1,7 @@
 /* Hijrah · the page descriptor. Copy, sound cues and the build tag for the shell. */
 window.BATTLE_PAGE = {
   key: 'hijrah',
-  build: 'build am · the Hijrah on the shared engine',
+  build: 'build an · the Hijrah on the shared engine',
   speeds: [0.5, 1, 1.5, 2],
   copy: {
     en: {

@@ -218,7 +218,8 @@ svg { display: block; }
 .gate[data-battle="khaybar"] .stage-layer--khaybar,
 .gate[data-battle="mutah"] .stage-layer--mutah,
 .gate[data-battle="makkah"] .stage-layer--makkah,
-.gate[data-battle="hunayn"] .stage-layer--hunayn {
+.gate[data-battle="hunayn"] .stage-layer--hunayn,
+.gate[data-battle="masjid"] .stage-layer--masjid {
   opacity: 1;
   transform: scale(1.025);
 }
@@ -248,6 +249,7 @@ svg { display: block; }
 .stage-layer--mutah img { object-position: 50% 52%; }
 .stage-layer--makkah img { object-position: 50% 50%; }
 .stage-layer--hunayn img { object-position: 50% 50%; }
+.stage-layer--masjid img { object-position: 50% 47%; }
 
 .day-frame {
   position: absolute;
@@ -324,7 +326,8 @@ svg { display: block; }
 .field-plate[data-field="khaybar"] .plan--khaybar,
 .field-plate[data-field="mutah"] .plan--mutah,
 .field-plate[data-field="makkah"] .plan--makkah,
-.field-plate[data-field="hunayn"] .plan--hunayn { opacity: 1; }
+.field-plate[data-field="hunayn"] .plan--hunayn,
+.field-plate[data-field="masjid"] .plan--masjid { opacity: 1; }
 
 .field-plate-year {
   font-size: 13px;
@@ -376,7 +379,7 @@ svg { display: block; }
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-columns: repeat(9, minmax(0, 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
@@ -412,7 +415,8 @@ svg { display: block; }
 .gate[data-battle="khaybar"] .door--khaybar,
 .gate[data-battle="mutah"] .door--mutah,
 .gate[data-battle="makkah"] .door--makkah,
-.gate[data-battle="hunayn"] .door--hunayn {
+.gate[data-battle="hunayn"] .door--hunayn,
+.gate[data-battle="masjid"] .door--masjid {
   background: rgba(58, 98, 80, 0.06);
 }
 
@@ -453,7 +457,8 @@ svg { display: block; }
 .gate[data-battle="khaybar"] .door--khaybar::after,
 .gate[data-battle="mutah"] .door--mutah::after,
 .gate[data-battle="makkah"] .door--makkah::after,
-.gate[data-battle="hunayn"] .door--hunayn::after {
+.gate[data-battle="hunayn"] .door--hunayn::after,
+.gate[data-battle="masjid"] .door--masjid::after {
   transform: scaleX(1);
 }
 
@@ -1159,7 +1164,8 @@ svg { display: block; }
   .gate[data-battle="khaybar"] .door--khaybar::after,
   .gate[data-battle="mutah"] .door--mutah::after,
   .gate[data-battle="makkah"] .door--makkah::after,
-  .gate[data-battle="hunayn"] .door--hunayn::after {
+  .gate[data-battle="hunayn"] .door--hunayn::after,
+  .gate[data-battle="masjid"] .door--masjid::after {
     transform: scaleX(1);
   }
 

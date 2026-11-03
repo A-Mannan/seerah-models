@@ -117,10 +117,11 @@ building rather than merely describe it.
 | 4 | ʿUmar's expansion | 17 AH / 638 | south/north/west growth, six doors, the pebble floor; the chambers left standing |
 | 5 | ʿUthmān's rebuilding | 29–30 AH / 649–650 | dressed stone and gypsum, iron-reinforced columns, a teak roof, the first *maqṣūra* |
 | 6 | the Umayyad rebuilding | 88–91 AH / 707–710 | courtyard → monument: the **first concave miḥrāb**, the **first minarets** (four corner towers), marble and gold — **and the chambers bought and absorbed, the burial chamber walled** |
-| 7 | the Mamluk mosque | fires 654 & 886 AH; first dome 678 AH / 1279; Qaitbay 887–888 AH / 1483 | the dome over the chamber appears at last |
-| 8 | the Ottoman mosque | dome rebuilt 1230–33 AH / 1817–18; painted green 1253 AH / 1837–38; Majīdī expansion 1265–1277 AH / 1849–60 | the state the world pictures — **a 19th-century dome and its colour** |
-| 9 | the first Saudi expansion | 1372–1375 AH / 1952–1955; Fayṣal's first piazza 1393 AH / 1973–74 | the modern era begins; the old quarters around the mosque cleared |
-| 10 | the present complex | second expansion 1406–1414 AH / 1985–1994; third from 2012 | the modern scale — and only the mosque's own fabric (Decision 11) |
+| 7 | the ʿAbbāsid enlargement | 161–165 AH / 779–782 | al-Mahdī adds the northern bay that takes the mosque past the old north wall; the first mosque on the site to grow northward after the chambers' absorption |
+| 8 | the dome | fires 654 & 886 AH; first dome 678 AH / 1279; Qalāwūn's works 683 AH; read at Qaitbay 887–888 AH / 1483 | the dome over the chamber appears at last. **Read at 888 AH**, the last year of the span, so every element on the field is attested by that date |
+| 9 | the Ottoman mosque | dome rebuilt 1230–33 AH / 1817–18; painted green 1253 AH / 1837–38; Majīdī expansion 1265–1277 AH / 1849–60 | the state the world pictures — **a 19th-century dome and its colour** |
+| 10 | the first Saudi expansion | 1372–1375 AH / 1952–1955; Fayṣal's first piazza 1393 AH / 1973–74 | the modern era begins; the old quarters around the mosque cleared |
+| 11 | the present complex | second expansion 1406–1414 AH / 1985–1994; third from 2012 | the modern scale — and only the mosque's own fabric (Decision 11) |
 
 Three corrections this pass forced, each of which the naive timeline gets wrong:
 
@@ -133,7 +134,7 @@ Three corrections this pass forced, each of which the naive timeline gets wrong:
   1279, and wooden; the structure standing today was built 1817–18; the **green** is 1837–38. The
   single most recognisable feature of the mosque is a 19th-century paint job.
 
-If ten eras exceeds the budget, the natural merges are 4 → 5 and 7 → 8, and 9 → 10. **The qiblah
+If eleven eras exceeds the budget, the natural merges are 4 → 5, 7 → 8 and 9 → 10. **The qiblah
 turning is the one that must not be cut**: nothing else in the model explains why the building faces
 the way it does, and it is the era the Qurʾān anchors. Each phase names the span it represents, so
 no phase implies a single year.

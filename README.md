@@ -1,9 +1,10 @@
 # seerah-models
 
-**The Seerah Atlas.** Eight interactive, graded 3D models on the shared engine — the Hijrah
-(Rabīʿ al-Awwal 1 AH) and the seven battle fields: Badr (17 Ramadan 2 AH), Uhud (3 AH), Khandaq
-(5 AH), Khaybar (7 AH), Muʿtah (8 AH), Makkah (8 AH) and Ḥunayn (Shawwāl 8 AH). Enter a field,
-orbit the ground, and follow the road or the day.
+**The Seerah Atlas.** Nine interactive, graded 3D models on the shared engine — the Hijrah
+(Rabīʿ al-Awwal 1 AH), the seven battle fields (Badr 17 Ramaḍān 2 AH, Uhud 3 AH, Khandaq 5 AH,
+Khaybar 7 AH, Muʿtah 8 AH, Makkah 8 AH, Ḥunayn Shawwāl 8 AH), and al-Masjid an-Nabawī, one
+building across fourteen centuries in eleven eras. Enter a field, orbit the ground, and follow the
+road, the day — or the building.
 
 ## Run it
 
@@ -12,25 +13,26 @@ No build step. Serve the repo and open the gate:
 ```bash
 python3 -m http.server 8000
 # → http://localhost:8000/
-# direct: /hijrah/, /badr/, /uhud/, /khandaq/, /khaybar/, /mutah/, /makkah/, /hunayn/
+# direct: /hijrah/, /badr/, /uhud/, /khandaq/, /khaybar/, /mutah/, /makkah/, /hunayn/, /masjid/
 ```
 
 Opening `index.html` from disk also works: the doors link to explicit `index.html` files.
 The source pages remain at `app/hijrah.html`, `app/index.html`, `app/uhud.html`,
-`app/khandaq.html`, `app/khaybar.html`, `app/mutah.html`, `app/makkah.html` and
-`app/hunayn.html`.
+`app/khandaq.html`, `app/khaybar.html`, `app/mutah.html`, `app/makkah.html`,
+`app/hunayn.html` and `app/masjid.html`.
 
 ## What's inside
 
-- `index.html`, `assets/landing/` — the Atlas gate: one field, eight doors, each plate carrying a
+- `index.html`, `assets/landing/` — the Atlas gate: one field, nine doors, each plate carrying a
   window onto the ground it opens.
 - `app/` — the 3D experience (vanilla JS + Three.js r128, no build step)
   - `js/engine.js` — the shared engine: renderer, dawn sky, heightfield, wells, camps, palms,
     animals, instanced crowd, labels, camera director and orbit.
   - `js/hijrah.js`, `js/badr.js`, `js/uhud.js`, `js/khandaq.js`, `js/khaybar.js`, `js/mutah.js`,
-    `js/makkah.js`, `js/hunayn.js` — the scene modules: the Hijrah's continuous road world,
-    stations, eight phases and survey mode; each battle's formations, choreography and the
-    `BATTLE` API.
+    `js/makkah.js`, `js/hunayn.js`, `js/masjid.js` — the scene modules: the Hijrah's continuous
+    road world, stations, eight phases and survey mode; each battle's formations and choreography;
+    the mosque's eleven eras, its growth from a palm-roofed enclosure to the present complex, and
+    the `BATTLE` API.
   - `js/shell.js`, `js/*-page.js` — page boot and UI shell: clock, timeline, speeds, language
     switching (English/اردو RTL), the drawn Ḥijāz sheet and the Hijrah's 3D survey.
   - `js/audio.js` — real-recording sound (CC0 library under `app/assets/audio/`, credits beside it).
@@ -49,7 +51,7 @@ The source pages remain at `app/hijrah.html`, `app/index.html`, `app/uhud.html`,
 
 ## Status
 
-- The Atlas gate: eight doors, each with a window onto its field, so every model is identifiable
+- The Atlas gate: nine doors, each with a window onto its field, so every model is identifiable
   on touch without hover. One screen at 1440×900, 768×1024, 390×844, 320×640 and landscape
   phones.
 - Hijrah: live model on the shared engine — one continuous Makkah-to-Madīnah road, the cave bench
@@ -70,4 +72,8 @@ The source pages remain at `app/hijrah.html`, `app/index.html`, `app/uhud.html`,
 - Ḥunayn: live model on the shared engine — the ambush in the valley, the stand at the station, the
   call to the Anṣār, the siege of Ṭāʾif and the spoils at Jiʿrānah; its ledger is
   `awaiting_owner_review`.
-- The Atlas gate and all eight routes are in the repo; nothing is deployed without owner approval.
+- Masjid an-Nabawī: live model on the shared engine — eleven eras from the 1 AH enclosure to the
+  present complex, the qiblah turning, ʿUmar's and ʿUthmān's growth, the Umayyad chambers' absorption,
+  the ʿAbbāsid north hall, the dome, the Ottoman mosque and the two Saudi expansions; its ledger is
+  `awaiting_owner_review`.
+- The Atlas gate and all nine routes are in the repo; nothing is deployed without owner approval.

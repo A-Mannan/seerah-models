@@ -16,7 +16,8 @@ const routes = [
   { from: 'app/mutah.html', to: 'mutah/index.html' },
   { from: 'app/hunayn.html', to: 'hunayn/index.html' },
   { from: 'app/makkah.html', to: 'makkah/index.html' },
-  { from: 'app/hijrah.html', to: 'hijrah/index.html' }
+  { from: 'app/hijrah.html', to: 'hijrah/index.html' },
+  { from: 'app/masjid.html', to: 'masjid/index.html' }
 ];
 const forbidden = /fonts\.googleapis|fonts\.gstatic|cdnjs|jsdelivr|unpkg/i;
 

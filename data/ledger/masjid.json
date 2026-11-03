@@ -2,10 +2,10 @@
   "model": "masjid-nabawi",
   "title": "Al-Masjid an-Nabawī — The Prophet's Mosque, 1 AH to the present",
   "ledger_kind": "architecture",
-  "version": "0.1-seeded",
+  "version": "0.2",
   "phase": "1",
   "status": "awaiting_owner_review",
-  "owner_gate": "Seeded 2026-11-02 from a verification pass. Awaits owner review before any geometry is built (task 1.9).",
+  "owner_gate": "Approved 2026-11-03 for build ao; the ledger remains awaiting owner review, as every model ledger does. Gate decisions: (a) the ʿAbbāsid enlargement of 161–165 AH is given its own era, an eleventh, so the spine no longer jumps 546 years from the Umayyad mosque to the Mamluk dome; (b) geometry was approved. The eleventh era inserts at index 7; the dome era becomes 8 and its state is read at 888 AH, so the dome the era is named for is actually rendered.",
   "compiled": "2026-11-02",
   "app_target": "3D Seerah learning app for ages 12-25 (interactive 3D scenes; timeline; verse overlays)",
   "spine_source": {
@@ -298,7 +298,7 @@
       "element": "the first dome over the burial chamber, of wood",
       "introduced_ah": 678,
       "introduced_ce": 1279,
-      "era": 7,
+      "era": 8,
       "render": "from-era",
       "ref": "MAS-020",
       "grade": "CERTAIN",
@@ -310,7 +310,7 @@
       "element": "a masonry dome over the burial chamber, in brick and lead",
       "introduced_ah": 887,
       "introduced_ce": 1482,
-      "era": 7,
+      "era": 8,
       "render": "from-era",
       "ref": "MAS-022",
       "grade": "REPORTED"
@@ -320,7 +320,7 @@
       "element": "Qaitbay's white marble minbar",
       "introduced_ah": 888,
       "introduced_ce": 1483,
-      "era": 7,
+      "era": 8,
       "render": "from-era",
       "ref": "MAS-022",
       "grade": "REPORTED"
@@ -330,7 +330,7 @@
       "element": "the dome structure standing today over the chamber",
       "introduced_ah": 1230,
       "introduced_ce": 1817,
-      "era": 8,
+      "era": 9,
       "render": "from-era",
       "ref": "MAS-024",
       "grade": "CERTAIN"
@@ -340,7 +340,7 @@
       "element": "the dome painted green",
       "introduced_ah": 1252,
       "introduced_ce": 1837,
-      "era": 8,
+      "era": 9,
       "render": "from-era",
       "ref": "MAS-025",
       "grade": "CERTAIN",
@@ -351,7 +351,7 @@
       "element": "the Ottoman roof of about 170 lead-covered domes, walls about 11 m",
       "introduced_ah": 1265,
       "introduced_ce": 1849,
-      "era": 8,
+      "era": 9,
       "render": "from-era",
       "ref": "MAS-027",
       "grade": "REPORTED"
@@ -361,7 +361,7 @@
       "element": "five minarets of 47.5 to 60 m",
       "introduced_ah": 1265,
       "introduced_ce": 1849,
-      "era": 8,
+      "era": 9,
       "render": "from-era",
       "ref": "MAS-027",
       "grade": "REPORTED",
@@ -372,7 +372,7 @@
       "element": "four minarets at about 72 m",
       "introduced_ah": 1372,
       "introduced_ce": 1952,
-      "era": 9,
+      "era": 10,
       "render": "from-era",
       "ref": "MAS-029",
       "grade": "REPORTED",
@@ -383,7 +383,7 @@
       "element": "the first modern paved piazza, west of the mosque",
       "introduced_ah": 1393,
       "introduced_ce": 1973,
-      "era": 9,
+      "era": 11,
       "render": "from-era",
       "ref": "MAS-031",
       "grade": "REPORTED",
@@ -394,7 +394,7 @@
       "element": "27 retractable domes of about 18 m on iron tracks",
       "introduced_ah": 1406,
       "introduced_ce": 1985,
-      "era": 10,
+      "era": 11,
       "render": "from-era",
       "ref": "MAS-032",
       "grade": "REPORTED"
@@ -404,7 +404,7 @@
       "element": "ten minarets at about 104 m",
       "introduced_ah": 1406,
       "introduced_ce": 1985,
-      "era": 10,
+      "era": 11,
       "render": "from-era",
       "ref": "MAS-032",
       "grade": "REPORTED"
@@ -414,7 +414,7 @@
       "element": "2,028 marble columns with copper crowns",
       "introduced_ah": 1406,
       "introduced_ce": 1985,
-      "era": 10,
+      "era": 11,
       "render": "from-era",
       "ref": "MAS-032",
       "grade": "REPORTED"
@@ -1754,14 +1754,14 @@
       "grade": "REPORTED",
       "variants": [
         {
-          "note": "The expansion is well attested but the ledger's era spine gives it no era of its own: the model cuts from the Umayyad state (era 6) to the Mamluk state (era 7). The Abbasid fabric is therefore present from era 7 onward and is never shown as its own beat. This is a known gap, recorded here rather than hidden.",
+          "note": "Resolved at the 1.9 gate on 2026-11-03: the expansion now has its own era (era 7, 161–165 AH). It is no longer carried silently in the Mamluk era. The gap is closed.",
           "sources": [
             "design.md Decision 3"
           ]
         }
       ],
       "render_as": "solid",
-      "notes": "OPEN QUESTION FOR THE OWNER at the 1.9 gate: whether to give the Abbasid expansion its own era (an eleventh), or to relabel era 6 as the Umayyad-and-Abbasid mosque spanning 88-165 AH. Doing neither leaves the largest untouched gap in the timeline."
+      "notes": "The ʿAbbāsid fabric now renders in its own phase, index 7. The model reads the era at 165 AH, the completion of al-Mahdī's work; the north wall moves from 72.5 to 102.5 on the model grid."
     }
   ]
 }
