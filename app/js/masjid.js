@@ -5,8 +5,11 @@
    the qibla, never the rectangle. The chambers of the household stand as
    exterior volumes until the Umayyad rebuilding absorbs them; the burial
    chamber is a closed volume the camera approaches, holds and withdraws from.
-   The Prophet ﷺ is never depicted; no figure has a face; there is no imam.
-   Claims: data/ledger/masjid.json (MAS-001 … MAS-044). */
+   Every era is built from named parts (walls by side, roof, arcade, chamber…)
+   baked one mesh each, so an era change moves only the parts whose geometry
+   actually changed, and a teardown control lifts the roof, walls and arcades
+   to read the plan. The Prophet ﷺ is never depicted; no figure has a face;
+   there is no imam. Claims: data/ledger/masjid.json (MAS-001 … MAS-044). */
 (function () {
   'use strict';
   var U = ENGINE.util;
@@ -134,7 +137,7 @@
     { i: 1, id: 'first', year: 1, span: '1 AH / 622', en: 'the first build', ur: 'پہلی تعمیر',
       patron: 'the Prophet (PBUH)', x0: -15.25, x1: 15.25, z0: -17.5, z1: 17.5, h: 2.6, qibla: 'n', rows: 0 },
     { i: 2, id: 'turning', year: 2, span: '2 AH / 624', en: 'the turning', ur: 'قبلہ کی تبدیلی',
-      patron: 'the Prophet (PBUH)', x0: -15.25, x1: 15.25, z0: -17.5, z1: 17.5, h: 3.0, qibla: 's', rows: 0 },
+      patron: 'the Prophet (PBUH)', x0: -15.25, x1: 15.25, z0: -17.5, z1: 17.5, h: 2.6, qibla: 's', rows: 0 },
     { i: 3, id: 'enlargement', year: 7, span: '7 AH / 628', en: 'the enlargement', ur: 'توسیع',
       patron: 'the Prophet (PBUH)', x0: -34.75, x1: 15.25, z0: -17.5, z1: 32.5, h: 3.2, qibla: 's', rows: 0 },
     { i: 4, id: 'umar', year: 17, span: '17 AH / 638', en: 'ʿUmar’s expansion', ur: 'عمر کی توسیع',
@@ -144,7 +147,7 @@
     { i: 6, id: 'umayyad', year: 88, span: '88–91 AH / 707–710', en: 'the Umayyad mosque', ur: 'اموی مسجد',
       patron: 'al-Walīd b. ʿAbd al-Malik', x0: -59.75, x1: 30.25, z0: -27.5, z1: 72.5, h: 12.0, qibla: 's', rows: 0 },
     { i: 7, id: 'abbasid', year: 165, span: '161–165 AH / 779–782', en: 'the ʿAbbāsid enlargement', ur: 'عباسی توسیع',
-      patron: 'al-Mahdī', x0: -59.75, x1: 30.25, z0: -27.5, z1: 102.5, h: 12.5, qibla: 's', rows: 0 },
+      patron: 'al-Mahdī', x0: -59.75, x1: 30.25, z0: -27.5, z1: 102.5, h: 12.0, qibla: 's', rows: 0 },
     { i: 8, id: 'dome', year: 888, span: '654–888 AH / 1256–1483', en: 'the dome', ur: 'گنبد',
       patron: 'Qalāwūn · Qaitbay', x0: -59.75, x1: 31.45, z0: -27.5, z1: 102.5, h: 11.0, qibla: 's', rows: 180 },
     { i: 9, id: 'ottoman', year: 1265, span: '1265–1277 AH / 1849–1860', en: 'the Ottoman mosque', ur: 'عثمانی مسجد',
@@ -168,6 +171,31 @@
     if (!avail(E, id)) return false;
     if (USED[E.id].indexOf(id) < 0) USED[E.id].push(id);
     return true;
+  }
+
+  /* ------------------------------ the parts.
+     The unit of change is a named block of fabric, not a whole building: each
+     era is assembled from these, each baked one mesh per era, so an era
+     change can leave a block standing, raise a block that appears, and sink
+     a block that goes. The order is also the assembly order: floor first,
+     dome last. */
+  var PART_ORDER = ['floor', 'court', 'halls', 'trace', 'wall-s', 'wall-n', 'wall-w', 'wall-e',
+    'arcade', 'chamber', 'hujurat', 'suffah', 'maqsura', 'minbar', 'palmtrunk',
+    'figures', 'roof', 'dome', 'domefield', 'slide', 'minarets', 'misc'];
+  /* teardown lifts: the cover comes highest, the walls a storey, the
+     arcades a low lift; the plan — floors, courtyard, chamber enclosure,
+     Rawḍah, ṣuffah, maqṣūra, minbar, palm trunk, figures — never moves */
+  var LIFT = {
+    'roof': 34, 'dome': 34, 'domefield': 34, 'slide': 34,
+    'wall-s': 16, 'wall-n': 16, 'wall-w': 16, 'wall-e': 16,
+    'arcade': 8
+  };
+  /* "unchanged" is measured, not declared: vertex count plus a strided sum
+     of positions, weighted so a mirrored rebuild cannot pass as steady */
+  function geoSig(geo) {
+    var p = geo.attributes.position, n = p.count, s = 0;
+    for (var i = 0; i < n; i += 3) s += p.getX(i) * 3 + p.getY(i) * 5 + p.getZ(i) * 7;
+    return n + '|' + s.toFixed(4);
   }
 
   /* ------------------------------ the carved maquette palette.
@@ -453,9 +481,11 @@
   }
 
   /* the chambers of the household: a row of exterior volumes along the east
-     wall, no modelled interior, no opening. The southernmost room is the one
-     the burial chamber stands in; it is built separately and never sinks. */
-  function hujuratInto(g, E, C) {
+     wall, no modelled interior, no opening. The southernmost room — the one
+     the burial chamber stands in — is built as its own part, because the
+     Umayyad rebuilding absorbs the row while the chamber room becomes the
+     mosque's own fabric. */
+  function hujuratRowInto(g, C) {
     var xL = 15.25, xR = 19.55;
     for (var z0 = -6; z0 < 14; z0 += 4) {
       addBox(g, xR - xL, 2.9, 3.75, (xL + xR) / 2, 1.45, z0 + 1.95, C.wall);
@@ -464,12 +494,13 @@
       addBox(g, 0.10, 0.55, 0.55, xL + 0.02, 2.25, z0 + 1.95, 0x241d15);
       addBox(g, xR - xL + 0.16, 0.16, 3.95, (xL + xR) / 2, 2.94, z0 + 1.95, C.roof);
     }
-    if (E.i <= 5) {
-      addBox(g, xR - xL, 2.9, 7.6, (xL + xR) / 2, 1.45, -10.2, C.wall);
-      addBox(g, xR - xL + 0.24, 0.34, 7.85, (xL + xR) / 2, 0.17, -10.2, C.dark);
-      addBox(g, 0.10, 1.85, 0.9, xL + 0.02, 0.98, -7.6, 0x241d15);
-      addBox(g, xR - xL + 0.16, 0.16, 7.8, (xL + xR) / 2, 2.94, -10.2, C.roof);
-    }
+  }
+  function hujuratSouthInto(g, C) {
+    var xL = 15.25, xR = 19.55;
+    addBox(g, xR - xL, 2.9, 7.6, (xL + xR) / 2, 1.45, -10.2, C.wall);
+    addBox(g, xR - xL + 0.24, 0.34, 7.85, (xL + xR) / 2, 0.17, -10.2, C.dark);
+    addBox(g, 0.10, 1.85, 0.9, xL + 0.02, 0.98, -7.6, 0x241d15);
+    addBox(g, xR - xL + 0.16, 0.16, 7.8, (xL + xR) / 2, 2.94, -10.2, C.roof);
   }
 
   /* the burial chamber: closed, marble-faced, no door. Three are buried within
@@ -590,32 +621,46 @@
     var W = E.x0, X = E.x1, S = E.z0, N = E.z1, H = E.h;
     var t = E.i <= 4 ? 0.9 : E.i <= 9 ? 1.3 : 1.8;
     var doors = doorsFor(E), roofs = roofsFor(E), court = courtFor(E);
-    var g = new THREE.Group();
+    /* one group per named part; sections point g at the part they build */
+    var partGroups = {};
+    PART_ORDER.forEach(function (n) { partGroups[n] = new THREE.Group(); });
+    function PG(n) { return partGroups[n]; }
+    function sideOf(at) {
+      return at === S ? 'wall-s' : at === N ? 'wall-n' : at === W ? 'wall-w' : 'wall-e';
+    }
+    var g;
     var absorbG = null;
 
     /* floor and the traced footprints of every earlier era */
+    g = PG('floor');
     addBox(g, X - W + 3.2, 0.10, N - S + 3.2, (W + X) / 2, 0.05, (S + N) / 2, C.floor);
+    g = PG('trace');
     for (var k = 0; k < E.i - 1; k++) traceRect(g, ERAS[k], 0x8a7c64);
 
-    /* courtyard and roofed floors */
+    /* the courtyard stays its own part — it is the space the first mosque was
+       built around, and it survives era boundaries that move everything else.
+       The roofed floors are a second part: they belong to the bays, and the
+       bays are what the enlargements change. */
     use(E, 'EL-court');
+    g = PG('court');
     addBox(g, court.x1 - court.x0, 0.06, court.z1 - court.z0, (court.x0 + court.x1) / 2, 0.085, (court.z0 + court.z1) / 2, C.floor);
+    g = PG('halls');
     roofs.forEach(function (r) {
       addBox(g, r[1] - r[0], 0.10, r[3] - r[2], (r[0] + r[1]) / 2, 0.09, (r[2] + r[3]) / 2, C.hall);
     });
 
     /* the perimeter. The rectangle never rotates: the turning changes which
        wall carries the qibla, not the plan. */
-    wallRun(g, 'x', S, W, X, H, t, C.wall, doors.s);
-    wallRun(g, 'x', N, W, X, H, t, C.wall, doors.n);
-    wallRun(g, 'z', W, S, N, H, t, C.wall, doors.w);
-    wallRun(g, 'z', X, S, N, H, t, C.wall, doors.e);
+    g = PG('wall-s'); wallRun(g, 'x', S, W, X, H, t, C.wall, doors.s);
+    g = PG('wall-n'); wallRun(g, 'x', N, W, X, H, t, C.wall, doors.n);
+    g = PG('wall-w'); wallRun(g, 'z', W, S, N, H, t, C.wall, doors.w);
+    g = PG('wall-e'); wallRun(g, 'z', X, S, N, H, t, C.wall, doors.e);
     if (E.i >= 3) {
       var po = t / 2 + 0.15, pc = mixHex(C.wall, C.dark, 0.14);
-      portalRun(g, 'x', S, doors.s, -po, H, pc);
-      portalRun(g, 'x', N, doors.n, po, H, pc);
-      portalRun(g, 'z', W, doors.w, -po, H, pc);
-      portalRun(g, 'z', X, doors.e, po, H, pc);
+      g = PG('wall-s'); portalRun(g, 'x', S, doors.s, -po, H, pc);
+      g = PG('wall-n'); portalRun(g, 'x', N, doors.n, po, H, pc);
+      g = PG('wall-w'); portalRun(g, 'z', W, doors.w, -po, H, pc);
+      g = PG('wall-e'); portalRun(g, 'z', X, doors.e, po, H, pc);
     }
     /* piers: the stone walls are not one poured sheet. A rhythm of shallow
        vertical strips gives the elevation joints and scale without inventing a
@@ -639,26 +684,27 @@
         var hh = H - 0.5;
         var pw = E.i >= 10 ? 0.60 : 0.86, pd = E.i >= 10 ? 0.16 : 0.30;
         var pc = mixHex(C.wall, C.dark, E.i >= 10 ? 0.26 : 0.50);
+        g = PG(sideOf(p[1]));
         if (p[0] === 'x') addBox(g, pw, hh, pd, p[2], hh / 2 + 0.2, p[1] + p[3], pc);
         else addBox(g, pd, hh, pw, p[1] + p[3], hh / 2 + 0.2, p[2], pc);
       });
     }
     /* a dark plinth and a roof fascia: without them the walls are white slabs
        and the building has no scale in the frame */
-    addBox(g, X - W + 0.5, 0.55, t + 0.24, (W + X) / 2, 0.28, S, C.dark);
-    addBox(g, X - W + 0.5, 0.55, t + 0.24, (W + X) / 2, 0.28, N, C.dark);
-    addBox(g, t + 0.24, 0.55, N - S, W, 0.28, (S + N) / 2, C.dark);
-    addBox(g, t + 0.24, 0.55, N - S, X, 0.28, (S + N) / 2, C.dark);
-    addBox(g, X - W + 0.7, 0.30, t + 0.34, (W + X) / 2, H + 0.33, S, C.dark);
-    addBox(g, X - W + 0.7, 0.30, t + 0.34, (W + X) / 2, H + 0.33, N, C.dark);
-    addBox(g, t + 0.34, 0.30, N - S, W, H + 0.33, (S + N) / 2, C.dark);
-    addBox(g, t + 0.34, 0.30, N - S, X, H + 0.33, (S + N) / 2, C.dark);
+    g = PG('wall-s'); addBox(g, X - W + 0.5, 0.55, t + 0.24, (W + X) / 2, 0.28, S, C.dark);
+    g = PG('wall-n'); addBox(g, X - W + 0.5, 0.55, t + 0.24, (W + X) / 2, 0.28, N, C.dark);
+    g = PG('wall-w'); addBox(g, t + 0.24, 0.55, N - S, W, 0.28, (S + N) / 2, C.dark);
+    g = PG('wall-e'); addBox(g, t + 0.24, 0.55, N - S, X, 0.28, (S + N) / 2, C.dark);
+    g = PG('wall-s'); addBox(g, X - W + 0.7, 0.30, t + 0.34, (W + X) / 2, H + 0.33, S, C.dark);
+    g = PG('wall-n'); addBox(g, X - W + 0.7, 0.30, t + 0.34, (W + X) / 2, H + 0.33, N, C.dark);
+    g = PG('wall-w'); addBox(g, t + 0.34, 0.30, N - S, W, H + 0.33, (S + N) / 2, C.dark);
+    g = PG('wall-e'); addBox(g, t + 0.34, 0.30, N - S, X, H + 0.33, (S + N) / 2, C.dark);
     /* a light cornice under the fascia: the wall needs a cap, or the
        elevation reads as one poured slab and the building loses its head */
-    addBox(g, X - W + 0.9, 0.60, t + 0.5, (W + X) / 2, H - 0.30, S, C.wall);
-    addBox(g, X - W + 0.9, 0.60, t + 0.5, (W + X) / 2, H - 0.30, N, C.wall);
-    addBox(g, t + 0.5, 0.60, N - S, W, H - 0.30, (S + N) / 2, C.wall);
-    addBox(g, t + 0.5, 0.60, N - S, X, H - 0.30, (S + N) / 2, C.wall);
+    g = PG('wall-s'); addBox(g, X - W + 0.9, 0.60, t + 0.5, (W + X) / 2, H - 0.30, S, C.wall);
+    g = PG('wall-n'); addBox(g, X - W + 0.9, 0.60, t + 0.5, (W + X) / 2, H - 0.30, N, C.wall);
+    g = PG('wall-w'); addBox(g, t + 0.5, 0.60, N - S, W, H - 0.30, (S + N) / 2, C.wall);
+    g = PG('wall-e'); addBox(g, t + 0.5, 0.60, N - S, X, H - 0.30, (S + N) / 2, C.wall);
     if (E.i <= 4) use(E, 'EL-adobe');
     else use(E, 'EL-dressed-stone');
     if (E.i >= 6) { use(E, 'EL-porticoes'); use(E, 'EL-marble-facing'); use(E, 'EL-gilded-ceiling'); }
@@ -667,6 +713,7 @@
     if (E.i === 4 || E.i === 5) { use(E, 'EL-six-doors'); use(E, 'EL-pebble-floor'); }
 
     /* roof slabs over the declared extents */
+    g = PG('roof');
     roofs.forEach(function (r) {
       addBox(g, r[1] - r[0], 0.34, r[3] - r[2], (r[0] + r[1]) / 2, H + 0.17, (r[2] + r[3]) / 2, C.roof);
       addBox(g, r[1] - r[0] + 0.5, 0.26, 0.22, (r[0] + r[1]) / 2, H + 0.42, r[2], C.dark);
@@ -699,6 +746,7 @@
     else if (E.i <= 8) use(E, 'EL-teak-roof');
 
     /* columns under each roof, palm trunks first, marble last */
+    g = PG('arcade');
     var colR = E.i <= 4 ? 0.27 : E.i <= 9 ? 0.36 : 0.42;
     var step = E.i <= 2 ? 3.9 : E.i <= 9 ? 4.6 : 6.2;
     var arcade = E.i >= 6 ? Math.min(H - 1.2, E.i >= 10 ? 9.6 : 8.8) : 0;
@@ -723,12 +771,16 @@
 
     /* the hall from the Umayyad rebuild: a gilded ceiling closes it, and one
        row of arches carries the ceiling down each column line. Without them
-       the hall is a warehouse of poles; with them it is a mosque. */
+       the hall is a warehouse of poles; with them it is a mosque. The ceiling
+       is the roof's underside and lifts with it; the arches lift with the
+       colonnade. */
     if (E.i >= 6) {
       var ceilY = colH + 0.72;
       roofs.slice(0, 2).forEach(function (r) {
+        g = PG('roof');
         addBox(g, r[1] - r[0] - 0.4, 0.18, r[3] - r[2] - 0.4, (r[0] + r[1]) / 2, ceilY, (r[2] + r[3]) / 2, 0xb99a62);
         addBox(g, r[1] - r[0] - 0.2, 0.10, r[3] - r[2] - 0.2, (r[0] + r[1]) / 2, ceilY - 0.14, (r[2] + r[3]) / 2, 0x8a6f43);
+        g = PG('arcade');
         var aSp = step * 2;
         for (var ax = r[0] + 1.2; ax < r[1] - 1; ax += aSp) {
           archRow(g, 'z', ax, r[2] + 1.2, r[3] - 1.2, 0.02, colH - 0.9, C.wall, aSp);
@@ -745,6 +797,7 @@
 
     /* the hall's lamps: small gold points in the dark under the roof */
     if (E.i >= 10) {
+      g = PG('arcade');
       var lampZ = roofs[0][2] + 4;
       for (var lr = 0; lr < 3; lr++) {
         for (var lc = 0; lc < 9; lc++) {
@@ -760,6 +813,7 @@
     /* the courtyard arcade: arches on the qibla hall from ʿUthmān's stone,
        and a closed façade around the courtyard from the Umayyad rebuild */
     if (E.i >= 3) {
+      g = PG('arcade');
       var archH = E.i >= 10 ? 9.6 : E.i >= 6 ? 8.8 : 6.4;
       if (archH > H - 0.4) archH = H - 0.4;
       archRow(g, 'x', court.z0, court.x0, court.x1, 0, archH, C.dark, 4.6);
@@ -777,11 +831,13 @@
     /* the qibla and the miḥrāb. Era 1 faces north; from 2 AH the south wall
        carries the qibla. A recess appears only when the register allows it. */
     if (E.qibla === 'n') {
+      g = PG('wall-n');
       addBox(g, 2.9, 2.2, 0.16, 0, 1.1, N - t / 2 - 0.10, C.dark);
       use(E, 'EL-north-qibla');
       use(E, 'EL-north-bays');
       use(E, 'EL-three-doors');
     } else {
+      g = PG('wall-s');
       use(E, 'EL-south-qibla');
       use(E, 'EL-north-door');
       /* the turning's material mark: the old south door bricked shut. The
@@ -798,6 +854,7 @@
     /* Qaitbay's white marble minbar, 887-888: five steps beside the mihrab,
        the top nearest the qibla. It replaced the Prophet's (PBUH) own. */
     if (E.i >= 8 && use(E, 'EL-qaitbay-minbar')) {
+      g = PG('minbar');
       for (var mb = 0; mb < 5; mb++) {
         addBox(g, 2.0, 0.34, 0.86, 4.2, 0.17 + mb * 0.34, S + 5.1 + (4 - mb) * 0.46, 0xd9d1c0);
       }
@@ -807,6 +864,7 @@
     /* the palm trunk the Prophet (PBUH) addressed the people from. It stands
        where it stood; the qibla moved, not the trunk. */
     if (E.i <= 5 && use(E, 'EL-palm-trunk')) {
+      g = PG('palmtrunk');
       var tz = E.i === 1 ? N - 5.4 : -6.2;
       for (var tr = 0; tr < 7; tr++) {
         addCyl(g, 0.20 - tr * 0.008, 0.22 - tr * 0.008, H / 7, 0, H / 7 * (tr + 0.5), tz, 0x6a573a, 8);
@@ -816,6 +874,7 @@
     /* the ṣuffah: a raised covered platform at the rear, no construction year
        asserted, so no year is rendered (MAS-039) */
     if (use(E, 'EL-suffah')) {
+      g = PG('suffah');
       var sx = 0, sz = N - 7.5;
       addBox(g, 13, 0.55, 4.2, sx, 0.30, sz, C.dark);
       [[-5.6, -1.7], [5.6, -1.7], [-5.6, 1.7], [5.6, 1.7]].forEach(function (p) {
@@ -825,16 +884,24 @@
     }
 
     /* the chambers and the burial chamber */
-    if (E.i <= 5 && use(E, 'EL-hujurat')) hujuratInto(g, E, C);
+    if (E.i <= 5 && use(E, 'EL-hujurat')) {
+      g = PG('hujurat'); hujuratRowInto(g, C);
+      g = PG('misc'); hujuratSouthInto(g, C);
+    }
+    g = PG('chamber');
     burialChamber(g, C, E);
     if (E.i === 6) {
       use(E, 'EL-hujurat');
+      /* the row lives on as the era's own part: the phase sinks it where it
+         stands when the absorption beat plays, and the transition sees it as
+         the same chambers that stood in the previous era */
       absorbG = new THREE.Group();
-      hujuratInto(absorbG, { i: 6 }, C);
+      hujuratRowInto(absorbG, C);
     }
 
     /* the maqṣūra at the qibla: the first screen, ʿUthmān's work */
     if (E.i === 5 && use(E, 'EL-maqsura')) {
+      g = PG('maqsura');
       var mz = S + 7;
       for (var mx = -7; mx <= 7; mx += 1.75) {
         addCyl(g, 0.06, 0.06, 2.6, mx, 1.3, mz, 0x5b4632, 4);
@@ -844,6 +911,7 @@
     }
 
     /* the Rawḍah: a marked floor, administrative extent, no canonical measure */
+    g = PG('floor');
     addBox(g, 21.25, 0.05, 15, 4.6, 0.13, -5.5, 0xe8dfc9);
     addBox(g, 21.25, 0.04, 0.30, 4.6, 0.155, -13.0, 0x9c8557);
     addBox(g, 21.25, 0.04, 0.30, 4.6, 0.155, 2.0, 0x9c8557);
@@ -852,6 +920,7 @@
     /* the dome over the chamber. No dome exists before 678 AH; the green is
        1837-38 and appears in no earlier era. */
     if (E.i >= 8) {
+      g = PG('dome');
       use(E, 'EL-wooden-dome');
       var green = false;
       if (E.i >= 9 && use(E, 'EL-green-paint')) green = true;
@@ -869,6 +938,7 @@
     /* the Ottoman roof: about 170 lead domes over the roofed fabric. The
        retained southern hall keeps its domes in the first Saudi era. */
     if (E.i === 9 && use(E, 'EL-ottoman-roof')) {
+      g = PG('domefield');
       var dn = 0;
       roofs.forEach(function (r) {
         for (var z = r[2] + 2.3; z < r[3] - 1 && dn < 170; z += 4.4) {
@@ -881,6 +951,7 @@
       });
     }
     if (E.i === 10 && use(E, 'EL-ottoman-roof')) {
+      g = PG('domefield');
       var dn2 = 0;
       for (var z2 = S + 2.4; z2 < 4.5 - 1 && dn2 < 64; z2 += 4.6) {
         for (var x2 = W + 2.4; x2 < X - 1 && dn2 < 64; x2 += 4.6) {
@@ -895,6 +966,7 @@
        over the courtyard, not a claim about their opening state. Three rows
        of nine, the grid the tracks make, inside the open sahn. */
     if (E.i >= 11 && use(E, 'EL-sliding-domes')) {
+      g = PG('slide');
       var cp = courtFor(E);
       var n = 0;
       for (var r9 = 0; r9 < 3; r9++) {
@@ -913,6 +985,7 @@
 
     /* minarets. Four corner towers at 88-91 AH; five in the Ottoman era; four
        at about 72 m after the first Saudi expansion; ten at about 104 m. */
+    g = PG('minarets');
     var min = [];
     if (E.i >= 6 && (E.i <= 8) && use(E, 'EL-first-minarets')) {
       min = [[W + 2.4, S + 2.4], [X - 2.4, S + 2.4], [W + 2.4, N - 2.4], [X - 2.4, N - 2.4]];
@@ -938,31 +1011,183 @@
 
     /* the congregation: faceless rows, no leader, only where scale needs it */
     if (E.rows) {
+      g = PG('figures');
       var hall = roofs[0];
       var cols = Math.max(1, Math.floor((hall[1] - hall[0] - 8) / 1.18));
       var nRows = Math.ceil(E.rows / cols);
       rowsInto(g, E, { x0: hall[0] + 4, x1: hall[1] - 4, z1: hall[3] }, nRows, cols, 1.18);
     }
 
-    /* one mesh per era: the static fabric is folded into a single vertex-
-       coloured draw call, and escapes the per-mesh cost entirely */
+    /* one mesh per part: the static fabric is folded into a handful of
+       vertex-coloured draw calls, and each part can then stay, rise or sink
+       on its own when the era turns */
     var grp = new THREE.Group();
-    var baked = merge.bakeToMesh(g, 0.96);
-    baked.castShadow = true; baked.receiveShadow = true;
-    grp.add(baked);
-    var absorb = null;
+    var parts = {}, sigs = {};
+    PART_ORDER.forEach(function (n) {
+      var pg = partGroups[n];
+      if (!pg.children.length) return;
+      var mesh = merge.bakeToMesh(pg, 0.96);
+      mesh.castShadow = true; mesh.receiveShadow = true;
+      /* the ground-hugging slabs cast no shadow of their own: coplanar with
+         the plain, they would only print acne into it */
+      if (n === 'floor' || n === 'court' || n === 'halls' || n === 'trace') mesh.castShadow = false;
+      mesh.geometry.computeBoundingBox();
+      parts[n] = mesh; sigs[n] = geoSig(mesh.geometry);
+      grp.add(mesh);
+    });
     if (absorbG) {
-      absorb = merge.bakeToMesh(absorbG, 0.96);
-      absorb.castShadow = true; absorb.receiveShadow = true;
-      grp.add(absorb);
+      /* the row that the Umayyad era absorbs: it is the era's 'hujurat'
+         part, so the transition sees the same chambers standing across the
+         boundary while the phase itself sinks them mid-era */
+      var am = merge.bakeToMesh(absorbG, 0.96);
+      am.castShadow = true; am.receiveShadow = true;
+      am.geometry.computeBoundingBox();
+      parts['hujurat'] = am; sigs['hujurat'] = geoSig(am.geometry);
+      grp.add(am);
     }
     grp.visible = false;
     scene.add(grp);
-    return { group: grp, absorb: absorb };
+    return { group: grp, parts: parts, sigs: sigs, absorb: parts['hujurat'] || null };
   }
 
   var BUILT = [];
   ERAS.forEach(function (E) { BUILT.push(buildEra(E)); });
+
+  /* ------------------------------ the era change as an assembly.
+     A part is steady between two eras only when its baked geometry measures
+     identical — vertex count and weighted position sum, not a hand list. The
+     steady parts are swapped in place in one frame; the rest rise out of the
+     ground or sink into it, 0.9 s each, staggered 35 ms in assembly order,
+     driven from the render frame so a scrub plays the same assembly. A new
+     era change retargets immediately. */
+  var PART_ORD = {};
+  PART_ORDER.forEach(function (n, i) { PART_ORD[n] = i; });
+  var TRANS = null;
+  function sinkDist(mesh) { return mesh.geometry.boundingBox.max.y + 2; }
+
+  function startTransition(from, to) {
+    if (TRANS) finishTransition();
+    var A = from >= 0 ? BUILT[from] : null, B = BUILT[to];
+    var n;
+    B.group.visible = true;
+    for (n in B.parts) { B.parts[n].position.y = 0; B.parts[n].visible = true; }
+    if (!A) return;
+    A.group.visible = true;
+    for (n in A.parts) { A.parts[n].position.y = 0; A.parts[n].visible = true; }
+    var names = {}, name;
+    for (name in A.parts) names[name] = 1;
+    for (name in B.parts) names[name] = 1;
+    var list = [];
+    for (name in names) {
+      var am = A.parts[name], bm = B.parts[name];
+      if (am && bm && A.sigs[name] === B.sigs[name]) {
+        /* the same fabric standing in both eras: swap which copy shows */
+        am.visible = false; bm.visible = true; bm.position.y = 0;
+        continue;
+      }
+      /* era 6's chambers leave with the phase that absorbs them — they are
+         already sinking inside the era, so the boundary does not sink them
+         a second time */
+      if (am && !(name === 'hujurat' && from === 5)) list.push({ mesh: am, dir: -1, ord: PART_ORD[name], lift: 0 });
+      if (bm) list.push({ mesh: bm, dir: 1, ord: PART_ORD[name], lift: LIFT[name] || 0 });
+    }
+    list.sort(function (a, b) { return a.ord - b.ord || a.dir - b.dir; });
+    list.forEach(function (it, i) {
+      it.idx = i; it.dist = sinkDist(it.mesh);
+      it.mesh.position.y = (it.dir > 0 ? -it.dist : 0) + it.lift * TEAR.amt;
+    });
+    TRANS = { A: A, B: B, list: list, t: 0 };
+  }
+  function finishTransition() {
+    if (!TRANS) return;
+    /* the landing height carries the teardown lift, so closing the assembly
+       over an open teardown cannot slam its lifted parts back down */
+    TRANS.list.forEach(function (it) { it.mesh.visible = true; it.mesh.position.y = it.lift * TEAR.amt; });
+    TRANS.A.group.visible = false;
+    TRANS = null;
+  }
+  function stepTransition(dt) {
+    if (!TRANS) return false;
+    TRANS.t += dt;
+    var done = true;
+    TRANS.list.forEach(function (it) {
+      var k = clamp01((TRANS.t - it.idx * 0.035) / 0.9);
+      if (k < 1) done = false;
+      var e = easeIO(k);
+      it.mesh.position.y = (it.dir > 0 ? -it.dist * (1 - e) : -it.dist * e) + it.lift * TEAR.amt;
+      if (it.dir < 0 && k >= 1) it.mesh.visible = false;
+    });
+    if (done) finishTransition();
+    return true;
+  }
+
+  /* ------------------------------ teardown: the building opens to its plan.
+     Transient by design — the cover (roof, dome, dome fields, sliding domes)
+     lifts a storey and a half, the walls a storey, the arcades half, and the
+     plan stays on the ground: courtyard, chamber enclosure, Rawḍah, ṣuffah,
+     maqṣūra, minbar, palm trunk, figures. The chamber never opens: its lid
+     belongs to the roof and rises with it, its volume stays closed. */
+  var TEAR = { open: false, amt: 0, t: 0 };
+  var tearBtn = document.getElementById('tearBtn');
+  function tearCopy() {
+    var pg = window.BATTLE_PAGE || {};
+    var c = (pg.copy && (document.body.classList.contains('is-ur') ? pg.copy.ur : pg.copy.en)) || {};
+    return (TEAR.open ? c.teardownOn : c.teardown) || (TEAR.open ? 'put back' : 'take apart');
+  }
+  function syncTearUi() {
+    if (!tearBtn) return;
+    tearBtn.textContent = tearCopy();
+    tearBtn.setAttribute('aria-pressed', TEAR.open ? 'true' : 'false');
+  }
+  function tearOpen() { return TEAR.open; }
+  function tearKeepOuts() {
+    if (curEra < 0) return null;
+    var ko = wallKeepOuts(ERAS[curEra]).concat([chamberBox()], curEra >= 7 ? [domeBox()] : []);
+    if (TEAR.open) ko.forEach(function (b, bi) {
+      if (bi < 4) b.y1 += 16;
+      else { b.y0 += 34; b.y1 += 34; }
+    });
+    return ko;
+  }
+  function setTear(open) {
+    if (TEAR.open === open) return;
+    TEAR.open = open; TEAR.t = 0;
+    var ko = tearKeepOuts(); if (ko) director.setKeepOut(ko);
+    syncTearUi();
+  }
+  function closeTearNow() {
+    if (!TEAR.open && TEAR.amt === 0) return;
+    TEAR.open = false; TEAR.amt = 0; TEAR.t = 0;
+    var ko = tearKeepOuts(); if (ko) director.setKeepOut(ko);
+    syncTearUi();
+  }
+  function stepTear(dt) {
+    var target = TEAR.open ? 1 : 0;
+    if (TEAR.amt === target) return false;
+    var before = TEAR.amt;
+    TEAR.t += dt;
+    var k = clamp01(TEAR.t / 1.1);
+    TEAR.amt = TEAR.open ? easeIO(k) : 1 - easeIO(k);
+    if (k >= 1) TEAR.amt = target;
+    return TEAR.amt !== before;
+  }
+  function placeTear() {
+    var b = BUILT[curEra]; if (!b) return;
+    for (var n in b.parts) {
+      if (curEra === 5 && n === 'hujurat') continue; /* the phase owns the row */
+      b.parts[n].position.y = (LIFT[n] || 0) * TEAR.amt;
+    }
+  }
+  if (tearBtn) tearBtn.addEventListener('click', function () { setTear(!TEAR.open); });
+  document.addEventListener('keydown', function (e) {
+    if (e.code !== 'KeyT' || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target && !/BODY/.test(e.target.tagName)) return;
+    setTear(!TEAR.open);
+  });
+  if (window.MutationObserver) {
+    new MutationObserver(syncTearUi).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
+  syncTearUi();
 
   /* ------------------------------ labels.
      Every era names the span it represents; the chamber, the Rawdah, the
@@ -985,8 +1210,15 @@
     { k: 'bays1', at: [-6, 4.4, 12], ph: [0], cls: 'is-land-name', tr: [0.30, 0.9], en: 'the roofed bays · the north side', ur: 'چھت والے حصے · شمالی جانب' },
     { k: 'court1', at: [0, 3.6, -4], ph: [0, 1], cls: 'is-land-name', tr: [0.2, 0.9], en: 'the open courtyard (ṣaḥn)', ur: 'کھلا صحن' },
     { k: 'doors1', at: [0, 3.2, -17.8], ph: [0], cls: 'is-land-name', tr: [0.35, 0.9], en: 'three doors', ur: 'تین دروازے' },
-    { k: 'hujurat', at: [17.5, 5.2, 8], ph: [0, 1, 2, 3, 4, 5], cls: 'is-land-name', tr: [0.1, 0.95], en: 'the chambers (ḥujurāt)', ur: 'حجرے (حُجُرات)' },
-    { k: 'chamber', at: [17.5, 4.2, -10], ph: [0, 1, 2, 3, 4, 5], cls: 'is-land-name', tr: null, en: 'the burial chamber', ur: 'قبرِ مبارک کا حجرہ' },
+    { k: 'hujurat', at: [17.5, 5.2, 8], ph: [0, 1, 2, 3, 4, 5], cls: 'is-land-name', tr: [0.1, 0.5], en: 'the chambers (ḥujurāt)', ur: 'حجرے (حُجُرات)' },
+    /* the absorption beat, era 6's interior walk: three facts in sequence.
+       They sit ahead of the household's own labels in the claim order, so on
+       a phone's narrow frame the event keeps the centre and the names yield. */
+    { k: 'absorb', at: [17.5, 5.6, 6], ph: [5], cls: 'is-land-name is-event', tr: [0.50, 0.72], en: 'the chambers are bought and absorbed · 88–91 AH', ur: 'حجرے خرید کر مسجد میں شامل کیے گئے · ۸۸–۹۱ ہجری' },
+    { k: 'stoodEast', at: [17.4, 4.9, 12], ph: [5], cls: 'is-land-name', tr: [0.72, 0.86], en: 'they stood on the east side until 88–91 AH', ur: 'حجرے مشرق کی جانب ۸۸–۹۱ ہجری تک کھڑے رہے' },
+    { k: 'not1950', at: [17.5, 7.4, 4], ph: [5], cls: 'is-land-name is-event', tr: [0.86, 0.98], en: 'no standing chambers were removed in the 1950s', ur: '۱۹۵۰ کی دہائی میں کوئی حجرہ موجود نہ تھا' },
+    { k: 'aisha', at: [17.4, 5.0, -13.6], ph: [0, 1, 2, 3, 4, 5], cls: 'is-land-name', tr: [0.54, 0.94], en: 'ʿĀ’ishah’s (RA) ḥūjra', ur: 'حجرۂ عائشہ رضی اللہ عنہا' },
+    { k: 'chamber', at: [17.5, 4.2, -10], ph: [0, 1, 2, 3, 4, 5], cls: 'is-land-name', tr: [0.02, 0.46], en: 'the burial chamber', ur: 'قبرِ مبارک کا حجرہ' },
     { k: 'rawdah', at: [4, 2.6, -5.5], ph: [4, 5, 6, 7, 8, 9, 10], cls: 'is-land-name', tr: null, en: 'the Rawḍah · marked floor, conventional extent', ur: 'روضہ · فرش پر نشان، حد روایتی' },
     { k: 'turn', at: [0, 5.2, -4], ph: [1], cls: 'is-land-name is-event', tr: [0.22, 0.78], en: 'Q 2:144 · the qiblah turns to the Kaʿbah', ur: '۲:۱۴۴ · قبلہ کعبہ کی طرف بدلا' },
     { k: 'noRot', at: [0, 4.8, 10], ph: [1], cls: 'is-land-name', tr: [0.30, 0.9], en: 'the rectangle is unchanged · the south wall becomes the qibla', ur: 'مستطیل وہی رہی · جنوبی دیوار قبلہ بنی' },
@@ -995,8 +1227,6 @@
     { k: 'uthmanStone', at: [-20, 8.2, -29], ph: [4], cls: 'is-land-name', tr: [0.08, 0.6], en: 'dressed stone, gypsum and teak · 29–30 AH', ur: 'تراشیدہ پتھر، گچ اور ساگوان · ۲۹–۳۰ ہجری' },
     { k: 'mihrab', at: [0, 4.4, -29], ph: [5], cls: 'is-land-name is-event', tr: [0.04, 0.42], en: 'the first concave miḥrāb · 88–91 AH', ur: 'پہلا گڑھا محراب · ۸۸–۹۱ ہجری' },
     { k: 'minarets6', at: [31, 31, -27], ph: [5], cls: 'is-land-name', tr: [0.04, 0.46], en: 'the first minarets · four corner towers, about 30 m', ur: 'پہلی میناریں · چار کونوں کے برج، تقریباً ۳۰ میٹر' },
-    { k: 'absorb', at: [17.5, 5.6, 6], ph: [5], cls: 'is-land-name is-event', tr: [0.50, 0.76], en: 'the chambers are bought and absorbed · 88–91 AH', ur: 'حجرے خرید کر مسجد میں شامل کیے گئے · ۸۸–۹۱ ہجری' },
-    { k: 'not1950', at: [17.5, 7.4, 4], ph: [5], cls: 'is-land-name is-event', tr: [0.72, 0.95], en: 'no standing chambers were removed in the 1950s', ur: '۱۹۵۰ کی دہائی میں کوئی حجرہ موجود نہ تھا' },
     { k: 'dome7', at: [17.5, 22, -10], ph: [7], cls: 'is-land-name is-event', tr: [0.08, 0.5], en: 'the first dome over the chamber · 678 AH', ur: 'قبر پر پہلا گنبد · ۶۷۸ ہجری' },
     { k: 'lead', at: [17.5, 24.5, -10], ph: [7], cls: 'is-land-name', tr: [0.45, 0.9], en: 'wood, then brick, under lead · unpainted', ur: 'لکڑی، پھر اینٹ، سیسے کے نیچے · بے رنگ' },
     { k: 'abbasid', at: [0, 13, 94], ph: [6, 7], cls: 'is-land-name', tr: [0.2, 0.85], en: 'the ʿAbbāsid northward extension · 161–165 AH', ur: 'عباسی شمالی توسیع · ۱۶۱–۱۶۵ ہجری' },
@@ -1011,12 +1241,23 @@
     { k: 'sliding', at: [0, 30, 90], ph: [10], cls: 'is-land-name', tr: [0.30, 0.62], en: '27 retractable domes · 1985–94', ur: '۲۷ کھلنے والے گنبد · ۱۹۸۵–۹۴' },
     { k: 'court10', at: [0, 3.8, 52], ph: [10], cls: 'is-land-name', tr: [0.48, 0.78], en: 'the courtyard the first mosque was built around', ur: 'وہ صحن جس کے گرد پہلی مسجد بنی' },
     { k: 'hold', at: [12, 4.6, -13], ph: [10], cls: 'is-land-name is-event', tr: [0.60, 0.99], en: 'the burial chamber · no interior is shown', ur: 'قبرِ مبارک · اندر نہیں دکھایا گیا' },
-    { k: 'three', at: [17.5, 5.4, -10], ph: [10], cls: 'is-land-name', tr: [0.68, 0.97], en: 'the Prophet (PBUH), Abū Bakr and ʿUmar (RA) are buried here', ur: 'نبی ﷺ، ابوبکر اور عمر رضی اللہ عنہما یہاں مدفون ہیں' }
+    { k: 'three', at: [17.5, 5.4, -10], ph: [10], cls: 'is-land-name', tr: [0.68, 0.97], en: 'the Prophet (PBUH), Abū Bakr and ʿUmar (RA) are buried here', ur: 'نبی ﷺ، ابوبکر اور عمر رضی اللہ عنہما یہاں مدفون ہیں' },
+
+    /* the plan set: names on the floor of the taken-apart building. Gated on
+       teardown; the elements an era does not have are simply not in that
+       era's build, so the anchors move with the era in enterEra. */
+    { k: 'plan-court', at: [0, 3.4, 30], ph: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], when: tearOpen, cls: 'is-land-name', tr: null, en: 'the courtyard (ṣaḥn)', ur: 'کھلا صحن' },
+    { k: 'plan-chamber', at: [18.6, 5.4, -10.5], ph: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], when: tearOpen, cls: 'is-land-name', tr: null, en: 'the burial chamber · closed', ur: 'قبرِ مبارک کا حجرہ · بند' },
+    { k: 'plan-suffah', at: [0, 4.8, 40], ph: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], when: tearOpen, cls: 'is-land-name', tr: null, en: 'the ṣuffah · raised platform at the rear', ur: 'صفّہ · پشت پر اونچا سائبان' },
+    { k: 'plan-maqsura', at: [0, 3.6, -20.5], ph: [4], when: tearOpen, cls: 'is-land-name', tr: null, en: 'the maqṣūra · ʿUthmān’s screen', ur: 'مقصورہ · عثمان کی جالی' },
+    { k: 'plan-rawdah', at: [4.6, 2.8, -5.5], ph: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], when: tearOpen, cls: 'is-land-name', tr: null, en: 'the Rawḍah · the marked floor', ur: 'روضہ · نشان زدہ فرش' }
   ];
   var LANDL = LABELS.map(function (l) {
     var node = mkLabel(l.en, l.cls);
-    return { el: node, v: new THREE.Vector3(l.at[0], l.at[1], l.at[2]), k: l.k, ph: l.ph, tRange: l.tr, def: l };
+    return { el: node, v: new THREE.Vector3(l.at[0], l.at[1], l.at[2]), k: l.k, ph: l.ph, tRange: l.tr, def: l, when: l.when };
   });
+  var LB = {};
+  LANDL.forEach(function (it) { LB[it.k] = it; });
   function setLang(lang) {
     LANDL.forEach(function (it) {
       it.el.textContent = (lang === 'ur' ? it.def.ur : it.def.en);
@@ -1131,13 +1372,19 @@
     renderer.toneMappingExposure = 0.87 + 0.05 * k;
   }
 
-  function enterEra(i) {
-    BUILT.forEach(function (b, j) { b.group.visible = j === i; });
+  function enterEra(prev, i) {
+    closeTearNow();
+    startTransition(prev, i);
     director.setKeepOut(wallKeepOuts(ERAS[i]).concat([chamberBox()], i >= 7 ? [domeBox()] : []));
     director.setLimits(LIMITS[i]);
     var sh = SHADOW[i];
     ENGINE.shadowFor(sky, sh.b, { target: [0, 0, sh.cz], far: sh.far, map: MOBILE ? 1024 : 2048 });
     applyLight(i + 1);
+    /* the plan-set anchors ride the era: the courtyard and the ṣuffah stand
+       where this era's plan puts them */
+    var court = courtFor(ERAS[i]);
+    if (LB['plan-court']) LB['plan-court'].v.set((court.x0 + court.x1) / 2, 3.4, (court.z0 + court.z1) / 2);
+    if (LB['plan-suffah']) LB['plan-suffah'].v.set(0, 4.8, ERAS[i].z1 - 7.5);
   }
 
   function insideRoof(i, t) {
@@ -1151,7 +1398,7 @@
   function applyFrac(frac) {
     var info = director.phaseInfo(frac);
     var i = info.i, t = info.t;
-    if (i !== curEra) { curEra = i; enterEra(i); }
+    if (i !== curEra) { var prev = curEra; curEra = i; enterEra(prev, i); }
     if (i === 5) {
       var ab = BUILT[5].absorb;
       if (ab) {
@@ -1172,7 +1419,16 @@
     labels: { landmarks: LANDL },
     applyFrac: applyFrac,
     setLang: setLang,
-    frame: function (f) { interior.step(f.dt); },
+    frame: function (f) {
+      interior.step(f.dt);
+      /* play closes the teardown; the era change already did */
+      if (f.playing && TEAR.open) setTear(false);
+      var moving = stepTear(f.dt);
+      if (moving) placeTear();
+      stepTransition(f.dt);
+      /* paused frames skip the shadow pass; parts moving need it live */
+      if (moving || TRANS) renderer.shadowMap.needsUpdate = true;
+    },
     api: {
       eras: function () {
         return ERAS.map(function (E) {
@@ -1208,6 +1464,31 @@
         var c = director.camInfo();
         var d = Math.hypot(c.tgt[0] - CHAMBER_C.x, c.tgt[2] - CHAMBER_C.z);
         return { dist: +d.toFixed(2), off: d > 4.6 };
+      },
+      teardown: function (v) {
+        if (v === undefined) setTear(!TEAR.open);
+        else setTear(!!v);
+        return TEAR.open;
+      },
+      tear: function () { return { open: TEAR.open, amt: +TEAR.amt.toFixed(3) }; },
+      parts: function (i) {
+        var b = BUILT[i === undefined ? curEra : i];
+        if (!b) return null;
+        var out = {};
+        for (var n in b.parts) {
+          out[n] = { vis: b.parts[n].visible, y: +b.parts[n].position.y.toFixed(2), sig: b.sigs[n] };
+        }
+        return out;
+      },
+      steady: function (i) {
+        var A = BUILT[i], B = BUILT[i + 1];
+        if (!A || !B) return null;
+        var names = {}, n, out = { from: i, to: i + 1, steady: [], change: [] };
+        for (n in A.parts) names[n] = 1;
+        for (n in B.parts) names[n] = 1;
+        for (n in names) (A.parts[n] && B.parts[n] && A.sigs[n] === B.sigs[n] ? out.steady : out.change).push(n);
+        out.steady.sort(); out.change.sort();
+        return out;
       }
     }
   });

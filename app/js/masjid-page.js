@@ -1,7 +1,7 @@
 /* Masjid an-Nabawī · the page descriptor. Copy, sound cues and build tag. */
 window.BATTLE_PAGE = {
   key: 'masjid',
-  build: 'build an · Masjid an-Nabawī on the shared engine',
+  build: 'build ao · Masjid an-Nabawī on the shared engine',
   speeds: [0.5, 1, 1.5, 2],
   copy: {
     en: {
@@ -11,6 +11,7 @@ window.BATTLE_PAGE = {
       legendM: '<b>the built fabric</b> · only what stood in its year',
       legendQ: '<b>the earlier footprint</b> · traced on the floor',
       hint: 'drag to look around · scroll to zoom',
+      teardown: 'take apart', teardownOn: 'put back',
       phases: ['the first build', 'the turning', 'the enlargement', 'ʿUmar’s expansion',
         'ʿUthmān’s stone', 'the Umayyad mosque', 'the ʿAbbāsid enlargement', 'the dome',
         'the Ottoman mosque', 'the first Saudi', 'the present'],
@@ -24,6 +25,7 @@ window.BATTLE_PAGE = {
       legendM: '<b>عمارت</b> · ہر دور میں صرف وہی جو اس سال موجود تھا',
       legendQ: '<b>پرانہ نقش</b> · فرش پر لکیر',
       hint: 'دیکھنے کے لیے گھمائیں · زوم کے لیے دو انگلیاں',
+      teardown: 'کھولیں', teardownOn: 'دوبارہ جوڑیں',
       phases: ['پہلی تعمیر', 'قبلہ کی تبدیلی', 'توسیع', 'عمر کی توسیع',
         'عثمان کا پتھر', 'اموی مسجد', 'عباسی توسیع', 'گنبد',
         'عثمانی مسجد', 'پہلی سعودی', 'آج'],

@@ -212,6 +212,10 @@ svg { display: block; }
 .deck-btn:hover { color: var(--bone); background: rgba(236, 232, 223, 0.06); }
 .icon-btn svg { width: 17px; height: 17px; }
 .icon-btn:active svg { transform: rotate(-30deg); transition: transform 0.3s var(--ease); }
+/* the mosque's teardown chip: a pressed state like the play button's, no new row */
+.tear-btn { font-size: 12.5px; letter-spacing: 0.01em; padding: 0 12px; }
+.tear-btn[aria-pressed="true"] { color: var(--bone); background: rgba(236, 232, 223, 0.1); }
+.tear-btn[aria-pressed="true"]:hover { background: rgba(236, 232, 223, 0.15); }
 
 /* timeline: phase names above a hairline track */
 .timeline { position: relative; flex: 1 1 auto; min-width: 0; height: var(--deck-h); cursor: ew-resize; touch-action: none; }

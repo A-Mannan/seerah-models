@@ -1,5 +1,69 @@
 # Progress
 
+## Build ao — masjid-anatomy: the building comes apart, the chambers stay findable (local, not pushed)
+The eleven-era mosque showed eleven finished buildings and never *what changed*; the household's
+chambers vanished in a wholesale swap with nothing on screen saying where they stood or when they
+went. This build makes the parts the unit of change, adds a teardown that opens the built form to
+its plan, and names the chambers in every era in which they stand.
+
+### Shipped
+- **Named-block diff-build.** Each era is assembled from 22 named parts (floor, courtyard, hall
+  floors, trace, four walls, arcade, chamber, ḥujurāt, ṣuffah, maqṣūra, minbar, palm trunk,
+  figures, roof, dome, dome field, sliding domes, minarets, misc), baked one mesh per part. On an
+  era change a block stays, rises out of the ground, or sinks into it — 0.9 s each, staggered 35 ms
+  in assembly order, driven from the render frame so a scrub plays the same assembly and a new era
+  change retargets it. Whether a block is "unchanged" is **measured** — vertex count plus a
+  weighted position sum of the baked geometry — never declared: the ʿAbbāsid boundary holds the
+  courtyard, the south wall and the chamber because their geometry measures identical, and the
+  turning holds the east/west walls, the floor, the chambers and the south room.
+- **The turning keeps its walls.** Era 2's massing height now equals era 1's (2.6 m): MAS-006
+  records the turning as a change of qibla wall, doors and roofed bays on an unchanged plan, so
+  the east and west walls measure steady across it — the measured signature and the ledger now
+  agree.
+- **Teardown.** `T`, a deck chip ("take apart" / کھولیں), and the same on touch: the roof, dome,
+  dome field and sliding domes lift +34, the four walls +16, the arcades +8, and the plan stays —
+  courtyard, chamber enclosure, Rawḍah, ṣuffah, maqṣūra, minbar, palm trunk, figures. Release
+  returns every part over 1.1 s; play closes it; an era change closes it instantly. The camera's
+  keep-outs rise with the parts.
+- **The chamber never opens.** Its lift is the roof's, its volume stays closed, and a ray probe
+  down through the lifted roof finds zero surfaces between the chamber's lid and the lifted cover,
+  at both 1440 and 390 widths (MAS-036 stays UNKNOWN, no interior).
+- **Plan labels.** Courtyard, burial chamber ("closed"), ṣuffah, maqṣūra and Rawḍah are gated on
+  teardown through a new `when(env)` predicate in `ENGINE.labels` — additive, default-off; scenes
+  that pass no predicate render exactly as before. English and Urdu.
+- **Discovery.** The ḥujurāt carry their label in eras 1–6, ʿĀ'ishah's (RA) ḥūjra is named on the
+  row, and the absorption beat in the Umayyad era plays as three sequenced facts — bought and
+  absorbed 88–91 AH · they stood on the east side until then · no standing chambers were removed
+  in the 1950s (MAS-014 and the ledger's correction). On a phone's narrow interior frame the
+  beats claim the centre in turn; the household's own names yield.
+- **Build and docs.** All nine pages at `?v=20261104ao`, descriptors at `build ao`, routes
+  regenerated; probe at `.taste-skill/probe-anatomy.mjs`.
+
+### Verified
+- Measured steadiness at every boundary (probe): the chamber is steady in all ten; the ṣuffah
+  moves with every northward growth and holds through 6→7; the turning moves only the south and
+  north walls, roofs, bays and fittings.
+- Triangles **exact** against the pre-split build at every era read (126,844 / 148,284 / 184,212 /
+  271,124); draw calls at rest 18–22 across the eleven eras — under the 24 target, on the same
+  at-rest gauge that read 6–7 before the split.
+- Transition stills at 0.15 / 0.5 / 1.0 s; a three-boundary scrub leaves no part off rest.
+- Teardown lifts read back per part (`roof:34, wall-*:16, arcade:8, everything else 0`) at the
+  present era and era 1, desk and phone; the race where a still-assembling era could slam an open
+  teardown's lifted parts back down is fixed — the landing height carries the teardown lift.
+- Zero console errors on every pass, both viewports; `node --check` clean; lint **0 FAIL**;
+  inspect **0 FAIL / 0 WARN** on `app/masjid.html`.
+
+### Known limits
+- The mosque ledger remains `awaiting_owner_review`; the teardown adds no historical claim — it
+  reveals geometry the register already renders and labels it with the register's own terms.
+- Parts are coarse by design: a wall that changes in one bay lifts whole ("the wall was rebuilt").
+  The minarets stay grounded in teardown (the task's "everything else 0"); the lifted wall band
+  threads the standing towers, which reads as rings on a post, not as an error.
+- The plan-set labels yield to each other by the placer's collision rule: at the wide present-era
+  shot the chamber's plan label steps aside, and shows wherever the camera actually frames the
+  chamber (verified at the held look and the dome era).
+- The maqṣūra plan label exists only in era 5, the only era that builds it.
+
 ## Build an — Masjid an-Nabawī joins the Atlas: eleven eras of one building (local, not pushed)
 The mosque was built but not public: no page, no route, no plate, no door. This build finishes the
 first pass — eleven eras from the 1 AH enclosure to the present complex — and cuts it as the ninth

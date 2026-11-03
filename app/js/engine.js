@@ -2190,6 +2190,9 @@
       var measV = w + ':' + LABEL_FONT_V;
       for (var q = 0; q < list.length; q++) {
         var it = list[q];
+        /* a scene may gate a label on a mode (the mosque's plan labels exist
+           only while the building is taken apart); an ungated label is untouched */
+        if (it.when && !it.when(env)) { it.el.style.visibility = 'hidden'; it.visState = false; it.sx = undefined; continue; }
         /* a name that belongs to one beat hides after it; the field keeps the standards.
            a gated label forgets its screen spot, so it reappears at its anchor */
         if (isUnit && it.u.hideAfterPhase !== undefined && env.phaseIdx > it.u.hideAfterPhase) { it.el.style.visibility = 'hidden'; it.visState = false; it.sx = undefined; continue; }
