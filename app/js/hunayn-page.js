@@ -1,7 +1,7 @@
 /* Ḥunayn · the page descriptor. Copy, sound cues and the build tag for the shell. */
 window.BATTLE_PAGE = {
   key: 'hunayn',
-  build: 'build ao · Ḥunayn on the shared engine',
+  build: 'build ap · Ḥunayn on the shared engine',
   speeds: [0.5, 1, 1.5, 2],
   copy: {
     en: {

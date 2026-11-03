@@ -387,7 +387,7 @@
       "render": "from-era",
       "ref": "MAS-031",
       "grade": "REPORTED",
-      "note": "Out of frame by design Decision 11: the piazza is recorded but the model's final era shows the mosque's own fabric only."
+      "note": "Amended at the presence pass (openspec/changes/masjid-presence): the anatomy pass recorded the piazza out of frame by its design Decision 11; the owner has since asked the present era to resemble the standing mosque, so the marble apron now renders in eras 10-11. Recorded here for the owner's review gate."
     },
     {
       "id": "EL-sliding-domes",
@@ -451,6 +451,16 @@
       "ref": "MAS-044",
       "grade": "REPORTED",
       "note": "Introduced 161-165 AH but placed at era 7 because the spine gives the Abbasid work no era of its own. Present from era 7 onward; never shown as its own beat. Flagged at the owner gate."
+    },
+    {
+      "id": "EL-umbrellas",
+      "element": "the folding courtyard umbrellas of the second Saudi expansion",
+      "introduced_ah": 1406,
+      "introduced_ce": 1985,
+      "era": 11,
+      "render": "from-era",
+      "ref": "MAS-045",
+      "grade": "REPORTED"
     }
   ],
   "entries": [
@@ -1762,6 +1772,41 @@
       ],
       "render_as": "solid",
       "notes": "The ʿAbbāsid fabric now renders in its own phase, index 7. The model reads the era at 165 AH, the completion of al-Mahdī's work; the north wall moves from 72.5 to 102.5 on the model grid."
+    },
+    {
+      "id": "MAS-045",
+      "section": "saudi",
+      "tag": "ARCHITECTURE",
+      "claim": "The courtyards of the second Saudi expansion are shaded by large folding umbrellas: white convertibles that open by day and fold at night, the largest spanning roughly 17 by 18 metres on tall white poles, engineered for the King Fahd expansion (opened 1406-1414 AH / 1985-1994). They are the mosque's most recognisable modern feature.",
+      "sources": [
+        {
+          "work": "English Wikipedia, Prophet's Mosque (SL Rasch GmbH convertible umbrellas)",
+          "ref": "the umbrellas",
+          "quote": "convertible umbrellas ... open by day, fold at night"
+        },
+        {
+          "work": "Saudipedia (official), King Fahd expansion",
+          "ref": "the courtyards",
+          "quote": "shaded courtyards of the King Fahd expansion"
+        },
+        {
+          "work": "Arab News (2012), second Saudi expansion retrospective",
+          "ref": "the works",
+          "quote": "giant umbrellas of the courtyards"
+        }
+      ],
+      "grade": "REPORTED",
+      "variants": [
+        {
+          "note": "Counts differ by class of umbrella and by source (large convertibles vs all shading units). The model renders a representative group in the courtyard and asserts no count.",
+          "sources": [
+            "English Wikipedia",
+            "Arab News"
+          ]
+        }
+      ],
+      "render_as": "solid",
+      "notes": "Added for the presence pass (openspec/changes/masjid-presence): the owner asked the present era to resemble the standing mosque. The umbrellas render as courtyard fabric of era 11 only; the folding is staged as a demonstration of the documented mechanism, not a schedule."
     }
   ]
 }

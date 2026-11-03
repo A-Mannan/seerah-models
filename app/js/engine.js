@@ -579,7 +579,7 @@
     return out;
   }
   /* bake a small rigid group into one vertex-coloured mesh (one draw call) */
-  function bakeToMesh(root, rough) {
+  function bakeToMesh(root, rough, envInt) {
     root.updateMatrixWorld(true);
     var inv = new THREE.Matrix4().copy(root.matrixWorld).invert();
     var m = new THREE.Matrix4(), v = new THREE.Vector3(), nv = new THREE.Vector3();
@@ -608,6 +608,9 @@
     geo.setAttribute('color', new THREE.Float32BufferAttribute(colA, 3));
     geo.setIndex(idx);
     var mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: rough || 0.95, metalness: 0, flatShading: true }));
+    /* a scene that sets a generated environment opts each part into it with
+       this scalar; the default keeps every field matte exactly as before */
+    mesh.material.envMapIntensity = envInt || 0;
     mesh.castShadow = true;
     return mesh;
   }

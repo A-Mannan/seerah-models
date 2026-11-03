@@ -1,5 +1,54 @@
 # Progress
 
+## Build ap — masjid-presence: the present mosque looks like itself, and the field is alive (local, not pushed)
+The owner's review of build ao: the present era read as a white slab with sticks — nothing on
+screen said *this is Masjid an-Nabawī as it stands today*, and nothing moved. This build renders
+the modern mosque's signatures, gives its materials a response to light, and puts life on the
+plain.
+
+### Shipped
+- **The umbrellas (MAS-045, new).** The King Fahd courtyard umbrellas — the mosque's most
+  photographed modern element — join era 11 as a graded, sourced REPORTED entry: white canopies
+  with gold rims on baked poles (a new `umbrellas` part the diff transition raises in), rendered
+  as one instanced mesh that folds at dawn and spreads as the phase's morning advances. A
+  representative group; no count asserted. A scrub plays the morning.
+- **The crown line.** The King Fahd gates carry framed portals surmounted by square pavilions,
+  pyramidal caps and gold crescents, the north gate larger; the modern minarets are rebuilt —
+  square foot, tapered shaft, two balconies with the green glass band, lantern crown, pyramid,
+  crescent. The green dome gains its gilded drum band, slight point and crescent finial.
+- **The plaza (EL-piazza amended).** The marble apron renders in era 11 — a two-tone slab grid
+  with inlay bands — under an amended ledger note recording that the owner's direction superseded
+  the anatomy pass's out-of-frame decision. The crowd walks it.
+- **Materials.** A painted dawn sky becomes an environment once at boot (PMREM); reflectance is
+  opt-in per part through one new `bakeToMesh` argument (default 0 — every other field renders
+  exactly as before, verified on Badr and Uhud). Modern marble ~0.42 with a procedural grain of
+  a few percent; mid eras 0.12; mud brick 0.05; domes sheened; ground and palms dimmed.
+- **Life.** A faceless instanced crowd — white ihram, dark thobes, abayas — walks closed loops on
+  the apron and through the courtyard in era 10–11, with a stride bob and a slight waddle, alive
+  while paused; birds cross the sky all eras. The present era's sun climbs and warms through its
+  phase. The hero shot and portrait endpoints come closer and lower so the crown line fills the
+  frame; the atlas plate is re-captured from the new build.
+- **Build and docs.** All nine pages at `?v=20261104ap`, descriptors at `build ap`, routes
+  regenerated; ledger gains MAS-045 + EL-umbrellas; change in `openspec/changes/masjid-presence/`.
+
+### Verified
+- The anatomy probe still passes whole at 1440 and 390: measured steadiness at every boundary
+  (the plaza and umbrellas arrive with era 11), transition stills, teardown lifts (the new parts
+  stay grounded), the chamber ray probe clean, register parity with the ledger, plan and
+  discovery labels — zero console errors.
+- Frame cost at rest: eras 1–9 at 19–23 calls as before; era 10 at 25; era 11 at 28 calls /
+  295,598 triangles (the standing era-11 budget of this change). `node --check` clean; lint
+  **0 FAIL**; inspect **0 FAIL / 0 WARN**.
+- Umbrella morning verified at t 0.12 (folded) / 0.45 (spreading) / noon stills; other fields
+  boot with zero console errors and no environment.
+
+### Known limits
+- The ledger remains `awaiting_owner_review`; MAS-045 is REPORTED and the umbrella group is
+  representative, not a count. The EL-piazza note amendment is recorded for the owner's gate.
+- The umbrellas fold at t < 0.16 of the present phase — the folded state is a dawn state, and the
+  authored cameras leave the aerial before noon; free orbit sees both states.
+- The crowd is generic visitors; no named figures, no narration, no faces, no leader.
+
 ## Build ao — masjid-anatomy: the building comes apart, the chambers stay findable (local, not pushed)
 The eleven-era mosque showed eleven finished buildings and never *what changed*; the household's
 chambers vanished in a wholesale swap with nothing on screen saying where they stood or when they

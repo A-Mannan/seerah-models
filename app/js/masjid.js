@@ -71,12 +71,16 @@
     return c;
   }
 
-  ENGINE.ground(ctx, heightAt, {
+  /* the plain stays matte under a polished mosque: the environment is
+     available scene-wide, so the ground's response is dimmed at the source */
+  var plain = ENGINE.ground(ctx, heightAt, {
     base: '#9a815d', repeat: 46, bumpScale: 0.12,
     sand: 0x937d5b, crest: 0xa48c66, trough: 0x736246, grit: 0x7c6a4e,
     size: 940, seg: 235, colorAt: colorAt,
     light: '#e8dcc2', dark: '#463b2b', scoreAlpha: 0.05
   });
+  if (plain.ground && plain.ground.material) plain.ground.material.envMapIntensity = 0.1;
+  if (plain.lid && plain.lid.material) plain.lid.material.envMapIntensity = 0.1;
 
   /* The oasis is built after the palette, below: the grove belongs to this
      scene's own material cache and stays at true palm scale. */
@@ -122,6 +126,7 @@
     'EL-five-minarets': { ah: 1265, era: 9, render: 'from-era', grade: 'REPORTED', ref: 'MAS-027' },
     'EL-four-minarets': { ah: 1372, era: 10, render: 'from-era', grade: 'REPORTED', ref: 'MAS-029' },
     'EL-piazza': { ah: 1393, era: 11, render: 'from-era', grade: 'REPORTED', ref: 'MAS-031' },
+    'EL-umbrellas': { ah: 1406, era: 11, render: 'from-era', grade: 'REPORTED', ref: 'MAS-045' },
     'EL-sliding-domes': { ah: 1406, era: 11, render: 'from-era', grade: 'REPORTED', ref: 'MAS-032' },
     'EL-ten-minarets': { ah: 1406, era: 11, render: 'from-era', grade: 'REPORTED', ref: 'MAS-032' },
     'EL-marble-columns': { ah: 1406, era: 11, render: 'from-era', grade: 'REPORTED', ref: 'MAS-032' },
@@ -179,9 +184,9 @@
      change can leave a block standing, raise a block that appears, and sink
      a block that goes. The order is also the assembly order: floor first,
      dome last. */
-  var PART_ORDER = ['floor', 'court', 'halls', 'trace', 'wall-s', 'wall-n', 'wall-w', 'wall-e',
+  var PART_ORDER = ['floor', 'plaza', 'court', 'halls', 'trace', 'wall-s', 'wall-n', 'wall-w', 'wall-e',
     'arcade', 'chamber', 'hujurat', 'suffah', 'maqsura', 'minbar', 'palmtrunk',
-    'figures', 'roof', 'dome', 'domefield', 'slide', 'minarets', 'misc'];
+    'figures', 'roof', 'dome', 'domefield', 'slide', 'minarets', 'umbrellas', 'misc'];
   /* teardown lifts: the cover comes highest, the walls a storey, the
      arcades a low lift; the plan — floors, courtyard, chamber enclosure,
      Rawḍah, ṣuffah, maqṣūra, minbar, palm trunk, figures — never moves */
@@ -196,6 +201,48 @@
     var p = geo.attributes.position, n = p.count, s = 0;
     for (var i = 0; i < n; i += 3) s += p.getX(i) * 3 + p.getY(i) * 5 + p.getZ(i) * 7;
     return n + '|' + s.toFixed(4);
+  }
+
+  /* ------------------------------ the umbrellas.
+     One instanced canopy mesh carries all eight: geometry is authored around
+     a pole top, each instance is placed at its pole, and one scalar — the
+     phase's morning — folds them and spreads them together. */
+  var UMB = { inst: null, at: [], open: -1 };
+  var UMBOPEN = 0;
+  function umbrellasBuild(xs, zs) {
+    UMB.at = [];
+    xs.forEach(function (x) { zs.forEach(function (z) { UMB.at.push([x, z]); }); });
+    var cg = new THREE.Group();
+    var top = new THREE.Mesh(new THREE.ConeGeometry(8.6, 3.1, 8), lam(0xf1eee5));
+    top.position.y = 1.55; cg.add(top);
+    var rim = new THREE.Mesh(new THREE.TorusGeometry(8.6, 0.22, 6, 24), lam(0xc8a24e));
+    rim.rotation.x = Math.PI / 2; rim.position.y = 0.06; cg.add(rim);
+    var spine = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 3.6, 6), lam(0xcfc9ba));
+    spine.position.y = 1.3; cg.add(spine);
+    var baked = merge.bakeToMesh(cg, 0.85);
+    baked.geometry.computeBoundingBox();
+    var mat = new THREE.MeshStandardMaterial({
+      vertexColors: true, roughness: 0.72, metalness: 0,
+      envMapIntensity: 0.3, flatShading: true, side: THREE.DoubleSide
+    });
+    UMB.inst = new THREE.InstancedMesh(baked.geometry, mat, UMB.at.length);
+    UMB.inst.castShadow = true;
+    UMB.inst.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    umbrellasApply(0);
+  }
+  var _umbM = new THREE.Matrix4(), _umbQ = new THREE.Quaternion(), _umbP = new THREE.Vector3(), _umbS = new THREE.Vector3();
+  function umbrellasApply(open01) {
+    if (!UMB.inst || Math.abs(open01 - UMB.open) < 0.001) return;
+    UMB.open = open01;
+    var e = easeIO(clamp01(open01));
+    var s = 0.14 + 0.86 * e, sy = 0.30 + 0.70 * e, y = 20.9 - 5.5 * e;
+    for (var i = 0; i < UMB.at.length; i++) {
+      _umbP.set(UMB.at[i][0], y, UMB.at[i][1]);
+      _umbS.set(s, sy, s);
+      _umbM.compose(_umbP, _umbQ, _umbS);
+      UMB.inst.setMatrixAt(i, _umbM);
+    }
+    UMB.inst.instanceMatrix.needsUpdate = true;
   }
 
   /* ------------------------------ the carved maquette palette.
@@ -310,17 +357,26 @@
     }
   }
 
-  function domeAt(g, x, y, z, r, drumH, col, capCol, squash) {
+  function domeAt(g, x, y, z, r, drumH, col, capCol, squash, fin) {
     var sq = squash || 1;
     if (drumH > 0.05) addCyl(g, r * 0.99, r, drumH, x, y + drumH / 2, z, col, 20);
     if (drumH > 0.05) addCyl(g, r * 1.05, r * 1.06, 0.22, x, y + 0.11, z, capCol || col, 20);
+    /* the gilded band at the drum's base — the dome reads as dressed, not
+       poured, and the gold carries the eye up to the crescent */
+    if (fin === 'crescent') addCyl(g, r * 1.04, r * 1.04, 0.5, x, y + 0.55, z, 0xc3a35b, 20);
     var hemi = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), lam(col));
     hemi.position.set(x, y + drumH, z);
     hemi.scale.y = sq;
     g.add(hemi);
-    /* the finial: a small ball on a short stem, never a mast */
-    addCyl(g, 0.06, 0.10, 0.55, x, y + drumH + r * sq + 0.27, z, capCol || 0xa98545, 5);
-    addCyl(g, 0.15, 0.15, 0.16, x, y + drumH + r * sq + 0.60, z, capCol || 0xa98545, 6);
+    if (fin === 'crescent') {
+      /* the slight point the real dome carries, then the crescent */
+      addCyl(g, 0.05, r * 0.30, r * 0.42, x, y + drumH + r * sq + r * 0.10, z, col, 8);
+      crescentAt(g, x, y + drumH + r * sq + r * 0.52, z, r * 0.22);
+    } else {
+      /* the finial: a small ball on a short stem, never a mast */
+      addCyl(g, 0.06, 0.10, 0.55, x, y + drumH + r * sq + 0.27, z, capCol || 0xa98545, 5);
+      addCyl(g, 0.15, 0.15, 0.16, x, y + drumH + r * sq + 0.60, z, capCol || 0xa98545, 6);
+    }
   }
 
   /* the shaft thickens with the tower: a 104 m minaret is not a scaled 52 m
@@ -334,6 +390,24 @@
       addBox(g, 3.6 * k, 0.55, 3.6 * k, x, baseH + h * 0.51, z, capCol || col);
       addBox(g, 1.9 * k, h * 0.28, 1.9 * k, x, baseH + h * 0.665, z, col);
       domeAt(g, x, baseH + h * 0.80, z, 1.55 * k, 1.0, col, capCol || col);
+    } else if (style === 'modern') {
+      /* the standing towers: square foot and lower drum, a tapered shaft,
+         two balconies with the green glass band, a lantern crown, a pyramid
+         cap and the gold crescent. This is the silhouette every photograph
+         of the mosque carries. */
+      addBox(g, 4.6 * k, baseH, 4.6 * k, x, baseH / 2, z, col);
+      addBox(g, 3.4 * k, h * 0.085, 3.4 * k, x, baseH + h * 0.0425, z, col);
+      addBox(g, 3.9 * k, 0.5, 3.9 * k, x, baseH + h * 0.085, z, capCol || col);
+      addCyl(g, 0.82 * k, 1.30 * k, h * 0.45, x, baseH + h * 0.085 + h * 0.225, z, col, 14);
+      addCyl(g, 1.08 * k, 1.08 * k, h * 0.042, x, h * 0.585, z, 0x2c6b52, 14);
+      addCyl(g, 1.78 * k, 1.60 * k, h * 0.032, x, h * 0.62, z, capCol || col, 14);
+      addCyl(g, 0.64 * k, 0.88 * k, h * 0.135, x, h * 0.705, z, col, 12);
+      addCyl(g, 0.84 * k, 0.84 * k, h * 0.032, x, h * 0.785, z, 0x2c6b52, 12);
+      addCyl(g, 1.34 * k, 1.22 * k, h * 0.026, x, h * 0.815, z, capCol || col, 12);
+      addBox(g, 1.6 * k, h * 0.055, 1.6 * k, x, h * 0.862, z, col);
+      addBox(g, 2.0 * k, 0.42, 2.0 * k, x, h * 0.895, z, capCol || col);
+      addCyl(g, 0.05, 1.1 * k, h * 0.052, x, h * 0.925, z, capCol || col, 4);
+      crescentAt(g, x, h * 0.968, z, 0.55 * k);
     } else {
       addCyl(g, 1.02 * k, 1.50 * k, h * 0.41, x, h * 0.345, z, col, 16);
       addCyl(g, 2.10 * k, 2.10 * k, 0.36, x, h * 0.55, z, capCol || col, 16);
@@ -344,6 +418,36 @@
       var fin = new THREE.Mesh(new THREE.SphereGeometry(0.24, 8, 6), lam(0xc8a24e));
       fin.position.set(x, h * 0.978, z); g.add(fin);
     }
+  }
+
+  /* the crescent: a partial ring with its horns up, gold, reading against
+     the sky from any angle the mosque is seen from */
+  function crescentAt(g, x, y, z, r, ry) {
+    var m = new THREE.Mesh(new THREE.TorusGeometry(r, r * 0.2, 6, 14, Math.PI * 1.35), lam(0xd8b054));
+    m.position.set(x, y, z);
+    m.rotation.z = Math.PI * 0.82;
+    if (ry) m.rotation.y = ry;
+    g.add(m);
+  }
+
+  /* the King Fahd gate crown: a framed portal surmounted by a square
+     pavilion, a pyramidal cap and a crescent — the facade line the modern
+     mosque is known by. The main gate takes a bigger crown. */
+  function pavilionRun(g, axis, at, doors, top, col, big) {
+    (doors || []).forEach(function (d, di) {
+      var w = (big && di === Math.floor((doors.length - 1) / 2)) ? d.w * 1.5 : d.w * 0.8;
+      var base = top + 0.55;
+      if (d.h + 1.6 > top) return;
+      if (axis === 'x') {
+        addBox(g, w * 0.72, 1.5, w * 0.72, d.at, base + 0.75, at, col);
+        addCyl(g, 0.04, w * 0.52, 1.05, d.at, base + 2.0, at, col, 4);
+        crescentAt(g, d.at, base + 2.85, at, 0.42);
+      } else {
+        addBox(g, w * 0.72, 1.5, w * 0.72, at, base + 0.75, d.at, col);
+        addCyl(g, 0.04, w * 0.52, 1.05, at, base + 2.0, d.at, col, 4);
+        crescentAt(g, at, base + 2.85, d.at, 0.42);
+      }
+    });
   }
 
   /* the roofed extents of each era: the qibla hall, porticoes and the courtyards
@@ -584,7 +688,7 @@
   ];
   var palmRoot = new THREE.Group();
   OASIS.forEach(function (p, pi) { palmInto(palmRoot, p[0], p[1], p[2], p[3], pi * 0.37); });
-  var palmMesh = merge.bakeToMesh(palmRoot, 0.95);
+  var palmMesh = merge.bakeToMesh(palmRoot, 0.95, 0.08);
   palmMesh.castShadow = true; palmMesh.receiveShadow = true;
   scene.add(palmMesh);
 
@@ -598,6 +702,98 @@
     m.receiveShadow = true;
     scene.add(m);
   })();
+
+  /* ------------------------------ the morning air.
+     A painted dawn sky, run through PMREM once at boot: with an environment
+     set, polished stone and gold answer the light. Reflectance is opt-in per
+     part (bakeToMesh's third argument), so mud brick stays matte. */
+  var ENV = (function () {
+    var c = document.createElement('canvas'); c.width = 128; c.height = 256;
+    var g = c.getContext('2d');
+    var gr = g.createLinearGradient(0, 0, 0, 256);
+    gr.addColorStop(0, '#87a9c6'); gr.addColorStop(0.5, '#ecdcb8');
+    gr.addColorStop(0.58, '#d0a878'); gr.addColorStop(1, '#6e5a40');
+    g.fillStyle = gr; g.fillRect(0, 0, 128, 256);
+    var sun = g.createRadialGradient(96, 54, 3, 96, 54, 30);
+    sun.addColorStop(0, 'rgba(255,242,214,1)'); sun.addColorStop(1, 'rgba(255,242,214,0)');
+    g.fillStyle = sun; g.fillRect(0, 0, 128, 256);
+    var tex = new THREE.CanvasTexture(c);
+    tex.mapping = THREE.EquirectangularReflectionMapping;
+    var pm = new THREE.PMREMGenerator(renderer);
+    var rt = pm.fromEquirectangular(tex);
+    pm.dispose(); tex.dispose();
+    return rt.texture;
+  })();
+  scene.environment = ENV;
+
+  /* marble grain: a few percent of contrast, blotches and faint veins — at
+     facade scale anything stronger tiles visibly and drags the model back to
+     toy. The same canvas doubles as a faint bump so raking light finds tooth. */
+  var MARBLE = (function () {
+    var c = document.createElement('canvas'); c.width = c.height = 256;
+    var g = c.getContext('2d');
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, 256, 256);
+    for (var i = 0; i < 1500; i++) {
+      var v = 234 + Math.random() * 21;
+      g.fillStyle = 'rgba(' + (v | 0) + ',' + (v | 0) + ',' + ((v - 4) | 0) + ',0.5)';
+      g.fillRect(Math.random() * 256, Math.random() * 256, 1 + Math.random() * 3, 1 + Math.random() * 3);
+    }
+    g.strokeStyle = 'rgba(146,150,156,0.15)';
+    g.lineWidth = 1.1;
+    for (var k = 0; k < 9; k++) {
+      g.beginPath();
+      var x = Math.random() * 256, y = Math.random() * 256;
+      g.moveTo(x, y);
+      for (var s = 0; s < 5; s++) {
+        x += (Math.random() - 0.5) * 150; y += (Math.random() - 0.5) * 150;
+        g.lineTo(x, y);
+      }
+      g.stroke();
+    }
+    var t = new THREE.CanvasTexture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(2, 2);
+    return t;
+  })();
+
+  /* the plaza paving: 512 px of slab grid with a two-tone checker and grout,
+     one texture on one slab */
+  var PAVING = (function () {
+    var c = document.createElement('canvas'); c.width = c.height = 512;
+    var g = c.getContext('2d');
+    for (var r = 0; r < 4; r++) for (var q = 0; q < 4; q++) {
+      g.fillStyle = (r + q) % 2 ? '#e9e4d8' : '#f1ece1';
+      g.fillRect(q * 128, r * 128, 128, 128);
+    }
+    g.strokeStyle = 'rgba(120,112,98,0.55)';
+    g.lineWidth = 3;
+    for (var i = 0; i <= 4; i++) {
+      g.beginPath(); g.moveTo(i * 128 + 1.5, 0); g.lineTo(i * 128 + 1.5, 512); g.stroke();
+      g.beginPath(); g.moveTo(0, i * 128 + 1.5); g.lineTo(512, i * 128 + 1.5); g.stroke();
+    }
+    g.strokeStyle = 'rgba(158,148,124,0.5)';
+    g.lineWidth = 1.2;
+    for (var rr = 0; rr < 4; rr++) for (var qq = 0; qq < 4; qq++) {
+      g.strokeRect(qq * 128 + 26, rr * 128 + 26, 76, 76);
+    }
+    var t = new THREE.CanvasTexture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.encoding = THREE.sRGBEncoding;
+    return t;
+  })();
+
+  /* modern fabric carries the grain and answers the environment; tiled gives
+     the big plaza slab its own repeat so the grid keeps its scale */
+  function modernMat(mesh, envInt, tiled) {
+    mesh.material.envMapIntensity = envInt;
+    var map = tiled ? MARBLE.clone() : MARBLE;
+    if (tiled) { map.repeat.set(tiled, tiled); map.needsUpdate = true; }
+    mesh.material.map = map;
+    mesh.material.bumpMap = map;
+    mesh.material.bumpScale = 0.03;
+    mesh.material.needsUpdate = true;
+    return mesh;
+  }
 
   /* a low parapet on every roof, and a laid earth surface on the early ones:
      without it a roof deck seen from above reads as an open frame */
@@ -661,6 +857,15 @@
       g = PG('wall-n'); portalRun(g, 'x', N, doors.n, po, H, pc);
       g = PG('wall-w'); portalRun(g, 'z', W, doors.w, -po, H, pc);
       g = PG('wall-e'); portalRun(g, 'z', X, doors.e, po, H, pc);
+      /* the King Fahd crown line: every modern gate carries a pavilion with
+         a pyramidal cap and a crescent; the north gate, the main one, is
+         crowned larger than the rest */
+      if (E.i >= 10) {
+        g = PG('wall-s'); pavilionRun(g, 'x', S, doors.s, H, C.wall, false);
+        g = PG('wall-n'); pavilionRun(g, 'x', N, doors.n, H, C.wall, true);
+        g = PG('wall-w'); pavilionRun(g, 'z', W, doors.w, H, C.wall, false);
+        g = PG('wall-e'); pavilionRun(g, 'z', X, doors.e, H, C.wall, false);
+      }
     }
     /* piers: the stone walls are not one poured sheet. A rhythm of shallow
        vertical strips gives the elevation joints and scale without inventing a
@@ -917,6 +1122,18 @@
     addBox(g, 21.25, 0.04, 0.30, 4.6, 0.155, 2.0, 0x9c8557);
     addBox(g, 0.30, 0.04, 15, -6.0, 0.155, -5.5, 0x9c8557);
 
+    /* the marble apron of the present era (EL-piazza, MAS-031): the mosque
+       no longer stands in sand but on a paved square, and the eye needs the
+       square to read the building's scale */
+    if (E.i >= 11 && use(E, 'EL-piazza')) {
+      g = PG('plaza');
+      addBox(g, 282, 0.12, 252, 0, 0.0, 55, 0xf2eee4);
+      addBox(g, 282, 0.05, 1.6, 0, 0.085, -69.4, 0x8d8470);
+      addBox(g, 282, 0.05, 1.6, 0, 0.085, 179.4, 0x8d8470);
+      addBox(g, 1.6, 0.05, 252, -140.4, 0.085, 55, 0x8d8470);
+      addBox(g, 1.6, 0.05, 252, 140.4, 0.085, 55, 0x8d8470);
+    }
+
     /* the dome over the chamber. No dome exists before 678 AH; the green is
        1837-38 and appears in no earlier era. */
     if (E.i >= 8) {
@@ -927,7 +1144,7 @@
       if (E.i >= 9) use(E, 'EL-current-dome');
       if (E.i === 8) use(E, 'EL-masonry-dome');
       var dmR = E.i >= 9 ? 7.2 : 6.4;
-      domeAt(g, CHAMBER_C.x, H + 0.3, CHAMBER_C.z, dmR, 3.4, green ? 0x2f6b4f : 0x8d9aa0, green ? 0xb08a45 : 0x8d9aa0, 1.02);
+      domeAt(g, CHAMBER_C.x, H + 0.3, CHAMBER_C.z, dmR, 3.4, green ? 0x2f6b4f : 0x8d9aa0, green ? 0xb08a45 : 0x8d9aa0, 1.02, E.i >= 9 ? 'crescent' : null);
       /* the drum's windows: the dome lights the chamber it covers */
       for (var dw = 0; dw < 14; dw++) {
         var an = dw / 14 * Math.PI * 2;
@@ -983,6 +1200,21 @@
       addBox(g, 0.55, 0.22, cp.z1 - cp.z0 - 8, cp.x1 - 8, H + 0.11, (cp.z0 + cp.z1) / 2, 0x4d5a57);
     }
 
+    /* the courtyard umbrellas of the second Saudi expansion (EL-umbrellas,
+       MAS-045): white poles baked with the fabric, canopies as one instanced
+       mesh that folds and opens with the phase's morning. A representative
+       group — the model asserts no count. */
+    if (E.i >= 11 && use(E, 'EL-umbrellas')) {
+      g = PG('umbrellas');
+      var ux = [-30, -10, 10, 30], uz = [37, 65];
+      ux.forEach(function (px) { uz.forEach(function (pz) {
+        addBox(g, 2.4, 0.55, 2.4, px, 0.32, pz, 0xd8d2c4);
+        addCyl(g, 0.26, 0.38, 16.5, px, 8.6, pz, 0xe4dfd2, 10);
+        addCyl(g, 0.5, 0.34, 0.7, px, 17.05, pz, 0xcfc9ba, 8);
+      }); });
+      if (!UMB.inst) umbrellasBuild(ux, uz);
+    }
+
     /* minarets. Four corner towers at 88-91 AH; five in the Ottoman era; four
        at about 72 m after the first Saudi expansion; ten at about 104 m. */
     g = PG('minarets');
@@ -995,7 +1227,7 @@
       min.forEach(function (p, mi) { minaret(g, p[0], p[1], 52 + mi * 2, 'round', C.wall, 0x7f8c93); });
     } else if (E.i === 10 && use(E, 'EL-four-minarets')) {
       min = [[W + 3, S + 3], [X - 3, S + 3], [W + 3, N - 3], [X - 3, N - 3]];
-      min.forEach(function (p) { minaret(g, p[0], p[1], 72, 'round', C.wall, 0xa9a08b); });
+      min.forEach(function (p) { minaret(g, p[0], p[1], 72, 'modern', C.wall, 0xa9a08b); });
     } else if (E.i >= 11 && use(E, 'EL-ten-minarets')) {
       /* ten on the perimeter: four corners and three down each side. A tower
          never stands out in the open — every shaft rises from the wall it
@@ -1006,7 +1238,7 @@
         [W + 4, S + 44], [W + 4, (S + N) / 2], [W + 4, N - 44],
         [X - 4, S + 44], [X - 4, (S + N) / 2], [X - 4, N - 44]
       ];
-      min.forEach(function (p) { minaret(g, p[0], p[1], 104, 'round', C.wall, 0x6f8a78); });
+      min.forEach(function (p) { minaret(g, p[0], p[1], 104, 'modern', C.wall, 0x6f8a78); });
     }
 
     /* the congregation: faceless rows, no leader, only where scale needs it */
@@ -1023,18 +1255,36 @@
        on its own when the era turns */
     var grp = new THREE.Group();
     var parts = {}, sigs = {};
+    /* reflectance follows the fabric: mud brick nearly matte, dressed stone
+       a touch, the modern marble polished, lead and green domes sheened */
+    var envI = E.i <= 4 ? 0.05 : E.i <= 9 ? 0.12 : 0.42;
     PART_ORDER.forEach(function (n) {
       var pg = partGroups[n];
       if (!pg.children.length) return;
-      var mesh = merge.bakeToMesh(pg, 0.96);
+      var ei = n === 'figures' ? 0.03
+        : (n === 'chamber' && E.i >= 9) ? 0.35
+        : n === 'dome' ? 0.3
+        : envI;
+      var mesh = merge.bakeToMesh(pg, 0.96, ei);
       mesh.castShadow = true; mesh.receiveShadow = true;
       /* the ground-hugging slabs cast no shadow of their own: coplanar with
          the plain, they would only print acne into it */
-      if (n === 'floor' || n === 'court' || n === 'halls' || n === 'trace') mesh.castShadow = false;
+      if (n === 'floor' || n === 'court' || n === 'halls' || n === 'trace' || n === 'plaza') mesh.castShadow = false;
+      /* the modern fabric: marble grain and a polished response */
+      if (E.i >= 10 && (n === 'wall-s' || n === 'wall-n' || n === 'wall-w' || n === 'wall-e' || n === 'arcade' || n === 'floor' || n === 'halls' || n === 'minarets')) {
+        modernMat(mesh, ei);
+      }
+      if (n === 'plaza') {
+        mesh.material.map = PAVING;
+        mesh.material.bumpMap = PAVING;
+        mesh.material.bumpScale = 0.04;
+        mesh.material.needsUpdate = true;
+      }
       mesh.geometry.computeBoundingBox();
       parts[n] = mesh; sigs[n] = geoSig(mesh.geometry);
       grp.add(mesh);
     });
+    if (UMB.inst) grp.add(UMB.inst); /* the canopies hide with their era */
     if (absorbG) {
       /* the row that the Umayyad era absorbs: it is the era's 'hujurat'
          part, so the transition sees the same chambers standing across the
@@ -1189,6 +1439,110 @@
   }
   syncTearUi();
 
+  /* ------------------------------ the plaza walks.
+     Visitors, not soldiers: faceless, mixed dress, walking closed loops on
+     the apron and through the courtyard. Two instanced meshes and a stride;
+     alive while paused, like the turntable. No leader, no names. */
+  var CROWD = { bodies: null, heads: null, men: [], n: 0 };
+  (function crowdBuild() {
+    var N = MOBILE ? 90 : 220;
+    CROWD.bodies = new THREE.InstancedMesh(
+      new THREE.CylinderGeometry(0.17, 0.27, 1.42, 6),
+      new THREE.MeshLambertMaterial({ color: 0xffffff }), N);
+    CROWD.heads = new THREE.InstancedMesh(
+      new THREE.SphereGeometry(0.13, 6, 5),
+      new THREE.MeshLambertMaterial({ color: 0xb9ad97 }), N);
+    CROWD.bodies.castShadow = true;
+    CROWD.n = N;
+    var whites = new THREE.Color(0xece7da), darks = new THREE.Color(0x3a424c), abaya = new THREE.Color(0x23262c);
+    var loops = [
+      { cx: 0, cz: 55, rx: 152, rz: 132 },
+      { cx: 0, cz: 55, rx: 116, rz: 98 },
+      { cx: 0, cz: 51, rx: 42, rz: 34 }
+    ];
+    for (var i = 0; i < N; i++) {
+      var L = loops[i % loops.length];
+      CROWD.men.push({
+        cx: L.cx, cz: L.cz,
+        rx: L.rx * (0.93 + Math.random() * 0.12),
+        rz: L.rz * (0.93 + Math.random() * 0.12),
+        u: Math.random() * Math.PI * 2,
+        sp: (0.5 + Math.random() * 0.5) * (i % 7 === 0 ? -1 : 1),
+        ph: Math.random() * Math.PI * 2,
+        sc: 0.9 + (i % 5) * 0.035
+      });
+      CROWD.bodies.setColorAt(i, Math.random() < 0.62 ? whites : (Math.random() < 0.55 ? darks : abaya));
+    }
+    if (CROWD.bodies.instanceColor) CROWD.bodies.instanceColor.needsUpdate = true;
+    CROWD.bodies.visible = false; CROWD.heads.visible = false;
+    scene.add(CROWD.bodies); scene.add(CROWD.heads);
+  })();
+  var _cwM = new THREE.Matrix4(), _cwQ = new THREE.Quaternion(), _cwE = new THREE.Euler(),
+    _cwP = new THREE.Vector3(), _cwS = new THREE.Vector3(1, 1, 1);
+  function crowdStep(dt) {
+    if (!CROWD.bodies.visible) return;
+    for (var i = 0; i < CROWD.n; i++) {
+      var m = CROWD.men[i];
+      m.u += m.sp * dt * 0.06;
+      var x = m.cx + Math.cos(m.u) * m.rx, z = m.cz + Math.sin(m.u) * m.rz;
+      var tx = -Math.sin(m.u) * m.rx, tz = Math.cos(m.u) * m.rz;
+      if (m.sp < 0) { tx = -tx; tz = -tz; }
+      var yaw = Math.atan2(tx, tz);
+      var bob = Math.abs(Math.sin(m.u * 21 + m.ph)) * 0.055;
+      var wob = Math.sin(m.u * 21 + m.ph) * 0.05;
+      _cwE.set(wob * 0.4, yaw, wob);
+      _cwQ.setFromEuler(_cwE);
+      _cwP.set(x, (0.71 + bob) * m.sc, z);
+      _cwS.set(m.sc, m.sc, m.sc);
+      _cwM.compose(_cwP, _cwQ, _cwS);
+      CROWD.bodies.setMatrixAt(i, _cwM);
+      _cwP.set(x, (1.58 + bob * 1.15) * m.sc, z);
+      _cwM.compose(_cwP, _cwQ, _cwS);
+      CROWD.heads.setMatrixAt(i, _cwM);
+    }
+    CROWD.bodies.instanceMatrix.needsUpdate = true;
+    CROWD.heads.instanceMatrix.needsUpdate = true;
+  }
+
+  /* birds: one instanced chevron on lazy arcs over the plain */
+  var BIRDS = { inst: null, at: [] };
+  (function birdsBuild() {
+    var g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute([
+      -0.9, 0.18, 0, 0, 0, 0.3, 0, 0, -0.24,
+      0, 0, 0.3, 0.9, 0.18, 0, 0, 0, -0.24
+    ], 3));
+    g.computeVertexNormals();
+    BIRDS.inst = new THREE.InstancedMesh(g,
+      new THREE.MeshBasicMaterial({ color: 0x35322c, side: THREE.DoubleSide }), 7);
+    for (var i = 0; i < 7; i++) {
+      BIRDS.at.push({
+        r: 60 + Math.random() * 95, h: 52 + Math.random() * 34,
+        u: Math.random() * 6.28, sp: (0.02 + Math.random() * 0.022) * (i % 2 ? 1 : -1),
+        cx: (Math.random() - 0.5) * 90, cz: 44 + (Math.random() - 0.5) * 90
+      });
+    }
+    scene.add(BIRDS.inst);
+  })();
+  function birdsStep(dt, now) {
+    for (var i = 0; i < BIRDS.at.length; i++) {
+      var b = BIRDS.at[i];
+      b.u += b.sp * dt;
+      var x = b.cx + Math.cos(b.u) * b.r, z = b.cz + Math.sin(b.u) * b.r * 0.7;
+      var y = b.h + Math.sin(b.u * 3 + i) * 2.4;
+      var tx = -Math.sin(b.u), tz = Math.cos(b.u) * 0.7;
+      if (b.sp < 0) { tx = -tx; tz = -tz; }
+      _cwE.set(0, Math.atan2(tx, tz), 0);
+      _cwQ.setFromEuler(_cwE);
+      _cwP.set(x, y, z);
+      var flap = 0.7 + 0.5 * Math.sin(now * 0.012 + i * 2.1);
+      _cwS.set(1, flap, 1);
+      _cwM.compose(_cwP, _cwQ, _cwS);
+      BIRDS.inst.setMatrixAt(i, _cwM);
+    }
+    BIRDS.inst.instanceMatrix.needsUpdate = true;
+  }
+
   /* ------------------------------ labels.
      Every era names the span it represents; the chamber, the Rawdah, the
      chambers and the pivots carry their own names. English and Urdu together. */
@@ -1239,6 +1593,7 @@
     { k: 'ottomanHall', at: [0, 14, -14], ph: [9, 10], cls: 'is-land-name', tr: [0.2, 0.9], en: 'the Ottoman prayer hall, kept', ur: 'عثمانی نماز ہال، باقی' },
     { k: 'ten', at: [63, 108, -27], ph: [10], cls: 'is-land-name', tr: [0.03, 0.42], en: 'ten minarets · about 104 m', ur: 'دس میناریں · تقریباً ۱۰۴ میٹر' },
     { k: 'sliding', at: [0, 30, 90], ph: [10], cls: 'is-land-name', tr: [0.30, 0.62], en: '27 retractable domes · 1985–94', ur: '۲۷ کھلنے والے گنبد · ۱۹۸۵–۹۴' },
+    { k: 'umbrellas', at: [0, 13.5, 50], ph: [10], cls: 'is-land-name', tr: [0.34, 0.64], en: 'the courtyard umbrellas · open by day, folded at night', ur: 'صحن کے سائے بان · دن کو کھلتی ہیں، رات کو جمع' },
     { k: 'court10', at: [0, 3.8, 52], ph: [10], cls: 'is-land-name', tr: [0.48, 0.78], en: 'the courtyard the first mosque was built around', ur: 'وہ صحن جس کے گرد پہلی مسجد بنی' },
     { k: 'hold', at: [12, 4.6, -13], ph: [10], cls: 'is-land-name is-event', tr: [0.60, 0.99], en: 'the burial chamber · no interior is shown', ur: 'قبرِ مبارک · اندر نہیں دکھایا گیا' },
     { k: 'three', at: [17.5, 5.4, -10], ph: [10], cls: 'is-land-name', tr: [0.68, 0.97], en: 'the Prophet (PBUH), Abū Bakr and ʿUmar (RA) are buried here', ur: 'نبی ﷺ، ابوبکر اور عمر رضی اللہ عنہما یہاں مدفون ہیں' },
@@ -1329,8 +1684,8 @@
         portrait: { p0: [-280, 158, 212], p1: [-250, 174, 184], l0: [0, 26, 30], l1: [0, 28, 32] } }
     ],
     present: [
-      { t0: 0, t1: 0.46, p0: [254, 142, -232], p1: [228, 150, -208], l0: [0, 32, 48], l1: [0, 34, 50],
-        portrait: { p0: [306, 186, -280], p1: [276, 196, -250], l0: [0, 32, 48], l1: [0, 34, 50] } },
+      { t0: 0, t1: 0.46, p0: [212, 92, -186], p1: [176, 80, -154], l0: [0, 24, 42], l1: [0, 27, 46],
+        portrait: { p0: [260, 128, -230], p1: [216, 106, -192], l0: [0, 24, 42], l1: [0, 27, 46] } },
       { t0: 0.46, t1: 0.62, p0: [8.5, 3.8, -24.5], p1: [4.6, 3.4, -22.4], l0: [17.5, 3.0, -10], l1: [17.5, 2.7, -10],
         portrait: { p0: [10.6, 5.0, -27.0], p1: [5.6, 4.2, -24.2], l0: [17.5, 3.0, -10], l1: [17.5, 2.7, -10] } },
       { t0: 0.62, t1: 0.82, p0: [4.6, 3.4, -22.4], p1: [3.8, 3.25, -21.4], l0: [17.5, 2.7, -10], l1: [17.5, 2.6, -10],
@@ -1356,6 +1711,8 @@
   });
   var curEra = -1;
 
+  var SUNBASE = { x: 150, y: 48, h: 0.30 };
+  var C_DAWN = new THREE.Color(0xffd9a8), C_NOON = new THREE.Color(0xfff3de);
   function applyLight(era) {
     var k = (era - 1) / (ERAS.length - 1);
     var sh = SHADOW[era - 1];
@@ -1370,6 +1727,7 @@
     scene.fog.near = 240 + era * 26;
     scene.fog.far = 740 + era * 48;
     renderer.toneMappingExposure = 0.87 + 0.05 * k;
+    SUNBASE.x = sky.sun.position.x; SUNBASE.y = sky.sun.position.y; SUNBASE.h = sky.hemi.intensity;
   }
 
   function enterEra(prev, i) {
@@ -1380,6 +1738,8 @@
     var sh = SHADOW[i];
     ENGINE.shadowFor(sky, sh.b, { target: [0, 0, sh.cz], far: sh.far, map: MOBILE ? 1024 : 2048 });
     applyLight(i + 1);
+    /* the crowds walk the plaza eras only */
+    CROWD.bodies.visible = CROWD.heads.visible = i >= 9;
     /* the plan-set anchors ride the era: the courtyard and the ṣuffah stand
        where this era's plan puts them */
     var court = courtFor(ERAS[i]);
@@ -1409,6 +1769,17 @@
       }
     }
     interior.set(insideRoof(i, t) ? 1 : 0, 1);
+    /* the present era's morning: the sun climbs and warms while the
+       courtyard umbrellas unfold — fully open before the camera leaves the
+       aerial for the hall; a scrub plays the whole morning */
+    UMBOPEN = i === 10 ? smoothN(t, 0.16, 0.42) : 0;
+    if (i === 10) {
+      var mk = smoothN(t, 0.06, 0.9);
+      sky.sun.position.y = SUNBASE.y + 56 * mk;
+      sky.sun.position.x = SUNBASE.x + 26 * mk;
+      sky.sun.color.copy(C_DAWN).lerp(C_NOON, mk);
+      sky.hemi.intensity = SUNBASE.h + 0.06 * mk;
+    }
     director.applyCamera(i, t);
   }
 
@@ -1426,6 +1797,9 @@
       var moving = stepTear(f.dt);
       if (moving) placeTear();
       stepTransition(f.dt);
+      umbrellasApply(UMBOPEN);
+      crowdStep(f.dt);
+      birdsStep(f.dt, f.now);
       /* paused frames skip the shadow pass; parts moving need it live */
       if (moving || TRANS) renderer.shadowMap.needsUpdate = true;
     },
