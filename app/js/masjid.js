@@ -49,7 +49,7 @@
        the wall buries a minaret base and reads as a cliff on the maquette. */
     var inner = 1 - smoothN(Math.max(Math.abs(x) / 250, Math.abs(z - 44) / 205), 0.88, 1.02);
     var h = (fbm(x * 0.012 + 2.7, z * 0.012 + 6.1, 3) - 0.5) * 2.4;
-    h += smoothN(Math.hypot(x, z - 62), 300, 470) * (9 + 13 * fbm(x * 0.008 + 1, z * 0.008 + 4, 3));
+    h += smoothN(Math.hypot(x, z - 62), 300, 470) * (6 + 9 * fbm(x * 0.008 + 1, z * 0.008 + 4, 3));
     h += smoothN(Math.hypot(x - 24, z - 356), 210, 420) * (14 + 16 * fbm(x * 0.01 + 5, z * 0.01 + 2, 3));
     return h * (1 - 0.985 * inner);
   }
@@ -127,6 +127,9 @@
     'EL-four-minarets': { ah: 1372, era: 10, render: 'from-era', grade: 'REPORTED', ref: 'MAS-029' },
     'EL-piazza': { ah: 1393, era: 11, render: 'from-era', grade: 'REPORTED', ref: 'MAS-031' },
     'EL-umbrellas': { ah: 1406, era: 11, render: 'from-era', grade: 'REPORTED', ref: 'MAS-045' },
+    /* the skyline stands in the present, not in the expansion's anchor year:
+       era-gated like the ṣuffah, with no year asserted on screen (MAS-046) */
+    'EL-city': { ah: null, era: 11, render: 'from-era', grade: 'REPORTED', ref: 'MAS-046' },
     'EL-sliding-domes': { ah: 1406, era: 11, render: 'from-era', grade: 'REPORTED', ref: 'MAS-032' },
     'EL-ten-minarets': { ah: 1406, era: 11, render: 'from-era', grade: 'REPORTED', ref: 'MAS-032' },
     'EL-marble-columns': { ah: 1406, era: 11, render: 'from-era', grade: 'REPORTED', ref: 'MAS-032' },
@@ -186,7 +189,7 @@
      dome last. */
   var PART_ORDER = ['floor', 'plaza', 'court', 'halls', 'trace', 'wall-s', 'wall-n', 'wall-w', 'wall-e',
     'arcade', 'chamber', 'hujurat', 'suffah', 'maqsura', 'minbar', 'palmtrunk',
-    'figures', 'roof', 'dome', 'domefield', 'slide', 'minarets', 'umbrellas', 'misc'];
+    'figures', 'roof', 'dome', 'domefield', 'slide', 'minarets', 'umbrellas', 'city', 'misc'];
   /* teardown lifts: the cover comes highest, the walls a storey, the
      arcades a low lift; the plan — floors, courtyard, chamber enclosure,
      Rawḍah, ṣuffah, maqṣūra, minbar, palm trunk, figures — never moves */
@@ -692,6 +695,84 @@
   palmMesh.castShadow = true; palmMesh.receiveShadow = true;
   scene.add(palmMesh);
 
+  /* ------------------------------ the light's finish.
+     Soft shadow edges, a sun that blooms at dawn, and a few drifting
+     clouds: the difference between a lit scene and a photographed one. */
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  function tuneShadow() {
+    if (!sky.sun.shadow) return;
+    sky.sun.shadow.bias = -0.0004;
+    sky.sun.shadow.normalBias = 0.9;
+  }
+  tuneShadow();
+
+  var sunGlow = (function () {
+    var c = document.createElement('canvas'); c.width = c.height = 128;
+    var g = c.getContext('2d');
+    var gr = g.createRadialGradient(64, 64, 4, 64, 64, 64);
+    gr.addColorStop(0, 'rgba(255,238,206,0.9)');
+    gr.addColorStop(0.32, 'rgba(255,216,164,0.30)');
+    gr.addColorStop(1, 'rgba(255,216,164,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+    var s = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: new THREE.CanvasTexture(c),
+      blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false
+    }));
+    s.scale.set(340, 340, 1);
+    scene.add(s);
+    return s;
+  })();
+
+  var CLOUDS = { at: [] };
+  (function cloudsBuild() {
+    var c = document.createElement('canvas'); c.width = 256; c.height = 128;
+    var g = c.getContext('2d');
+    for (var i = 0; i < 7; i++) {
+      var x = 40 + Math.random() * 176, y = 40 + Math.random() * 48, r = 22 + Math.random() * 30;
+      var gr = g.createRadialGradient(x, y, 2, x, y, r);
+      gr.addColorStop(0, 'rgba(255,247,236,0.75)');
+      gr.addColorStop(0.6, 'rgba(250,240,228,0.34)');
+      gr.addColorStop(1, 'rgba(250,240,228,0)');
+      g.fillStyle = gr;
+      g.fillRect(0, 0, 256, 128);
+    }
+    var tex = new THREE.CanvasTexture(c);
+    var N = MOBILE ? 4 : 6;
+    for (var k = 0; k < N; k++) {
+      var m = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: tex, transparent: true, depthWrite: false, fog: false,
+        opacity: 0.62 + Math.random() * 0.28,
+        rotation: Math.random() * 0.4 - 0.2
+      }));
+      var sc = 240 + Math.random() * 320;
+      m.scale.set(sc, sc * 0.4, 1);
+      var cl = {
+        m: m,
+        x: (Math.random() - 0.5) * 1300,
+        y: 150 + Math.random() * 130,
+        z: (Math.random() - 0.5) * 1300,
+        sp: 2.4 + Math.random() * 2.6
+      };
+      m.position.set(cl.x, cl.y, cl.z);
+      CLOUDS.at.push(cl);
+      scene.add(m);
+    }
+  })();
+  function cloudsStep(dt) {
+    for (var i = 0; i < CLOUDS.at.length; i++) {
+      var cl = CLOUDS.at[i];
+      cl.x += cl.sp * dt;
+      if (cl.x > 780) cl.x = -780;
+      cl.m.position.x = cl.x;
+    }
+  }
+  function sunGlowStep() {
+    sunGlow.position.set(sky.sun.position.x, sky.sun.position.y, sky.sun.position.z)
+      .normalize().multiplyScalar(640);
+    /* the low dawn sun blooms; the high noon sun burns clean */
+    sunGlow.material.opacity = Math.max(0.25, 0.8 - (sky.sun.position.y / 160) * 0.55);
+  }
+
   /* the precinct pavement: one joint grid, so the plain reads as built ground
      and not as a bright empty sheet */
   (function paving() {
@@ -1127,11 +1208,11 @@
        square to read the building's scale */
     if (E.i >= 11 && use(E, 'EL-piazza')) {
       g = PG('plaza');
-      addBox(g, 282, 0.12, 252, 0, 0.0, 55, 0xf2eee4);
-      addBox(g, 282, 0.05, 1.6, 0, 0.085, -69.4, 0x8d8470);
-      addBox(g, 282, 0.05, 1.6, 0, 0.085, 179.4, 0x8d8470);
-      addBox(g, 1.6, 0.05, 252, -140.4, 0.085, 55, 0x8d8470);
-      addBox(g, 1.6, 0.05, 252, 140.4, 0.085, 55, 0x8d8470);
+      addBox(g, 322, 0.12, 284, 0, 0.0, 52, 0xf2eee4);
+      addBox(g, 322, 0.05, 1.6, 0, 0.085, -89.4, 0x8d8470);
+      addBox(g, 322, 0.05, 1.6, 0, 0.085, 193.4, 0x8d8470);
+      addBox(g, 1.6, 0.05, 284, -160.4, 0.085, 52, 0x8d8470);
+      addBox(g, 1.6, 0.05, 284, 160.4, 0.085, 52, 0x8d8470);
     }
 
     /* the dome over the chamber. No dome exists before 678 AH; the green is
@@ -1215,6 +1296,26 @@
       if (!UMB.inst) umbrellasBuild(ux, uz);
     }
 
+    /* the southern skyline (EL-city, MAS-046): the Abraj al-Bait complex as
+       a compressed distant silhouette — a backdrop the eye reads instantly,
+       never a surveyed model; heights and distances compress like every
+       distance in this atlas */
+    if (E.i >= 11 && use(E, 'EL-city')) {
+      g = PG('city');
+      var cityC = 0x9a9288, cityD = 0x837d72;
+      addBox(g, 186, 46, 92, 30, 23, -468, cityC);
+      addBox(g, 142, 22, 74, 30, 57, -468, cityD);
+      [[-54, 128], [-26, 152], [32, 142], [60, 118], [88, 92]].forEach(function (tw) {
+        addBox(g, 22, tw[1], 22, tw[0], tw[1] / 2 + 48, -470, cityC);
+        addBox(g, 24, 4, 24, tw[0], tw[1] + 50, -470, cityD);
+      });
+      /* the clock tower: shaft, pale clock band, green crown, crescent */
+      addBox(g, 30, 150, 30, 4, 123, -470, 0xa39c90);
+      addBox(g, 34, 26, 34, 4, 210, -470, 0xd9d5c9);
+      addBox(g, 7, 16, 7, 4, 231, -470, 0x2c6b52);
+      crescentAt(g, 4, 242, -470, 2.4, 0.5);
+    }
+
     /* minarets. Four corner towers at 88-91 AH; five in the Ottoman era; four
        at about 72 m after the first Saudi expansion; ten at about 104 m. */
     g = PG('minarets');
@@ -1264,8 +1365,13 @@
       var ei = n === 'figures' ? 0.03
         : (n === 'chamber' && E.i >= 9) ? 0.35
         : n === 'dome' ? 0.3
+        : n === 'city' ? 0.15
         : envI;
-      var mesh = merge.bakeToMesh(pg, 0.96, ei);
+      /* roughness rides the same scale: polished stone holds a sheen
+         gradient as the sun moves, mud brick swallows it */
+      var rough = E.i >= 10 ? (n === 'dome' ? 0.5 : (n === 'plaza' || n === 'floor' || n === 'court' || n === 'halls') ? 0.55 : 0.66)
+        : E.i >= 6 ? 0.85 : 1.0;
+      var mesh = merge.bakeToMesh(pg, rough, ei);
       mesh.castShadow = true; mesh.receiveShadow = true;
       /* the ground-hugging slabs cast no shadow of their own: coplanar with
          the plain, they would only print acne into it */
@@ -1800,6 +1906,8 @@
       umbrellasApply(UMBOPEN);
       crowdStep(f.dt);
       birdsStep(f.dt, f.now);
+      cloudsStep(f.dt);
+      sunGlowStep();
       /* paused frames skip the shadow pass; parts moving need it live */
       if (moving || TRANS) renderer.shadowMap.needsUpdate = true;
     },

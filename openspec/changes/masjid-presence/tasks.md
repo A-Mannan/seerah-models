@@ -56,3 +56,13 @@
 
 - Archive after owner review. The umbrellas entry is REPORTED and its on-screen note stays
   non-counted. Crowd dress is generic; no named figures, no narration.
+
+## 6. The grade pass (owner's second review)
+
+- [x] 6.1 The southern skyline renders in era 11: MAS-046 (Abraj al-Bait, REPORTED, sourced),
+  `EL-city` era-gated with no year asserted on screen — a compressed backdrop, not surveyed
+  fabric. Dunes lowered toward it so its base reads on the horizon.
+- [x] 6.2 Soft shadow edges (PCFSoft on this page's renderer) with bias and normalBias tuned;
+  per-fabric roughness — modern stone holds a sheen, mud brick swallows it.
+- [x] 6.3 A dawn sun bloom and drifting clouds; the ground toward the city reads as haze.
+- [x] 6.4 Plate re-captured from the north-east with the skyline behind the mosque.

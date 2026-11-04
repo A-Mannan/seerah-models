@@ -1,5 +1,39 @@
 # Progress
 
+## Build aq — masjid-presence, the grade pass: soft light, a sheen on the stone, the city on the skyline (local, not pushed)
+The owner's second review: the signatures were in but the frame read flat — hard shadow edges,
+matte surfaces, an empty sky, and no context. This pass finishes the frame.
+
+### Shipped
+- **The southern skyline (MAS-046, new).** The Abraj al-Bait complex — podium, towers, the clock
+  tower with its pale band, green crown and crescent — rises south of the mosque in era 11 as a
+  compressed, haze-washed backdrop (REPORTED, sourced; era-gated like the ṣuffah, no year
+  asserted on screen). The dunes are lowered toward it so its base reads on the horizon instead
+  of floating.
+- **The light's finish.** Soft shadow edges (PCFSoft on this page's renderer, bias and
+  normalBias tuned); per-fabric roughness — the modern marble and plaza hold a sheen gradient as
+  the sun climbs, mid eras soften, mud brick stays matte; a dawn sun bloom that fades as the sun
+  rises; drifting clouds.
+- **The plaza widens** to wrap the building generously; the atlas plate is re-captured from the
+  north-east — mosque, open umbrellas, dome sea and the city behind it.
+- **Build and docs.** All nine pages at `?v=20261104aq`, descriptors at `build aq`, routes
+  regenerated; ledger now 46 entries / 41 elements.
+
+### Verified
+- Both viewports at rest: era 11 at 31 calls / 295,604 triangles (desk) and 29 calls / 286,240
+  (phone) — the standing budget documented at 32; earlier eras at 20–26 calls, triangles
+  unchanged from the split baseline.
+- The anatomy probe passes whole on both viewports: measured steadiness, transitions, teardown
+  lifts (plaza, umbrellas and city grounded), the chamber ray probe clean, plan and discovery
+  labels, zero console errors. `node --check` clean; lint **0 FAIL**; inspect **0 FAIL /
+  0 WARN**. Badr and Uhud still boot untouched by the environment.
+
+### Known limits
+- The skyline is a compressed backdrop, not a surveyed model; its heights and distance follow
+  the atlas's own compression note. MAS-046 is REPORTED.
+- The sun bloom is a sprite, not a bloom pass — the engine carries no composer, and none was
+  added.
+
 ## Build ap — masjid-presence: the present mosque looks like itself, and the field is alive (local, not pushed)
 The owner's review of build ao: the present era read as a white slab with sticks — nothing on
 screen said *this is Masjid an-Nabawī as it stands today*, and nothing moved. This build renders

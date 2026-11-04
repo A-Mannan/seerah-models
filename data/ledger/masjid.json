@@ -461,6 +461,17 @@
       "render": "from-era",
       "ref": "MAS-045",
       "grade": "REPORTED"
+    },
+    {
+      "id": "EL-city",
+      "element": "the Abraj al-Bait clock tower complex, south of the mosque",
+      "introduced_ah": 1433,
+      "introduced_ce": 2012,
+      "era": 11,
+      "render": "from-era",
+      "ref": "MAS-046",
+      "grade": "REPORTED",
+      "note": "Rendered as a compressed distant silhouette (backdrop), not as surveyed fabric."
     }
   ],
   "entries": [
@@ -1807,6 +1818,28 @@
       ],
       "render_as": "solid",
       "notes": "Added for the presence pass (openspec/changes/masjid-presence): the owner asked the present era to resemble the standing mosque. The umbrellas render as courtyard fabric of era 11 only; the folding is staged as a demonstration of the documented mechanism, not a schedule."
+    },
+    {
+      "id": "MAS-046",
+      "section": "saudi",
+      "tag": "ARCHITECTURE",
+      "claim": "Directly south of the mosque stands the Abraj al-Bait complex, completed in 2012 (1433-1434 AH): a podium with hotel towers, the central clock tower rising to about 357 metres topped by a green-lit crown and crescent. It dominates the southern skyline in every modern view of the mosque.",
+      "sources": [
+        {
+          "work": "English Wikipedia, Abraj Al Bait",
+          "ref": "the complex",
+          "quote": "completed 2012 ... 357 metres, clock tower"
+        },
+        {
+          "work": "Saudipedia (official), Abraj al-Bait endowment towers",
+          "ref": "the towers",
+          "quote": "seven towers, the central clock tower"
+        }
+      ],
+      "grade": "REPORTED",
+      "variants": [],
+      "render_as": "solid",
+      "notes": "Added for the presence pass: the owner asked the present era to resemble the standing mosque, and the southern skyline is part of that resemblance. Rendered as a distant compressed silhouette in era 11 only — a backdrop, not a surveyed model; heights and distances are compressed like every other distance in this atlas (the gate's own note says so)."
     }
   ]
 }
