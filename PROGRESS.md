@@ -38,9 +38,11 @@ surface is per-pixel PBR, and the authored horse, camel and champion replace the
   hero camels and most palms are still procedural, and they are the next pass.
 - The film grade is a display-space finish over palettes authored for raw output; it is not a
   colour-managed linear workflow.
-- Field triangles rose 0.3–0.6 % on the crowded fields from the kit's squad geometry; draw calls stayed
-  inside the recorded ranges. The film pass adds four fullscreen passes and was **not** GPU-benchmarked
-  — only draw calls and triangles were measured.
+- Field triangles rose 0.3–0.6 % on the crowded fields from the kit's squad geometry. Draw calls stayed
+  inside the recorded ranges on every field but **Uhud (128 vs the 103–112 baseline)** — the kit's
+  separate arm meshes and per-rider bodies cost about 16 calls there; the crowd is the next merge.
+  The film pass adds four fullscreen passes and was **not** GPU-benchmarked — only draw calls and
+  triangles were measured.
 
 ## Build aq — masjid-presence, the grade pass: soft light, a sheen on the stone, the city on the skyline (local, not pushed)
 The owner's second review: the signatures were in but the frame read flat — hard shadow edges,
