@@ -355,8 +355,9 @@
     tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
     tex.repeat.set(24, 24);
     tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-    return new THREE.MeshPhongMaterial({
-      vertexColors: true, map: tex, bumpMap: tex, bumpScale: 0.05, shininess: 0
+    return new THREE.MeshStandardMaterial({
+      vertexColors: true, map: tex, bumpMap: tex, bumpScale: 0.05,
+      roughness: 0.97, metalness: 0
     });
   })();
   var groundField = ENGINE.ground(ctx, heightAt, {
@@ -396,7 +397,7 @@
     geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
     geo.setIndex(idx);
     geo.computeVertexNormals();
-    var m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }));
+    var m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide }));
     m.receiveShadow = true;
     m.userData.keep = true;
     scene.add(m);
@@ -505,14 +506,20 @@
     /* the outcrop turns its face from the dawn, so the cave sits in its own
        shade: the ambient is lifted there or the stone goes to silhouette */
     if (!MAP.on && i === 1) { B.hemi *= 1.5; B.fill *= 1.8; B.rim *= 1.2; }
-    for (var v = 0; v < DOME_Y.length; v++) {
-      var yy = Math.pow(DOME_Y[v], 0.62);
-      _tmpC.copy(_hor).lerp(_zen, yy);
-      domeCol.array[v * 3] = _tmpC.r;
-      domeCol.array[v * 3 + 1] = _tmpC.g;
-      domeCol.array[v * 3 + 2] = _tmpC.b;
+    /* the dome is a painted sky now; the phase still owns its tint through
+       the material colour (a textured dome has no vertex colours to write) */
+    if (domeCol) {
+      for (var v = 0; v < DOME_Y.length; v++) {
+        var yy = Math.pow(DOME_Y[v], 0.62);
+        _tmpC.copy(_hor).lerp(_zen, yy);
+        domeCol.array[v * 3] = _tmpC.r;
+        domeCol.array[v * 3 + 1] = _tmpC.g;
+        domeCol.array[v * 3 + 2] = _tmpC.b;
+      }
+      domeCol.needsUpdate = true;
+    } else {
+      sky.dome.material.color.copy(_hor).lerp(_zen, 0.55);
     }
-    domeCol.needsUpdate = true;
     sky.hemi.color.copy(_hemiS);
     sky.hemi.groundColor.copy(_hemiG);
     sky.hemi.intensity = B.hemi;
@@ -573,14 +580,14 @@
     geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     geo.setIndex(idx);
     geo.computeVertexNormals();
-    var m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: 0xe6ebe6, transparent: true, opacity: 0.34, side: THREE.DoubleSide }));
+    var m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xe6ebe6, transparent: true, opacity: 0.34, side: THREE.DoubleSide }));
     scene.add(m);
   })();
 
   /* ============================== the built world */
   var LAMS = {};
   function lam(c) {
-    return LAMS[c] || (LAMS[c] = new THREE.MeshLambertMaterial({ color: c }));
+    return LAMS[c] || (LAMS[c] = new THREE.MeshStandardMaterial({ color: c }));
   }
   function boxAt(parent, w, h, d, c, x, y, z, ry) {
     var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), c.isMaterial ? c : lam(c));
@@ -621,7 +628,7 @@
     geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
     geo.setIndex(idx);
-    var m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: color || 0xc4b494 }));
+    var m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: color || 0xc4b494 }));
     m.receiveShadow = true;
     scene.add(m);
     return m;
@@ -838,7 +845,7 @@
       var geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
       geo.computeVertexNormals();
-      var m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: col, side: THREE.DoubleSide }));
+      var m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: col, side: THREE.DoubleSide }));
       m.castShadow = true;
       g.add(m);
     }
@@ -1269,7 +1276,7 @@
       var mg = new THREE.Group();
       mg.position.set(mx, heightAt(mx, mz), mz);
       mg.rotation.y = ma + 0.4;
-      var cloth = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 2.2), new THREE.MeshLambertMaterial({ color: 0x8a7a58, side: THREE.DoubleSide }));
+      var cloth = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 2.2), new THREE.MeshStandardMaterial({ color: 0x8a7a58, side: THREE.DoubleSide }));
       cloth.position.set(0, 2.1, 0);
       cloth.rotation.x = -0.5;
       cloth.castShadow = true;
@@ -1441,7 +1448,7 @@
     }
     cloakGeo.setAttribute('color', new THREE.BufferAttribute(cc, 3));
     cloakGeo.computeVertexNormals();
-    var cloak = new THREE.Mesh(cloakGeo, new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }));
+    var cloak = new THREE.Mesh(cloakGeo, new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide }));
     cloak.rotation.x = -Math.PI / 2;
     cloak.rotation.z = 0.32;
     cloak.position.y = 0.06;
@@ -1451,7 +1458,7 @@
     bowl.position.set(0.95, 0.08, 0.85);
     bowl.castShadow = true;
     g.add(bowl);
-    var milk = new THREE.Mesh(new THREE.CircleGeometry(0.25, 14), new THREE.MeshLambertMaterial({ color: 0xd6c6a2 }));
+    var milk = new THREE.Mesh(new THREE.CircleGeometry(0.25, 14), new THREE.MeshStandardMaterial({ color: 0xd6c6a2 }));
     milk.rotation.x = -Math.PI / 2;
     milk.position.set(0.95, 0.154, 0.85);
     g.add(milk);
@@ -1799,7 +1806,7 @@
     props.ridgeTent(TENT.x - 10.5, TENT.z + 4.0, true, 4.2, 3.4, 2.0);
     var g = new THREE.Group();
     g.position.set(TENT.x + 2.6, heightAt(TENT.x + 2.6, TENT.z + 0.4), TENT.z + 0.4);
-    var mat = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 2.8), new THREE.MeshLambertMaterial({ color: 0xb9a37e, side: THREE.DoubleSide }));
+    var mat = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 2.8), new THREE.MeshStandardMaterial({ color: 0xb9a37e, side: THREE.DoubleSide }));
     mat.rotation.x = -Math.PI / 2;
     mat.position.y = 0.07;
     mat.receiveShadow = true;
@@ -1915,7 +1922,7 @@
     knot.position.set(0.14, 3.78, 0);
     knot.scale.set(1, 0.7, 1);
     g.add(knot);
-    var tail = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 1.5), new THREE.MeshLambertMaterial({ color: 0xe8e0cc, side: THREE.DoubleSide }));
+    var tail = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 1.5), new THREE.MeshStandardMaterial({ color: 0xe8e0cc, side: THREE.DoubleSide }));
     tail.position.set(0.3, 2.9, 0.04);
     tail.rotation.y = 0.2;
     g.add(tail);
@@ -2353,7 +2360,7 @@
     var d = new THREE.Object3D(), i, px, pz, gy;
     var nS = MOBILE ? 340 : 820;
     var bush = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0),
-      new THREE.MeshLambertMaterial({ color: 0x6a6247 }), nS);
+      new THREE.MeshStandardMaterial({ color: 0x6a6247 }), nS);
     var placed = 0;
     for (i = 0; i < nS * 3 && placed < nS; i++) {
       px = -480 + U.hash2(i, 21) * 960;
@@ -2376,7 +2383,7 @@
 
     var nT = MOBILE ? 240 : 560;
     var tuft = new THREE.InstancedMesh(new THREE.ConeGeometry(0.3, 0.24, 5),
-      new THREE.MeshLambertMaterial({ color: 0x7d7350 }), nT);
+      new THREE.MeshStandardMaterial({ color: 0x7d7350 }), nT);
     placed = 0;
     for (i = 0; i < nT * 3 && placed < nT; i++) {
       var s0 = U.hash2(i, 51) * RTOTAL;
@@ -2400,7 +2407,7 @@
 
     var nP = MOBILE ? 320 : 680;
     var peb = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0),
-      new THREE.MeshLambertMaterial({ color: 0x9c8a6c }), nP);
+      new THREE.MeshStandardMaterial({ color: 0x9c8a6c }), nP);
     placed = 0;
     for (i = 0; i < nP * 2 && placed < nP; i++) {
       var s1 = U.hash2(i, 41) * RTOTAL;
@@ -2883,7 +2890,7 @@
     bar.rotation.z = Math.PI / 2;
     bar.position.set(0.2 + cw * 0.41, poleH - 0.12, 0); g.add(bar);
     var geo = new THREE.PlaneGeometry(cw, chh, 12, 7);
-    var cloth = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({
+    var cloth = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
       color: tint, side: THREE.DoubleSide, emissive: opts.emissive === undefined ? 0x191713 : opts.emissive
     }));
     cloth.position.set(0.19 + cw / 2, poleH - 0.22 - chh / 2, 0);

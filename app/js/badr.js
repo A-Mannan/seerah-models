@@ -169,7 +169,7 @@
     arish.add(post);
   });
   for (var sl = 0; sl < 7; sl++) {
-    var slat = new THREE.Mesh(new THREE.BoxGeometry(4.3, 0.06, 0.44), new THREE.MeshLambertMaterial({ color: 0x776a4e }));
+    var slat = new THREE.Mesh(new THREE.BoxGeometry(4.3, 0.06, 0.44), new THREE.MeshStandardMaterial({ color: 0x776a4e }));
     slat.position.set(0, 2.42, -1.35 + sl * 0.45);
     slat.rotation.x = 0.06;
     slat.castShadow = true;
@@ -177,7 +177,7 @@
   }
   var ridgePole = new THREE.Mesh(new THREE.BoxGeometry(4.5, 0.1, 0.16), woodM);
   ridgePole.position.set(0, 2.56, 0); ridgePole.castShadow = true; arish.add(ridgePole);
-  var lamp = new THREE.Mesh(new THREE.SphereGeometry(0.15, 10, 8), new THREE.MeshLambertMaterial({ color: 0xffc766, emissive: 0xffa93c, emissiveIntensity: 0.9 }));
+  var lamp = new THREE.Mesh(new THREE.SphereGeometry(0.15, 10, 8), new THREE.MeshStandardMaterial({ color: 0xffc766, emissive: 0xffa93c, emissiveIntensity: 0.9 }));
   lamp.position.set(0.5, 2.0, 1.15);
   arish.add(lamp);
   arish.position.set(-7.5, heightAt(-7.5, 23.5), 23.5);
@@ -190,7 +190,7 @@
 
   var well24 = props.well(36, 8, true);
   /* the Quraysh leaders thrown into al-Qalib: wrapped bodies at the well, no figures */
-  var bodyM = new THREE.MeshLambertMaterial({ color: 0x3a332a });
+  var bodyM = new THREE.MeshStandardMaterial({ color: 0x3a332a });
   function bodyBundle(x, z, rot, parent) {
     var g = new THREE.Group();
     var body = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.23, 0.78, 6), bodyM);
@@ -225,8 +225,8 @@
   }
 
   /* fourteen graves on the near bank (BADR-047), east of the ʿarish knoll */
-  var graveM = new THREE.MeshLambertMaterial({ color: 0x6b6254 });
-  var moundM = new THREE.MeshLambertMaterial({ color: 0xb09a78 });
+  var graveM = new THREE.MeshStandardMaterial({ color: 0x6b6254 });
+  var moundM = new THREE.MeshStandardMaterial({ color: 0xb09a78 });
   for (var gm = 0; gm < 14; gm++) {
     var gx = 1.0 + gm;
     var gmy = heightAt(gx, 22);
@@ -390,7 +390,7 @@
     pole.position.y = 1.6;
     g.add(pole);
     var cloth = new THREE.Mesh(new THREE.PlaneGeometry(0.85, 0.6),
-      new THREE.MeshLambertMaterial({ color: side ? 0x2b2620 : 0xe8e2d2, side: THREE.DoubleSide }));
+      new THREE.MeshStandardMaterial({ color: side ? 0x2b2620 : 0xe8e2d2, side: THREE.DoubleSide }));
     cloth.position.set(0.46, 2.72, 0);
     g.add(cloth);
     var tip = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.18, 4), brassM);
@@ -433,7 +433,7 @@
   eventStandard(21.5, 9.0, 1, 0, true, aftermathGroup);
   eventStandard(23.8, 10.2, 1, 0, true, aftermathGroup);
   eventStandard(25.6, 8.6, 1, 0, true, aftermathGroup);
-  var spoilShieldM = new THREE.MeshLambertMaterial({ color: 0x5a4f3c });
+  var spoilShieldM = new THREE.MeshStandardMaterial({ color: 0x5a4f3c });
   for (var ss = 0; ss < 6; ss++) {
     var sh = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.05, 12), spoilShieldM);
     sh.rotation.x = Math.PI / 2; sh.rotation.z = (ss % 3) * 0.4;
@@ -447,11 +447,11 @@
     shaft.castShadow = true; aftermathGroup.add(shaft);
   }
   for (var sa = 0; sa < 3; sa++) {
-    var ar = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.42, 0.5), new THREE.MeshLambertMaterial({ color: 0x4a4236 }));
+    var ar = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.42, 0.5), new THREE.MeshStandardMaterial({ color: 0x4a4236 }));
     ar.position.set(23 + sa * 1.2, 0.21, 14.5);
     ar.castShadow = true; ar.receiveShadow = true; aftermathGroup.add(ar);
   }
-  var chestBox = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.5, 0.55), new THREE.MeshLambertMaterial({ color: 0x6b5236 }));
+  var chestBox = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.5, 0.55), new THREE.MeshStandardMaterial({ color: 0x6b5236 }));
   chestBox.position.set(26.5, 0.25, 11.5); chestBox.castShadow = true; chestBox.receiveShadow = true; aftermathGroup.add(chestBox);
   props.camel(23.5, 13.2, 0.6, aftermathGroup); props.camel(26.5, 12.4, -0.4, aftermathGroup);
 
@@ -480,18 +480,18 @@
   stageGroup.userData.keep = true;
   scene.add(stageGroup);
   var stage = new THREE.Mesh(new THREE.CylinderGeometry(STAGE.r, STAGE.r + 0.25, STAGE.y, 30),
-    new THREE.MeshLambertMaterial({ color: 0xc7b184 }));
+    new THREE.MeshStandardMaterial({ color: 0xc7b184 }));
   stage.position.set(STAGE.x, STAGE.y / 2, STAGE.z);
   stage.receiveShadow = false;
   stageGroup.add(stage);
   var stageRim = new THREE.Mesh(new THREE.TorusGeometry(STAGE.r + 0.05, 0.035, 5, 30),
-    new THREE.MeshLambertMaterial({ color: 0xa8916a }));
+    new THREE.MeshStandardMaterial({ color: 0xa8916a }));
   stageRim.rotation.x = Math.PI / 2;
   stageRim.position.set(STAGE.x, STAGE.y + 0.005, STAGE.z);
   stageRim.receiveShadow = false;
   stageGroup.add(stageRim);
   /* dropped kit at the edge of the stage: a shield, two spears, a helmet */
-  var dropShield = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.33, 0.04, 12), new THREE.MeshLambertMaterial({ color: 0x5a4f3c }));
+  var dropShield = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.33, 0.04, 12), new THREE.MeshStandardMaterial({ color: 0x5a4f3c }));
   dropShield.rotation.x = Math.PI / 2; dropShield.rotation.z = 0.4;
   dropShield.position.set(STAGE.x - 2.5, STAGE.y + 0.03, STAGE.z + 2.2);
   dropShield.castShadow = true; stageGroup.add(dropShield);
@@ -678,7 +678,7 @@
       { geo: armGeo, p: [-0.18, 0.9, 0.02], r: [0, 0, 0.22], c: robeC },
       { geo: armGeo, p: [0.18, 0.9, 0.02], r: [0, 0, -0.22], c: robeC }
     ]);
-    var mesh = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true }), count);
+    var mesh = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true }), count);
     mesh.castShadow = true;
     var m = new THREE.Matrix4();
     for (var i = 0; i < count; i++) {

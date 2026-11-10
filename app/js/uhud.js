@@ -12,7 +12,7 @@
   var easeIO = U.easeIO, clamp01 = U.clamp01, smoothN = U.smoothN, fbm = ENGINE.fbm;
   var ctx = ENGINE.boot({
     failText: 'The 3D battle needs WebGL. The graded ledger in data/ledger/uhud.json carries every fact.',
-    grade: false, linearFog: true, fogColor: 0x9b8064
+    exposure: 0.92, linearFog: true, fogColor: 0x9c96a4
   });
   if (!ctx) return;
   var canvas = ctx.canvas, labelBox = ctx.labelBox, reduce = ctx.reduce, MOBILE = ctx.MOBILE;
@@ -25,15 +25,15 @@
     zenith: 0x2b5478, horizon: 0xa48a68, skyCurve: 0.42,
     stars: 0, starOpacity: 0,
     moon: false,
-    hemiSky: 0x9db2c6, hemiGround: 0x4a3d2d, hemi: 0.62,
-    sunColor: 0xffd7a6, sun: 0.92, sunPos: [92, 40, 34], shadowBounds: 110, shadowFar: 300,
-    fillColor: 0x8ba1bb, fill: 0.34, fillPos: [-58, 22, -40],
-    rimColor: 0xffdcb2, rim: 0.22, rimPos: [8, 16, -66]
+    hemiSky: 0x9db2c6, hemiGround: 0x4a3d2d, hemi: 0.30,
+    sunColor: 0xffd7a6, sun: 1.5, sunPos: [92, 40, 34], shadowBounds: 110, shadowFar: 300,
+    fillColor: 0x8ba1bb, fill: 0.22, fillPos: [-58, 22, -40],
+    rimColor: 0xffdcb2, rim: 0.45, rimPos: [8, 16, -66]
   });
 
   /* the morning hardens: the sun lifts a hand and takes the key up as the
      field runs from the charge to the reckoning */
-  var uhudSun0 = 0.92, uhudHemi0 = 0.62;
+  var uhudSun0 = 1.45, uhudHemi0 = 0.30;
   function applyDay(k) {
     sky.sun.intensity = uhudSun0 + 0.12 * k;
     sky.hemi.intensity = uhudHemi0 + 0.05 * k;
@@ -158,8 +158,8 @@
   }
 
   ENGINE.ground(ctx, heightAt, {
-    base: '#d9c8a9', repeat: 30, bumpScale: 0.10,
-    sand: 0xbca57e, crest: 0xd0b78c, trough: 0x7e6d52, grit: 0xa89272,
+    base: '#c3ae8b', repeat: 30, bumpScale: 0.10,
+    sand: 0x9c855f, crest: 0xb79a6c, trough: 0x5f4f39, grit: 0x8b7656,
     size: 470, seg: 220, colorAt: colorAt
   });
   /* the rendered mesh's own answer: everything that walks or stands on the
@@ -185,7 +185,7 @@
     boulderGeoCache = g;
     return g;
   }
-  var boulderMat = new THREE.MeshLambertMaterial({ color: 0x55534c });
+  var boulderMat = new THREE.MeshStandardMaterial({ color: 0x55534c });
   function boulder(x, z, s, ry) {
     var m = new THREE.Mesh(boulderGeo(), boulderMat);
     m.scale.setScalar(s);
@@ -332,10 +332,10 @@
         { geo: new THREE.BoxGeometry(0.1, 0.055, 0.19), p: [sx, hipY - 0.60, 0.06], c: darkC }
       ]);
     }
-    var men = new THREE.InstancedMesh(bodyGeo, new THREE.MeshLambertMaterial({ vertexColors: true }), count);
-    var legL = new THREE.InstancedMesh(legGeo(-0.095), new THREE.MeshLambertMaterial({ vertexColors: true }), count);
-    var legR = new THREE.InstancedMesh(legGeo(0.095), new THREE.MeshLambertMaterial({ vertexColors: true }), count);
-    var bows = new THREE.InstancedMesh(BOW_GEO, new THREE.MeshLambertMaterial({ vertexColors: true }), count);
+    var men = new THREE.InstancedMesh(bodyGeo, new THREE.MeshStandardMaterial({ vertexColors: true }), count);
+    var legL = new THREE.InstancedMesh(legGeo(-0.095), new THREE.MeshStandardMaterial({ vertexColors: true }), count);
+    var legR = new THREE.InstancedMesh(legGeo(0.095), new THREE.MeshStandardMaterial({ vertexColors: true }), count);
+    var bows = new THREE.InstancedMesh(BOW_GEO, new THREE.MeshStandardMaterial({ vertexColors: true }), count);
     /* the draw arm: one instance per man pivoting at the right shoulder. The
        forearm bends hard FORWARD, so a raised arm shows an elbow and the hand
        arrives at the cheek — a straight stick reads as a salute, not a draw */
@@ -344,7 +344,7 @@
       { geo: new THREE.CylinderGeometry(0.036, 0.042, 0.24, 4), p: [0, -0.36, 0.075], r: [-0.85, 0, 0], c: robeC },
       { geo: new THREE.SphereGeometry(0.052, 5, 4), p: [0, -0.44, 0.13], c: headC }
     ]);
-    var drawArms = new THREE.InstancedMesh(drawArmGeo, new THREE.MeshLambertMaterial({ vertexColors: true }), count);
+    var drawArms = new THREE.InstancedMesh(drawArmGeo, new THREE.MeshStandardMaterial({ vertexColors: true }), count);
     [men, legL, legR, bows, drawArms].forEach(function (m) {
       m.castShadow = true;
       if (m.instanceMatrix.setUsage) m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -568,8 +568,8 @@
   var graveGroup = new THREE.Group();
   graveGroup.visible = false;
   graveGroup.userData.keep = true;
-  var graveStone = new THREE.MeshLambertMaterial({ color: 0x6d6354 });
-  var graveMound = new THREE.MeshLambertMaterial({ color: 0xab9575 });
+  var graveStone = new THREE.MeshStandardMaterial({ color: 0x6d6354 });
+  var graveMound = new THREE.MeshStandardMaterial({ color: 0xab9575 });
   for (var gv = 0; gv < 18; gv++) {
     var gx = 26 + (gv % 6) * 2.4 + (Math.floor(gv / 6) % 2) * 0.8;
     var gz = -41.0 - Math.floor(gv / 6) * 1.8;
@@ -713,7 +713,7 @@
      distance the fletching alone reads as a field of little flags */
   var stuckShaft = new THREE.CylinderGeometry(0.012, 0.016, 0.5, 4);
   var stuckHead = new THREE.ConeGeometry(0.03, 0.1, 4);
-  var stuckM = new THREE.MeshLambertMaterial({ color: 0x4b4133 });
+  var stuckM = new THREE.MeshStandardMaterial({ color: 0x4b4133 });
   var stuckArrows = new THREE.Group();
   for (var sa = 0; sa < 20; sa++) {
     var arw = new THREE.Group();

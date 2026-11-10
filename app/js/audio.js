@@ -26,6 +26,23 @@
   var beds = {};   /* name -> { gain, base, dfault, buf|el, src? } */
   var ones = {};   /* name -> { files:[{buf}|{pool:[el]}], gain, minGap, vi, last } */
 
+  /* a small room around the field: everything the cues make is sent through
+     one master chain — a low cut, a gentle high shelf, a compressor and a
+     short convolution tail. Recorded sources in, one mixed room out. */
+  function reverbImpulse(seconds, decay) {
+    var rate = ctx.sampleRate, len = Math.floor(rate * seconds);
+    var buf = ctx.createBuffer(2, len, rate);
+    for (var ch = 0; ch < 2; ch += 1) {
+      var d = buf.getChannelData(ch);
+      for (var i = 0; i < len; i += 1) {
+        var t = i / len;
+        /* early reflections over a smooth diffuse tail */
+        var early = i < rate * 0.09 ? (Math.random() < 0.004 ? 0.9 : 0) : 0;
+        d[i] = ((Math.random() * 2 - 1) * Math.pow(1 - t, decay)) * 0.6 + early;
+      }
+    }
+    return buf;
+  }
   function ensure() {
     if (ctx) return true;
     var AC = window.AudioContext || window.webkitAudioContext;
@@ -33,7 +50,20 @@
     ctx = new AC();
     master = ctx.createGain();
     master.gain.value = 0.0;
-    master.connect(ctx.destination);
+    var hp = ctx.createBiquadFilter();
+    hp.type = 'highpass'; hp.frequency.value = 34;
+    var shelf = ctx.createBiquadFilter();
+    shelf.type = 'highshelf'; shelf.frequency.value = 7000; shelf.gain.value = -2.2;
+    var comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -20; comp.knee.value = 22;
+    comp.ratio.value = 3.0; comp.attack.value = 0.008; comp.release.value = 0.28;
+    master.connect(hp); hp.connect(shelf); shelf.connect(comp); comp.connect(ctx.destination);
+    /* the room rides the same master: dry to the compressor, wet through a
+       short impulse and back in, so nothing is ever heard bone-dry */
+    var conv = ctx.createConvolver();
+    conv.buffer = reverbImpulse(1.75, 2.6);
+    var wet = ctx.createGain(); wet.gain.value = 0.19;
+    master.connect(conv); conv.connect(wet); wet.connect(comp);
     return true;
   }
   function ramp(node, v, t) {
@@ -282,7 +312,7 @@
       if (ctx) {
         if (ctx.state === 'suspended') ctx.resume();
         boot();
-        ramp(master, 0.5, 0.8);
+        ramp(master, 0.56, 0.8);
         openBeds();
       }
     },

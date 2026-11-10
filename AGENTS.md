@@ -38,6 +38,7 @@ A pure-visual, interactive 3D seerah series. **The Hijrah, Badr, Uhud, Khandaq, 
 
 ## Visual quality (current)
 - The owner rejected the primitive “Minecraft” look. Direction: **hybrid carved maquette** — sculpted matte forms, one dawn key, haze and a restrained post grade.
+- **Build ar:** every field renders through `ENGINE.film` (linear HDR target → bloom → ACES → print: S-curve, split tone, vignette, grain). Materials are per-pixel `MeshStandardMaterial`; the static merge emits Standard and preserves kit vertex colour. `app/assets/parts.js` is the carved kit and must load before `engine.js` on every model page. `horse()`, `camel()` and `cast.makeFighter()` use it with primitives as the fallback; the crowd is still procedural.
 - The rigged-GLTF experiment was rejected (chibi, exposed faces); the approved figure language is the faceless procedural maquette. The hero-rig hook stays dormant in the engine.
 - Crowd and field stay procedural/instanced; the crowd must have a gait/thrust, not slide.
 - Portrait framing is part of the look: a scene may cap the shared portrait pull and supply per-shot portrait endpoints. Every phase must be re-shot at 390×844, not assumed from desktop.

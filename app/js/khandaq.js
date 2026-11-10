@@ -179,11 +179,11 @@
      The terrain is cut, then the cut is lined with a dark floor, two walls and
      two spoil berms, so the ditch reads at every angle. The lining stops short
      of the filled neck at the crossing; the causeway spans it. */
-  var trenchMat = new THREE.MeshLambertMaterial({ color: 0x4c3e2d });
-  var wallMat = new THREE.MeshLambertMaterial({ color: 0x5b4a36 });
-  var bermMat = new THREE.MeshLambertMaterial({ color: 0xa8916b });
-  var causewayMat = new THREE.MeshLambertMaterial({ color: 0x8d7654 });
-  var spoilMat = new THREE.MeshLambertMaterial({ color: 0xb19a72 });
+  var trenchMat = new THREE.MeshStandardMaterial({ color: 0x4c3e2d });
+  var wallMat = new THREE.MeshStandardMaterial({ color: 0x5b4a36 });
+  var bermMat = new THREE.MeshStandardMaterial({ color: 0xa8916b });
+  var causewayMat = new THREE.MeshStandardMaterial({ color: 0x8d7654 });
+  var spoilMat = new THREE.MeshStandardMaterial({ color: 0xb19a72 });
 
   var BERM_W = 2.8, BERM_OFF = TRENCH.halfW + 1.75;
   function bermSpan(xa, xb, sgn) {
@@ -266,7 +266,7 @@
      One instanced batch: the Phong rocks are not part of the Lambert merge. */
   var bankStones = new THREE.InstancedMesh(
     new THREE.IcosahedronGeometry(0.34, 0),
-    new THREE.MeshLambertMaterial({ color: 0x83755f, flatShading: true }), 44
+    new THREE.MeshStandardMaterial({ color: 0x83755f, flatShading: true }), 44
   );
   var bankD = new THREE.Object3D();
   for (var br = 0; br < 44; br++) {
@@ -289,7 +289,7 @@
   workersMark.userData.dynamicRoot = true;
   scene.add(workersMark);
   var WORKERS = [];
-  var pickWoodM = new THREE.MeshLambertMaterial({ color: 0x4c3f2c });
+  var pickWoodM = new THREE.MeshStandardMaterial({ color: 0x4c3f2c });
   for (var wk = 0; wk < 16; wk++) {
     var wx = -96 + wk * 9.8 + (wk % 2 ? 1.4 : 0);
     var wz = -6.0 - (wk % 3) * 0.25;
@@ -333,7 +333,7 @@
 
   /* ------------------------------ the marsh at the eastern crossing (011) */
   var waterM = props.mats.waterM;
-  var shoreM = new THREE.MeshLambertMaterial({ color: 0x8a7c62 });
+  var shoreM = new THREE.MeshStandardMaterial({ color: 0x8a7c62 });
   [[78, -12, 8.4, 1.45, 0.8, -0.58], [70, -8, 5.0, 1.1, 0.7, -0.52], [85, -18, 5.6, 1.25, 0.7, -0.58]
   ].forEach(function (w) {
     var shore = new THREE.Mesh(new THREE.CircleGeometry(w[2] * 1.4, 20), shoreM);
@@ -349,7 +349,7 @@
   });
   var REEDS = 110;
   var reedGeo = new THREE.ConeGeometry(0.022, 0.62, 4);
-  var reeds = new THREE.InstancedMesh(reedGeo, new THREE.MeshLambertMaterial({ color: 0x6f7a4a }), REEDS);
+  var reeds = new THREE.InstancedMesh(reedGeo, new THREE.MeshStandardMaterial({ color: 0x6f7a4a }), REEDS);
   var reedD = new THREE.Object3D(), reedN = 0;
   for (var rd = 0; rd < 500 && reedN < REEDS; rd++) {
     var rx = 62 + Math.random() * 34, rz = -30 + Math.random() * 28;
@@ -372,9 +372,9 @@
   fort.position.set(FORT.x, heightAt(FORT.x, FORT.z) - 0.08, FORT.z);
   fort.rotation.y = 0.10;
   scene.add(fort);
-  var fortStone = new THREE.MeshLambertMaterial({ color: 0x8b806c, emissive: 0x2a241b });
-  var fortStone2 = new THREE.MeshLambertMaterial({ color: 0xa1937a, emissive: 0x2a241b });
-  var gateWood = new THREE.MeshLambertMaterial({ color: 0x5d4830, emissive: 0x1c1610 });
+  var fortStone = new THREE.MeshStandardMaterial({ color: 0x8b806c, emissive: 0x2a241b });
+  var fortStone2 = new THREE.MeshStandardMaterial({ color: 0xa1937a, emissive: 0x2a241b });
+  var gateWood = new THREE.MeshStandardMaterial({ color: 0x5d4830, emissive: 0x1c1610 });
 
   var plinth = new THREE.Mesh(new THREE.BoxGeometry(19.6, 0.6, 15.6), fortStone);
   plinth.position.y = -0.28; plinth.receiveShadow = true; fort.add(plinth);
@@ -430,16 +430,16 @@
     bt.castShadow = true; bt.receiveShadow = true; fort.add(bt);
   });
   /* arrow slits on the north and south curtains */
-  var slitM = new THREE.MeshLambertMaterial({ color: 0x2a241c });
+  var slitM = new THREE.MeshStandardMaterial({ color: 0x2a241c });
   [[-7.2, 7.49], [-4.2, 7.49], [4.2, 7.49], [7.2, 7.49], [-7.2, -7.49], [7.2, -7.49]].forEach(function (sl) {
     var sm = new THREE.Mesh(new THREE.BoxGeometry(0.16, 1.05, 0.08), slitM);
     sm.position.set(sl[0], 3.0, sl[1]); fort.add(sm);
   });
   /* packed-earth apron outside the gate */
-  var apron = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.1, 5.2), new THREE.MeshLambertMaterial({ color: 0xb09a74 }));
+  var apron = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.1, 5.2), new THREE.MeshStandardMaterial({ color: 0xb09a74 }));
   apron.position.set(0, 0.05, 9.6); apron.receiveShadow = true; fort.add(apron);
   /* fallen stone at the wall foot */
-  var rubbleM = new THREE.MeshLambertMaterial({ color: 0x7f725d, flatShading: true });
+  var rubbleM = new THREE.MeshStandardMaterial({ color: 0x7f725d, flatShading: true });
   [[-11.4, 8.4, 0.7], [11.6, 8.8, 0.9], [-12.2, -2.0, 0.6], [12.1, -3.4, 0.8]].forEach(function (rb) {
     var rm = new THREE.Mesh(new THREE.IcosahedronGeometry(0.55, 0), rubbleM);
     rm.position.set(rb[0], 0.3, rb[1]);
@@ -466,13 +466,13 @@
   fort.add(gateL); fort.add(gateR);
   /* a sand yard inside the gate, so an open gate reads as a courtyard and
      not as a black hole in the wall */
-  var yard = new THREE.Mesh(new THREE.BoxGeometry(17.4, 0.12, 13.2), new THREE.MeshLambertMaterial({ color: 0xc0aa83, emissive: 0x2a2318 }));
+  var yard = new THREE.Mesh(new THREE.BoxGeometry(17.4, 0.12, 13.2), new THREE.MeshStandardMaterial({ color: 0xc0aa83, emissive: 0x2a2318 }));
   yard.position.y = 0.04; yard.receiveShadow = true; fort.add(yard);
   /* two banners on the gate towers, for scale against the walls */
   [[-9.1, 7.05], [9.1, 7.05]].forEach(function (tp) {
     var fp = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 3.4, 6), props.mats.poleM);
     fp.position.set(tp[0], 7.3, tp[1] + 0.9); fort.add(fp);
-    var fc = new THREE.Mesh(new THREE.PlaneGeometry(1.05, 0.72), new THREE.MeshLambertMaterial({ color: 0x5a4a3a, emissive: 0x1a140e, side: THREE.DoubleSide }));
+    var fc = new THREE.Mesh(new THREE.PlaneGeometry(1.05, 0.72), new THREE.MeshStandardMaterial({ color: 0x5a4a3a, emissive: 0x1a140e, side: THREE.DoubleSide }));
     fc.position.set(tp[0] + 0.54, 8.35, tp[1] + 0.9); fort.add(fc);
   });
 
@@ -482,7 +482,7 @@
   var quarter = new THREE.Group();
   quarter.position.set(30, heightAt(30, -48), -48);
   scene.add(quarter);
-  var qWallM = new THREE.MeshLambertMaterial({ color: 0x9a8768 });
+  var qWallM = new THREE.MeshStandardMaterial({ color: 0x9a8768 });
   [[0, -6.2, 18, 0.5], [0, 6.2, 18, 0.5], [-9, 0, 0.5, 12], [9, 0, 0.5, 12]].forEach(function (w) {
     var q = new THREE.Mesh(new THREE.BoxGeometry(w[2], 1.7, w[3]), qWallM);
     q.position.set(w[0], 0.85, w[1]);
@@ -536,7 +536,7 @@
     sp3.position.set(px2, py2 + 1.5, pz2);
     sp3.castShadow = true;
     stationMark.add(sp3);
-    var sflag = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 0.9), new THREE.MeshLambertMaterial({ color: 0x47533c, side: THREE.DoubleSide }));
+    var sflag = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 0.9), new THREE.MeshStandardMaterial({ color: 0x47533c, side: THREE.DoubleSide }));
     sflag.position.set(px2 + 0.3, py2 + 2.55, pz2);
     stationMark.add(sflag);
   }
@@ -576,7 +576,7 @@
   });
   var stormPots = [];
   [[-6, 94], [6, 98], [18, 96]].forEach(function (p) {
-    var pot = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 0.34, 8), new THREE.MeshLambertMaterial({ color: 0x7a6a4e }));
+    var pot = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 0.34, 8), new THREE.MeshStandardMaterial({ color: 0x7a6a4e }));
     pot.position.set(p[0], heightAt(p[0], p[1]) + 0.17, p[1]);
     pot.castShadow = true;
     pot.userData.keep = true;

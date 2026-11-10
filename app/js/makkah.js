@@ -178,7 +178,7 @@
   /* scrub on the slopes that close the valley */
   (function slopeScrub(n, seed) {
     var geo = new THREE.ConeGeometry(0.15, 0.55, 4, 1);
-    var mesh = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ color: 0x6f6749 }), n);
+    var mesh = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color: 0x6f6749 }), n);
     var d = new THREE.Object3D();
     for (var i = 0; i < n; i++) {
       var hx = Math.abs(Math.sin((i + seed) * 12.9898) * 43758.5453) % 1;
@@ -221,7 +221,7 @@
     geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
     geo.setIndex(idx);
-    var m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: color || 0xc4b494 }));
+    var m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: color || 0xc4b494 }));
     m.receiveShadow = true;
     scene.add(m);
     return m;
@@ -312,7 +312,7 @@
   /* ------------------------------ the Ḥaram floor */
   var paving = new THREE.Mesh(
     new THREE.BoxGeometry(HARAM.x1 - HARAM.x0 - 2, 0.16, HARAM.z1 - HARAM.z0 - 2),
-    new THREE.MeshLambertMaterial({ map: pavingTex, color: 0xf0e3c7 })
+    new THREE.MeshStandardMaterial({ map: pavingTex, color: 0xf0e3c7 })
   );
   paving.position.set(0, 0.02, 0);
   paving.receiveShadow = true;
@@ -320,7 +320,7 @@
   /* the darker stone band inside the lip keeps the square from floating */
   (function haramBand() {
     var g = new THREE.Group();
-    var m = new THREE.MeshLambertMaterial({ color: 0xa8997f });
+    var m = new THREE.MeshStandardMaterial({ color: 0xa8997f });
     var W = HARAM.x1 - HARAM.x0 - 5, D = HARAM.z1 - HARAM.z0 - 5;
     [[0, HARAM.z0 + 2.6, W, 1.9], [0, HARAM.z1 - 2.6, W, 1.9],
       [HARAM.x0 + 2.6, 0, 1.9, D], [HARAM.x1 - 2.6, 0, 1.9, D]].forEach(function (e) {
@@ -332,7 +332,7 @@
   })();
   /* the low stone lip of the open square */
   (function haramLip() {
-    var m = new THREE.MeshLambertMaterial({ color: 0x9e927c });
+    var m = new THREE.MeshStandardMaterial({ color: 0x9e927c });
     var W = HARAM.x1 - HARAM.x0, D = HARAM.z1 - HARAM.z0;
     [[0, HARAM.z0, W, 0.7], [0, HARAM.z1, W, 0.7], [HARAM.x0, 0, D, 0.7], [HARAM.x1, 0, D, 0.7]].forEach(function (e) {
       var seg = new THREE.Mesh(new THREE.BoxGeometry(e[2], 0.34, e[3]), m);
@@ -357,14 +357,14 @@
   var kiswaM = new THREE.MeshStandardMaterial({ map: kiswaTex, color: 0x2a2620, roughness: 0.62, metalness: 0.02, emissive: 0x070605 });
   var goldM = new THREE.MeshStandardMaterial({ color: 0xd0a94f, roughness: 0.42, metalness: 0.16, emissive: 0x241804 });
   var goldTexM = new THREE.MeshStandardMaterial({ map: hizamTex, color: 0xffffff, roughness: 0.46, metalness: 0.14, emissive: 0x140e03 });
-  var marble = new THREE.MeshLambertMaterial({ color: 0xb0a58f });
+  var marble = new THREE.MeshStandardMaterial({ color: 0xb0a58f });
 
   var body = new THREE.Mesh(new THREE.BoxGeometry(KW, KH, KD), kiswaM);
   body.position.y = KB + KH / 2;
   body.castShadow = true; body.receiveShadow = true;
   kaaba.add(body);
   /* the shadharwān: two shallow marble steps, so the House stands and does not sit */
-  var shad1 = new THREE.Mesh(new THREE.BoxGeometry(KW + 1.7, 0.16, KD + 1.7), new THREE.MeshLambertMaterial({ color: 0xb8ad96 }));
+  var shad1 = new THREE.Mesh(new THREE.BoxGeometry(KW + 1.7, 0.16, KD + 1.7), new THREE.MeshStandardMaterial({ color: 0xb8ad96 }));
   shad1.position.y = 0.08; shad1.castShadow = true; shad1.receiveShadow = true; kaaba.add(shad1);
   var shad2 = new THREE.Mesh(new THREE.BoxGeometry(KW + 0.95, 0.16, KD + 0.95), marble);
   shad2.position.y = 0.24; shad2.castShadow = true; shad2.receiveShadow = true; kaaba.add(shad2);
@@ -381,7 +381,7 @@
   var mizab = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.16, 0.3), goldM);
   mizab.position.set(-KW / 2 - 0.62, KB + KH + 0.03, -1.7);
   mizab.rotation.z = -0.13; mizab.castShadow = true; kaaba.add(mizab);
-  var mizabLip = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.22, 0.34), new THREE.MeshLambertMaterial({ color: 0xa07f3a }));
+  var mizabLip = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.22, 0.34), new THREE.MeshStandardMaterial({ color: 0xa07f3a }));
   mizabLip.position.set(-KW / 2 - 1.36, KB + KH - 0.10, -1.7); kaaba.add(mizabLip);
   /* the door, raised, on the north-east face (+z) */
   var door = new THREE.Group();
@@ -389,7 +389,7 @@
   var doorPanel = new THREE.Mesh(new THREE.BoxGeometry(2.2, 4.3, 0.16), doorGold);
   doorPanel.position.set(0, 0, 0.02); door.add(doorPanel);
   /* the dark chasing: a border and two bands cut into the gold face */
-  var chase = new THREE.MeshLambertMaterial({ color: 0x241a0c });
+  var chase = new THREE.MeshStandardMaterial({ color: 0x241a0c });
   [[0, 2.0, 1.92, 0.07], [0, -2.0, 1.92, 0.07], [-0.93, 0, 0.07, 3.94], [0.93, 0, 0.07, 3.94]].forEach(function (f) {
     var bar = new THREE.Mesh(new THREE.BoxGeometry(f[2], f[3], 0.05), chase);
     bar.position.set(f[0], f[1], 0.11); door.add(bar);
@@ -401,7 +401,7 @@
   /* the leaf's centre joint and the shadow under the lintel */
   var joint = new THREE.Mesh(new THREE.BoxGeometry(0.07, 3.94, 0.05), chase);
   joint.position.set(0, 0, 0.12); door.add(joint);
-  var lintelShade = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.16, 0.05), new THREE.MeshLambertMaterial({ color: 0x0f0b06 }));
+  var lintelShade = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.16, 0.05), new THREE.MeshStandardMaterial({ color: 0x0f0b06 }));
   lintelShade.position.set(0, 2.02, 0.12); door.add(lintelShade);
   /* a gold boss in the middle of the leaf */
   var boss = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.06, 10), goldM);
@@ -414,13 +414,13 @@
   door.position.set(3.0, KB + 2.45, KD / 2 + 0.06);
   kaaba.add(door);
   /* the sitara beside the door */
-  var sitara = new THREE.Mesh(new THREE.BoxGeometry(2.5, 5.2, 0.09), new THREE.MeshLambertMaterial({ map: sitaraTex, color: 0xd8b877 }));
+  var sitara = new THREE.Mesh(new THREE.BoxGeometry(2.5, 5.2, 0.09), new THREE.MeshStandardMaterial({ map: sitaraTex, color: 0xd8b877 }));
   sitara.position.set(-0.35, KB + 3.55, KD / 2 + 0.04);
   sitara.rotation.x = 0.012;
   kaaba.add(sitara);
   /* two fold shadows, so the hanging reads as cloth */
   [-0.62, 0.55].forEach(function (xx) {
-    var f = new THREE.Mesh(new THREE.BoxGeometry(0.14, 5.2, 0.02), new THREE.MeshLambertMaterial({ color: 0x0d0b08 }));
+    var f = new THREE.Mesh(new THREE.BoxGeometry(0.14, 5.2, 0.02), new THREE.MeshStandardMaterial({ color: 0x0d0b08 }));
     f.position.set(-0.35 + xx, KB + 3.55, KD / 2 + 0.10); f.rotation.x = 0.012; kaaba.add(f);
   });
   var fringe = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.07, 0.12), goldM);
@@ -435,15 +435,15 @@
   /* the stone is set in a gold plate so it reads against the black cloth */
   var plate = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.96, 0.10), goldM);
   plate.position.set(-0.06, 1.55, 0.17); stoneFrame.add(plate);
-  var sStone = new THREE.Mesh(new THREE.BoxGeometry(0.40, 0.62, 0.08), new THREE.MeshLambertMaterial({ color: 0x0d0b08 }));
+  var sStone = new THREE.Mesh(new THREE.BoxGeometry(0.40, 0.62, 0.08), new THREE.MeshStandardMaterial({ color: 0x0d0b08 }));
   sStone.position.set(-0.06, 1.55, 0.23); stoneFrame.add(sStone);
-  var sShine = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.20, 0.05), new THREE.MeshLambertMaterial({ color: 0x2e2921 }));
+  var sShine = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.20, 0.05), new THREE.MeshStandardMaterial({ color: 0x2e2921 }));
   sShine.position.set(-0.12, 1.66, 0.27); sShine.rotation.z = 0.4; stoneFrame.add(sShine);
   stoneFrame.position.set(KW / 2 - 0.02, KB, KD / 2 - 0.02);
   kaaba.add(stoneFrame);
   /* roof furniture: the low parapet and the covering's edge */
   /* the roof is pale stone, open to the sky, with a low parapet */
-  var roofStone = new THREE.MeshLambertMaterial({ color: 0x877c68 });
+  var roofStone = new THREE.MeshStandardMaterial({ color: 0x877c68 });
   var roof = new THREE.Mesh(new THREE.BoxGeometry(KW - 0.16, 0.12, KD - 0.16), roofStone);
   roof.position.y = KB + KH + 0.02; roof.receiveShadow = true; kaaba.add(roof);
   [[0, (KD - 0.3) / 2, KW - 0.3, 0.18], [0, -(KD - 0.3) / 2, KW - 0.3, 0.18]].forEach(function (r) {
@@ -461,13 +461,13 @@
      decorative inlay */
   (function mataf() {
     var ring = new THREE.Mesh(new THREE.RingGeometry(15.4, 17.4, 72, 1),
-      new THREE.MeshLambertMaterial({ color: 0xd3c5a8, transparent: true, opacity: 0.55, depthWrite: false }));
+      new THREE.MeshStandardMaterial({ color: 0xd3c5a8, transparent: true, opacity: 0.55, depthWrite: false }));
     ring.rotation.x = -Math.PI / 2;
     ring.position.set(0, 0.108, 0);
     ring.receiveShadow = true;
     scene.add(ring);
     var ring2 = new THREE.Mesh(new THREE.RingGeometry(21.4, 22.2, 72, 1),
-      new THREE.MeshLambertMaterial({ color: 0xbcae92, transparent: true, opacity: 0.5, depthWrite: false }));
+      new THREE.MeshStandardMaterial({ color: 0xbcae92, transparent: true, opacity: 0.5, depthWrite: false }));
     ring2.rotation.x = -Math.PI / 2;
     ring2.position.set(0, 0.108, 0);
     ring2.receiveShadow = true;
@@ -478,12 +478,12 @@
   (function hijr() {
     var g = new THREE.Group();
     g.userData.dynamicRoot = true;
-    var mat = new THREE.MeshLambertMaterial({ color: 0xcdc3ab });
-    var capM = new THREE.MeshLambertMaterial({ color: 0xb8ad95 });
+    var mat = new THREE.MeshStandardMaterial({ color: 0xcdc3ab });
+    var capM = new THREE.MeshStandardMaterial({ color: 0xb8ad95 });
     var R = 7.4, cx = -3.2, cz = 0;
     /* the floor of the Ḥijr: pale stone inside the arc */
     var floor = new THREE.Mesh(new THREE.RingGeometry(5.1, 7.15, 26, 1, Math.PI * 0.62, Math.PI * 0.76),
-      new THREE.MeshLambertMaterial({ color: 0xd8cdb4 }));
+      new THREE.MeshStandardMaterial({ color: 0xd8cdb4 }));
     floor.rotation.x = -Math.PI / 2;
     floor.position.set(cx, 0.105, cz);
     floor.receiveShadow = true;
@@ -508,11 +508,11 @@
   /* the Maqām: a low stone platform with a brass rail — the stone, no dome */
   (function maqam() {
     var g = new THREE.Group();
-    var base = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.3, 3.0), new THREE.MeshLambertMaterial({ color: 0xb1a58d }));
+    var base = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.3, 3.0), new THREE.MeshStandardMaterial({ color: 0xb1a58d }));
     base.position.set(14, 0.18, 11); base.receiveShadow = true; g.add(base);
-    var rock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.55, 0), new THREE.MeshLambertMaterial({ color: 0x8e8470, flatShading: true }));
+    var rock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.55, 0), new THREE.MeshStandardMaterial({ color: 0x8e8470, flatShading: true }));
     rock.position.set(14, 0.72, 11); rock.scale.set(1.1, 0.7, 0.9); g.add(rock);
-    var railM = new THREE.MeshLambertMaterial({ color: 0xc09a4a });
+    var railM = new THREE.MeshStandardMaterial({ color: 0xc09a4a });
     [[-1.5, -1.2], [1.5, -1.2], [-1.5, 1.2], [1.5, 1.2]].forEach(function (p) {
       var post = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.0, 5), railM);
       post.position.set(14 + p[0], 0.8, 11 + p[1]); g.add(post);
@@ -544,7 +544,7 @@
     { geo: new THREE.BoxGeometry(0.22, 0.22, 0.14), p: [0, 2.46, 0.28], c: new THREE.Color(0x9a8352) }
   ]);
   var IDOL_N = 24;
-  var idols = new THREE.InstancedMesh(idolGeo, new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }), IDOL_N);
+  var idols = new THREE.InstancedMesh(idolGeo, new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true }), IDOL_N);
   idols.castShadow = true; idols.receiveShadow = true;
   var idolHome = [], idolYm = [], idolYaw = [];
   for (var ii = 0; ii < IDOL_N; ii++) {
@@ -578,7 +578,7 @@
   keyGroup.visible = false;
   keyGroup.userData.dynamicRoot = true;
   (function buildKey() {
-    var stone = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.7, 1.1), new THREE.MeshLambertMaterial({ color: 0xa99d86 }));
+    var stone = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.7, 1.1), new THREE.MeshStandardMaterial({ color: 0xa99d86 }));
     stone.position.y = 0.35; stone.castShadow = true; stone.receiveShadow = true; keyGroup.add(stone);
     var key = new THREE.Group();
     var ring = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.055, 6, 14), goldM);
@@ -608,7 +608,7 @@
     var fin = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 6), cast.mats.brassM);
     fin.position.y = poleH + 0.04; callMarker.add(fin);
     var geo = new THREE.PlaneGeometry(1.3, 0.7, 8, 4);
-    var cloth = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: 0xf7f2e4, side: THREE.DoubleSide, emissive: 0x35322a }));
+    var cloth = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xf7f2e4, side: THREE.DoubleSide, emissive: 0x35322a }));
     cloth.position.set(0.68, poleH - 0.5, 0); cloth.castShadow = true; cloth.userData.keep = true;
     callMarker.add(cloth);
     WAVERS.push({ mesh: cloth, base: geo.attributes.position.array.slice(0), w: 1.3, phase: 1.7 });
@@ -709,7 +709,7 @@
     }
     var g = new THREE.Group();
     g.userData.dynamicRoot = true;
-    var stepM = new THREE.MeshLambertMaterial({ color: 0xa89b82 });
+    var stepM = new THREE.MeshStandardMaterial({ color: 0xa89b82 });
     for (var s = 0; s < 5; s++) {
       var step = new THREE.Mesh(new THREE.BoxGeometry(4.6 - s * 0.34, 0.3, 1.5), stepM);
       step.position.set(cx - 0.8, 0.15 + s * 0.27, cz + sx * 0.60 - s * 0.52);
@@ -717,7 +717,7 @@
       g.add(step);
     }
     /* summit outcrops: broken teeth along the crest, not a crown of pebbles */
-    var sumM = new THREE.MeshLambertMaterial({ color: 0x877962, flatShading: true });
+    var sumM = new THREE.MeshStandardMaterial({ color: 0x877962, flatShading: true });
     [[2.2, 0.6, 2.0, -1.5], [-1.8, 1.6, 1.6, -2.0], [1.0, -2.0, 1.8, -1.2], [-0.8, -2.6, 1.2, -2.8]].forEach(function (q, qi) {
       var b = new THREE.Mesh(new THREE.DodecahedronGeometry(q[2], 0), sumM);
       b.position.set(peak.x + q[0], peak.y + q[3], peak.z + q[1]);
@@ -727,7 +727,7 @@
       g.add(b);
     });
     /* the cairn at the stair head: three worn stones, no structure */
-    var cairnM = new THREE.MeshLambertMaterial({ color: 0x8a7f6a, flatShading: true });
+    var cairnM = new THREE.MeshStandardMaterial({ color: 0x8a7f6a, flatShading: true });
     for (var c = 0; c < 3; c++) {
       var st = new THREE.Mesh(new THREE.DodecahedronGeometry(0.42 - c * 0.09, 0), cairnM);
       st.position.set(cx - 0.8, 1.62 + c * 0.24, cz + sx * 0.40);
@@ -766,7 +766,7 @@
     geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
     geo.setIndex(idx);
-    var m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: 0xd8c9ac }));
+    var m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xd8c9ac }));
     m.receiveShadow = true;
     scene.add(m);
   })();
@@ -774,7 +774,7 @@
   /* ------------------------------ standards.
      A standard is a pole, a cloth and a weapon-mass base: a named act may ride
      on it, never on a person. The white station banner carries no weapon heap. */
-  var clothM = new THREE.MeshLambertMaterial({ color: 0xf3ecda, side: THREE.DoubleSide, emissive: 0x2e2a20 });
+  var clothM = new THREE.MeshStandardMaterial({ color: 0xf3ecda, side: THREE.DoubleSide, emissive: 0x2e2a20 });
   function standard(x, z, tint, opts) {
     opts = opts || {};
     var g = new THREE.Group();
@@ -792,7 +792,7 @@
     bar.rotation.z = Math.PI / 2;
     bar.position.set(0.2 + cw * 0.41, poleH - 0.12, 0); g.add(bar);
     var geo = new THREE.PlaneGeometry(cw, chh, 12, 7);
-    var cloth = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({
+    var cloth = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
       color: tint, side: THREE.DoubleSide, emissive: opts.emissive === undefined ? 0x2b271f : opts.emissive
     }));
     cloth.position.set(0.19 + cw / 2, poleH - 0.22 - chh / 2, 0);
@@ -801,7 +801,7 @@
     g.add(cloth);
     WAVERS.push({ mesh: cloth, base: geo.attributes.position.array.slice(0), w: cw, phase: Math.random() * 6.28 });
     if (opts.fringe) {
-      var fringeM = new THREE.MeshLambertMaterial({ color: 0xc9a24a });
+      var fringeM = new THREE.MeshStandardMaterial({ color: 0xc9a24a });
       for (var f = 0; f < 7; f++) {
         var fr = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.2, 0.02), fringeM);
         fr.position.set(0.24 + f * cw / 7, poleH - 0.22 - chh + 0.04, 0); g.add(fr);
@@ -821,7 +821,7 @@
       shield.castShadow = true; g.add(shield);
     } else {
       /* a clean stone foot for the station banner */
-      var foot = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.8, 0.22, 10), new THREE.MeshLambertMaterial({ color: 0x9d927d }));
+      var foot = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.8, 0.22, 10), new THREE.MeshStandardMaterial({ color: 0x9d927d }));
       foot.position.y = 0.11; foot.receiveShadow = true; g.add(foot);
     }
     g.position.set(x, heightAt(x, z), z);
@@ -845,11 +845,11 @@
   var camGroup = props.camel(HAJUN.x + 10, HAJUN.z - 5, 1.4);
   camGroup.position.y = heightAt(HAJUN.x + 10, HAJUN.z - 5);
   camGroup.userData.dynamicRoot = true;
-  var saddle = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.14, 0.9), new THREE.MeshLambertMaterial({ color: 0xe8dfcb }));
+  var saddle = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.14, 0.9), new THREE.MeshStandardMaterial({ color: 0xe8dfcb }));
   saddle.position.set(-0.05, 2.64, 0); camGroup.add(saddle);
-  var blanket = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.07, 1.1), new THREE.MeshLambertMaterial({ color: 0xa3422e }));
+  var blanket = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.07, 1.1), new THREE.MeshStandardMaterial({ color: 0xa3422e }));
   blanket.position.set(-0.05, 2.5, 0); camGroup.add(blanket);
-  var lead = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 2.8, 4), new THREE.MeshLambertMaterial({ color: 0x6a5a40 }));
+  var lead = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 2.8, 4), new THREE.MeshStandardMaterial({ color: 0x6a5a40 }));
   lead.position.set(1.82, 1.27, 0.1); lead.rotation.z = 0.43; camGroup.add(lead);
   var stationTent = props.ridgeTent(HAJUN.x - 13, HAJUN.z + 4, true, 5.8, 6.8, 1.8);
   stationTent.position.y = heightAt(HAJUN.x - 13, HAJUN.z + 4);
@@ -858,7 +858,7 @@
   (function stationRing() {
     var g = new THREE.Group();
     g.userData.dynamicRoot = true;
-    var m = new THREE.MeshLambertMaterial({ color: 0x938872 });
+    var m = new THREE.MeshStandardMaterial({ color: 0x938872 });
     for (var i = 0; i < 9; i++) {
       var a = i / 9 * Math.PI * 2;
       var s = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.42, 0.5), m);
@@ -877,7 +877,7 @@
   (function martyrs() {
     var g = new THREE.Group();
     g.userData.dynamicRoot = true;
-    var stoneM = new THREE.MeshLambertMaterial({ color: 0x8b8069 });
+    var stoneM = new THREE.MeshStandardMaterial({ color: 0x8b8069 });
     [[4, -76], [19, -79]].forEach(function (p, i) {
       var st = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.68, 0.3), stoneM);
       st.position.set(p[0], 0.34, p[1]);
@@ -886,7 +886,7 @@
       var sp = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.025, 2.2, 4), cast.mats.poleM);
       sp.position.set(p[0] + 0.5, 1.1, p[1]);
       sp.rotation.z = 0.16; g.add(sp);
-      var fl = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.28), new THREE.MeshLambertMaterial({ color: 0xf0ead9, side: THREE.DoubleSide }));
+      var fl = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.28), new THREE.MeshStandardMaterial({ color: 0xf0ead9, side: THREE.DoubleSide }));
       fl.position.set(p[0] + 0.72, 2.0, p[1]); fl.rotation.y = 0.3; g.add(fl);
     });
     merge.mergeMeshList(merge.collectMergeable(g), g, true);
@@ -1078,7 +1078,7 @@
   })();
 
   var houseMeshes = HOUSE_GEOS.map(function (g) {
-    var m = new THREE.InstancedMesh(g, new THREE.MeshLambertMaterial({ vertexColors: true }), Math.max(1, HOUSES.length));
+    var m = new THREE.InstancedMesh(g, new THREE.MeshStandardMaterial({ vertexColors: true }), Math.max(1, HOUSES.length));
     m.castShadow = true; m.receiveShadow = true;
     scene.add(m);
     return m;
@@ -1147,7 +1147,7 @@
     box(w + 4.2, 1.3, 0.4, 0, 0.65, d / 2 + 2.4, C_TRIM);
     box(0.3, 1.9, 0.44, -1.4, 0.95, d / 2 + 2.4, C_TRIM);
     box(0.3, 1.9, 0.44, 1.4, 0.95, d / 2 + 2.4, C_TRIM);
-    var mesh = new THREE.Mesh(merge.mergeParts(p), new THREE.MeshLambertMaterial({ vertexColors: true }));
+    var mesh = new THREE.Mesh(merge.mergeParts(p), new THREE.MeshStandardMaterial({ vertexColors: true }));
     mesh.position.set(x, heightAt(x, z), z);
     mesh.castShadow = true; mesh.receiveShadow = true;
     scene.add(mesh);
@@ -1161,16 +1161,16 @@
   (function awnings() {
     var g = new THREE.Group();
     var cloths = [0x9c5a3c, 0xd7c4a0, 0x6d7250, 0xb08350, 0x8a4a36, 0xc2a678];
-    var crateM = new THREE.MeshLambertMaterial({ color: 0x6b5438 });
-    var sackM = new THREE.MeshLambertMaterial({ color: 0xb9a179 });
+    var crateM = new THREE.MeshStandardMaterial({ color: 0x6b5438 });
+    var sackM = new THREE.MeshStandardMaterial({ color: 0xb9a179 });
     [[20, -52], [-6, -53], [30, -44], [34, -56], [12, -47], [40, -49], [2, -58]].forEach(function (p, i) {
-      var poleM = new THREE.MeshLambertMaterial({ color: 0x5c4f3a });
+      var poleM = new THREE.MeshStandardMaterial({ color: 0x5c4f3a });
       [[-1.4, -1.4], [1.4, -1.4], [-1.4, 1.4], [1.4, 1.4]].forEach(function (q) {
         var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.045, 2.3, 5), poleM);
         pole.position.set(p[0] + q[0], heightAt(p[0] + q[0], p[1] + q[1]) + 1.15, p[1] + q[1]);
         pole.castShadow = true; g.add(pole);
       });
-      var canopy = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.09, 3.5), new THREE.MeshLambertMaterial({ color: cloths[i % cloths.length] }));
+      var canopy = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.09, 3.5), new THREE.MeshStandardMaterial({ color: cloths[i % cloths.length] }));
       canopy.position.set(p[0], heightAt(p[0], p[1]) + 2.3, p[1]);
       canopy.rotation.z = 0.05; canopy.castShadow = true; canopy.receiveShadow = true;
       g.add(canopy);
@@ -1209,14 +1209,14 @@
   (function breachMarks() {
     var g = new THREE.Group();
     g.userData.dynamicRoot = true;
-    var woodM = new THREE.MeshLambertMaterial({ color: 0x5c4f3a });
+    var woodM = new THREE.MeshStandardMaterial({ color: 0x5c4f3a });
     [[-114, -151], [-110, -146], [-101, -151], [-108, -157], [-118, -142]].forEach(function (p, i) {
       var sp = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.028, 2.0, 4), woodM);
       sp.position.set(p[0], heightAt(p[0], p[1]) + 0.72, p[1]);
       sp.rotation.z = 0.22 + i * 0.05; sp.rotation.x = 0.1 * (i % 2 ? 1 : -1);
       sp.castShadow = true; g.add(sp);
     });
-    var torn = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 0.9), new THREE.MeshLambertMaterial({ color: 0xd9ceb6, side: THREE.DoubleSide }));
+    var torn = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 0.9), new THREE.MeshStandardMaterial({ color: 0xd9ceb6, side: THREE.DoubleSide }));
     torn.position.set(-111, heightAt(-111, -150) + 1.1, -150);
     torn.rotation.set(0.3, 0.8, 0.2); g.add(torn);
     merge.mergeMeshList(merge.collectMergeable(g), g, true);
@@ -1258,7 +1258,7 @@
     var mast = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 3.4, 5), cast.mats.poleM);
     mast.position.set(CAMP.x + 6.6, heightAt(CAMP.x + 6.6, CAMP.z - 31) + 1.7, CAMP.z - 31);
     mast.castShadow = true; scene.add(mast);
-    var marker = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.5), new THREE.MeshLambertMaterial({ color: 0xe8dfca, side: THREE.DoubleSide }));
+    var marker = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.5), new THREE.MeshStandardMaterial({ color: 0xe8dfca, side: THREE.DoubleSide }));
     marker.position.set(CAMP.x + 7.1, heightAt(CAMP.x + 6.6, CAMP.z - 31) + 3.05, CAMP.z - 31);
     marker.rotation.y = 0.5; scene.add(marker);
   })();
@@ -1461,7 +1461,7 @@
     [[132, 36, 0.5], [140, 39, 2.0], [145, 42, 4.0]].forEach(function (p, i) {
       var c = props.camel(p[0], p[1], p[2], roadTrain);
       c.position.y = heightAt(p[0], p[1]);
-      var load = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.55, 0.9), new THREE.MeshLambertMaterial({ color: i % 2 ? 0x8d7a5c : 0xb59d78 }));
+      var load = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.55, 0.9), new THREE.MeshStandardMaterial({ color: i % 2 ? 0x8d7a5c : 0xb59d78 }));
       load.position.set(0, 1.95, 0); load.castShadow = true; c.add(load);
     });
     var h = props.horse(124, 33, 0.9, false, roadTrain);

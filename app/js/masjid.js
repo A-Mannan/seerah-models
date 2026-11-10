@@ -258,7 +258,7 @@
          raw hex would be read as linear and every brown would wash to cream */
       var c = new THREE.Color(hex);
       c.convertSRGBToLinear();
-      MATS[hex] = new THREE.MeshLambertMaterial({ color: c });
+      MATS[hex] = new THREE.MeshStandardMaterial({ color: c });
     }
     return MATS[hex];
   }
@@ -701,8 +701,8 @@
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   function tuneShadow() {
     if (!sky.sun.shadow) return;
-    sky.sun.shadow.bias = -0.0004;
-    sky.sun.shadow.normalBias = 0.9;
+    sky.sun.shadow.bias = -0.0009;
+    sky.sun.shadow.normalBias = 0.045;
   }
   tuneShadow();
 
@@ -1554,10 +1554,10 @@
     var N = MOBILE ? 90 : 220;
     CROWD.bodies = new THREE.InstancedMesh(
       new THREE.CylinderGeometry(0.17, 0.27, 1.42, 6),
-      new THREE.MeshLambertMaterial({ color: 0xffffff }), N);
+      new THREE.MeshStandardMaterial({ color: 0xffffff }), N);
     CROWD.heads = new THREE.InstancedMesh(
       new THREE.SphereGeometry(0.13, 6, 5),
-      new THREE.MeshLambertMaterial({ color: 0xb9ad97 }), N);
+      new THREE.MeshStandardMaterial({ color: 0xb9ad97 }), N);
     CROWD.bodies.castShadow = true;
     CROWD.n = N;
     var whites = new THREE.Color(0xece7da), darks = new THREE.Color(0x3a424c), abaya = new THREE.Color(0x23262c);
