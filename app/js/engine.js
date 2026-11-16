@@ -614,32 +614,7 @@
     mesh.castShadow = true;
     return mesh;
   }
-  /* kitParts: turn an authored kit (app/assets/parts.js) into mergeParts inputs.
-     The kit supplies shape, pivot and occlusion; the builder supplies the colour, so the
-     palette stays in the scene code where it already lives. Returns null when the kit is
-     absent, which is what lets every builder fall back to its primitives. */
-  function kitParts(key, colors) {
-    var kit = (typeof window !== 'undefined' && window.PARTS && window.PARTS[key]) || null;
-    if (!kit || !kit.length) return null;
-    colors = colors || {};
-    var out = [];
-    for (var i = 0; i < kit.length; i++) {
-      var p = kit[i];
-      var g = new THREE.BufferGeometry();
-      g.setAttribute('position', new THREE.BufferAttribute(p.position, 3));
-      g.setAttribute('normal', new THREE.BufferAttribute(p.normal, 3));
-      g.setIndex(new THREE.BufferAttribute(p.index, 1));
-      out.push({
-        geo: g,
-        p: p.origin,
-        r: null,
-        c: new THREE.Color(colors[p.role] === undefined ? 0xffffff : colors[p.role]),
-        ao: p.ao
-      });
-    }
-    return out;
-  }
-  ENGINE.merge = { isMergeable: isMergeable, collectMergeable: collectMergeable, mergeMeshList: mergeMeshList, mergeParts: mergeParts, kitParts: kitParts, bakeToMesh: bakeToMesh };
+  ENGINE.merge = { isMergeable: isMergeable, collectMergeable: collectMergeable, mergeMeshList: mergeMeshList, mergeParts: mergeParts, bakeToMesh: bakeToMesh };
 
   /* ------------------------------ the shared cast.
      A band is a stand of spears under one banner; a champion's standard is the
