@@ -1,49 +1,5 @@
 # Progress
 
-## Build ar — the grade pass: one light, one film, one cast (local, not pushed)
-The owner's verdict was blunt: flat, cheap, Minecraft-adjacent, thin sound. This pass changes the
-shared engine instead of repainting nine scenes: every field renders through one film pipeline, every
-surface is per-pixel PBR, and the authored horse, camel and champion replace the primitives.
-
-### Shipped
-- **The film pass (`ENGINE.film`).** Scene → HDR target → restrained bloom → ACES → the print
-  (S-curve, chroma, warm highs and cool shadows, vignette, grain, a breath of lateral colour). It
-  wraps `renderer.render`, so all nine fields and the frame test render through it without a scene
-  change.
-- **Light and air.** PCFSoft shadows with tuned bias; painted sky domes (cirrus, sun bloom, horizon
-  dust) instead of the vertex gradient; thinner fog; normal-mapped sand with wind ripple; a whisper of
-  per-vertex tonal drift through the static merge and bake so surfaces stop reading as plastic.
-- **Per-pixel materials.** Every Lambert in the shared engine and the eight scene modules is now
-  `MeshStandardMaterial`; the static merge emits Standard and preserves authored per-vertex colour.
-- **The carved cast rolls out (carved-cast 7.1–7.3).** `horse()`, `camel()` and `cast.makeFighter()`
-  consume `app/assets/parts.js` with the primitives as fallback; cavalry bodies and legs come from
-  the same kit; the bundle loads before the engine on all nine pages. Handles, stances, the severed-arm
-  vignette and every scene's choreography are unchanged.
-- **Sound.** The master chain is now a 34 Hz high-pass, a −2.2 dB shelf, a 3:1 compressor and a 1.75 s
-  convolution room fed from the same master; the master sits at 0.56.
-- **Field fixes.** Uhud's morning re-keyed (hemi 0.62 → 0.30, key 0.92 → 1.5, ground darkened), and
-  Masjid an-Nabawī's shadow `normalBias` 0.9 → 0.045 — the dashed light leaks on its walls. Build `ar`,
-  every `?v=20261110ar`, routes regenerated.
-
-### Verified
-- All nine routes at 1440×900 and 390×844 boot with zero console errors. Desk frame cost (draw calls /
-  triangles): Badr 210 / 950,674; Hijrah 32 / 560,573; Uhud 128 / 2,367,714; Khandaq 161 / 6,196,906;
-  Khaybar 119 / 1,091,156; Muʿtah 102 / 4,319,443; Makkah 172 / 1,708,034; Ḥunayn 75 / 7,643,071;
-  Masjid an-Nabawī 29 / 296,730.
-- `node --check` clean on every script under `app/js/`; lint **0 FAIL / 16 standing WARN**; inspect
-  **0 FAIL / 0 WARN** on `app/uhud.html`, **0 FAIL / 1 WARN** on `app/masjid.html`.
-
-### Known limits
-- The carved kit is the object language, not a photoreal finish: the crowd body, the Hijrah's own
-  hero camels and most palms are still procedural, and they are the next pass.
-- The film grade is a display-space finish over palettes authored for raw output; it is not a
-  colour-managed linear workflow.
-- Field triangles rose 0.3–0.6 % on the crowded fields from the kit's squad geometry. Draw calls stayed
-  inside the recorded ranges on every field but **Uhud (128 vs the 103–112 baseline)** — the kit's
-  separate arm meshes and per-rider bodies cost about 16 calls there; the crowd is the next merge.
-  The film pass adds four fullscreen passes and was **not** GPU-benchmarked — only draw calls and
-  triangles were measured.
-
 ## Build aq — masjid-presence, the grade pass: soft light, a sheen on the stone, the city on the skyline (local, not pushed)
 The owner's second review: the signatures were in but the frame read flat — hard shadow edges,
 matte surfaces, an empty sky, and no context. This pass finishes the frame.

@@ -130,7 +130,7 @@
   /* scrub along the slopes the enemy holds (HUN-004) */
   (function slopeScrub(n, seed) {
     var geo = new THREE.ConeGeometry(0.16, 0.6, 4, 1);
-    var mesh = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color: 0x6d6446 }), n);
+    var mesh = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ color: 0x6d6446 }), n);
     var d = new THREE.Object3D();
     for (var i = 0; i < n; i++) {
       var hx = Math.abs(Math.sin((i + seed) * 12.9898) * 43758.5453) % 1;
@@ -176,7 +176,7 @@
     geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
     geo.setIndex(idx);
-    var m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: color || 0xb9a985 }));
+    var m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: color || 0xb9a985 }));
     m.receiveShadow = true;
     scene.add(m);
     return m;
@@ -194,17 +194,17 @@
   function house(x, z, w, d, h, seed) {
     var g = new THREE.Group();
     g.position.set(x, heightAt(x, z), z);
-    var bodyM = new THREE.MeshStandardMaterial({ color: seed % 2 ? 0xb7a88c : 0xac9d82 });
+    var bodyM = new THREE.MeshLambertMaterial({ color: seed % 2 ? 0xb7a88c : 0xac9d82 });
     var body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), bodyM);
     body.position.y = h / 2; body.castShadow = true; body.receiveShadow = true; g.add(body);
-    var roof = new THREE.Mesh(new THREE.BoxGeometry(w + 0.7, 0.24, d + 0.7), new THREE.MeshStandardMaterial({ color: 0x94856c }));
+    var roof = new THREE.Mesh(new THREE.BoxGeometry(w + 0.7, 0.24, d + 0.7), new THREE.MeshLambertMaterial({ color: 0x94856c }));
     roof.position.y = h + 0.12; roof.castShadow = true; roof.receiveShadow = true; g.add(roof);
-    var door = new THREE.Mesh(new THREE.BoxGeometry(1.0, 1.75, 0.1), new THREE.MeshStandardMaterial({ color: 0x2b241a }));
+    var door = new THREE.Mesh(new THREE.BoxGeometry(1.0, 1.75, 0.1), new THREE.MeshLambertMaterial({ color: 0x2b241a }));
     door.position.set(0, 0.88, d / 2 + 0.03); g.add(door);
     var lean = new THREE.Mesh(new THREE.BoxGeometry(w * 0.34, h * 0.5, d * 0.46), bodyM);
     lean.position.set(w * 0.58, h * 0.25, -d * 0.16);
     lean.castShadow = true; lean.receiveShadow = true; g.add(lean);
-    var slit = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.34, 0.08), new THREE.MeshStandardMaterial({ color: 0x2b241a }));
+    var slit = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.34, 0.08), new THREE.MeshLambertMaterial({ color: 0x2b241a }));
     slit.position.set(-w * 0.24, h * 0.68, d / 2 + 0.04); g.add(slit);
     scene.add(g);
     return g;
@@ -243,13 +243,13 @@
       var mx = (t0.x + t1.x) / 2, mz = (t0.z + t1.z) / 2;
       var len = Math.hypot(t1.x - t0.x, t1.z - t0.z) - 3.4;
       var y0 = heightAt(mx, mz);
-      var wallM = new THREE.MeshStandardMaterial({ color: 0x9a886b });
+      var wallM = new THREE.MeshLambertMaterial({ color: 0x9a886b });
       var wall = new THREE.Mesh(new THREE.BoxGeometry(len, 4.2, 1.5), wallM);
       wall.position.set(mx, y0 + 2.1, mz);
       wall.rotation.y = Math.atan2(-(t1.z - t0.z), t1.x - t0.x);
       wall.castShadow = true; wall.receiveShadow = true;
       scene.add(wall);
-      var cap = new THREE.Mesh(new THREE.BoxGeometry(len, 0.22, 1.9), new THREE.MeshStandardMaterial({ color: 0x857457 }));
+      var cap = new THREE.Mesh(new THREE.BoxGeometry(len, 0.22, 1.9), new THREE.MeshLambertMaterial({ color: 0x857457 }));
       cap.position.set(mx, y0 + 4.31, mz);
       cap.rotation.y = wall.rotation.y;
       scene.add(cap);
@@ -272,7 +272,7 @@
     var gx = (g0.x + g1.x) / 2, gz = (g0.z + g1.z) / 2;
     var gy = heightAt(gx, gz);
     var gRy = Math.atan2(-(g1.z - g0.z), g1.x - g0.x);
-    var jambM = new THREE.MeshStandardMaterial({ color: 0x8f7d61 });
+    var jambM = new THREE.MeshLambertMaterial({ color: 0x8f7d61 });
     [-6.64, 6.64].forEach(function (u) {
       var jamb = new THREE.Mesh(new THREE.BoxGeometry(4.5, 4.0, 1.1), jambM);
       jamb.position.set(gx + Math.cos(gRy) * u, gy + 2.0, gz - Math.sin(gRy) * u);
@@ -280,8 +280,8 @@
       jamb.castShadow = true; jamb.receiveShadow = true;
       scene.add(jamb);
     });
-    var woodM = new THREE.MeshStandardMaterial({ color: 0x6b5236 });
-    var ironM = new THREE.MeshStandardMaterial({ color: 0x5a5244 });
+    var woodM = new THREE.MeshLambertMaterial({ color: 0x6b5236 });
+    var ironM = new THREE.MeshLambertMaterial({ color: 0x5a5244 });
     var panel = new THREE.Mesh(new THREE.BoxGeometry(9.2, 3.4, 0.7), woodM);
     panel.position.set(gx, gy + 1.7, gz);
     panel.rotation.y = gRy;
@@ -292,15 +292,15 @@
       band.rotation.y = gRy;
       scene.add(band);
     });
-    var seam = new THREE.Mesh(new THREE.BoxGeometry(0.15, 3.38, 0.76), new THREE.MeshStandardMaterial({ color: 0x4a3622 }));
+    var seam = new THREE.Mesh(new THREE.BoxGeometry(0.15, 3.38, 0.76), new THREE.MeshLambertMaterial({ color: 0x4a3622 }));
     seam.position.set(gx, gy + 1.7, gz);
     seam.rotation.y = gRy;
     scene.add(seam);
-    var sill = new THREE.Mesh(new THREE.BoxGeometry(9.7, 0.26, 1.7), new THREE.MeshStandardMaterial({ color: 0x857457 }));
+    var sill = new THREE.Mesh(new THREE.BoxGeometry(9.7, 0.26, 1.7), new THREE.MeshLambertMaterial({ color: 0x857457 }));
     sill.position.set(gx, gy + 0.13, gz);
     sill.rotation.y = gRy;
     scene.add(sill);
-    var lintel = new THREE.Mesh(new THREE.BoxGeometry(10.4, 0.5, 1.3), new THREE.MeshStandardMaterial({ color: 0x857457 }));
+    var lintel = new THREE.Mesh(new THREE.BoxGeometry(10.4, 0.5, 1.3), new THREE.MeshLambertMaterial({ color: 0x857457 }));
     lintel.position.set(gx, gy + 3.6, gz);
     lintel.rotation.y = gRy;
     lintel.castShadow = true;
@@ -308,7 +308,7 @@
     /* the rope over the wall beside the gate (HUN-024): a marker, no figure */
     var rx = g0.x - 1.2, rz = g0.z + 1.0;
     var ry0 = heightAt(rx, rz);
-    var rope = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 4.0, 5), new THREE.MeshStandardMaterial({ color: 0x8a7a5a }));
+    var rope = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 4.0, 5), new THREE.MeshLambertMaterial({ color: 0x8a7a5a }));
     rope.position.set(rx, ry0 + 2.4, rz);
     scene.add(rope);
     var coil = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.05, 4, 10), rope.material);
@@ -323,9 +323,9 @@
      A single green nabk on the road: a marker, no dialogue, no figures. */
   (function nabk() {
     var g = new THREE.Group();
-    var bark = new THREE.MeshStandardMaterial({ color: 0x5b4a35 });
-    var leaf = new THREE.MeshStandardMaterial({ color: 0x64744a, flatShading: true });
-    var leaf2 = new THREE.MeshStandardMaterial({ color: 0x546140, flatShading: true });
+    var bark = new THREE.MeshLambertMaterial({ color: 0x5b4a35 });
+    var leaf = new THREE.MeshLambertMaterial({ color: 0x64744a, flatShading: true });
+    var leaf2 = new THREE.MeshLambertMaterial({ color: 0x546140, flatShading: true });
     var trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.46, 3.6, 6), bark);
     trunk.position.y = 1.8; trunk.castShadow = true; g.add(trunk);
     [[0.9, 3.1, 0.2, 0.5], [-0.7, 3.3, -0.5, -0.42], [0.1, 3.5, 0.8, 0.3]].forEach(function (l) {
@@ -365,7 +365,7 @@
   (function cairn() {
     [[98, 26], [99.2, 26.8], [97.2, 27.4]].forEach(function (p, i) {
       var s = 0.7 + i * 0.27;
-      var r = new THREE.Mesh(new THREE.DodecahedronGeometry(s, 0), new THREE.MeshStandardMaterial({ color: 0x8f8574, flatShading: true }));
+      var r = new THREE.Mesh(new THREE.DodecahedronGeometry(s, 0), new THREE.MeshLambertMaterial({ color: 0x8f8574, flatShading: true }));
       r.position.set(p[0], heightAt(p[0], p[1]) + s * 0.4, p[1]);
       r.rotation.set(i * 1.2, i * 2.1, i * 0.7);
       r.castShadow = true; r.receiveShadow = true;
@@ -380,8 +380,8 @@
   var armourGroup = new THREE.Group();
   armourGroup.userData.dynamicRoot = true;
   (function armourStacks() {
-    var steelM = new THREE.MeshStandardMaterial({ color: 0x9a9382 });
-    var strapM = new THREE.MeshStandardMaterial({ color: 0x54422f });
+    var steelM = new THREE.MeshLambertMaterial({ color: 0x9a9382 });
+    var strapM = new THREE.MeshLambertMaterial({ color: 0x54422f });
     for (var i = 0; i < 8; i++) {
       var col = i % 4, row = Math.floor(i / 4);
       var px = -26 + (col - 1.5) * 0.66, pz = -150 + row * 0.55;
@@ -484,7 +484,7 @@
     bar.rotation.z = Math.PI / 2;
     bar.position.set(0.72, 4.22, 0); g.add(bar);
     var geo = new THREE.PlaneGeometry(1.62, 1.06, 10, 6);
-    var cloth = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
+    var cloth = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({
       color: tint, emissive: 0x2c261e, side: THREE.DoubleSide
     }));
     cloth.position.set(0.84, 3.65, 0);
@@ -522,9 +522,9 @@
   /* the white mule, held, with the reins hanging */
   function whiteMule(x, z, ry) {
     var g = new THREE.Group();
-    var coat = new THREE.MeshStandardMaterial({ color: 0xe4dccb });
-    var shade = new THREE.MeshStandardMaterial({ color: 0xc9bfa9 });
-    var dark = new THREE.MeshStandardMaterial({ color: 0x3a3025 });
+    var coat = new THREE.MeshLambertMaterial({ color: 0xe4dccb });
+    var shade = new THREE.MeshLambertMaterial({ color: 0xc9bfa9 });
+    var dark = new THREE.MeshLambertMaterial({ color: 0x3a3025 });
     var body = new THREE.Mesh(new THREE.SphereGeometry(0.62, 8, 6), coat);
     body.scale.set(1.5, 0.72, 0.72);
     body.position.set(0, 1.30, 0);
@@ -599,8 +599,8 @@
      Built as one depot group, hidden until the spoils: bales, pens, herds,
      camels, the leather tent and the standard. No inventory list on screen. */
   function baleStack(x, z, cols, rows, parent) {
-    var pale = new THREE.MeshStandardMaterial({ color: 0xc9b78f });
-    var dark = new THREE.MeshStandardMaterial({ color: 0xa9946c });
+    var pale = new THREE.MeshLambertMaterial({ color: 0xc9b78f });
+    var dark = new THREE.MeshLambertMaterial({ color: 0xa9946c });
     for (var r = 0; r < rows; r++) {
       for (var c = 0; c < cols; c++) {
         var b = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.46, 0.85), (r + c) % 2 ? pale : dark);
@@ -612,7 +612,7 @@
     }
   }
   function pen(x, z, w, d, parent) {
-    var m = new THREE.MeshStandardMaterial({ color: 0x8a7a5c });
+    var m = new THREE.MeshLambertMaterial({ color: 0x8a7a5c });
     var g = new THREE.Group();
     var i;
     for (i = 0; i <= 6; i++) {
@@ -653,7 +653,7 @@
       { geo: new THREE.CylinderGeometry(0.035, 0.04, 0.34, 4), p: [0.2, 0.17, -0.11], c: new THREE.Color(0x7a7059) },
       { geo: new THREE.ConeGeometry(0.045, 0.14, 4), p: [-0.4, 0.56, 0], r: [0, 0, 1.2], c: new THREE.Color(0xd6cdba) }
     ]);
-    var mesh = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true }), n);
+    var mesh = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true }), n);
     var dd = new THREE.Object3D();
     for (var i = 0; i < n; i++) {
       var hx = Math.abs(Math.sin((i + seed) * 12.9898) * 43758.5453) % 1;
@@ -685,7 +685,7 @@
     });
     g.add(ansarTent);
     [[-153.6, 0xcabfa6], [-151.4, 0xbdb39b]].forEach(function (r) {
-      var strip = new THREE.Mesh(new THREE.BoxGeometry(9.0, 0.10, 1.5), new THREE.MeshStandardMaterial({ color: r[1] }));
+      var strip = new THREE.Mesh(new THREE.BoxGeometry(9.0, 0.10, 1.5), new THREE.MeshLambertMaterial({ color: r[1] }));
       strip.position.set(2, heightAt(2, r[0]) + 0.05, r[0]);
       strip.receiveShadow = true;
       g.add(strip);
@@ -698,7 +698,7 @@
     baleStack(8, -164, 7, 4, g);
     /* the silver, stacked, never counted on screen */
     (function ingots() {
-      var sM = new THREE.MeshStandardMaterial({ color: 0xb9b4a6 });
+      var sM = new THREE.MeshLambertMaterial({ color: 0xb9b4a6 });
       for (var r = 0; r < 4; r++) {
         for (var c = 0; c < 5; c++) {
           var ing = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.20, 0.30), sM);

@@ -1,4 +1,0 @@
-# The foundry's outputs. kit.blend and kits.json are the source of truth; parts.js is the
-# generated bundle that ships (committed at the repo root, not here).
-build/
-__pycache__/

@@ -61,208 +61,23 @@
     var BASE_PR = Math.min(window.devicePixelRatio || 1, MOBILE ? 1.5 : 2);
     renderer.setPixelRatio(BASE_PR);
     renderer.shadowMap.enabled = true;
-    /* soft edges are the difference between a diorama and a paper cut-out */
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    /* the film pass owns the display transform: scenes render linear light
-       into a float target, are tonemapped once, then graded. Renderer-side
-       encoding is deliberately off so a page's old `grade:false` cannot
-       double-encode the frame. */
-    renderer.outputEncoding = THREE.LinearEncoding;
-    renderer.toneMapping = THREE.NoToneMapping;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
+    if (opts.grade !== false) {
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = opts.exposure || 0.92;
+    }
     renderer.setClearColor(opts.clear || 0x232936, 1);
     var scene = new THREE.Scene();
     scene.fog = opts.linearFog
-      ? new THREE.Fog(opts.fogColor || 0x8a7355, opts.fogNear || 240, opts.fogFar || 820)
-      : new THREE.FogExp2(opts.fogColor || 0xc39a6e, opts.fogDensity || (MOBILE ? 0.0030 : 0.0024));
+      ? new THREE.Fog(opts.fogColor || 0x8a7355, opts.fogNear || 130, opts.fogFar || 460)
+      : new THREE.FogExp2(opts.fogColor || 0xc39a6e, opts.fogDensity || (MOBILE ? 0.0046 : 0.0038));
     /* far 1500: the sky dome is r=620 around the origin and the camera can
        sit 300+ out, so the dome's far side used to cross the old 900 far
        plane and get clipped — the clear colour showed as a dark cap in the
        sky (the owner's 'spinning black wheel') */
     var camera = new THREE.PerspectiveCamera(opts.fov || 36, 1, 0.1, opts.far || 1500);
-    var ctx = { canvas: canvas, labelBox: labelBox, reduce: reduce, MOBILE: MOBILE, renderer: renderer, scene: scene, camera: camera, exposure: opts.exposure || 0.92 };
-    if (opts.film !== false) {
-      var fopts = opts.film || {};
-      if (fopts.exposure === undefined) fopts.exposure = 0.52;
-      ctx.film = ENGINE.film(ctx, fopts);
-    }
-    return ctx;
-  };
-
-  /* ------------------------------ the film pass.
-     One shared photographic finish for every field, so nine scenes read as
-     one series: linear scene render into a float target, a restrained bloom,
-     one ACES curve, then the print — warm highlights, cool shadows, a little
-     grain and vignette. Every scene renders through it because the pass
-     wraps renderer.render; a scene never has to know it exists. */
-  ENGINE.film = function (ctx, opts) {
-    var renderer = ctx.renderer;
-    var origRender = renderer.render.bind(renderer);
-    var quadScene = new THREE.Scene();
-    var quadCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-    var quadGeo = new THREE.PlaneGeometry(2, 2);
-    var quad = new THREE.Mesh(quadGeo, null);
-    quad.frustumCulled = false;
-    quadScene.add(quad);
-
-    function makeRT(w, h, hdr, depth) {
-      var rt = new THREE.WebGLRenderTarget(Math.max(1, w), Math.max(1, h), {
-        minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter,
-        format: THREE.RGBAFormat, depthBuffer: !!depth, stencilBuffer: false
-      });
-      if (hdr) {
-        /* HDR keeps the sun and the stone highlights above white until the
-           tonemap rolls them off; 8-bit would clip them into paper */
-        var ext = renderer.extensions;
-        if (renderer.capabilities.isWebGL2 || (ext && ext.get('EXT_color_buffer_half_float'))) {
-          rt.texture.type = THREE.HalfFloatType;
-        }
-      }
-      rt.texture.encoding = THREE.LinearEncoding;
-      return rt;
-    }
-
-    var sceneRT = makeRT(2, 2, true, true);
-    var bloomA = makeRT(2, 2, true, false);
-    var bloomB = makeRT(2, 2, true, false);
-    var stat = { calls: 0, triangles: 0 };
-
-    var VERT = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
-    var brightMat = new THREE.ShaderMaterial({
-      uniforms: { tScene: { value: null }, uExposure: { value: 1 }, uThreshold: { value: 0.62 } },
-      vertexShader: VERT,
-      fragmentShader: [
-        'uniform sampler2D tScene; uniform float uExposure, uThreshold; varying vec2 vUv;',
-        'void main(){',
-        '  vec3 c = texture2D(tScene, vUv).rgb * uExposure;',
-        '  float l = dot(c, vec3(0.2126, 0.7152, 0.0722));',
-        '  float k = smoothstep(uThreshold, uThreshold + 0.42, l);',
-        '  gl_FragColor = vec4(c * k, 1.0);',
-        '}'
-      ].join('\n'),
-      depthTest: false, depthWrite: false
-    });
-    var blurMat = new THREE.ShaderMaterial({
-      uniforms: { tMap: { value: null }, uDir: { value: new THREE.Vector2(1, 0) }, uTexel: { value: new THREE.Vector2() } },
-      vertexShader: VERT,
-      fragmentShader: [
-        'uniform sampler2D tMap; uniform vec2 uDir, uTexel; varying vec2 vUv;',
-        'void main(){',
-        '  vec2 o = uDir * uTexel;',
-        '  vec3 c = texture2D(tMap, vUv).rgb * 0.2270270270;',
-        '  c += texture2D(tMap, vUv + o * 1.3846153846).rgb * 0.3162162162;',
-        '  c += texture2D(tMap, vUv - o * 1.3846153846).rgb * 0.3162162162;',
-        '  c += texture2D(tMap, vUv + o * 3.2307692308).rgb * 0.0702702703;',
-        '  c += texture2D(tMap, vUv - o * 3.2307692308).rgb * 0.0702702703;',
-        '  gl_FragColor = vec4(c, 1.0);',
-        '}'
-      ].join('\n'),
-      depthTest: false, depthWrite: false
-    });
-    var filmMat = new THREE.ShaderMaterial({
-      uniforms: {
-        tScene: { value: null }, tBloom: { value: null },
-        uExposure: { value: opts.exposure === undefined ? 0.52 : opts.exposure },
-        uBloom: { value: opts.bloom === undefined ? 0.40 : opts.bloom },
-        uContrast: { value: opts.contrast === undefined ? 1.10 : opts.contrast },
-        uSaturation: { value: opts.saturation === undefined ? 1.12 : opts.saturation },
-        uVignette: { value: opts.vignette === undefined ? 0.26 : opts.vignette },
-        uGrain: { value: opts.grain === undefined ? 0.020 : opts.grain },
-        uTime: { value: 0 },
-        uAspect: { value: 1 }
-      },
-      vertexShader: VERT,
-      fragmentShader: [
-        'uniform sampler2D tScene, tBloom;',
-        'uniform float uExposure, uBloom, uContrast, uSaturation, uVignette, uGrain, uTime, uAspect;',
-        'varying vec2 vUv;',
-        'float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
-        'vec3 aces(vec3 x){ return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0); }',
-        'void main(){',
-        '  vec2 uv = vUv;',
-        /* a breath of lateral colour at the frame edge: a real lens, not a filter */
-        '  vec2 d = uv - 0.5;',
-        '  float ca = dot(d, d) * 0.0022;',
-        '  vec3 c;',
-        '  c.r = texture2D(tScene, uv + d * ca).r;',
-        '  c.g = texture2D(tScene, uv).g;',
-        '  c.b = texture2D(tScene, uv - d * ca).b;',
-        '  c *= uExposure;',
-        '  c += texture2D(tBloom, uv).rgb * uBloom;',
-        '  c = aces(c);',
-        '  c = pow(c, vec3(1.0 / 2.2));',
-        /* the print: gentle S-curve, a touch more chroma, warm highs, cool shadows */
-        '  c = (c - 0.5) * uContrast + 0.5;',
-        '  float l = dot(c, vec3(0.2126, 0.7152, 0.0722));',
-        '  c = mix(vec3(l), c, uSaturation);',
-        '  c += vec3(-0.016, 0.003, 0.030) * (1.0 - smoothstep(0.0, 0.52, l));',
-        '  c += vec3(0.026, 0.012, -0.022) * smoothstep(0.48, 1.0, l);',
-        '  c = max(c, 0.0);',
-        '  float v = length((uv - 0.5) * vec2(uAspect, 1.0));',
-        '  c *= 1.0 - uVignette * smoothstep(0.34, 0.92, v);',
-        /* grain: luminance-weighted so it lives in the mid-tones */
-        '  float g = hash(gl_FragCoord.xy + fract(uTime) * 91.7) - 0.5;',
-        '  c += g * uGrain * (0.35 + 0.65 * (1.0 - abs(l - 0.5) * 2.0));',
-        '  c += (hash(gl_FragCoord.xy * 1.7) - 0.5) / 255.0;',
-        '  gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0);',
-        '}'
-      ].join('\n'),
-      depthTest: false, depthWrite: false
-    });
-
-    var W = 2, H = 2;
-    function resize() {
-      var size = renderer.getDrawingBufferSize(new THREE.Vector2());
-      var w = Math.max(2, Math.floor(size.x)), h = Math.max(2, Math.floor(size.y));
-      if (w === W && h === H) return;
-      W = w; H = h;
-      sceneRT.setSize(W, H);
-      var bw = Math.max(2, Math.floor(W / 4)), bh = Math.max(2, Math.floor(H / 4));
-      bloomA.setSize(bw, bh);
-      bloomB.setSize(bw, bh);
-      blurMat.uniforms.uTexel.value.set(1 / bw, 1 / bh);
-      filmMat.uniforms.uAspect.value = W / H;
-    }
-
-    function pass(mat, target) {
-      quad.material = mat;
-      renderer.setRenderTarget(target);
-      renderer.clear(true, false, false);
-      origRender(quadScene, quadCam);
-    }
-
-    function filmRender(sceneArg, camArg) {
-      resize();
-      renderer.setRenderTarget(sceneRT);
-      renderer.clear(true, true, true);
-      origRender(sceneArg, camArg);
-      stat.calls = renderer.info.render.calls;
-      stat.triangles = renderer.info.render.triangles;
-
-      brightMat.uniforms.tScene.value = sceneRT.texture;
-      brightMat.uniforms.uExposure.value = filmMat.uniforms.uExposure.value;
-      pass(brightMat, bloomA);
-      blurMat.uniforms.tMap.value = bloomA.texture;
-      blurMat.uniforms.uDir.value.set(1, 0);
-      pass(blurMat, bloomB);
-      blurMat.uniforms.tMap.value = bloomB.texture;
-      blurMat.uniforms.uDir.value.set(0, 1);
-      pass(blurMat, bloomA);
-
-      filmMat.uniforms.tScene.value = sceneRT.texture;
-      filmMat.uniforms.tBloom.value = bloomA.texture;
-      filmMat.uniforms.uTime.value = (typeof performance !== 'undefined' ? performance.now() : 0) / 1000;
-      pass(filmMat, null);
-      renderer.setRenderTarget(null);
-    }
-
-    renderer.render = filmRender;
-    return {
-      render: filmRender,
-      stats: function () { return stat; },
-      material: filmMat,
-      setExposure: function (v) { filmMat.uniforms.uExposure.value = v; },
-      resize: resize
-    };
+    return { canvas: canvas, labelBox: labelBox, reduce: reduce, MOBILE: MOBILE, renderer: renderer, scene: scene, camera: camera };
   };
 
   /* ------------------------------ dawn sky + lights */
@@ -341,8 +156,7 @@
     sun.shadow.camera.left = -72; sun.shadow.camera.right = 72;
     sun.shadow.camera.top = 72; sun.shadow.camera.bottom = -72;
     sun.shadow.camera.near = 5; sun.shadow.camera.far = 240;
-    sun.shadow.bias = -0.0008;
-    sun.shadow.normalBias = 0.02;
+    sun.shadow.bias = -0.0006;
     scene.add(sun); scene.add(sun.target);
     var fill = new THREE.DirectionalLight(0x7d8ea8, 0.3);
     fill.position.set(-40, 30, 40);
@@ -360,15 +174,18 @@
     opts = opts || {};
     var scene = ctx.scene, MOBILE = ctx.MOBILE;
     var R = opts.radius || 620;
-    /* A painted sky beats a vertex gradient: a gradient has no clouds, no
-       horizon glow and bands on a wide screen. The canvas carries a dawn
-       with cirrus, a sun bloom and a dust band at the horizon; the scene
-       still owns its palette, and dayK can tint the dome as before. */
-    var skyTex = paintSky(opts);
-    var dome = new THREE.Mesh(new THREE.SphereGeometry(R, 64, 40),
-      new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, fog: false, depthWrite: false }));
+    var skyGeo = new THREE.SphereGeometry(R, 32, 20);
+    var skyPos = skyGeo.attributes.position;
+    var skyCols = new Float32Array(skyPos.count * 3);
+    var zen = new THREE.Color(opts.zenith || 0x24304a), hor = new THREE.Color(opts.horizon || 0x9a7850), tmp = new THREE.Color();
+    for (var si = 0; si < skyPos.count; si++) {
+      var yy = Math.max(0, Math.min(1, skyPos.getY(si) / R));
+      tmp.copy(hor).lerp(zen, Math.pow(yy, opts.skyCurve || 0.55));
+      skyCols[si * 3] = tmp.r; skyCols[si * 3 + 1] = tmp.g; skyCols[si * 3 + 2] = tmp.b;
+    }
+    skyGeo.setAttribute('color', new THREE.BufferAttribute(skyCols, 3));
+    var dome = new THREE.Mesh(skyGeo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false }));
     dome.castShadow = false; dome.receiveShadow = false;
-    dome.renderOrder = -10;
     scene.add(dome);
 
     var stars = null;
@@ -412,9 +229,9 @@
       scene.add(moonDisk);
     }
 
-    var hemi = new THREE.HemisphereLight(opts.hemiSky || 0x8fa0b8, opts.hemiGround || 0x3a2f22, opts.hemi === undefined ? 0.30 : opts.hemi);
+    var hemi = new THREE.HemisphereLight(opts.hemiSky || 0x8fa0b8, opts.hemiGround || 0x3a2f22, opts.hemi === undefined ? 0.44 : opts.hemi);
     scene.add(hemi);
-    var sun = new THREE.DirectionalLight(opts.sunColor || 0xffc27d, opts.sun === undefined ? 1.55 : opts.sun);
+    var sun = new THREE.DirectionalLight(opts.sunColor || 0xffc27d, opts.sun === undefined ? 0.9 : opts.sun);
     var sp = opts.sunPos || [64, 34, -46];
     sun.position.set(sp[0], sp[1], sp[2]);
     sun.castShadow = opts.shadows !== false;
@@ -424,103 +241,18 @@
     sun.shadow.camera.left = -sb; sun.shadow.camera.right = sb;
     sun.shadow.camera.top = sb; sun.shadow.camera.bottom = -sb;
     sun.shadow.camera.near = 5; sun.shadow.camera.far = opts.shadowFar || 240;
-    sun.shadow.bias = -0.0008;
-    sun.shadow.normalBias = 0.02;
+    sun.shadow.bias = -0.0006;
     scene.add(sun); scene.add(sun.target);
-    var fill = new THREE.DirectionalLight(opts.fillColor || 0x7d8ea8, opts.fill === undefined ? 0.16 : opts.fill);
+    var fill = new THREE.DirectionalLight(opts.fillColor || 0x7d8ea8, opts.fill === undefined ? 0.2 : opts.fill);
     var fp = opts.fillPos || [-40, 30, 40];
     fill.position.set(fp[0], fp[1], fp[2]);
     scene.add(fill);
-    var rim = new THREE.DirectionalLight(opts.rimColor || 0xffd9b0, opts.rim === undefined ? 0.6 : opts.rim);
+    var rim = new THREE.DirectionalLight(opts.rimColor || 0xffd9b0, opts.rim === undefined ? 0.3 : opts.rim);
     var rp = opts.rimPos || [10, 14, 60];
     rim.position.set(rp[0], rp[1], rp[2]);
     scene.add(rim);
     return { dome: dome, stars: stars, moonGlow: moonGlow, moonDisk: moonDisk, hemi: hemi, sun: sun, fill: fill, rim: rim };
   };
-
-  /* a painted dawn for the dome: vertical wash, a wide horizon band, a sun
-     bloom placed where the key actually is, and cirrus drawn in long soft
-     strokes. One canvas per scene, generated at boot. */
-  function paintSky(opts) {
-    var W = 2048, H = 1024;
-    var c = document.createElement('canvas'); c.width = W; c.height = H;
-    var g = c.getContext('2d');
-    function hex(v) { return '#' + ('000000' + (v >>> 0).toString(16)).slice(-6); }
-    var zenith = opts.zenith === undefined ? 0x24304a : opts.zenith;
-    var horizon = opts.horizon === undefined ? 0x9a7850 : opts.horizon;
-    var low = opts.skyLow === undefined ? 0xe7c79b : opts.skyLow;
-    var grad = g.createLinearGradient(0, 0, 0, H);
-    grad.addColorStop(0.00, hex(zenith));
-    grad.addColorStop(0.34, hex(opts.skyHigh === undefined ? mixHex(zenith, horizon, 0.42) : opts.skyHigh));
-    grad.addColorStop(0.50, hex(horizon));
-    grad.addColorStop(0.545, hex(low));
-    grad.addColorStop(0.60, hex(mixHex(low, horizon, 0.55)));
-    grad.addColorStop(1.00, hex(mixHex(horizon, 0x2a231b, 0.35)));
-    g.fillStyle = grad; g.fillRect(0, 0, W, H);
-
-    /* high cirrus: long, thin, warm-lit strands, denser overhead */
-    var rnd = (function (s) { return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; })(97);
-    g.globalCompositeOperation = 'lighter';
-    for (var i = 0; i < 140; i++) {
-      var y = H * (0.02 + Math.pow(rnd(), 1.6) * 0.40);
-      var x = rnd() * W;
-      var len = 90 + rnd() * 520;
-      var th = 2 + rnd() * 16;
-      var a = 0.012 + rnd() * 0.05 * (1 - y / (H * 0.46));
-      g.strokeStyle = 'rgba(255,238,214,' + a.toFixed(3) + ')';
-      g.lineWidth = th; g.lineCap = 'round';
-      g.beginPath();
-      g.moveTo(x - len / 2, y);
-      for (var sx = 0; sx <= 10; sx++) {
-        g.lineTo(x - len / 2 + len * sx / 10, y + Math.sin(sx * 0.9 + i) * (3 + rnd() * 5) + sx * (rnd() - 0.5) * 2);
-      }
-      g.stroke();
-    }
-    /* a few darker cloud bellies, so the sky has weight above the horizon */
-    g.globalCompositeOperation = 'source-over';
-    for (var k = 0; k < 26; k++) {
-      var cy = H * (0.10 + rnd() * 0.27), cx = rnd() * W;
-      var rw = 120 + rnd() * 380;
-      var cg = g.createRadialGradient(cx, cy, 1, cx, cy, rw);
-      cg.addColorStop(0, 'rgba(74,70,74,' + (0.03 + rnd() * 0.05).toFixed(3) + ')');
-      cg.addColorStop(1, 'rgba(74,70,74,0)');
-      g.fillStyle = cg;
-      g.save(); g.translate(cx, cy); g.scale(1, 0.16); g.translate(-cx, -cy);
-      g.beginPath(); g.arc(cx, cy, rw, 0, 6.2832); g.fill(); g.restore();
-    }
-
-    /* the sun: placed on the dome where the light comes from, low and warm */
-    var sp = opts.sunPos || [64, 34, -46];
-    var sv = new THREE.Vector3(sp[0], sp[1], sp[2]).normalize();
-    var su = (Math.atan2(sv.z, sv.x) / (Math.PI * 2) + 0.5) % 1;
-    var svv = 0.5 + Math.asin(Math.max(-1, Math.min(1, sv.y))) / Math.PI;
-    var sunX = su * W, sunY = (1 - svv) * H;
-    var halo = g.createRadialGradient(sunX, sunY, 2, sunX, sunY, 430);
-    halo.addColorStop(0, 'rgba(255,236,198,0.95)');
-    halo.addColorStop(0.035, 'rgba(255,220,164,0.75)');
-    halo.addColorStop(0.14, 'rgba(255,198,132,0.22)');
-    halo.addColorStop(1, 'rgba(255,186,120,0)');
-    g.globalCompositeOperation = 'lighter';
-    g.fillStyle = halo; g.fillRect(sunX - 440, sunY - 440, 880, 880);
-    /* horizon dust: a wide warm band so the ground meets the sky in haze */
-    var hz = g.createLinearGradient(0, H * 0.44, 0, H * 0.60);
-    hz.addColorStop(0, 'rgba(232,196,150,0)');
-    hz.addColorStop(0.62, 'rgba(238,204,160,0.30)');
-    hz.addColorStop(1, 'rgba(222,186,142,0)');
-    g.fillStyle = hz; g.fillRect(0, H * 0.44, W, H * 0.17);
-    g.globalCompositeOperation = 'source-over';
-
-    var tex = new THREE.CanvasTexture(c);
-    tex.wrapS = THREE.RepeatWrapping;
-    tex.wrapT = THREE.ClampToEdgeWrapping;
-    tex.anisotropy = 4;
-    return tex;
-  }
-  function mixHex(a, b, t) {
-    var ar = (a >> 16) & 255, ag = (a >> 8) & 255, ab = a & 255;
-    var br = (b >> 16) & 255, bg = (b >> 8) & 255, bb = b & 255;
-    return (Math.round(ar + (br - ar) * t) << 16) | (Math.round(ag + (bg - ag) * t) << 8) | Math.round(ab + (bb - ab) * t);
-  }
 
   /* ------------------------------ heightfield terrain */
   function rippleNormal(renderer, size, repeat) {
@@ -657,10 +389,9 @@
     tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
     tex.repeat.set(opts.repeat || 26, opts.repeat || 26);
     tex.anisotropy = ctx.renderer.capabilities.getMaxAnisotropy();
-    var mat = opts.material || new THREE.MeshStandardMaterial({
-      vertexColors: true, map: tex, roughness: 0.97, metalness: 0,
-      normalMap: rippleNormal(ctx.renderer, 256, (opts.repeat || 26) * 0.45),
-      normalScale: new THREE.Vector2(0.55, 0.55)
+    var mat = opts.material || new THREE.MeshPhongMaterial({
+      vertexColors: true, map: tex, bumpMap: tex,
+      bumpScale: opts.bumpScale === undefined ? 0.12 : opts.bumpScale, shininess: 0
     });
     var field = ENGINE.heightfield(ctx, heightAt, {
       material: mat,
@@ -721,10 +452,9 @@
     tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
     tex.repeat.set(opts.repeat || 22, opts.repeat || 22);
     tex.anisotropy = ctx.renderer.capabilities.getMaxAnisotropy();
-    var mat = opts.material || new THREE.MeshStandardMaterial({
-      vertexColors: true, map: tex, roughness: 0.98, metalness: 0,
-      normalMap: rippleNormal(ctx.renderer, 256, (opts.repeat || 22) * 0.5),
-      normalScale: new THREE.Vector2(0.75, 0.75)
+    var mat = opts.material || new THREE.MeshPhongMaterial({
+      vertexColors: true, map: tex, bumpMap: tex,
+      bumpScale: opts.bumpScale === undefined ? 0.18 : opts.bumpScale, shininess: 0
     });
     var field = ENGINE.heightfield(ctx, heightAt, {
       material: mat,
@@ -742,8 +472,7 @@
   /* ------------------------------ static merge */
   function isMergeable(o) {
     var mm = o.material;
-    if (!mm || Array.isArray(mm)) return false;
-    if (!mm.isMeshStandardMaterial && !mm.isMeshStandardMaterial && !mm.isMeshPhongMaterial) return false;
+    if (!mm || Array.isArray(mm) || !mm.isMeshLambertMaterial) return false;
     if (mm.map || mm.transparent || mm.opacity < 1) return false;
     if (!o.geometry || !o.geometry.attributes.position) return false;
     return true;
@@ -780,19 +509,12 @@
         if (!g.attributes.normal) g.computeVertexNormals();
         var n = g.attributes.normal;
         var c = o.material.color;
-        /* authored geometry carries its colour per vertex (the carved kit);
-           keep it through the merge instead of flattening to material white */
-        var vc = o.material.vertexColors && g.attributes.color ? g.attributes.color : null;
         for (var i = 0; i < p.count; i++) {
           v.fromBufferAttribute(p, i).applyMatrix4(m);
           pos.push(v.x, v.y, v.z);
           nv.fromBufferAttribute(n, i).transformDirection(m);
           norm.push(nv.x, nv.y, nv.z);
-          /* a whisper of tonal drift so a baked prop reads as worn material,
-             not injection-moulded plastic */
-          var tone = 0.955 + 0.09 * fbm(v.x * 1.7 + 3.1, v.z * 1.7 + 7.7, 2);
-          if (vc) col.push(vc.getX(i) * tone, vc.getY(i) * tone, vc.getZ(i) * tone);
-          else col.push(c.r * tone, c.g * tone, c.b * tone);
+          col.push(c.r, c.g, c.b);
         }
         if (g.index) {
           for (var j = 0; j < g.index.count; j++) idx.push(g.index.array[j] + off);
@@ -806,11 +528,8 @@
       bg.setAttribute('normal', new THREE.Float32BufferAttribute(norm, 3));
       bg.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
       bg.setIndex(idx);
-      var mat = new THREE.MeshStandardMaterial({
+      var mat = new THREE.MeshLambertMaterial({
         vertexColors: true,
-        roughness: G.mat.roughness === undefined ? 0.94 : G.mat.roughness,
-        metalness: G.mat.metalness || 0,
-        envMapIntensity: G.mat.envMapIntensity || 0,
         emissive: G.mat.emissive ? G.mat.emissive.clone() : new THREE.Color(0x000000),
         side: G.mat.side,
         flatShading: !!G.mat.flatShading
@@ -836,21 +555,14 @@
       nm.getNormalMatrix(m);
       var p = g.attributes.position, n = g.attributes.normal;
       var ao = part.ao;   /* authored occlusion, 1 = open, 0 = fully occluded */
-      var vary = part.vary || 0;   /* a faint low-frequency tonal drift, kits only */
       for (var i = 0; i < p.count; i++) {
         v.fromBufferAttribute(p, i).applyMatrix4(m);
         pos.push(v.x, v.y, v.z);
-        var tone = 1;
-        if (vary) {
-          var w = Math.sin(v.x * 3.7 + v.z * 2.9 + v.y * 1.3) * 0.5
-                + Math.sin(v.z * 5.3 - v.x * 2.1 + v.y * 3.1) * 0.5;
-          tone = 1 + vary * w;
-        }
         v.fromBufferAttribute(n, i).applyMatrix3(nm).normalize();
         norm.push(v.x, v.y, v.z);
-        if (ao) { var k2 = part.c.r * ao[i] * tone, g2 = part.c.g * ao[i] * tone, b2 = part.c.b * ao[i] * tone;
+        if (ao) { var k2 = part.c.r * ao[i], g2 = part.c.g * ao[i], b2 = part.c.b * ao[i];
           col.push(k2, g2, b2); }
-        else { col.push(part.c.r * tone, part.c.g * tone, part.c.b * tone); }
+        else { col.push(part.c.r, part.c.g, part.c.b); }
       }
       if (g.index) {
         for (var k = 0; k < g.index.count; k++) idx.push(g.index.array[k] + off);
@@ -884,8 +596,7 @@
         posA.push(v.x, v.y, v.z);
         nv.fromBufferAttribute(g.attributes.normal, i).transformDirection(m).normalize();
         norA.push(nv.x, nv.y, nv.z);
-        var ton = 0.955 + 0.09 * fbm(v.x * 1.5 + 1.7, v.z * 1.5 + 4.3, 2);
-        colA.push(c.r * ton, c.g * ton, c.b * ton);
+        colA.push(c.r, c.g, c.b);
       }
       if (g.index) { for (var k = 0; k < g.index.count; k++) idx.push(g.index.array[k] + off); }
       else { for (var k2 = 0; k2 < p.count; k2++) idx.push(k2 + off); }
@@ -911,8 +622,6 @@
     var kit = (typeof window !== 'undefined' && window.PARTS && window.PARTS[key]) || null;
     if (!kit || !kit.length) return null;
     colors = colors || {};
-    var VARY = { hide: 0.045, mane: 0.060, robe: 0.030, robeDark: 0.030, head: 0.020,
-      skin: 0.025, pack: 0.050, tack: 0.030, leather: 0.020, hoof: 0.020 };
     var out = [];
     for (var i = 0; i < kit.length; i++) {
       var p = kit[i];
@@ -925,21 +634,12 @@
         p: p.origin,
         r: null,
         c: new THREE.Color(colors[p.role] === undefined ? 0xffffff : colors[p.role]),
-        ao: p.ao,
-        vary: VARY[p.role] || 0
+        ao: p.ao
       });
     }
     return out;
   }
-  /* one material for every authored kit: per-pixel, matte, vertex-coloured.
-     Shared so a squadron's bodies still merge into one draw call. */
-  var KIT_MATERIAL = null;
-  function kitMat() {
-    if (!KIT_MATERIAL) KIT_MATERIAL = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, metalness: 0 });
-    return KIT_MATERIAL;
-  }
   ENGINE.merge = { isMergeable: isMergeable, collectMergeable: collectMergeable, mergeMeshList: mergeMeshList, mergeParts: mergeParts, kitParts: kitParts, bakeToMesh: bakeToMesh };
-  ENGINE.kitMat = kitMat;
 
   /* ------------------------------ the shared cast.
      A band is a stand of spears under one banner; a champion's standard is the
@@ -949,21 +649,21 @@
   ENGINE.cast = function (ctx, opts) {
     opts = opts || {};
     var scene = ctx.scene;
-    var poleM = new THREE.MeshStandardMaterial({ color: 0x6b5f4a });
-    var poleQ = new THREE.MeshStandardMaterial({ color: 0x2c271f });
-    var ironM = new THREE.MeshStandardMaterial({ color: 0x9a9382 });
-    var ironQ = new THREE.MeshStandardMaterial({ color: 0x565043 });
-    var brassM = new THREE.MeshStandardMaterial({ color: 0xc39a33, emissive: 0x241804 });
-    var clothM = new THREE.MeshStandardMaterial({ color: 0xf2ead8, side: THREE.DoubleSide, emissive: 0x3d3529 });
-    var clothQ = new THREE.MeshStandardMaterial({ color: 0x342c22, side: THREE.DoubleSide, emissive: 0x0d0a07 });
-    var shieldM = new THREE.MeshStandardMaterial({ color: 0xb5a583, side: THREE.DoubleSide });
-    var shieldQ = new THREE.MeshStandardMaterial({ color: 0x4a4132, side: THREE.DoubleSide });
-    var skinM = new THREE.MeshStandardMaterial({ color: 0x9a7a5c });
-    var leatherM = new THREE.MeshStandardMaterial({ color: 0x4a3a28 });
-    var steelM = new THREE.MeshStandardMaterial({ color: 0xb9b4a6 });
-    var woundM = new THREE.MeshStandardMaterial({ color: 0x5e2b22 });
-    var sandalM = new THREE.MeshStandardMaterial({ color: 0xd8c7a4 });
-    var woodM = new THREE.MeshStandardMaterial({ color: 0x5c4f3a });
+    var poleM = new THREE.MeshLambertMaterial({ color: 0x6b5f4a });
+    var poleQ = new THREE.MeshLambertMaterial({ color: 0x2c271f });
+    var ironM = new THREE.MeshLambertMaterial({ color: 0x9a9382 });
+    var ironQ = new THREE.MeshLambertMaterial({ color: 0x565043 });
+    var brassM = new THREE.MeshLambertMaterial({ color: 0xc39a33, emissive: 0x241804 });
+    var clothM = new THREE.MeshLambertMaterial({ color: 0xf2ead8, side: THREE.DoubleSide, emissive: 0x3d3529 });
+    var clothQ = new THREE.MeshLambertMaterial({ color: 0x342c22, side: THREE.DoubleSide, emissive: 0x0d0a07 });
+    var shieldM = new THREE.MeshLambertMaterial({ color: 0xb5a583, side: THREE.DoubleSide });
+    var shieldQ = new THREE.MeshLambertMaterial({ color: 0x4a4132, side: THREE.DoubleSide });
+    var skinM = new THREE.MeshLambertMaterial({ color: 0x9a7a5c });
+    var leatherM = new THREE.MeshLambertMaterial({ color: 0x4a3a28 });
+    var steelM = new THREE.MeshLambertMaterial({ color: 0xb9b4a6 });
+    var woundM = new THREE.MeshLambertMaterial({ color: 0x5e2b22 });
+    var sandalM = new THREE.MeshLambertMaterial({ color: 0xd8c7a4 });
+    var woodM = new THREE.MeshLambertMaterial({ color: 0x5c4f3a });
     var WAVERS = [];
 
     function seedRand(seed) {
@@ -1007,7 +707,7 @@
     }
     function vShield(parent) {
       var s = new THREE.Group();
-      var disc = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.035, 12), new THREE.MeshStandardMaterial({ color: 0x5a4f3c }));
+      var disc = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.035, 12), new THREE.MeshLambertMaterial({ color: 0x5a4f3c }));
       disc.rotation.x = Math.PI / 2; s.add(disc);
       var rimT = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.015, 5, 14), leatherM);
       s.add(rimT);
@@ -1018,67 +718,10 @@
       parent.add(s); return s;
     }
 
-    /* The authored champion: one merged body, two live arms, and the two
-       standing handles the Badr vignette drives. Falls back to the primitive
-       body when the kit bundle is absent. */
-    function kitFighter(o) {
-      var parts = ENGINE.merge.kitParts('cast.body', {
-        robe: o.robe, robeDark: o.robeDark, head: 0x96755a, leather: 0x453524
-      });
-      var armParts = ENGINE.merge.kitParts('cast.arm', { robe: o.robe, skin: 0x9a7a5c });
-      if (!parts || !armParts) return null;
-      var g = new THREE.Group();
-      var body = new THREE.Mesh(ENGINE.merge.mergeParts(parts), kitMat());
-      body.castShadow = true; body.receiveShadow = true;
-      g.add(body);
-      var armGeo = ENGINE.merge.mergeParts(armParts);
-      function arm(sx) {
-        var a = new THREE.Group();
-        a.position.set(sx * 0.18, 1.16, 0);
-        g.add(a);
-        var m = new THREE.Mesh(armGeo, kitMat());
-        m.castShadow = true; m.receiveShadow = true;
-        m.userData.keep = true;   /* the scene animates this arm */
-        a.add(m);
-        return a;
-      }
-      var armR = arm(1), armL = arm(-1);
-      if (o.helmet) {
-        vPart(g, new THREE.SphereGeometry(0.135, 8, 6, 0, Math.PI * 2, 0, Math.PI / 2), steelM, 0, 1.4, 0);
-        vPart(g, new THREE.ConeGeometry(0.022, 0.1, 4), steelM, 0, 1.56, 0);
-        vPart(g, new THREE.BoxGeometry(0.025, 0.12, 0.02), steelM, 0, 1.35, 0.125);
-      }
-      var stump = vPart(g, new THREE.CylinderGeometry(0.06, 0.07, 0.09, 6), woundM, 0.18, 1.11, 0);
-      stump.visible = false;
-      var stepLeg = new THREE.Group();
-      stepLeg.position.set(0.18, 0.62, 0.0);
-      stepLeg.userData.keep = true;
-      g.add(stepLeg);
-      vPart(stepLeg, new THREE.CylinderGeometry(0.075, 0.085, 0.3, 5), o.robeDark !== undefined ? new THREE.MeshStandardMaterial({ color: o.robeDark }) : leatherM, 0, -0.12, 0.08, 0.45, 0, 0);
-      vPart(stepLeg, new THREE.CylinderGeometry(0.06, 0.07, 0.32, 5), o.robeDark !== undefined ? new THREE.MeshStandardMaterial({ color: o.robeDark }) : leatherM, 0, -0.36, 0.22, -0.2, 0, 0);
-      vPart(stepLeg, new THREE.BoxGeometry(0.14, 0.07, 0.24), sandalM, 0, -0.55, 0.30);
-      vPart(stepLeg, new THREE.BoxGeometry(0.16, 0.025, 0.27), sandalM, 0, -0.59, 0.31);
-      stepLeg.visible = false;
-      var weaponR = null, weaponL = null;
-      if (o.weapon === 'spear') { weaponR = vSpear(armR); weaponR.position.set(0, -0.58, 0.06); }
-      if (o.weapon === 'sword') { weaponR = vSword(armR); weaponR.position.set(0, -0.58, 0.06); }
-      if (o.leftWeapon === 'spear') { weaponL = vSpear(armL); weaponL.position.set(0, -0.58, 0.06); }
-      if (o.leftWeapon === 'sword') { weaponL = vSword(armL); weaponL.position.set(0, -0.58, 0.06); }
-      if (o.shield) vShield(armL);
-      var sc = o.scale || 1;
-      g.scale.setScalar(sc);
-      g.position.set(o.x, o.y || 0, o.z);
-      g.rotation.y = o.ry || 0;
-      scene.add(g);
-      return { group: g, armR: armR, armL: armL, weaponR: weaponR, weaponL: weaponL, stump: stump, stepLeg: stepLeg, scale: sc, baseY: o.y || 0 };
-    }
-
     function makeFighter(o) {
-      var kf = kitFighter(o);
-      if (kf) return kf;
       var g = new THREE.Group();
-      var robe = new THREE.MeshStandardMaterial({ color: o.robe });
-      var robeDark = new THREE.MeshStandardMaterial({ color: o.robeDark });
+      var robe = new THREE.MeshLambertMaterial({ color: o.robe });
+      var robeDark = new THREE.MeshLambertMaterial({ color: o.robeDark });
       vPart(g, new THREE.CylinderGeometry(0.16, 0.2, 0.55, 7), robe, 0, 0.95, 0);
       vPart(g, new THREE.CylinderGeometry(0.2, 0.27, 0.38, 7), robeDark, 0, 0.6, 0);
       vPart(g, new THREE.CylinderGeometry(0.21, 0.21, 0.06, 7), leatherM, 0, 0.79, 0);
@@ -1229,7 +872,7 @@
         rest.position.set(0.75, 0.14, -0.45);
         rest.rotation.y = 0.8;
         g.add(rest);
-        var jar = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 0.34, 8), new THREE.MeshStandardMaterial({ color: 0x8a7a5a }));
+        var jar = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 0.34, 8), new THREE.MeshLambertMaterial({ color: 0x8a7a5a }));
         jar.position.set(0.45, 0.17, 0.55);
         g.add(jar);
       }
@@ -1259,7 +902,7 @@
       pole.position.y = 1.6;
       g.add(pole);
       var cloth = new THREE.Mesh(new THREE.PlaneGeometry(0.85, 0.6),
-        new THREE.MeshStandardMaterial({ color: side ? 0x2b2620 : 0xe8e2d2, side: THREE.DoubleSide }));
+        new THREE.MeshLambertMaterial({ color: side ? 0x2b2620 : 0xe8e2d2, side: THREE.DoubleSide }));
       cloth.position.set(0.46, 2.72, 0);
       g.add(cloth);
       var tip = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.18, 4), brassM);
@@ -1287,11 +930,11 @@
   /* ------------------------------ props */
   ENGINE.props = function (ctx, heightAt) {
     var scene = ctx.scene;
-    var stoneM = new THREE.MeshStandardMaterial({ color: 0x8d8371 });
-    var stoneDark = new THREE.MeshStandardMaterial({ color: 0x6b6354 });
-    var waterM = new THREE.MeshStandardMaterial({ color: 0x2f3a3d });
-    var woodM = new THREE.MeshStandardMaterial({ color: 0x5c4f3a });
-    var ropeM = new THREE.MeshStandardMaterial({ color: 0x8a7a5a });
+    var stoneM = new THREE.MeshLambertMaterial({ color: 0x8d8371 });
+    var stoneDark = new THREE.MeshLambertMaterial({ color: 0x6b6354 });
+    var waterM = new THREE.MeshLambertMaterial({ color: 0x2f3a3d });
+    var woodM = new THREE.MeshLambertMaterial({ color: 0x5c4f3a });
+    var ropeM = new THREE.MeshLambertMaterial({ color: 0x8a7a5a });
     var H = U.hash2;
 
     function well(wx, wz, big) {
@@ -1322,7 +965,7 @@
         cap.castShadow = true;
         g.add(cap);
       }
-      var mouth = new THREE.Mesh(new THREE.CircleGeometry(R - 0.15, 18), new THREE.MeshStandardMaterial({ color: 0x100c08 }));
+      var mouth = new THREE.Mesh(new THREE.CircleGeometry(R - 0.15, 18), new THREE.MeshLambertMaterial({ color: 0x100c08 }));
       mouth.rotation.x = -Math.PI / 2; mouth.position.y = WH - 0.03; g.add(mouth);
       var water = new THREE.Mesh(new THREE.CircleGeometry(R - 0.22, 16), waterM);
       water.rotation.x = -Math.PI / 2; water.position.y = WH - 0.05; g.add(water);
@@ -1354,9 +997,9 @@
     function ridgeTent(x, z, dark, w, d, h) {
       w = w || 3.6; d = d || 4.4; h = h || 1.3;
       var g = new THREE.Group();
-      var feltM = new THREE.MeshStandardMaterial({ color: dark ? 0x4b4437 : 0xb9ac92, side: THREE.DoubleSide });
-      var innerM = new THREE.MeshStandardMaterial({ color: 0x16100b, side: THREE.DoubleSide });
-      var wallM = new THREE.MeshStandardMaterial({ color: dark ? 0x322c23 : 0x8f826a, side: THREE.DoubleSide });
+      var feltM = new THREE.MeshLambertMaterial({ color: dark ? 0x4b4437 : 0xb9ac92, side: THREE.DoubleSide });
+      var innerM = new THREE.MeshLambertMaterial({ color: 0x16100b, side: THREE.DoubleSide });
+      var wallM = new THREE.MeshLambertMaterial({ color: dark ? 0x322c23 : 0x8f826a, side: THREE.DoubleSide });
       function roof(scale, dy, mat, sagAmt) {
         var nu = 16, nz = 12;
         var geo = new THREE.BufferGeometry();
@@ -1428,8 +1071,8 @@
 
     /* Lambert, not Phong: the static merge only folds Lambert parts, and with
        shininess 0 the faceted look is identical. */
-    var rockM = new THREE.MeshStandardMaterial({ color: 0x8f7f68, flatShading: true });
-    var rockDarkM = new THREE.MeshStandardMaterial({ color: 0x5d5342, flatShading: true });
+    var rockM = new THREE.MeshLambertMaterial({ color: 0x8f7f68, flatShading: true });
+    var rockDarkM = new THREE.MeshLambertMaterial({ color: 0x5d5342, flatShading: true });
     function rock(px, pz, s) {
       var g = new THREE.Group();
       for (var l = 0; l < 3; l++) {
@@ -1453,7 +1096,7 @@
 
     function scrubField(n, seed) {
       var geo = new THREE.ConeGeometry(0.13, 0.46, 4, 1);
-      var scrub = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color: 0x6f6547 }), n);
+      var scrub = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ color: 0x6f6547 }), n);
       var d = new THREE.Object3D();
       for (var i = 0; i < n; i++) {
         var a = H(i + (seed || 0), 1) * Math.PI * 2, r = 5 + Math.pow(H(i + (seed || 0), 2), 0.6) * 52;
@@ -1471,7 +1114,7 @@
     }
 
     function pebbleField(n, x0, z0, spanX, spanZ) {
-      var pebbles = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ color: 0x8b7658 }), n);
+      var pebbles = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0), new THREE.MeshLambertMaterial({ color: 0x8b7658 }), n);
       var d = new THREE.Object3D();
       for (var i = 0; i < n; i++) {
         var x = (x0 || -34) + Math.random() * (spanX || 68);
@@ -1491,8 +1134,8 @@
     var PALMS = [];
     function palm(x, z, h, lean, simple) {
       var g = new THREE.Group();
-      var trunkMat = new THREE.MeshStandardMaterial({ color: 0x6a5940 });
-      var ringMat = new THREE.MeshStandardMaterial({ color: 0x574732 });
+      var trunkMat = new THREE.MeshLambertMaterial({ color: 0x6a5940 });
+      var ringMat = new THREE.MeshLambertMaterial({ color: 0x574732 });
       var leanX = lean === undefined ? 0.8 : lean;
       var segs = 6;
       for (var s = 0; s < segs; s++) {
@@ -1515,9 +1158,9 @@
       crown.position.set(leanX, h, 0);
       g.add(crown);
       PALMS.push({ crown: crown, phase: Math.random() * 6.28 });
-      var frondMat = new THREE.MeshStandardMaterial({ color: 0x6b7d49 });
-      var deadMat = new THREE.MeshStandardMaterial({ color: 0x6b5836 });
-      var core = new THREE.Mesh(new THREE.SphereGeometry(0.24, 8, 6), new THREE.MeshStandardMaterial({ color: 0x5b6a3e }));
+      var frondMat = new THREE.MeshLambertMaterial({ color: 0x6b7d49 });
+      var deadMat = new THREE.MeshLambertMaterial({ color: 0x6b5836 });
+      var core = new THREE.Mesh(new THREE.SphereGeometry(0.24, 8, 6), new THREE.MeshLambertMaterial({ color: 0x5b6a3e }));
       core.position.y = 0.05; crown.add(core);
       function frond(a, len, lift, droop, mat, simpleF) {
         var root = new THREE.Group();
@@ -1560,7 +1203,7 @@
       for (var d = 0; d < 4; d++) {
         crown.add(frond((d / 4) * Math.PI * 2 + 0.7, 1.3, -0.15, -0.5, deadMat, true));
       }
-      var dates = new THREE.Mesh(new THREE.SphereGeometry(0.16, 7, 5), new THREE.MeshStandardMaterial({ color: 0x9a6f2e }));
+      var dates = new THREE.Mesh(new THREE.SphereGeometry(0.16, 7, 5), new THREE.MeshLambertMaterial({ color: 0x9a6f2e }));
       dates.position.set(0.12, -0.12, 0.1);
       crown.add(dates);
       g.position.set(x, heightAt(x, z), z);
@@ -1572,7 +1215,7 @@
       for (var rd = 0; rd < (n || 26); rd++) {
         var ra = (rd / (n || 26)) * Math.PI * 2 + 0.2;
         var rr = 2.0 + Math.random() * 0.5;
-        var reed = new THREE.Mesh(new THREE.ConeGeometry(0.02, 0.5 + Math.random() * 0.5, 4), new THREE.MeshStandardMaterial({ color: 0x6f7a4a }));
+        var reed = new THREE.Mesh(new THREE.ConeGeometry(0.02, 0.5 + Math.random() * 0.5, 4), new THREE.MeshLambertMaterial({ color: 0x6f7a4a }));
         reed.position.set(x + Math.cos(ra) * rr, 0.3, z + Math.sin(ra) * rr);
         reed.rotation.z = (Math.random() - 0.5) * 0.3;
         scene.add(reed);
@@ -1580,10 +1223,10 @@
     }
 
     function campClutter(x, z, parent) {
-      var sackM = new THREE.MeshStandardMaterial({ color: 0x9a8462 });
-      var sackM2 = new THREE.MeshStandardMaterial({ color: 0x7d6a4e });
-      var jarM = new THREE.MeshStandardMaterial({ color: 0x8a7a5a });
-      var spearM = new THREE.MeshStandardMaterial({ color: 0x6b5f4a });
+      var sackM = new THREE.MeshLambertMaterial({ color: 0x9a8462 });
+      var sackM2 = new THREE.MeshLambertMaterial({ color: 0x7d6a4e });
+      var jarM = new THREE.MeshLambertMaterial({ color: 0x8a7a5a });
+      var spearM = new THREE.MeshLambertMaterial({ color: 0x6b5f4a });
       var g = new THREE.Group();
       for (var k = 0; k < 4; k++) {
         var s = new THREE.Mesh(new THREE.SphereGeometry(0.22, 7, 5), k % 2 ? sackM : sackM2);
@@ -1599,7 +1242,7 @@
         spe.rotation.z = 0.35 + sp * 0.06;
         spe.castShadow = true; g.add(spe);
       }
-      var pit = new THREE.Mesh(new THREE.CircleGeometry(0.45, 10), new THREE.MeshStandardMaterial({ color: 0x2a241d }));
+      var pit = new THREE.Mesh(new THREE.CircleGeometry(0.45, 10), new THREE.MeshLambertMaterial({ color: 0x2a241d }));
       pit.rotation.x = -Math.PI / 2; pit.position.set(0.1, 0.02, -0.7); g.add(pit);
       for (var st = 0; st < 7; st++) {
         var a = st / 7 * Math.PI * 2;
@@ -1612,18 +1255,6 @@
       return g;
     }
 
-    /* the authored mount, shared by every field: one merged body and tack,
-       four instanced legs from the same foundry. The primitive stand-in below
-       remains the fallback when parts.js is absent. */
-    var KIT_LEGS = {};
-    function kitLegGeo(tier) {
-      if (KIT_LEGS[tier]) return KIT_LEGS[tier];
-      var p = ENGINE.merge.kitParts(tier === 'hero' ? 'horse.leg.hero' : 'horse.leg',
-        { hide: 0x5b4630, hoof: 0x201b15 });
-      if (!p) return null;
-      KIT_LEGS[tier] = ENGINE.merge.mergeParts(p);
-      return KIT_LEGS[tier];
-    }
     /* horse: a carved mount with its tack. opts.noLegs builds the body only
        and records the four hip pivots (g.userData.legHips) so a cavalry
        squadron can swing the legs as instances — the gallop without one
@@ -1631,40 +1262,8 @@
     function horse(x, z, ry, dark, parent, opts) {
       opts = opts || {};
       var g = new THREE.Group();
-      var kitKey = opts.noLegs ? 'horse.squad' : 'horse.hero';
-      var kit = ENGINE.merge.kitParts(kitKey, {
-        hide: dark ? 0x2a241d : 0x5b4630,
-        mane: dark ? 0x17130e : 0x1e1a13,
-        tack: dark ? 0x2c2318 : 0x6e4c2b,
-        hoof: dark ? 0x17130e : 0x201b15
-      });
-      if (kit) {
-        var km = new THREE.Mesh(ENGINE.merge.mergeParts(kit), kitMat());
-        km.castShadow = true; km.receiveShadow = true;
-        g.add(km);
-        var hips = [[0.62, 1.30, 0.17], [0.62, 1.30, -0.17], [-0.62, 1.30, 0.17], [-0.62, 1.30, -0.17]];
-        if (opts.noLegs) {
-          g.userData.legHips = hips;
-        } else {
-          var lg = kitLegGeo(opts.noLegs ? 'squad' : 'hero');
-          if (lg) {
-            var legs = new THREE.InstancedMesh(lg, kitMat(), 4);
-            var d = new THREE.Object3D();
-            for (var li = 0; li < 4; li++) {
-              d.position.set(hips[li][0], hips[li][1], hips[li][2]);
-              d.rotation.set(0, 0, 0); d.scale.set(1, 1, 1);
-              d.updateMatrix(); legs.setMatrixAt(li, d.matrix);
-            }
-            legs.castShadow = true; legs.receiveShadow = true;
-            g.add(legs);
-          }
-        }
-        g.position.set(x, 0, z); g.rotation.y = ry;
-        (parent || scene).add(g);
-        return g;
-      }
-      var bm = new THREE.MeshStandardMaterial({ color: dark ? 0x2a241d : 0x5b4630 });
-      var darkM = new THREE.MeshStandardMaterial({ color: 0x201b15 });
+      var bm = new THREE.MeshLambertMaterial({ color: dark ? 0x2a241d : 0x5b4630 });
+      var darkM = new THREE.MeshLambertMaterial({ color: 0x201b15 });
       var body = new THREE.Mesh(new THREE.SphereGeometry(0.8, 14, 10), bm);
       body.scale.set(1.3, 0.36, 0.32);
       body.position.y = 1.55; g.add(body);
@@ -1702,16 +1301,16 @@
         var hoof = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.075, 0.11, 6), darkM);
         hoof.position.set(sx, 0.055, sz); g.add(hoof);
       }
-      var blanket = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.05, 0.5), new THREE.MeshStandardMaterial({ color: dark ? 0x33291f : 0x8f6b40 }));
+      var blanket = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.05, 0.5), new THREE.MeshLambertMaterial({ color: dark ? 0x33291f : 0x8f6b40 }));
       blanket.position.set(-0.05, 1.83, 0); g.add(blanket);
-      var saddle = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.12, 0.38), new THREE.MeshStandardMaterial({ color: dark ? 0x2a2219 : 0x6b4a2c }));
+      var saddle = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.12, 0.38), new THREE.MeshLambertMaterial({ color: dark ? 0x2a2219 : 0x6b4a2c }));
       saddle.position.set(-0.05, 1.92, 0); g.add(saddle);
-      var girth = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.55, 0.4), new THREE.MeshStandardMaterial({ color: 0x3a2c1e }));
+      var girth = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.55, 0.4), new THREE.MeshLambertMaterial({ color: 0x3a2c1e }));
       girth.position.set(0.2, 1.55, 0); g.add(girth);
-      var bridle = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.03, 0.03), new THREE.MeshStandardMaterial({ color: 0x3a2c1e }));
+      var bridle = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.03, 0.03), new THREE.MeshLambertMaterial({ color: 0x3a2c1e }));
       bridle.position.set(1.58, 2.36, 0); bridle.rotation.z = -0.5; g.add(bridle);
       if (dark) {
-        var cap = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.38, 0.5), new THREE.MeshStandardMaterial({ color: 0x3a3126 }));
+        var cap = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.38, 0.5), new THREE.MeshLambertMaterial({ color: 0x3a3126 }));
         cap.position.set(-0.1, 1.62, 0); g.add(cap);
       }
       g.position.set(x, 0, z); g.rotation.y = ry;
@@ -1723,17 +1322,8 @@
     function camel(x, z, ry, parent, opts) {
       opts = opts || {};
       var g = new THREE.Group();
-      var kit = ENGINE.merge.kitParts('camel.squad', { hide: 0x8f6c44, pack: 0x63502f, tack: 0x54391b });
-      if (kit) {
-        var cm = new THREE.Mesh(ENGINE.merge.mergeParts(kit), kitMat());
-        cm.castShadow = true; cm.receiveShadow = true;
-        g.add(cm);
-        g.position.set(x, 0, z); g.rotation.y = ry;
-        (parent || scene).add(g);
-        return g;
-      }
-      var m = new THREE.MeshStandardMaterial({ color: 0xb59a6d });
-      var darkM = new THREE.MeshStandardMaterial({ color: 0x7a6446 });
+      var m = new THREE.MeshLambertMaterial({ color: 0xb59a6d });
+      var darkM = new THREE.MeshLambertMaterial({ color: 0x7a6446 });
       var body = new THREE.Mesh(new THREE.SphereGeometry(0.9, 12, 8), m);
       body.scale.set(1.15, 0.42, 0.4); body.position.y = 1.62; g.add(body);
       var hump = new THREE.Mesh(new THREE.SphereGeometry(0.5, 10, 8), m);
@@ -1751,12 +1341,12 @@
         var ear = new THREE.Mesh(new THREE.ConeGeometry(0.025, 0.1, 4), m);
         ear.position.set(1.06, 2.92, zz); g.add(ear);
       });
-      var halter = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.5, 0.03), new THREE.MeshStandardMaterial({ color: 0x6a4a2a }));
+      var halter = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.5, 0.03), new THREE.MeshLambertMaterial({ color: 0x6a4a2a }));
       halter.position.set(1.24, 2.55, 0); halter.rotation.z = 0.2; g.add(halter);
       var pack = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.44, 0.52), darkM);
       pack.position.set(-0.5, 1.9, 0.36); g.add(pack);
       var pack2 = pack.clone(); pack2.position.z = -0.36; g.add(pack2);
-      var rope = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.02, 4, 12), new THREE.MeshStandardMaterial({ color: 0x6a4a2a }));
+      var rope = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.02, 4, 12), new THREE.MeshLambertMaterial({ color: 0x6a4a2a }));
       rope.rotation.x = Math.PI / 2; rope.position.set(-0.5, 1.62, 0); g.add(rope);
       for (var l = 0; l < 4; l++) {
         var sx = l < 2 ? 0.58 : -0.58, sz = l % 2 ? 0.19 : -0.19;
@@ -1787,9 +1377,9 @@
       /* yaw then pitch: the default XYZ order pitches around the world axis
          after the yaw, and an arrow mid-arc reads sideways — a quarter turn */
       g.rotation.order = 'YXZ';
-      var wood = new THREE.MeshStandardMaterial({ color: 0x8a744f });
-      var iron = new THREE.MeshStandardMaterial({ color: 0xb9b4a6 });
-      var fletch = new THREE.MeshStandardMaterial({ color: 0xe8e2d2 });
+      var wood = new THREE.MeshLambertMaterial({ color: 0x8a744f });
+      var iron = new THREE.MeshLambertMaterial({ color: 0xb9b4a6 });
+      var fletch = new THREE.MeshLambertMaterial({ color: 0xe8e2d2 });
       var shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.92, 4), wood);
       shaft.rotation.x = Math.PI / 2; g.add(shaft);
       var head = new THREE.Mesh(new THREE.ConeGeometry(0.032, 0.14, 4), iron);
@@ -1863,10 +1453,10 @@
       var seed = opts.seed === undefined ? 0 : opts.seed;
       var ruin = opts.ruin === undefined ? 0 : opts.ruin;
       var tone = opts.tone || {};
-      var sM = new THREE.MeshStandardMaterial({ color: tone.stone === undefined ? 0x8d8371 : tone.stone });
-      var sdM = new THREE.MeshStandardMaterial({ color: tone.dark === undefined ? 0x6b6354 : tone.dark });
-      var trimM = new THREE.MeshStandardMaterial({ color: tone.trim === undefined ? 0x9a917e : tone.trim });
-      var holeM = new THREE.MeshStandardMaterial({ color: 0x14100c });
+      var sM = new THREE.MeshLambertMaterial({ color: tone.stone === undefined ? 0x8d8371 : tone.stone });
+      var sdM = new THREE.MeshLambertMaterial({ color: tone.dark === undefined ? 0x6b6354 : tone.dark });
+      var trimM = new THREE.MeshLambertMaterial({ color: tone.trim === undefined ? 0x9a917e : tone.trim });
+      var holeM = new THREE.MeshLambertMaterial({ color: 0x14100c });
       var g = new THREE.Group();
       var i, k;
       /* two battered lifts with a string course between them */
@@ -1979,7 +1569,7 @@
       }
       parts.push({ geo: new THREE.SphereGeometry(0.14, 7, 5), p: [0.09, trunkH - 0.10, 0.06], c: dateC });
       var palmGeo = mergeParts(parts);
-      var grove = new THREE.InstancedMesh(palmGeo, new THREE.MeshStandardMaterial({ vertexColors: true }), n);
+      var grove = new THREE.InstancedMesh(palmGeo, new THREE.MeshLambertMaterial({ vertexColors: true }), n);
       var dmy = new THREE.Object3D();
       var cols = opts.rows ? Math.ceil(Math.sqrt(n * w / Math.max(1, d))) : 0;
       var rowN = opts.rows ? Math.ceil(n / cols) : 0;
@@ -2005,7 +1595,7 @@
       var walls = null;
       if (opts.wall) {
         walls = new THREE.Group();
-        var wallM = new THREE.MeshStandardMaterial({ color: 0x6b6354 });
+        var wallM = new THREE.MeshLambertMaterial({ color: 0x6b6354 });
         var pad = 0.9;
         [[w / 2 + pad, 0, 0, d + pad * 2], [-w / 2 - pad, 0, 0, d + pad * 2], [0, d / 2 + pad, w + pad * 2, 0], [0, -d / 2 - pad, w + pad * 2, 0]].forEach(function (e, ei) {
           var wx = x0 + w / 2 + e[0], wz = z0 + d / 2 + e[1];
@@ -2125,7 +1715,7 @@
         lite ? { geo: armSoloGeo, p: [-0.185, 0.9, 0.02], r: [0, 0, 0.22], c: bodyC } : null
       ];
       var manGeo = mergeParts(manParts.filter(Boolean));
-      var men = new THREE.InstancedMesh(manGeo, new THREE.MeshStandardMaterial({ vertexColors: true }), count);
+      var men = new THREE.InstancedMesh(manGeo, new THREE.MeshLambertMaterial({ vertexColors: true }), count);
       men.castShadow = castCrowd;
       /* each leg pivots at the hip (y 0.56): thigh, knee-bent shin and foot in
          one rigid piece — the knee reads even at crowd distance */
@@ -2140,8 +1730,8 @@
         { geo: shinGeo, p: [0.08, -0.44, 0.03], r: [-0.14, 0, -0.04], c: legC },
         { geo: footGeo, p: [0.08, -0.53, 0.05], c: legC }
       ]);
-      var legsL = new THREE.InstancedMesh(legLGeo, new THREE.MeshStandardMaterial({ vertexColors: true }), count);
-      var legsR = new THREE.InstancedMesh(legRGeo, new THREE.MeshStandardMaterial({ vertexColors: true }), count);
+      var legsL = new THREE.InstancedMesh(legLGeo, new THREE.MeshLambertMaterial({ vertexColors: true }), count);
+      var legsR = new THREE.InstancedMesh(legRGeo, new THREE.MeshLambertMaterial({ vertexColors: true }), count);
       legsL.castShadow = castCrowd; legsR.castShadow = castCrowd;
       /* the spear is its own instance so the whole hedge can level and thrust */
       var spearGeo = mergeParts([
@@ -2149,7 +1739,7 @@
         { geo: tipGeo, p: [0, -0.05 + h / 2 + 0.1, 0], c: ironC },
         { geo: buttGeo, p: [0, -0.05 - h / 2 - 0.04, 0], r: [Math.PI, 0, 0], c: ironC }
       ]);
-      var spears = new THREE.InstancedMesh(spearGeo, new THREE.MeshStandardMaterial({ vertexColors: true }), count);
+      var spears = new THREE.InstancedMesh(spearGeo, new THREE.MeshLambertMaterial({ vertexColors: true }), count);
       spears.castShadow = castCrowd;
       /* the weapon arm, one instance per man (pivot at the shoulder): it swings
          with the march and carries the fight — the chop, the thrust, the guard */
@@ -2163,7 +1753,7 @@
       /* a lite crowd keeps its off arm baked into the body: only the weapon
          arm is instanced, so a 3,000-man field pays for 3,000, not 6,000 */
       var armCount = lite ? count : count * 2;
-      var arms = new THREE.InstancedMesh(armGeo, new THREE.MeshStandardMaterial({ vertexColors: true }), armCount);
+      var arms = new THREE.InstancedMesh(armGeo, new THREE.MeshLambertMaterial({ vertexColors: true }), armCount);
       arms.castShadow = castCrowd;
       /* the sword, one per man who draws it, point-down at the hip when calm
          and only in the hand during the fight: blade, guard and grip in one
@@ -2177,7 +1767,7 @@
         { geo: new THREE.CylinderGeometry(0.022, 0.026, 0.14, 5), p: [0, 0.02, 0], c: gripC }
       ]);
       var shieldsPer = side ? 3 : 2;
-      var shields = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.34, 0.34, 0.04, 12), new THREE.MeshStandardMaterial({ color: 0xffffff }), squads * shieldsPer);
+      var shields = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.34, 0.34, 0.04, 12), new THREE.MeshLambertMaterial({ color: 0xffffff }), squads * shieldsPer);
       if (shields.setColorAt) {
         var palette = side ? [0x5a4f3c, 0x4b3f31, 0x5c3a2f] : [0xb5a583, 0xa8977a];
         for (var ci = 0; ci < squads * shieldsPer; ci++) {
@@ -2186,9 +1776,9 @@
         }
         shields.instanceColor.needsUpdate = true;
       }
-      var rims = new THREE.InstancedMesh(new THREE.TorusGeometry(0.345, 0.02, 5, 14), new THREE.MeshStandardMaterial({ color: side ? 0x565043 : 0xc39a33 }), opts.rims === false ? 1 : squads * shieldsPer);
+      var rims = new THREE.InstancedMesh(new THREE.TorusGeometry(0.345, 0.02, 5, 14), new THREE.MeshLambertMaterial({ color: side ? 0x565043 : 0xc39a33 }), opts.rims === false ? 1 : squads * shieldsPer);
       rims.visible = opts.rims !== false;
-      var helms = new THREE.InstancedMesh(new THREE.SphereGeometry(0.145, 8, 6, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: side ? 0x565043 : 0x9a9382 }), squads);
+      var helms = new THREE.InstancedMesh(new THREE.SphereGeometry(0.145, 8, 6, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshLambertMaterial({ color: side ? 0x565043 : 0x9a9382 }), squads);
       shields.castShadow = castCrowd;
       var sq = [], recs = [], idx = 0, swIdx = 0;
       for (var s = 0; s < squads; s++) {
@@ -2250,7 +1840,7 @@
         }
       }
       /* the sword slots: exactly the men who draw one — nothing more */
-      var swords = new THREE.InstancedMesh(swordGeo, new THREE.MeshStandardMaterial({ vertexColors: true }), swIdx);
+      var swords = new THREE.InstancedMesh(swordGeo, new THREE.MeshLambertMaterial({ vertexColors: true }), swIdx);
       swords.castShadow = castCrowd;
       scene.add(men); scene.add(legsL); scene.add(legsR); scene.add(spears); scene.add(arms); scene.add(swords); scene.add(shields); scene.add(rims); scene.add(helms);
       /* these matrices are rewritten every frame: tell the driver to expect it */
@@ -2499,17 +2089,16 @@
           opts.scene.remove(rider.group);
           /* seated on the saddle, facing the head: the spine is the seat's axis */
           rider.group.remove(rider.stump); rider.group.remove(rider.stepLeg);
-          rider.group.position.set(hx - 0.05 * hs, 1.51 * hs, hz);
+          rider.group.position.set(hx - 0.05 * hs, 1.42 * hs, hz);
           rider.group.rotation.y = jr + Math.PI / 2;
           g.add(rider.group);
           var cy = Math.cos(jr), sy = Math.sin(jr);
           var hips = [];
-          var legY = body.userData.legHips ? body.userData.legHips[0][1] : 1.26;
           for (var l = 0; l < 4; l++) {
             var sx = l < 2 ? 0.62 : -0.62, sz = l % 2 ? 0.17 : -0.17;
             hips.push([
               hx + hs * (sx * cy + sz * sy),
-              legY * hs,
+              1.26 * hs,
               hz + hs * (-sx * sy + sz * cy)
             ]);
           }
@@ -2518,19 +2107,15 @@
       }
       g.traverse(function (o) { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
       ENGINE.merge.mergeMeshList(ENGINE.merge.collectMergeable(g), g, true);
-      /* the legs: the authored leg when the foundry is present, otherwise the
-         primitive thigh/shin/hoof; hip at the origin either way */
+      /* the legs: thigh, knee-bent shin and hoof, hip at the origin */
       var legC = new THREE.Color(dark ? 0x2a241d : 0x5b4630);
       var hoofC = new THREE.Color(0x201b15);
-      var kitLegParts = ENGINE.merge.kitParts('horse.leg', {
-        hide: dark ? 0x2a241d : 0x5b4630, hoof: dark ? 0x17130e : 0x201b15
-      });
-      var legGeo = kitLegParts ? ENGINE.merge.mergeParts(kitLegParts) : ENGINE.merge.mergeParts([
+      var legGeo = ENGINE.merge.mergeParts([
         { geo: new THREE.CylinderGeometry(0.07, 0.09, 0.62, 6), p: [0, -0.31, 0], c: legC },
         { geo: new THREE.CylinderGeometry(0.045, 0.06, 0.58, 6), p: [0, -0.9096, 0.029], r: [-0.1, 0, 0], c: legC },
         { geo: new THREE.CylinderGeometry(0.065, 0.075, 0.11, 6), p: [0, -1.254, 0.063], r: [-0.1, 0, 0], c: hoofC }
       ]);
-      var legs = new THREE.InstancedMesh(legGeo, kitMat(), mounts.length * 4);
+      var legs = new THREE.InstancedMesh(legGeo, new THREE.MeshLambertMaterial({ vertexColors: true }), mounts.length * 4);
       legs.castShadow = true;
       if (legs.instanceMatrix.setUsage) legs.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       g.add(legs);
@@ -3491,10 +3076,7 @@
         else { director.setMode('phase'); }
       },
       setLang: o.setLang || function () {},
-      info: function () {
-        var f = ctx.film ? ctx.film.stats() : null;
-        return { calls: f ? f.calls : renderer.info.render.calls, tris: f ? f.triangles : renderer.info.render.triangles, geoms: renderer.info.memory.geometries };
-      },
+      info: function () { return { calls: renderer.info.render.calls, tris: renderer.info.render.triangles, geoms: renderer.info.memory.geometries }; },
       sceneStats: sceneStats,
       scene: scene,
       benchMass: o.crowdEnv ? function (n) { return ENGINE.crowd.bench(o.crowdEnv(), n); } : function () { return 0; },
