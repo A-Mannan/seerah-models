@@ -1,0 +1,699 @@
+{
+  "method": "Private neutral-light bench; explicit mixer increments vs absolute seek. SoleY is a local-vertex estimate around the foot joint, not an IK/contact acceptance probe. Terrain is the bench plane only.",
+  "results": [
+    {
+      "activeClips": [
+        "Armature|Walk"
+      ],
+      "clipInventory": [
+        {
+          "name": "Armature|ArmatureAction",
+          "short": "ArmatureAction",
+          "duration": 1.0333333015441895
+        },
+        {
+          "name": "Armature|Run",
+          "short": "Run",
+          "duration": 1.0333333015441895
+        },
+        {
+          "name": "Armature|Run_Left",
+          "short": "Run_Left",
+          "duration": 1.0333333015441895
+        },
+        {
+          "name": "Armature|Run_Right",
+          "short": "Run_Right",
+          "duration": 1.0333333015441895
+        },
+        {
+          "name": "Armature|Run_To_Stop",
+          "short": "Run_To_Stop",
+          "duration": 1.0333333015441895
+        },
+        {
+          "name": "Armature|Walk",
+          "short": "Walk",
+          "duration": 1.0333333015441895
+        },
+        {
+          "name": "Armature|Walk_Left",
+          "short": "Walk_Left",
+          "duration": 1.0333333015441895
+        },
+        {
+          "name": "Armature|Walk_Right",
+          "short": "Walk_Right",
+          "duration": 1.0333333015441895
+        }
+      ],
+      "sizes": [
+        0.34164177458337525,
+        1.4106211876885177,
+        2.45
+      ],
+      "bones": 66,
+      "count": 1,
+      "setupErrors": [],
+      "rates": [
+        {
+          "rate": 0.5,
+          "maxAbsDifference": 3.3584246494910985e-15,
+          "finalClipTime": 0.7553666434288014,
+          "target": 0.7553666434288024
+        },
+        {
+          "rate": 1,
+          "maxAbsDifference": 3.3584246494910985e-15,
+          "finalClipTime": 0.7553666434288014,
+          "target": 0.7553666434288024
+        },
+        {
+          "rate": 1.5,
+          "maxAbsDifference": 3.3584246494910985e-15,
+          "finalClipTime": 0.7553666434288014,
+          "target": 0.7553666434288024
+        },
+        {
+          "rate": 2,
+          "maxAbsDifference": 3.3584246494910985e-15,
+          "finalClipTime": 0.7553666434288014,
+          "target": 0.7553666434288024
+        }
+      ],
+      "feet": [
+        {
+          "name": "FootBL_010",
+          "joint": [
+            0.1182,
+            0.1742,
+            -0.8612
+          ],
+          "vertexSamples": 296,
+          "estimatedSoleY": 0.0518,
+          "terrainY": 0
+        },
+        {
+          "name": "FootBR_019",
+          "joint": [
+            -0.1182,
+            0.1016,
+            -0.5144
+          ],
+          "vertexSamples": 310,
+          "estimatedSoleY": 0.0262,
+          "terrainY": 0
+        },
+        {
+          "name": "FootFL_032",
+          "joint": [
+            0.1147,
+            0.0701,
+            0.0033
+          ],
+          "vertexSamples": 777,
+          "estimatedSoleY": -0.0016,
+          "terrainY": 0
+        },
+        {
+          "name": "FootFR_037",
+          "joint": [
+            -0.1117,
+            0.1619,
+            0.4759
+          ],
+          "vertexSamples": 482,
+          "estimatedSoleY": 0.0647,
+          "terrainY": 0
+        }
+      ],
+      "cargoContact": null,
+      "render": {
+        "frame": 22,
+        "calls": 30,
+        "triangles": 4742,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": 9742307,
+      "id": "horse-walk",
+      "consoleErrors": [],
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "activeClips": [
+        "Armature|Run"
+      ],
+      "clipInventory": [
+        {
+          "name": "Armature|ArmatureAction",
+          "short": "ArmatureAction",
+          "duration": 1.0333333015441895
+        },
+        {
+          "name": "Armature|Run",
+          "short": "Run",
+          "duration": 1.0333333015441895
+        },
+        {
+          "name": "Armature|Run_Left",
+          "short": "Run_Left",
+          "duration": 1.0333333015441895
+        },
+        {
+          "name": "Armature|Run_Right",
+          "short": "Run_Right",
+          "duration": 1.0333333015441895
+        },
+        {
+          "name": "Armature|Run_To_Stop",
+          "short": "Run_To_Stop",
+          "duration": 1.0333333015441895
+        },
+        {
+          "name": "Armature|Walk",
+          "short": "Walk",
+          "duration": 1.0333333015441895
+        },
+        {
+          "name": "Armature|Walk_Left",
+          "short": "Walk_Left",
+          "duration": 1.0333333015441895
+        },
+        {
+          "name": "Armature|Walk_Right",
+          "short": "Walk_Right",
+          "duration": 1.0333333015441895
+        }
+      ],
+      "sizes": [
+        0.34164177458337525,
+        1.4106211876885177,
+        2.45
+      ],
+      "bones": 66,
+      "count": 1,
+      "setupErrors": [],
+      "rates": [
+        {
+          "rate": 0.5,
+          "maxAbsDifference": 5.828670879282072e-15,
+          "finalClipTime": 0.7553666434288014,
+          "target": 0.7553666434288024
+        },
+        {
+          "rate": 1,
+          "maxAbsDifference": 5.828670879282072e-15,
+          "finalClipTime": 0.7553666434288014,
+          "target": 0.7553666434288024
+        },
+        {
+          "rate": 1.5,
+          "maxAbsDifference": 5.828670879282072e-15,
+          "finalClipTime": 0.7553666434288014,
+          "target": 0.7553666434288024
+        },
+        {
+          "rate": 2,
+          "maxAbsDifference": 5.828670879282072e-15,
+          "finalClipTime": 0.7553666434288014,
+          "target": 0.7553666434288024
+        }
+      ],
+      "feet": [
+        {
+          "name": "FootBL_010",
+          "joint": [
+            0.1359,
+            0.1022,
+            -0.4551
+          ],
+          "vertexSamples": 332,
+          "estimatedSoleY": 0.0101,
+          "terrainY": 0
+        },
+        {
+          "name": "FootBR_019",
+          "joint": [
+            -0.133,
+            0.235,
+            -0.155
+          ],
+          "vertexSamples": 397,
+          "estimatedSoleY": 0.1562,
+          "terrainY": 0
+        },
+        {
+          "name": "FootFL_032",
+          "joint": [
+            0.1459,
+            0.3738,
+            0.6768
+          ],
+          "vertexSamples": 213,
+          "estimatedSoleY": 0.313,
+          "terrainY": 0
+        },
+        {
+          "name": "FootFR_037",
+          "joint": [
+            -0.1487,
+            0.5466,
+            0.1583
+          ],
+          "vertexSamples": 409,
+          "estimatedSoleY": 0.5102,
+          "terrainY": 0
+        }
+      ],
+      "cargoContact": null,
+      "render": {
+        "frame": 23,
+        "calls": 30,
+        "triangles": 4742,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": 11952212,
+      "id": "horse-run",
+      "consoleErrors": [],
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "activeClips": [
+        "Armature|ArmatureAction"
+      ],
+      "clipInventory": [
+        {
+          "name": "Armature|ArmatureAction",
+          "short": "ArmatureAction",
+          "duration": 1.0333333015441895
+        },
+        {
+          "name": "Armature|Run",
+          "short": "Run",
+          "duration": 1.0333333015441895
+        },
+        {
+          "name": "Armature|Run_Left",
+          "short": "Run_Left",
+          "duration": 1.0333333015441895
+        },
+        {
+          "name": "Armature|Run_Right",
+          "short": "Run_Right",
+          "duration": 1.0333333015441895
+        },
+        {
+          "name": "Armature|Run_To_Stop",
+          "short": "Run_To_Stop",
+          "duration": 1.0333333015441895
+        },
+        {
+          "name": "Armature|Walk",
+          "short": "Walk",
+          "duration": 1.0333333015441895
+        },
+        {
+          "name": "Armature|Walk_Left",
+          "short": "Walk_Left",
+          "duration": 1.0333333015441895
+        },
+        {
+          "name": "Armature|Walk_Right",
+          "short": "Walk_Right",
+          "duration": 1.0333333015441895
+        }
+      ],
+      "sizes": [
+        0.34164177458337525,
+        1.4106211876885177,
+        2.45
+      ],
+      "bones": 66,
+      "count": 1,
+      "setupErrors": [],
+      "rates": [
+        {
+          "rate": 0.5,
+          "maxAbsDifference": 9.992007221626409e-16,
+          "finalClipTime": 0.7553666434288014,
+          "target": 0.7553666434288024
+        },
+        {
+          "rate": 1,
+          "maxAbsDifference": 9.992007221626409e-16,
+          "finalClipTime": 0.7553666434288014,
+          "target": 0.7553666434288024
+        },
+        {
+          "rate": 1.5,
+          "maxAbsDifference": 9.992007221626409e-16,
+          "finalClipTime": 0.7553666434288014,
+          "target": 0.7553666434288024
+        },
+        {
+          "rate": 2,
+          "maxAbsDifference": 9.992007221626409e-16,
+          "finalClipTime": 0.7553666434288014,
+          "target": 0.7553666434288024
+        }
+      ],
+      "feet": [
+        {
+          "name": "FootBL_010",
+          "joint": [
+            0.131,
+            0.0941,
+            -0.7283
+          ],
+          "vertexSamples": 472,
+          "estimatedSoleY": -0.0027,
+          "terrainY": 0
+        },
+        {
+          "name": "FootBR_019",
+          "joint": [
+            -0.1263,
+            0.0889,
+            -0.7419
+          ],
+          "vertexSamples": 498,
+          "estimatedSoleY": -0.0319,
+          "terrainY": 0
+        },
+        {
+          "name": "FootFL_032",
+          "joint": [
+            0.1211,
+            0.0774,
+            0.1186
+          ],
+          "vertexSamples": 655,
+          "estimatedSoleY": 0.0115,
+          "terrainY": 0
+        },
+        {
+          "name": "FootFR_037",
+          "joint": [
+            -0.1215,
+            0.0585,
+            0.0407
+          ],
+          "vertexSamples": 720,
+          "estimatedSoleY": -0.0125,
+          "terrainY": 0
+        }
+      ],
+      "cargoContact": null,
+      "render": {
+        "frame": 24,
+        "calls": 30,
+        "triangles": 4742,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": 10848849,
+      "id": "horse-idle",
+      "consoleErrors": [],
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "activeClips": [
+        "Take 001_1"
+      ],
+      "clipInventory": [
+        {
+          "name": "Take 001",
+          "short": "Take 001",
+          "duration": 2
+        },
+        {
+          "name": "Take 001_1",
+          "short": "Take 001_1",
+          "duration": 1.2000000476837158
+        },
+        {
+          "name": "Take 001_2",
+          "short": "Take 001_2",
+          "duration": 1.040000081062317
+        },
+        {
+          "name": "Take 001_3",
+          "short": "Take 001_3",
+          "duration": 2.4000000953674316
+        },
+        {
+          "name": "Take 001_4",
+          "short": "Take 001_4",
+          "duration": 0.5199999809265137
+        }
+      ],
+      "sizes": [
+        0.499673059860852,
+        2.7120187710266617,
+        2.450000000000001
+      ],
+      "bones": 39,
+      "count": 1,
+      "setupErrors": [],
+      "rates": [
+        {
+          "rate": 0.5,
+          "maxAbsDifference": 3.9968028886505635e-15,
+          "finalClipTime": 0.8772000348567952,
+          "target": 0.8772000348567962
+        },
+        {
+          "rate": 1,
+          "maxAbsDifference": 3.9968028886505635e-15,
+          "finalClipTime": 0.8772000348567952,
+          "target": 0.8772000348567962
+        },
+        {
+          "rate": 1.5,
+          "maxAbsDifference": 3.9968028886505635e-15,
+          "finalClipTime": 0.8772000348567952,
+          "target": 0.8772000348567962
+        },
+        {
+          "rate": 2,
+          "maxAbsDifference": 3.9968028886505635e-15,
+          "finalClipTime": 0.8772000348567952,
+          "target": 0.8772000348567962
+        }
+      ],
+      "feet": [
+        {
+          "name": "Bip01_L_Foot_09",
+          "joint": [
+            0.1667,
+            0.2536,
+            -0.8922
+          ],
+          "vertexSamples": 206,
+          "estimatedSoleY": 0.0987,
+          "terrainY": 0
+        },
+        {
+          "name": "Bip01_R_Foot_015",
+          "joint": [
+            -0.1621,
+            0.3573,
+            -0.6375
+          ],
+          "vertexSamples": 171,
+          "estimatedSoleY": 0.1706,
+          "terrainY": 0
+        },
+        {
+          "name": "Bip01_L_Hand_00",
+          "joint": [
+            0.1669,
+            0.2551,
+            0.6584
+          ],
+          "vertexSamples": 208,
+          "estimatedSoleY": 0.1042,
+          "terrainY": 0
+        },
+        {
+          "name": "Bip01_R_Hand_032",
+          "joint": [
+            -0.145,
+            0.2461,
+            0.0036
+          ],
+          "vertexSamples": 180,
+          "estimatedSoleY": 0.1067,
+          "terrainY": 0
+        }
+      ],
+      "cargoContact": {
+        "centreLocal": 0.0013,
+        "surfacePresent": true,
+        "attachment": "spine-home/local-fit",
+        "slope": 0.6024,
+        "rear": -0.2101,
+        "front": 0.0821
+      },
+      "render": {
+        "frame": 20,
+        "calls": 11,
+        "triangles": 4682,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": 8955675,
+      "id": "camel-walk",
+      "consoleErrors": [],
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "activeClips": [
+        "Take 001_3"
+      ],
+      "clipInventory": [
+        {
+          "name": "Take 001",
+          "short": "Take 001",
+          "duration": 2
+        },
+        {
+          "name": "Take 001_1",
+          "short": "Take 001_1",
+          "duration": 1.2000000476837158
+        },
+        {
+          "name": "Take 001_2",
+          "short": "Take 001_2",
+          "duration": 1.040000081062317
+        },
+        {
+          "name": "Take 001_3",
+          "short": "Take 001_3",
+          "duration": 2.4000000953674316
+        },
+        {
+          "name": "Take 001_4",
+          "short": "Take 001_4",
+          "duration": 0.5199999809265137
+        }
+      ],
+      "sizes": [
+        0.499673059860852,
+        2.7120187710266617,
+        2.450000000000001
+      ],
+      "bones": 39,
+      "count": 1,
+      "setupErrors": [],
+      "rates": [
+        {
+          "rate": 0.5,
+          "maxAbsDifference": 1.9262369477246466e-14,
+          "finalClipTime": 1.7544000697135904,
+          "target": 1.7544000697135924
+        },
+        {
+          "rate": 1,
+          "maxAbsDifference": 1.9262369477246466e-14,
+          "finalClipTime": 1.7544000697135904,
+          "target": 1.7544000697135924
+        },
+        {
+          "rate": 1.5,
+          "maxAbsDifference": 1.9262369477246466e-14,
+          "finalClipTime": 1.7544000697135904,
+          "target": 1.7544000697135924
+        },
+        {
+          "rate": 2,
+          "maxAbsDifference": 1.9262369477246466e-14,
+          "finalClipTime": 1.7544000697135904,
+          "target": 1.7544000697135924
+        }
+      ],
+      "feet": [
+        {
+          "name": "Bip01_L_Foot_09",
+          "joint": [
+            0.1415,
+            0.1675,
+            -0.8915
+          ],
+          "vertexSamples": 87,
+          "estimatedSoleY": 0.0815,
+          "terrainY": 0
+        },
+        {
+          "name": "Bip01_R_Foot_015",
+          "joint": [
+            0.1804,
+            0.3079,
+            -1.4641
+          ],
+          "vertexSamples": 87,
+          "estimatedSoleY": 0.2475,
+          "terrainY": 0
+        },
+        {
+          "name": "Bip01_L_Hand_00",
+          "joint": [
+            0.1495,
+            0.1756,
+            0.1935
+          ],
+          "vertexSamples": 88,
+          "estimatedSoleY": 0.0746,
+          "terrainY": 0
+        },
+        {
+          "name": "Bip01_R_Hand_032",
+          "joint": [
+            -0.2188,
+            0.1826,
+            0.3226
+          ],
+          "vertexSamples": 93,
+          "estimatedSoleY": 0.0738,
+          "terrainY": 0
+        }
+      ],
+      "cargoContact": {
+        "centreLocal": -0.0137,
+        "surfacePresent": true,
+        "attachment": "spine-home/local-fit",
+        "slope": 0.5712,
+        "rear": -0.2115,
+        "front": 0.0656
+      },
+      "render": {
+        "frame": 19,
+        "calls": 11,
+        "triangles": 4682,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": 11152487,
+      "id": "camel-kneel",
+      "consoleErrors": [],
+      "viewport": [
+        1440,
+        900
+      ]
+    }
+  ]
+}

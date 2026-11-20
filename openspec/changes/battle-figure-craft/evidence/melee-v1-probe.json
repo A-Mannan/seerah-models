@@ -1,0 +1,4486 @@
+[
+  {
+    "id": "sword-desktop",
+    "width": 1440,
+    "height": 900,
+    "dsf": 1,
+    "mobile": false,
+    "action": "sword",
+    "consoleErrors": [],
+    "pass": true,
+    "seekError": 0,
+    "rates": [
+      {
+        "rate": 0.5,
+        "hashMatches": true,
+        "error": 0
+      },
+      {
+        "rate": 1,
+        "hashMatches": true,
+        "error": 0
+      },
+      {
+        "rate": 1.5,
+        "hashMatches": true,
+        "error": 0
+      },
+      {
+        "rate": 2,
+        "hashMatches": true,
+        "error": 0
+      }
+    ],
+    "maxima": {
+      "grip": 0,
+      "shield": 0,
+      "support": 0,
+      "tip": 0,
+      "butt": 0,
+      "axis": 0,
+      "armOverreach": 0,
+      "sole": 0
+    },
+    "strikeWindows": [
+      0.546875,
+      0.5625
+    ],
+    "strikeAtContact": 2.0816681711721685e-16,
+    "reducedMotionHashesMatch": true,
+    "meshes": [
+      {
+        "name": "Gathered sleeve",
+        "visible": true,
+        "triangles": 116,
+        "textured": false
+      },
+      {
+        "name": "Original shield surfaces",
+        "visible": true,
+        "triangles": 168,
+        "textured": false
+      },
+      {
+        "name": "Elbow.L surfaces",
+        "visible": true,
+        "triangles": 136,
+        "textured": false
+      },
+      {
+        "name": "Gathered sleeve",
+        "visible": true,
+        "triangles": 116,
+        "textured": false
+      },
+      {
+        "name": "Original sword surfaces",
+        "visible": true,
+        "triangles": 168,
+        "textured": false
+      },
+      {
+        "name": "Elbow.R surfaces",
+        "visible": true,
+        "triangles": 136,
+        "textured": false
+      },
+      {
+        "name": "Chest surfaces",
+        "visible": true,
+        "triangles": 1388,
+        "textured": false
+      },
+      {
+        "name": "Long tunic lower cloth",
+        "visible": true,
+        "triangles": 596,
+        "textured": false
+      },
+      {
+        "name": "Cloth waist sash",
+        "visible": true,
+        "triangles": 120,
+        "textured": false
+      },
+      {
+        "name": "Trouser thigh",
+        "visible": true,
+        "triangles": 60,
+        "textured": false
+      },
+      {
+        "name": "Continuous trouser shin",
+        "visible": true,
+        "triangles": 86,
+        "textured": false
+      },
+      {
+        "name": "Leather shoe",
+        "visible": true,
+        "triangles": 68,
+        "textured": false
+      },
+      {
+        "name": "Trouser thigh",
+        "visible": true,
+        "triangles": 60,
+        "textured": false
+      },
+      {
+        "name": "Continuous trouser shin",
+        "visible": true,
+        "triangles": 86,
+        "textured": false
+      },
+      {
+        "name": "Leather shoe",
+        "visible": true,
+        "triangles": 68,
+        "textured": false
+      }
+    ],
+    "render": {
+      "frame": 129,
+      "calls": 18,
+      "triangles": 3430,
+      "points": 0,
+      "lines": 0
+    },
+    "samples": [
+      {
+        "phase": 0,
+        "strikeError": 1.4525451932944518,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.015625,
+        "strikeError": 1.4535288840537564,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.03125,
+        "strikeError": 1.4576649036420573,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.04687500000000001,
+        "strikeError": 1.4686796416016108,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.0625,
+        "strikeError": 1.4935131097151542,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.078125,
+        "strikeError": 1.5441552958525089,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.09375000000000001,
+        "strikeError": 1.6393657451543908,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.109375,
+        "strikeError": 1.7892323286195435,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.125,
+        "strikeError": 1.9230096686103282,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.140625,
+        "strikeError": 1.9602105482802858,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.15625,
+        "strikeError": 1.9619362029811094,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.171875,
+        "strikeError": 1.9682760484295314,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.18750000000000003,
+        "strikeError": 1.981252777585544,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.203125,
+        "strikeError": 1.9960796450412719,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.21875,
+        "strikeError": 2.0083962717421917,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.234375,
+        "strikeError": 2.014994138939901,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.25,
+        "strikeError": 2.0155206545642503,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.265625,
+        "strikeError": 2.0154998789128826,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.28125,
+        "strikeError": 2.0155453598445314,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.296875,
+        "strikeError": 2.0157420896095375,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.3125,
+        "strikeError": 2.0161344943020887,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.328125,
+        "strikeError": 2.016701409503947,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.34375,
+        "strikeError": 2.017349774808965,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.359375,
+        "strikeError": 2.017926957840115,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.37500000000000006,
+        "strikeError": 2.018251813857034,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.390625,
+        "strikeError": 2.0123371161257655,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.40625,
+        "strikeError": 1.9825306794006672,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.421875,
+        "strikeError": 1.9234063610755967,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.4375,
+        "strikeError": 1.8120491100749354,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.45312500000000006,
+        "strikeError": 1.5586427944455759,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.46875,
+        "strikeError": 1.0046164939175084,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.484375,
+        "strikeError": 0.48173394090183536,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.5,
+        "strikeError": 0.2204401148308436,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.515625,
+        "strikeError": 0.0919918056187252,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.53125,
+        "strikeError": 0.026251634534283166,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.546875,
+        "strikeError": 0.0007444670200496246,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.5625,
+        "strikeError": 0.008551143970530386,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.578125,
+        "strikeError": 0.04091166281259842,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.59375,
+        "strikeError": 0.09320433560493296,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.609375,
+        "strikeError": 0.16094682540958885,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.625,
+        "strikeError": 0.23963802401275164,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.640625,
+        "strikeError": 0.324790421006624,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.65625,
+        "strikeError": 0.4119714594872425,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.6718749999999999,
+        "strikeError": 0.49684587327550933,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.6875,
+        "strikeError": 0.5752070465786651,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.703125,
+        "strikeError": 0.6429858678811827,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.71875,
+        "strikeError": 0.6962297231274589,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.734375,
+        "strikeError": 0.7310499613363772,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.7500000000000001,
+        "strikeError": 0.7435409007738918,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.765625,
+        "strikeError": 0.7497079761901317,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.78125,
+        "strikeError": 0.7676490699178351,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.796875,
+        "strikeError": 0.7969599189325839,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.8125,
+        "strikeError": 0.8373633371275576,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.8281250000000001,
+        "strikeError": 0.8882109231555035,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.84375,
+        "strikeError": 0.9481363534165883,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.859375,
+        "strikeError": 1.0149290541741196,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.875,
+        "strikeError": 1.0856582120652065,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.890625,
+        "strikeError": 1.1570049509945837,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.9062500000000001,
+        "strikeError": 1.2256807766516467,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.921875,
+        "strikeError": 1.2887766277872175,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.9375,
+        "strikeError": 1.3439327314255431,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.953125,
+        "strikeError": 1.3893135441165554,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.96875,
+        "strikeError": 1.423446253688645,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.9843750000000001,
+        "strikeError": 1.4449984822887862,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0,
+        "strikeError": 1.4525451932944518,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    ],
+    "triangleTotal": 3372
+  },
+  {
+    "id": "spear-desktop",
+    "width": 1440,
+    "height": 900,
+    "dsf": 1,
+    "mobile": false,
+    "action": "spear",
+    "consoleErrors": [],
+    "pass": true,
+    "seekError": 0,
+    "rates": [
+      {
+        "rate": 0.5,
+        "hashMatches": true,
+        "error": 0
+      },
+      {
+        "rate": 1,
+        "hashMatches": true,
+        "error": 0
+      },
+      {
+        "rate": 1.5,
+        "hashMatches": true,
+        "error": 0
+      },
+      {
+        "rate": 2,
+        "hashMatches": true,
+        "error": 0
+      }
+    ],
+    "maxima": {
+      "grip": 0,
+      "shield": 0,
+      "support": 8.368202481890594e-16,
+      "tip": 2.300240712667927e-15,
+      "butt": 1.3911054626160788e-15,
+      "axis": 2.220446049250313e-16,
+      "armOverreach": 0,
+      "sole": 0
+    },
+    "strikeWindows": [],
+    "reducedMotionHashesMatch": true,
+    "meshes": [
+      {
+        "name": "Gathered sleeve",
+        "visible": true,
+        "triangles": 116,
+        "textured": false
+      },
+      {
+        "name": "Elbow.L surfaces",
+        "visible": true,
+        "triangles": 136,
+        "textured": false
+      },
+      {
+        "name": "Gathered sleeve",
+        "visible": true,
+        "triangles": 116,
+        "textured": false
+      },
+      {
+        "name": "Sliding spear shaft surfaces",
+        "visible": true,
+        "triangles": 104,
+        "textured": false
+      },
+      {
+        "name": "Elbow.R surfaces",
+        "visible": true,
+        "triangles": 136,
+        "textured": false
+      },
+      {
+        "name": "Chest surfaces",
+        "visible": true,
+        "triangles": 1388,
+        "textured": false
+      },
+      {
+        "name": "Long tunic lower cloth",
+        "visible": true,
+        "triangles": 596,
+        "textured": false
+      },
+      {
+        "name": "Cloth waist sash",
+        "visible": true,
+        "triangles": 120,
+        "textured": false
+      },
+      {
+        "name": "Trouser thigh",
+        "visible": true,
+        "triangles": 60,
+        "textured": false
+      },
+      {
+        "name": "Continuous trouser shin",
+        "visible": true,
+        "triangles": 86,
+        "textured": false
+      },
+      {
+        "name": "Leather shoe",
+        "visible": true,
+        "triangles": 68,
+        "textured": false
+      },
+      {
+        "name": "Trouser thigh",
+        "visible": true,
+        "triangles": 60,
+        "textured": false
+      },
+      {
+        "name": "Continuous trouser shin",
+        "visible": true,
+        "triangles": 86,
+        "textured": false
+      },
+      {
+        "name": "Leather shoe",
+        "visible": true,
+        "triangles": 68,
+        "textured": false
+      }
+    ],
+    "render": {
+      "frame": 129,
+      "calls": 15,
+      "triangles": 3142,
+      "points": 0,
+      "lines": 0
+    },
+    "samples": [
+      {
+        "phase": 0,
+        "grip": 0,
+        "support": 7.609091204154493e-17,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.015625,
+        "grip": 0,
+        "support": 4.57664635420156e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.03125,
+        "grip": 0,
+        "support": 2.6376925378252274e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.04687500000000001,
+        "grip": 0,
+        "support": 2.2591401799415137e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.0625,
+        "grip": 0,
+        "support": 3.925231146709438e-17,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.078125,
+        "grip": 0,
+        "support": 1.316562550716263e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.09375000000000001,
+        "grip": 0,
+        "support": 2.4591502649036963e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.109375,
+        "grip": 0,
+        "support": 2.9893669801409083e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.125,
+        "grip": 0,
+        "support": 9.437916079723832e-17,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.140625,
+        "grip": 0,
+        "support": 3.030954607830199e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.15625,
+        "grip": 0,
+        "support": 6.518499014193635e-17,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.171875,
+        "grip": 0,
+        "support": 1.3877787807814457e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.18750000000000003,
+        "grip": 0,
+        "support": 3.0719792850046133e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.203125,
+        "grip": 0,
+        "support": 4.3885418357208765e-17,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.21875,
+        "grip": 0,
+        "support": 2.37549462997806e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.234375,
+        "grip": 0,
+        "support": 5.578801654593729e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.25,
+        "grip": 0,
+        "support": 4.041272810440265e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.265625,
+        "grip": 0,
+        "support": 2.3055512673781017e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.28125,
+        "grip": 0,
+        "support": 1.6883057536160649e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.296875,
+        "grip": 0,
+        "support": 2.5324586304240974e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.3125,
+        "grip": 0,
+        "support": 5.721958498152797e-17,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.328125,
+        "grip": 0,
+        "support": 2.897767167584095e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.34375,
+        "grip": 0,
+        "support": 1.3877787807814457e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.359375,
+        "grip": 0,
+        "support": 8.368202481890594e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.37500000000000006,
+        "grip": 0,
+        "support": 1.4946834900704541e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.390625,
+        "grip": 0,
+        "support": 3.608224830031759e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.40625,
+        "grip": 0,
+        "support": 3.1031676915590914e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.421875,
+        "grip": 0,
+        "support": 2.9504581591051765e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.4375,
+        "grip": 0,
+        "support": 2.3055512673781017e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.45312500000000006,
+        "grip": 0,
+        "support": 2.9634845277824204e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.46875,
+        "grip": 0,
+        "support": 1.962615573354719e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.484375,
+        "grip": 0,
+        "support": 2.8441001681421824e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.5,
+        "grip": 0,
+        "support": 7.850462293418876e-17,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.515625,
+        "grip": 0,
+        "support": 1.2412670766236366e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.53125,
+        "grip": 0,
+        "support": 1.8619006149354548e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.546875,
+        "grip": 0,
+        "support": 6.206335383118183e-17,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.5625,
+        "grip": 0,
+        "support": 2.7755575615628914e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.578125,
+        "grip": 0,
+        "support": 1.942890293094024e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.59375,
+        "grip": 0,
+        "support": 1.1102230246251565e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.609375,
+        "grip": 0,
+        "support": 1.3092278833360675e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.625,
+        "grip": 0,
+        "support": 2.2887833992611187e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.640625,
+        "grip": 0,
+        "support": 4.775249788392736e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.65625,
+        "grip": 0,
+        "support": 2.254873622441467e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.6718749999999999,
+        "grip": 0,
+        "support": 1.3877787807814457e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.6875,
+        "grip": 0,
+        "support": 2.830524433501838e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.703125,
+        "grip": 0,
+        "support": 5.721958498152797e-17,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.71875,
+        "grip": 0,
+        "support": 1.716587549445839e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.734375,
+        "grip": 0,
+        "support": 2.3263411494723067e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.7500000000000001,
+        "grip": 0,
+        "support": 2.540999830491574e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.765625,
+        "grip": 0,
+        "support": 2.622130794118103e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.78125,
+        "grip": 0,
+        "support": 7.609091204154493e-17,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.796875,
+        "grip": 0,
+        "support": 1.3672438525262642e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.8125,
+        "grip": 0,
+        "support": 1.6711069443220838e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.8281250000000001,
+        "grip": 0,
+        "support": 1.1443916996305594e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.84375,
+        "grip": 0,
+        "support": 2.536495558929408e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.859375,
+        "grip": 0,
+        "support": 2.918462810976448e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.875,
+        "grip": 0,
+        "support": 2.448358011383399e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.890625,
+        "grip": 0,
+        "support": 9.93498412932028e-17,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.9062500000000001,
+        "grip": 0,
+        "support": 3.387999773988765e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.921875,
+        "grip": 0,
+        "support": 1.3964254612015911e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.9375,
+        "grip": 0,
+        "support": 3.850929832103114e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.953125,
+        "grip": 0,
+        "support": 2.1733253756880712e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.96875,
+        "grip": 0,
+        "support": 1.8619006149354548e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.9843750000000001,
+        "grip": 0,
+        "support": 4.0354604924356926e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0,
+        "grip": 0,
+        "support": 7.609091204154493e-17,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    ],
+    "triangleTotal": 3140
+  },
+  {
+    "id": "sword-portrait",
+    "width": 390,
+    "height": 844,
+    "dsf": 1,
+    "mobile": false,
+    "action": "sword",
+    "consoleErrors": [],
+    "pass": true,
+    "seekError": 0,
+    "rates": [
+      {
+        "rate": 0.5,
+        "hashMatches": true,
+        "error": 0
+      },
+      {
+        "rate": 1,
+        "hashMatches": true,
+        "error": 0
+      },
+      {
+        "rate": 1.5,
+        "hashMatches": true,
+        "error": 0
+      },
+      {
+        "rate": 2,
+        "hashMatches": true,
+        "error": 0
+      }
+    ],
+    "maxima": {
+      "grip": 0,
+      "shield": 0,
+      "support": 0,
+      "tip": 0,
+      "butt": 0,
+      "axis": 0,
+      "armOverreach": 0,
+      "sole": 0
+    },
+    "strikeWindows": [
+      0.546875,
+      0.5625
+    ],
+    "strikeAtContact": 2.0816681711721685e-16,
+    "reducedMotionHashesMatch": true,
+    "meshes": [
+      {
+        "name": "Gathered sleeve",
+        "visible": true,
+        "triangles": 116,
+        "textured": false
+      },
+      {
+        "name": "Original shield surfaces",
+        "visible": true,
+        "triangles": 168,
+        "textured": false
+      },
+      {
+        "name": "Elbow.L surfaces",
+        "visible": true,
+        "triangles": 136,
+        "textured": false
+      },
+      {
+        "name": "Gathered sleeve",
+        "visible": true,
+        "triangles": 116,
+        "textured": false
+      },
+      {
+        "name": "Original sword surfaces",
+        "visible": true,
+        "triangles": 168,
+        "textured": false
+      },
+      {
+        "name": "Elbow.R surfaces",
+        "visible": true,
+        "triangles": 136,
+        "textured": false
+      },
+      {
+        "name": "Chest surfaces",
+        "visible": true,
+        "triangles": 1388,
+        "textured": false
+      },
+      {
+        "name": "Long tunic lower cloth",
+        "visible": true,
+        "triangles": 596,
+        "textured": false
+      },
+      {
+        "name": "Cloth waist sash",
+        "visible": true,
+        "triangles": 120,
+        "textured": false
+      },
+      {
+        "name": "Trouser thigh",
+        "visible": true,
+        "triangles": 60,
+        "textured": false
+      },
+      {
+        "name": "Continuous trouser shin",
+        "visible": true,
+        "triangles": 86,
+        "textured": false
+      },
+      {
+        "name": "Leather shoe",
+        "visible": true,
+        "triangles": 68,
+        "textured": false
+      },
+      {
+        "name": "Trouser thigh",
+        "visible": true,
+        "triangles": 60,
+        "textured": false
+      },
+      {
+        "name": "Continuous trouser shin",
+        "visible": true,
+        "triangles": 86,
+        "textured": false
+      },
+      {
+        "name": "Leather shoe",
+        "visible": true,
+        "triangles": 68,
+        "textured": false
+      }
+    ],
+    "render": {
+      "frame": 129,
+      "calls": 18,
+      "triangles": 3430,
+      "points": 0,
+      "lines": 0
+    },
+    "samples": [
+      {
+        "phase": 0,
+        "strikeError": 1.4525451932944518,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.015625,
+        "strikeError": 1.4535288840537564,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.03125,
+        "strikeError": 1.4576649036420573,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.04687500000000001,
+        "strikeError": 1.4686796416016108,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.0625,
+        "strikeError": 1.4935131097151542,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.078125,
+        "strikeError": 1.5441552958525089,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.09375000000000001,
+        "strikeError": 1.6393657451543908,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.109375,
+        "strikeError": 1.7892323286195435,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.125,
+        "strikeError": 1.9230096686103282,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.140625,
+        "strikeError": 1.9602105482802858,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.15625,
+        "strikeError": 1.9619362029811094,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.171875,
+        "strikeError": 1.9682760484295314,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.18750000000000003,
+        "strikeError": 1.981252777585544,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.203125,
+        "strikeError": 1.9960796450412719,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.21875,
+        "strikeError": 2.0083962717421917,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.234375,
+        "strikeError": 2.014994138939901,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.25,
+        "strikeError": 2.0155206545642503,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.265625,
+        "strikeError": 2.0154998789128826,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.28125,
+        "strikeError": 2.0155453598445314,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.296875,
+        "strikeError": 2.0157420896095375,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.3125,
+        "strikeError": 2.0161344943020887,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.328125,
+        "strikeError": 2.016701409503947,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.34375,
+        "strikeError": 2.017349774808965,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.359375,
+        "strikeError": 2.017926957840115,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.37500000000000006,
+        "strikeError": 2.018251813857034,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.390625,
+        "strikeError": 2.0123371161257655,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.40625,
+        "strikeError": 1.9825306794006672,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.421875,
+        "strikeError": 1.9234063610755967,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.4375,
+        "strikeError": 1.8120491100749354,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.45312500000000006,
+        "strikeError": 1.5586427944455759,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.46875,
+        "strikeError": 1.0046164939175084,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.484375,
+        "strikeError": 0.48173394090183536,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.5,
+        "strikeError": 0.2204401148308436,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.515625,
+        "strikeError": 0.0919918056187252,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.53125,
+        "strikeError": 0.026251634534283166,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.546875,
+        "strikeError": 0.0007444670200496246,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.5625,
+        "strikeError": 0.008551143970530386,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.578125,
+        "strikeError": 0.04091166281259842,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.59375,
+        "strikeError": 0.09320433560493296,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.609375,
+        "strikeError": 0.16094682540958885,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.625,
+        "strikeError": 0.23963802401275164,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.640625,
+        "strikeError": 0.324790421006624,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.65625,
+        "strikeError": 0.4119714594872425,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.6718749999999999,
+        "strikeError": 0.49684587327550933,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.6875,
+        "strikeError": 0.5752070465786651,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.703125,
+        "strikeError": 0.6429858678811827,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.71875,
+        "strikeError": 0.6962297231274589,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.734375,
+        "strikeError": 0.7310499613363772,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.7500000000000001,
+        "strikeError": 0.7435409007738918,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.765625,
+        "strikeError": 0.7497079761901317,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.78125,
+        "strikeError": 0.7676490699178351,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.796875,
+        "strikeError": 0.7969599189325839,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.8125,
+        "strikeError": 0.8373633371275576,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.8281250000000001,
+        "strikeError": 0.8882109231555035,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.84375,
+        "strikeError": 0.9481363534165883,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.859375,
+        "strikeError": 1.0149290541741196,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.875,
+        "strikeError": 1.0856582120652065,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.890625,
+        "strikeError": 1.1570049509945837,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.9062500000000001,
+        "strikeError": 1.2256807766516467,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.921875,
+        "strikeError": 1.2887766277872175,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.9375,
+        "strikeError": 1.3439327314255431,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.953125,
+        "strikeError": 1.3893135441165554,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.96875,
+        "strikeError": 1.423446253688645,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.9843750000000001,
+        "strikeError": 1.4449984822887862,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0,
+        "strikeError": 1.4525451932944518,
+        "grip": 0,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    ],
+    "triangleTotal": 3372
+  },
+  {
+    "id": "spear-portrait",
+    "width": 390,
+    "height": 844,
+    "dsf": 1,
+    "mobile": false,
+    "action": "spear",
+    "consoleErrors": [],
+    "pass": true,
+    "seekError": 0,
+    "rates": [
+      {
+        "rate": 0.5,
+        "hashMatches": true,
+        "error": 0
+      },
+      {
+        "rate": 1,
+        "hashMatches": true,
+        "error": 0
+      },
+      {
+        "rate": 1.5,
+        "hashMatches": true,
+        "error": 0
+      },
+      {
+        "rate": 2,
+        "hashMatches": true,
+        "error": 0
+      }
+    ],
+    "maxima": {
+      "grip": 0,
+      "shield": 0,
+      "support": 8.368202481890594e-16,
+      "tip": 2.300240712667927e-15,
+      "butt": 1.3911054626160788e-15,
+      "axis": 2.220446049250313e-16,
+      "armOverreach": 0,
+      "sole": 0
+    },
+    "strikeWindows": [],
+    "reducedMotionHashesMatch": true,
+    "meshes": [
+      {
+        "name": "Gathered sleeve",
+        "visible": true,
+        "triangles": 116,
+        "textured": false
+      },
+      {
+        "name": "Elbow.L surfaces",
+        "visible": true,
+        "triangles": 136,
+        "textured": false
+      },
+      {
+        "name": "Gathered sleeve",
+        "visible": true,
+        "triangles": 116,
+        "textured": false
+      },
+      {
+        "name": "Sliding spear shaft surfaces",
+        "visible": true,
+        "triangles": 104,
+        "textured": false
+      },
+      {
+        "name": "Elbow.R surfaces",
+        "visible": true,
+        "triangles": 136,
+        "textured": false
+      },
+      {
+        "name": "Chest surfaces",
+        "visible": true,
+        "triangles": 1388,
+        "textured": false
+      },
+      {
+        "name": "Long tunic lower cloth",
+        "visible": true,
+        "triangles": 596,
+        "textured": false
+      },
+      {
+        "name": "Cloth waist sash",
+        "visible": true,
+        "triangles": 120,
+        "textured": false
+      },
+      {
+        "name": "Trouser thigh",
+        "visible": true,
+        "triangles": 60,
+        "textured": false
+      },
+      {
+        "name": "Continuous trouser shin",
+        "visible": true,
+        "triangles": 86,
+        "textured": false
+      },
+      {
+        "name": "Leather shoe",
+        "visible": true,
+        "triangles": 68,
+        "textured": false
+      },
+      {
+        "name": "Trouser thigh",
+        "visible": true,
+        "triangles": 60,
+        "textured": false
+      },
+      {
+        "name": "Continuous trouser shin",
+        "visible": true,
+        "triangles": 86,
+        "textured": false
+      },
+      {
+        "name": "Leather shoe",
+        "visible": true,
+        "triangles": 68,
+        "textured": false
+      }
+    ],
+    "render": {
+      "frame": 129,
+      "calls": 15,
+      "triangles": 3142,
+      "points": 0,
+      "lines": 0
+    },
+    "samples": [
+      {
+        "phase": 0,
+        "grip": 0,
+        "support": 7.609091204154493e-17,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.015625,
+        "grip": 0,
+        "support": 4.57664635420156e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.03125,
+        "grip": 0,
+        "support": 2.6376925378252274e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.04687500000000001,
+        "grip": 0,
+        "support": 2.2591401799415137e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.0625,
+        "grip": 0,
+        "support": 3.925231146709438e-17,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.078125,
+        "grip": 0,
+        "support": 1.316562550716263e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.09375000000000001,
+        "grip": 0,
+        "support": 2.4591502649036963e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.109375,
+        "grip": 0,
+        "support": 2.9893669801409083e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.125,
+        "grip": 0,
+        "support": 9.437916079723832e-17,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.140625,
+        "grip": 0,
+        "support": 3.030954607830199e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.15625,
+        "grip": 0,
+        "support": 6.518499014193635e-17,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.171875,
+        "grip": 0,
+        "support": 1.3877787807814457e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.18750000000000003,
+        "grip": 0,
+        "support": 3.0719792850046133e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.203125,
+        "grip": 0,
+        "support": 4.3885418357208765e-17,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.21875,
+        "grip": 0,
+        "support": 2.37549462997806e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.234375,
+        "grip": 0,
+        "support": 5.578801654593729e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.25,
+        "grip": 0,
+        "support": 4.041272810440265e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.265625,
+        "grip": 0,
+        "support": 2.3055512673781017e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.28125,
+        "grip": 0,
+        "support": 1.6883057536160649e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.296875,
+        "grip": 0,
+        "support": 2.5324586304240974e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.3125,
+        "grip": 0,
+        "support": 5.721958498152797e-17,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.328125,
+        "grip": 0,
+        "support": 2.897767167584095e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.34375,
+        "grip": 0,
+        "support": 1.3877787807814457e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.359375,
+        "grip": 0,
+        "support": 8.368202481890594e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.37500000000000006,
+        "grip": 0,
+        "support": 1.4946834900704541e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.390625,
+        "grip": 0,
+        "support": 3.608224830031759e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.40625,
+        "grip": 0,
+        "support": 3.1031676915590914e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.421875,
+        "grip": 0,
+        "support": 2.9504581591051765e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.4375,
+        "grip": 0,
+        "support": 2.3055512673781017e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.45312500000000006,
+        "grip": 0,
+        "support": 2.9634845277824204e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.46875,
+        "grip": 0,
+        "support": 1.962615573354719e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.484375,
+        "grip": 0,
+        "support": 2.8441001681421824e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.5,
+        "grip": 0,
+        "support": 7.850462293418876e-17,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.515625,
+        "grip": 0,
+        "support": 1.2412670766236366e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.53125,
+        "grip": 0,
+        "support": 1.8619006149354548e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.546875,
+        "grip": 0,
+        "support": 6.206335383118183e-17,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.5625,
+        "grip": 0,
+        "support": 2.7755575615628914e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.578125,
+        "grip": 0,
+        "support": 1.942890293094024e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.59375,
+        "grip": 0,
+        "support": 1.1102230246251565e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.609375,
+        "grip": 0,
+        "support": 1.3092278833360675e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.625,
+        "grip": 0,
+        "support": 2.2887833992611187e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.640625,
+        "grip": 0,
+        "support": 4.775249788392736e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.65625,
+        "grip": 0,
+        "support": 2.254873622441467e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.6718749999999999,
+        "grip": 0,
+        "support": 1.3877787807814457e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.6875,
+        "grip": 0,
+        "support": 2.830524433501838e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.703125,
+        "grip": 0,
+        "support": 5.721958498152797e-17,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.71875,
+        "grip": 0,
+        "support": 1.716587549445839e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.734375,
+        "grip": 0,
+        "support": 2.3263411494723067e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.7500000000000001,
+        "grip": 0,
+        "support": 2.540999830491574e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.765625,
+        "grip": 0,
+        "support": 2.622130794118103e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.78125,
+        "grip": 0,
+        "support": 7.609091204154493e-17,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.796875,
+        "grip": 0,
+        "support": 1.3672438525262642e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.8125,
+        "grip": 0,
+        "support": 1.6711069443220838e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.8281250000000001,
+        "grip": 0,
+        "support": 1.1443916996305594e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.84375,
+        "grip": 0,
+        "support": 2.536495558929408e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.859375,
+        "grip": 0,
+        "support": 2.918462810976448e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.875,
+        "grip": 0,
+        "support": 2.448358011383399e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.890625,
+        "grip": 0,
+        "support": 9.93498412932028e-17,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.9062500000000001,
+        "grip": 0,
+        "support": 3.387999773988765e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.921875,
+        "grip": 0,
+        "support": 1.3964254612015911e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.9375,
+        "grip": 0,
+        "support": 3.850929832103114e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.953125,
+        "grip": 0,
+        "support": 2.1733253756880712e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.96875,
+        "grip": 0,
+        "support": 1.8619006149354548e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0.9843750000000001,
+        "grip": 0,
+        "support": 4.0354604924356926e-16,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "phase": 0,
+        "grip": 0,
+        "support": 7.609091204154493e-17,
+        "sole": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    ],
+    "triangleTotal": 3140
+  }
+]

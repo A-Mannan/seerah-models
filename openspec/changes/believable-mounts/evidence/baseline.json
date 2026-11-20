@@ -1,0 +1,660 @@
+{
+  "created": "2026-11-16T09:44:18.622Z",
+  "note": "Chrome headless SwiftShader; phone is viewport/touch emulation, not a physical mid-tier phone. RAF timing is diagnostic only, not a device performance verdict.",
+  "results": [
+    {
+      "slug": "hijrah",
+      "viewport": "desktop",
+      "loaded": "load",
+      "ready": true,
+      "wallLoadMs": 3125.5492799999997,
+      "errors": [],
+      "loadEventMs": 1321.3000000715256,
+      "domContentLoadedMs": 1321.2000000476837,
+      "transferBytes": 1229812,
+      "encodedBytes": 1225612,
+      "decodedBytes": 1225612,
+      "resourceCount": 14,
+      "jsHeapBytes": 63826411,
+      "info": {
+        "calls": 27,
+        "tris": 544002,
+        "geoms": 36
+      },
+      "massMs": 0.2550000011920929,
+      "rafMedianMs": 550,
+      "rafMinMs": 516.5999999999995,
+      "rafMaxMs": 550,
+      "audio": {
+        "booted": false,
+        "booting": false,
+        "on": false,
+        "ctx": false,
+        "mode": "http",
+        "beds": [],
+        "bedsStarted": 0,
+        "ones": {},
+        "active": 0
+      },
+      "gpu": "unavailable",
+      "visibleError": {
+        "display": "none",
+        "text": ""
+      }
+    },
+    {
+      "slug": "badr",
+      "viewport": "desktop",
+      "loaded": "load",
+      "ready": false,
+      "errors": []
+    },
+    {
+      "slug": "uhud",
+      "viewport": "desktop",
+      "loaded": "load",
+      "ready": true,
+      "wallLoadMs": 2415.991204,
+      "errors": [],
+      "loadEventMs": 609.5,
+      "domContentLoadedMs": 609.1999999284744,
+      "transferBytes": 1097125,
+      "encodedBytes": 1093225,
+      "decodedBytes": 1093225,
+      "resourceCount": 13,
+      "jsHeapBytes": 19344606,
+      "info": {
+        "calls": 121,
+        "tris": 2354214,
+        "geoms": 122
+      },
+      "massMs": 7.305000001192093,
+      "rafMedianMs": 1183.3000000000002,
+      "rafMinMs": 1166.6000000000004,
+      "rafMaxMs": 1183.3000000000002,
+      "audio": {
+        "booted": false,
+        "booting": false,
+        "on": false,
+        "ctx": false,
+        "mode": "http",
+        "beds": [],
+        "bedsStarted": 0,
+        "ones": {},
+        "active": 0
+      },
+      "gpu": "unavailable",
+      "visibleError": {
+        "display": "none",
+        "text": ""
+      }
+    },
+    {
+      "slug": "khandaq",
+      "viewport": "desktop",
+      "loaded": "load",
+      "ready": true,
+      "wallLoadMs": 2620.536563999998,
+      "errors": [],
+      "loadEventMs": 814.6000000238419,
+      "domContentLoadedMs": 814.1000000238419,
+      "transferBytes": 1098470,
+      "encodedBytes": 1094570,
+      "decodedBytes": 1094570,
+      "resourceCount": 13,
+      "jsHeapBytes": 41051004,
+      "info": {
+        "calls": 166,
+        "tris": 6180108,
+        "geoms": 185
+      },
+      "massMs": 7.740000003576279,
+      "rafMedianMs": 3066.500000000002,
+      "rafMinMs": 2733.199999999999,
+      "rafMaxMs": 3066.500000000002,
+      "audio": {
+        "booted": false,
+        "booting": false,
+        "on": false,
+        "ctx": false,
+        "mode": "http",
+        "beds": [],
+        "bedsStarted": 0,
+        "ones": {},
+        "active": 0
+      },
+      "gpu": "unavailable",
+      "visibleError": {
+        "display": "none",
+        "text": ""
+      }
+    },
+    {
+      "slug": "khaybar",
+      "viewport": "desktop",
+      "loaded": "load",
+      "ready": true,
+      "wallLoadMs": 4285.729562,
+      "errors": [],
+      "loadEventMs": 2479,
+      "domContentLoadedMs": 2478.899999976158,
+      "transferBytes": 1104897,
+      "encodedBytes": 1100997,
+      "decodedBytes": 1100997,
+      "resourceCount": 13,
+      "jsHeapBytes": 25001896,
+      "info": {
+        "calls": 114,
+        "tris": 1083554,
+        "geoms": 117
+      },
+      "massMs": 0.6350000023841857,
+      "rafMedianMs": 649.8999999999996,
+      "rafMinMs": 616.6999999999998,
+      "rafMaxMs": 649.8999999999996,
+      "audio": {
+        "booted": false,
+        "booting": false,
+        "on": false,
+        "ctx": false,
+        "mode": "http",
+        "beds": [],
+        "bedsStarted": 0,
+        "ones": {},
+        "active": 0
+      },
+      "gpu": "unavailable",
+      "visibleError": {
+        "display": "none",
+        "text": ""
+      }
+    },
+    {
+      "slug": "mutah",
+      "viewport": "desktop",
+      "loaded": "load",
+      "ready": true,
+      "wallLoadMs": 2426.5452740000037,
+      "errors": [],
+      "loadEventMs": 621.6999999284744,
+      "domContentLoadedMs": 621.5,
+      "transferBytes": 1091273,
+      "encodedBytes": 1087373,
+      "decodedBytes": 1087373,
+      "resourceCount": 13,
+      "jsHeapBytes": 23151571,
+      "info": {
+        "calls": 89,
+        "tris": 4306863,
+        "geoms": 92
+      },
+      "massMs": 11.925,
+      "rafMedianMs": 2783.2999999999993,
+      "rafMinMs": 2283.2000000000007,
+      "rafMaxMs": 2783.2999999999993,
+      "audio": {
+        "booted": false,
+        "booting": false,
+        "on": false,
+        "ctx": false,
+        "mode": "http",
+        "beds": [],
+        "bedsStarted": 0,
+        "ones": {},
+        "active": 0
+      },
+      "gpu": "unavailable",
+      "visibleError": {
+        "display": "none",
+        "text": ""
+      }
+    },
+    {
+      "slug": "makkah",
+      "viewport": "desktop",
+      "loaded": "load",
+      "ready": true,
+      "wallLoadMs": 3449.6457660000015,
+      "errors": [],
+      "loadEventMs": 1643.2999999523163,
+      "domContentLoadedMs": 1643.1000000238419,
+      "transferBytes": 1146462,
+      "encodedBytes": 1142562,
+      "decodedBytes": 1142562,
+      "resourceCount": 13,
+      "jsHeapBytes": 33048780,
+      "info": {
+        "calls": 98,
+        "tris": 838555,
+        "geoms": 161
+      },
+      "massMs": 4.644999998807907,
+      "rafMedianMs": 683.3000000000002,
+      "rafMinMs": 666.6999999999998,
+      "rafMaxMs": 683.3000000000002,
+      "audio": {
+        "booted": false,
+        "booting": false,
+        "on": false,
+        "ctx": false,
+        "mode": "http",
+        "beds": [],
+        "bedsStarted": 0,
+        "ones": {},
+        "active": 0
+      },
+      "gpu": "unavailable",
+      "visibleError": {
+        "display": "none",
+        "text": ""
+      }
+    },
+    {
+      "slug": "hunayn",
+      "viewport": "desktop",
+      "loaded": "load",
+      "ready": true,
+      "wallLoadMs": 2907.2089070000075,
+      "errors": [],
+      "loadEventMs": 1101.7000000476837,
+      "domContentLoadedMs": 1101.3999999761581,
+      "transferBytes": 1108610,
+      "encodedBytes": 1104710,
+      "decodedBytes": 1104710,
+      "resourceCount": 13,
+      "jsHeapBytes": 24335437,
+      "info": {
+        "calls": 68,
+        "tris": 7584983,
+        "geoms": 230
+      },
+      "massMs": 8.745000004768372,
+      "rafMedianMs": 3316.5,
+      "rafMinMs": 3266.5,
+      "rafMaxMs": 3316.5,
+      "audio": {
+        "booted": false,
+        "booting": false,
+        "on": false,
+        "ctx": false,
+        "mode": "http",
+        "beds": [],
+        "bedsStarted": 0,
+        "ones": {},
+        "active": 0
+      },
+      "gpu": "unavailable",
+      "visibleError": {
+        "display": "none",
+        "text": ""
+      }
+    },
+    {
+      "slug": "masjid",
+      "viewport": "desktop",
+      "loaded": "load",
+      "ready": true,
+      "wallLoadMs": 4552.038873000012,
+      "errors": [],
+      "loadEventMs": 2747.100000023842,
+      "domContentLoadedMs": 2746.399999976158,
+      "transferBytes": 1111964,
+      "encodedBytes": 1108664,
+      "decodedBytes": 1108664,
+      "resourceCount": 11,
+      "jsHeapBytes": 71208754,
+      "info": {
+        "calls": 26,
+        "tris": 135332,
+        "geoms": 35
+      },
+      "massMs": 0,
+      "rafMedianMs": 633.4000000000005,
+      "rafMinMs": 583.2999999999993,
+      "rafMaxMs": 633.4000000000005,
+      "audio": {
+        "booted": false,
+        "booting": false,
+        "on": false,
+        "ctx": false,
+        "mode": "http",
+        "beds": [],
+        "bedsStarted": 0,
+        "ones": {},
+        "active": 0
+      },
+      "gpu": "unavailable",
+      "visibleError": {
+        "display": "none",
+        "text": ""
+      }
+    },
+    {
+      "slug": "hijrah",
+      "viewport": "phone-emulation",
+      "loaded": "load",
+      "ready": true,
+      "wallLoadMs": 2747.401432999992,
+      "errors": [],
+      "loadEventMs": 942.1000000238419,
+      "domContentLoadedMs": 941.8999999761581,
+      "transferBytes": 1229296,
+      "encodedBytes": 1225396,
+      "decodedBytes": 1225396,
+      "resourceCount": 13,
+      "jsHeapBytes": 133152078,
+      "info": {
+        "calls": 24,
+        "tris": 356240,
+        "geoms": 34
+      },
+      "massMs": 0.1449999988079071,
+      "rafMedianMs": 100,
+      "rafMinMs": 83.29999999999973,
+      "rafMaxMs": 100,
+      "audio": {
+        "booted": false,
+        "booting": false,
+        "on": false,
+        "ctx": false,
+        "mode": "http",
+        "beds": [],
+        "bedsStarted": 0,
+        "ones": {},
+        "active": 0
+      },
+      "gpu": "unavailable",
+      "visibleError": {
+        "display": "none",
+        "text": ""
+      }
+    },
+    {
+      "slug": "badr",
+      "viewport": "phone-emulation",
+      "loaded": "load",
+      "ready": false,
+      "errors": []
+    },
+    {
+      "slug": "uhud",
+      "viewport": "phone-emulation",
+      "loaded": "load",
+      "ready": true,
+      "wallLoadMs": 2627.5720529999817,
+      "errors": [],
+      "loadEventMs": 823.8999999761581,
+      "domContentLoadedMs": 823.7999999523163,
+      "transferBytes": 1097125,
+      "encodedBytes": 1093225,
+      "decodedBytes": 1093225,
+      "resourceCount": 13,
+      "jsHeapBytes": 32435463,
+      "info": {
+        "calls": 119,
+        "tris": 2354022,
+        "geoms": 120
+      },
+      "massMs": 1.080000001192093,
+      "rafMedianMs": 383.3000000000002,
+      "rafMinMs": 383.3000000000002,
+      "rafMaxMs": 383.3000000000002,
+      "audio": {
+        "booted": false,
+        "booting": false,
+        "on": false,
+        "ctx": false,
+        "mode": "http",
+        "beds": [],
+        "bedsStarted": 0,
+        "ones": {},
+        "active": 0
+      },
+      "gpu": "unavailable",
+      "visibleError": {
+        "display": "none",
+        "text": ""
+      }
+    },
+    {
+      "slug": "khandaq",
+      "viewport": "phone-emulation",
+      "loaded": "load",
+      "ready": true,
+      "wallLoadMs": 2438.8397770000156,
+      "errors": [],
+      "loadEventMs": 633.5999999046326,
+      "domContentLoadedMs": 633.3999999761581,
+      "transferBytes": 1098470,
+      "encodedBytes": 1094570,
+      "decodedBytes": 1094570,
+      "resourceCount": 13,
+      "jsHeapBytes": 78028003,
+      "info": {
+        "calls": 136,
+        "tris": 6176954,
+        "geoms": 184
+      },
+      "massMs": 8.225,
+      "rafMedianMs": 1266.6000000000004,
+      "rafMinMs": 1266.5999999999995,
+      "rafMaxMs": 1266.6000000000004,
+      "audio": {
+        "booted": false,
+        "booting": false,
+        "on": false,
+        "ctx": false,
+        "mode": "http",
+        "beds": [],
+        "bedsStarted": 0,
+        "ones": {},
+        "active": 0
+      },
+      "gpu": "unavailable",
+      "visibleError": {
+        "display": "none",
+        "text": ""
+      }
+    },
+    {
+      "slug": "khaybar",
+      "viewport": "phone-emulation",
+      "loaded": "load",
+      "ready": true,
+      "wallLoadMs": 3235.989591999998,
+      "errors": [],
+      "loadEventMs": 1431.5,
+      "domContentLoadedMs": 1431.3999999761581,
+      "transferBytes": 1104897,
+      "encodedBytes": 1100997,
+      "decodedBytes": 1100997,
+      "resourceCount": 13,
+      "jsHeapBytes": 55046912,
+      "info": {
+        "calls": 112,
+        "tris": 1075394,
+        "geoms": 117
+      },
+      "massMs": 0.6949999988079071,
+      "rafMedianMs": 200,
+      "rafMinMs": 200,
+      "rafMaxMs": 200,
+      "audio": {
+        "booted": false,
+        "booting": false,
+        "on": false,
+        "ctx": false,
+        "mode": "http",
+        "beds": [],
+        "bedsStarted": 0,
+        "ones": {},
+        "active": 0
+      },
+      "gpu": "unavailable",
+      "visibleError": {
+        "display": "none",
+        "text": ""
+      }
+    },
+    {
+      "slug": "mutah",
+      "viewport": "phone-emulation",
+      "loaded": "load",
+      "ready": true,
+      "wallLoadMs": 2296.8629530000035,
+      "errors": [],
+      "loadEventMs": 493.89999997615814,
+      "domContentLoadedMs": 493.39999997615814,
+      "transferBytes": 1091273,
+      "encodedBytes": 1087373,
+      "decodedBytes": 1087373,
+      "resourceCount": 13,
+      "jsHeapBytes": 59899425,
+      "info": {
+        "calls": 87,
+        "tris": 4299111,
+        "geoms": 90
+      },
+      "massMs": 2.660000002384186,
+      "rafMedianMs": 983.1999999999998,
+      "rafMinMs": 966.6999999999998,
+      "rafMaxMs": 983.1999999999998,
+      "audio": {
+        "booted": false,
+        "booting": false,
+        "on": false,
+        "ctx": false,
+        "mode": "http",
+        "beds": [],
+        "bedsStarted": 0,
+        "ones": {},
+        "active": 0
+      },
+      "gpu": "unavailable",
+      "visibleError": {
+        "display": "none",
+        "text": ""
+      }
+    },
+    {
+      "slug": "makkah",
+      "viewport": "phone-emulation",
+      "loaded": "load",
+      "ready": true,
+      "wallLoadMs": 3117.9974260000163,
+      "errors": [],
+      "loadEventMs": 1312,
+      "domContentLoadedMs": 1311.8999999761581,
+      "transferBytes": 1146462,
+      "encodedBytes": 1142562,
+      "decodedBytes": 1142562,
+      "resourceCount": 13,
+      "jsHeapBytes": 59186956,
+      "info": {
+        "calls": 92,
+        "tris": 667935,
+        "geoms": 161
+      },
+      "massMs": 1.2099999964237214,
+      "rafMedianMs": 133.30000000000018,
+      "rafMinMs": 133.30000000000018,
+      "rafMaxMs": 133.30000000000018,
+      "audio": {
+        "booted": false,
+        "booting": false,
+        "on": false,
+        "ctx": false,
+        "mode": "http",
+        "beds": [],
+        "bedsStarted": 0,
+        "ones": {},
+        "active": 0
+      },
+      "gpu": "unavailable",
+      "visibleError": {
+        "display": "none",
+        "text": ""
+      }
+    },
+    {
+      "slug": "hunayn",
+      "viewport": "phone-emulation",
+      "loaded": "load",
+      "ready": true,
+      "wallLoadMs": 2375.205201999983,
+      "errors": [],
+      "loadEventMs": 571.5,
+      "domContentLoadedMs": 571.3000000715256,
+      "transferBytes": 1108610,
+      "encodedBytes": 1104710,
+      "decodedBytes": 1104710,
+      "resourceCount": 13,
+      "jsHeapBytes": 28775568,
+      "info": {
+        "calls": 67,
+        "tris": 7578671,
+        "geoms": 190
+      },
+      "massMs": 4.605000001192093,
+      "rafMedianMs": 1499.8999999999996,
+      "rafMinMs": 1450,
+      "rafMaxMs": 1499.8999999999996,
+      "audio": {
+        "booted": false,
+        "booting": false,
+        "on": false,
+        "ctx": false,
+        "mode": "http",
+        "beds": [],
+        "bedsStarted": 0,
+        "ones": {},
+        "active": 0
+      },
+      "gpu": "unavailable",
+      "visibleError": {
+        "display": "none",
+        "text": ""
+      }
+    },
+    {
+      "slug": "masjid",
+      "viewport": "phone-emulation",
+      "loaded": "load",
+      "ready": true,
+      "wallLoadMs": 3750.213050999999,
+      "errors": [],
+      "loadEventMs": 1944.3000000715256,
+      "domContentLoadedMs": 1943.5,
+      "transferBytes": 1111964,
+      "encodedBytes": 1108664,
+      "decodedBytes": 1108664,
+      "resourceCount": 11,
+      "jsHeapBytes": 158793422,
+      "info": {
+        "calls": 29,
+        "tris": 137616,
+        "geoms": 35
+      },
+      "massMs": 0,
+      "rafMedianMs": 116.70000000000073,
+      "rafMinMs": 116.69999999999982,
+      "rafMaxMs": 116.70000000000073,
+      "audio": {
+        "booted": false,
+        "booting": false,
+        "on": false,
+        "ctx": false,
+        "mode": "http",
+        "beds": [],
+        "bedsStarted": 0,
+        "ones": {},
+        "active": 0
+      },
+      "gpu": "unavailable",
+      "visibleError": {
+        "display": "none",
+        "text": ""
+      }
+    }
+  ]
+}

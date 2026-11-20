@@ -1,0 +1,88 @@
+[
+  {
+    "viewport": "desktop",
+    "fraction": 0.41571428571428576,
+    "info": {
+      "calls": 30,
+      "tris": 551489,
+      "geoms": 39
+    },
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        -221.3,
+        14.8,
+        142.2
+      ],
+      "l": [
+        -203.3,
+        14.3,
+        131.3
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -203.3,
+        14.3,
+        131.3
+      ],
+      "r": 21.1,
+      "az": 2.62,
+      "pol": 1.54,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 3.5,
+        "rMax": 430,
+        "pan": 420,
+        "yClear": 0.8
+      }
+    },
+    "errors": []
+  },
+  {
+    "viewport": "phone-emulation",
+    "fraction": 0.41571428571428576,
+    "info": {
+      "calls": 27,
+      "tris": 363603,
+      "geoms": 37
+    },
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        -226.3,
+        15.6,
+        148.1
+      ],
+      "l": [
+        -203.3,
+        14.9,
+        131.3
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -203.3,
+        14.9,
+        131.3
+      ],
+      "r": 28.5,
+      "az": 2.52,
+      "pol": 1.54,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 3.5,
+        "rMax": 430,
+        "pan": 420,
+        "yClear": 0.8
+      }
+    },
+    "errors": []
+  }
+]

@@ -1,0 +1,2762 @@
+{
+  "scope": "Private nonhistorical six-figure formation; flat neutral bench; heap/payload and CPU measurements are not device fps.",
+  "results": [
+    {
+      "id": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false,
+      "bootError": null,
+      "consoleErrors": [],
+      "base": {
+        "info": {
+          "action": "walk",
+          "count": 6,
+          "countClaim": "nonhistorical representative squad",
+          "batches": 6,
+          "mixers": 0,
+          "clipSteps": 24,
+          "clipIndices": [
+            11,
+            18,
+            1,
+            8,
+            15,
+            22
+          ],
+          "perFigureClipIndices": [
+            11,
+            18,
+            1,
+            8,
+            15,
+            22
+          ],
+          "triangleCount": 18216,
+          "evaluatedBodyTriangles": [
+            {
+              "index": 11,
+              "triangles": 3036,
+              "figures": 1
+            },
+            {
+              "index": 18,
+              "triangles": 3036,
+              "figures": 1
+            },
+            {
+              "index": 1,
+              "triangles": 3036,
+              "figures": 1
+            },
+            {
+              "index": 8,
+              "triangles": 3036,
+              "figures": 1
+            },
+            {
+              "index": 15,
+              "triangles": 3036,
+              "figures": 1
+            },
+            {
+              "index": 22,
+              "triangles": 3036,
+              "figures": 1
+            }
+          ],
+          "matrixElements": 96,
+          "instanceMatrixUpdates": 6,
+          "bakedFromSameActions": true
+        },
+        "render": {
+          "frame": 2,
+          "calls": 7,
+          "triangles": 18218,
+          "points": 0,
+          "lines": 0
+        },
+        "instances": [
+          {
+            "count": 1,
+            "geometry": "9A412C88-7B5D-4034-B795-3B798D2E1C7A",
+            "matrices": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              -0.85,
+              0,
+              0.2958,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "geometry": "9F6AD54E-B524-4B86-B955-6687AC51E557",
+            "matrices": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0.2958,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "geometry": "9065456E-CC51-4689-81B9-44424B711ED2",
+            "matrices": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0.85,
+              0,
+              0.2958,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "geometry": "0A3A2D05-D33C-47F3-B7D3-4EEBDBEB66A1",
+            "matrices": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              -0.85,
+              0,
+              -0.6042,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "geometry": "197D5B43-C5F0-408C-9083-77DC59D3C8A4",
+            "matrices": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              -0.6042,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "geometry": "402393AA-081F-4B29-9388-AE316CB52A8B",
+            "matrices": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0.85,
+              0,
+              -0.6042,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "walkErrors": [
+          {
+            "phase": 0,
+            "error": 0
+          },
+          {
+            "phase": 0.25,
+            "error": 0
+          },
+          {
+            "phase": 0.5,
+            "error": 0
+          },
+          {
+            "phase": 0.75,
+            "error": 0
+          }
+        ],
+        "buildMs": 25.600000023841858
+      },
+      "actions": [
+        {
+          "action": "idle",
+          "info": {
+            "action": "idle",
+            "count": 6,
+            "countClaim": "nonhistorical representative squad",
+            "batches": 1,
+            "mixers": 0,
+            "clipSteps": 1,
+            "clipIndices": [
+              0
+            ],
+            "perFigureClipIndices": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "triangleCount": 18216,
+            "evaluatedBodyTriangles": [
+              {
+                "index": 0,
+                "triangles": 3036,
+                "figures": 6
+              }
+            ],
+            "matrixElements": 96,
+            "instanceMatrixUpdates": 1,
+            "bakedFromSameActions": true
+          },
+          "hashRepeat": true,
+          "rates": [
+            {
+              "rate": 0.5,
+              "hashMatches": true
+            },
+            {
+              "rate": 1,
+              "hashMatches": true
+            },
+            {
+              "rate": 1.5,
+              "hashMatches": true
+            },
+            {
+              "rate": 2,
+              "hashMatches": true
+            }
+          ],
+          "reduced": true,
+          "compare": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "visibleBatches": 1,
+          "clipUses": [
+            {
+              "count": 6,
+              "geo": true
+            }
+          ]
+        },
+        {
+          "action": "walk",
+          "info": {
+            "action": "walk",
+            "count": 6,
+            "countClaim": "nonhistorical representative squad",
+            "batches": 6,
+            "mixers": 0,
+            "clipSteps": 24,
+            "clipIndices": [
+              19,
+              2,
+              9,
+              16,
+              23,
+              6
+            ],
+            "perFigureClipIndices": [
+              19,
+              2,
+              9,
+              16,
+              23,
+              6
+            ],
+            "triangleCount": 18216,
+            "evaluatedBodyTriangles": [
+              {
+                "index": 19,
+                "triangles": 3036,
+                "figures": 1
+              },
+              {
+                "index": 2,
+                "triangles": 3036,
+                "figures": 1
+              },
+              {
+                "index": 9,
+                "triangles": 3036,
+                "figures": 1
+              },
+              {
+                "index": 16,
+                "triangles": 3036,
+                "figures": 1
+              },
+              {
+                "index": 23,
+                "triangles": 3036,
+                "figures": 1
+              },
+              {
+                "index": 6,
+                "triangles": 3036,
+                "figures": 1
+              }
+            ],
+            "matrixElements": 96,
+            "instanceMatrixUpdates": 6,
+            "bakedFromSameActions": true
+          },
+          "hashRepeat": true,
+          "rates": [
+            {
+              "rate": 0.5,
+              "hashMatches": true
+            },
+            {
+              "rate": 1,
+              "hashMatches": true
+            },
+            {
+              "rate": 1.5,
+              "hashMatches": true
+            },
+            {
+              "rate": 2,
+              "hashMatches": true
+            }
+          ],
+          "reduced": true,
+          "compare": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "visibleBatches": 6,
+          "clipUses": [
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            }
+          ]
+        },
+        {
+          "action": "sword",
+          "info": {
+            "action": "sword",
+            "count": 6,
+            "countClaim": "nonhistorical representative squad",
+            "batches": 6,
+            "mixers": 0,
+            "clipSteps": 24,
+            "clipIndices": [
+              20,
+              3,
+              10,
+              17,
+              0,
+              7
+            ],
+            "perFigureClipIndices": [
+              20,
+              3,
+              10,
+              17,
+              0,
+              7
+            ],
+            "triangleCount": 20232,
+            "evaluatedBodyTriangles": [
+              {
+                "index": 20,
+                "triangles": 3372,
+                "figures": 1
+              },
+              {
+                "index": 3,
+                "triangles": 3372,
+                "figures": 1
+              },
+              {
+                "index": 10,
+                "triangles": 3372,
+                "figures": 1
+              },
+              {
+                "index": 17,
+                "triangles": 3372,
+                "figures": 1
+              },
+              {
+                "index": 0,
+                "triangles": 3372,
+                "figures": 1
+              },
+              {
+                "index": 7,
+                "triangles": 3372,
+                "figures": 1
+              }
+            ],
+            "matrixElements": 96,
+            "instanceMatrixUpdates": 6,
+            "bakedFromSameActions": true
+          },
+          "hashRepeat": true,
+          "rates": [
+            {
+              "rate": 0.5,
+              "hashMatches": true
+            },
+            {
+              "rate": 1,
+              "hashMatches": true
+            },
+            {
+              "rate": 1.5,
+              "hashMatches": true
+            },
+            {
+              "rate": 2,
+              "hashMatches": true
+            }
+          ],
+          "reduced": true,
+          "compare": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "visibleBatches": 6,
+          "clipUses": [
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            }
+          ]
+        },
+        {
+          "action": "spear",
+          "info": {
+            "action": "spear",
+            "count": 6,
+            "countClaim": "nonhistorical representative squad",
+            "batches": 6,
+            "mixers": 0,
+            "clipSteps": 24,
+            "clipIndices": [
+              20,
+              3,
+              10,
+              17,
+              0,
+              7
+            ],
+            "perFigureClipIndices": [
+              20,
+              3,
+              10,
+              17,
+              0,
+              7
+            ],
+            "triangleCount": 18840,
+            "evaluatedBodyTriangles": [
+              {
+                "index": 20,
+                "triangles": 3140,
+                "figures": 1
+              },
+              {
+                "index": 3,
+                "triangles": 3140,
+                "figures": 1
+              },
+              {
+                "index": 10,
+                "triangles": 3140,
+                "figures": 1
+              },
+              {
+                "index": 17,
+                "triangles": 3140,
+                "figures": 1
+              },
+              {
+                "index": 0,
+                "triangles": 3140,
+                "figures": 1
+              },
+              {
+                "index": 7,
+                "triangles": 3140,
+                "figures": 1
+              }
+            ],
+            "matrixElements": 96,
+            "instanceMatrixUpdates": 6,
+            "bakedFromSameActions": true
+          },
+          "hashRepeat": true,
+          "rates": [
+            {
+              "rate": 0.5,
+              "hashMatches": true
+            },
+            {
+              "rate": 1,
+              "hashMatches": true
+            },
+            {
+              "rate": 1.5,
+              "hashMatches": true
+            },
+            {
+              "rate": 2,
+              "hashMatches": true
+            }
+          ],
+          "reduced": true,
+          "compare": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "visibleBatches": 6,
+          "clipUses": [
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            }
+          ]
+        },
+        {
+          "action": "bow",
+          "info": {
+            "action": "bow",
+            "count": 6,
+            "countClaim": "nonhistorical representative squad",
+            "batches": 6,
+            "mixers": 0,
+            "clipSteps": 24,
+            "clipIndices": [
+              13,
+              20,
+              3,
+              10,
+              17,
+              0
+            ],
+            "perFigureClipIndices": [
+              13,
+              20,
+              3,
+              10,
+              17,
+              0
+            ],
+            "triangleCount": 19644,
+            "evaluatedBodyTriangles": [
+              {
+                "index": 13,
+                "triangles": 3274,
+                "figures": 1
+              },
+              {
+                "index": 20,
+                "triangles": 3274,
+                "figures": 1
+              },
+              {
+                "index": 3,
+                "triangles": 3274,
+                "figures": 1
+              },
+              {
+                "index": 10,
+                "triangles": 3274,
+                "figures": 1
+              },
+              {
+                "index": 17,
+                "triangles": 3274,
+                "figures": 1
+              },
+              {
+                "index": 0,
+                "triangles": 3274,
+                "figures": 1
+              }
+            ],
+            "matrixElements": 96,
+            "instanceMatrixUpdates": 6,
+            "bakedFromSameActions": true
+          },
+          "hashRepeat": true,
+          "rates": [
+            {
+              "rate": 0.5,
+              "hashMatches": true
+            },
+            {
+              "rate": 1,
+              "hashMatches": true
+            },
+            {
+              "rate": 1.5,
+              "hashMatches": true
+            },
+            {
+              "rate": 2,
+              "hashMatches": true
+            }
+          ],
+          "reduced": true,
+          "compare": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "visibleBatches": 6,
+          "clipUses": [
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            }
+          ]
+        }
+      ],
+      "cpu": {
+        "poseMs": 0.0016666670640309651
+      },
+      "finalRender": {
+        "frame": 244,
+        "calls": 7,
+        "triangles": 19646,
+        "points": 0,
+        "lines": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "portrait",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": false,
+      "bootError": null,
+      "consoleErrors": [],
+      "base": {
+        "info": {
+          "action": "walk",
+          "count": 6,
+          "countClaim": "nonhistorical representative squad",
+          "batches": 6,
+          "mixers": 0,
+          "clipSteps": 24,
+          "clipIndices": [
+            11,
+            18,
+            1,
+            8,
+            15,
+            22
+          ],
+          "perFigureClipIndices": [
+            11,
+            18,
+            1,
+            8,
+            15,
+            22
+          ],
+          "triangleCount": 18216,
+          "evaluatedBodyTriangles": [
+            {
+              "index": 11,
+              "triangles": 3036,
+              "figures": 1
+            },
+            {
+              "index": 18,
+              "triangles": 3036,
+              "figures": 1
+            },
+            {
+              "index": 1,
+              "triangles": 3036,
+              "figures": 1
+            },
+            {
+              "index": 8,
+              "triangles": 3036,
+              "figures": 1
+            },
+            {
+              "index": 15,
+              "triangles": 3036,
+              "figures": 1
+            },
+            {
+              "index": 22,
+              "triangles": 3036,
+              "figures": 1
+            }
+          ],
+          "matrixElements": 96,
+          "instanceMatrixUpdates": 6,
+          "bakedFromSameActions": true
+        },
+        "render": {
+          "frame": 2,
+          "calls": 7,
+          "triangles": 18218,
+          "points": 0,
+          "lines": 0
+        },
+        "instances": [
+          {
+            "count": 1,
+            "geometry": "31F144E9-A791-45F4-9848-B850657B71A8",
+            "matrices": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              -0.85,
+              0,
+              0.2958,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "geometry": "ACFEEE70-B3FC-4767-B2E6-555024B3F44D",
+            "matrices": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0.2958,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "geometry": "40D9E221-654F-44AB-BAB0-636959F12DF0",
+            "matrices": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0.85,
+              0,
+              0.2958,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "geometry": "3C4C8FDD-6B3C-4E64-9D27-62A1676EE152",
+            "matrices": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              -0.85,
+              0,
+              -0.6042,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "geometry": "9E30B285-BA10-473A-88B8-8C6723F82D90",
+            "matrices": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              -0.6042,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "count": 1,
+            "geometry": "034D2310-D9EA-4001-8BC3-1974A28D93FD",
+            "matrices": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0.85,
+              0,
+              -0.6042,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "walkErrors": [
+          {
+            "phase": 0,
+            "error": 0
+          },
+          {
+            "phase": 0.25,
+            "error": 0
+          },
+          {
+            "phase": 0.5,
+            "error": 0
+          },
+          {
+            "phase": 0.75,
+            "error": 0
+          }
+        ],
+        "buildMs": 44.5
+      },
+      "actions": [
+        {
+          "action": "idle",
+          "info": {
+            "action": "idle",
+            "count": 6,
+            "countClaim": "nonhistorical representative squad",
+            "batches": 1,
+            "mixers": 0,
+            "clipSteps": 1,
+            "clipIndices": [
+              0
+            ],
+            "perFigureClipIndices": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "triangleCount": 18216,
+            "evaluatedBodyTriangles": [
+              {
+                "index": 0,
+                "triangles": 3036,
+                "figures": 6
+              }
+            ],
+            "matrixElements": 96,
+            "instanceMatrixUpdates": 1,
+            "bakedFromSameActions": true
+          },
+          "hashRepeat": true,
+          "rates": [
+            {
+              "rate": 0.5,
+              "hashMatches": true
+            },
+            {
+              "rate": 1,
+              "hashMatches": true
+            },
+            {
+              "rate": 1.5,
+              "hashMatches": true
+            },
+            {
+              "rate": 2,
+              "hashMatches": true
+            }
+          ],
+          "reduced": true,
+          "compare": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "visibleBatches": 1,
+          "clipUses": [
+            {
+              "count": 6,
+              "geo": true
+            }
+          ]
+        },
+        {
+          "action": "walk",
+          "info": {
+            "action": "walk",
+            "count": 6,
+            "countClaim": "nonhistorical representative squad",
+            "batches": 6,
+            "mixers": 0,
+            "clipSteps": 24,
+            "clipIndices": [
+              19,
+              2,
+              9,
+              16,
+              23,
+              6
+            ],
+            "perFigureClipIndices": [
+              19,
+              2,
+              9,
+              16,
+              23,
+              6
+            ],
+            "triangleCount": 18216,
+            "evaluatedBodyTriangles": [
+              {
+                "index": 19,
+                "triangles": 3036,
+                "figures": 1
+              },
+              {
+                "index": 2,
+                "triangles": 3036,
+                "figures": 1
+              },
+              {
+                "index": 9,
+                "triangles": 3036,
+                "figures": 1
+              },
+              {
+                "index": 16,
+                "triangles": 3036,
+                "figures": 1
+              },
+              {
+                "index": 23,
+                "triangles": 3036,
+                "figures": 1
+              },
+              {
+                "index": 6,
+                "triangles": 3036,
+                "figures": 1
+              }
+            ],
+            "matrixElements": 96,
+            "instanceMatrixUpdates": 6,
+            "bakedFromSameActions": true
+          },
+          "hashRepeat": true,
+          "rates": [
+            {
+              "rate": 0.5,
+              "hashMatches": true
+            },
+            {
+              "rate": 1,
+              "hashMatches": true
+            },
+            {
+              "rate": 1.5,
+              "hashMatches": true
+            },
+            {
+              "rate": 2,
+              "hashMatches": true
+            }
+          ],
+          "reduced": true,
+          "compare": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "visibleBatches": 6,
+          "clipUses": [
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            }
+          ]
+        },
+        {
+          "action": "sword",
+          "info": {
+            "action": "sword",
+            "count": 6,
+            "countClaim": "nonhistorical representative squad",
+            "batches": 6,
+            "mixers": 0,
+            "clipSteps": 24,
+            "clipIndices": [
+              20,
+              3,
+              10,
+              17,
+              0,
+              7
+            ],
+            "perFigureClipIndices": [
+              20,
+              3,
+              10,
+              17,
+              0,
+              7
+            ],
+            "triangleCount": 20232,
+            "evaluatedBodyTriangles": [
+              {
+                "index": 20,
+                "triangles": 3372,
+                "figures": 1
+              },
+              {
+                "index": 3,
+                "triangles": 3372,
+                "figures": 1
+              },
+              {
+                "index": 10,
+                "triangles": 3372,
+                "figures": 1
+              },
+              {
+                "index": 17,
+                "triangles": 3372,
+                "figures": 1
+              },
+              {
+                "index": 0,
+                "triangles": 3372,
+                "figures": 1
+              },
+              {
+                "index": 7,
+                "triangles": 3372,
+                "figures": 1
+              }
+            ],
+            "matrixElements": 96,
+            "instanceMatrixUpdates": 6,
+            "bakedFromSameActions": true
+          },
+          "hashRepeat": true,
+          "rates": [
+            {
+              "rate": 0.5,
+              "hashMatches": true
+            },
+            {
+              "rate": 1,
+              "hashMatches": true
+            },
+            {
+              "rate": 1.5,
+              "hashMatches": true
+            },
+            {
+              "rate": 2,
+              "hashMatches": true
+            }
+          ],
+          "reduced": true,
+          "compare": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "visibleBatches": 6,
+          "clipUses": [
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            }
+          ]
+        },
+        {
+          "action": "spear",
+          "info": {
+            "action": "spear",
+            "count": 6,
+            "countClaim": "nonhistorical representative squad",
+            "batches": 6,
+            "mixers": 0,
+            "clipSteps": 24,
+            "clipIndices": [
+              20,
+              3,
+              10,
+              17,
+              0,
+              7
+            ],
+            "perFigureClipIndices": [
+              20,
+              3,
+              10,
+              17,
+              0,
+              7
+            ],
+            "triangleCount": 18840,
+            "evaluatedBodyTriangles": [
+              {
+                "index": 20,
+                "triangles": 3140,
+                "figures": 1
+              },
+              {
+                "index": 3,
+                "triangles": 3140,
+                "figures": 1
+              },
+              {
+                "index": 10,
+                "triangles": 3140,
+                "figures": 1
+              },
+              {
+                "index": 17,
+                "triangles": 3140,
+                "figures": 1
+              },
+              {
+                "index": 0,
+                "triangles": 3140,
+                "figures": 1
+              },
+              {
+                "index": 7,
+                "triangles": 3140,
+                "figures": 1
+              }
+            ],
+            "matrixElements": 96,
+            "instanceMatrixUpdates": 6,
+            "bakedFromSameActions": true
+          },
+          "hashRepeat": true,
+          "rates": [
+            {
+              "rate": 0.5,
+              "hashMatches": true
+            },
+            {
+              "rate": 1,
+              "hashMatches": true
+            },
+            {
+              "rate": 1.5,
+              "hashMatches": true
+            },
+            {
+              "rate": 2,
+              "hashMatches": true
+            }
+          ],
+          "reduced": true,
+          "compare": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "visibleBatches": 6,
+          "clipUses": [
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            }
+          ]
+        },
+        {
+          "action": "bow",
+          "info": {
+            "action": "bow",
+            "count": 6,
+            "countClaim": "nonhistorical representative squad",
+            "batches": 6,
+            "mixers": 0,
+            "clipSteps": 24,
+            "clipIndices": [
+              13,
+              20,
+              3,
+              10,
+              17,
+              0
+            ],
+            "perFigureClipIndices": [
+              13,
+              20,
+              3,
+              10,
+              17,
+              0
+            ],
+            "triangleCount": 19644,
+            "evaluatedBodyTriangles": [
+              {
+                "index": 13,
+                "triangles": 3274,
+                "figures": 1
+              },
+              {
+                "index": 20,
+                "triangles": 3274,
+                "figures": 1
+              },
+              {
+                "index": 3,
+                "triangles": 3274,
+                "figures": 1
+              },
+              {
+                "index": 10,
+                "triangles": 3274,
+                "figures": 1
+              },
+              {
+                "index": 17,
+                "triangles": 3274,
+                "figures": 1
+              },
+              {
+                "index": 0,
+                "triangles": 3274,
+                "figures": 1
+              }
+            ],
+            "matrixElements": 96,
+            "instanceMatrixUpdates": 6,
+            "bakedFromSameActions": true
+          },
+          "hashRepeat": true,
+          "rates": [
+            {
+              "rate": 0.5,
+              "hashMatches": true
+            },
+            {
+              "rate": 1,
+              "hashMatches": true
+            },
+            {
+              "rate": 1.5,
+              "hashMatches": true
+            },
+            {
+              "rate": 2,
+              "hashMatches": true
+            }
+          ],
+          "reduced": true,
+          "compare": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "visibleBatches": 6,
+          "clipUses": [
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            },
+            {
+              "count": 1,
+              "geo": true
+            }
+          ]
+        }
+      ],
+      "cpu": {
+        "poseMs": 0.0016666670640309651
+      },
+      "finalRender": {
+        "frame": 244,
+        "calls": 7,
+        "triangles": 19646,
+        "points": 0,
+        "lines": 0
+      },
+      "pass": true
+    }
+  ],
+  "near": [
+    {
+      "id": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false,
+      "action": "idle",
+      "poseMs": 0.18833333253860474,
+      "render": {
+        "frame": 3,
+        "calls": 14,
+        "triangles": 3038,
+        "points": 0,
+        "lines": 0
+      },
+      "meshCount": 13,
+      "triangles": 3036,
+      "consoleErrors": [],
+      "pass": true
+    },
+    {
+      "id": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false,
+      "action": "sword",
+      "poseMs": 0.22833333412806192,
+      "render": {
+        "frame": 3,
+        "calls": 18,
+        "triangles": 3430,
+        "points": 0,
+        "lines": 0
+      },
+      "meshCount": 15,
+      "triangles": 3372,
+      "consoleErrors": [],
+      "pass": true
+    },
+    {
+      "id": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false,
+      "action": "spear",
+      "poseMs": 0.6333333333333333,
+      "render": {
+        "frame": 3,
+        "calls": 15,
+        "triangles": 3142,
+        "points": 0,
+        "lines": 0
+      },
+      "meshCount": 14,
+      "triangles": 3140,
+      "consoleErrors": [],
+      "pass": true
+    },
+    {
+      "id": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false,
+      "action": "bow",
+      "poseMs": 0.3333333333333333,
+      "render": {
+        "frame": 3,
+        "calls": 17,
+        "triangles": 3276,
+        "points": 0,
+        "lines": 0
+      },
+      "meshCount": 16,
+      "triangles": 3274,
+      "consoleErrors": [],
+      "pass": true
+    },
+    {
+      "id": "portrait",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": false,
+      "action": "idle",
+      "poseMs": 0.25666666626930235,
+      "render": {
+        "frame": 3,
+        "calls": 14,
+        "triangles": 3038,
+        "points": 0,
+        "lines": 0
+      },
+      "meshCount": 13,
+      "triangles": 3036,
+      "consoleErrors": [],
+      "pass": true
+    },
+    {
+      "id": "portrait",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": false,
+      "action": "sword",
+      "poseMs": 0.3116666654745738,
+      "render": {
+        "frame": 3,
+        "calls": 18,
+        "triangles": 3430,
+        "points": 0,
+        "lines": 0
+      },
+      "meshCount": 15,
+      "triangles": 3372,
+      "consoleErrors": [],
+      "pass": true
+    },
+    {
+      "id": "portrait",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": false,
+      "action": "spear",
+      "poseMs": 0.348333332935969,
+      "render": {
+        "frame": 3,
+        "calls": 15,
+        "triangles": 3142,
+        "points": 0,
+        "lines": 0
+      },
+      "meshCount": 14,
+      "triangles": 3140,
+      "consoleErrors": [],
+      "pass": true
+    },
+    {
+      "id": "portrait",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": false,
+      "action": "bow",
+      "poseMs": 0.32666666706403097,
+      "render": {
+        "frame": 3,
+        "calls": 17,
+        "triangles": 3276,
+        "points": 0,
+        "lines": 0
+      },
+      "meshCount": 16,
+      "triangles": 3274,
+      "consoleErrors": [],
+      "pass": true
+    }
+  ],
+  "mailedFormation": {
+    "info": {
+      "action": "walk",
+      "count": 6,
+      "countClaim": "nonhistorical representative squad",
+      "batches": 6,
+      "mixers": 0,
+      "clipSteps": 24,
+      "clipIndices": [
+        11,
+        18,
+        1,
+        8,
+        15,
+        22
+      ],
+      "perFigureClipIndices": [
+        11,
+        18,
+        1,
+        8,
+        15,
+        22
+      ],
+      "triangleCount": 16536,
+      "evaluatedBodyTriangles": [
+        {
+          "index": 11,
+          "triangles": 2756,
+          "figures": 1
+        },
+        {
+          "index": 18,
+          "triangles": 2756,
+          "figures": 1
+        },
+        {
+          "index": 1,
+          "triangles": 2756,
+          "figures": 1
+        },
+        {
+          "index": 8,
+          "triangles": 2756,
+          "figures": 1
+        },
+        {
+          "index": 15,
+          "triangles": 2756,
+          "figures": 1
+        },
+        {
+          "index": 22,
+          "triangles": 2756,
+          "figures": 1
+        }
+      ],
+      "matrixElements": 96,
+      "instanceMatrixUpdates": 6,
+      "bakedFromSameActions": true
+    },
+    "compare": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "consoleErrors": [],
+    "pass": true
+  },
+  "payload": [
+    {
+      "path": "/.taste-skill/figure-lab.html",
+      "bytes": 9010,
+      "gzipBytes": 3583
+    },
+    {
+      "path": "/.taste-skill/figure-craft.js",
+      "bytes": 42320,
+      "gzipBytes": 13057
+    },
+    {
+      "path": "/app/assets/three.min.js",
+      "bytes": 603445,
+      "gzipBytes": 149992
+    }
+  ]
+}

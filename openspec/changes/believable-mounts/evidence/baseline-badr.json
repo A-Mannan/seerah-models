@@ -1,0 +1,86 @@
+{
+  "created": "2026-11-16T09:48:25.631Z",
+  "note": "Chrome headless SwiftShader; phone is viewport/touch emulation, not a physical mid-tier phone. RAF timing is diagnostic only, not a device performance verdict.",
+  "results": [
+    {
+      "slug": "badr",
+      "viewport": "desktop",
+      "loaded": "load",
+      "ready": true,
+      "wallLoadMs": 2476.600732,
+      "errors": [],
+      "loadEventMs": 669.1000000238419,
+      "domContentLoadedMs": 668.7999999523163,
+      "transferBytes": 1096798,
+      "encodedBytes": 1092598,
+      "decodedBytes": 1092598,
+      "resourceCount": 14,
+      "jsHeapBytes": 27831820,
+      "info": {
+        "calls": 185,
+        "tris": 934674,
+        "geoms": 190
+      },
+      "massMs": 1.6100000023841858,
+      "rafMedianMs": 733.3000000000002,
+      "rafMinMs": 733.2999999999993,
+      "rafMaxMs": 733.3000000000002,
+      "audio": {
+        "booted": false,
+        "booting": false,
+        "on": false,
+        "ctx": false,
+        "mode": "http",
+        "beds": [],
+        "bedsStarted": 0,
+        "ones": {},
+        "active": 0
+      },
+      "gpu": "unavailable",
+      "visibleError": {
+        "display": "none",
+        "text": ""
+      }
+    },
+    {
+      "slug": "badr",
+      "viewport": "phone-emulation",
+      "loaded": "load",
+      "ready": true,
+      "wallLoadMs": 2831.1704230000014,
+      "errors": [],
+      "loadEventMs": 1020.5,
+      "domContentLoadedMs": 1020.3000000715256,
+      "transferBytes": 1096282,
+      "encodedBytes": 1092382,
+      "decodedBytes": 1092382,
+      "resourceCount": 13,
+      "jsHeapBytes": 55241325,
+      "info": {
+        "calls": 185,
+        "tris": 934676,
+        "geoms": 191
+      },
+      "massMs": 0.3449999988079071,
+      "rafMedianMs": 250,
+      "rafMinMs": 250,
+      "rafMaxMs": 250,
+      "audio": {
+        "booted": false,
+        "booting": false,
+        "on": false,
+        "ctx": false,
+        "mode": "http",
+        "beds": [],
+        "bedsStarted": 0,
+        "ones": {},
+        "active": 0
+      },
+      "gpu": "unavailable",
+      "visibleError": {
+        "display": "none",
+        "text": ""
+      }
+    }
+  ]
+}

@@ -5,3 +5,7 @@
 # review evidence (landing/design screenshots) stays local: the app never
 # references it and it is tens of megabytes of rendered stills
 docs/
+openspec/changes/*/evidence/*.png
+openspec/changes/*/evidence/*.jpg
+openspec/changes/*/evidence/*.webp
+openspec/changes/*/evidence/before/

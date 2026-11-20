@@ -1,0 +1,391 @@
+{
+  "scope": "Object-picking regression on a desktop near figure. Sampled camera pixels are not an exhaustive all-angle or real-device proof. A listed offender is a visible trouser/knee surface in front of the qamis surface expected to contain it. Leg surfaces below the hem are intentionally visible.",
+  "results": [
+    {
+      "action": "walk",
+      "view": "close",
+      "time": 0,
+      "offenders": [],
+      "cloth": {
+        "mode": "smoothed long-qamis leg envelope",
+        "maxDisplacement": 0.1039966493844986,
+        "signature": -1.9073745066130179
+      },
+      "render": {
+        "frame": 4,
+        "calls": 14,
+        "triangles": 3014,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "action": "walk",
+      "view": "close",
+      "time": 0.1,
+      "offenders": [],
+      "cloth": {
+        "mode": "smoothed long-qamis leg envelope",
+        "maxDisplacement": 0.0947309136390686,
+        "signature": -1.2068252470426073
+      },
+      "render": {
+        "frame": 6,
+        "calls": 14,
+        "triangles": 3014,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "action": "walk",
+      "view": "close",
+      "time": 0.2,
+      "offenders": [],
+      "cloth": {
+        "mode": "smoothed long-qamis leg envelope",
+        "maxDisplacement": 0.07610010355710983,
+        "signature": 2.304047337105731
+      },
+      "render": {
+        "frame": 8,
+        "calls": 14,
+        "triangles": 3014,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "action": "walk",
+      "view": "close",
+      "time": 0.3,
+      "offenders": [],
+      "cloth": {
+        "mode": "smoothed long-qamis leg envelope",
+        "maxDisplacement": 0.1194811463356018,
+        "signature": 5.4188093868454255
+      },
+      "render": {
+        "frame": 10,
+        "calls": 14,
+        "triangles": 3014,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "action": "walk",
+      "view": "close",
+      "time": 0.4,
+      "offenders": [],
+      "cloth": {
+        "mode": "smoothed long-qamis leg envelope",
+        "maxDisplacement": 0.08138921856880188,
+        "signature": 0.7584321472029155
+      },
+      "render": {
+        "frame": 12,
+        "calls": 14,
+        "triangles": 3014,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "action": "walk",
+      "view": "close",
+      "time": 0.5,
+      "offenders": [],
+      "cloth": {
+        "mode": "smoothed long-qamis leg envelope",
+        "maxDisplacement": 0.07639247179031372,
+        "signature": -3.645989951609025
+      },
+      "render": {
+        "frame": 14,
+        "calls": 14,
+        "triangles": 3014,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "action": "walk",
+      "view": "close",
+      "time": 0.6,
+      "offenders": [],
+      "cloth": {
+        "mode": "smoothed long-qamis leg envelope",
+        "maxDisplacement": 0.12362132221460342,
+        "signature": -1.874131689781527
+      },
+      "render": {
+        "frame": 16,
+        "calls": 14,
+        "triangles": 3014,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "action": "walk",
+      "view": "close",
+      "time": 0.7,
+      "offenders": [],
+      "cloth": {
+        "mode": "smoothed long-qamis leg envelope",
+        "maxDisplacement": 0.10858628153800964,
+        "signature": -2.1778264507585785
+      },
+      "render": {
+        "frame": 18,
+        "calls": 14,
+        "triangles": 3014,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "action": "walk",
+      "view": "close",
+      "time": 0.8,
+      "offenders": [],
+      "cloth": {
+        "mode": "smoothed long-qamis leg envelope",
+        "maxDisplacement": 0.09286518394947052,
+        "signature": -1.570159291294688
+      },
+      "render": {
+        "frame": 20,
+        "calls": 14,
+        "triangles": 3014,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "action": "walk",
+      "view": "side",
+      "time": 0,
+      "offenders": [],
+      "cloth": {
+        "mode": "smoothed long-qamis leg envelope",
+        "maxDisplacement": 0.1039966493844986,
+        "signature": -1.9073745066130179
+      },
+      "render": {
+        "frame": 22,
+        "calls": 14,
+        "triangles": 3014,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "action": "walk",
+      "view": "side",
+      "time": 0.24,
+      "offenders": [
+        {
+          "x": 750,
+          "y": 405,
+          "leg": "Trouser thigh",
+          "clothDistance": 3.372155569388708,
+          "legDistance": 3.370398458876361
+        }
+      ],
+      "cloth": {
+        "mode": "smoothed long-qamis leg envelope",
+        "maxDisplacement": 0.12189550697803497,
+        "signature": 5.942327670197278
+      },
+      "render": {
+        "frame": 24,
+        "calls": 14,
+        "triangles": 3014,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "action": "walk",
+      "view": "side",
+      "time": 0.48,
+      "offenders": [],
+      "cloth": {
+        "mode": "smoothed long-qamis leg envelope",
+        "maxDisplacement": 0.08404913544654846,
+        "signature": -1.3324079203196
+      },
+      "render": {
+        "frame": 26,
+        "calls": 14,
+        "triangles": 3014,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "action": "walk",
+      "view": "side",
+      "time": 0.72,
+      "offenders": [],
+      "cloth": {
+        "mode": "smoothed long-qamis leg envelope",
+        "maxDisplacement": 0.10845223069190979,
+        "signature": -1.7142137378889817
+      },
+      "render": {
+        "frame": 28,
+        "calls": 14,
+        "triangles": 3014,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "action": "sword",
+      "view": "close",
+      "time": 0,
+      "offenders": [],
+      "cloth": {
+        "mode": "smoothed long-qamis leg envelope",
+        "maxDisplacement": 0.11635787039995193,
+        "signature": 3.1111863510014266
+      },
+      "render": {
+        "frame": 30,
+        "calls": 18,
+        "triangles": 3406,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "action": "sword",
+      "view": "close",
+      "time": 0.44,
+      "offenders": [],
+      "cloth": {
+        "mode": "smoothed long-qamis leg envelope",
+        "maxDisplacement": 0.1127990111708641,
+        "signature": 2.4302008817862513
+      },
+      "render": {
+        "frame": 32,
+        "calls": 18,
+        "triangles": 3406,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "action": "sword",
+      "view": "close",
+      "time": 0.88,
+      "offenders": [],
+      "cloth": {
+        "mode": "smoothed long-qamis leg envelope",
+        "maxDisplacement": 0.11730121821165085,
+        "signature": 3.3403609687402644
+      },
+      "render": {
+        "frame": 34,
+        "calls": 18,
+        "triangles": 3406,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "action": "sword",
+      "view": "close",
+      "time": 1.32,
+      "offenders": [],
+      "cloth": {
+        "mode": "smoothed long-qamis leg envelope",
+        "maxDisplacement": 0.11885756999254227,
+        "signature": 3.760353315083564
+      },
+      "render": {
+        "frame": 36,
+        "calls": 18,
+        "triangles": 3406,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "action": "bow",
+      "view": "bowquarter",
+      "time": 0,
+      "offenders": [],
+      "cloth": {
+        "mode": "smoothed long-qamis leg envelope",
+        "maxDisplacement": 0.11635787039995193,
+        "signature": 3.1111863510014266
+      },
+      "render": {
+        "frame": 38,
+        "calls": 17,
+        "triangles": 3252,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "action": "bow",
+      "view": "bowquarter",
+      "time": 0.8,
+      "offenders": [],
+      "cloth": {
+        "mode": "smoothed long-qamis leg envelope",
+        "maxDisplacement": 0.11328250169754028,
+        "signature": 2.510921824565515
+      },
+      "render": {
+        "frame": 40,
+        "calls": 17,
+        "triangles": 3252,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "action": "bow",
+      "view": "bowquarter",
+      "time": 1.2,
+      "offenders": [],
+      "cloth": {
+        "mode": "smoothed long-qamis leg envelope",
+        "maxDisplacement": 0.11635787039995193,
+        "signature": 3.1111863510014266
+      },
+      "render": {
+        "frame": 42,
+        "calls": 17,
+        "triangles": 3252,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    {
+      "action": "bow",
+      "view": "bowquarter",
+      "time": 1.68,
+      "offenders": [],
+      "cloth": {
+        "mode": "smoothed long-qamis leg envelope",
+        "maxDisplacement": 0.11900163441896439,
+        "signature": 3.7952609744150445
+      },
+      "render": {
+        "frame": 44,
+        "calls": 17,
+        "triangles": 3252,
+        "points": 0,
+        "lines": 0
+      }
+    }
+  ]
+}
