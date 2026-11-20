@@ -13,6 +13,7 @@
 - [x] 2.3 Implement distance-keyed gait, anchored stance targets and constrained human knee/ankle solves on flat ground and the nonhistorical slope; verify heel/toe stance error ≤0.015 m, planted-target drift ≤0.010 m, airborne clearance remains unconstrained, and motion strips/contact JSON show no unlabelled knee reversal, skating or interpenetration.
 - [ ] 2.4 Capture the body and walk at 1440×900 and 390×844 under neutral then dawn light; verify a 100% three-weakest review records and fixes anatomy/collar/knee/gait defects then recaptures a visibly improved matched set with zero browser errors.
   - 2026-11-20 self-review: head candidates improved, complete clothed walk **rejected**. Measured penetration and rejected alternatives are retained in [self-review](evidence/self-review.md); no visual completion claim is made.
+  - 2026-11-20 occlusion experiment: masking the leg with `depthWrite=false` + `renderOrder=1` was tested and rejected — it exposes the leg's shadow as a stain, breaks leg-versus-leg ordering, and cannot be baked into the instanced formation. Reverted; see the same review.
 
 ## 3. Sword, spear and shield craft
 

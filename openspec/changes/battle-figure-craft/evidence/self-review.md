@@ -49,6 +49,20 @@ A further front-ease test tapered the added depth into the waist, retained the s
 
 **Consequently task 2.4 remains open.** The retained garment is still the simple static `.112 m`-depth, zero-centre-offset form. No animated cloth, collision envelope, skin binding, split panels or shortened robe was introduced. A clean-cloth claim would require changing the garment/gait design, not concealing this incompatibility.
 
+### Screen-space occlusion convention — tested, rejected
+
+A fourth experiment tried to hide the penetration without changing the garment: trousers on a cloned material with `depthWrite=false`, the lower robe raised to `renderOrder=1`, and `occludedByTunic` flags on both leg segments. The intent was explicit — the opaque outer garment wins the screen fragment, not that the leg and cloth collide.
+
+The side view reads markedly better. Where the robe front meets the swinging thigh, the rejected version shows a hard jagged notch and a pale wedge of leg crossing the panel; the occlusion version shows the robe as one unbroken plane with the leg emerging only below the hem.
+
+It was still rejected, on three counts:
+
+1. **It exposes the shadow instead of removing the fault.** The leg surface no longer crosses the robe, but the leg's own shadow on the robe front — present in both versions — is no longer covered by the leg. From `t=0.48` to `t=0.72` it reads as a soft grey stain on the garment, and the same smear sits at the sash in the sword view. The penetration is still there; the convention swaps a hard geometric artifact for a soft one.
+2. **The legs stop occluding each other.** With `depthWrite=false` neither leg writes depth, so leg-versus-leg order is decided by draw order. It shows as a hard, perfectly straight cut where the near thigh meets the far one — a new wrongness traded for the old one.
+3. **It cannot reach the shipped crowd.** `bakeRig` flattens every mesh into one geometry with one colour attribute, and `makeFormation` draws that with a single `MeshStandardMaterial`. A per-part `depthWrite` or `renderOrder` cannot be expressed in the instanced path without splitting material groups into extra draw calls, against the six-batch budget. The convention would hold in the lab and never in the field, which is the one thing a candidate must not do.
+
+The captures that produced this verdict are `/tmp/opencode/figure-self-review/occlusion-{side,front,rear,quarter,mailed,sword}.png` plus the same crops of the pre-occlusion gait set; they are working plates and stay local. All three edits were reverted. `probe-figure-craft.mjs` was re-run after the revert and returns the same view costs and contact errors as the retained table below.
+
 ## Remaining three weaknesses
 
 1. **Clothed locomotion fails the visual gate**, as documented above. Numeric foot-contact success must not obscure that result.
