@@ -1187,6 +1187,7 @@
 
   MOUNTS.make = function (kind, opts) {
     opts = opts || {};
+    if (opts.source === 'imported') return makeImported(kind, opts);
     var tpl = makeTemplate(kind);
     var mesh = window.THREE.SkeletonUtils ? THREE.SkeletonUtils.clone(tpl.mesh) : tpl.mesh.clone(true);
     mesh.name = tpl.mesh.name;
@@ -1294,6 +1295,7 @@
   /* state: { x,z,heading,time,distance,speed,heightAt,clip,local } */
   MOUNTS.pose = function (rec, st) {
     if (!rec) return null;
+    if (rec.imported) return poseImported(rec, st);
     st = st || {};
     rec._heightAt = st.heightAt;
     var tpl = rec.template, S = tpl.spec;
@@ -1384,6 +1386,7 @@
 
   MOUNTS.info = function (rec) {
     if (!rec) return null;
+    if (rec.imported) return importedInfo(rec);
     var s = rec.state || {};
     var attr = rec.mesh.geometry.attributes.position;
     var reached = rec.contacts.every(function (c) { return c.reached; });
@@ -1417,4 +1420,1200 @@
       r.mesh.updateMatrixWorld(true);
     });
   };
+/* ==========================================================================
+   * Opt-in imported mount runtime.
+   *
+   * The shipped procedural mounts above remain a separate fallback path. This
+   * block only runs for a private harness that calls MOUNTS.preload and then
+   * MOUNTS.make(species, { source: 'imported' }). No public page loads it.
+   * ======================================================================== */
+  var IMPORTED = Object.create(null);
+  var IMPORT_DIAGNOSTICS = [];
+  var IMPORT_LIMIT_TRIANGLES = 35000;
+
+  var IMPORT_SPEC = {
+    horse: {
+      targetLength: 2.45,
+      contactRadius: .12,
+      hide: ['Object_21', 'Object_18'],
+      seatBones: ['Spine.002_05', 'Spine.003_020', 'Spine.001_04'],
+      packBones: ['Spine.002_05', 'Spine.003_020'],
+      headBone: 'Head_024',
+      neckBone: 'Neck.001_023',
+      contacts: { FL:'Foot.F.L_032', FR:'Foot.F.R_037', BL:'Foot.B.L_010', BR:'Foot.B.R_019' },
+      clips: { idle:'Armature|ArmatureAction', walk:'Armature|Walk', gallop:'Armature|Run', run:'Armature|Run', stop:'Armature|Run_To_Stop' },
+      // Measured from deformed sole contacts in evidence/mount-stride-measure.json.
+      strides: { walk:.8472, run:1.0059 },
+      stance: {
+        walk: { FL:[.6335,.8944], FR:[.1677,.3975], BL:[.1366,.2547], BR:[.8137,1.0497] },
+        run: { FL:[.9255,1.2360], FR:[.1925,.4596], BL:[.6211,.9938], BR:[.8820,1.0932] }
+      },
+      idleRate: .19
+    },
+    camel: {
+      targetLength: 2.72,
+      contactRadius: .20,
+      hide: [],
+      seatBones: ['Bip01 Spine2_019', 'Bip01 Spine1_018', 'Bip01 Spine_05'],
+      packBones: ['Bip01 Spine2_019', 'Bip01 Spine1_018'],
+      headBone: 'Bip01 Head_027',
+      neckBone: 'Bip01 Neck_020',
+      contacts: { FL:'Bip01 L Hand_00', FR:'Bip01 R Hand_032', BL:'Bip01 L Foot_09', BR:'Bip01 R Foot_015' },
+      clips: { idle:'Take 001', walk:'Take 001_1', graze:'Take 001_2', rest:'Take 001_3', run:'Take 001_4' },
+      // Same sole-contact method; the source walk clip has uneven front/hind
+      // excursion and a small ground penetration, recorded as visible defects.
+      strides: { walk:.5296, run:.5497 },
+      stance: {
+        walk: { FL:[.2919,.3540], FR:[.7764,.8509], BL:[.0373,.1677], BR:[.0621,.3106] },
+        run: { FL:[.6460,.7640], FR:[.7019,1.0559], BL:[.3727,.5590], BR:[.6273,.7453] }
+      },
+      idleRate: .16,
+      rejectedForPackedRest: 'Take 001_3'
+    }
+  };
+
+  function importDiagnostic(species, url) {
+    var entry = { species:species, url:url, state:'pending', error:null,
+      startedAt:Date.now(), elapsedMs:null, bytes:null, sha256:null, checks:[] };
+    IMPORT_DIAGNOSTICS.push(entry);
+    return entry;
+  }
+
+  function hexDigest(buffer) {
+    return Array.prototype.map.call(new Uint8Array(buffer), function (b) {
+      return b.toString(16).padStart(2, '0');
+    }).join('');
+  }
+
+  function importCheck(diag, name, pass, detail) {
+    diag.checks.push({ name:name, pass:!!pass, detail:detail === undefined ? null : detail });
+    if (!pass) throw new Error(name + (detail ? ': ' + detail : ''));
+  }
+
+  function validateImportedTemplate(gltf, spec, diag) {
+    var raw = gltf.parser && gltf.parser.json || gltf;
+    importCheck(diag, 'glTF 2.0 asset', gltf.asset && /^2\./.test(gltf.asset.version), gltf.asset && gltf.asset.version);
+    var required = (raw.extensionsRequired || []).filter(function (name) {
+      return name !== 'KHR_mesh_quantization';
+    });
+    importCheck(diag, 'no unsupported required extension', required.length === 0, required);
+    var meshes = [], skinned = [], bones = {}, triangles = 0, vertices = 0;
+    var box = new T.Box3();
+    gltf.scene.updateMatrixWorld(true);
+    gltf.scene.traverse(function (o) {
+      if (o.isBone) bones[o.name] = o;
+      if (!o.isMesh && !o.isSkinnedMesh) return;
+      meshes.push(o);
+      if (o.isSkinnedMesh) skinned.push(o);
+      var attr = o.geometry.attributes && o.geometry.attributes.position;
+      if (attr) vertices += attr.count;
+      triangles += o.geometry.index ? o.geometry.index.count / 3 : (attr ? attr.count / 3 : 0);
+      box.expandByObject(o);
+    });
+    importCheck(diag, 'skinned geometry present', skinned.length > 0);
+    importCheck(diag, 'within triangle ceiling', triangles <= IMPORT_LIMIT_TRIANGLES, triangles);
+    importCheck(diag, 'animation clips present', (gltf.animations || []).length > 0);
+    importCheck(diag, 'finite bounds', box.isEmpty() === false && [box.min.x,box.min.y,box.min.z,box.max.x,box.max.y,box.max.z].every(Number.isFinite));
+    function hasBone(name) {
+      if (bones[name]) return true;
+      var wanted = mountNodeKey(name);
+      return Object.keys(bones).some(function (key) { return mountNodeKey(key) === wanted; });
+    }
+    [spec.headBone, spec.neckBone].concat(Object.keys(spec.contacts).map(function (k) { return spec.contacts[k]; }))
+      .forEach(function (name) { importCheck(diag, 'attachment/contact bone ' + name, hasBone(name)); });
+    importCheck(diag, 'seat bone', spec.seatBones.some(hasBone), spec.seatBones);
+    return { meshes:meshes, skinned:skinned, bones:bones, triangles:Math.round(triangles), vertices:vertices, box:box };
+  }
+
+  function loadImportedTemplate(species, config) {
+    var spec = IMPORT_SPEC[species];
+    if (!spec) return Promise.reject(new Error('unknown imported mount species: ' + species));
+    if (typeof config === 'string') config = { url:config };
+    config = config || {};
+    if (IMPORTED[species] && IMPORTED[species].url === config.url) {
+      return Promise.resolve({ species:species, url:config.url, state:'loaded', cached:true });
+    }
+    if (!window.THREE || !T.GLTFLoader || !T.SkeletonUtils) {
+      var unavailable = importDiagnostic(species, config.url || '');
+      unavailable.state = 'failed'; unavailable.error = 'GLTFLoader or SkeletonUtils is not loaded';
+      return Promise.resolve({ species:species, url:config.url, state:'failed', error:unavailable.error });
+    }
+    if (!config.url) {
+      var missing = importDiagnostic(species, '');
+      missing.state = 'failed'; missing.error = 'manifest entry has no url';
+      return Promise.resolve({ species:species, url:'', state:'failed', error:missing.error });
+    }
+    var diag = importDiagnostic(species, config.url);
+    var start = Date.now();
+    var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timeoutMs = config.timeoutMs || 8000;
+    var timer = setTimeout(function () { if (controller) controller.abort(); }, timeoutMs);
+    return fetch(config.url, { signal:controller && controller.signal, cache:'no-store' })
+      .then(function (response) {
+        if (!response.ok) throw new Error('HTTP ' + response.status + ' while fetching mount');
+        return response.arrayBuffer();
+      })
+      .then(function (buffer) {
+        diag.bytes = buffer.byteLength;
+        if (config.maxBytes && buffer.byteLength > config.maxBytes) throw new Error('mount exceeds byte budget');
+        if (!config.sha256) throw new Error('manifest entry has no expected SHA-256');
+        return crypto.subtle.digest('SHA-256', buffer).then(function (digest) { return { buffer:buffer, digest:hexDigest(digest) }; });
+      })
+      .then(function (payload) {
+        diag.sha256 = payload.digest;
+        if (payload.digest !== String(config.sha256).toLowerCase()) throw new Error('mount SHA-256 mismatch');
+        var base = new URL(config.url, location.href);
+        base.hash = ''; base.search = '';
+        base = base.href.replace(/[^/]*$/, '');
+        return new Promise(function (resolve, reject) {
+          new T.GLTFLoader().parse(payload.buffer, base, resolve, reject);
+        });
+      })
+      .then(function (gltf) {
+        var inventory = validateImportedTemplate(gltf, spec, diag);
+        var clips = {}, rawClips = {};
+        (gltf.animations || []).forEach(function (clip) {
+          rawClips[clip.name] = clip;
+          var shortName = clip.name.split('|').pop().toLowerCase();
+          if (!clips[shortName]) clips[shortName] = clip.name;
+        });
+        IMPORTED[species] = {
+          species:species, url:config.url, sha256:diag.sha256, bytes:diag.bytes,
+          gltf:gltf, spec:spec, inventory:inventory, rawClips:rawClips, shortClips:clips,
+          cycleDistance:Number(config.cycleDistance) || null,
+          diagnostics:diag
+        };
+        diag.state = 'loaded';
+        diag.elapsedMs = Date.now() - start;
+        return { species:species, url:config.url, state:'loaded', bytes:diag.bytes, sha256:diag.sha256,
+          triangles:inventory.triangles, elapsedMs:diag.elapsedMs, diagnostics:diag };
+      })
+      .catch(function (error) {
+        diag.state = 'failed';
+        diag.error = String(error && error.message || error);
+        diag.elapsedMs = Date.now() - start;
+        delete IMPORTED[species];
+        return { species:species, url:config.url, state:'failed', error:diag.error,
+          bytes:diag.bytes, sha256:diag.sha256, elapsedMs:diag.elapsedMs, diagnostics:diag };
+      })
+      .then(function (result) { clearTimeout(timer); return result; });
+  }
+
+  /* Resolve a manifest of { species: {url, sha256, timeoutMs} } without
+     throwing: a failed asset leaves that species absent and records why. */
+  MOUNTS.preload = function (manifest, options) {
+    options = options || {};
+    var entries = Object.keys(manifest || {});
+    var loads = entries.map(function (species) {
+      var config = typeof manifest[species] === 'string' ? { url:manifest[species] } : Object.assign({}, manifest[species]);
+      if (config.timeoutMs === undefined) config.timeoutMs = options.timeoutMs;
+      if (config.maxBytes === undefined) config.maxBytes = options.maxBytes;
+      return loadImportedTemplate(species, config);
+    });
+    return Promise.all(loads).then(function (results) {
+      return { ok:results.every(function (r) { return r.state === 'loaded'; }), results:results };
+    });
+  };
+
+  MOUNTS.ready = function (species) {
+    return species ? !!IMPORTED[species] : Object.keys(IMPORTED).length > 0;
+  };
+  MOUNTS.diagnostics = function () { return IMPORT_DIAGNOSTICS.map(function (d) { return JSON.parse(JSON.stringify(d)); }); };
+  MOUNTS.clearDiagnostics = function () { IMPORT_DIAGNOSTICS.length = 0; };
+  MOUNTS.importedMeta = function (species) {
+    var t = IMPORTED[species];
+    if (!t) return null;
+    return { species:species, url:t.url, sha256:t.sha256, bytes:t.bytes,
+      triangles:t.inventory.triangles, vertices:t.inventory.vertices,
+      bones:Object.keys(t.inventory.bones).length,
+      clips:Object.keys(t.rawClips), cycleDistance:t.cycleDistance,
+      rejectedForPackedRest:t.spec.rejectedForPackedRest || null };
+  };
+
+  function mountNodeKey(name) {
+    // GLTFLoader/PropertyBinding sanitise spaces and punctuation. Match the
+    // authored bone identity rather than assuming the exporter's spelling
+    // survives, while never suffix-matching an unrelated node.
+    return String(name).toLowerCase().replace(/[^a-z0-9]/g, '');
+  }
+  function findNamedNode(root, name) {
+    var found = null, wanted = mountNodeKey(name);
+    root.traverse(function (o) {
+      if (found) return;
+      if (o.name === name || mountNodeKey(o.name) === wanted) found = o;
+    });
+    return found;
+  }
+
+  function buildImportedAttachments(scene, spec) {
+    var seatBone = null, packBone = null;
+    for (var i = 0; i < spec.seatBones.length && !seatBone; i++) seatBone = findNamedNode(scene, spec.seatBones[i]);
+    for (var j = 0; j < spec.packBones.length && !packBone; j++) packBone = findNamedNode(scene, spec.packBones[j]);
+    var head = findNamedNode(scene, spec.headBone);
+    var neck = findNamedNode(scene, spec.neckBone);
+    function anchor(parent, name) {
+      if (!parent) return null;
+      var node = new T.Object3D();
+      node.name = name;
+      parent.add(node);
+      return node;
+    }
+    var attachments = {
+      seat:anchor(seatBone, 'Mount.Seat'), pack:anchor(packBone, 'Mount.Pack'),
+      head:anchor(head, 'Mount.Bridle'), neck:anchor(neck, 'Mount.Neck'),
+      contacts:{}, bones:{ seat:seatBone, pack:packBone, head:head, neck:neck }
+    };
+    Object.keys(spec.contacts).forEach(function (key) {
+      var bone = findNamedNode(scene, spec.contacts[key]);
+      attachments.contacts[key] = attachmentContact(bone);
+      attachments.bones[key] = bone;
+    });
+    function attachmentContact(bone) { return bone; }
+    return attachments;
+  }
+
+  function gaitKeyForImportedClip(rec, clipName) {
+    var clips = rec.spec.clips;
+    for (var key in clips) if (clips[key] === clipName) return key === 'gallop' ? 'run' : key;
+    return null;
+  }
+
+  function strideForImportedClip(rec, clipName) {
+    var key = gaitKeyForImportedClip(rec, clipName);
+    return key && rec.spec.strides ? rec.spec.strides[key] || null : null;
+  }
+
+  function stanceForImportedClip(rec, clipName, leg) {
+    var key = gaitKeyForImportedClip(rec, clipName);
+    var entry = key && rec.spec.stance && rec.spec.stance[key];
+    return entry ? entry[leg] || null : null;
+  }
+
+  function chooseImportedClipName(rec, requested) {
+    if (requested) {
+      var byShort = rec.shortClips[String(requested).toLowerCase()];
+      if (byShort && rec.actions[byShort]) return byShort;
+      if (rec.actions[requested]) return requested;
+    }
+    var speed = rec.state && rec.state.speed || 0;
+    var key = speed > 1.5 ? 'run' : speed > .04 ? 'walk' : 'idle';
+    return rec.spec.clips[key] || rec.spec.clips.gallop || rec.spec.clips.walk || rec.spec.clips.idle;
+  }
+
+  function setImportedClip(rec, name) {
+    if (!rec.actions[name]) name = rec.spec.clips.idle;
+    if (rec.active === name) return rec.actions[name];
+    Object.keys(rec.actions).forEach(function (key) { rec.actions[key].stop(); });
+    var action = rec.actions[name];
+    action.reset().play();
+    action.setEffectiveWeight(1);
+    rec.active = name;
+    return action;
+  }
+
+  function deformedMeshBounds(meshes) {
+    var box = new T.Box3(), v = new T.Vector3();
+    meshes.forEach(function (mesh) {
+      var hidden = false;
+      for (var n = mesh; n; n = n.parent) if (n.visible === false) hidden = true;
+      if (hidden) return;
+      var attr = mesh.geometry.attributes && mesh.geometry.attributes.position;
+      if (!attr) return;
+      for (var i = 0; i < attr.count; i++) {
+        if (mesh.isSkinnedMesh && mesh.skeleton) mesh.boneTransform(i, v);
+        else v.fromBufferAttribute(attr, i);
+        v.applyMatrix4(mesh.matrixWorld);
+        box.expandByPoint(v);
+      }
+    });
+    return box.isEmpty() ? null : box;
+  }
+
+  /* A single frame is not a stable measuring pose: the camel is authored at
+     1/100 scale and its idle clip changes extent. Union the deformed bounds
+     over the idle clip so scale and the ground offset are clip-independent. */
+  function deformedBoundsOverClip(meshes, mixer, action, clipDuration, samples) {
+    var union = new T.Box3(), box;
+    var count = samples || 8;
+    for (var i = 0; i < count; i++) {
+      var t = clipDuration * i / count;
+      if (action) action.time = t;
+      mixer.setTime(t);
+      meshes.forEach(function (mesh) { mesh.updateMatrixWorld(true); });
+      box = deformedMeshBounds(meshes);
+      if (box) union.union(box);
+    }
+    if (action) action.time = 0;
+    mixer.setTime(0);
+    meshes.forEach(function (mesh) { mesh.updateMatrixWorld(true); });
+    return union.isEmpty() ? null : union;
+  }
+
+  function makeImported(species, opts) {
+    var template = IMPORTED[species];
+    if (!template) throw new Error('imported ' + species + ' has not loaded; keep the fallback');
+    opts = opts || {};
+    var scene = T.SkeletonUtils.clone(template.gltf.scene);
+    scene.userData.keep = true;
+    scene.userData.dynamicRoot = true;
+    var root = new T.Group();
+    root.name = 'Imported ' + species + ' mount';
+    root.userData.keep = true;
+    root.userData.dynamicRoot = true;
+    root.add(scene);
+    template.spec.hide.forEach(function (name) {
+      var node = findNamedNode(scene, name);
+      if (node) node.visible = false;
+    });
+    var meshes = [], bones = {}, skinned = [], materials = [];
+    scene.traverse(function (o) {
+      if (o.isBone) bones[o.name] = o;
+      if (!o.isMesh && !o.isSkinnedMesh) return;
+      o.userData.keep = true;
+      o.userData.dynamicRoot = true;
+      o.castShadow = true;
+      o.receiveShadow = true;
+      o.frustumCulled = false;
+      meshes.push(o);
+      if (o.isSkinnedMesh) skinned.push(o);
+      var list = Array.isArray(o.material) ? o.material : [o.material];
+      list.forEach(function (material) {
+        if (!material) return;
+        if (materials.indexOf(material) < 0) materials.push(material);
+        material.flatShading = true;
+        material.needsUpdate = true;
+      });
+    });
+    var mixer = new T.AnimationMixer(scene);
+    var actions = {};
+    Object.keys(template.rawClips).forEach(function (name) {
+      actions[name] = mixer.clipAction(template.rawClips[name]);
+    });
+    var idleName = template.spec.clips.idle;
+    Object.keys(actions).forEach(function (name) { actions[name].stop(); });
+    if (actions[idleName]) {
+      actions[idleName].reset().play();
+      actions[idleName].setEffectiveWeight(1);
+      mixer.setTime(0);
+    }
+    scene.updateMatrixWorld(true);
+    // Box3 on a SkinnedMesh uses the undeformed bounds, so normalise from the
+    // actual skinned vertices, unioned across the idle clip.
+    var idleAction = actions[idleName];
+    var idleDuration = idleAction ? idleAction.getClip().duration : 0;
+    var base = deformedBoundsOverClip(meshes, mixer, idleAction, idleDuration, 8);
+    if (!base) throw new Error('imported ' + species + ' has no measurable geometry');
+    var baseSize = base.getSize(new T.Vector3());
+    var sourceLength = Math.max(baseSize.x || 1, baseSize.z || baseSize.y || 1);
+    var scale = template.spec.targetLength / sourceLength;
+    scene.scale.setScalar(scale);
+    scene.updateMatrixWorld(true);
+    var scaled = deformedBoundsOverClip(meshes, mixer, idleAction, idleDuration, 8);
+    var center = scaled.getCenter(new T.Vector3());
+    scene.position.x -= center.x;
+    scene.position.z -= center.z;
+    scene.position.y -= scaled.min.y;
+    scene.updateMatrixWorld(true);
+    var attachments = buildImportedAttachments(scene, template.spec);
+    var rec = {
+      kind:species, imported:true, root:root, scene:scene, mesh:skinned[0] || meshes[0],
+      meshes:meshes, materials:materials, bones:bones, attachments:attachments,
+      mixer:mixer, actions:actions, active:null, contacts:[], template:template, spec:template.spec,
+      shortClips:template.shortClips,
+      cycleDistance:Number(opts.cycleDistance) || template.cycleDistance || null,
+      normaliseScale:scale, sourceLength:sourceLength, targetLength:template.spec.targetLength,
+      clipOffset:Number(opts.clipOffset) || 0,
+      state:{ time:0, distance:0, speed:0, clip:'idle', reducedMotion:false }
+    };
+    INSTANCES.push(rec);
+    setImportedClip(rec, idleName);
+    mixer.setTime(0);
+    root.updateMatrixWorld(true);
+    buildImportedSoleAnchors(rec);
+    return rec;
+  }
+
+  MOUNTS.attachment = function (rec, name) {
+    if (!rec || !rec.imported || !rec.attachments) return null;
+    if (name === 'fl' || name === 'FL') return rec.attachments.contacts.FL;
+    if (name === 'fr' || name === 'FR') return rec.attachments.contacts.FR;
+    if (name === 'bl' || name === 'BL') return rec.attachments.contacts.BL;
+    if (name === 'br' || name === 'BR') return rec.attachments.contacts.BR;
+    return rec.attachments[name] || null;
+  };
+  MOUNTS.attachmentNames = function (rec) {
+    if (!rec || !rec.imported) return [];
+    return ['seat', 'pack', 'head', 'neck', 'FL', 'FR', 'BL', 'BR'];
+  };
+
+  function buildImportedSoleAnchors(rec) {
+    var out = {};
+    var v = new T.Vector3();
+    Object.keys(rec.attachments.contacts).forEach(function (key) {
+      var bone = rec.attachments.contacts[key];
+      if (!bone) return;
+      var boneWorld = bone.getWorldPosition(new T.Vector3());
+      var best = null, bestY = Infinity;
+      var radius = (rec.spec.contactRadius || .15) * 1.5;
+      rec.meshes.forEach(function (mesh) {
+        if (!mesh.isSkinnedMesh || !mesh.skeleton) return;
+        var attr = mesh.geometry.attributes.position;
+        if (!attr) return;
+        for (var i = 0; i < attr.count; i++) {
+          mesh.boneTransform(i, v);
+          v.applyMatrix4(mesh.matrixWorld);
+          var dx = v.x - boneWorld.x, dz = v.z - boneWorld.z;
+          if (dx*dx + dz*dz > radius*radius) continue;
+          if (v.y < bestY) { bestY = v.y; best = v.clone(); }
+        }
+      });
+      var local = best ? bone.worldToLocal(best.clone()) : new T.Vector3(0, -.08, 0);
+      var anchor = new T.Object3D();
+      anchor.name = 'Mount.Sole.' + key;
+      anchor.position.copy(local);
+      bone.add(anchor);
+      out[key] = anchor;
+    });
+    rec.soles = out;
+    rec.root.updateMatrixWorld(true);
+    return out;
+  }
+
+  function solveImportedLeg(rec, leg, target) {
+    var foot = rec.attachments.contacts[leg];
+    var sole = rec.soles && rec.soles[leg];
+    if (!foot || !sole) return { attempted:false, error:null };
+    var chain = [], node = foot.parent;
+    for (var i = 0; i < 3 && node && node.isBone; i++, node = node.parent) chain.push(node);
+    if (!chain.length) return { attempted:false, error:null };
+    var startError = sole.getWorldPosition(new T.Vector3()).distanceTo(target);
+    var q = new T.Quaternion(), parentQ = new T.Quaternion(), localQ = new T.Quaternion();
+    var joint = new T.Vector3(), end = new T.Vector3(), v1 = new T.Vector3(), v2 = new T.Vector3();
+    function desiredFoot() {
+      var soleWorld = sole.getWorldPosition(new T.Vector3());
+      var footWorld = foot.getWorldPosition(new T.Vector3());
+      return target.clone().sub(soleWorld.sub(footWorld));
+    }
+    for (var iteration = 0; iteration < 3; iteration++) {
+      for (var c = 0; c < chain.length; c++) {
+        var bone = chain[c];
+        bone.updateMatrixWorld(true);
+        joint.copy(bone.getWorldPosition(new T.Vector3()));
+        end.copy(foot.getWorldPosition(new T.Vector3()));
+        var desired = desiredFoot();
+        v1.copy(end).sub(joint);
+        v2.copy(desired).sub(joint);
+        if (v1.lengthSq() < 1e-10 || v2.lengthSq() < 1e-10) continue;
+        v1.normalize(); v2.normalize();
+        var dot = Math.max(-1, Math.min(1, v1.dot(v2)));
+        var angle = Math.acos(dot);
+        if (angle < 1e-4) continue;
+        angle = Math.min(angle, .18);
+        var axis = new T.Vector3().crossVectors(v1, v2);
+        if (axis.lengthSq() < 1e-12) continue;
+        axis.normalize();
+        q.setFromAxisAngle(axis, angle);
+        bone.parent.getWorldQuaternion(parentQ);
+        localQ.copy(parentQ).invert().multiply(q).multiply(parentQ);
+        bone.quaternion.premultiply(localQ);
+        bone.updateMatrixWorld(true);
+      }
+      if (sole.getWorldPosition(new T.Vector3()).distanceTo(target) < .006) break;
+    }
+    var endError = sole.getWorldPosition(new T.Vector3()).distanceTo(target);
+    rec.contactCorrection = rec.contactCorrection || { attempted:0, corrected:0, failed:0, maxError:0 };
+    rec.contactCorrection.attempted++;
+    rec.contactCorrection.maxError = Math.max(rec.contactCorrection.maxError, +startError.toFixed(4));
+    if (endError < .025) rec.contactCorrection.corrected++;
+    else rec.contactCorrection.failed++;
+    return { attempted:true, startError:+startError.toFixed(4), error:+endError.toFixed(4), corrected:endError < .025 };
+  }
+
+  /* Rejected default: the per-leg IK solve below was measured on the bench and
+     made stance slip worse (walk 0.248 m -> 0.361 m, gallop 1.074 m -> 1.316 m)
+     because the selected clips' front and hind stance excursions differ by up
+     to 5.6x. It stays opt-in for further experimentation and must not be
+     enabled to hide a contact defect. Evidence: evidence/mount-horse-slip-probe.json */
+  function poseImportedContact(rec, st, cycle, clipName) {
+    rec.contactCorrection = null;
+    if (st.correctContact !== true) return;
+    if (!rec.soles || !(cycle > 0) || !(st.speed > .04)) return;
+    var action = rec.actions[rec.active];
+    if (!action) return;
+    var duration = action.getClip().duration || 1;
+    var phase = (((action.time || 0) % duration) + duration) % duration / duration;
+    var heading = Number(st.heading) || 0;
+    var forward = new T.Vector3(Math.sin(heading), 0, Math.cos(heading));
+    rec.contactCorrection = { attempted:0, corrected:0, failed:0, maxError:0, feet:{} };
+    Object.keys(rec.soles).forEach(function (leg) {
+      var interval = stanceForImportedClip(rec, clipName, leg);
+      if (!interval) return;
+      var inside = interval[1] > 1
+        ? (phase >= interval[0] || phase <= interval[1] - 1)
+        : (phase >= interval[0] && phase <= interval[1]);
+      if (!inside) return;
+      var phaseSince = phase >= interval[0] ? phase - interval[0] : phase + 1 - interval[0];
+      var sole = rec.soles[leg].getWorldPosition(new T.Vector3());
+      var target = sole.clone().addScaledVector(forward, -phaseSince * cycle);
+      if (typeof st.pathAt === 'function') {
+        var startDistance = Math.max(0, (Number(st.distance) || 0) - phaseSince * cycle);
+        var path = st.pathAt(startDistance);
+        if (path && Number.isFinite(path.x) && Number.isFinite(path.z)) {
+          var localSide = rec.root.worldToLocal(sole.clone());
+          var startHeading = Number(path.heading) || heading;
+          target.set(path.x + Math.sin(startHeading) * localSide.x + Math.cos(startHeading) * localSide.z,
+            sole.y,
+            path.z + Math.cos(startHeading) * localSide.x - Math.sin(startHeading) * localSide.z);
+          // The side transform above is only a bench fallback; an authored
+          // path may instead expose the exact footprint directly.
+          if (path.footprint) target.set(path.footprint.x, sole.y, path.footprint.z);
+        }
+      }
+      target.y = typeof st.heightAt === 'function' ? st.heightAt(target.x, target.z) : 0;
+      var result = solveImportedLeg(rec, leg, target);
+      rec.contactCorrection.feet[leg] = Object.assign({ target:target.toArray().map(function (n) { return +n.toFixed(3); }) }, result);
+    });
+    rec.root.updateMatrixWorld(true);
+  }
+
+  /* ---- private faceless rider -------------------------------------------
+     The live Suraqah figure in hijrah.js is merged into one static mesh, so it
+     cannot be re-parented onto a moving skeleton. This is a separate maquette
+     built in the same approved language (no eyes, nose or mouth; headcloth
+     bound; robe over the saddle) for private attachment testing only. It is
+     not wired into any route and is not an accepted depiction. */
+  function facelessRider(opts) {
+    opts = opts || {};
+    var g = new T.Group();
+    g.name = 'Faceless rider (private)';
+    var robe = opts.robe === undefined ? 0x8a6a4c : opts.robe;
+    var robeD = opts.robeDark === undefined ? 0x624a33 : opts.robeDark;
+    var skin = opts.skin === undefined ? 0x9a7a5c : opts.skin;
+    var cloth = opts.cloth === undefined ? 0x4a3a28 : opts.cloth;
+    var mats = {};
+    function mat(color) {
+      var key = 'c' + color;
+      /* glTF materials arrive linearised; a procedural hex is sRGB, so without
+         this the robe renders a pale cream beside the horse's brown hide. */
+      if (!mats[key]) mats[key] = new T.MeshLambertMaterial({ color: new T.Color(color).convertSRGBToLinear() });
+      return mats[key];
+    }
+    function part(parent, geo, color, x, y, z, rx, ry, rz) {
+      var m = new T.Mesh(geo, mat(color));
+      m.position.set(x || 0, y || 0, z || 0);
+      m.rotation.set(rx || 0, ry || 0, rz || 0);
+      m.castShadow = true; m.receiveShadow = true;
+      parent.add(m);
+      return m;
+    }
+    /* hips at the origin: the seat bone is the anchor, so y=0 is the saddle */
+    var hips = part(g, new T.SphereGeometry(.19, 10, 7), robeD, 0, .03, 0);
+    hips.name = 'Rider.Hip';
+    hips.scale.set(1, .62, .82);
+    part(g, new T.CylinderGeometry(.155, .185, .5, 8), robe, 0, .34, 0);
+    var shoulders = part(g, new T.SphereGeometry(.165, 10, 7), robe, 0, .6, 0);
+    shoulders.scale.set(1.08, .62, .86);
+    part(g, new T.CylinderGeometry(.055, .062, .09, 7), skin, 0, .68, 0);
+    var head = part(g, new T.SphereGeometry(.098, 10, 8), skin, 0, .77, 0);
+    head.scale.set(.94, 1, .96);
+    /* headcloth: a dome and a band, no face geometry of any kind */
+    part(g, new T.SphereGeometry(.108, 10, 8, 0, Math.PI * 2, 0, Math.PI * .58), cloth, 0, .785, 0);
+    part(g, new T.CylinderGeometry(.108, .108, .045, 9), cloth, 0, .742, 0);
+    /* headcloth bound at the brow, as on the live Suraqah figure: a dome and a
+       band, no drape and no face geometry of any kind */
+    part(g, new T.CylinderGeometry(.112, .112, .035, 9), cloth, 0, .715, 0);
+    function arm(side) {
+      var a = new T.Group();
+      a.position.set(side * .155, .565, 0);
+      g.add(a);
+      part(a, new T.CylinderGeometry(.048, .054, .26, 6), robe, 0, -.13, 0);
+      part(a, new T.CylinderGeometry(.042, .046, .24, 6), skin, 0, -.38, 0);
+      var hand = new T.Object3D();
+      hand.name = side > 0 ? 'Rider.Hand.R' : 'Rider.Hand.L';
+      hand.position.set(0, -.52, .015);
+      a.add(hand);
+      part(a, new T.SphereGeometry(.045, 6, 5), skin, 0, -.52, .015);
+      return { group: a, hand: hand };
+    }
+    var armR = arm(1), armL = arm(-1);
+    /* forward to the pommel and rein, only a slight inward tilt: a large
+       z-rotation swings both hands across the midline instead of to the reins */
+    armR.group.rotation.set(-.55, 0, -.06);
+    armL.group.rotation.set(-.62, 0, .06);
+    /* the legs drape down the saddle flap, not along the horse's spine:
+       thigh from hip to knee, shin hanging outside the barrel to the boot */
+    for (var lg = -1; lg <= 1; lg += 2) {
+      part(g, new T.CylinderGeometry(.078, .09, .36, 7), robeD,
+        lg * .2275, -.08, .22, -.915, 0, lg * .416);
+      part(g, new T.CylinderGeometry(.052, .064, .35, 6), robeD,
+        lg * .305, -.355, .325, .14, 0, 0);
+      part(g, new T.BoxGeometry(.085, .05, .16), cloth, lg * .31, -.54, .3);
+    }
+    return { group: g, head: head, armR: armR, armL: armL,
+      handR: armR.hand, handL: armL.hand };
+  }
+
+  MOUNTS.rider = function (rec, opts) {
+    if (!rec || !rec.imported) return null;
+    if (rec.rider) return rec.rider;
+    var seat = rec.attachments && rec.attachments.seat;
+    if (!seat) return null;
+    opts = opts || {};
+    var rider;
+    if (window.FIGURE && typeof window.FIGURE.make === 'function' && typeof window.FIGURE.poseSeated === 'function') {
+      /* Owner-directed: the acceptance-track battle-figure-craft body is the
+         rider, batched surfaces and turban included. Its seated variant is
+         authored in the same private builder; the procedural fallback below
+         is used only when that builder is unavailable. */
+      var fig = window.FIGURE.make({kit:'none'});
+      window.FIGURE.poseSeated(fig, {time:opts.time || 0});
+      fig.root.name = 'Battle-figure-craft seated rider';
+      rider = {
+        group: fig.root, source: 'battle-figure-craft', figure: fig,
+        seatOffset: 0,
+        handR: fig.limbs[1].grip, handL: fig.limbs[0].grip
+      };
+    } else {
+      rider = facelessRider(opts);
+      rider.source = 'procedural';
+      rider.seatOffset = 0;
+    }
+    /* poseSeated() puts the pelvis at the rider origin; no feet-to-seat lift */
+    rider.originLift = rider.seatOffset * (opts.scale || 1);
+    rider.group.userData.keep = true;
+    rider.group.userData.dynamicRoot = true;
+    rec.root.updateMatrixWorld(true);
+    /* The seat bone's local axes are not upright, so a bone-parented rider
+       inherits a tilted frame. Anchor the rider to the root and drive its
+       position from the seat bone each pose instead. */
+    rec.root.add(rider.group);
+    /* Seat the rider on the measured saddle top, not on a guessed offset. */
+    var saddleBox = new T.Box3(), found = false, saddleRefs = [];
+    rec.meshes.forEach(function (mesh) {
+      /* Hidden defect meshes (the stretched rein in Object_21) also carry the
+         Saddle material; measuring them would put the rider at the neck. */
+      for (var up = mesh; up; up = up.parent) if (up.visible === false) return;
+      var list = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+      var isSaddle = list.some(function (m) { return m && /saddle/i.test(m.name || ''); });
+      if (!isSaddle) return;
+      found = true;
+      var attr = mesh.geometry.attributes && mesh.geometry.attributes.position;
+      if (!attr) return;
+      var v = new T.Vector3();
+      for (var i = 0; i < attr.count; i++) {
+        if (mesh.isSkinnedMesh && mesh.skeleton) mesh.boneTransform(i, v);
+        else v.fromBufferAttribute(attr, i);
+        v.applyMatrix4(mesh.matrixWorld);
+        saddleBox.expandByPoint(v);
+        saddleRefs.push({ mesh: mesh, index: i });
+      }
+    });
+    rider.saddleRefs = saddleRefs;
+    rider.saddleVerts = saddleRefs.length;
+    var seatWorld;
+    if (found && !saddleBox.isEmpty()) {
+      var center = saddleBox.getCenter(new T.Vector3());
+      seatWorld = new T.Vector3(center.x, saddleBox.max.y - .02, center.z);
+      rider.seatSource = 'saddle-top';
+    } else {
+      seatWorld = seat.getWorldPosition(new T.Vector3());
+      rider.seatSource = 'seat-bone';
+    }
+    /* The seat bone's local frame is rotated relative to the body, so an
+       offset expressed in bone space swings when the bone animates. Keep the
+       saddle-top offset in ROOT space and follow only the bone's position. */
+    var seatBoneWorld = seat.getWorldPosition(new T.Vector3());
+    var rootSeat = rec.root.worldToLocal(seatBoneWorld.clone());
+    var rootTop = rec.root.worldToLocal(seatWorld.clone());
+    rider.anchorOffset = rootTop.clone().sub(rootSeat);
+    rootTop.y -= rider.originLift || 0;
+    rider.group.position.copy(rootTop);
+    rider.group.updateMatrixWorld(true);
+    /* A rein from the right hand to the bridle node, rebuilt every pose. */
+    var reinGeo = new T.BufferGeometry().setFromPoints([new T.Vector3(), new T.Vector3()]);
+    var rein = new T.Line(reinGeo, new T.LineBasicMaterial({ color: 0x3a2b1c }));
+    rein.name = 'Rider.Rein';
+    rein.frustumCulled = false;
+    rein.userData.keep = true;
+    rein.userData.dynamicRoot = true;
+    rec.root.add(rein);
+    rider.rein = rein;
+    rider.saddleTop = found;
+    rec.rider = rider;
+    /* the source's Metal bit belongs to the rejected stretched rein geometry;
+       a small functional replacement sits at the measured mouth station */
+    if (rec.kind === 'horse') createHorseBit(rec);
+    return rider;
+  };
+
+  /* Keep the rider upright and seated: the seat bone supplies height and
+     fore/aft position, the root supplies heading and terrain pitch. */
+  /* ---- private laden pack ------------------------------------------------
+     A neutral canvas load lashed over the pack anchor: no period ornament, no
+     regional claim. The anchor is the spine bone inside the body, so the load
+     offset is held in ROOT space (like the rider) and the anchor supplies
+     position only. Built for the 4.3/4.4 bench; not a field depiction. */
+  function facelessPack(opts) {
+    opts = opts || {};
+    var g = new T.Group();
+    g.name = 'Load (private)';
+    var canvas = opts.canvas === undefined ? 0x8a7a5e : opts.canvas;
+    var canvasD = opts.canvasDark === undefined ? 0x6a5c44 : opts.canvasDark;
+    var rope = opts.rope === undefined ? 0x4a3d2a : opts.rope;
+    var mats = {};
+    function mat(color) {
+      var key = 'c' + color;
+      if (!mats[key]) mats[key] = new T.MeshLambertMaterial({ color: new T.Color(color).convertSRGBToLinear() });
+      return mats[key];
+    }
+    function part(parent, geo, color, x, y, z, rx, ry, rz) {
+      var m = new T.Mesh(geo, mat(color));
+      m.position.set(x || 0, y || 0, z || 0);
+      m.rotation.set(rx || 0, ry || 0, rz || 0);
+      m.castShadow = true; m.receiveShadow = true;
+      parent.add(m);
+      return m;
+    }
+    /* Measured envelope at the pack station: the hump is a ridge, 0.12 m
+       across at the crest (y 2.20) widening to 0.74 m at the barrel (y 1.60).
+       No flat pad sits on a ridge, so the load is a hump saddle: two boards
+       leaned against the shoulders, bars across the crest, the bale on the
+       bars, and panniers hung from the board edges by visible straps.
+       Children are measured FROM the pack anchor (the spine at 1.64 m). */
+    var boards = [];
+    for (var side = -1; side <= 1; side += 2) {
+      var board = part(g, new T.BoxGeometry(.045, .40, .62), canvasD,
+        side * .19, .334, -.246, 0, 0, side * .46);
+      board.name = side > 0 ? 'Saddle.Board.R' : 'Saddle.Board.L';
+      boards.push(board);
+    }
+    /* bars under the load, both within its footprint */
+    var barF = part(g, new T.BoxGeometry(.30, .04, .05), rope, 0, .55, -.106);
+    barF.name = 'Saddle.Bar.F';
+    var barB = part(g, new T.BoxGeometry(.30, .04, .05), rope, 0, .55, -.386);
+    barB.name = 'Saddle.Bar.B';
+    /* the bale lies in the saddle trough, pressing the crest: it is lashed
+       down, so it sits ON the ridge rather than floating above it */
+    var bale = part(g, new T.BoxGeometry(.50, .16, .40), canvas, 0, .635, -.246);
+    bale.name = 'Load.Bale';
+    /* lashing over the bale and down between the panniers */
+    part(g, new T.BoxGeometry(.52, .028, .05), rope, 0, .722, -.246);
+    for (var lashS = -1; lashS <= 1; lashS += 2) {
+      part(g, new T.BoxGeometry(.035, .22, .05), rope, lashS * .245, .60, -.246);
+    }
+    /* panniers against the flanks, hung from the board edges */
+    for (var bag = -1; bag <= 1; bag += 2) {
+      var pannier = part(g, new T.BoxGeometry(.20, .40, .52), canvas,
+        bag * .42, -.12, -.246, 0, 0, bag * .03);
+      pannier.name = bag > 0 ? 'Load.Bag.R' : 'Load.Bag.L';
+      part(g, new T.BoxGeometry(.22, .05, .54), canvasD, bag * .42, .10, -.246);
+      /* strap from the pannier lid up to the saddle board */
+      part(g, new T.BoxGeometry(.035, .50, .05), rope,
+        bag * .26, .319, -.246, 0, 0, bag * .687);
+    }
+    return { group: g, pad: bale, boards: boards };
+  }
+
+  MOUNTS.pack = function (rec, opts) {
+    if (!rec || !rec.imported) return null;
+    if (rec.pack) return rec.pack;
+    var anchor = rec.attachments && rec.attachments.pack;
+    if (!anchor) return null;
+    opts = opts || {};
+    var pack = facelessPack(opts);
+    pack.group.userData.keep = true;
+    pack.group.userData.dynamicRoot = true;
+    rec.root.add(pack.group);
+    rec.root.updateMatrixWorld(true);
+    /* The anchor sits at 1.64 m inside the body; the children carry the
+       measured offset up to the hump. The group itself rides on the anchor. */
+    pack.anchorOffset = new T.Vector3(0, 0, 0);
+    var world = anchor.getWorldPosition(new T.Vector3());
+    var local = rec.root.worldToLocal(world.clone());
+    pack.group.position.copy(local.add(pack.anchorOffset));
+    pack.group.updateMatrixWorld(true);
+    rec.pack = pack;
+    return pack;
+  };
+
+  function updateImportedPack(rec) {
+    var pack = rec.pack;
+    if (!pack) return null;
+    var anchor = rec.attachments && rec.attachments.pack;
+    if (!anchor || !pack.anchorOffset) return null;
+    anchor.updateMatrixWorld(true);
+    var boneLocal = rec.root.worldToLocal(anchor.getWorldPosition(new T.Vector3()));
+    pack.group.position.copy(boneLocal.add(pack.anchorOffset));
+    pack.group.quaternion.identity();
+    pack.group.updateMatrixWorld(true);
+    pack.loadLocal = pack.group.position.toArray().map(function (n) { return +n.toFixed(5); });
+    return pack.loadLocal;
+  }
+
+  function importedPackInfo(rec) {
+    var pack = rec.pack;
+    if (!pack) return null;
+    var rootInv = new T.Matrix4().copy(rec.root.matrixWorld).invert();
+    var padWorld = pack.pad.getWorldPosition(new T.Vector3());
+    return {
+      pieces: pack.group.children.length,
+      loadLocal: pack.loadLocal || null,
+      padWorld: padWorld.clone().applyMatrix4(rootInv).toArray().map(function (n) { return +n.toFixed(5); }),
+      parent: pack.group.parent ? pack.group.parent.name : null
+    };
+  }
+
+  /* The saddle skin deforms away from the seat bone through the gait, so a
+     fixed bone offset drifts. Re-measure the saddle's top cap each pose from
+     the cached Saddle-material vertices: the rider then sits on the saddle
+     that is actually there, at a cost of two passes over those vertices. */
+  function saddleSeatLocal(rec) {
+    var refs = rec.rider && rec.rider.saddleRefs;
+    if (!refs || !refs.length) return null;
+    var v = new T.Vector3(), x = 0, y = -Infinity, z = 0, n = 0, k, ref, attr;
+    for (k = 0; k < refs.length; k++) {
+      ref = refs[k];
+      if (ref.mesh.isSkinnedMesh && ref.mesh.skeleton) ref.mesh.boneTransform(ref.index, v);
+      else { attr = ref.mesh.geometry.attributes.position; v.fromBufferAttribute(attr, ref.index); }
+      v.applyMatrix4(ref.mesh.matrixWorld);
+      if (v.y > y) y = v.y;
+    }
+    /* the whole saddle, not just its crown: the crown is the pommel, and a
+       rider placed there perches on the horse's withers */
+    for (k = 0; k < refs.length; k++) {
+      ref = refs[k];
+      if (ref.mesh.isSkinnedMesh && ref.mesh.skeleton) ref.mesh.boneTransform(ref.index, v);
+      else { attr = ref.mesh.geometry.attributes.position; v.fromBufferAttribute(attr, ref.index); }
+      v.applyMatrix4(ref.mesh.matrixWorld);
+      x += v.x; z += v.z; n++;
+    }
+    if (!n) return null;
+    return rec.root.worldToLocal(new T.Vector3(x / n, y, z / n));
+  }
+
+  function updateImportedRider(rec) {
+    var rider = rec.rider;
+    if (!rider) return null;
+    var seat = rec.attachments && rec.attachments.seat;
+    if (!seat) return null;
+    seat.updateMatrixWorld(true);
+    var local = saddleSeatLocal(rec);
+    if (local) {
+      rider.seatSource = 'saddle-live';
+    } else {
+      if (!rider.anchorOffset) return null;
+      var boneWorld = seat.getWorldPosition(new T.Vector3());
+      local = rec.root.worldToLocal(boneWorld).add(rider.anchorOffset);
+      rider.seatSource = 'seat-bone';
+    }
+    local.y -= rider.originLift || 0;
+    rider.group.position.copy(local);
+    rider.group.quaternion.identity();
+    rider.group.updateMatrixWorld(true);
+    rider.seatLocal = local.toArray().map(function (n) { return +n.toFixed(5); });
+    return rider.seatLocal;
+  }
+
+  function updateImportedReins(rec) {
+    var rider = rec.rider;
+    if (!rider || !rider.rein) return null;
+    var bridle = rec.bit ? (rec.bit.group.getObjectByName('Bridle.Bit.Ring.R') || rec.bit.group) : rec.attachments.head;
+    if (!bridle) return null;
+    var a = rider.handR.getWorldPosition(new T.Vector3());
+    var b = bridle.getWorldPosition(new T.Vector3());
+    var localA = rec.root.worldToLocal(a.clone());
+    var localB = rec.root.worldToLocal(b.clone());
+    /* A straight hand-to-bit chord cuts through the neck. Lift the middle of
+       the rein over the neck's near face so it reads as a rein, not a wire
+       buried in the animal. */
+    var mid = localA.clone().lerp(localB, .45);
+    /* along the near side of the neck, below the mane, not over the crest;
+       the seat sits lower than the old rider, so the chord needs more stand-off
+       to clear the cheek */
+    mid.x += .29; mid.y += .06;
+    /* The bit sits on the head's centreline, so a two-control curve still
+       enters the cheek on its last stretch. A third control just short of the
+       bit holds the rein outboard until it turns in. */
+    var near = localB.clone().add(new T.Vector3(.20, .025, -.04));
+    var N = 14, pts = [];
+    for (var i = 0; i <= N; i++) {
+      var t = i / N, u = 1 - t;
+      var w0 = u*u*u, w1 = 3*u*u*t, w2 = 3*u*t*t, w3 = t*t*t;
+      pts.push(new T.Vector3(
+        w0*localA.x + w1*mid.x + w2*near.x + w3*localB.x,
+        w0*localA.y + w1*mid.y + w2*near.y + w3*localB.y,
+        w0*localA.z + w1*mid.z + w2*near.z + w3*localB.z));
+    }
+    var geo = rider.rein.geometry;
+    geo.setFromPoints(pts);
+    rider.reinLength = +a.distanceTo(b).toFixed(5);
+    return rider.reinLength;
+  }
+
+  /* A neutral metal bit, not a period reconstruction. Placed at the mouth
+     from the measured deformed muzzle (y 1.49, z 1.12) and parented to the
+     head bone so animation moves it with the mouth, not with world pitch. */
+  function createHorseBit(rec) {
+    if (rec.bit || !rec.attachments.head) return rec.bit || null;
+    var head = rec.attachments.head;
+    rec.root.updateMatrixWorld(true);
+    head.updateMatrixWorld(true);
+    var mouthRoot = new T.Vector3(0, 1.49, 1.12);
+    var mouthWorld = rec.root.localToWorld(mouthRoot.clone());
+    var group = new T.Group();
+    group.name = 'Bridle.Bit';
+    group.userData.keep = true;
+    group.userData.dynamicRoot = true;
+    head.add(group);
+    group.position.copy(head.worldToLocal(mouthWorld));
+    var metal = new T.MeshStandardMaterial({
+      color:new T.Color(0x8c8b83).convertSRGBToLinear(), metalness:.65, roughness:.38
+    });
+    metal.name = 'Private bit metal';
+    var bar = new T.Mesh(new T.CylinderGeometry(.010, .010, .23, 8), metal);
+    bar.rotation.z = Math.PI / 2;
+    group.add(bar);
+    [-1, 1].forEach(function (side) {
+      var ring = new T.Mesh(new T.TorusGeometry(.041, .007, 6, 12), metal);
+      ring.position.x = side * .11;
+      ring.rotation.y = Math.PI / 2;
+      ring.name = side < 0 ? 'Bridle.Bit.Ring.L' : 'Bridle.Bit.Ring.R';
+      group.add(ring);
+    });
+    group.traverse(function (o) { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    rec.bit = { group:group, metal:metal };
+    return rec.bit;
+  }
+
+  function importedRiderInfo(rec) {
+    var rider = rec.rider;
+    if (!rider) return null;
+    var seat = rec.attachments.seat;
+    var seatWorld = seat.getWorldPosition(new T.Vector3());
+    var handR = rider.handR.getWorldPosition(new T.Vector3());
+    var handL = rider.handL.getWorldPosition(new T.Vector3());
+    var rootInv = new T.Matrix4().copy(rec.root.matrixWorld).invert();
+    function rel(v) {
+      return v.clone().applyMatrix4(rootInv).toArray().map(function (n) { return +n.toFixed(5); });
+    }
+    return {
+      faceless: true, seatSource: rider.seatSource,
+      source:rider.source,
+      builder:rider.source === 'battle-figure-craft' ? '.taste-skill/figure-craft.js' : 'app/js/mounts.js',
+      kit:rider.figure ? rider.figure.kit : null,
+      action:rider.figure && rider.figure.actionState ? rider.figure.actionState.action : null,
+      seatWorld: rel(seatWorld), handR: rel(handR), handL: rel(handL),
+      handSpread: +handR.distanceTo(handL).toFixed(5),
+      reinLength: rider.reinLength === undefined ? null : rider.reinLength,
+      groupLocal: rider.group.position.toArray().map(function (n) { return +n.toFixed(5); }),
+      parent: rider.group.parent ? rider.group.parent.name : null,
+      rootName: rec.root.name, seatLocal: rider.seatLocal || null
+    };
+  }
+
+  function poseImported(rec, st) {
+    st = st || {};
+    var x = Number(st.x) || 0, z = Number(st.z) || 0;
+    var ground = typeof st.heightAt === 'function' ? st.heightAt(x, z) : 0;
+    var time = Number(st.time) || 0, distance = Number(st.distance) || 0;
+    var speed = Number(st.speed) || 0;
+    var reduced = !!st.reducedMotion;
+    var isRest = st.clip === 'rest' || st.clip === 'kneel';
+    var moving = speed > .04 && !isRest && !reduced;
+    rec.state = { time:time, distance:distance, speed:speed, x:x, z:z,
+      heading:st.heading || 0, clip:st.clip || null, reducedMotion:reduced };
+    var clipName = chooseImportedClipName(rec, st.clip || (moving ? (speed > 1.5 ? 'gallop' : 'walk') : 'idle'));
+    var action = setImportedClip(rec, clipName);
+    var duration = action.getClip().duration || 1;
+    var measuredCycle = strideForImportedClip(rec, clipName);
+    var cycle = Number(st.cycleDistance) || measuredCycle || rec.cycleDistance;
+    var clipTime;
+    if (reduced) clipTime = rec.clipOffset + duration * .18;
+    else if (moving && cycle > 0) clipTime = rec.clipOffset + (distance / cycle) * duration;
+    else if (isRest) clipTime = rec.clipOffset + duration * .42;
+    else clipTime = rec.clipOffset + time * (rec.spec.idleRate || .18);
+    clipTime = ((clipTime % duration) + duration) % duration;
+    action.time = clipTime;
+    rec.mixer.setTime(clipTime);
+    var heading = Number(st.heading) || 0;
+    var terrainPitch = 0;
+    if (typeof st.heightAt === 'function') {
+      var fx = Math.sin(heading), fz = Math.cos(heading);
+      var ahead = st.heightAt(x + fx * 1.05, z + fz * 1.05);
+      var behind = st.heightAt(x - fx * 1.05, z - fz * 1.05);
+      terrainPitch = Math.atan2(ahead - behind, 2.10);
+    }
+    rec.root.position.set(x, ground, z);
+    rec.root.rotation.set(-terrainPitch, heading, 0);
+    rec.root.updateMatrixWorld(true);
+    /* Pitching about a ground-level root can drive the uphill end of the body
+       through the terrain. Measure the deformed soles and lift only by the
+       actual penetration; never by a fixed fudge. */
+    var groundLift = 0;
+    if (terrainPitch !== 0 && rec.soles) {
+      var deepest = 0, sv = new T.Vector3();
+      Object.keys(rec.soles).forEach(function (key) {
+        rec.soles[key].getWorldPosition(sv);
+        if (typeof st.heightAt !== 'function') return;
+        deepest = Math.min(deepest, sv.y - st.heightAt(sv.x, sv.z));
+      });
+      groundLift = -deepest;
+      if (groundLift > 0) {
+        rec.root.position.y += groundLift;
+        rec.root.updateMatrixWorld(true);
+      }
+    }
+    rec.groundLift = +groundLift.toFixed(5);
+    poseImportedContact(rec, st, cycle, clipName);
+    rec.root.updateMatrixWorld(true);
+    rec.contacts = [];
+    rec._heightAt = st.heightAt;
+    var p = new T.Vector3();
+    Object.keys(rec.attachments.contacts).forEach(function (key) {
+      var bone = rec.attachments.contacts[key];
+      var sole = rec.soles && rec.soles[key];
+      if (sole) sole.getWorldPosition(p); else if (bone) bone.getWorldPosition(p); else return;
+      var gy = typeof st.heightAt === 'function' ? st.heightAt(p.x, p.z) : 0;
+      rec.contacts.push({ leg:key, bone:bone ? bone.name : null,
+        x:+p.x.toFixed(4), y:+p.y.toFixed(4), z:+p.z.toFixed(4),
+        ground:+gy.toFixed(4), clearance:+(p.y - gy).toFixed(4),
+        correction:rec.contactCorrection && rec.contactCorrection.feet[key] || null });
+    });
+    updateImportedRider(rec);
+    updateImportedReins(rec);
+    updateImportedPack(rec);
+    rec.state.clip = rec.active;
+    rec.state.clipTime = +clipTime.toFixed(6);
+    rec.state.duration = +duration.toFixed(6);
+    rec.state.distanceKeyed = !!(moving && cycle > 0);
+    rec.state.cycleDistance = cycle || null;
+    return rec;
+  }
+
+  function importedWorldBounds(rec) {
+    var box = deformedMeshBounds(rec.meshes);
+    if (!box) return null;
+    var size = box.getSize(new T.Vector3());
+    return { min:box.min.toArray().map(function (n) { return +n.toFixed(5); }),
+      max:box.max.toArray().map(function (n) { return +n.toFixed(5); }),
+      size:size.toArray().map(function (n) { return +n.toFixed(5); }) };
+  }
+
+  function importedMaterialSlots(rec) {
+    return rec.materials.map(function (material) {
+      return { name:material.name || '', type:material.type,
+        color:material.color ? '#' + material.color.getHexString() : null,
+        map:!!material.map, transparent:material.transparent === true,
+        opacity:material.opacity, flatShading:material.flatShading === true };
+    });
+  }
+
+  function importedAttachmentInfo(rec) {
+    var out = {};
+    var rootInv = new T.Matrix4().copy(rec.root.matrixWorld).invert();
+    var v = new T.Vector3();
+    [['seat'], ['pack'], ['head'], ['neck']].forEach(function (pair) {
+      var node = rec.attachments[pair[0]];
+      if (!node) return;
+      var world = node.getWorldPosition(new T.Vector3());
+      v.copy(world).applyMatrix4(rootInv);
+      out[pair[0]] = { name:node.name,
+        local:[+v.x.toFixed(5), +v.y.toFixed(5), +v.z.toFixed(5)],
+        world:[+world.x.toFixed(5), +world.y.toFixed(5), +world.z.toFixed(5)] };
+    });
+    return out;
+  }
+
+  /* Measure the deformed sole under each authored contact bone. This is a
+     report, not a stance solver: a positive clearance remains visible rather
+     than being hidden by a root-height fudge. */
+  function importedFootSamples(rec) {
+    var targets = Object.keys(rec.attachments.contacts).map(function (key) {
+      var bone = rec.attachments.contacts[key];
+      var world = bone ? bone.getWorldPosition(new T.Vector3()) : null;
+      return { leg:key, bone:bone ? bone.name : null, joint:world,
+        bestY:Infinity, point:null, samples:0 };
+    }).filter(function (t) { return !!t.joint; });
+    var radius = rec.spec.contactRadius || .15;
+    var v = new T.Vector3();
+    rec.meshes.forEach(function (mesh) {
+      if (!mesh.isSkinnedMesh || !mesh.skeleton) return;
+      var attr = mesh.geometry.attributes.position;
+      if (!attr) return;
+      for (var i = 0; i < attr.count; i++) {
+        mesh.boneTransform(i, v);
+        v.applyMatrix4(mesh.matrixWorld);
+        for (var t = 0; t < targets.length; t++) {
+          var target = targets[t];
+          var dx = v.x - target.joint.x, dz = v.z - target.joint.z;
+          if (dx*dx + dz*dz > radius*radius) continue;
+          target.samples++;
+          if (v.y < target.bestY) {
+            target.bestY = v.y;
+            target.point = [v.x, v.y, v.z];
+          }
+        }
+      }
+    });
+    return targets.map(function (target) {
+      var point = target.point;
+      var ground = point && typeof rec._heightAt === 'function' ? rec._heightAt(point[0], point[2]) : null;
+      return {
+        leg:target.leg, bone:target.bone, samples:target.samples,
+        world:point ? point.map(function (n) { return +n.toFixed(5); }) : null,
+        ground:ground === null ? null : +ground.toFixed(5),
+        clearance:point && ground !== null ? +(point[1] - ground).toFixed(5) : null
+      };
+    });
+  }
+
+  function importedInfo(rec) {
+    var t = rec.template, s = rec.state || {};
+    var triangles = 0, vertices = 0;
+    rec.meshes.forEach(function (m) {
+      var attr = m.geometry.attributes && m.geometry.attributes.position;
+      if (attr) vertices += attr.count;
+      triangles += m.geometry.index ? m.geometry.index.count / 3 : (attr ? attr.count / 3 : 0);
+    });
+    return {
+      source:'imported', version:MOUNTS.version, kind:rec.kind,
+      mesh:t.inventory.skinned[0] && t.inventory.skinned[0].name || 'skinned mount',
+      vertices:vertices, triangles:Math.round(triangles),
+      bones:Object.keys(rec.bones).length, materials:rec.materials.length,
+      asset:{ url:t.url, sha256:t.sha256, bytes:t.bytes,
+        sourceLength:+rec.sourceLength.toFixed(5), normaliseScale:+rec.normaliseScale.toFixed(6),
+        targetLength:rec.targetLength },
+      bounds:importedWorldBounds(rec),
+      orientation:(function () {
+        var head = rec.attachments.bones.head;
+        if (!head) return null;
+        var local = rec.root.worldToLocal(head.getWorldPosition(new T.Vector3()));
+        return { localForward:local.z >= 0 ? '+Z' : '-Z', heading:+rec.root.rotation.y.toFixed(6),
+          accepted:local.z >= 0 };
+      })(),
+      skeleton:(function () {
+        var skin = rec.meshes.filter(function (m) { return m.isSkinnedMesh && m.skeleton; })[0];
+        if (!skin) return null;
+        var bones = skin.skeleton.bones;
+        return { root:bones[0] && bones[0].name, count:bones.length,
+          names:bones.map(function (b) { return b.name; }) };
+      })(),
+      materialSlots:importedMaterialSlots(rec),
+      clips:Object.keys(rec.actions), active:rec.active,
+      clipTime:s.clipTime, duration:s.duration, distanceKeyed:s.distanceKeyed,
+      cycleDistance:s.cycleDistance, time:s.time, distance:s.distance, speed:s.speed,
+      boneContacts:rec.contacts,
+      contactCorrection:rec.contactCorrection || null,
+      groundLift:rec.groundLift === undefined ? null : rec.groundLift,
+      contactSamples:importedFootSamples(rec),
+      reachedAll:false, maxContactErr:null,
+      rider:importedRiderInfo(rec), riderOffset:rec.rider ? importedAttachmentInfo(rec).seat : null,
+      pack:importedPackInfo(rec),
+      tack:!!rec.attachments, reins:0,
+      attachments:importedAttachmentInfo(rec),
+      staticMergeSafe:rec.root.userData.keep === true && rec.root.userData.dynamicRoot === true,
+      rejectedForPackedRest:t.spec.rejectedForPackedRest || null
+    };
+  }
+
 })();

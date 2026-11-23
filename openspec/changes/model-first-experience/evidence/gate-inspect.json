@@ -1,0 +1,1716 @@
+{
+ "url": "index.html",
+ "at": "2026-11-23T05:15:39.821Z",
+ "allow": [
+  "font-not-dealt",
+  "gradient",
+  "mixed-font-headline",
+  "palette-cream"
+ ],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 1,
+   "filled": [
+    0.6
+   ],
+   "motion": {
+    "elements": 13,
+    "css": 13,
+    "transitions": 0,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 900,
+     "screens": 1,
+     "words": 77,
+     "img": 14,
+     "video": 0,
+     "canvas": 0,
+     "svg": 5,
+     "sections": 1,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 14,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "hijrah-field-1400.webp",
+      "badr-day-0-1400.webp",
+      "badr-day-1-1400.webp",
+      "badr-day-2-1400.webp",
+      "badr-day-3-1400.webp",
+      "badr-day-4-1400.webp",
+      "badr-day-5-1400.webp",
+      "uhud-flank-1400.webp"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "The Seerah Atlas",
+     "words": 3,
+     "chars": 16,
+     "lines": 1,
+     "size": 26,
+     "vw": 1.8,
+     "font": "Cormorant Garamond",
+     "weight": 500,
+     "tracking": -0.01,
+     "leading": 1.05,
+     "top": 32,
+     "tag": "h1",
+     "kind": "heading",
+     "align": "left",
+     "position": "left"
+    },
+    "h1": {
+     "text": "The Seerah Atlas",
+     "words": 3,
+     "lines": 1,
+     "size": 26,
+     "font": "Cormorant Garamond"
+    },
+    "headings": [
+     {
+      "text": "Badr",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 56,
+      "vw": 3.9,
+      "font": "Cormorant Garamond",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 0.96,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.3,
+      "top": 179,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "بدر",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Amiri",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.3,
+      "top": 241,
+      "tag": "p",
+      "kind": "statement"
+     }
+    ],
+    "headingSummary": {
+     "count": 2,
+     "maxLines": 1,
+     "over2Lines": 0,
+     "statements": 1,
+     "centered": 0,
+     "medianWords": 1,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Archivo",
+       "share": 0.54,
+       "mono": false
+      },
+      {
+       "family": "Cormorant Garamond",
+       "share": 0.27,
+       "mono": false
+      },
+      {
+       "family": "Amiri",
+       "share": 0.19,
+       "mono": false
+      }
+     ],
+     "familyCount": 3,
+     "sizes": [
+      12,
+      13,
+      14,
+      15,
+      19,
+      22,
+      26,
+      28,
+      56
+     ],
+     "sizeCount": 9,
+     "notLoaded": [],
+     "body": null,
+     "measureChars": null,
+     "max": {
+      "size": 56,
+      "vw": 3.9,
+      "font": "Cormorant Garamond",
+      "text": "Badr"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.12,
+     "centerShare": 0,
+     "smallText": 2
+    },
+    "eyebrows": [
+     {
+      "text": "2 AH",
+      "above": "Badr",
+      "upper": true,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 156
+     },
+     {
+      "text": "2 AH",
+      "above": "بدر",
+      "upper": true,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 156
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#d9d8d1",
+     "bodyBgHsl": {
+      "h": 53,
+      "s": 0.1,
+      "l": 0.84
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#d9d8d1",
+       "top": 0,
+       "hsl": {
+        "h": 53,
+        "s": 0.1,
+        "l": 0.84
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#55524a",
+       "share": 0.39
+      },
+      {
+       "color": "#38362d",
+       "share": 0.26
+      },
+      {
+       "color": "#7a5a12",
+       "share": 0.16
+      },
+      {
+       "color": "#16150f",
+       "share": 0.14
+      },
+      {
+       "color": "#d9d8d1",
+       "share": 0.06
+      }
+     ],
+     "button": {
+      "bg": "#16150f",
+      "hsl": {
+       "h": 51,
+       "s": 0.19,
+       "l": 0.07
+      },
+      "fg": "#d9d8d1"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 1,
+     "inHero": 1,
+     "radius": 0,
+     "height": 43,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Skip to the models"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 14,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 0.58
+     },
+     {
+      "type": "img",
+      "ratio": 0.58
+     },
+     {
+      "type": "img",
+      "ratio": 0.58
+     },
+     {
+      "type": "img",
+      "ratio": 0.58
+     }
+    ],
+    "nav": {
+     "links": 1,
+     "fixed": false,
+     "height": 96,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "cormorant garamond",
+     "archivo",
+     "amiri"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 900,
+    "margins": {
+     "left": 40,
+     "right": 30
+    },
+    "sections": [],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "The Seerah Atlas",
+      "size": 26,
+      "top": 32,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 40,
+      "n": 2
+     }
+    ],
+    "leftBlocks": 2,
+    "bodySize": 16,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0.11,
+    "voidBox": {
+     "x": 180,
+     "y": 180,
+     "w": 240,
+     "h": 600
+    }
+   },
+   "app": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "dark": false,
+    "ground": "#d9d8d1",
+    "sidebar": null,
+    "topbar": null,
+    "canvas": {
+     "left": 40,
+     "right": 25
+    },
+    "hero": {
+     "text": "The Seerah Atlas",
+     "words": 3,
+     "chars": 16,
+     "lines": 1,
+     "size": 26,
+     "vw": 1.8,
+     "font": "Cormorant Garamond",
+     "weight": 500,
+     "tracking": -0.01,
+     "leading": 1.05,
+     "top": 32,
+     "tag": "h1",
+     "kind": "heading",
+     "align": "left",
+     "position": "left"
+    },
+    "charts": 0,
+    "layout": {
+     "panels": 0,
+     "firstScreen": 0,
+     "ragged": [],
+     "voids": []
+    },
+    "tiles": 0,
+    "panels": {
+     "count": 0,
+     "radii": [],
+     "heavyBorders": 0,
+     "borderSamples": [],
+     "heavyShadows": 0,
+     "softShadows": 0,
+     "shadowSamples": [],
+     "glass": 0
+    },
+    "chips": {
+     "count": 0,
+     "hues": 0,
+     "samples": []
+    },
+    "numbers": {
+     "cells": 0,
+     "leftAligned": 0,
+     "figures": 0,
+     "tabularShare": null,
+     "kpiMax": null
+    },
+    "rows": null,
+    "chartHues": 0,
+    "placeholders": [],
+    "type": {
+     "under13": 0.39,
+     "tiny": 0,
+     "tinySamples": [],
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      19,
+      22,
+      26,
+      28,
+      40,
+      56
+     ]
+    },
+    "title": {
+     "text": "The Seerah Atlas",
+     "size": 26,
+     "top": 32
+    },
+    "colourShare": 0.004
+   },
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 2,
+   "filled": [
+    0.54,
+    0.17
+   ],
+   "motion": {
+    "elements": 13,
+    "css": 13,
+    "transitions": 0,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 1424,
+     "screens": 1.4,
+     "words": 73,
+     "img": 14,
+     "video": 0,
+     "canvas": 0,
+     "svg": 5,
+     "sections": 1,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 14,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "hijrah-field-800.webp",
+      "badr-day-0-800.webp",
+      "badr-day-1-800.webp",
+      "badr-day-2-800.webp",
+      "badr-day-3-800.webp",
+      "badr-day-4-800.webp",
+      "badr-day-5-800.webp",
+      "uhud-flank-800.webp"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "The Seerah Atlas",
+     "words": 3,
+     "chars": 16,
+     "lines": 1,
+     "size": 26,
+     "vw": 3.4,
+     "font": "Cormorant Garamond",
+     "weight": 500,
+     "tracking": -0.01,
+     "leading": 1.05,
+     "top": 496,
+     "tag": "h1",
+     "kind": "heading",
+     "align": "left",
+     "position": "left"
+    },
+    "h1": {
+     "text": "The Seerah Atlas",
+     "words": 3,
+     "lines": 1,
+     "size": 26,
+     "font": "Cormorant Garamond"
+    },
+    "headings": [
+     {
+      "text": "The Seerah Atlas",
+      "words": 3,
+      "chars": 16,
+      "lines": 1,
+      "size": 26,
+      "vw": 3.4,
+      "font": "Cormorant Garamond",
+      "weight": 500,
+      "tracking": -0.014,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.94,
+      "top": 496,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Badr",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 44,
+      "vw": 5.7,
+      "font": "Cormorant Garamond",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 0.96,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.94,
+      "top": 645,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "بدر",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Amiri",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.94,
+      "top": 695,
+      "tag": "p",
+      "kind": "statement"
+     }
+    ],
+    "headingSummary": {
+     "count": 3,
+     "maxLines": 1,
+     "over2Lines": 0,
+     "statements": 1,
+     "centered": 0,
+     "medianWords": 3,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Archivo",
+       "share": 0.52,
+       "mono": false
+      },
+      {
+       "family": "Cormorant Garamond",
+       "share": 0.28,
+       "mono": false
+      },
+      {
+       "family": "Amiri",
+       "share": 0.2,
+       "mono": false
+      }
+     ],
+     "familyCount": 3,
+     "sizes": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      19,
+      23,
+      26,
+      28,
+      44
+     ],
+     "sizeCount": 10,
+     "notLoaded": [],
+     "body": null,
+     "measureChars": null,
+     "max": {
+      "size": 44,
+      "vw": 5.7,
+      "font": "Cormorant Garamond",
+      "text": "Badr"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.12,
+     "centerShare": 0,
+     "smallText": 2
+    },
+    "eyebrows": [
+     {
+      "text": "2 AH",
+      "above": "Badr",
+      "upper": true,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 622
+     },
+     {
+      "text": "2 AH",
+      "above": "بدر",
+      "upper": true,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 622
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#d9d8d1",
+     "bodyBgHsl": {
+      "h": 53,
+      "s": 0.1,
+      "l": 0.84
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#d9d8d1",
+       "top": 0,
+       "hsl": {
+        "h": 53,
+        "s": 0.1,
+        "l": 0.84
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#55524a",
+       "share": 0.36
+      },
+      {
+       "color": "#38362d",
+       "share": 0.27
+      },
+      {
+       "color": "#7a5a12",
+       "share": 0.16
+      },
+      {
+       "color": "#16150f",
+       "share": 0.14
+      },
+      {
+       "color": "#d9d8d1",
+       "share": 0.06
+      }
+     ],
+     "button": {
+      "bg": "#16150f",
+      "hsl": {
+       "h": 51,
+       "s": 0.19,
+       "l": 0.07
+      },
+      "fg": "#d9d8d1"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 1,
+     "inHero": 1,
+     "radius": 0,
+     "height": 43,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Skip to the models"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 14,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 0.46
+     },
+     {
+      "type": "img",
+      "ratio": 0.46
+     },
+     {
+      "type": "img",
+      "ratio": 0.46
+     },
+     {
+      "type": "img",
+      "ratio": 0.46
+     }
+    ],
+    "nav": {
+     "links": 0,
+     "fixed": false,
+     "height": 98,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "cormorant garamond",
+     "archivo",
+     "amiri"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "pageH": 1424,
+    "margins": {
+     "left": 24,
+     "right": 24
+    },
+    "sections": [
+     {
+      "sel": "div.stage",
+      "tag": "div",
+      "top": 0,
+      "height": 470,
+      "words": 0,
+      "media": 1,
+      "middle": 0,
+      "heading": null,
+      "left": null,
+      "right": null,
+      "textLeft": null,
+      "textRight": null,
+      "fullBleed": true,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "div.margin",
+      "tag": "div",
+      "top": 470,
+      "height": 954,
+      "words": 69,
+      "media": 0,
+      "middle": 425,
+      "heading": {
+       "text": "Badr",
+       "size": 44,
+       "tag": "h2"
+      },
+      "left": 24,
+      "right": 24,
+      "textLeft": 24,
+      "textRight": 24,
+      "fullBleed": false,
+      "footer": true,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "The Seerah Atlas",
+      "size": 26,
+      "top": 496,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 24,
+      "n": 2
+     }
+    ],
+    "leftBlocks": 2,
+    "bodySize": 16,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "dark": false,
+    "ground": "#d9d8d1",
+    "sidebar": null,
+    "topbar": null,
+    "canvas": {
+     "left": 0,
+     "right": 0
+    },
+    "hero": {
+     "text": "The Seerah Atlas",
+     "words": 3,
+     "chars": 16,
+     "lines": 1,
+     "size": 26,
+     "vw": 3.4,
+     "font": "Cormorant Garamond",
+     "weight": 500,
+     "tracking": -0.01,
+     "leading": 1.05,
+     "top": 496,
+     "tag": "h1",
+     "kind": "heading",
+     "align": "left",
+     "position": "left"
+    },
+    "charts": 0,
+    "layout": {
+     "panels": 0,
+     "firstScreen": 0,
+     "ragged": [],
+     "voids": []
+    },
+    "tiles": 0,
+    "panels": {
+     "count": 0,
+     "radii": [],
+     "heavyBorders": 0,
+     "borderSamples": [],
+     "heavyShadows": 0,
+     "softShadows": 0,
+     "shadowSamples": [],
+     "glass": 0
+    },
+    "chips": {
+     "count": 0,
+     "hues": 0,
+     "samples": []
+    },
+    "numbers": {
+     "cells": 0,
+     "leftAligned": 0,
+     "figures": 0,
+     "tabularShare": null,
+     "kpiMax": null
+    },
+    "rows": null,
+    "chartHues": 0,
+    "placeholders": [],
+    "type": {
+     "under13": 0.38,
+     "tiny": 0,
+     "tinySamples": [],
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      19,
+      23,
+      26,
+      28,
+      44
+     ]
+    },
+    "title": {
+     "text": "The Seerah Atlas",
+     "size": 26,
+     "top": 496
+    },
+    "colourShare": 0.005
+   },
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 2,
+   "filled": [
+    0.62,
+    0.11
+   ],
+   "motion": {
+    "elements": 13,
+    "css": 13,
+    "transitions": 0,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 1280,
+     "screens": 1.5,
+     "words": 73,
+     "img": 14,
+     "video": 0,
+     "canvas": 0,
+     "svg": 5,
+     "sections": 1,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 14,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "hijrah-field-800.webp",
+      "badr-day-0-800.webp",
+      "badr-day-1-800.webp",
+      "badr-day-2-800.webp",
+      "badr-day-3-800.webp",
+      "badr-day-4-800.webp",
+      "badr-day-5-800.webp",
+      "uhud-flank-800.webp"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "The Seerah Atlas",
+     "words": 3,
+     "chars": 16,
+     "lines": 1,
+     "size": 24,
+     "vw": 6.2,
+     "font": "Cormorant Garamond",
+     "weight": 500,
+     "tracking": -0.01,
+     "leading": 1.05,
+     "top": 410,
+     "tag": "h1",
+     "kind": "heading",
+     "align": "left",
+     "position": "left"
+    },
+    "h1": {
+     "text": "The Seerah Atlas",
+     "words": 3,
+     "lines": 1,
+     "size": 24,
+     "font": "Cormorant Garamond"
+    },
+    "headings": [
+     {
+      "text": "The Seerah Atlas",
+      "words": 3,
+      "chars": 16,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Cormorant Garamond",
+      "weight": 500,
+      "tracking": -0.014,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 410,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Badr",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 43,
+      "vw": 11,
+      "font": "Cormorant Garamond",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 0.96,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 555,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "بدر",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 27,
+      "vw": 6.9,
+      "font": "Amiri",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 603,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "Hijrah",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Cormorant Garamond",
+      "weight": 400,
+      "tracking": -0.004,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.74,
+      "top": 776,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Badr",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Cormorant Garamond",
+      "weight": 600,
+      "tracking": -0.004,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.74,
+      "top": 830,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Uhud",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Cormorant Garamond",
+      "weight": 400,
+      "tracking": -0.004,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.74,
+      "top": 883,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Khandaq",
+      "words": 1,
+      "chars": 7,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Cormorant Garamond",
+      "weight": 400,
+      "tracking": -0.004,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.74,
+      "top": 936,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Khaybar",
+      "words": 1,
+      "chars": 7,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Cormorant Garamond",
+      "weight": 400,
+      "tracking": -0.004,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.74,
+      "top": 989,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Muʿtah",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Cormorant Garamond",
+      "weight": 400,
+      "tracking": -0.004,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.74,
+      "top": 1042,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Makkah",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Cormorant Garamond",
+      "weight": 400,
+      "tracking": -0.004,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.74,
+      "top": 1095,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Ḥunayn",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Cormorant Garamond",
+      "weight": 400,
+      "tracking": -0.004,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.74,
+      "top": 1149,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Masjid an-Nabawī",
+      "words": 2,
+      "chars": 16,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Cormorant Garamond",
+      "weight": 400,
+      "tracking": -0.004,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.66,
+      "top": 1202,
+      "tag": "span",
+      "kind": "statement"
+     }
+    ],
+    "headingSummary": {
+     "count": 12,
+     "maxLines": 1,
+     "over2Lines": 0,
+     "statements": 10,
+     "centered": 0,
+     "medianWords": 1,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Archivo",
+       "share": 0.52,
+       "mono": false
+      },
+      {
+       "family": "Cormorant Garamond",
+       "share": 0.28,
+       "mono": false
+      },
+      {
+       "family": "Amiri",
+       "share": 0.2,
+       "mono": false
+      }
+     ],
+     "familyCount": 3,
+     "sizes": [
+      11,
+      13,
+      14,
+      15,
+      17,
+      22,
+      24,
+      27,
+      43
+     ],
+     "sizeCount": 9,
+     "notLoaded": [],
+     "body": null,
+     "measureChars": null,
+     "max": {
+      "size": 43,
+      "vw": 11,
+      "font": "Cormorant Garamond",
+      "text": "Badr"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.12,
+     "centerShare": 0,
+     "smallText": 2
+    },
+    "eyebrows": [
+     {
+      "text": "2 AH",
+      "above": "Badr",
+      "upper": true,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 531
+     },
+     {
+      "text": "2 AH",
+      "above": "بدر",
+      "upper": true,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 531
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#d9d8d1",
+     "bodyBgHsl": {
+      "h": 53,
+      "s": 0.1,
+      "l": 0.84
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#d9d8d1",
+       "top": 0,
+       "hsl": {
+        "h": 53,
+        "s": 0.1,
+        "l": 0.84
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#55524a",
+       "share": 0.36
+      },
+      {
+       "color": "#38362d",
+       "share": 0.27
+      },
+      {
+       "color": "#7a5a12",
+       "share": 0.16
+      },
+      {
+       "color": "#16150f",
+       "share": 0.14
+      },
+      {
+       "color": "#d9d8d1",
+       "share": 0.06
+      }
+     ],
+     "button": {
+      "bg": "#16150f",
+      "hsl": {
+       "h": 51,
+       "s": 0.19,
+       "l": 0.07
+      },
+      "fg": "#d9d8d1"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 1,
+     "inHero": 1,
+     "radius": 0,
+     "height": 43,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Skip to the models"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 14,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 0.46
+     },
+     {
+      "type": "img",
+      "ratio": 0.46
+     },
+     {
+      "type": "img",
+      "ratio": 0.46
+     },
+     {
+      "type": "img",
+      "ratio": 0.46
+     }
+    ],
+    "nav": {
+     "links": 0,
+     "fixed": false,
+     "height": 95,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "cormorant garamond",
+     "archivo",
+     "amiri"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 1280,
+    "margins": {
+     "left": 20,
+     "right": 20
+    },
+    "sections": [
+     {
+      "sel": "div.stage",
+      "tag": "div",
+      "top": 0,
+      "height": 388,
+      "words": 0,
+      "media": 1,
+      "middle": 0,
+      "heading": null,
+      "left": null,
+      "right": null,
+      "textLeft": null,
+      "textRight": null,
+      "fullBleed": true,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "div.margin",
+      "tag": "div",
+      "top": 388,
+      "height": 892,
+      "words": 69,
+      "media": 0,
+      "middle": 62,
+      "heading": {
+       "text": "Badr",
+       "size": 43,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 20,
+      "fullBleed": false,
+      "footer": true,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "The Seerah Atlas",
+      "size": 24,
+      "top": 410,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 20,
+      "n": 2
+     }
+    ],
+    "leftBlocks": 2,
+    "bodySize": 16,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "dark": false,
+    "ground": "#d9d8d1",
+    "sidebar": null,
+    "topbar": null,
+    "canvas": {
+     "left": 0,
+     "right": 0
+    },
+    "hero": {
+     "text": "The Seerah Atlas",
+     "words": 3,
+     "chars": 16,
+     "lines": 1,
+     "size": 24,
+     "vw": 6.2,
+     "font": "Cormorant Garamond",
+     "weight": 500,
+     "tracking": -0.01,
+     "leading": 1.05,
+     "top": 410,
+     "tag": "h1",
+     "kind": "heading",
+     "align": "left",
+     "position": "left"
+    },
+    "charts": 0,
+    "layout": {
+     "panels": 0,
+     "firstScreen": 0,
+     "ragged": [],
+     "voids": []
+    },
+    "tiles": 0,
+    "panels": {
+     "count": 0,
+     "radii": [],
+     "heavyBorders": 0,
+     "borderSamples": [],
+     "heavyShadows": 0,
+     "softShadows": 0,
+     "shadowSamples": [],
+     "glass": 0
+    },
+    "chips": {
+     "count": 0,
+     "hues": 0,
+     "samples": []
+    },
+    "numbers": {
+     "cells": 0,
+     "leftAligned": 0,
+     "figures": 0,
+     "tabularShare": null,
+     "kpiMax": null
+    },
+    "rows": null,
+    "chartHues": 0,
+    "placeholders": [],
+    "type": {
+     "under13": 0.45,
+     "tiny": 0,
+     "tinySamples": [],
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      17,
+      22,
+      24,
+      27,
+      43
+     ]
+    },
+    "title": {
+     "text": "The Seerah Atlas",
+     "size": 24,
+     "top": 410
+    },
+    "colourShare": 0.008
+   },
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "WARN",
+   "id": "font-count",
+   "width": 1440,
+   "message": "3 typefaces in use (Archivo, Cormorant Garamond, Amiri).",
+   "fix": "Two at most.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "/home/abdul-mannan/Desktop/agentic/seerah-models/.taste-skill/inspect/desktop-fold.jpg",
+   "pages": [
+    "/home/abdul-mannan/Desktop/agentic/seerah-models/.taste-skill/inspect/desktop-page-01.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "/home/abdul-mannan/Desktop/agentic/seerah-models/.taste-skill/inspect/tablet-fold.jpg",
+   "pages": [
+    "/home/abdul-mannan/Desktop/agentic/seerah-models/.taste-skill/inspect/tablet-page-01.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "/home/abdul-mannan/Desktop/agentic/seerah-models/.taste-skill/inspect/mobile-fold.jpg",
+   "pages": [
+    "/home/abdul-mannan/Desktop/agentic/seerah-models/.taste-skill/inspect/mobile-page-01.jpg"
+   ],
+   "film": []
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+  "generatedFor": "task 3.4 cast regression",
+  "meshes": 91,
+  "standingFigures": 3,
+  "vertexTolerance": 0.000001,
+  "result": "identical",
+  "note": "Standing fighters built from the committed engine and from the working tree are vertex-identical; the seated pose and the named skirt are additive."
+}

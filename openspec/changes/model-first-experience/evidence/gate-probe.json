@@ -1,0 +1,222 @@
+{
+  "generatedFor": "model-first-experience gate 2.1-2.5",
+  "cases": [
+    {
+      "viewport": "desktop",
+      "doors": 9,
+      "hrefs": [
+        "hijrah/index.html",
+        "badr/index.html",
+        "uhud/index.html",
+        "khandaq/index.html",
+        "khaybar/index.html",
+        "mutah/index.html",
+        "makkah/index.html",
+        "hunayn/index.html",
+        "masjid/index.html"
+      ],
+      "names": [
+        "Hijrah",
+        "Badr",
+        "Uhud",
+        "Khandaq",
+        "Khaybar",
+        "Muʿtah",
+        "Makkah",
+        "Ḥunayn",
+        "Masjid an-Nabawī"
+      ],
+      "years": [
+        "1 AH",
+        "2 AH",
+        "3 AH",
+        "5 AH",
+        "7 AH",
+        "8 AH",
+        "8 AH",
+        "8 AH",
+        "1 AH – today"
+      ],
+      "current": [
+        "badr"
+      ],
+      "enter": "badr/index.html",
+      "enterVisible": true,
+      "images": 14,
+      "loaded": 14,
+      "overflow": false,
+      "focused": {
+        "stage": "khandaq",
+        "enter": "khandaq/index.html",
+        "active": true
+      },
+      "map": {
+        "open": true,
+        "label": "hmapTitle"
+      }
+    },
+    {
+      "viewport": "tablet",
+      "doors": 9,
+      "hrefs": [
+        "hijrah/index.html",
+        "badr/index.html",
+        "uhud/index.html",
+        "khandaq/index.html",
+        "khaybar/index.html",
+        "mutah/index.html",
+        "makkah/index.html",
+        "hunayn/index.html",
+        "masjid/index.html"
+      ],
+      "names": [
+        "Hijrah",
+        "Badr",
+        "Uhud",
+        "Khandaq",
+        "Khaybar",
+        "Muʿtah",
+        "Makkah",
+        "Ḥunayn",
+        "Masjid an-Nabawī"
+      ],
+      "years": [
+        "1 AH",
+        "2 AH",
+        "3 AH",
+        "5 AH",
+        "7 AH",
+        "8 AH",
+        "8 AH",
+        "8 AH",
+        "1 AH – today"
+      ],
+      "current": [
+        "badr"
+      ],
+      "enter": "badr/index.html",
+      "enterVisible": true,
+      "images": 14,
+      "loaded": 14,
+      "overflow": false,
+      "focused": {
+        "stage": "khandaq",
+        "enter": "khandaq/index.html",
+        "active": true
+      },
+      "map": {
+        "open": true,
+        "label": "hmapTitle"
+      }
+    },
+    {
+      "viewport": "portrait",
+      "doors": 9,
+      "hrefs": [
+        "hijrah/index.html",
+        "badr/index.html",
+        "uhud/index.html",
+        "khandaq/index.html",
+        "khaybar/index.html",
+        "mutah/index.html",
+        "makkah/index.html",
+        "hunayn/index.html",
+        "masjid/index.html"
+      ],
+      "names": [
+        "Hijrah",
+        "Badr",
+        "Uhud",
+        "Khandaq",
+        "Khaybar",
+        "Muʿtah",
+        "Makkah",
+        "Ḥunayn",
+        "Masjid an-Nabawī"
+      ],
+      "years": [
+        "1 AH",
+        "2 AH",
+        "3 AH",
+        "5 AH",
+        "7 AH",
+        "8 AH",
+        "8 AH",
+        "8 AH",
+        "1 AH – today"
+      ],
+      "current": [
+        "badr"
+      ],
+      "enter": "badr/index.html",
+      "enterVisible": true,
+      "images": 14,
+      "loaded": 14,
+      "overflow": false,
+      "focused": {
+        "stage": "khandaq",
+        "enter": "khandaq/index.html",
+        "active": true
+      },
+      "map": {
+        "open": true,
+        "label": "hmapTitle"
+      }
+    },
+    {
+      "viewport": "small",
+      "doors": 9,
+      "hrefs": [
+        "hijrah/index.html",
+        "badr/index.html",
+        "uhud/index.html",
+        "khandaq/index.html",
+        "khaybar/index.html",
+        "mutah/index.html",
+        "makkah/index.html",
+        "hunayn/index.html",
+        "masjid/index.html"
+      ],
+      "names": [
+        "Hijrah",
+        "Badr",
+        "Uhud",
+        "Khandaq",
+        "Khaybar",
+        "Muʿtah",
+        "Makkah",
+        "Ḥunayn",
+        "Masjid an-Nabawī"
+      ],
+      "years": [
+        "1 AH",
+        "2 AH",
+        "3 AH",
+        "5 AH",
+        "7 AH",
+        "8 AH",
+        "8 AH",
+        "8 AH",
+        "1 AH – today"
+      ],
+      "current": [
+        "badr"
+      ],
+      "enter": "badr/index.html",
+      "enterVisible": true,
+      "images": 14,
+      "loaded": 14,
+      "overflow": false,
+      "focused": {
+        "stage": "khandaq",
+        "enter": "khandaq/index.html",
+        "active": true
+      },
+      "map": {
+        "open": true,
+        "label": "hmapTitle"
+      }
+    }
+  ],
+  "consoleErrors": []
+}

@@ -129,13 +129,13 @@
       ],
       "cargoContact": null,
       "render": {
-        "frame": 22,
+        "frame": 11,
         "calls": 30,
         "triangles": 4742,
         "points": 0,
         "lines": 0
       },
-      "memory": 9742307,
+      "memory": 12536071,
       "id": "horse-walk",
       "consoleErrors": [],
       "viewport": [
@@ -271,13 +271,13 @@
       ],
       "cargoContact": null,
       "render": {
-        "frame": 23,
+        "frame": 10,
         "calls": 30,
         "triangles": 4742,
         "points": 0,
         "lines": 0
       },
-      "memory": 11952212,
+      "memory": 11752036,
       "id": "horse-run",
       "consoleErrors": [],
       "viewport": [
@@ -413,13 +413,13 @@
       ],
       "cargoContact": null,
       "render": {
-        "frame": 24,
+        "frame": 16,
         "calls": 30,
         "triangles": 4742,
         "points": 0,
         "lines": 0
       },
-      "memory": 10848849,
+      "memory": 11347729,
       "id": "horse-idle",
       "consoleErrors": [],
       "viewport": [
@@ -547,13 +547,13 @@
         "front": 0.0821
       },
       "render": {
-        "frame": 20,
+        "frame": 11,
         "calls": 11,
         "triangles": 4682,
         "points": 0,
         "lines": 0
       },
-      "memory": 8955675,
+      "memory": 11286007,
       "id": "camel-walk",
       "consoleErrors": [],
       "viewport": [
@@ -681,13 +681,13 @@
         "front": 0.0656
       },
       "render": {
-        "frame": 19,
+        "frame": 11,
         "calls": 11,
         "triangles": 4682,
         "points": 0,
         "lines": 0
       },
-      "memory": 11152487,
+      "memory": 8583543,
       "id": "camel-kneel",
       "consoleErrors": [],
       "viewport": [

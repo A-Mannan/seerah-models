@@ -1,0 +1,59 @@
+# Tasks · Scene craft
+
+All tasks are implementation work for later execution. An unchecked item is not silently approved by being listed. Every replacement keeps its old representation and its own acceptance gate.
+
+## 1. Inventory, references and shared evidence
+
+- [ ] 1.1 Capture the current asset inventory from every live route at 1440×900 and 390×844, including close crops for goats/sheep, Kaʿbah, house variants, forts, tents, wells, palms, standards, vessels and the mosque's eleven eras. Record filenames, camera/phase, existing geometry/cost and current builder locations; do not infer defects from code alone.
+- [ ] 1.2 Turn `design.md` into a per-family acceptance matrix (silhouette, contact, material, period, cost, motion and depiction constraints). Identify which existing forms are acceptable at field distance and therefore should **not** be replaced.
+- [ ] 1.3 Assemble zero-cost, verified visual references for small livestock, 8 AH cloth/architecture, Makkah house forms, Khaybar forts, ridge tents and the mosque's relevant eras. Record URL, licence/source, access date and what is being observed; label uncertain period references rather than presenting them as fact.
+- [ ] 1.4 Create one private, isolated family bench with neutral and dawn lighting, deformed-vertex bounds, ground/contact measurement, exact-close and 20 m cameras, renderer counters and deterministic seek. Prove no public route loads it and no paid/download dependency is required.
+- [ ] 1.5 Record a budget/rights/attachment manifest for every candidate: original or third-party work, price 0, licence, source/derivative hashes, evaluated vertices/triangles, materials/textures, joints/clips if any, attachment names and `keep`/`dynamicRoot`/merge treatment. Validate externally sourced formats with the tool approved by the owner before adoption.
+
+## 2. Small livestock — the immediate visible gap
+
+- [ ] 2.1 Build the first original **goat** maquette with shaped barrel, shoulder/hip structure, neck/head, ears, appropriate horns, tail and four articulated legs. Verify an unmistakable goat silhouette without a label from side, front, rear and three-quarter at close range and 20 m; no spherical placeholder survives.
+- [ ] 2.2 Derive the **milch sheep** from a genuinely different proportion/coat treatment, not just a recoloured goat. Verify species separation, no human features, no texture faces and both materials under the same dawn key.
+- [ ] 2.3 Add deterministic idle and optional walk states with four-foot contact and terrain pitch; measure per-foot clearance, stance travel and rest pose at 0.5×/1×/1.5×/2×. If the small body does not warrant a gait, retain a convincing idle and reject motion rather than adding sliding feet.
+- [ ] 2.4 Stage only the ledger-supported goat/sheep stations: below Thawr (HIJ-011), Umm Maʿbad (HIJ-019) and the existing noon flock. Verify unchanged counts and locations, no new flock, no invented milking action, and preserve the empty/held human stations.
+- [ ] 2.5 Name the three weakest results, fix or reject them and recapture the same views. Verify small-animal cost, one shared geometry/material path per species, instancing for the flock and no static merge of animated parts; obtain explicit owner acceptance before replacing the live `goatAt`/sheep groups.
+
+## 3. The Kaʿbah and the 8 AH Ḥaram
+
+- [ ] 3.1 Audit every existing Kaʿbah feature, texture and dimension against Makkah's ledger and period references. Produce a keep/refine/remove table for the base/shadharwān, cloth, ḥizām, door, sitara, corner frame, mīzāb and roof fittings; flag anything that belongs to a later appearance instead of silently beautifying it into 8 AH.
+- [ ] 3.2 Refine the approved Kaʿbah silhouette and covering: correct plan/orientation, seated base, corner transitions, subtle cloth drape and supported attachments. Verify a closed volume and no new interior or idol imagery, with any sacred text retained only after its source/period review.
+- [ ] 3.3 Compose the accepted Kaʿbah in the open Ḥaram and worn maṭāf at four directions, close and at field distance, desktop and portrait. Check black-cloth readability without lifting the grade, gold/cloth separation, no floating attachments and correct door/corner orientation.
+- [ ] 3.4 Compare the existing and replacement renders at 100%, name the three weakest points, run the historical/geometry review and obtain explicit owner acceptance before changing `makkah.js`. Keep the previous Kaʿbah fallback intact and preserve all phases, routes and labels.
+
+## 4. Period architecture and settlements
+
+- [ ] 4.1 Rebuild the four **Makkah house** archetypes as distinct courtyard/roof/second-storey forms with shaped masonry, parapets, lintels, roof access and restrained roof life. Verify real variation in silhouette rather than four tinted boxes and no anachronistic surveyed-house claims.
+- [ ] 4.2 Re-stage those houses in the existing city/lane layout without moving the Kaʿbah, roads, Khandamah or event stations. Check house footings on terrain, lane clearance, no floating roofs, instanced shared geometry and the same boot/call budget class.
+- [ ] 4.3 Refine **Khaybar forts** with battered bases, wall thickness, usable gates, parapets, corner towers and an open-door read where the choreography requires it. Keep fort count/names/duel and gate-carry positions; no unexplored fort interiors.
+- [ ] 4.4 Upgrade the shared **ridge tent, wells, posts and camp clutter**: sagging cloth ridges, seams/hems/ropes, posts that meet their terrain, well lining/rim/shaft and sensible equipment placement. Verify repeated camp instances still batch correctly and do not gain decorative period claims.
+- [ ] 4.5 Review the Hijrah stations at walking scale: Thawr's bench and stone break, Umm Maʿbad's tent/mat/vessels/fire tripod, Qubāʾ and Abu Ayyub's house. Preserve the empty cave bench and any unverified interior closure; do not create a room for walking to enter.
+- [ ] 4.6 Give accepted buildings explicit footprint/keep-out volumes matching their final geometry and register them with the same collision system used by the immersive walker. Verify no walk-through wall, floating door, entry into a closed chamber or camera emerging inside a roof.
+
+## 5. Landscape, vegetation and equipment
+
+- [ ] 5.1 Improve **ridges, cliffs and boulders** with stepped strata, believable contact and less obviously repeated primitive silhouettes. Keep the existing compressed geography, cave bench and battle keep-outs; compare close and far reads before adding subdivision.
+- [ ] 5.2 Refine **palms/acacias/reeds/scrub** so trunks, leaf attachment, pinnae and crowns read as plants rather than cone trees. Use shared/instanced parts, deterministic wind and actual foot contact; retain mass-grove performance and no per-leaf draw call.
+- [ ] 5.3 Upgrade **vessels, jars, bowls, mats, burd cloth and camp equipment** with shaped lips/bases, cloth folds and material separation. Verify the noon and Umm Maʿbad arrangements remain intact, no unsupported new artefact appears and every small prop rests on its measured surface.
+- [ ] 5.4 Bring **standards, swords, spears, shields, bows and arrow props** into the same sculpted material language and measured grip/attachment discipline as `battle-figure-craft`. Do not alter combat timing, create a new weapon or replace any accepted figure independently.
+- [ ] 5.5 Improve **formations (“qabīlah”)** by deriving mass shapes from the accepted near body/equipment when that adoption is approved, keeping standards and labels as identity markers. Verify Muslims/opponents remain distinguishable by form/kit rather than skin tone or moralised light/dark coding, and preserve ledger counts and instancing.
+
+## 6. Masjid an-Nabawī, one era at a time
+
+- [ ] 6.1 Review all eleven eras' existing geometry against their own ledger entries and the anatomy measurements. Identify which named parts need better form and which are already correct; never flatten the era list into one modern building.
+- [ ] 6.2 Refine the **early mosque**: palm trunks, roof supports and coverings, enclosure walls, qibla wall, ṣuffah, minbar and household exteriors. Verify qibla turning remains a wall/roof change on the measured plan and that no unknown chamber interior is exposed.
+- [ ] 6.3 Refine the **expansion eras** with consistent wall/arcade/door language and identifiable dome/minaret profiles. Keep the named-block diff/teardown and verify unchanged blocks retain identical signatures rather than being silently rebuilt.
+- [ ] 6.4 Review the **Saudi/present mosque**: green dome profile, gate pavilions, modern minarets, umbrella mechanics, sliding domes, paving/material separation and the compressed city backdrop. Preserve its already measured crowd/bird/umbrella behaviour and the standing era-11 budget class or document a justified new measurement.
+- [ ] 6.5 Verify all eras and transitions at both viewports: no floating wall, door, minaret or roof; closed burial chamber; chamber ray probe clean; plan/land labels and Urdu/RTL intact; camera keep-outs and ground walking use the same updated footprints.
+
+## 7. Review, adoption and release evidence
+
+- [ ] 7.1 For each accepted family, rerun deterministic replay/scrub (if animated), no-face/no-Prohibited-content checks, rights/hash inventory, contact/attachment reports, geometry/material/call costs and the three-weakest review. Record any remaining limits rather than calling the whole scene “finished”.
+- [ ] 7.2 Integrate only the owner-accepted family into one field at a time with pre-first-frame fallback, unchanged labels/honorifics/Urdu/controls/audio/reduced motion and no mid-shot pop. Run `node --check` on every touched script and the required design-taste lint/inspect gates for that page.
+- [ ] 7.3 Run all nine routes at 1440×900 and 390×844 after shared changes. Verify no uncaught errors/error banners, unchanged counts/ledger meanings, camera safety and `BATTLE.info()`/`benchMass()` costs; use Masjid an-Nabawī as a no-mount regression control.
+- [ ] 7.4 Measure the accepted set on the named physical mid-tier phone before calling mobile performance accepted. If no phone is available, mark this blocked and keep desktop emulation separate; reduce geometry/material cost before considering an approved LOD.
+- [ ] 7.5 Capture matched before/after stills and motion at both viewports, update the Atlas plates only when both asset acceptance and `model-first-experience` gallery readiness exist, and obtain final owner visual acceptance. Commit locally only after explicit commit approval; never push without separate approval.

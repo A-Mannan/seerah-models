@@ -1,15 +1,14 @@
-/* seerah-models · the Ḥijāz survey map sheet.
-   Shared by the seven model pages (via the shell) and the gate. The sheet is
-   the atlas dialog's sibling: ink ground, bone lines, brass for the field you
+/* seerah-models · the Ḥijāz survey sheet.
+   Shared by the eight model pages (via the shell) and the gate. The sheet is
+   a printed survey plate: stone paper, ink linework, brass for the field you
    stand on. Distances are compressed; the sheet says so. */
 
 dialog.hmap {
-  /* the sheet carries its own instrument palette: warm ink and brass, the
-     model pages' language — the gate keeps its verdigris chrome outside */
-  --bg: #14120f; --sheet: #1c1915; --bone: #ece8df; --bone-soft: #ded7c7;
-  --muted: rgba(236, 232, 223, 0.62); --faint: rgba(236, 232, 223, 0.38);
-  --brass: #c8a84b; --brass-soft: #d6b75a;
-  --line: rgba(236, 232, 223, 0.14); --line-soft: rgba(236, 232, 223, 0.08);
+  /* the sheet is printed on the same stone paper as the gate */
+  --bg: #d9d8d1; --sheet: #d9d8d1; --bone: #16150f; --bone-soft: #2b2922;
+  --muted: rgba(22, 21, 15, 0.72); --faint: rgba(22, 21, 15, 0.52);
+  --brass: #7a5a12; --brass-soft: #6a4d0d; --brass-wash: rgba(122, 90, 18, 0.09);
+  --line: rgba(22, 21, 15, 0.26); --line-soft: rgba(22, 21, 15, 0.14);
   --radius-sm: 8px; --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --sans: "Archivo", "Helvetica Neue", sans-serif;
@@ -22,7 +21,7 @@ dialog.hmap {
   background: var(--bg); color: var(--bone);
   overflow: hidden;
 }
-dialog.hmap::backdrop { background: rgba(10, 8, 6, 0.65); }
+dialog.hmap::backdrop { background: rgba(22, 21, 15, 0.45); }
 dialog.hmap:focus-visible,
 .hmap-sheet:focus-visible { outline: none; }
 
@@ -35,11 +34,11 @@ dialog.hmap:focus-visible,
 
 .hmap-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
 .hmap-heading { min-width: 0; }
-.hmap-kicker {
-  margin: 0 0 6px; font-family: var(--sans); font-size: 11px; font-weight: 500;
-  letter-spacing: 0.24em; text-transform: uppercase; color: var(--faint);
+.hmap-folio {
+  margin: 0 0 7px; font-family: var(--sans); font-size: 11.5px; font-weight: 400;
+  letter-spacing: 0.015em; color: var(--faint);
 }
-.hmap-kicker svg { width: 13px; height: 15px; vertical-align: -2px; margin-right: 8px; }
+.hmap-folio svg { width: 12px; height: 14px; vertical-align: -2px; margin-right: 8px; color: var(--brass, #c8a84b); }
 .hmap-title {
   margin: 0; font-family: var(--serif); font-size: clamp(26px, 3.4vw, 40px);
   font-weight: 400; line-height: 1.04; letter-spacing: 0.01em;
@@ -51,8 +50,8 @@ body.is-ur .hmap-note { font-family: var(--urdu); font-size: 12.5px; line-height
 /* the field you stand on, said once in the head like a plate caption */
 .hmap-here { display: flex; align-items: baseline; gap: 12px; margin-top: 10px; min-width: 0; }
 .hmap-here-year {
-  font-family: var(--sans); font-size: 11px; font-weight: 500; letter-spacing: 0.2em;
-  text-transform: uppercase; color: var(--brass-soft); white-space: nowrap;
+  font-family: var(--sans); font-size: 12px; font-weight: 500; letter-spacing: 0.02em;
+  color: var(--brass); white-space: nowrap;
 }
 .hmap-here-name {
   font-family: var(--serif); font-size: 22px; font-weight: 500; line-height: 1;
@@ -63,24 +62,26 @@ body.is-ur .hmap-note { font-family: var(--urdu); font-size: 12.5px; line-height
 body.is-ur .hmap-here-name { font-family: var(--urdu); font-size: 19px; }
 body.is-ur .hmap-here-place { font-family: var(--urdu); }
 
-/* the mode control: your field ↔ the whole road */
+/* the controls are printed marks: a rule at the margin, no outline, no radius */
 .hmap-mode {
-  flex: 0 0 auto; height: 40px; padding: 0 14px; border-radius: var(--radius-sm);
-  border: 1px solid var(--line); background: transparent; color: var(--muted);
+  flex: 0 0 auto; height: 38px; padding: 0 12px 0 10px;
+  border: 0; border-inline-start: 2px solid var(--brass);
+  background: transparent; color: var(--ink-3, #4f4b42);
   font-family: var(--sans); font-size: 12.5px; cursor: pointer; white-space: nowrap;
-  transition: border-color 180ms var(--ease), color 180ms var(--ease);
+  transition: background 180ms var(--ease), color 180ms var(--ease);
 }
-.hmap-mode:hover { border-color: var(--brass); color: var(--bone); }
-.hmap-3d { border-color: rgba(200, 168, 75, 0.45); color: var(--brass-soft); }
-.hmap-3d:hover { background: var(--brass-wash); border-color: var(--brass); color: var(--bone); }
-.hmap-head-actions { display: flex; gap: 8px; flex: 0 0 auto; align-items: center; }
+.hmap-mode:hover { color: var(--ink, #16150f); background: rgba(22, 21, 15, 0.055); }
+.hmap-3d { color: var(--brass); }
+.hmap-3d:hover { background: var(--brass-wash); color: var(--bone); }
+.hmap-head-actions { display: flex; gap: 12px; flex: 0 0 auto; align-items: center; }
 .hmap-close {
-  flex: 0 0 auto; width: 40px; height: 40px; border-radius: var(--radius-sm);
-  border: 1px solid var(--line); background: transparent; color: var(--bone);
+  flex: 0 0 auto; width: 38px; height: 38px;
+  border: 0; border-inline-start: 2px solid var(--rule, rgba(22,21,15,0.22));
+  background: transparent; color: var(--ink-3, #4f4b42);
   cursor: pointer; display: grid; place-items: center;
-  transition: border-color 180ms var(--ease), color 180ms var(--ease);
+  transition: background 180ms var(--ease), color 180ms var(--ease);
 }
-.hmap-close:hover { border-color: var(--brass); color: var(--brass-soft); }
+.hmap-close:hover { background: var(--ink, #16150f); color: var(--page, #d9d8d1); }
 .hmap-close svg { width: 14px; height: 14px; }
 
 /* the sheet itself */
@@ -104,22 +105,22 @@ body.is-ur .hmap-here-place { font-family: var(--urdu); }
 body.is-ur .hmap-foot p { font-family: var(--urdu); line-height: 1.9; }
 
 /* ------------------------------ the drawing */
-.hmap-land { fill: #191611; }
-.hmap-sea { fill: #0e1114; }
-.hmap-coast { fill: none; stroke: rgba(236, 232, 223, 0.55); stroke-width: 1.2; stroke-linejoin: round; }
+.hmap-land { fill: #d9d8d1; }
+.hmap-sea { fill: #c9cbc5; }
+.hmap-coast { fill: none; stroke: rgba(22, 21, 15, 0.62); stroke-width: 1.2; stroke-linejoin: round; }
 /* water-lining: the surveyor's hand, two quiet echoes inside the coast */
-.hmap-lining { fill: none; stroke: rgba(236, 232, 223, 0.16); stroke-width: 0.9; }
-.hmap-lining2 { stroke: rgba(236, 232, 223, 0.08); }
-.hmap-dunes path { stroke: rgba(236, 232, 223, 0.14); stroke-width: 1; fill: none; stroke-linecap: round; }
-.hmap-road { fill: none; stroke: rgba(236, 232, 223, 0.5); stroke-width: 1.3; stroke-linecap: round; }
-.hmap-road-t { font-family: var(--sans); font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; fill: rgba(236, 232, 223, 0.44); }
+.hmap-lining { fill: none; stroke: rgba(22, 21, 15, 0.22); stroke-width: 0.9; }
+.hmap-lining2 { stroke: rgba(22, 21, 15, 0.13); }
+.hmap-dunes path { stroke: rgba(22, 21, 15, 0.18); stroke-width: 1; fill: none; stroke-linecap: round; }
+.hmap-road { fill: none; stroke: rgba(22, 21, 15, 0.55); stroke-width: 1.3; stroke-linecap: round; }
+.hmap-road-t { font-family: var(--sans); font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; fill: rgba(22, 21, 15, 0.58); }
 .hmap-svg[lang="ur"] .hmap-road-t { letter-spacing: 0; }
-.hmap-spur { fill: none; stroke: rgba(236, 232, 223, 0.34); stroke-width: 1.1; stroke-dasharray: 3 3.4; }
-.hmap-break { stroke: rgba(236, 232, 223, 0.5); stroke-width: 1.1; fill: none; }
-.hmap-wadi { stroke: rgba(236, 232, 223, 0.26); stroke-width: 1; fill: none; }
-.hmap-hill { stroke: rgba(236, 232, 223, 0.4); stroke-width: 1.1; fill: none; stroke-linecap: round; }
-.hmap-dot { fill: rgba(236, 232, 223, 0.55); }
-.hmap-leader { stroke: rgba(200, 168, 75, 0.4); stroke-width: 0.8; fill: none; }
+.hmap-spur { fill: none; stroke: rgba(22, 21, 15, 0.4); stroke-width: 1.1; stroke-dasharray: 3 3.4; }
+.hmap-break { stroke: rgba(22, 21, 15, 0.55); stroke-width: 1.1; fill: none; }
+.hmap-wadi { stroke: rgba(22, 21, 15, 0.32); stroke-width: 1; fill: none; }
+.hmap-hill { stroke: rgba(22, 21, 15, 0.45); stroke-width: 1.1; fill: none; stroke-linecap: round; }
+.hmap-dot { fill: rgba(22, 21, 15, 0.6); }
+.hmap-leader { stroke: rgba(122, 90, 18, 0.5); stroke-width: 0.8; fill: none; }
 /* the drawn plate: hairline frame with corner ticks */
 .hmap-plate rect { fill: none; stroke: var(--line-soft); stroke-width: 1; }
 .hmap-plate path { stroke: var(--line); stroke-width: 1; fill: none; }
@@ -129,40 +130,50 @@ body.is-ur .hmap-foot p { font-family: var(--urdu); line-height: 1.9; }
   fill: none; stroke: var(--brass); stroke-width: 1.5;
   stroke-dasharray: 5 4; stroke-linecap: round;
 }
-.hmap-hijrah-t { font-family: var(--sans); font-size: 10.5px; font-weight: 500; fill: var(--brass-soft); letter-spacing: 0.04em; }
-.hmap-hijrah-ar { font-family: var(--arabic); font-size: 12.5px; fill: var(--brass-soft); }
+.hmap-hijrah-t { font-family: var(--sans); font-size: 11px; font-weight: 500; fill: var(--brass); letter-spacing: 0.02em; }
+.hmap-hijrah-ar { font-family: var(--arabic); font-size: 12.5px; fill: var(--brass); }
 .hmap-route-hit { fill: transparent; pointer-events: all; }
 .hmap-route.is-here .hmap-hijrah-t,
-.hmap-route.is-here .hmap-hijrah-ar { fill: #f2d99a; }
+.hmap-route.is-here .hmap-hijrah-ar { fill: var(--brass-soft); }
 
-.hmap-city circle { fill: none; stroke: rgba(236, 232, 223, 0.66); stroke-width: 1.3; }
-.hmap-en { font-family: var(--sans); font-size: 11px; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; fill: rgba(236, 232, 223, 0.78); }
+.hmap-city circle { fill: none; stroke: rgba(22, 21, 15, 0.7); stroke-width: 1.3; }
+.hmap-en { font-family: var(--sans); font-size: 11px; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; fill: rgba(22, 21, 15, 0.86); }
 .hmap-city-t { font-size: 10.5px; font-weight: 500; }
-.hmap-ar { font-family: var(--arabic); font-size: 13px; fill: rgba(236, 232, 223, 0.55); }
-.hmap-tiny { font-family: var(--sans); font-size: 11px; letter-spacing: 0.06em; fill: rgba(236, 232, 223, 0.45); text-transform: uppercase; }
+.hmap-ar { font-family: var(--arabic); font-size: 13px; fill: rgba(22, 21, 15, 0.6); }
+.hmap-tiny { font-family: var(--sans); font-size: 11px; letter-spacing: 0.04em; fill: rgba(22, 21, 15, 0.55); text-transform: uppercase; }
 /* sea names are set in italic serif, the way charts set them */
-.hmap-sea-t { font-family: var(--serif); font-style: italic; font-size: 14px; letter-spacing: 0.22em; fill: rgba(236, 232, 223, 0.4); }
-.hmap-sea-ar { font-family: var(--arabic); font-size: 13px; fill: rgba(236, 232, 223, 0.34); }
-.hmap-north { stroke: rgba(236, 232, 223, 0.45); stroke-width: 1.1; fill: none; }
-.hmap-north-t { font-family: var(--sans); font-size: 11px; fill: rgba(236, 232, 223, 0.45); }
-.hmap-inset rect { fill: #161310; stroke: var(--line); }
-.hmap-inset .hmap-road { stroke: rgba(236, 232, 223, 0.42); }
+.hmap-sea-t { font-family: var(--serif); font-style: italic; font-size: 14px; letter-spacing: 0.18em; fill: rgba(22, 21, 15, 0.48); }
+.hmap-sea-ar { font-family: var(--arabic); font-size: 13px; fill: rgba(22, 21, 15, 0.42); }
+.hmap-north { stroke: rgba(22, 21, 15, 0.5); stroke-width: 1.1; fill: none; }
+.hmap-north-t { font-family: var(--sans); font-size: 11px; fill: rgba(22, 21, 15, 0.5); }
+.hmap-inset rect { fill: #d3d2ca; stroke: var(--line); }
+.hmap-inset-t { font-size: 10px; letter-spacing: 0.03em; }
+/* the key: marks and their names, set once in the empty quarter */
+.hmap-key-t {
+  font-family: var(--sans); font-size: 11.5px; letter-spacing: 0.01em;
+  fill: rgba(22, 21, 15, 0.68);
+}
+.hmap-key .hmap-g { fill: #d9d8d1; }
+.hmap-key .hmap-city-c { fill: none; stroke: rgba(22, 21, 15, 0.7); stroke-width: 1.3; }
+.hmap-svg[lang="ur"] .hmap-key-t { font-family: var(--urdu); font-size: 12.5px; letter-spacing: 0; }
+.hmap-svg.has-focus .hmap-key { opacity: 0; }
+.hmap-inset .hmap-road { stroke: rgba(22, 21, 15, 0.5); }
 
 /* field markers: brass diamonds; the field you stand on is filled and ringed */
 .hmap-m { transition: opacity 320ms var(--ease); }
 .hmap-hit { cursor: pointer; outline: none; }
 .hmap-g {
-  fill: rgba(20, 18, 15, 0.85); stroke: var(--brass); stroke-width: 1.4;
+  fill: #d9d8d1; stroke: var(--brass); stroke-width: 1.4;
   transition: fill 180ms var(--ease), stroke 180ms var(--ease);
 }
-.hmap-field .hmap-en { fill: rgba(236, 232, 223, 0.86); }
+.hmap-field .hmap-en { fill: var(--ink, #16150f); }
 .hmap-hit:hover .hmap-g,
 .hmap-hit:focus-visible .hmap-g { fill: var(--brass); stroke: var(--brass-soft); }
 .hmap-hit:focus-visible { outline: none; }
-.hmap-hit:focus-visible + .hmap-en { fill: var(--brass-soft); }
+.hmap-hit:focus-visible + .hmap-en { fill: var(--brass); }
 .hmap-field.is-here .hmap-g { fill: var(--brass); stroke: var(--brass-soft); }
-.hmap-field.is-here .hmap-en { fill: var(--brass-soft); }
-.hmap-field.is-here .hmap-ar { fill: var(--brass-soft); }
+.hmap-field.is-here .hmap-en { fill: var(--brass); }
+.hmap-field.is-here .hmap-ar { fill: var(--brass); }
 
 /* focus: the sheet has travelled to the field you stand on — every other
    mark steps back, the field stays lit */
@@ -212,7 +223,7 @@ body.is-ur .hmap-foot p { font-family: var(--urdu); line-height: 1.9; }
      actions never squeeze the plate into a column of single words */
   .hmap-head { flex-direction: column; align-items: stretch; gap: 9px; }
   .hmap-head-actions { justify-content: flex-end; }
-  .hmap-kicker { display: none; }
+  .hmap-folio { display: none; }
   .hmap-title { font-size: 22px; line-height: 1.08; }
   .hmap-note { display: none; }
   .hmap-here { margin-top: 7px; gap: 8px; }

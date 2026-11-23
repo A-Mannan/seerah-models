@@ -1,0 +1,1111 @@
+{
+  "generatedFor": "tasks 3.5 and 4.5",
+  "method": "Measured visible pixels in a flat-ID mask of the same camera image under dawn, then restored originals. Values are visible pixels, not inferred mesh colour; tiny parts use the head detail.",
+  "cases": [
+    {
+      "kind": "horse",
+      "viewport": "desktop",
+      "shots": [
+        {
+          "view": "riderSide",
+          "pixels": {
+            "coat": {
+              "pixels": 110582,
+              "luminance": 190.128,
+              "rgb": [
+                197.18,
+                189.28,
+                177.73
+              ]
+            },
+            "tack": {
+              "pixels": 18241,
+              "luminance": 214.382,
+              "rgb": [
+                219.87,
+                214,
+                202
+              ]
+            },
+            "hair": {
+              "pixels": 16226,
+              "luminance": 67.346,
+              "rgb": [
+                116.01,
+                56.66,
+                29.89
+              ]
+            },
+            "metal": {
+              "pixels": 1006,
+              "luminance": 75.078,
+              "rgb": [
+                81.35,
+                74.53,
+                62
+              ]
+            }
+          },
+          "materials": [
+            {
+              "name": "Private bit metal",
+              "color": [
+                0.26225,
+                0.25818,
+                0.22697
+              ],
+              "roughness": 0.38,
+              "metalness": 0.65,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "Horse_Skin",
+              "color": [
+                0.13234,
+                0.03926,
+                0.01188
+              ],
+              "roughness": 0.9897,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "Black",
+              "color": [
+                0,
+                0,
+                0
+              ],
+              "roughness": 1,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "Saddle",
+              "color": [
+                0.03203,
+                0.02385,
+                0.02067
+              ],
+              "roughness": 0.9954,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "DarkLeather",
+              "color": [
+                0.05574,
+                0.01993,
+                0.00487
+              ],
+              "roughness": 0.9944,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "Metal",
+              "color": [
+                0.36073,
+                0.36073,
+                0.36073
+              ],
+              "roughness": 0.9044,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "Mask",
+              "color": [
+                0.28043,
+                0.01534,
+                0.02725
+              ],
+              "roughness": 0.9847,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "",
+              "color": [
+                0.47353,
+                0.41789,
+                0.31855
+              ],
+              "roughness": 0.96,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            }
+          ]
+        },
+        {
+          "view": "riderHead",
+          "pixels": {
+            "metal": {
+              "pixels": 3412,
+              "luminance": 62.909,
+              "rgb": [
+                65.77,
+                62.94,
+                54.15
+              ]
+            },
+            "coat": {
+              "pixels": 76752,
+              "luminance": 163.895,
+              "rgb": [
+                176.91,
+                161.71,
+                147.27
+              ]
+            },
+            "tack": {
+              "pixels": 15857,
+              "luminance": 98.623,
+              "rgb": [
+                124.64,
+                93.14,
+                76.33
+              ]
+            },
+            "hair": {
+              "pixels": 36486,
+              "luminance": 212.493,
+              "rgb": [
+                217.9,
+                212.17,
+                199.76
+              ]
+            }
+          },
+          "materials": [
+            {
+              "name": "Private bit metal",
+              "color": [
+                0.26225,
+                0.25818,
+                0.22697
+              ],
+              "roughness": 0.38,
+              "metalness": 0.65,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "Horse_Skin",
+              "color": [
+                0.13234,
+                0.03926,
+                0.01188
+              ],
+              "roughness": 0.9897,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "Black",
+              "color": [
+                0,
+                0,
+                0
+              ],
+              "roughness": 1,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "Saddle",
+              "color": [
+                0.03203,
+                0.02385,
+                0.02067
+              ],
+              "roughness": 0.9954,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "DarkLeather",
+              "color": [
+                0.05574,
+                0.01993,
+                0.00487
+              ],
+              "roughness": 0.9944,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "Metal",
+              "color": [
+                0.36073,
+                0.36073,
+                0.36073
+              ],
+              "roughness": 0.9044,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "Mask",
+              "color": [
+                0.28043,
+                0.01534,
+                0.02725
+              ],
+              "roughness": 0.9847,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "",
+              "color": [
+                0.47353,
+                0.41789,
+                0.31855
+              ],
+              "roughness": 0.96,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            }
+          ]
+        },
+        {
+          "view": "muzzle",
+          "pixels": {
+            "hair": {
+              "pixels": 10874,
+              "luminance": 35.592,
+              "rgb": [
+                70.17,
+                27.8,
+                10.94
+              ]
+            },
+            "metal": {
+              "pixels": 9105,
+              "luminance": 66.539,
+              "rgb": [
+                70.85,
+                66.3,
+                56.17
+              ]
+            }
+          },
+          "materials": [
+            {
+              "name": "Private bit metal",
+              "color": [
+                0.26225,
+                0.25818,
+                0.22697
+              ],
+              "roughness": 0.38,
+              "metalness": 0.65,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "Horse_Skin",
+              "color": [
+                0.13234,
+                0.03926,
+                0.01188
+              ],
+              "roughness": 0.9897,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "Black",
+              "color": [
+                0,
+                0,
+                0
+              ],
+              "roughness": 1,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "Saddle",
+              "color": [
+                0.03203,
+                0.02385,
+                0.02067
+              ],
+              "roughness": 0.9954,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "DarkLeather",
+              "color": [
+                0.05574,
+                0.01993,
+                0.00487
+              ],
+              "roughness": 0.9944,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "Metal",
+              "color": [
+                0.36073,
+                0.36073,
+                0.36073
+              ],
+              "roughness": 0.9044,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "Mask",
+              "color": [
+                0.28043,
+                0.01534,
+                0.02725
+              ],
+              "roughness": 0.9847,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "",
+              "color": [
+                0.47353,
+                0.41789,
+                0.31855
+              ],
+              "roughness": 0.96,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            }
+          ]
+        }
+      ],
+      "separation": [
+        {
+          "group": "coat",
+          "pixels": 187334,
+          "meanLuminance": 179.38
+        },
+        {
+          "group": "tack",
+          "pixels": 34098,
+          "meanLuminance": 160.549
+        },
+        {
+          "group": "hair",
+          "pixels": 63586,
+          "meanLuminance": 145.202
+        },
+        {
+          "group": "metal",
+          "pixels": 13523,
+          "meanLuminance": 66.258
+        }
+      ]
+    },
+    {
+      "kind": "horse",
+      "viewport": "portrait",
+      "shots": [
+        {
+          "view": "riderSide",
+          "pixels": {
+            "coat": {
+              "pixels": 7353,
+              "luminance": 36.01,
+              "rgb": [
+                59.55,
+                30.88,
+                17.49
+              ]
+            },
+            "hair": {
+              "pixels": 2053,
+              "luminance": 65.273,
+              "rgb": [
+                115.44,
+                54.24,
+                26.85
+              ]
+            }
+          },
+          "materials": [
+            {
+              "name": "Private bit metal",
+              "color": [
+                0.26225,
+                0.25818,
+                0.22697
+              ],
+              "roughness": 0.38,
+              "metalness": 0.65,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "Horse_Skin",
+              "color": [
+                0.13234,
+                0.03926,
+                0.01188
+              ],
+              "roughness": 0.9897,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "Black",
+              "color": [
+                0,
+                0,
+                0
+              ],
+              "roughness": 1,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "Saddle",
+              "color": [
+                0.03203,
+                0.02385,
+                0.02067
+              ],
+              "roughness": 0.9954,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "DarkLeather",
+              "color": [
+                0.05574,
+                0.01993,
+                0.00487
+              ],
+              "roughness": 0.9944,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "Metal",
+              "color": [
+                0.36073,
+                0.36073,
+                0.36073
+              ],
+              "roughness": 0.9044,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "Mask",
+              "color": [
+                0.28043,
+                0.01534,
+                0.02725
+              ],
+              "roughness": 0.9847,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "",
+              "color": [
+                0.47353,
+                0.41789,
+                0.31855
+              ],
+              "roughness": 0.96,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            }
+          ]
+        },
+        {
+          "view": "riderHead",
+          "pixels": {
+            "metal": {
+              "pixels": 3003,
+              "luminance": 63.32,
+              "rgb": [
+                66.19,
+                63.36,
+                54.51
+              ]
+            },
+            "coat": {
+              "pixels": 49908,
+              "luminance": 146.319,
+              "rgb": [
+                162.01,
+                143.49,
+                128.15
+              ]
+            },
+            "tack": {
+              "pixels": 10277,
+              "luminance": 57.566,
+              "rgb": [
+                91.1,
+                50.21,
+                31.69
+              ]
+            },
+            "hair": {
+              "pixels": 2795,
+              "luminance": 193.473,
+              "rgb": [
+                201,
+                193,
+                176
+              ]
+            }
+          },
+          "materials": [
+            {
+              "name": "Private bit metal",
+              "color": [
+                0.26225,
+                0.25818,
+                0.22697
+              ],
+              "roughness": 0.38,
+              "metalness": 0.65,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "Horse_Skin",
+              "color": [
+                0.13234,
+                0.03926,
+                0.01188
+              ],
+              "roughness": 0.9897,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "Black",
+              "color": [
+                0,
+                0,
+                0
+              ],
+              "roughness": 1,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "Saddle",
+              "color": [
+                0.03203,
+                0.02385,
+                0.02067
+              ],
+              "roughness": 0.9954,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "DarkLeather",
+              "color": [
+                0.05574,
+                0.01993,
+                0.00487
+              ],
+              "roughness": 0.9944,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "Metal",
+              "color": [
+                0.36073,
+                0.36073,
+                0.36073
+              ],
+              "roughness": 0.9044,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "Mask",
+              "color": [
+                0.28043,
+                0.01534,
+                0.02725
+              ],
+              "roughness": 0.9847,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "",
+              "color": [
+                0.47353,
+                0.41789,
+                0.31855
+              ],
+              "roughness": 0.96,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            }
+          ]
+        },
+        {
+          "view": "muzzle",
+          "pixels": {
+            "metal": {
+              "pixels": 7974,
+              "luminance": 66.83,
+              "rgb": [
+                71.17,
+                66.59,
+                56.41
+              ]
+            }
+          },
+          "materials": [
+            {
+              "name": "Private bit metal",
+              "color": [
+                0.26225,
+                0.25818,
+                0.22697
+              ],
+              "roughness": 0.38,
+              "metalness": 0.65,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "Horse_Skin",
+              "color": [
+                0.13234,
+                0.03926,
+                0.01188
+              ],
+              "roughness": 0.9897,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "Black",
+              "color": [
+                0,
+                0,
+                0
+              ],
+              "roughness": 1,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "Saddle",
+              "color": [
+                0.03203,
+                0.02385,
+                0.02067
+              ],
+              "roughness": 0.9954,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "DarkLeather",
+              "color": [
+                0.05574,
+                0.01993,
+                0.00487
+              ],
+              "roughness": 0.9944,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "Metal",
+              "color": [
+                0.36073,
+                0.36073,
+                0.36073
+              ],
+              "roughness": 0.9044,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "Mask",
+              "color": [
+                0.28043,
+                0.01534,
+                0.02725
+              ],
+              "roughness": 0.9847,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "",
+              "color": [
+                0.47353,
+                0.41789,
+                0.31855
+              ],
+              "roughness": 0.96,
+              "metalness": 0,
+              "texture": false,
+              "type": "MeshStandardMaterial"
+            }
+          ]
+        }
+      ],
+      "separation": [
+        {
+          "group": "coat",
+          "pixels": 57261,
+          "meanLuminance": 132.154
+        },
+        {
+          "group": "hair",
+          "pixels": 4848,
+          "meanLuminance": 139.184
+        },
+        {
+          "group": "metal",
+          "pixels": 10977,
+          "meanLuminance": 65.87
+        },
+        {
+          "group": "tack",
+          "pixels": 10277,
+          "meanLuminance": 57.566
+        }
+      ]
+    },
+    {
+      "kind": "camel",
+      "viewport": "desktop",
+      "shots": [
+        {
+          "view": "wide",
+          "pixels": {
+            "hide": {
+              "pixels": 87541,
+              "luminance": 187.906,
+              "rgb": [
+                199,
+                186.68,
+                167.37
+              ]
+            },
+            "cloth": {
+              "pixels": 4111,
+              "luminance": 101.78,
+              "rgb": [
+                126.1,
+                98.68,
+                60.83
+              ]
+            },
+            "leather": {
+              "pixels": 1091,
+              "luminance": 77.457,
+              "rgb": [
+                94.88,
+                75.53,
+                45.24
+              ]
+            }
+          },
+          "materials": [
+            {
+              "name": "camel1",
+              "color": [
+                1,
+                1,
+                1
+              ],
+              "roughness": 0.9577,
+              "metalness": 0,
+              "texture": true,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "",
+              "color": [
+                0.14413,
+                0.10702,
+                0.05781
+              ],
+              "roughness": null,
+              "metalness": null,
+              "texture": false,
+              "type": "MeshLambertMaterial"
+            }
+          ]
+        },
+        {
+          "view": "close",
+          "pixels": {
+            "hide": {
+              "pixels": 183989,
+              "luminance": 161.925,
+              "rgb": [
+                177.2,
+                160.06,
+                135.44
+              ]
+            },
+            "cloth": {
+              "pixels": 13636,
+              "luminance": 90.364,
+              "rgb": [
+                112.57,
+                87.5,
+                53.35
+              ]
+            },
+            "leather": {
+              "pixels": 2273,
+              "luminance": 59.162,
+              "rgb": [
+                76,
+                56.97,
+                31.31
+              ]
+            }
+          },
+          "materials": [
+            {
+              "name": "camel1",
+              "color": [
+                1,
+                1,
+                1
+              ],
+              "roughness": 0.9577,
+              "metalness": 0,
+              "texture": true,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "",
+              "color": [
+                0.14413,
+                0.10702,
+                0.05781
+              ],
+              "roughness": null,
+              "metalness": null,
+              "texture": false,
+              "type": "MeshLambertMaterial"
+            }
+          ]
+        }
+      ],
+      "separation": [
+        {
+          "group": "hide",
+          "pixels": 271530,
+          "meanLuminance": 170.301
+        },
+        {
+          "group": "cloth",
+          "pixels": 17747,
+          "meanLuminance": 93.008
+        },
+        {
+          "group": "leather",
+          "pixels": 3364,
+          "meanLuminance": 65.095
+        }
+      ]
+    },
+    {
+      "kind": "camel",
+      "viewport": "portrait",
+      "shots": [
+        {
+          "view": "wide",
+          "pixels": {
+            "hide": {
+              "pixels": 76926,
+              "luminance": 187.909,
+              "rgb": [
+                199,
+                186.68,
+                167.37
+              ]
+            },
+            "cloth": {
+              "pixels": 3600,
+              "luminance": 101.867,
+              "rgb": [
+                126.2,
+                98.77,
+                60.88
+              ]
+            },
+            "leather": {
+              "pixels": 956,
+              "luminance": 77.427,
+              "rgb": [
+                94.86,
+                75.5,
+                45.21
+              ]
+            }
+          },
+          "materials": [
+            {
+              "name": "camel1",
+              "color": [
+                1,
+                1,
+                1
+              ],
+              "roughness": 0.9577,
+              "metalness": 0,
+              "texture": true,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "",
+              "color": [
+                0.14413,
+                0.10702,
+                0.05781
+              ],
+              "roughness": null,
+              "metalness": null,
+              "texture": false,
+              "type": "MeshLambertMaterial"
+            }
+          ]
+        },
+        {
+          "view": "close",
+          "pixels": {
+            "hide": {
+              "pixels": 158087,
+              "luminance": 161.143,
+              "rgb": [
+                176.6,
+                159.24,
+                134.44
+              ]
+            },
+            "cloth": {
+              "pixels": 11976,
+              "luminance": 90.368,
+              "rgb": [
+                112.58,
+                87.5,
+                53.36
+              ]
+            },
+            "leather": {
+              "pixels": 1993,
+              "luminance": 59.271,
+              "rgb": [
+                76.1,
+                57.08,
+                31.4
+              ]
+            }
+          },
+          "materials": [
+            {
+              "name": "camel1",
+              "color": [
+                1,
+                1,
+                1
+              ],
+              "roughness": 0.9577,
+              "metalness": 0,
+              "texture": true,
+              "type": "MeshStandardMaterial"
+            },
+            {
+              "name": "",
+              "color": [
+                0.14413,
+                0.10702,
+                0.05781
+              ],
+              "roughness": null,
+              "metalness": null,
+              "texture": false,
+              "type": "MeshLambertMaterial"
+            }
+          ]
+        }
+      ],
+      "separation": [
+        {
+          "group": "hide",
+          "pixels": 235013,
+          "meanLuminance": 169.904
+        },
+        {
+          "group": "cloth",
+          "pixels": 15576,
+          "meanLuminance": 93.026
+        },
+        {
+          "group": "leather",
+          "pixels": 2949,
+          "meanLuminance": 65.157
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+[
+ {
+  "route": "hijrah",
+  "view": "desk",
+  "over": false,
+  "clippingLabels": 0,
+  "errors": 0
+ },
+ {
+  "route": "hijrah",
+  "view": "phone",
+  "over": false,
+  "clippingLabels": 0,
+  "errors": 0
+ },
+ {
+  "route": "hijrah",
+  "view": "urdu",
+  "over": false,
+  "clippingLabels": 0,
+  "errors": 0
+ },
+ {
+  "route": "masjid",
+  "view": "desk",
+  "over": false,
+  "clippingLabels": 0,
+  "errors": 0
+ },
+ {
+  "route": "masjid",
+  "view": "phone",
+  "over": false,
+  "clippingLabels": 0,
+  "errors": 0
+ },
+ {
+  "route": "masjid",
+  "view": "urdu",
+  "over": false,
+  "clippingLabels": 0,
+  "errors": 0
+ }
+]

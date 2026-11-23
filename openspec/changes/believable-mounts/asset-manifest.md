@@ -93,13 +93,31 @@ Before acceptance:
 - record three weakest issues, resolve or explicitly reject the delivery, then repeat the review;
 - obtain owner approval before changing a live field. No payment or commission is authorised by this document itself.
 
-## Required reference study — not yet complete
+## Required reference study — completed 20 Nov 2026
 
-Before rigging, the implementer/artist must submit six linked reference notes: **two living-anatomy/locomotion sources, two museum diorama or sculptural-display sources, one mounted-action film/VFX breakdown and one awarded real-time WebGL work**. Each note records observable principles, no copied mesh, texture, motion capture or plate. The following are leads, not a claim that six studies were completed:
+Six linked notes were checked directly in this environment. Each note records only observable principles; no reference geometry, texture, footage, motion capture or plate was copied, downloaded into the rig or used as an asset.
 
-- [Wētā FX — The Two Towers](https://www.wetafx.co.nz/films/filmography/the-lord-of-the-rings-the-two-towers): accessible official production overview; suitable only as a workflow lead unless a relevant mounted-action breakdown is documented. Its page does not itself prove horse-animation methods.
-- [Three.js r128 horse example](https://github.com/mrdoob/three.js/blob/r128/examples/webgl_morphtargets_horse.html): accessible technical demonstration of a looping morph horse; **not** an award-reference claim, anatomy endorsement or asset licence.
-- Library of Congress Muybridge collection, AMNH mammal dioramas, NHM diorama resources and Awwwards WebGL references were attempted but returned access/not-found errors in this environment. Exact sources and their review notes remain **unverified**. Do not substitute invented links or claim they were studied.
+### Living anatomy and locomotion (2)
+
+1. **[Horse gait](https://en.wikipedia.org/wiki/Horse_gait)** (accessed 2026-11-20). Observable principles: the walk is a four-beat sequence with alternating two- and three-foot support; a horse's head/neck nods to balance; the gallop's suspension separates the feet but the legs flex rather than stretch flat. **Use:** informed the authored cycle readability and the choice to key footfall/support explicitly. **Limit:** tertiary source, not a substitute for the downloaded clip's own movement.
+2. **[Dromedary](https://en.wikipedia.org/wiki/Dromedary)** (accessed 2026-11-20). Observable principles: one fat hump, long curved neck, narrow chest and flat leathery foot pads; the dromedary paces with the two legs on one side moving together. **Use:** checked species silhouette, pad contact and why camel phase timings must not be copied from the horse. **Limit:** tertiary source; no claim that the downloaded camel rig animates perfectly.
+
+### Museum diorama or sculptural display (2)
+
+3. **[Natural History Museum — Mammals Gallery](https://www.nhm.ac.uk/visit/galleries-and-museum-map/mammals.html)** (accessed 2026-11-20). Observable principles: displayed skeletons let a viewer compare horse and human scale and read weight-bearing limb structure; a coherent static mount is itself a legible anatomical argument. **Use:** informed the neutral-light 20 m comparison and avoiding toy-like joint breaks. **Limit:** display-page description, not a measured reference.
+4. **[Natural History Museum — Marengo: a warhorse's makeover](https://www.nhm.ac.uk/discover/marengo-makeover.html)** (accessed 2026-11-20). Observable principles: an unnatural sagging mount reads as a mule or a collapsed animal; a credible standing horse carries an upright head, a mobile leg arrangement and reduced front-leg overload. **Use:** directly informed the acceptance criterion that a stance must read as held weight, not a collapsed prop. **Limit:** conservation article about a skeleton, not a horse-motion reference.
+
+### Mounted-action film/VFX breakdown (1)
+
+5. **[VFX Voice — “Massive is on the gallop again”](https://vfxvoice.com/massive-is-on-the-gallop-again/)** (accessed 2026-11-20). Observable principles: a mounted agent combines horse and rider as one behavioural unit; roughly 180 captured actions are filtered for correct foot placement, momentum and turn amount; transitions connect canter, gallop, stop and rear instead of one loop pretending to be all motion. **Use:** informed the rider-as-single-contact-pose and the refusal to label one clip as the complete motion set. **Limit:** production interview; no footage, mocap or animation was copied, and its motion-capture budget is not available here.
+
+### Awarded real-time WebGL work (1)
+
+6. **[Awwwards — Bruno Simon Portfolio, Site of the Day 11 Nov 2019](https://www.awwwards.com/sites/bruno-simon-portfolio)** (accessed 2026-11-20; score 8.04/10, Three.js/WebGL). Observable principles: a small, coherent low-poly world with a consistent camera and immediate physical interaction reads as a place and a body rather than a technical demo; restrained materials keep the silhouette legible. **Use:** informed the low-poly language and the requirement that the contact direction already match the visual direction; **limit:** it is a car/character portfolio, not a horse or a photoreal claim, and no asset or code was copied.
+
+### Historical leads that remain unverified
+
+These were **not** counted among the six: the earlier [Wētā FX — The Two Towers](https://www.wetafx.co.nz/films/filmography/the-lord-of-the-rings-the-two-towers) overview page is accessible but documents Gollum/shot counts rather than a horse method; the [Three.js r128 morph-target horse](https://github.com/mrdoob/three.js/blob/r128/examples/webgl_morphtargets_horse.html) demonstrates an animation API but supplies no verified asset licence or anatomy acceptance. Earlier Library of Congress/Muybridge, AMNH mammal-diorama and Awwwards-access attempts that failed remain **unverified**, not silently counted. The current six links above all returned content in this pass.
 
 ---
 
@@ -195,3 +213,25 @@ Bones are `Bip01`-prefixed, so bone matching is prefix-agnostic.
 Horse asset hashes for completeness: `scene.gltf`
 `5be2338f89bac0fc29a3c234868a1165105274637cc40ac7830aaaaabc59d9c2`, `ltf.bin`
 `fb386f7e7a643efd504e3716168693c91eae0717d085efb3d46f73a9b6fb1910`.
+
+## Selected delivery and private runtime derivatives — 20 Nov 2026
+
+`node .taste-skill/pack-mount-assets.mjs` re-read the selected local glTF exports and packed their existing buffers/images into uncompressed GLB 2.0 containers. This is not a new download, optimisation, re-rig or re-export. A script assertion proves source/derivative vertex, triangle, primitive, mesh, node, joint, skin, material and texture inventories match. The complete machine-readable inventory is [asset-inventory.json](evidence/assets/asset-inventory.json); the derived files and copied notices remain private under `.taste-skill/assets/runtime/`.
+
+| Required field | Horse delivery | Dromedary delivery |
+|---|---|---|
+| author / title / source | `antemeossa`, **Low-Poly Horse**, [Sketchfab `d1ca14c1befe47c8a4686d2f64c82f45`](https://sketchfab.com/3d-models/low-poly-horse-d1ca14c1befe47c8a4686d2f64c82f45) | `planeta-elefante`, **Dromedary**, [Sketchfab `3e1ddd35d0f045ab84177f6f68678ef3`](https://sketchfab.com/3d-models/dromedary-3e1ddd35d0f045ab84177f6f68678ef3) |
+| selected source path and bytes/SHA-256 | `.taste-skill/assets/animated-horse/scene.gltf` — 367,740 B — `5be2338f89bac0fc29a3c234868a1165105274637cc40ac7830aaaaabc59d9c2`; `ltf.bin` — 680,180 B — `fb386f7e7a643efd504e3716168693c91eae0717d085efb3d46f73a9b6fb1910` | `.taste-skill/assets/dromedary/scene.gltf` — 310,154 B — `35ee71f0448d845e21ea714218480aeba1cfd42d17c566aa780b5b94e8d39b0e`; `scene.bin` — 428,652 B — `9346b4bbd53b39853db164c24e9f4bcd266e3989ac5749b4d4b48ca5ac12ab33`; `textures/camel1_baseColor.png` — 121,461 B — `1f3f99f514fe83bd27058cb77acb28c7b2738bfea7fd76d6630c615d6bb2ec55` |
+| acquisition price / original-work or third-party licence | **0 / owner-supplied, no purchase or commission.** Third-party, not falsely labelled project-original: publisher-declared and supplied-notice **CC BY 4.0**. Attribution: source, title and `antemeossa`. | **0 / owner-supplied, no purchase or commission.** Third-party **CC BY 4.0**. Attribution: source, title and `planeta-elefante`. |
+| web, derivative and standalone redistribution | CC BY 4.0 permits sharing/adaptation, including commercial use, with attribution and change indication; no NC or share-alike restriction. Source/derivative GLBs may therefore be considered for standalone web/repository distribution **only after validation and public-attribution integration**. Upstream authorship beyond the supplied publisher notice is not independently reconstructed. | Same CC BY 4.0 terms, attribution and remaining upstream-receipt limit. The coat image is included in the supplied asset under that notice; it is not represented as independently sourced project work. |
+| selected runtime derivative and bytes/SHA-256 | `.taste-skill/assets/runtime/horse.glb` — **884,424 B** — `bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473`; copied licence `horse-license.txt`, 684 B, `4420401fbec847b6accb1bb8f70e15f60bd88c483e5ffd45cbc7e95732a1c8d2` | `.taste-skill/assets/runtime/camel.glb` — **720,956 B** — `3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b`; copied licence `camel-license.txt`, 688 B, `3de244ec8a41e6f58884d2d1059318fa90dc2f9790bde9f93be2005ed7f52160` |
+| vertices / triangles | **7,828 vertex-accessor entries / 3,902 triangles**. These are evaluated primitive counts, not the catalogue's unique-position count. | **2,012 vertex-accessor entries / 3,354 triangles**. |
+| nodes / meshes / primitives / skins / joints | 87 nodes, 7 meshes, 7 triangle primitives, 1 skin, **66 joints** | 47 nodes, 1 mesh, 1 triangle primitive, 1 skin, **39 joints** |
+| materials | 6: `Horse_Skin`, `Black`, `Saddle`, `DarkLeather`, `Metal`, `Mask` | 1: `camel1` |
+| textures / images | **0 textures / 0 images** | **1 texture / 1 image**, `camel1_baseColor.png`, 512×512, embedded in the derivative GLB; no normal/roughness/metalness map |
+| clips (source and derivative, measured accessor bounds) | 8, each 1.033333 s: `Armature|ArmatureAction` idle (23 channels), `Armature|Run` gallop (47), `Armature|Run_Left` (45), `Armature|Run_Right` (45), `Armature|Run_To_Stop` halt (80), `Armature|Walk` (44), `Armature|Walk_Left` (46), `Armature|Walk_Right` (44). All are imported source clips. | 5: `Take 001` 2.000000 s idle (41 channels), `Take 001_1` 1.200000 s walk (68), `Take 001_2` 1.040000 s graze (76), `Take 001_3` 2.400000 s rest candidate (77; **rejected for packed rest**), `Take 001_4` 0.520000 s run (80). All are imported source clips. |
+| source attachment/contact node names | seat/pack fitting candidates `Spine.001_04`, `Spine.002_05`, `Spine.003_020`, `Spine.004_021`; bridle `Head_024`, `Neck_022`, `Neck.001_023`; contacts `Foot.B.L_010`, `Foot.B.R_019`, `Foot.F.L_032`, `Foot.F.R_037`. `HandPos_046` belongs to the rejected stretching source rein and is **not** an accepted rider-hand attachment. Runtime seat/hand/rein companion nodes are a separate implementation record, not claimed as source nodes. | pack fitting candidates `Bip01 Pelvis_04`, `Bip01 Spine_05`, `Bip01 Spine1_018`, `Bip01 Spine2_019`; bridle `Bip01 Head_027`, `Bip01 Neck_020`, `Bip01 Neck1_024`, `Bip01 Neck2_025`, `Bip01 Neck3_026`; rear contacts `Bip01 L Foot_09`, `Bip01 R Foot_015`; front contacts `Bip01 L Hand_00`, `Bip01 R Hand_032`. No rider exists in this source. |
+| no-human-face / prohibited-content record | [Executed source review](evidence/assets/no-face-review.md): no human mesh/texture or named identity; animal facial anatomy only | Same executed review covers the mesh and the complete coat image: no human face, rider or hidden painted person |
+
+The local procedural companion tack/cargo is original project work at zero price, separate from these imported licences. Its previously generated procedural anatomy module is not misreported as the selected imported delivery. Khronos validation is **not** asserted by this inventory; task 1.4 remains the gate for both each source export and each derived GLB.
+

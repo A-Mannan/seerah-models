@@ -1237,8 +1237,11 @@
     function horse(x, z, ry, dark, parent, opts) {
       opts = opts || {};
       var g = new THREE.Group();
-      var bm = new THREE.MeshLambertMaterial({ color: dark ? 0x2a241d : 0x5b4630 });
-      var darkM = new THREE.MeshLambertMaterial({ color: 0x201b15 });
+      var bm = new THREE.MeshLambertMaterial({ color: opts.coat !== undefined ? opts.coat : (dark ? 0x2a241d : 0x5b4630) });
+      var darkM = new THREE.MeshLambertMaterial({ color: opts.coatDark !== undefined ? opts.coatDark : 0x201b15 });
+      /* one leather for the whole tack when a scene asks for a tinted set */
+      var tackM = opts.tack !== undefined ? new THREE.MeshLambertMaterial({ color: opts.tack }) : null;
+      function tackMat(fallback) { return tackM || new THREE.MeshLambertMaterial({ color: fallback }); }
       var body = new THREE.Mesh(new THREE.SphereGeometry(0.8, 14, 10), bm);
       body.scale.set(1.3, 0.36, 0.32);
       body.position.y = 1.55; g.add(body);
@@ -1255,9 +1258,14 @@
       var muzzle = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.12, 0.15), bm);
       muzzle.position.set(1.68, 2.3, 0); muzzle.rotation.z = -0.5; g.add(muzzle);
       [-0.06, 0.06].forEach(function (zz) {
-        var ear = new THREE.Mesh(new THREE.ConeGeometry(0.028, 0.11, 4), bm);
-        ear.position.set(1.42, 2.55, zz); ear.rotation.z = -0.15; g.add(ear);
+        /* a mule carries longer ears than a horse and a tufted tail */
+        var ear = new THREE.Mesh(new THREE.ConeGeometry(opts.mule ? 0.05 : 0.028, opts.mule ? 0.24 : 0.11, 4), bm);
+        ear.position.set(1.42, opts.mule ? 2.62 : 2.55, zz); ear.rotation.z = -0.15; g.add(ear);
       });
+      if (opts.mule) {
+        var tuft = new THREE.Mesh(new THREE.SphereGeometry(0.09, 6, 5), darkM);
+        tuft.position.set(-1.16, 0.86, 0); g.add(tuft);
+      }
       var mane = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.7, 0.1), darkM);
       mane.position.set(1.1, 2.0, 0); mane.rotation.z = -0.62; g.add(mane);
       var tail = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.09, 0.85, 6), darkM);
@@ -1276,14 +1284,29 @@
         var hoof = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.075, 0.11, 6), darkM);
         hoof.position.set(sx, 0.055, sz); g.add(hoof);
       }
-      var blanket = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.05, 0.5), new THREE.MeshLambertMaterial({ color: dark ? 0x33291f : 0x8f6b40 }));
+      var blanket = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.05, 0.5), tackMat(dark ? 0x33291f : 0x8f6b40));
       blanket.position.set(-0.05, 1.83, 0); g.add(blanket);
-      var saddle = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.12, 0.38), new THREE.MeshLambertMaterial({ color: dark ? 0x2a2219 : 0x6b4a2c }));
+      var saddle = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.12, 0.38), tackMat(dark ? 0x2a2219 : 0x6b4a2c));
       saddle.position.set(-0.05, 1.92, 0); g.add(saddle);
-      var girth = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.55, 0.4), new THREE.MeshLambertMaterial({ color: 0x3a2c1e }));
+      var girth = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.55, 0.4), tackMat(0x3a2c1e));
       girth.position.set(0.2, 1.55, 0); g.add(girth);
-      var bridle = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.03, 0.03), new THREE.MeshLambertMaterial({ color: 0x3a2c1e }));
+      var bridle = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.03, 0.03), tackMat(0x3a2c1e));
       bridle.position.set(1.58, 2.36, 0); bridle.rotation.z = -0.5; g.add(bridle);
+      if (opts.rein) {
+        /* a held rein leaves the bit and hangs in a soft catenary to the ground,
+           pooling there. Never a straight rod laid on the sand. */
+        var curve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(1.60, 2.30, 0.06),
+          new THREE.Vector3(1.74, 1.62, 0.10),
+          new THREE.Vector3(1.82, 0.86, 0.12),
+          new THREE.Vector3(1.94, 0.24, 0.12),
+          new THREE.Vector3(2.10, 0.07, 0.10)
+        ]);
+        var rein = new THREE.Mesh(new THREE.TubeGeometry(curve, 14, 0.016, 4), tackMat(0x3a2c1e));
+        rein.castShadow = true; g.add(rein);
+        var loop = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.016, 4, 10), tackMat(0x3a2c1e));
+        loop.rotation.x = Math.PI / 2; loop.position.set(2.16, 0.05, 0.10); g.add(loop);
+      }
       if (dark) {
         var cap = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.38, 0.5), new THREE.MeshLambertMaterial({ color: 0x3a3126 }));
         cap.position.set(-0.1, 1.62, 0); g.add(cap);
@@ -2200,13 +2223,16 @@
           it.sy += (sy - it.sy) * 0.3;
         }
         sx = it.sx; sy = it.sy;
-        /* landmarks near the edge keep their label on screen */
+        /* landmarks near the edge keep their label on screen, but only while
+           their anchor is actually in view: a fort wholly off-frame must not
+           leave its name clamped to the gutter over bare sand */
+        var inX = v.x > -1.12 && v.x < 1.12;
         if (!isUnit) {
           var lw0 = it.lw;
           sx = Math.max(lw0 / 2 + 26, Math.min(w - lw0 / 2 - 26, sx));
         }
         /* far camera: unit labels fade out, landmarks stay */
-        var vis = v.z > -1 && v.z < 1 && sy > 56 && sy < h - 170;
+        var vis = v.z > -1 && v.z < 1 && sy > 56 && sy < h - 170 && (isUnit || inX);
         var dist = isUnit ? camera.position.distanceTo(base) : 0;
         var far = env.MOBILE ? 58 : 95, fade = env.MOBILE ? 40 : 62, span = env.MOBILE ? 18 : 33;
         if (isUnit && dist > far && !it.u.labelAlways) vis = false;
@@ -2319,6 +2345,268 @@
       }
       return p;
     }
+  };
+
+  /* ------------------------------ ground walking.
+     A viewer state, not a character: the visitor stands 1.62 m above the
+     represented ground and moves a 0.24 m footprint through the scene's
+     registered volumes. The phase director never writes the camera while
+     this is active; the runner calls update() and apply() instead. */
+  ENGINE.walk = function (ctx, cfg) {
+    cfg = cfg || {};
+    var T = THREE;
+    var eye = cfg.eye || 1.62;
+    var radius = cfg.radius || 0.24;
+    var walkSpeed = cfg.walkSpeed || 1.4;
+    var fastSpeed = cfg.fastSpeed || 2.2;
+    var canvas = ctx.canvas;
+    var ground = cfg.ground || function () { return 0; };
+    var vols = cfg.volumes || function () { return []; };
+    var yaw = 0, pitch = -0.04, pos = null, active = false;
+    var keys = {}, look = null, prev = new T.Vector3();
+    var pad = { x: 0, y: 0 }, padId = null;
+    var last = 0, steps = 0;
+    var scene = ctx.scene;
+    var solid = new Map();
+    var solidCache = {};
+    var CELL = 0.4;
+    var buildMs = 0;
+    var v = new T.Vector3(), a = new T.Vector3(), b = new T.Vector3(), c = new T.Vector3();
+
+    function cellKey(x, z) { return Math.floor(x / CELL) + ',' + Math.floor(z / CELL); }
+    function occupied(x, z) { return solid.has(cellKey(x, z)); }
+
+    /* A one-time coarse occupancy scan for walking. Only triangles crossing
+       body height become cells: roofs, floors and ground are ignored, walls,
+       trunks, tents and standing masses block. Huge terrain triangles are
+       skipped; the height function owns the ground. */
+    function buildColliders(lim) {
+      var started = performance.now();
+      var cacheKey = [lim.x0, lim.x1, lim.z0, lim.z1].map(function (n) { return Math.round(n / 4); }).join(':');
+      if (solidCache[cacheKey]) {
+        solid = solidCache[cacheKey];
+        buildMs = 0;
+        return solid.size;
+      }
+      solid = new Map();
+      if (!scene) return 0;
+      var minX = lim.x0, maxX = lim.x1, minZ = lim.z0, maxZ = lim.z1;
+      scene.updateMatrixWorld(true);
+      scene.traverse(function (o) {
+        if (!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh) return;
+        if (o.userData && (o.userData.dynamicRoot || o.userData.keep)) return;
+        if (!o.visible) return;
+        var g = o.geometry;
+        if (!g || !g.attributes || !g.attributes.position) return;
+        var pos = g.attributes.position, idx = g.index;
+        var count = idx ? idx.count : pos.count;
+        var tri = Math.ceil(count / 3);
+        if (tri > 400000) return;
+        for (var t = 0; t < tri; t++) {
+          var i0 = idx ? idx.getX(t * 3) : t * 3;
+          var i1 = idx ? idx.getX(t * 3 + 1) : t * 3 + 1;
+          var i2 = idx ? idx.getX(t * 3 + 2) : t * 3 + 2;
+          a.fromBufferAttribute(pos, i0).applyMatrix4(o.matrixWorld);
+          b.fromBufferAttribute(pos, i1).applyMatrix4(o.matrixWorld);
+          c.fromBufferAttribute(pos, i2).applyMatrix4(o.matrixWorld);
+          var ymin = Math.min(a.y, b.y, c.y), ymax = Math.max(a.y, b.y, c.y);
+          var cx = (a.x + b.x + c.x) / 3, cz = (a.z + b.z + c.z) / 3;
+          if (cx < minX - 2 || cx > maxX + 2 || cz < minZ - 2 || cz > maxZ + 2) continue;
+          var gy = ground(cx, cz);
+          if (ymax < gy + .22 || ymin > gy + 2.25) continue;
+          var x0 = Math.min(a.x, b.x, c.x), x1 = Math.max(a.x, b.x, c.x);
+          var z0 = Math.min(a.z, b.z, c.z), z1 = Math.max(a.z, b.z, c.z);
+          if (x1 - x0 > 8 || z1 - z0 > 8) continue;
+          var ix0 = Math.floor(x0 / CELL), ix1 = Math.floor(x1 / CELL);
+          var iz0 = Math.floor(z0 / CELL), iz1 = Math.floor(z1 / CELL);
+          if ((ix1 - ix0 + 1) * (iz1 - iz0 + 1) > 400) continue;
+          for (var ix = ix0; ix <= ix1; ix++) for (var iz = iz0; iz <= iz1; iz++) {
+            solid.set(ix + ',' + iz, 1);
+          }
+        }
+      });
+      buildMs = +(performance.now() - started).toFixed(1);
+      solidCache[cacheKey] = solid;
+      return solid.size;
+    }
+    function freeSpot(x, z, lim) {
+      if (!occupied(x, z)) return { x:x, z:z };
+      for (var r = 1; r <= 24; r++) {
+        for (var k = 0; k < r * 8; k++) {
+          var an = k / (r * 8) * Math.PI * 2;
+          var px = x + Math.cos(an) * r * CELL, pz = z + Math.sin(an) * r * CELL;
+          if (px < lim.x0 || px > lim.x1 || pz < lim.z0 || pz > lim.z1) continue;
+          if (!occupied(px, pz)) return { x:px, z:pz };
+        }
+      }
+      return { x:x, z:z };
+    }
+
+    function spawnPoint() {
+      var s = cfg.spawn ? cfg.spawn() : null;
+      if (!s) s = { x: 0, z: 0 };
+      return new T.Vector3(s.x, ground(s.x, s.z) + eye, s.z);
+    }
+    function expanded(b, m) {
+      return { x0:b.x0 - m, x1:b.x1 + m, z0:b.z0 - m, z1:b.z1 + m,
+        y0:b.y0 === undefined ? -1e9 : b.y0, y1:b.y1 === undefined ? 1e9 : b.y1 };
+    }
+    /* push the footprint out, then stop the swept segment at the wall it would
+       have crossed: an eye-height walker cannot tunnel through a thin wall */
+    function collide(a, b) {
+      var list = vols() || [];
+      var p = b.clone();
+      /* the local occupancy scan: try the full move, then each axis alone, so
+         a wall stops the walker instead of dragging him through it */
+      if (occupied(p.x, p.z)) {
+        if (!occupied(p.x, a.z)) p.z = a.z;
+        else if (!occupied(a.x, p.z)) p.x = a.x;
+        else { p.x = a.x; p.z = a.z; }
+      }
+      var moved = false;
+      for (var pass = 0; pass < 3; pass++) {
+        moved = false;
+        for (var i = 0; i < list.length; i++) {
+          var box = expanded(list[i], radius);
+          var y0 = box.y0, y1 = box.y1;
+          if (p.y < y0 || p.y > y1) continue;
+          if (ENGINE.built.pushOut(p, box, 0)) { moved = true; continue; }
+          var t = ENGINE.built.hit(a, p, box);
+          if (t !== null && t > 0.0001) {
+            var dx = p.x - a.x, dz = p.z - a.z;
+            var len = Math.sqrt(dx * dx + dz * dz);
+            var back = Math.max(0.02, t - (len > 0.001 ? Math.min(0.5, radius / len) : 0));
+            p.set(a.x + dx * back, p.y, a.z + dz * back);
+            moved = true;
+          }
+        }
+        if (!moved) break;
+      }
+      return p;
+    }
+    function bounds() {
+      var b = cfg.bounds ? cfg.bounds() : null;
+      return b || { x0:-80, x1:80, z0:-80, z1:80 };
+    }
+    function apply(camera) {
+      if (!active || !pos) return;
+      var cp = Math.cos(pitch), sp = Math.sin(pitch);
+      camera.position.copy(pos);
+      camera.lookAt(new T.Vector3(
+        pos.x + Math.sin(yaw) * cp,
+        pos.y + sp,
+        pos.z + Math.cos(yaw) * cp
+      ));
+    }
+    function step(dt) {
+      if (!active) return;
+      var f = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0);
+      var r = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0);
+      /* touch pad: x strafes, -y walks forward */
+      f += -pad.y; r += pad.x;
+      var mag = Math.hypot(f, r);
+      if (mag > 1) { f /= mag; r /= mag; }
+      if (f || r) {
+        var speed = keys.ShiftLeft || keys.ShiftRight ? fastSpeed : walkSpeed;
+        var sy = Math.sin(yaw), cy = Math.cos(yaw);
+        var dx = (sy * f + cy * r) * speed * dt;
+        var dz = (cy * f - sy * r) * speed * dt;
+        var next = new T.Vector3(prev.x + dx, prev.y, prev.z + dz);
+        var lim = bounds();
+        next.x = Math.max(lim.x0, Math.min(lim.x1, next.x));
+        next.z = Math.max(lim.z0, Math.min(lim.z1, next.z));
+        next.y = ground(next.x, next.z) + eye;
+        next = collide(prev, next);
+        next.y = ground(next.x, next.z) + eye;
+        pos.copy(next);
+        prev.copy(next);
+        steps++;
+      }
+      last = dt;
+    }
+    function key(e, down) {
+      if (!active) return false;
+      var stop = ['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight','Space','Escape'];
+      if (stop.indexOf(e.code) < 0) return false;
+      if (e.code === 'Escape') {
+        if (down) api.exit();
+        return true;
+      }
+      /* the walker owns movement and space; the shell must not toggle play */
+      if (e.code === 'Space') return true;
+      keys[e.code] = down;
+      return true;
+    }
+    function bind() {
+      if (!canvas) return;
+      canvas.addEventListener('pointerdown', function (e) {
+        if (!active || e.target !== canvas) return;
+        look = { id:e.pointerId, x:e.clientX, y:e.clientY, yaw:yaw, pitch:pitch };
+        try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+        e.preventDefault();
+      }, true);
+      canvas.addEventListener('pointermove', function (e) {
+        if (!active || !look || e.pointerId !== look.id) return;
+        yaw = look.yaw - (e.clientX - look.x) * 0.0032;
+        pitch = Math.max(-1.18, Math.min(1.05, look.pitch - (e.clientY - look.y) * 0.0026));
+        e.preventDefault();
+      }, true);
+      ['pointerup','pointercancel'].forEach(function (n) {
+        canvas.addEventListener(n, function (e) {
+          if (look && e.pointerId === look.id) look = null;
+        }, true);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (key(e, true)) { e.preventDefault(); e.stopImmediatePropagation(); }
+      }, true);
+      document.addEventListener('keyup', function (e) {
+        if (key(e, false)) { e.preventDefault(); e.stopImmediatePropagation(); }
+      }, true);
+    }
+    bind();
+
+    var api = {
+      isActive: function () { return active; },
+      prepare: function (lim) { return { cells:buildColliders(lim || bounds()), ms:buildMs }; },
+      enter: function (opts) {
+        opts = opts || {};
+        var lim = bounds();
+        buildColliders(lim);
+        pos = spawnPoint();
+        var free = freeSpot(pos.x, pos.z, lim);
+        pos.x = free.x; pos.z = free.z;
+        pos.y = ground(pos.x, pos.z) + eye;
+        prev.copy(pos);
+        yaw = opts.yaw === undefined ? 0 : opts.yaw;
+        pitch = -.04;
+        keys = {}; pad.x = pad.y = 0; look = null; steps = 0;
+        active = true;
+        ENGINE._walking = true;
+        return { p: pos.toArray(), ground: +(pos.y - eye).toFixed(3) };
+      },
+      exit: function () {
+        if (!active) return false;
+        active = false;
+        ENGINE._walking = false;
+        keys = {}; look = null; pad.x = pad.y = 0;
+        if (cfg.exit) cfg.exit();
+        return true;
+      },
+      update: function (dt) {
+        /* cap the step so a resumed tab cannot cross the whole field at once */
+        step(Math.min(0.05, Math.max(0, dt || 0)));
+      },
+      apply: apply,
+      setPad: function (x, y) { pad.x = Math.max(-1, Math.min(1, x)); pad.y = Math.max(-1, Math.min(1, y)); },
+      look: function (dy, dp) { yaw -= dy; pitch = Math.max(-1.18, Math.min(1.05, pitch - dp)); },
+      info: function () {
+        return { active:active, p:pos ? pos.toArray().map(function (n) { return +n.toFixed(3); }) : null,
+          ground:pos ? +(ground(pos.x, pos.z)).toFixed(3) : null, clearance:pos ? +(pos.y - ground(pos.x, pos.z)).toFixed(3) : null,
+          yaw:+yaw.toFixed(4), pitch:+pitch.toFixed(4), steps:steps, radius:radius, eye:eye,
+          bounds:bounds(), collisions:(vols() || []).length, cells:solid.size, buildMs:buildMs };
+      }
+    };
+    return api;
   };
 
   /* shadow coverage from a declared structure extent, with its own far plane.
@@ -2604,6 +2892,7 @@
       return hit;
     }
     canvas.addEventListener('pointerdown', function (e) {
+      if (ENGINE._walking) return;
       pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
       if (Object.keys(pointers).length === 2) {
         /* second finger: switch to pinch mode, freeze orbit drag */
@@ -2629,6 +2918,7 @@
       canvas.setPointerCapture(e.pointerId);
     });
     canvas.addEventListener('pointermove', function (e) {
+      if (ENGINE._walking) return;
       if (pointers[e.pointerId] !== undefined) pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
       if (Object.keys(pointers).length >= 2) {
         var d = pinchDist();
@@ -2702,6 +2992,7 @@
     /* zoom toward the point under the cursor; pivot follows when you zoom deep */
     var pendingFocus = null;
     canvas.addEventListener('wheel', function (e) {
+      if (ENGINE._walking) return;
       e.preventDefault();
       takeCamera();
       var dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 100 : 1);
@@ -2802,6 +3093,7 @@
       orbit: orbit,
       curCam: curCam,
       camSm: camSm,
+      keepOut: function () { return KEEPOUT; },
       camInfo: function () {
         return { fov: camera.fov, aspect: +camera.aspect.toFixed(3), p: camera.position.toArray().map(function (n) { return +n.toFixed(1); }), l: curCam.l.toArray().map(function (n) { return +n.toFixed(1); }), mode: camState.mode, tgt: orbit.target.toArray().map(function (n) { return +n.toFixed(1); }), r: +orbit.r.toFixed(1), az: +orbit.az.toFixed(2), pol: +orbit.pol.toFixed(2), goal: shotGoal ? shotGoal.p.map(function (n) { return +n.toFixed(1); }) : null, playing: clock.playing, limits: LIMITS };
       },
@@ -2888,6 +3180,7 @@
     var tickCb = null;
     var placedRects = [];
     var curPhaseIdx = 0, curPhaseT = 0;
+    var walker = null;
     var shadowDirty = true;
 
     function apply(frac) {
@@ -2945,9 +3238,14 @@
       lastRaf = now;
       if (!idleCap) director.perfTick(now, renderer);
       if (clock.playing) advance(dt);
-      /* paused: turntable drift happens inside the orbit step */
-      if (!clock.playing) director.autoOrbit();
-      director.orbitStep(dt, clock.playing);
+      if (walker && walker.isActive()) {
+        walker.update(dt);
+        walker.apply(camera);
+      } else {
+        /* paused: turntable drift happens inside the orbit step */
+        if (!clock.playing) director.autoOrbit();
+        director.orbitStep(dt, clock.playing);
+      }
       placeLabels();
       extras(now);
       /* shadows are lit by a fixed sun: while paused they only need one pass
@@ -3056,6 +3354,21 @@
       scene: scene,
       benchMass: o.crowdEnv ? function (n) { return ENGINE.crowd.bench(o.crowdEnv(), n); } : function () { return 0; },
       isExplore: function () { return director.isExplore(); },
+      /* an opt-in ground viewer: created by the shell, owned by the runner */
+      createWalk: function (opts) {
+        if (walker) return walker;
+        var cfg = Object.assign({}, opts || {});
+        cfg.ground = function (x, z) { return ctx.heightAt ? ctx.heightAt(x, z) : 0; };
+        cfg.volumes = function () { return director.keepOut() || []; };
+        cfg.exit = function () {
+          director.setMode('phase');
+          director.applyCamera(curPhaseIdx, curPhaseT, true);
+          if (opts && opts.onExit) opts.onExit();
+        };
+        walker = ENGINE.walk(ctx, cfg);
+        return walker;
+      },
+      walk: function () { return walker; },
       setCam: function (p, l) {
         director.setPresetRaw({ p: p, l: l });
         director.applyCamera(curPhaseIdx, curPhaseT, true);

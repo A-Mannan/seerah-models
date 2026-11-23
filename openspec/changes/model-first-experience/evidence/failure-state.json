@@ -1,0 +1,14 @@
+{
+  "generatedFor": "baseline failure state",
+  "blocked": "*js/hijrah.js*",
+  "state": {
+    "banner": {
+      "hidden": false,
+      "display": "block",
+      "text": "the model did not finish loading · نمونہ لوڈ نہیں ہو سکا"
+    },
+    "battle": false,
+    "canvas": true
+  },
+  "consoleErrors": []
+}

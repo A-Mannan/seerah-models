@@ -74,4 +74,6 @@ The v4–v25 iteration screenshots are development history, not the current mode
 
 This candidate is simpler than the rejected moving garments, but the 2026-11-20 adversarial self-review **rejects the complete walking figure as visually finished**: the static cloth still intersects the advancing trouser geometry. The revised turban and mailed head are retained only as improved private candidates. Sleeve transitions, the blank faceted head/neck and the armoured torso remain visibly authored low-poly studies. See [self-review](self-review.md), including the rejected short-stride/front-ease alternatives and measured penetration envelope. There is no universal historical uniform claim, perfect all-angle cloth guarantee or readiness for public adoption.
 
+On 2026-11-20 the owner reviewed the head and **accepted the wound turban as it stands**. Turban and crown geometry are therefore closed: later attempts to re-dress that head were reverted unmerged. The mailed helmet has not had an equivalent verdict, and the walking-figure rejection above stands independently of the turban.
+
 Visual tasks 2.4, 3.4 and 4.4 remain open. Tasks 5.1/5.2 close only the shared implementation and measured-cost gates. Public-field integration remains blocked on explicit acceptance and field-specific evidence.

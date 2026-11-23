@@ -1,0 +1,373 @@
+{
+  "method": "Dependency-free local GLB packaging; no optimisation, re-export or external service.",
+  "assets": [
+    {
+      "id": "horse",
+      "source": {
+        "vertices": 7828,
+        "triangles": 3902,
+        "primitives": 7,
+        "meshes": 7,
+        "nodes": 87,
+        "joints": 66,
+        "skins": 1,
+        "materials": [
+          "Horse_Skin",
+          "Black",
+          "Saddle",
+          "DarkLeather",
+          "Metal",
+          "Mask"
+        ],
+        "textures": 0,
+        "images": [],
+        "primitiveModes": [
+          4
+        ],
+        "clips": [
+          {
+            "name": "Armature|ArmatureAction",
+            "channels": 23,
+            "start": 0,
+            "duration": 1.0333333015441895
+          },
+          {
+            "name": "Armature|Run",
+            "channels": 47,
+            "start": 0,
+            "duration": 1.0333333015441895
+          },
+          {
+            "name": "Armature|Run_Left",
+            "channels": 45,
+            "start": 0,
+            "duration": 1.0333333015441895
+          },
+          {
+            "name": "Armature|Run_Right",
+            "channels": 45,
+            "start": 0,
+            "duration": 1.0333333015441895
+          },
+          {
+            "name": "Armature|Run_To_Stop",
+            "channels": 80,
+            "start": 0,
+            "duration": 1.0333333015441895
+          },
+          {
+            "name": "Armature|Walk",
+            "channels": 44,
+            "start": 0,
+            "duration": 1.0333333015441895
+          },
+          {
+            "name": "Armature|Walk_Left",
+            "channels": 46,
+            "start": 0,
+            "duration": 1.0333333015441895
+          },
+          {
+            "name": "Armature|Walk_Right",
+            "channels": 44,
+            "start": 0,
+            "duration": 1.0333333015441895
+          }
+        ],
+        "extensionsUsed": [],
+        "extensionsRequired": [],
+        "files": [
+          {
+            "path": ".taste-skill/assets/animated-horse/scene.gltf",
+            "bytes": 367740,
+            "sha256": "5be2338f89bac0fc29a3c234868a1165105274637cc40ac7830aaaaabc59d9c2"
+          },
+          {
+            "path": ".taste-skill/assets/animated-horse/license.txt",
+            "bytes": 684,
+            "sha256": "4420401fbec847b6accb1bb8f70e15f60bd88c483e5ffd45cbc7e95732a1c8d2"
+          },
+          {
+            "path": ".taste-skill/assets/animated-horse/ltf.bin",
+            "bytes": 680180,
+            "sha256": "fb386f7e7a643efd504e3716168693c91eae0717d085efb3d46f73a9b6fb1910"
+          }
+        ]
+      },
+      "derivative": {
+        "vertices": 7828,
+        "triangles": 3902,
+        "primitives": 7,
+        "meshes": 7,
+        "nodes": 87,
+        "joints": 66,
+        "skins": 1,
+        "materials": [
+          "Horse_Skin",
+          "Black",
+          "Saddle",
+          "DarkLeather",
+          "Metal",
+          "Mask"
+        ],
+        "textures": 0,
+        "images": [],
+        "primitiveModes": [
+          4
+        ],
+        "clips": [
+          {
+            "name": "Armature|ArmatureAction",
+            "channels": 23,
+            "start": 0,
+            "duration": 1.0333333015441895
+          },
+          {
+            "name": "Armature|Run",
+            "channels": 47,
+            "start": 0,
+            "duration": 1.0333333015441895
+          },
+          {
+            "name": "Armature|Run_Left",
+            "channels": 45,
+            "start": 0,
+            "duration": 1.0333333015441895
+          },
+          {
+            "name": "Armature|Run_Right",
+            "channels": 45,
+            "start": 0,
+            "duration": 1.0333333015441895
+          },
+          {
+            "name": "Armature|Run_To_Stop",
+            "channels": 80,
+            "start": 0,
+            "duration": 1.0333333015441895
+          },
+          {
+            "name": "Armature|Walk",
+            "channels": 44,
+            "start": 0,
+            "duration": 1.0333333015441895
+          },
+          {
+            "name": "Armature|Walk_Left",
+            "channels": 46,
+            "start": 0,
+            "duration": 1.0333333015441895
+          },
+          {
+            "name": "Armature|Walk_Right",
+            "channels": 44,
+            "start": 0,
+            "duration": 1.0333333015441895
+          }
+        ],
+        "extensionsUsed": [],
+        "extensionsRequired": [],
+        "files": [
+          {
+            "path": ".taste-skill/assets/runtime/horse.glb",
+            "bytes": 884424,
+            "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473"
+          },
+          {
+            "path": ".taste-skill/assets/runtime/horse-license.txt",
+            "bytes": 684,
+            "sha256": "4420401fbec847b6accb1bb8f70e15f60bd88c483e5ffd45cbc7e95732a1c8d2"
+          }
+        ]
+      },
+      "contactNodeCandidates": [
+        "Spine.001_04",
+        "Spine.002_05",
+        "Spine.002_end_048",
+        "Foot.B.L_010",
+        "Foot.B.L_end_049",
+        "Foot.B.R_019",
+        "Foot.B.R_end_051",
+        "Spine.003_020",
+        "Spine.004_021",
+        "Neck_022",
+        "Neck.001_023",
+        "Head_024",
+        "Foot.F.L_032",
+        "Foot.F.L_end_054",
+        "Foot.F.R_037",
+        "Foot.F.R_end_055",
+        "HandPos_046",
+        "HandPos_end_064"
+      ]
+    },
+    {
+      "id": "camel",
+      "source": {
+        "vertices": 2012,
+        "triangles": 3354,
+        "primitives": 1,
+        "meshes": 1,
+        "nodes": 47,
+        "joints": 39,
+        "skins": 1,
+        "materials": [
+          "camel1"
+        ],
+        "textures": 1,
+        "images": [
+          {
+            "uri": "textures/camel1_baseColor.png",
+            "mimeType": null,
+            "bufferView": null
+          }
+        ],
+        "primitiveModes": [
+          4
+        ],
+        "clips": [
+          {
+            "name": "Take 001",
+            "channels": 41,
+            "start": 0,
+            "duration": 2
+          },
+          {
+            "name": "Take 001_1",
+            "channels": 68,
+            "start": 0,
+            "duration": 1.2000000476837158
+          },
+          {
+            "name": "Take 001_2",
+            "channels": 76,
+            "start": 0,
+            "duration": 1.040000081062317
+          },
+          {
+            "name": "Take 001_3",
+            "channels": 77,
+            "start": 0,
+            "duration": 2.4000000953674316
+          },
+          {
+            "name": "Take 001_4",
+            "channels": 80,
+            "start": 0,
+            "duration": 0.5199999809265137
+          }
+        ],
+        "extensionsUsed": [],
+        "extensionsRequired": [],
+        "files": [
+          {
+            "path": ".taste-skill/assets/dromedary/scene.gltf",
+            "bytes": 310154,
+            "sha256": "35ee71f0448d845e21ea714218480aeba1cfd42d17c566aa780b5b94e8d39b0e"
+          },
+          {
+            "path": ".taste-skill/assets/dromedary/license.txt",
+            "bytes": 688,
+            "sha256": "3de244ec8a41e6f58884d2d1059318fa90dc2f9790bde9f93be2005ed7f52160"
+          },
+          {
+            "path": ".taste-skill/assets/dromedary/scene.bin",
+            "bytes": 428652,
+            "sha256": "9346b4bbd53b39853db164c24e9f4bcd266e3989ac5749b4d4b48ca5ac12ab33"
+          },
+          {
+            "path": ".taste-skill/assets/dromedary/textures/camel1_baseColor.png",
+            "bytes": 121461,
+            "sha256": "1f3f99f514fe83bd27058cb77acb28c7b2738bfea7fd76d6630c615d6bb2ec55"
+          }
+        ]
+      },
+      "derivative": {
+        "vertices": 2012,
+        "triangles": 3354,
+        "primitives": 1,
+        "meshes": 1,
+        "nodes": 47,
+        "joints": 39,
+        "skins": 1,
+        "materials": [
+          "camel1"
+        ],
+        "textures": 1,
+        "images": [
+          {
+            "uri": null,
+            "mimeType": "image/png",
+            "bufferView": 9
+          }
+        ],
+        "primitiveModes": [
+          4
+        ],
+        "clips": [
+          {
+            "name": "Take 001",
+            "channels": 41,
+            "start": 0,
+            "duration": 2
+          },
+          {
+            "name": "Take 001_1",
+            "channels": 68,
+            "start": 0,
+            "duration": 1.2000000476837158
+          },
+          {
+            "name": "Take 001_2",
+            "channels": 76,
+            "start": 0,
+            "duration": 1.040000081062317
+          },
+          {
+            "name": "Take 001_3",
+            "channels": 77,
+            "start": 0,
+            "duration": 2.4000000953674316
+          },
+          {
+            "name": "Take 001_4",
+            "channels": 80,
+            "start": 0,
+            "duration": 0.5199999809265137
+          }
+        ],
+        "extensionsUsed": [],
+        "extensionsRequired": [],
+        "files": [
+          {
+            "path": ".taste-skill/assets/runtime/camel.glb",
+            "bytes": 720956,
+            "sha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b"
+          },
+          {
+            "path": ".taste-skill/assets/runtime/camel-license.txt",
+            "bytes": 688,
+            "sha256": "3de244ec8a41e6f58884d2d1059318fa90dc2f9790bde9f93be2005ed7f52160"
+          }
+        ]
+      },
+      "contactNodeCandidates": [
+        "Bip01 Footsteps_03",
+        "Bip01 Pelvis_04",
+        "Bip01 Spine_05",
+        "Bip01 L Foot_09",
+        "Bip01 R Foot_015",
+        "Bip01 Spine1_018",
+        "Bip01 Spine2_019",
+        "Bip01 Neck_020",
+        "Bip01 L Hand_00",
+        "Bip01 Neck1_024",
+        "Bip01 Neck2_025",
+        "Bip01 Neck3_026",
+        "Bip01 Head_027",
+        "Bip01 HeadNub_028",
+        "Bip01 R Hand_032"
+      ]
+    }
+  ]
+}

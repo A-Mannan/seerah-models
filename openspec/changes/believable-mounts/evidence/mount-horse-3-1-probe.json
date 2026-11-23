@@ -1,0 +1,1000 @@
+{
+  "generatedFor": "task 3.1",
+  "cases": [
+    {
+      "viewport": "desktop",
+      "ready": true,
+      "mode": "loaded",
+      "info": {
+        "source": "imported",
+        "version": "original-mount-v2",
+        "kind": "horse",
+        "mesh": "Object_13",
+        "vertices": 7828,
+        "triangles": 3902,
+        "bones": 66,
+        "materials": 6,
+        "asset": {
+          "url": "../.taste-skill/assets/runtime/horse.glb",
+          "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+          "bytes": 884424,
+          "sourceLength": 2.60091,
+          "normaliseScale": 0.94198,
+          "targetLength": 2.45
+        },
+        "bounds": {
+          "min": [
+            -0.421,
+            -0.01652,
+            -1.27967
+          ],
+          "max": [
+            0.421,
+            2.16235,
+            1.1341
+          ],
+          "size": [
+            0.84199,
+            2.17887,
+            2.41377
+          ]
+        },
+        "orientation": {
+          "localForward": "+Z",
+          "heading": 0,
+          "accepted": true
+        },
+        "skeleton": {
+          "root": "_rootJoint",
+          "count": 66,
+          "names": [
+            "_rootJoint",
+            "Root_01",
+            "TailIK_02",
+            "TailIK_end_047",
+            "Body_03",
+            "Spine001_04",
+            "Spine002_05",
+            "Spine002_end_048",
+            "ThighBL_06",
+            "ThighBL001_07",
+            "ShinBL_08",
+            "AnkleBL_09",
+            "FootBL_010",
+            "FootBL_end_049",
+            "Tail001_011",
+            "Tail004_012",
+            "Tail002_013",
+            "Tail003_014",
+            "Tail003_end_050",
+            "ThighBR_015",
+            "ThighBR001_016",
+            "ShinBR_017",
+            "AnkleBR_018",
+            "FootBR_019",
+            "FootBR_end_051",
+            "Spine003_020",
+            "Spine004_021",
+            "Neck_022",
+            "Neck001_023",
+            "Head_024",
+            "EarL_025",
+            "EarL_end_052",
+            "EarR_026",
+            "EarR_end_00",
+            "Chest_027",
+            "Chest_end_053",
+            "ShoulderL_028",
+            "ThighFL_029",
+            "ShinFL_030",
+            "AnkleFL_031",
+            "FootFL_032",
+            "FootFL_end_054",
+            "ShoulderR_033",
+            "ThighFR_034",
+            "ShinFR_035",
+            "AnkleFR_036",
+            "FootFR_037",
+            "FootFR_end_055",
+            "FrontPoleL_038",
+            "FrontPoleL_end_056",
+            "FrontPoleR_039",
+            "FrontPoleR_end_057",
+            "BackIKL_040",
+            "BackIKL_end_058",
+            "BackIKR_041",
+            "BackIKR_end_059",
+            "FrontIKR_042",
+            "FrontIKR_end_060",
+            "FrontIKL_043",
+            "FrontIKL_end_061",
+            "BackPoleL_044",
+            "BackPoleL_end_062",
+            "BackPoleR_045",
+            "BackPoleR_end_063",
+            "HandPos_046",
+            "HandPos_end_064"
+          ]
+        },
+        "materialSlots": [
+          {
+            "name": "Horse_Skin",
+            "type": "MeshStandardMaterial",
+            "color": "#210a03",
+            "map": false,
+            "transparent": false,
+            "opacity": 1,
+            "flatShading": true
+          },
+          {
+            "name": "Black",
+            "type": "MeshStandardMaterial",
+            "color": "#000000",
+            "map": false,
+            "transparent": false,
+            "opacity": 1,
+            "flatShading": true
+          },
+          {
+            "name": "Saddle",
+            "type": "MeshStandardMaterial",
+            "color": "#080605",
+            "map": false,
+            "transparent": false,
+            "opacity": 1,
+            "flatShading": true
+          },
+          {
+            "name": "DarkLeather",
+            "type": "MeshStandardMaterial",
+            "color": "#0e0501",
+            "map": false,
+            "transparent": false,
+            "opacity": 1,
+            "flatShading": true
+          },
+          {
+            "name": "Metal",
+            "type": "MeshStandardMaterial",
+            "color": "#5b5b5b",
+            "map": false,
+            "transparent": false,
+            "opacity": 1,
+            "flatShading": true
+          },
+          {
+            "name": "Mask",
+            "type": "MeshStandardMaterial",
+            "color": "#470306",
+            "map": false,
+            "transparent": false,
+            "opacity": 1,
+            "flatShading": true
+          }
+        ],
+        "clips": [
+          "Armature|ArmatureAction",
+          "Armature|Run",
+          "Armature|Run_Left",
+          "Armature|Run_Right",
+          "Armature|Run_To_Stop",
+          "Armature|Walk",
+          "Armature|Walk_Left",
+          "Armature|Walk_Right"
+        ],
+        "active": "Armature|ArmatureAction",
+        "clipTime": 0.0589,
+        "duration": 1.033333,
+        "distanceKeyed": false,
+        "cycleDistance": null,
+        "time": 0.31,
+        "distance": 0,
+        "speed": 0,
+        "boneContacts": [
+          {
+            "leg": "FL",
+            "bone": "FootFL_032",
+            "x": 0.2238,
+            "y": 0.1174,
+            "z": 0.4597,
+            "ground": 0.0481,
+            "clearance": 0.0693,
+            "correction": null
+          },
+          {
+            "leg": "FR",
+            "bone": "FootFR_037",
+            "x": -0.1362,
+            "y": 0.0666,
+            "z": 0.1811,
+            "ground": 0.0227,
+            "clearance": 0.0439,
+            "correction": null
+          },
+          {
+            "leg": "BL",
+            "bone": "FootBL_010",
+            "x": 0.2175,
+            "y": 0.0297,
+            "z": -0.7161,
+            "ground": -0.0067,
+            "clearance": 0.0364,
+            "correction": null
+          },
+          {
+            "leg": "BR",
+            "bone": "FootBR_019",
+            "x": -0.1975,
+            "y": -0.0165,
+            "z": -0.7843,
+            "ground": -0.0165,
+            "clearance": 0,
+            "correction": null
+          }
+        ],
+        "contactCorrection": null,
+        "groundLift": 0.01257,
+        "contactSamples": [
+          {
+            "leg": "FL",
+            "bone": "FootFL_032",
+            "samples": 494,
+            "world": [
+              0.16154,
+              0.11575,
+              0.41446
+            ],
+            "ground": 0.04358,
+            "clearance": 0.07217
+          },
+          {
+            "leg": "FR",
+            "bone": "FootFR_037",
+            "samples": 476,
+            "world": [
+              -0.13617,
+              0.06659,
+              0.18113
+            ],
+            "ground": 0.02271,
+            "clearance": 0.04388
+          },
+          {
+            "leg": "BL",
+            "bone": "FootBL_010",
+            "samples": 367,
+            "world": [
+              0.11266,
+              0.0449,
+              -0.79268
+            ],
+            "ground": -0.01078,
+            "clearance": 0.05568
+          },
+          {
+            "leg": "BR",
+            "bone": "FootBR_019",
+            "samples": 420,
+            "world": [
+              -0.19747,
+              -0.01652,
+              -0.78432
+            ],
+            "ground": -0.01652,
+            "clearance": 0
+          }
+        ],
+        "reachedAll": false,
+        "maxContactErr": null,
+        "rider": null,
+        "riderOffset": null,
+        "tack": true,
+        "reins": 0,
+        "attachments": {
+          "seat": {
+            "name": "Mount.Seat",
+            "local": [
+              -0.01331,
+              1.39995,
+              -0.3177
+            ],
+            "world": [
+              -0.01331,
+              1.40779,
+              -0.39684
+            ]
+          },
+          "pack": {
+            "name": "Mount.Pack",
+            "local": [
+              -0.01331,
+              1.39995,
+              -0.3177
+            ],
+            "world": [
+              -0.01331,
+              1.40779,
+              -0.39684
+            ]
+          },
+          "head": {
+            "name": "Mount.Bridle",
+            "local": [
+              -0.00065,
+              1.84529,
+              0.85689
+            ],
+            "world": [
+              -0.00065,
+              1.91924,
+              0.7505
+            ]
+          },
+          "neck": {
+            "name": "Mount.Neck",
+            "local": [
+              -0.00065,
+              1.75602,
+              0.69147
+            ],
+            "world": [
+              -0.00065,
+              1.82071,
+              0.59043
+            ]
+          }
+        },
+        "staticMergeSafe": true,
+        "rejectedForPackedRest": null
+      },
+      "attachmentNodes": {
+        "seat": {
+          "name": "Mount.Seat",
+          "type": "Object3D",
+          "isBone": false,
+          "hasParent": true
+        },
+        "pack": {
+          "name": "Mount.Pack",
+          "type": "Object3D",
+          "isBone": false,
+          "hasParent": true
+        },
+        "head": {
+          "name": "Mount.Bridle",
+          "type": "Object3D",
+          "isBone": false,
+          "hasParent": true
+        },
+        "neck": {
+          "name": "Mount.Neck",
+          "type": "Object3D",
+          "isBone": false,
+          "hasParent": true
+        },
+        "FL": {
+          "name": "FootFL_032",
+          "type": "Bone",
+          "isBone": true,
+          "hasParent": true
+        },
+        "FR": {
+          "name": "FootFR_037",
+          "type": "Bone",
+          "isBone": true,
+          "hasParent": true
+        },
+        "BL": {
+          "name": "FootBL_010",
+          "type": "Bone",
+          "isBone": true,
+          "hasParent": true
+        },
+        "BR": {
+          "name": "FootBR_019",
+          "type": "Bone",
+          "isBone": true,
+          "hasParent": true
+        }
+      },
+      "rootKeep": true,
+      "rootDynamic": true,
+      "sceneKeep": true,
+      "sceneDynamic": true,
+      "meshes": [
+        {
+          "name": "Object_13",
+          "skinned": true,
+          "visible": true,
+          "keep": true,
+          "dynamicRoot": true,
+          "materials": [
+            "MeshStandardMaterial"
+          ]
+        },
+        {
+          "name": "Object_14",
+          "skinned": true,
+          "visible": true,
+          "keep": true,
+          "dynamicRoot": true,
+          "materials": [
+            "MeshStandardMaterial"
+          ]
+        },
+        {
+          "name": "Object_16",
+          "skinned": true,
+          "visible": true,
+          "keep": true,
+          "dynamicRoot": true,
+          "materials": [
+            "MeshStandardMaterial"
+          ]
+        },
+        {
+          "name": "Object_17",
+          "skinned": true,
+          "visible": true,
+          "keep": true,
+          "dynamicRoot": true,
+          "materials": [
+            "MeshStandardMaterial"
+          ]
+        },
+        {
+          "name": "Object_18",
+          "skinned": true,
+          "visible": false,
+          "keep": true,
+          "dynamicRoot": true,
+          "materials": [
+            "MeshStandardMaterial"
+          ]
+        },
+        {
+          "name": "Object_19",
+          "skinned": true,
+          "visible": true,
+          "keep": true,
+          "dynamicRoot": true,
+          "materials": [
+            "MeshStandardMaterial"
+          ]
+        },
+        {
+          "name": "Object_21",
+          "skinned": true,
+          "visible": false,
+          "keep": true,
+          "dynamicRoot": true,
+          "materials": [
+            "MeshStandardMaterial"
+          ]
+        }
+      ],
+      "lambertCount": 0,
+      "importedMeta": {
+        "species": "horse",
+        "url": "../.taste-skill/assets/runtime/horse.glb",
+        "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+        "bytes": 884424,
+        "triangles": 3902,
+        "vertices": 7828,
+        "bones": 66,
+        "clips": [
+          "Armature|ArmatureAction",
+          "Armature|Run",
+          "Armature|Run_Left",
+          "Armature|Run_Right",
+          "Armature|Run_To_Stop",
+          "Armature|Walk",
+          "Armature|Walk_Left",
+          "Armature|Walk_Right"
+        ],
+        "cycleDistance": null,
+        "rejectedForPackedRest": null
+      },
+      "heightAtZero": 0.015614213652780066,
+      "rootWorldY": 0.028182237766687553
+    },
+    {
+      "viewport": "portrait",
+      "ready": true,
+      "mode": "loaded",
+      "info": {
+        "source": "imported",
+        "version": "original-mount-v2",
+        "kind": "horse",
+        "mesh": "Object_13",
+        "vertices": 7828,
+        "triangles": 3902,
+        "bones": 66,
+        "materials": 6,
+        "asset": {
+          "url": "../.taste-skill/assets/runtime/horse.glb",
+          "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+          "bytes": 884424,
+          "sourceLength": 2.60091,
+          "normaliseScale": 0.94198,
+          "targetLength": 2.45
+        },
+        "bounds": {
+          "min": [
+            -0.421,
+            -0.01652,
+            -1.27967
+          ],
+          "max": [
+            0.421,
+            2.16235,
+            1.1341
+          ],
+          "size": [
+            0.84199,
+            2.17887,
+            2.41377
+          ]
+        },
+        "orientation": {
+          "localForward": "+Z",
+          "heading": 0,
+          "accepted": true
+        },
+        "skeleton": {
+          "root": "_rootJoint",
+          "count": 66,
+          "names": [
+            "_rootJoint",
+            "Root_01",
+            "TailIK_02",
+            "TailIK_end_047",
+            "Body_03",
+            "Spine001_04",
+            "Spine002_05",
+            "Spine002_end_048",
+            "ThighBL_06",
+            "ThighBL001_07",
+            "ShinBL_08",
+            "AnkleBL_09",
+            "FootBL_010",
+            "FootBL_end_049",
+            "Tail001_011",
+            "Tail004_012",
+            "Tail002_013",
+            "Tail003_014",
+            "Tail003_end_050",
+            "ThighBR_015",
+            "ThighBR001_016",
+            "ShinBR_017",
+            "AnkleBR_018",
+            "FootBR_019",
+            "FootBR_end_051",
+            "Spine003_020",
+            "Spine004_021",
+            "Neck_022",
+            "Neck001_023",
+            "Head_024",
+            "EarL_025",
+            "EarL_end_052",
+            "EarR_026",
+            "EarR_end_00",
+            "Chest_027",
+            "Chest_end_053",
+            "ShoulderL_028",
+            "ThighFL_029",
+            "ShinFL_030",
+            "AnkleFL_031",
+            "FootFL_032",
+            "FootFL_end_054",
+            "ShoulderR_033",
+            "ThighFR_034",
+            "ShinFR_035",
+            "AnkleFR_036",
+            "FootFR_037",
+            "FootFR_end_055",
+            "FrontPoleL_038",
+            "FrontPoleL_end_056",
+            "FrontPoleR_039",
+            "FrontPoleR_end_057",
+            "BackIKL_040",
+            "BackIKL_end_058",
+            "BackIKR_041",
+            "BackIKR_end_059",
+            "FrontIKR_042",
+            "FrontIKR_end_060",
+            "FrontIKL_043",
+            "FrontIKL_end_061",
+            "BackPoleL_044",
+            "BackPoleL_end_062",
+            "BackPoleR_045",
+            "BackPoleR_end_063",
+            "HandPos_046",
+            "HandPos_end_064"
+          ]
+        },
+        "materialSlots": [
+          {
+            "name": "Horse_Skin",
+            "type": "MeshStandardMaterial",
+            "color": "#210a03",
+            "map": false,
+            "transparent": false,
+            "opacity": 1,
+            "flatShading": true
+          },
+          {
+            "name": "Black",
+            "type": "MeshStandardMaterial",
+            "color": "#000000",
+            "map": false,
+            "transparent": false,
+            "opacity": 1,
+            "flatShading": true
+          },
+          {
+            "name": "Saddle",
+            "type": "MeshStandardMaterial",
+            "color": "#080605",
+            "map": false,
+            "transparent": false,
+            "opacity": 1,
+            "flatShading": true
+          },
+          {
+            "name": "DarkLeather",
+            "type": "MeshStandardMaterial",
+            "color": "#0e0501",
+            "map": false,
+            "transparent": false,
+            "opacity": 1,
+            "flatShading": true
+          },
+          {
+            "name": "Metal",
+            "type": "MeshStandardMaterial",
+            "color": "#5b5b5b",
+            "map": false,
+            "transparent": false,
+            "opacity": 1,
+            "flatShading": true
+          },
+          {
+            "name": "Mask",
+            "type": "MeshStandardMaterial",
+            "color": "#470306",
+            "map": false,
+            "transparent": false,
+            "opacity": 1,
+            "flatShading": true
+          }
+        ],
+        "clips": [
+          "Armature|ArmatureAction",
+          "Armature|Run",
+          "Armature|Run_Left",
+          "Armature|Run_Right",
+          "Armature|Run_To_Stop",
+          "Armature|Walk",
+          "Armature|Walk_Left",
+          "Armature|Walk_Right"
+        ],
+        "active": "Armature|ArmatureAction",
+        "clipTime": 0.0589,
+        "duration": 1.033333,
+        "distanceKeyed": false,
+        "cycleDistance": null,
+        "time": 0.31,
+        "distance": 0,
+        "speed": 0,
+        "boneContacts": [
+          {
+            "leg": "FL",
+            "bone": "FootFL_032",
+            "x": 0.2238,
+            "y": 0.1174,
+            "z": 0.4597,
+            "ground": 0.0481,
+            "clearance": 0.0693,
+            "correction": null
+          },
+          {
+            "leg": "FR",
+            "bone": "FootFR_037",
+            "x": -0.1362,
+            "y": 0.0666,
+            "z": 0.1811,
+            "ground": 0.0227,
+            "clearance": 0.0439,
+            "correction": null
+          },
+          {
+            "leg": "BL",
+            "bone": "FootBL_010",
+            "x": 0.2175,
+            "y": 0.0297,
+            "z": -0.7161,
+            "ground": -0.0067,
+            "clearance": 0.0364,
+            "correction": null
+          },
+          {
+            "leg": "BR",
+            "bone": "FootBR_019",
+            "x": -0.1975,
+            "y": -0.0165,
+            "z": -0.7843,
+            "ground": -0.0165,
+            "clearance": 0,
+            "correction": null
+          }
+        ],
+        "contactCorrection": null,
+        "groundLift": 0.01257,
+        "contactSamples": [
+          {
+            "leg": "FL",
+            "bone": "FootFL_032",
+            "samples": 494,
+            "world": [
+              0.16154,
+              0.11575,
+              0.41446
+            ],
+            "ground": 0.04358,
+            "clearance": 0.07217
+          },
+          {
+            "leg": "FR",
+            "bone": "FootFR_037",
+            "samples": 476,
+            "world": [
+              -0.13617,
+              0.06659,
+              0.18113
+            ],
+            "ground": 0.02271,
+            "clearance": 0.04388
+          },
+          {
+            "leg": "BL",
+            "bone": "FootBL_010",
+            "samples": 367,
+            "world": [
+              0.11266,
+              0.0449,
+              -0.79268
+            ],
+            "ground": -0.01078,
+            "clearance": 0.05568
+          },
+          {
+            "leg": "BR",
+            "bone": "FootBR_019",
+            "samples": 420,
+            "world": [
+              -0.19747,
+              -0.01652,
+              -0.78432
+            ],
+            "ground": -0.01652,
+            "clearance": 0
+          }
+        ],
+        "reachedAll": false,
+        "maxContactErr": null,
+        "rider": null,
+        "riderOffset": null,
+        "tack": true,
+        "reins": 0,
+        "attachments": {
+          "seat": {
+            "name": "Mount.Seat",
+            "local": [
+              -0.01331,
+              1.39995,
+              -0.3177
+            ],
+            "world": [
+              -0.01331,
+              1.40779,
+              -0.39684
+            ]
+          },
+          "pack": {
+            "name": "Mount.Pack",
+            "local": [
+              -0.01331,
+              1.39995,
+              -0.3177
+            ],
+            "world": [
+              -0.01331,
+              1.40779,
+              -0.39684
+            ]
+          },
+          "head": {
+            "name": "Mount.Bridle",
+            "local": [
+              -0.00065,
+              1.84529,
+              0.85689
+            ],
+            "world": [
+              -0.00065,
+              1.91924,
+              0.7505
+            ]
+          },
+          "neck": {
+            "name": "Mount.Neck",
+            "local": [
+              -0.00065,
+              1.75602,
+              0.69147
+            ],
+            "world": [
+              -0.00065,
+              1.82071,
+              0.59043
+            ]
+          }
+        },
+        "staticMergeSafe": true,
+        "rejectedForPackedRest": null
+      },
+      "attachmentNodes": {
+        "seat": {
+          "name": "Mount.Seat",
+          "type": "Object3D",
+          "isBone": false,
+          "hasParent": true
+        },
+        "pack": {
+          "name": "Mount.Pack",
+          "type": "Object3D",
+          "isBone": false,
+          "hasParent": true
+        },
+        "head": {
+          "name": "Mount.Bridle",
+          "type": "Object3D",
+          "isBone": false,
+          "hasParent": true
+        },
+        "neck": {
+          "name": "Mount.Neck",
+          "type": "Object3D",
+          "isBone": false,
+          "hasParent": true
+        },
+        "FL": {
+          "name": "FootFL_032",
+          "type": "Bone",
+          "isBone": true,
+          "hasParent": true
+        },
+        "FR": {
+          "name": "FootFR_037",
+          "type": "Bone",
+          "isBone": true,
+          "hasParent": true
+        },
+        "BL": {
+          "name": "FootBL_010",
+          "type": "Bone",
+          "isBone": true,
+          "hasParent": true
+        },
+        "BR": {
+          "name": "FootBR_019",
+          "type": "Bone",
+          "isBone": true,
+          "hasParent": true
+        }
+      },
+      "rootKeep": true,
+      "rootDynamic": true,
+      "sceneKeep": true,
+      "sceneDynamic": true,
+      "meshes": [
+        {
+          "name": "Object_13",
+          "skinned": true,
+          "visible": true,
+          "keep": true,
+          "dynamicRoot": true,
+          "materials": [
+            "MeshStandardMaterial"
+          ]
+        },
+        {
+          "name": "Object_14",
+          "skinned": true,
+          "visible": true,
+          "keep": true,
+          "dynamicRoot": true,
+          "materials": [
+            "MeshStandardMaterial"
+          ]
+        },
+        {
+          "name": "Object_16",
+          "skinned": true,
+          "visible": true,
+          "keep": true,
+          "dynamicRoot": true,
+          "materials": [
+            "MeshStandardMaterial"
+          ]
+        },
+        {
+          "name": "Object_17",
+          "skinned": true,
+          "visible": true,
+          "keep": true,
+          "dynamicRoot": true,
+          "materials": [
+            "MeshStandardMaterial"
+          ]
+        },
+        {
+          "name": "Object_18",
+          "skinned": true,
+          "visible": false,
+          "keep": true,
+          "dynamicRoot": true,
+          "materials": [
+            "MeshStandardMaterial"
+          ]
+        },
+        {
+          "name": "Object_19",
+          "skinned": true,
+          "visible": true,
+          "keep": true,
+          "dynamicRoot": true,
+          "materials": [
+            "MeshStandardMaterial"
+          ]
+        },
+        {
+          "name": "Object_21",
+          "skinned": true,
+          "visible": false,
+          "keep": true,
+          "dynamicRoot": true,
+          "materials": [
+            "MeshStandardMaterial"
+          ]
+        }
+      ],
+      "lambertCount": 0,
+      "importedMeta": {
+        "species": "horse",
+        "url": "../.taste-skill/assets/runtime/horse.glb",
+        "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+        "bytes": 884424,
+        "triangles": 3902,
+        "vertices": 7828,
+        "bones": 66,
+        "clips": [
+          "Armature|ArmatureAction",
+          "Armature|Run",
+          "Armature|Run_Left",
+          "Armature|Run_Right",
+          "Armature|Run_To_Stop",
+          "Armature|Walk",
+          "Armature|Walk_Left",
+          "Armature|Walk_Right"
+        ],
+        "cycleDistance": null,
+        "rejectedForPackedRest": null
+      },
+      "heightAtZero": 0.015614213652780066,
+      "rootWorldY": 0.028182237766687553
+    }
+  ],
+  "consoleErrors": []
+}

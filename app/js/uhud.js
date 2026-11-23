@@ -630,7 +630,9 @@
   scene.add(mLineEntry.group);
   UNIT_DEFS.push({ u: mLineEntry, side: 0, labelY: 4.6, priority: 3, ph: [0], event: true });
   var EVENT_MARKS = [
-    { key: 'archers', label: 'the archers · 50 · ʻAbdullāh ibn Jubayr (RA)', x: 54, y: 12.4, z: -12, ph: [1, 2, 3], tRange: [0, 0.6], priority: 3 },
+    /* the name belongs to the men on the hill; once they descend for the
+       spoils the hill is empty and the slip must not hover over bare ground */
+    { key: 'archers', label: 'the archers · 50 · ʻAbdullāh ibn Jubayr (RA)', x: 54, y: 12.4, z: -12, ph: [1, 2], tRange: [0, 0.6], priority: 3 },
     { key: 'orders', label: 'hold the hill, whatever happens', x: 54, y: 11.2, z: -12, ph: [1], tRange: [0.26, 0.9], priority: 3 },
     { key: 'leave', label: '40 leave the hill · 9 stay', x: 54, y: 12.0, z: -12, ph: [3], tRange: [0.2, 1], priority: 4 },
     { key: 'wheel', label: 'Khalid wheels the empty hill', x: 62, y: 9.0, z: -18, ph: [4], tRange: [0.06, 0.62], priority: 4 },

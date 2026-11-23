@@ -1,7 +1,7 @@
 /* seerah-models · the Ḥijāz survey map.
    One hand-drawn sheet shared by the gate and the seven model pages: the Red
-   Sea coast, the two holy cities, the caravan road north, and the seven fields
-   of the series as brass markers. The Hijrah is drawn along the sea-shore road
+   Sea coast, the two holy cities, the caravan road north, and the fields of
+   the series as brass markers. The Hijrah is drawn along the sea-shore road
    the guide took (HIJ-015, CERTAIN); bearings follow the country, distances
    are compressed, and Muʿtah — a thousand kilometres north — continues on its
    own Levant sheet, the way a survey carries what does not fit the frame.
@@ -15,16 +15,19 @@
 
   var W = 940, H = 660;
 
-  /* the seven fields: brass markers; Muʿtah lives on the Levant sheet */
+  /* the fields: brass markers; Muʿtah lives on the Levant sheet.
+     lx/ly is where each name sits, placed in clear ground and tied to its
+     marker with a leader where the ground is crowded (a survey sets names in
+     the open, never across a road). */
   var FIELDS = [
     { key: 'hijrah',  x: 200, y: 462, en: 'the Hijrah', ar: 'الهجرة', ur: 'ہجرت', route: true },
-    { key: 'badr',    x: 168, y: 326, en: 'Badr',    ar: 'بدر',    ur: 'بدر' },
-    { key: 'uhud',    x: 270, y: 218, en: 'Uhud',    ar: 'أُحد',   ur: 'اُحد' },
-    { key: 'khandaq', x: 244, y: 268, en: 'Khandaq', ar: 'الخندق', ur: 'خندق' },
-    { key: 'khaybar', x: 300, y: 150, en: 'Khaybar', ar: 'خيبر',   ur: 'خیبر' },
-    { key: 'makkah',  x: 280, y: 492, en: 'Makkah',  ar: 'مكة',    ur: 'مکہ',  square: true },
-    { key: 'hunayn',  x: 312, y: 476, en: 'Ḥunayn',  ar: 'حنين',   ur: 'حنین' },
-    { key: 'mutah',   x: 790, y: 120, en: 'Muʿtah',  ar: 'مؤتة',   ur: 'مؤتہ', inset: true }
+    { key: 'badr',    x: 168, y: 326, lx: 184, ly: 352, en: 'Badr',    ar: 'بدر',    ur: 'بدر' },
+    { key: 'uhud',    x: 270, y: 218, lx: 286, ly: 210, en: 'Uhud',    ar: 'أُحد',   ur: 'اُحد' },
+    { key: 'khandaq', x: 244, y: 268, lx: 256, ly: 286, en: 'Khandaq', ar: 'الخندق', ur: 'خندق' },
+    { key: 'khaybar', x: 300, y: 150, lx: 314, ly: 154, en: 'Khaybar', ar: 'خيبر',   ur: 'خیبر' },
+    { key: 'makkah',  x: 280, y: 492, lx: 292, ly: 530, lead: 'M282,496 L289,520', en: 'Makkah',  ar: 'مكة',    ur: 'مکہ',  square: true },
+    { key: 'hunayn',  x: 312, y: 476, lx: 330, ly: 462, lead: 'M318,470 L326,464', en: 'Hunayn', ar: 'حنين', ur: 'حنین' },
+    { key: 'mutah',   x: 790, y: 120, lx: 804, ly: 116, en: 'Mutah',  ar: 'مؤتة',   ur: 'مؤتہ', inset: true }
   ];
 
   /* where each field's sheet opens: centre and zoom of the viewBox move */
@@ -41,18 +44,20 @@
   /* a portrait crop for the one field that is a road: the sheet on a phone
      has more height than width, and the migration runs north along the coast */
   var FOCUS_PHONE = {
-    hijrah: [78, 148, 322, 484]
+    hijrah: [70, 142, 344, 492]
   };
 
   var T = {
     en: {
       sea: 'the Red Sea', levant: 'to the Levant', road: 'the caravan road to the Levant',
-      madinah: 'Madinah', taif: 'Ṭāʾif', thawr: 'Thawr', levantSheet: 'the Levant sheet · distances compressed',
+      madinah: 'Madinah', taif: 'Taif', thawr: 'Thawr', levantSheet: 'the Levant sheet · distances compressed',
+      keyRoute: 'the Hijrah · 1 AH', keyField: 'a field of the series', keyCity: 'a city', keyRoad: 'the caravan road',
       sheet: 'the Ḥijāz · a survey', ariaFocus: 'open the model'
     },
     ur: {
       sea: 'بحیرہ احمر', levant: 'شام کی طرف', road: 'شام کا قافلہ راستہ',
       madinah: 'مدینہ', taif: 'طائف', thawr: 'غارِ ثور', levantSheet: 'شام کا شیٹ · فاصلے مختصر',
+      keyRoute: 'ہجرت · ۱ ہجری', keyField: 'سلسلے کا ایک میدان', keyCity: 'ایک شہر', keyRoad: 'قافلہ راستہ',
       sheet: 'الحجاز · نقشہ', ariaFocus: 'نمونہ کھولیں'
     }
   };
@@ -64,18 +69,17 @@
   }
 
   function fieldMarker(f, link) {
-    var lx = f.x + 13, ly = f.y - 4;
-    var left = f.key === 'khandaq' || f.key === 'makkah';
-    if (left) lx = f.x - 13;
+    var lx = f.lx === undefined ? f.x + 13 : f.lx;
+    var ly = f.ly === undefined ? f.y - 4 : f.ly;
     var glyph = f.square
       ? 'M' + (f.x - 4.5) + ',' + (f.y - 4.5) + 'h9v9h-9z'
       : 'M' + f.x + ',' + (f.y - 7.5) + 'L' + (f.x + 7) + ',' + f.y + 'L' + f.x + ',' + (f.y + 7.5) + 'L' + (f.x - 7) + ',' + f.y + 'Z';
     return '<g class="hmap-m hmap-field" data-key="' + f.key + '">' +
       '<a class="hmap-hit" href="' + link + '" tabindex="0" role="link" aria-label="' + f.en + ' — ' + T.en.ariaFocus + '">' +
       '<path class="hmap-g" d="' + glyph + '"/></a>' +
-      text(lx, ly, 'hmap-en', f.en, f.ur, left ? 'end' : 'start') +
-      '<text class="hmap-ar" x="' + lx + '" y="' + (ly + 14) + '"' +
-      (left ? ' text-anchor="end"' : ' text-anchor="start"') +
+      (f.lead ? '<path class="hmap-leader" d="' + f.lead + '"/>' : '') +
+      text(lx, ly, 'hmap-en', f.en, f.ur, 'start') +
+      '<text class="hmap-ar" x="' + lx + '" y="' + (ly + 15) + '"' +
       ' lang="ar" dir="rtl">' + f.ar + '</text>' +
       '</g>';
   }
@@ -93,7 +97,7 @@
     var lining = coast.replace(/L(\d+),/g, function (m, x) { return 'L' + (+x + 7) + ','; });
     var lining2 = coast.replace(/L(\d+),/g, function (m, x) { return 'L' + (+x + 16) + ','; });
     return (
-    '<svg class="hmap-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="The Ḥijāz: the Red Sea coast, Makkah and Madinah, and the eight fields of the series">' +
+    '<svg class="hmap-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="The Ḥijāz: the Red Sea coast, Makkah and Madinah, and the fields of the series">' +
       '<defs><path id="hmap-roadpath" d="' + ROAD + '" fill="none"/></defs>' +
       /* land, sea, the coast and its lining */
       '<rect class="hmap-land" x="0" y="0" width="' + W + '" height="' + H + '"/>' +
@@ -119,8 +123,7 @@
       /* the caravan road north, with the survey break where it leaves the sheet */
       '<path class="hmap-road" d="' + ROAD + '"/>' +
       '<path class="hmap-break" d="M285,66 l9,-5 M290,71 l9,-5"/>' +
-      '<text class="hmap-road-t" data-en="' + T.en.road + '" data-ur="' + T.ur.road + '"><textPath href="#hmap-roadpath" startOffset="17%">' + T.en.road + '</textPath></text>' +
-      text(296, 46, 'hmap-tiny', T.en.levant, T.ur.levant, 'start') +
+      text(306, 50, 'hmap-road-t', T.en.road, T.ur.road, 'start') +
       /* the Khaybar spur */
       '<path class="hmap-spur" d="M281,158 Q290,152 300,150"/>' +
       /* the Hijrah: the shore road the guide took (HIJ-015) */
@@ -135,25 +138,38 @@
       '</g>' +
       '<path class="hmap-leader" d="M198,458 C182,454 170,450 160,446"/>' +
       '<circle class="hmap-dot" cx="290" cy="514" r="2"/>' +
-      text(299, 519, 'hmap-tiny', T.en.thawr, T.ur.thawr, 'start') +
+      '<path class="hmap-leader" d="M287,518 L264,540"/>' +
+      text(260, 547, 'hmap-tiny', T.en.thawr, T.ur.thawr, 'end') +
       '<circle class="hmap-dot" cx="242" cy="254" r="1.8"/>' +
       /* the cities */
       '<g class="hmap-city"><circle cx="262" cy="242" r="5"/>' +
-      text(274, 238, 'hmap-en hmap-city-t', T.en.madinah, T.ur.madinah, 'start') +
-      '<text class="hmap-ar" x="274" y="252" lang="ar" dir="rtl">المدينة</text></g>' +
+      text(274, 246, 'hmap-en hmap-city-t', T.en.madinah, T.ur.madinah, 'start') +
+      '<text class="hmap-ar" x="274" y="261" lang="ar" dir="rtl">المدينة</text></g>' +
       '<g class="hmap-city"><circle cx="352" cy="490" r="3.2"/>' +
-      text(362, 487, 'hmap-en hmap-city-t', T.en.taif, T.ur.taif, 'start') +
-      '<text class="hmap-ar" x="362" y="500" lang="ar" dir="rtl">الطائف</text></g>' +
+      '<path class="hmap-leader" d="M356,494 L382,536"/>' +
+      text(386, 544, 'hmap-en hmap-city-t', T.en.taif, T.ur.taif, 'start') +
+      '<text class="hmap-ar" x="386" y="559" lang="ar" dir="rtl">الطائف</text></g>' +
       /* the hills: Uhud's massif and the Sarāt above Ṭāʾif */
-      '<path class="hmap-hill" d="M292,206 l6,-6 l6,6 M302,212 l6,-6 l6,6"/>' +
-      '<path class="hmap-hill" d="M362,506 l6,-6 l6,6 M372,512 l6,-6 l6,6"/>' +
+      '<path class="hmap-hill" d="M320,198 l6,-6 l6,6 M330,204 l6,-6 l6,6"/>' +
+      '<path class="hmap-hill" d="M392,508 l6,-6 l6,6 M402,514 l6,-6 l6,6"/>' +
       /* the sea's name, set the way charts set it */
-      '<text class="hmap-sea-t" x="58" y="392" transform="rotate(-73 58 392)" data-en="' + T.en.sea + '" data-ur="' + T.ur.sea + '">' + T.en.sea + '</text>' +
-      '<text class="hmap-sea-ar" x="42" y="392" transform="rotate(-73 42 392)" lang="ar" dir="rtl">البحر الأحمر</text>' +
+      '<text class="hmap-sea-t" x="104" y="540" transform="rotate(-73 104 540)" data-en="' + T.en.sea + '" data-ur="' + T.ur.sea + '">' + T.en.sea + '</text>' +
+      '<text class="hmap-sea-ar" x="88" y="540" transform="rotate(-73 88 540)" lang="ar" dir="rtl">البحر الأحمر</text>' +
+      /* the key, set in the empty quarter: what the marks mean, once */
+      '<g class="hmap-key">' +
+        '<path class="hmap-hijrah" d="M662,438 h30"/>' +
+        text(704, 442, 'hmap-key-t', T.en.keyRoute, T.ur.keyRoute, 'start') +
+        '<path class="hmap-g" d="M677,464 l7,7 l-7,7 l-7,-7 z"/>' +
+        text(704, 476, 'hmap-key-t', T.en.keyField, T.ur.keyField, 'start') +
+        '<circle class="hmap-city-c" cx="677" cy="506" r="4.5"/>' +
+        text(704, 510, 'hmap-key-t', T.en.keyCity, T.ur.keyCity, 'start') +
+        '<path class="hmap-road" d="M662,536 h30"/>' +
+        text(704, 540, 'hmap-key-t', T.en.keyRoad, T.ur.keyRoad, 'start') +
+      '</g>' +
       /* the Levant sheet: Muʿtah is a thousand kilometres north */
       '<g class="hmap-inset">' +
-        '<rect x="640" y="36" width="276" height="172" rx="3"/>' +
-        text(652, 58, 'hmap-tiny', T.en.levantSheet, T.ur.levantSheet, 'start') +
+        '<rect x="640" y="36" width="276" height="172"/>' +
+        text(652, 57, 'hmap-tiny hmap-inset-t', T.en.levantSheet, T.ur.levantSheet, 'start') +
         '<path class="hmap-break" d="M643,124 l8,-6 M649,129 l8,-6"/>' +
         '<path class="hmap-road" d="M640,120 C672,118 692,116 708,114 C726,112 748,116 768,118 C776,119 783,120 790,120 C826,122 870,119 916,115"/>' +
         '<path class="hmap-wadi" d="M700,96 C716,102 730,108 744,113 M700,132 C716,126 730,120 744,115"/>' +

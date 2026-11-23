@@ -1,0 +1,4410 @@
+{
+  "generatedFor": "task 2.3",
+  "cases": [
+    {
+      "id": "valid",
+      "viewport": "desktop",
+      "expect": "loaded",
+      "before": {
+        "ready": true,
+        "mode": "loaded",
+        "preload": {
+          "species": "horse",
+          "url": "../.taste-skill/assets/runtime/horse.glb",
+          "state": "loaded",
+          "bytes": 884424,
+          "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+          "triangles": 3902,
+          "elapsedMs": 127,
+          "diagnostics": {
+            "species": "horse",
+            "url": "../.taste-skill/assets/runtime/horse.glb",
+            "state": "loaded",
+            "error": null,
+            "startedAt": 1795191289695,
+            "elapsedMs": 127,
+            "bytes": 884424,
+            "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+            "checks": [
+              {
+                "name": "glTF 2.0 asset",
+                "pass": true,
+                "detail": "2.0"
+              },
+              {
+                "name": "no unsupported required extension",
+                "pass": true,
+                "detail": []
+              },
+              {
+                "name": "skinned geometry present",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "within triangle ceiling",
+                "pass": true,
+                "detail": 3902
+              },
+              {
+                "name": "animation clips present",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "finite bounds",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Head_024",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Neck.001_023",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Foot.F.L_032",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Foot.F.R_037",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Foot.B.L_010",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Foot.B.R_019",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "seat bone",
+                "pass": true,
+                "detail": [
+                  "Spine.002_05",
+                  "Spine.003_020",
+                  "Spine.001_04"
+                ]
+              }
+            ]
+          }
+        },
+        "info": {
+          "source": "imported",
+          "version": "original-mount-v2",
+          "kind": "horse",
+          "mesh": "Object_13",
+          "vertices": 7828,
+          "triangles": 3902,
+          "bones": 66,
+          "materials": 6,
+          "asset": {
+            "url": "../.taste-skill/assets/runtime/horse.glb",
+            "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+            "bytes": 884424
+          },
+          "clips": [
+            "Armature|ArmatureAction",
+            "Armature|Run",
+            "Armature|Run_Left",
+            "Armature|Run_Right",
+            "Armature|Run_To_Stop",
+            "Armature|Walk",
+            "Armature|Walk_Left",
+            "Armature|Walk_Right"
+          ],
+          "active": "Armature|ArmatureAction",
+          "clipTime": 0,
+          "duration": 1.033333,
+          "distanceKeyed": false,
+          "time": 0,
+          "distance": 0,
+          "speed": 0,
+          "contacts": [
+            {
+              "leg": "FL",
+              "bone": "FootFL_032",
+              "x": 0.6493,
+              "y": 1.6803,
+              "z": 1.318,
+              "ground": 0.0179,
+              "jointHeight": 1.6624
+            },
+            {
+              "leg": "FR",
+              "bone": "FootFR_037",
+              "x": 0.4717,
+              "y": 1.667,
+              "z": 1.3339,
+              "ground": 0.0162,
+              "jointHeight": 1.6508
+            },
+            {
+              "leg": "BL",
+              "bone": "FootBL_010",
+              "x": 0.4248,
+              "y": 1.6919,
+              "z": 0.7694,
+              "ground": 0.0165,
+              "jointHeight": 1.6754
+            },
+            {
+              "leg": "BR",
+              "bone": "FootBR_019",
+              "x": 0.2553,
+              "y": 1.6883,
+              "z": 0.8308,
+              "ground": 0.0149,
+              "jointHeight": 1.6734
+            }
+          ],
+          "reachedAll": false,
+          "maxContactErr": null,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "attachments": {
+            "seat": {
+              "name": "Mount.Seat",
+              "local": [
+                -0.00612,
+                2.2676,
+                1.12753
+              ]
+            },
+            "pack": {
+              "name": "Mount.Pack",
+              "local": [
+                -0.00612,
+                2.2676,
+                1.12753
+              ]
+            },
+            "head": {
+              "name": "Mount.Bridle",
+              "local": [
+                0,
+                2.4829,
+                1.6954
+              ]
+            },
+            "neck": {
+              "name": "Mount.Neck",
+              "local": [
+                0,
+                2.43975,
+                1.61543
+              ]
+            }
+          },
+          "staticMergeSafe": true,
+          "rejectedForPackedRest": null
+        },
+        "diagnostics": [
+          {
+            "species": "horse",
+            "url": "../.taste-skill/assets/runtime/horse.glb",
+            "state": "loaded",
+            "error": null,
+            "startedAt": 1795191289695,
+            "elapsedMs": 127,
+            "bytes": 884424,
+            "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+            "checks": [
+              {
+                "name": "glTF 2.0 asset",
+                "pass": true,
+                "detail": "2.0"
+              },
+              {
+                "name": "no unsupported required extension",
+                "pass": true,
+                "detail": []
+              },
+              {
+                "name": "skinned geometry present",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "within triangle ceiling",
+                "pass": true,
+                "detail": 3902
+              },
+              {
+                "name": "animation clips present",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "finite bounds",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Head_024",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Neck.001_023",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Foot.F.L_032",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Foot.F.R_037",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Foot.B.L_010",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Foot.B.R_019",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "seat bone",
+                "pass": true,
+                "detail": [
+                  "Spine.002_05",
+                  "Spine.003_020",
+                  "Spine.001_04"
+                ]
+              }
+            ]
+          }
+        ],
+        "fallbackVisible": false,
+        "importedReady": true,
+        "decisionAt": 616.5,
+        "firstFrameAt": 623.2000000476837,
+        "requestsAt": 311.39999997615814,
+        "frames": 4,
+        "position": [
+          0,
+          0.013,
+          0
+        ]
+      },
+      "interacted": {
+        "frames0": 5,
+        "frames1": 8,
+        "interactions": 2,
+        "cameraMoved": true,
+        "orbit": {
+          "yaw": 0.79,
+          "pitch": 0.36
+        },
+        "seek": {
+          "x": 1.2,
+          "z": -0.4,
+          "heading": 0.9,
+          "time": 0.5,
+          "distance": 1.4,
+          "speed": 0.8,
+          "heightAt": {},
+          "clip": "idle"
+        },
+        "info": {
+          "source": "imported",
+          "version": "original-mount-v2",
+          "kind": "horse",
+          "mesh": "Object_13",
+          "vertices": 7828,
+          "triangles": 3902,
+          "bones": 66,
+          "materials": 6,
+          "asset": {
+            "url": "../.taste-skill/assets/runtime/horse.glb",
+            "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+            "bytes": 884424
+          },
+          "clips": [
+            "Armature|ArmatureAction",
+            "Armature|Run",
+            "Armature|Run_Left",
+            "Armature|Run_Right",
+            "Armature|Run_To_Stop",
+            "Armature|Walk",
+            "Armature|Walk_Left",
+            "Armature|Walk_Right"
+          ],
+          "active": "Armature|Walk",
+          "clipTime": 0.657576,
+          "duration": 1.033333,
+          "distanceKeyed": true,
+          "time": 0.5,
+          "distance": 1.4,
+          "speed": 0.8,
+          "contacts": [
+            {
+              "leg": "FL",
+              "bone": "FootFL_032",
+              "x": 2.3755,
+              "y": 1.6877,
+              "z": 0.4319,
+              "ground": 0.0314,
+              "jointHeight": 1.6563
+            },
+            {
+              "leg": "FR",
+              "bone": "FootFR_037",
+              "x": 2.5169,
+              "y": 1.7804,
+              "z": 0.7428,
+              "ground": 0.0318,
+              "jointHeight": 1.7486
+            },
+            {
+              "leg": "BL",
+              "bone": "FootBL_010",
+              "x": 1.8264,
+              "y": 1.7456,
+              "z": -0.0099,
+              "ground": 0.0283,
+              "jointHeight": 1.7173
+            },
+            {
+              "leg": "BR",
+              "bone": "FootBR_019",
+              "x": 2.0357,
+              "y": 1.7101,
+              "z": 0.3675,
+              "ground": 0.0295,
+              "jointHeight": 1.6806
+            }
+          ],
+          "reachedAll": false,
+          "maxContactErr": null,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "attachments": {
+            "seat": {
+              "name": "Mount.Seat",
+              "local": [
+                -0.004,
+                2.27045,
+                1.12817
+              ]
+            },
+            "pack": {
+              "name": "Mount.Pack",
+              "local": [
+                -0.004,
+                2.27045,
+                1.12817
+              ]
+            },
+            "head": {
+              "name": "Mount.Bridle",
+              "local": [
+                0,
+                2.47167,
+                1.70067
+              ]
+            },
+            "neck": {
+              "name": "Mount.Neck",
+              "local": [
+                0,
+                2.43055,
+                1.61964
+              ]
+            }
+          },
+          "staticMergeSafe": true,
+          "rejectedForPackedRest": null
+        }
+      },
+      "after": {
+        "mode": "loaded",
+        "source": "imported",
+        "mount": false,
+        "importedReady": true
+      },
+      "consoleErrors": []
+    },
+    {
+      "id": "404",
+      "viewport": "desktop",
+      "expect": "fallback",
+      "before": {
+        "ready": true,
+        "mode": "fallback",
+        "preload": {
+          "species": "horse",
+          "url": "../.taste-skill/assets/runtime/not-there.glb",
+          "state": "failed",
+          "error": "HTTP 404 while fetching mount",
+          "bytes": null,
+          "sha256": null,
+          "elapsedMs": 86,
+          "diagnostics": {
+            "species": "horse",
+            "url": "../.taste-skill/assets/runtime/not-there.glb",
+            "state": "failed",
+            "error": "HTTP 404 while fetching mount",
+            "startedAt": 1795191293079,
+            "elapsedMs": 86,
+            "bytes": null,
+            "sha256": null,
+            "checks": []
+          }
+        },
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "horse",
+          "mesh": "HorseGeneratedSkin",
+          "vertices": 3089,
+          "triangles": 6030,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "sink"
+          ],
+          "active": "idle",
+          "time": 0,
+          "distance": 0,
+          "speed": 0,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 0.047,
+              "z": 0.637,
+              "ground": 0.013,
+              "footY": 0.015,
+              "err": 0.0018,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": 0.424,
+              "z": 0.477,
+              "ground": 0.017,
+              "footY": 0.017,
+              "err": 0.0002,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": -0.458,
+              "z": -0.556,
+              "ground": 0.009,
+              "footY": 0.0116,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.0234
+            },
+            {
+              "leg": "HR",
+              "x": -0.08,
+              "z": -0.715,
+              "ground": 0.012,
+              "footY": 0.015,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.022
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.003,
+          "rest": false,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "staticMergeSafe": true
+        },
+        "diagnostics": [
+          {
+            "species": "horse",
+            "url": "../.taste-skill/assets/runtime/not-there.glb",
+            "state": "failed",
+            "error": "HTTP 404 while fetching mount",
+            "startedAt": 1795191293079,
+            "elapsedMs": 86,
+            "bytes": null,
+            "sha256": null,
+            "checks": []
+          }
+        ],
+        "fallbackVisible": true,
+        "importedReady": false,
+        "decisionAt": 538,
+        "firstFrameAt": 543.6000000238419,
+        "requestsAt": 224.5,
+        "frames": 5,
+        "position": [
+          0,
+          0.013,
+          0
+        ]
+      },
+      "interacted": {
+        "frames0": 6,
+        "frames1": 9,
+        "interactions": 2,
+        "cameraMoved": true,
+        "orbit": {
+          "yaw": 0.79,
+          "pitch": 0.36
+        },
+        "seek": {
+          "x": 1.2,
+          "z": -0.4,
+          "heading": 0.9,
+          "time": 0.5,
+          "distance": 1.4,
+          "speed": 0.8,
+          "heightAt": {},
+          "clip": "idle"
+        },
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "horse",
+          "mesh": "HorseGeneratedSkin",
+          "vertices": 3089,
+          "triangles": 6030,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "sink"
+          ],
+          "active": "idle",
+          "time": 0.5,
+          "distance": 1.4,
+          "speed": 0.8,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 1.43,
+              "z": 0.044,
+              "ground": 0.025,
+              "footY": 0.0284,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.0016
+            },
+            {
+              "leg": "FR",
+              "x": 1.992,
+              "z": -0.033,
+              "ground": 0.029,
+              "footY": 0.0594,
+              "err": 0.0301,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": 0.646,
+              "z": -0.578,
+              "ground": 0.019,
+              "footY": 0.0217,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.0278
+            },
+            {
+              "leg": "HR",
+              "x": 0.601,
+              "z": -1.137,
+              "ground": 0.018,
+              "footY": 0.052,
+              "err": 0.0343,
+              "reached": true,
+              "extend": 0.0111
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.0343,
+          "rest": false,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "staticMergeSafe": true
+        }
+      },
+      "after": {
+        "mode": "fallback",
+        "source": "generated",
+        "mount": true,
+        "importedReady": false
+      },
+      "consoleErrors": []
+    },
+    {
+      "id": "malformed",
+      "viewport": "desktop",
+      "expect": "fallback",
+      "before": {
+        "ready": true,
+        "mode": "fallback",
+        "preload": {
+          "species": "horse",
+          "url": "../.taste-skill/assets/runtime/fixtures/malformed.glb",
+          "state": "failed",
+          "error": "Unexpected token 'h', \"this is not\"... is not valid JSON",
+          "bytes": 35,
+          "sha256": "53041f030d86cce5b988829decd03ad54267e181be746128592ee1d79424a0f4",
+          "elapsedMs": 80,
+          "diagnostics": {
+            "species": "horse",
+            "url": "../.taste-skill/assets/runtime/fixtures/malformed.glb",
+            "state": "failed",
+            "error": "Unexpected token 'h', \"this is not\"... is not valid JSON",
+            "startedAt": 1795191297156,
+            "elapsedMs": 80,
+            "bytes": 35,
+            "sha256": "53041f030d86cce5b988829decd03ad54267e181be746128592ee1d79424a0f4",
+            "checks": []
+          }
+        },
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "horse",
+          "mesh": "HorseGeneratedSkin",
+          "vertices": 3089,
+          "triangles": 6030,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "sink"
+          ],
+          "active": "idle",
+          "time": 0,
+          "distance": 0,
+          "speed": 0,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 0.047,
+              "z": 0.637,
+              "ground": 0.013,
+              "footY": 0.015,
+              "err": 0.0018,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": 0.424,
+              "z": 0.477,
+              "ground": 0.017,
+              "footY": 0.017,
+              "err": 0.0002,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": -0.458,
+              "z": -0.556,
+              "ground": 0.009,
+              "footY": 0.0116,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.0234
+            },
+            {
+              "leg": "HR",
+              "x": -0.08,
+              "z": -0.715,
+              "ground": 0.012,
+              "footY": 0.015,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.022
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.003,
+          "rest": false,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "staticMergeSafe": true
+        },
+        "diagnostics": [
+          {
+            "species": "horse",
+            "url": "../.taste-skill/assets/runtime/fixtures/malformed.glb",
+            "state": "failed",
+            "error": "Unexpected token 'h', \"this is not\"... is not valid JSON",
+            "startedAt": 1795191297156,
+            "elapsedMs": 80,
+            "bytes": 35,
+            "sha256": "53041f030d86cce5b988829decd03ad54267e181be746128592ee1d79424a0f4",
+            "checks": []
+          }
+        ],
+        "fallbackVisible": true,
+        "importedReady": false,
+        "decisionAt": 473.2999999523163,
+        "firstFrameAt": 475.7999999523163,
+        "requestsAt": 186.60000002384186,
+        "frames": 4,
+        "position": [
+          0,
+          0.013,
+          0
+        ]
+      },
+      "interacted": {
+        "frames0": 5,
+        "frames1": 8,
+        "interactions": 2,
+        "cameraMoved": true,
+        "orbit": {
+          "yaw": 0.79,
+          "pitch": 0.36
+        },
+        "seek": {
+          "x": 1.2,
+          "z": -0.4,
+          "heading": 0.9,
+          "time": 0.5,
+          "distance": 1.4,
+          "speed": 0.8,
+          "heightAt": {},
+          "clip": "idle"
+        },
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "horse",
+          "mesh": "HorseGeneratedSkin",
+          "vertices": 3089,
+          "triangles": 6030,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "sink"
+          ],
+          "active": "idle",
+          "time": 0.5,
+          "distance": 1.4,
+          "speed": 0.8,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 1.43,
+              "z": 0.044,
+              "ground": 0.025,
+              "footY": 0.0284,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.0016
+            },
+            {
+              "leg": "FR",
+              "x": 1.992,
+              "z": -0.033,
+              "ground": 0.029,
+              "footY": 0.0594,
+              "err": 0.0301,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": 0.646,
+              "z": -0.578,
+              "ground": 0.019,
+              "footY": 0.0217,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.0278
+            },
+            {
+              "leg": "HR",
+              "x": 0.601,
+              "z": -1.137,
+              "ground": 0.018,
+              "footY": 0.052,
+              "err": 0.0343,
+              "reached": true,
+              "extend": 0.0111
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.0343,
+          "rest": false,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "staticMergeSafe": true
+        }
+      },
+      "after": {
+        "mode": "fallback",
+        "source": "generated",
+        "mount": true,
+        "importedReady": false
+      },
+      "consoleErrors": []
+    },
+    {
+      "id": "timeout",
+      "viewport": "desktop",
+      "expect": "fallback",
+      "before": {
+        "ready": true,
+        "mode": "fallback",
+        "preload": {
+          "species": "horse",
+          "url": "../.taste-skill/assets/runtime/fixtures/slow.glb",
+          "state": "failed",
+          "error": "signal is aborted without reason",
+          "bytes": null,
+          "sha256": null,
+          "elapsedMs": 121,
+          "diagnostics": {
+            "species": "horse",
+            "url": "../.taste-skill/assets/runtime/fixtures/slow.glb",
+            "state": "failed",
+            "error": "signal is aborted without reason",
+            "startedAt": 1795191300904,
+            "elapsedMs": 121,
+            "bytes": null,
+            "sha256": null,
+            "checks": []
+          }
+        },
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "horse",
+          "mesh": "HorseGeneratedSkin",
+          "vertices": 3089,
+          "triangles": 6030,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "sink"
+          ],
+          "active": "idle",
+          "time": 0,
+          "distance": 0,
+          "speed": 0,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 0.047,
+              "z": 0.637,
+              "ground": 0.013,
+              "footY": 0.015,
+              "err": 0.0018,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": 0.424,
+              "z": 0.477,
+              "ground": 0.017,
+              "footY": 0.017,
+              "err": 0.0002,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": -0.458,
+              "z": -0.556,
+              "ground": 0.009,
+              "footY": 0.0116,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.0234
+            },
+            {
+              "leg": "HR",
+              "x": -0.08,
+              "z": -0.715,
+              "ground": 0.012,
+              "footY": 0.015,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.022
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.003,
+          "rest": false,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "staticMergeSafe": true
+        },
+        "diagnostics": [
+          {
+            "species": "horse",
+            "url": "../.taste-skill/assets/runtime/fixtures/slow.glb",
+            "state": "failed",
+            "error": "signal is aborted without reason",
+            "startedAt": 1795191300904,
+            "elapsedMs": 121,
+            "bytes": null,
+            "sha256": null,
+            "checks": []
+          }
+        ],
+        "fallbackVisible": true,
+        "importedReady": false,
+        "decisionAt": 537.8999999761581,
+        "firstFrameAt": 542.0999999046326,
+        "requestsAt": 204.79999995231628,
+        "frames": 4,
+        "position": [
+          0,
+          0.013,
+          0
+        ]
+      },
+      "interacted": {
+        "frames0": 5,
+        "frames1": 8,
+        "interactions": 2,
+        "cameraMoved": true,
+        "orbit": {
+          "yaw": 0.79,
+          "pitch": 0.36
+        },
+        "seek": {
+          "x": 1.2,
+          "z": -0.4,
+          "heading": 0.9,
+          "time": 0.5,
+          "distance": 1.4,
+          "speed": 0.8,
+          "heightAt": {},
+          "clip": "idle"
+        },
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "horse",
+          "mesh": "HorseGeneratedSkin",
+          "vertices": 3089,
+          "triangles": 6030,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "sink"
+          ],
+          "active": "idle",
+          "time": 0.5,
+          "distance": 1.4,
+          "speed": 0.8,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 1.43,
+              "z": 0.044,
+              "ground": 0.025,
+              "footY": 0.0284,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.0016
+            },
+            {
+              "leg": "FR",
+              "x": 1.992,
+              "z": -0.033,
+              "ground": 0.029,
+              "footY": 0.0594,
+              "err": 0.0301,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": 0.646,
+              "z": -0.578,
+              "ground": 0.019,
+              "footY": 0.0217,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.0278
+            },
+            {
+              "leg": "HR",
+              "x": 0.601,
+              "z": -1.137,
+              "ground": 0.018,
+              "footY": 0.052,
+              "err": 0.0343,
+              "reached": true,
+              "extend": 0.0111
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.0343,
+          "rest": false,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "staticMergeSafe": true
+        }
+      },
+      "after": {
+        "mode": "fallback",
+        "source": "generated",
+        "mount": true,
+        "importedReady": false
+      },
+      "consoleErrors": []
+    },
+    {
+      "id": "unsupported",
+      "viewport": "desktop",
+      "expect": "fallback",
+      "before": {
+        "ready": true,
+        "mode": "fallback",
+        "preload": {
+          "species": "horse",
+          "url": "../.taste-skill/assets/runtime/fixtures/unsupported.glb",
+          "state": "failed",
+          "error": "no unsupported required extension: KHR_mount_test_unsupported",
+          "bytes": 884524,
+          "sha256": "148743e377f0f65cb76eeec5a8df62013574346a0540bd4c3a198dff01c00f95",
+          "elapsedMs": 126,
+          "diagnostics": {
+            "species": "horse",
+            "url": "../.taste-skill/assets/runtime/fixtures/unsupported.glb",
+            "state": "failed",
+            "error": "no unsupported required extension: KHR_mount_test_unsupported",
+            "startedAt": 1795191305297,
+            "elapsedMs": 126,
+            "bytes": 884524,
+            "sha256": "148743e377f0f65cb76eeec5a8df62013574346a0540bd4c3a198dff01c00f95",
+            "checks": [
+              {
+                "name": "glTF 2.0 asset",
+                "pass": true,
+                "detail": "2.0"
+              },
+              {
+                "name": "no unsupported required extension",
+                "pass": false,
+                "detail": [
+                  "KHR_mount_test_unsupported"
+                ]
+              }
+            ]
+          }
+        },
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "horse",
+          "mesh": "HorseGeneratedSkin",
+          "vertices": 3089,
+          "triangles": 6030,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "sink"
+          ],
+          "active": "idle",
+          "time": 0,
+          "distance": 0,
+          "speed": 0,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 0.047,
+              "z": 0.637,
+              "ground": 0.013,
+              "footY": 0.015,
+              "err": 0.0018,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": 0.424,
+              "z": 0.477,
+              "ground": 0.017,
+              "footY": 0.017,
+              "err": 0.0002,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": -0.458,
+              "z": -0.556,
+              "ground": 0.009,
+              "footY": 0.0116,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.0234
+            },
+            {
+              "leg": "HR",
+              "x": -0.08,
+              "z": -0.715,
+              "ground": 0.012,
+              "footY": 0.015,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.022
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.003,
+          "rest": false,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "staticMergeSafe": true
+        },
+        "diagnostics": [
+          {
+            "species": "horse",
+            "url": "../.taste-skill/assets/runtime/fixtures/unsupported.glb",
+            "state": "failed",
+            "error": "no unsupported required extension: KHR_mount_test_unsupported",
+            "startedAt": 1795191305297,
+            "elapsedMs": 126,
+            "bytes": 884524,
+            "sha256": "148743e377f0f65cb76eeec5a8df62013574346a0540bd4c3a198dff01c00f95",
+            "checks": [
+              {
+                "name": "glTF 2.0 asset",
+                "pass": true,
+                "detail": "2.0"
+              },
+              {
+                "name": "no unsupported required extension",
+                "pass": false,
+                "detail": [
+                  "KHR_mount_test_unsupported"
+                ]
+              }
+            ]
+          }
+        ],
+        "fallbackVisible": true,
+        "importedReady": false,
+        "decisionAt": 606.5,
+        "firstFrameAt": 609.3999999761581,
+        "requestsAt": 259.89999997615814,
+        "frames": 4,
+        "position": [
+          0,
+          0.013,
+          0
+        ]
+      },
+      "interacted": {
+        "frames0": 5,
+        "frames1": 8,
+        "interactions": 2,
+        "cameraMoved": true,
+        "orbit": {
+          "yaw": 0.79,
+          "pitch": 0.36
+        },
+        "seek": {
+          "x": 1.2,
+          "z": -0.4,
+          "heading": 0.9,
+          "time": 0.5,
+          "distance": 1.4,
+          "speed": 0.8,
+          "heightAt": {},
+          "clip": "idle"
+        },
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "horse",
+          "mesh": "HorseGeneratedSkin",
+          "vertices": 3089,
+          "triangles": 6030,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "sink"
+          ],
+          "active": "idle",
+          "time": 0.5,
+          "distance": 1.4,
+          "speed": 0.8,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 1.43,
+              "z": 0.044,
+              "ground": 0.025,
+              "footY": 0.0284,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.0016
+            },
+            {
+              "leg": "FR",
+              "x": 1.992,
+              "z": -0.033,
+              "ground": 0.029,
+              "footY": 0.0594,
+              "err": 0.0301,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": 0.646,
+              "z": -0.578,
+              "ground": 0.019,
+              "footY": 0.0217,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.0278
+            },
+            {
+              "leg": "HR",
+              "x": 0.601,
+              "z": -1.137,
+              "ground": 0.018,
+              "footY": 0.052,
+              "err": 0.0343,
+              "reached": true,
+              "extend": 0.0111
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.0343,
+          "rest": false,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "staticMergeSafe": true
+        }
+      },
+      "after": {
+        "mode": "fallback",
+        "source": "generated",
+        "mount": true,
+        "importedReady": false
+      },
+      "consoleErrors": []
+    },
+    {
+      "id": "hash-mismatch",
+      "viewport": "desktop",
+      "expect": "fallback",
+      "before": {
+        "ready": true,
+        "mode": "fallback",
+        "preload": {
+          "species": "horse",
+          "url": "../.taste-skill/assets/runtime/horse.glb",
+          "state": "failed",
+          "error": "mount SHA-256 mismatch",
+          "bytes": 884424,
+          "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+          "elapsedMs": 78,
+          "diagnostics": {
+            "species": "horse",
+            "url": "../.taste-skill/assets/runtime/horse.glb",
+            "state": "failed",
+            "error": "mount SHA-256 mismatch",
+            "startedAt": 1795191309003,
+            "elapsedMs": 78,
+            "bytes": 884424,
+            "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+            "checks": []
+          }
+        },
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "horse",
+          "mesh": "HorseGeneratedSkin",
+          "vertices": 3089,
+          "triangles": 6030,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "sink"
+          ],
+          "active": "idle",
+          "time": 0,
+          "distance": 0,
+          "speed": 0,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 0.047,
+              "z": 0.637,
+              "ground": 0.013,
+              "footY": 0.015,
+              "err": 0.0018,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": 0.424,
+              "z": 0.477,
+              "ground": 0.017,
+              "footY": 0.017,
+              "err": 0.0002,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": -0.458,
+              "z": -0.556,
+              "ground": 0.009,
+              "footY": 0.0116,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.0234
+            },
+            {
+              "leg": "HR",
+              "x": -0.08,
+              "z": -0.715,
+              "ground": 0.012,
+              "footY": 0.015,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.022
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.003,
+          "rest": false,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "staticMergeSafe": true
+        },
+        "diagnostics": [
+          {
+            "species": "horse",
+            "url": "../.taste-skill/assets/runtime/horse.glb",
+            "state": "failed",
+            "error": "mount SHA-256 mismatch",
+            "startedAt": 1795191309003,
+            "elapsedMs": 78,
+            "bytes": 884424,
+            "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+            "checks": []
+          }
+        ],
+        "fallbackVisible": true,
+        "importedReady": false,
+        "decisionAt": 493.40000009536743,
+        "firstFrameAt": 495.5,
+        "requestsAt": 219.30000007152557,
+        "frames": 4,
+        "position": [
+          0,
+          0.013,
+          0
+        ]
+      },
+      "interacted": {
+        "frames0": 5,
+        "frames1": 8,
+        "interactions": 2,
+        "cameraMoved": true,
+        "orbit": {
+          "yaw": 0.79,
+          "pitch": 0.36
+        },
+        "seek": {
+          "x": 1.2,
+          "z": -0.4,
+          "heading": 0.9,
+          "time": 0.5,
+          "distance": 1.4,
+          "speed": 0.8,
+          "heightAt": {},
+          "clip": "idle"
+        },
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "horse",
+          "mesh": "HorseGeneratedSkin",
+          "vertices": 3089,
+          "triangles": 6030,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "sink"
+          ],
+          "active": "idle",
+          "time": 0.5,
+          "distance": 1.4,
+          "speed": 0.8,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 1.43,
+              "z": 0.044,
+              "ground": 0.025,
+              "footY": 0.0284,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.0016
+            },
+            {
+              "leg": "FR",
+              "x": 1.992,
+              "z": -0.033,
+              "ground": 0.029,
+              "footY": 0.0594,
+              "err": 0.0301,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": 0.646,
+              "z": -0.578,
+              "ground": 0.019,
+              "footY": 0.0217,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.0278
+            },
+            {
+              "leg": "HR",
+              "x": 0.601,
+              "z": -1.137,
+              "ground": 0.018,
+              "footY": 0.052,
+              "err": 0.0343,
+              "reached": true,
+              "extend": 0.0111
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.0343,
+          "rest": false,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "staticMergeSafe": true
+        }
+      },
+      "after": {
+        "mode": "fallback",
+        "source": "generated",
+        "mount": true,
+        "importedReady": false
+      },
+      "consoleErrors": []
+    },
+    {
+      "id": "valid-camel",
+      "viewport": "desktop",
+      "expect": "loaded",
+      "before": {
+        "ready": true,
+        "mode": "loaded",
+        "preload": {
+          "species": "camel",
+          "url": "../.taste-skill/assets/runtime/camel.glb",
+          "state": "loaded",
+          "bytes": 720956,
+          "sha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+          "triangles": 3354,
+          "elapsedMs": 142,
+          "diagnostics": {
+            "species": "camel",
+            "url": "../.taste-skill/assets/runtime/camel.glb",
+            "state": "loaded",
+            "error": null,
+            "startedAt": 1795191312742,
+            "elapsedMs": 142,
+            "bytes": 720956,
+            "sha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+            "checks": [
+              {
+                "name": "glTF 2.0 asset",
+                "pass": true,
+                "detail": "2.0"
+              },
+              {
+                "name": "no unsupported required extension",
+                "pass": true,
+                "detail": []
+              },
+              {
+                "name": "skinned geometry present",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "within triangle ceiling",
+                "pass": true,
+                "detail": 3354
+              },
+              {
+                "name": "animation clips present",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "finite bounds",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Bip01 Head_027",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Bip01 Neck_020",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Bip01 L Hand_00",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Bip01 R Hand_032",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Bip01 L Foot_09",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Bip01 R Foot_015",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "seat bone",
+                "pass": true,
+                "detail": [
+                  "Bip01 Spine2_019",
+                  "Bip01 Spine1_018",
+                  "Bip01 Spine_05"
+                ]
+              }
+            ]
+          }
+        },
+        "info": {
+          "source": "imported",
+          "version": "original-mount-v2",
+          "kind": "camel",
+          "mesh": "Object_7",
+          "vertices": 2012,
+          "triangles": 3354,
+          "bones": 39,
+          "materials": 1,
+          "asset": {
+            "url": "../.taste-skill/assets/runtime/camel.glb",
+            "sha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+            "bytes": 720956
+          },
+          "clips": [
+            "Take 001",
+            "Take 001_1",
+            "Take 001_2",
+            "Take 001_3",
+            "Take 001_4"
+          ],
+          "active": "Take 001",
+          "clipTime": 0,
+          "duration": 2,
+          "distanceKeyed": false,
+          "time": 0,
+          "distance": 0,
+          "speed": 0,
+          "contacts": [
+            {
+              "leg": "FL",
+              "bone": "Bip01_L_Hand_00",
+              "x": 0.0699,
+              "y": 0.0892,
+              "z": -0.1397,
+              "ground": 0.0136,
+              "jointHeight": 0.0756
+            },
+            {
+              "leg": "FR",
+              "bone": "Bip01_R_Hand_032",
+              "x": -0.1489,
+              "y": 0.0892,
+              "z": -0.0472,
+              "ground": 0.0116,
+              "jointHeight": 0.0776
+            },
+            {
+              "leg": "BL",
+              "bone": "Bip01_L_Foot_09",
+              "x": -0.1534,
+              "y": 0.1053,
+              "z": -0.7127,
+              "ground": 0.0113,
+              "jointHeight": 0.094
+            },
+            {
+              "leg": "BR",
+              "bone": "Bip01_R_Foot_015",
+              "x": -0.4044,
+              "y": 0.1053,
+              "z": -0.6066,
+              "ground": 0.0091,
+              "jointHeight": 0.0962
+            }
+          ],
+          "reachedAll": false,
+          "maxContactErr": null,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "attachments": {
+            "seat": {
+              "name": "Mount.Seat",
+              "local": [
+                -0.00001,
+                0.9838,
+                -0.27812
+              ]
+            },
+            "pack": {
+              "name": "Mount.Pack",
+              "local": [
+                -0.00001,
+                0.9838,
+                -0.27812
+              ]
+            },
+            "head": {
+              "name": "Mount.Bridle",
+              "local": [
+                0,
+                1.25622,
+                0.36761
+              ]
+            },
+            "neck": {
+              "name": "Mount.Neck",
+              "local": [
+                -0.00001,
+                0.9628,
+                -0.10553
+              ]
+            }
+          },
+          "staticMergeSafe": true,
+          "rejectedForPackedRest": "Take 001_3"
+        },
+        "diagnostics": [
+          {
+            "species": "camel",
+            "url": "../.taste-skill/assets/runtime/camel.glb",
+            "state": "loaded",
+            "error": null,
+            "startedAt": 1795191312742,
+            "elapsedMs": 142,
+            "bytes": 720956,
+            "sha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+            "checks": [
+              {
+                "name": "glTF 2.0 asset",
+                "pass": true,
+                "detail": "2.0"
+              },
+              {
+                "name": "no unsupported required extension",
+                "pass": true,
+                "detail": []
+              },
+              {
+                "name": "skinned geometry present",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "within triangle ceiling",
+                "pass": true,
+                "detail": 3354
+              },
+              {
+                "name": "animation clips present",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "finite bounds",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Bip01 Head_027",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Bip01 Neck_020",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Bip01 L Hand_00",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Bip01 R Hand_032",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Bip01 L Foot_09",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Bip01 R Foot_015",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "seat bone",
+                "pass": true,
+                "detail": [
+                  "Bip01 Spine2_019",
+                  "Bip01 Spine1_018",
+                  "Bip01 Spine_05"
+                ]
+              }
+            ]
+          }
+        ],
+        "fallbackVisible": false,
+        "importedReady": true,
+        "decisionAt": 512.6000000238419,
+        "firstFrameAt": 519.3999999761581,
+        "requestsAt": 199.19999992847443,
+        "frames": 4,
+        "position": [
+          0,
+          0.013,
+          0
+        ]
+      },
+      "interacted": {
+        "frames0": 5,
+        "frames1": 8,
+        "interactions": 2,
+        "cameraMoved": true,
+        "orbit": {
+          "yaw": 0.89,
+          "pitch": 0.36
+        },
+        "seek": {
+          "x": 1.2,
+          "z": -0.4,
+          "heading": 0.9,
+          "time": 0.5,
+          "distance": 1.4,
+          "speed": 0.8,
+          "heightAt": {},
+          "clip": "idle"
+        },
+        "info": {
+          "source": "imported",
+          "version": "original-mount-v2",
+          "kind": "camel",
+          "mesh": "Object_7",
+          "vertices": 2012,
+          "triangles": 3354,
+          "bones": 39,
+          "materials": 1,
+          "asset": {
+            "url": "../.taste-skill/assets/runtime/camel.glb",
+            "sha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+            "bytes": 720956
+          },
+          "clips": [
+            "Take 001",
+            "Take 001_1",
+            "Take 001_2",
+            "Take 001_3",
+            "Take 001_4"
+          ],
+          "active": "Take 001_1",
+          "clipTime": 0.56,
+          "duration": 1.2,
+          "distanceKeyed": true,
+          "time": 0.5,
+          "distance": 1.4,
+          "speed": 0.8,
+          "contacts": [
+            {
+              "leg": "FL",
+              "bone": "Bip01_L_Hand_00",
+              "x": 1.1519,
+              "y": 0.1627,
+              "z": -0.5152,
+              "ground": 0.0231,
+              "jointHeight": 0.1396
+            },
+            {
+              "leg": "FR",
+              "bone": "Bip01_R_Hand_032",
+              "x": 1.1008,
+              "y": 0.1008,
+              "z": -0.3724,
+              "ground": 0.0227,
+              "jointHeight": 0.0781
+            },
+            {
+              "leg": "BL",
+              "bone": "Bip01_L_Foot_09",
+              "x": 0.8919,
+              "y": 0.1339,
+              "z": -0.7553,
+              "ground": 0.0207,
+              "jointHeight": 0.1132
+            },
+            {
+              "leg": "BR",
+              "bone": "Bip01_R_Foot_015",
+              "x": 0.4377,
+              "y": 0.1295,
+              "z": -0.894,
+              "ground": 0.0165,
+              "jointHeight": 0.113
+            }
+          ],
+          "reachedAll": false,
+          "maxContactErr": null,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "attachments": {
+            "seat": {
+              "name": "Mount.Seat",
+              "local": [
+                -0.0263,
+                0.96127,
+                -0.27845
+              ]
+            },
+            "pack": {
+              "name": "Mount.Pack",
+              "local": [
+                -0.0263,
+                0.96127,
+                -0.27845
+              ]
+            },
+            "head": {
+              "name": "Mount.Bridle",
+              "local": [
+                -0.00982,
+                1.32477,
+                0.31625
+              ]
+            },
+            "neck": {
+              "name": "Mount.Neck",
+              "local": [
+                -0.02017,
+                0.96418,
+                -0.10472
+              ]
+            }
+          },
+          "staticMergeSafe": true,
+          "rejectedForPackedRest": "Take 001_3"
+        }
+      },
+      "after": {
+        "mode": "loaded",
+        "source": "imported",
+        "mount": false,
+        "importedReady": true
+      },
+      "consoleErrors": []
+    },
+    {
+      "id": "404-camel",
+      "viewport": "desktop",
+      "expect": "fallback",
+      "before": {
+        "ready": true,
+        "mode": "fallback",
+        "preload": {
+          "species": "camel",
+          "url": "../.taste-skill/assets/runtime/not-there.glb",
+          "state": "failed",
+          "error": "HTTP 404 while fetching mount",
+          "bytes": null,
+          "sha256": null,
+          "elapsedMs": 92,
+          "diagnostics": {
+            "species": "camel",
+            "url": "../.taste-skill/assets/runtime/not-there.glb",
+            "state": "failed",
+            "error": "HTTP 404 while fetching mount",
+            "startedAt": 1795191315969,
+            "elapsedMs": 92,
+            "bytes": null,
+            "sha256": null,
+            "checks": []
+          }
+        },
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "camel",
+          "mesh": "CamelGeneratedSkin",
+          "vertices": 3091,
+          "triangles": 6034,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "kneel",
+            "rest"
+          ],
+          "active": "idle",
+          "time": 0,
+          "distance": 0,
+          "speed": 0,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 0.047,
+              "z": 0.637,
+              "ground": 0.013,
+              "footY": 0.015,
+              "err": 0.0019,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": 0.424,
+              "z": 0.477,
+              "ground": 0.017,
+              "footY": 0.017,
+              "err": 0.0002,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": -0.461,
+              "z": -0.565,
+              "ground": 0.009,
+              "footY": 0.0116,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.0234
+            },
+            {
+              "leg": "HR",
+              "x": -0.084,
+              "z": -0.725,
+              "ground": 0.012,
+              "footY": 0.0149,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.0221
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.003,
+          "rest": false,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "staticMergeSafe": true
+        },
+        "diagnostics": [
+          {
+            "species": "camel",
+            "url": "../.taste-skill/assets/runtime/not-there.glb",
+            "state": "failed",
+            "error": "HTTP 404 while fetching mount",
+            "startedAt": 1795191315969,
+            "elapsedMs": 92,
+            "bytes": null,
+            "sha256": null,
+            "checks": []
+          }
+        ],
+        "fallbackVisible": true,
+        "importedReady": false,
+        "decisionAt": 616.1000000238419,
+        "firstFrameAt": 620,
+        "requestsAt": 194.60000002384186,
+        "frames": 5,
+        "position": [
+          0,
+          0.013,
+          0
+        ]
+      },
+      "interacted": {
+        "frames0": 6,
+        "frames1": 9,
+        "interactions": 2,
+        "cameraMoved": true,
+        "orbit": {
+          "yaw": 0.89,
+          "pitch": 0.36
+        },
+        "seek": {
+          "x": 1.2,
+          "z": -0.4,
+          "heading": 0.9,
+          "time": 0.5,
+          "distance": 1.4,
+          "speed": 0.8,
+          "heightAt": {},
+          "clip": "idle"
+        },
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "camel",
+          "mesh": "CamelGeneratedSkin",
+          "vertices": 3091,
+          "triangles": 6034,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "kneel",
+            "rest"
+          ],
+          "active": "idle",
+          "time": 0.5,
+          "distance": 1.4,
+          "speed": 0.8,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 1.616,
+              "z": 0.192,
+              "ground": 0.027,
+              "footY": 0.0268,
+              "err": 0,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": 1.677,
+              "z": -0.283,
+              "ground": 0.027,
+              "footY": 0.074,
+              "err": 0.0468,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": 0.617,
+              "z": -0.601,
+              "ground": 0.018,
+              "footY": 0.0214,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.0243
+            },
+            {
+              "leg": "HR",
+              "x": 0.615,
+              "z": -1.126,
+              "ground": 0.018,
+              "footY": 0.0561,
+              "err": 0.0383,
+              "reached": true,
+              "extend": 0
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.0468,
+          "rest": false,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "staticMergeSafe": true
+        }
+      },
+      "after": {
+        "mode": "fallback",
+        "source": "generated",
+        "mount": true,
+        "importedReady": false
+      },
+      "consoleErrors": []
+    },
+    {
+      "id": "valid",
+      "viewport": "portrait",
+      "expect": "loaded",
+      "before": {
+        "ready": true,
+        "mode": "loaded",
+        "preload": {
+          "species": "horse",
+          "url": "../.taste-skill/assets/runtime/horse.glb",
+          "state": "loaded",
+          "bytes": 884424,
+          "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+          "triangles": 3902,
+          "elapsedMs": 57,
+          "diagnostics": {
+            "species": "horse",
+            "url": "../.taste-skill/assets/runtime/horse.glb",
+            "state": "loaded",
+            "error": null,
+            "startedAt": 1795191319981,
+            "elapsedMs": 57,
+            "bytes": 884424,
+            "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+            "checks": [
+              {
+                "name": "glTF 2.0 asset",
+                "pass": true,
+                "detail": "2.0"
+              },
+              {
+                "name": "no unsupported required extension",
+                "pass": true,
+                "detail": []
+              },
+              {
+                "name": "skinned geometry present",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "within triangle ceiling",
+                "pass": true,
+                "detail": 3902
+              },
+              {
+                "name": "animation clips present",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "finite bounds",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Head_024",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Neck.001_023",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Foot.F.L_032",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Foot.F.R_037",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Foot.B.L_010",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Foot.B.R_019",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "seat bone",
+                "pass": true,
+                "detail": [
+                  "Spine.002_05",
+                  "Spine.003_020",
+                  "Spine.001_04"
+                ]
+              }
+            ]
+          }
+        },
+        "info": {
+          "source": "imported",
+          "version": "original-mount-v2",
+          "kind": "horse",
+          "mesh": "Object_13",
+          "vertices": 7828,
+          "triangles": 3902,
+          "bones": 66,
+          "materials": 6,
+          "asset": {
+            "url": "../.taste-skill/assets/runtime/horse.glb",
+            "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+            "bytes": 884424
+          },
+          "clips": [
+            "Armature|ArmatureAction",
+            "Armature|Run",
+            "Armature|Run_Left",
+            "Armature|Run_Right",
+            "Armature|Run_To_Stop",
+            "Armature|Walk",
+            "Armature|Walk_Left",
+            "Armature|Walk_Right"
+          ],
+          "active": "Armature|ArmatureAction",
+          "clipTime": 0,
+          "duration": 1.033333,
+          "distanceKeyed": false,
+          "time": 0,
+          "distance": 0,
+          "speed": 0,
+          "contacts": [
+            {
+              "leg": "FL",
+              "bone": "FootFL_032",
+              "x": 0.6493,
+              "y": 1.6803,
+              "z": 1.318,
+              "ground": 0.0179,
+              "jointHeight": 1.6624
+            },
+            {
+              "leg": "FR",
+              "bone": "FootFR_037",
+              "x": 0.4717,
+              "y": 1.667,
+              "z": 1.3339,
+              "ground": 0.0162,
+              "jointHeight": 1.6508
+            },
+            {
+              "leg": "BL",
+              "bone": "FootBL_010",
+              "x": 0.4248,
+              "y": 1.6919,
+              "z": 0.7694,
+              "ground": 0.0165,
+              "jointHeight": 1.6754
+            },
+            {
+              "leg": "BR",
+              "bone": "FootBR_019",
+              "x": 0.2553,
+              "y": 1.6883,
+              "z": 0.8308,
+              "ground": 0.0149,
+              "jointHeight": 1.6734
+            }
+          ],
+          "reachedAll": false,
+          "maxContactErr": null,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "attachments": {
+            "seat": {
+              "name": "Mount.Seat",
+              "local": [
+                -0.00612,
+                2.2676,
+                1.12753
+              ]
+            },
+            "pack": {
+              "name": "Mount.Pack",
+              "local": [
+                -0.00612,
+                2.2676,
+                1.12753
+              ]
+            },
+            "head": {
+              "name": "Mount.Bridle",
+              "local": [
+                0,
+                2.4829,
+                1.6954
+              ]
+            },
+            "neck": {
+              "name": "Mount.Neck",
+              "local": [
+                0,
+                2.43975,
+                1.61543
+              ]
+            }
+          },
+          "staticMergeSafe": true,
+          "rejectedForPackedRest": null
+        },
+        "diagnostics": [
+          {
+            "species": "horse",
+            "url": "../.taste-skill/assets/runtime/horse.glb",
+            "state": "loaded",
+            "error": null,
+            "startedAt": 1795191319981,
+            "elapsedMs": 57,
+            "bytes": 884424,
+            "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+            "checks": [
+              {
+                "name": "glTF 2.0 asset",
+                "pass": true,
+                "detail": "2.0"
+              },
+              {
+                "name": "no unsupported required extension",
+                "pass": true,
+                "detail": []
+              },
+              {
+                "name": "skinned geometry present",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "within triangle ceiling",
+                "pass": true,
+                "detail": 3902
+              },
+              {
+                "name": "animation clips present",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "finite bounds",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Head_024",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Neck.001_023",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Foot.F.L_032",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Foot.F.R_037",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Foot.B.L_010",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Foot.B.R_019",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "seat bone",
+                "pass": true,
+                "detail": [
+                  "Spine.002_05",
+                  "Spine.003_020",
+                  "Spine.001_04"
+                ]
+              }
+            ]
+          }
+        ],
+        "fallbackVisible": false,
+        "importedReady": true,
+        "decisionAt": 356.40000009536743,
+        "firstFrameAt": 362.7000000476837,
+        "requestsAt": 164.80000007152557,
+        "frames": 4,
+        "position": [
+          0,
+          0.013,
+          0
+        ]
+      },
+      "interacted": {
+        "frames0": 5,
+        "frames1": 8,
+        "interactions": 2,
+        "cameraMoved": true,
+        "orbit": {
+          "yaw": 0.79,
+          "pitch": 0.36
+        },
+        "seek": {
+          "x": 1.2,
+          "z": -0.4,
+          "heading": 0.9,
+          "time": 0.5,
+          "distance": 1.4,
+          "speed": 0.8,
+          "heightAt": {},
+          "clip": "idle"
+        },
+        "info": {
+          "source": "imported",
+          "version": "original-mount-v2",
+          "kind": "horse",
+          "mesh": "Object_13",
+          "vertices": 7828,
+          "triangles": 3902,
+          "bones": 66,
+          "materials": 6,
+          "asset": {
+            "url": "../.taste-skill/assets/runtime/horse.glb",
+            "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+            "bytes": 884424
+          },
+          "clips": [
+            "Armature|ArmatureAction",
+            "Armature|Run",
+            "Armature|Run_Left",
+            "Armature|Run_Right",
+            "Armature|Run_To_Stop",
+            "Armature|Walk",
+            "Armature|Walk_Left",
+            "Armature|Walk_Right"
+          ],
+          "active": "Armature|Walk",
+          "clipTime": 0.657576,
+          "duration": 1.033333,
+          "distanceKeyed": true,
+          "time": 0.5,
+          "distance": 1.4,
+          "speed": 0.8,
+          "contacts": [
+            {
+              "leg": "FL",
+              "bone": "FootFL_032",
+              "x": 2.3755,
+              "y": 1.6877,
+              "z": 0.4319,
+              "ground": 0.0314,
+              "jointHeight": 1.6563
+            },
+            {
+              "leg": "FR",
+              "bone": "FootFR_037",
+              "x": 2.5169,
+              "y": 1.7804,
+              "z": 0.7428,
+              "ground": 0.0318,
+              "jointHeight": 1.7486
+            },
+            {
+              "leg": "BL",
+              "bone": "FootBL_010",
+              "x": 1.8264,
+              "y": 1.7456,
+              "z": -0.0099,
+              "ground": 0.0283,
+              "jointHeight": 1.7173
+            },
+            {
+              "leg": "BR",
+              "bone": "FootBR_019",
+              "x": 2.0357,
+              "y": 1.7101,
+              "z": 0.3675,
+              "ground": 0.0295,
+              "jointHeight": 1.6806
+            }
+          ],
+          "reachedAll": false,
+          "maxContactErr": null,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "attachments": {
+            "seat": {
+              "name": "Mount.Seat",
+              "local": [
+                -0.004,
+                2.27045,
+                1.12817
+              ]
+            },
+            "pack": {
+              "name": "Mount.Pack",
+              "local": [
+                -0.004,
+                2.27045,
+                1.12817
+              ]
+            },
+            "head": {
+              "name": "Mount.Bridle",
+              "local": [
+                0,
+                2.47167,
+                1.70067
+              ]
+            },
+            "neck": {
+              "name": "Mount.Neck",
+              "local": [
+                0,
+                2.43055,
+                1.61964
+              ]
+            }
+          },
+          "staticMergeSafe": true,
+          "rejectedForPackedRest": null
+        }
+      },
+      "after": {
+        "mode": "loaded",
+        "source": "imported",
+        "mount": false,
+        "importedReady": true
+      },
+      "consoleErrors": []
+    },
+    {
+      "id": "404",
+      "viewport": "portrait",
+      "expect": "fallback",
+      "before": {
+        "ready": true,
+        "mode": "fallback",
+        "preload": {
+          "species": "horse",
+          "url": "../.taste-skill/assets/runtime/not-there.glb",
+          "state": "failed",
+          "error": "HTTP 404 while fetching mount",
+          "bytes": null,
+          "sha256": null,
+          "elapsedMs": 24,
+          "diagnostics": {
+            "species": "horse",
+            "url": "../.taste-skill/assets/runtime/not-there.glb",
+            "state": "failed",
+            "error": "HTTP 404 while fetching mount",
+            "startedAt": 1795191321898,
+            "elapsedMs": 24,
+            "bytes": null,
+            "sha256": null,
+            "checks": []
+          }
+        },
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "horse",
+          "mesh": "HorseGeneratedSkin",
+          "vertices": 3089,
+          "triangles": 6030,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "sink"
+          ],
+          "active": "idle",
+          "time": 0,
+          "distance": 0,
+          "speed": 0,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 0.047,
+              "z": 0.637,
+              "ground": 0.013,
+              "footY": 0.015,
+              "err": 0.0018,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": 0.424,
+              "z": 0.477,
+              "ground": 0.017,
+              "footY": 0.017,
+              "err": 0.0002,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": -0.458,
+              "z": -0.556,
+              "ground": 0.009,
+              "footY": 0.0116,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.0234
+            },
+            {
+              "leg": "HR",
+              "x": -0.08,
+              "z": -0.715,
+              "ground": 0.012,
+              "footY": 0.015,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.022
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.003,
+          "rest": false,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "staticMergeSafe": true
+        },
+        "diagnostics": [
+          {
+            "species": "horse",
+            "url": "../.taste-skill/assets/runtime/not-there.glb",
+            "state": "failed",
+            "error": "HTTP 404 while fetching mount",
+            "startedAt": 1795191321898,
+            "elapsedMs": 24,
+            "bytes": null,
+            "sha256": null,
+            "checks": []
+          }
+        ],
+        "fallbackVisible": true,
+        "importedReady": false,
+        "decisionAt": 449.2000000476837,
+        "firstFrameAt": 451.8000000715256,
+        "requestsAt": 215.60000002384186,
+        "frames": 6,
+        "position": [
+          0,
+          0.013,
+          0
+        ]
+      },
+      "interacted": {
+        "frames0": 7,
+        "frames1": 10,
+        "interactions": 2,
+        "cameraMoved": true,
+        "orbit": {
+          "yaw": 0.79,
+          "pitch": 0.36
+        },
+        "seek": {
+          "x": 1.2,
+          "z": -0.4,
+          "heading": 0.9,
+          "time": 0.5,
+          "distance": 1.4,
+          "speed": 0.8,
+          "heightAt": {},
+          "clip": "idle"
+        },
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "horse",
+          "mesh": "HorseGeneratedSkin",
+          "vertices": 3089,
+          "triangles": 6030,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "sink"
+          ],
+          "active": "idle",
+          "time": 0.5,
+          "distance": 1.4,
+          "speed": 0.8,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 1.43,
+              "z": 0.044,
+              "ground": 0.025,
+              "footY": 0.0284,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.0016
+            },
+            {
+              "leg": "FR",
+              "x": 1.992,
+              "z": -0.033,
+              "ground": 0.029,
+              "footY": 0.0594,
+              "err": 0.0301,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": 0.646,
+              "z": -0.578,
+              "ground": 0.019,
+              "footY": 0.0217,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.0278
+            },
+            {
+              "leg": "HR",
+              "x": 0.601,
+              "z": -1.137,
+              "ground": 0.018,
+              "footY": 0.052,
+              "err": 0.0343,
+              "reached": true,
+              "extend": 0.0111
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.0343,
+          "rest": false,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "staticMergeSafe": true
+        }
+      },
+      "after": {
+        "mode": "fallback",
+        "source": "generated",
+        "mount": true,
+        "importedReady": false
+      },
+      "consoleErrors": []
+    },
+    {
+      "id": "malformed",
+      "viewport": "portrait",
+      "expect": "fallback",
+      "before": {
+        "ready": true,
+        "mode": "fallback",
+        "preload": {
+          "species": "horse",
+          "url": "../.taste-skill/assets/runtime/fixtures/malformed.glb",
+          "state": "failed",
+          "error": "Unexpected token 'h', \"this is not\"... is not valid JSON",
+          "bytes": 35,
+          "sha256": "53041f030d86cce5b988829decd03ad54267e181be746128592ee1d79424a0f4",
+          "elapsedMs": 31,
+          "diagnostics": {
+            "species": "horse",
+            "url": "../.taste-skill/assets/runtime/fixtures/malformed.glb",
+            "state": "failed",
+            "error": "Unexpected token 'h', \"this is not\"... is not valid JSON",
+            "startedAt": 1795191324450,
+            "elapsedMs": 31,
+            "bytes": 35,
+            "sha256": "53041f030d86cce5b988829decd03ad54267e181be746128592ee1d79424a0f4",
+            "checks": []
+          }
+        },
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "horse",
+          "mesh": "HorseGeneratedSkin",
+          "vertices": 3089,
+          "triangles": 6030,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "sink"
+          ],
+          "active": "idle",
+          "time": 0,
+          "distance": 0,
+          "speed": 0,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 0.047,
+              "z": 0.637,
+              "ground": 0.013,
+              "footY": 0.015,
+              "err": 0.0018,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": 0.424,
+              "z": 0.477,
+              "ground": 0.017,
+              "footY": 0.017,
+              "err": 0.0002,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": -0.458,
+              "z": -0.556,
+              "ground": 0.009,
+              "footY": 0.0116,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.0234
+            },
+            {
+              "leg": "HR",
+              "x": -0.08,
+              "z": -0.715,
+              "ground": 0.012,
+              "footY": 0.015,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.022
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.003,
+          "rest": false,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "staticMergeSafe": true
+        },
+        "diagnostics": [
+          {
+            "species": "horse",
+            "url": "../.taste-skill/assets/runtime/fixtures/malformed.glb",
+            "state": "failed",
+            "error": "Unexpected token 'h', \"this is not\"... is not valid JSON",
+            "startedAt": 1795191324450,
+            "elapsedMs": 31,
+            "bytes": 35,
+            "sha256": "53041f030d86cce5b988829decd03ad54267e181be746128592ee1d79424a0f4",
+            "checks": []
+          }
+        ],
+        "fallbackVisible": true,
+        "importedReady": false,
+        "decisionAt": 466.8000000715256,
+        "firstFrameAt": 468.89999997615814,
+        "requestsAt": 218.39999997615814,
+        "frames": 4,
+        "position": [
+          0,
+          0.013,
+          0
+        ]
+      },
+      "interacted": {
+        "frames0": 5,
+        "frames1": 8,
+        "interactions": 2,
+        "cameraMoved": true,
+        "orbit": {
+          "yaw": 0.79,
+          "pitch": 0.36
+        },
+        "seek": {
+          "x": 1.2,
+          "z": -0.4,
+          "heading": 0.9,
+          "time": 0.5,
+          "distance": 1.4,
+          "speed": 0.8,
+          "heightAt": {},
+          "clip": "idle"
+        },
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "horse",
+          "mesh": "HorseGeneratedSkin",
+          "vertices": 3089,
+          "triangles": 6030,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "sink"
+          ],
+          "active": "idle",
+          "time": 0.5,
+          "distance": 1.4,
+          "speed": 0.8,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 1.43,
+              "z": 0.044,
+              "ground": 0.025,
+              "footY": 0.0284,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.0016
+            },
+            {
+              "leg": "FR",
+              "x": 1.992,
+              "z": -0.033,
+              "ground": 0.029,
+              "footY": 0.0594,
+              "err": 0.0301,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": 0.646,
+              "z": -0.578,
+              "ground": 0.019,
+              "footY": 0.0217,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.0278
+            },
+            {
+              "leg": "HR",
+              "x": 0.601,
+              "z": -1.137,
+              "ground": 0.018,
+              "footY": 0.052,
+              "err": 0.0343,
+              "reached": true,
+              "extend": 0.0111
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.0343,
+          "rest": false,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "staticMergeSafe": true
+        }
+      },
+      "after": {
+        "mode": "fallback",
+        "source": "generated",
+        "mount": true,
+        "importedReady": false
+      },
+      "consoleErrors": []
+    },
+    {
+      "id": "timeout",
+      "viewport": "portrait",
+      "expect": "fallback",
+      "before": {
+        "ready": true,
+        "mode": "fallback",
+        "preload": {
+          "species": "horse",
+          "url": "../.taste-skill/assets/runtime/fixtures/slow.glb",
+          "state": "failed",
+          "error": "signal is aborted without reason",
+          "bytes": null,
+          "sha256": null,
+          "elapsedMs": 121,
+          "diagnostics": {
+            "species": "horse",
+            "url": "../.taste-skill/assets/runtime/fixtures/slow.glb",
+            "state": "failed",
+            "error": "signal is aborted without reason",
+            "startedAt": 1795191326810,
+            "elapsedMs": 121,
+            "bytes": null,
+            "sha256": null,
+            "checks": []
+          }
+        },
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "horse",
+          "mesh": "HorseGeneratedSkin",
+          "vertices": 3089,
+          "triangles": 6030,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "sink"
+          ],
+          "active": "idle",
+          "time": 0,
+          "distance": 0,
+          "speed": 0,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 0.047,
+              "z": 0.637,
+              "ground": 0.013,
+              "footY": 0.015,
+              "err": 0.0018,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": 0.424,
+              "z": 0.477,
+              "ground": 0.017,
+              "footY": 0.017,
+              "err": 0.0002,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": -0.458,
+              "z": -0.556,
+              "ground": 0.009,
+              "footY": 0.0116,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.0234
+            },
+            {
+              "leg": "HR",
+              "x": -0.08,
+              "z": -0.715,
+              "ground": 0.012,
+              "footY": 0.015,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.022
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.003,
+          "rest": false,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "staticMergeSafe": true
+        },
+        "diagnostics": [
+          {
+            "species": "horse",
+            "url": "../.taste-skill/assets/runtime/fixtures/slow.glb",
+            "state": "failed",
+            "error": "signal is aborted without reason",
+            "startedAt": 1795191326810,
+            "elapsedMs": 121,
+            "bytes": null,
+            "sha256": null,
+            "checks": []
+          }
+        ],
+        "fallbackVisible": true,
+        "importedReady": false,
+        "decisionAt": 529.6000000238419,
+        "firstFrameAt": 531.6000000238419,
+        "requestsAt": 198.40000009536743,
+        "frames": 4,
+        "position": [
+          0,
+          0.013,
+          0
+        ]
+      },
+      "interacted": {
+        "frames0": 5,
+        "frames1": 8,
+        "interactions": 2,
+        "cameraMoved": true,
+        "orbit": {
+          "yaw": 0.79,
+          "pitch": 0.36
+        },
+        "seek": {
+          "x": 1.2,
+          "z": -0.4,
+          "heading": 0.9,
+          "time": 0.5,
+          "distance": 1.4,
+          "speed": 0.8,
+          "heightAt": {},
+          "clip": "idle"
+        },
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "horse",
+          "mesh": "HorseGeneratedSkin",
+          "vertices": 3089,
+          "triangles": 6030,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "sink"
+          ],
+          "active": "idle",
+          "time": 0.5,
+          "distance": 1.4,
+          "speed": 0.8,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 1.43,
+              "z": 0.044,
+              "ground": 0.025,
+              "footY": 0.0284,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.0016
+            },
+            {
+              "leg": "FR",
+              "x": 1.992,
+              "z": -0.033,
+              "ground": 0.029,
+              "footY": 0.0594,
+              "err": 0.0301,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": 0.646,
+              "z": -0.578,
+              "ground": 0.019,
+              "footY": 0.0217,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.0278
+            },
+            {
+              "leg": "HR",
+              "x": 0.601,
+              "z": -1.137,
+              "ground": 0.018,
+              "footY": 0.052,
+              "err": 0.0343,
+              "reached": true,
+              "extend": 0.0111
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.0343,
+          "rest": false,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "staticMergeSafe": true
+        }
+      },
+      "after": {
+        "mode": "fallback",
+        "source": "generated",
+        "mount": true,
+        "importedReady": false
+      },
+      "consoleErrors": []
+    },
+    {
+      "id": "unsupported",
+      "viewport": "portrait",
+      "expect": "fallback",
+      "before": {
+        "ready": true,
+        "mode": "fallback",
+        "preload": {
+          "species": "horse",
+          "url": "../.taste-skill/assets/runtime/fixtures/unsupported.glb",
+          "state": "failed",
+          "error": "no unsupported required extension: KHR_mount_test_unsupported",
+          "bytes": 884524,
+          "sha256": "148743e377f0f65cb76eeec5a8df62013574346a0540bd4c3a198dff01c00f95",
+          "elapsedMs": 72,
+          "diagnostics": {
+            "species": "horse",
+            "url": "../.taste-skill/assets/runtime/fixtures/unsupported.glb",
+            "state": "failed",
+            "error": "no unsupported required extension: KHR_mount_test_unsupported",
+            "startedAt": 1795191329972,
+            "elapsedMs": 72,
+            "bytes": 884524,
+            "sha256": "148743e377f0f65cb76eeec5a8df62013574346a0540bd4c3a198dff01c00f95",
+            "checks": [
+              {
+                "name": "glTF 2.0 asset",
+                "pass": true,
+                "detail": "2.0"
+              },
+              {
+                "name": "no unsupported required extension",
+                "pass": false,
+                "detail": [
+                  "KHR_mount_test_unsupported"
+                ]
+              }
+            ]
+          }
+        },
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "horse",
+          "mesh": "HorseGeneratedSkin",
+          "vertices": 3089,
+          "triangles": 6030,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "sink"
+          ],
+          "active": "idle",
+          "time": 0,
+          "distance": 0,
+          "speed": 0,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 0.047,
+              "z": 0.637,
+              "ground": 0.013,
+              "footY": 0.015,
+              "err": 0.0018,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": 0.424,
+              "z": 0.477,
+              "ground": 0.017,
+              "footY": 0.017,
+              "err": 0.0002,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": -0.458,
+              "z": -0.556,
+              "ground": 0.009,
+              "footY": 0.0116,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.0234
+            },
+            {
+              "leg": "HR",
+              "x": -0.08,
+              "z": -0.715,
+              "ground": 0.012,
+              "footY": 0.015,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.022
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.003,
+          "rest": false,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "staticMergeSafe": true
+        },
+        "diagnostics": [
+          {
+            "species": "horse",
+            "url": "../.taste-skill/assets/runtime/fixtures/unsupported.glb",
+            "state": "failed",
+            "error": "no unsupported required extension: KHR_mount_test_unsupported",
+            "startedAt": 1795191329972,
+            "elapsedMs": 72,
+            "bytes": 884524,
+            "sha256": "148743e377f0f65cb76eeec5a8df62013574346a0540bd4c3a198dff01c00f95",
+            "checks": [
+              {
+                "name": "glTF 2.0 asset",
+                "pass": true,
+                "detail": "2.0"
+              },
+              {
+                "name": "no unsupported required extension",
+                "pass": false,
+                "detail": [
+                  "KHR_mount_test_unsupported"
+                ]
+              }
+            ]
+          }
+        ],
+        "fallbackVisible": true,
+        "importedReady": false,
+        "decisionAt": 432.6999999284744,
+        "firstFrameAt": 435.1999999284744,
+        "requestsAt": 178.59999990463257,
+        "frames": 4,
+        "position": [
+          0,
+          0.013,
+          0
+        ]
+      },
+      "interacted": {
+        "frames0": 5,
+        "frames1": 8,
+        "interactions": 2,
+        "cameraMoved": true,
+        "orbit": {
+          "yaw": 0.79,
+          "pitch": 0.36
+        },
+        "seek": {
+          "x": 1.2,
+          "z": -0.4,
+          "heading": 0.9,
+          "time": 0.5,
+          "distance": 1.4,
+          "speed": 0.8,
+          "heightAt": {},
+          "clip": "idle"
+        },
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "horse",
+          "mesh": "HorseGeneratedSkin",
+          "vertices": 3089,
+          "triangles": 6030,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "sink"
+          ],
+          "active": "idle",
+          "time": 0.5,
+          "distance": 1.4,
+          "speed": 0.8,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 1.43,
+              "z": 0.044,
+              "ground": 0.025,
+              "footY": 0.0284,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.0016
+            },
+            {
+              "leg": "FR",
+              "x": 1.992,
+              "z": -0.033,
+              "ground": 0.029,
+              "footY": 0.0594,
+              "err": 0.0301,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": 0.646,
+              "z": -0.578,
+              "ground": 0.019,
+              "footY": 0.0217,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.0278
+            },
+            {
+              "leg": "HR",
+              "x": 0.601,
+              "z": -1.137,
+              "ground": 0.018,
+              "footY": 0.052,
+              "err": 0.0343,
+              "reached": true,
+              "extend": 0.0111
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.0343,
+          "rest": false,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "staticMergeSafe": true
+        }
+      },
+      "after": {
+        "mode": "fallback",
+        "source": "generated",
+        "mount": true,
+        "importedReady": false
+      },
+      "consoleErrors": []
+    },
+    {
+      "id": "hash-mismatch",
+      "viewport": "portrait",
+      "expect": "fallback",
+      "before": {
+        "ready": true,
+        "mode": "fallback",
+        "preload": {
+          "species": "horse",
+          "url": "../.taste-skill/assets/runtime/horse.glb",
+          "state": "failed",
+          "error": "mount SHA-256 mismatch",
+          "bytes": 884424,
+          "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+          "elapsedMs": 38,
+          "diagnostics": {
+            "species": "horse",
+            "url": "../.taste-skill/assets/runtime/horse.glb",
+            "state": "failed",
+            "error": "mount SHA-256 mismatch",
+            "startedAt": 1795191332278,
+            "elapsedMs": 38,
+            "bytes": 884424,
+            "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+            "checks": []
+          }
+        },
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "horse",
+          "mesh": "HorseGeneratedSkin",
+          "vertices": 3089,
+          "triangles": 6030,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "sink"
+          ],
+          "active": "idle",
+          "time": 0,
+          "distance": 0,
+          "speed": 0,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 0.047,
+              "z": 0.637,
+              "ground": 0.013,
+              "footY": 0.015,
+              "err": 0.0018,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": 0.424,
+              "z": 0.477,
+              "ground": 0.017,
+              "footY": 0.017,
+              "err": 0.0002,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": -0.458,
+              "z": -0.556,
+              "ground": 0.009,
+              "footY": 0.0116,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.0234
+            },
+            {
+              "leg": "HR",
+              "x": -0.08,
+              "z": -0.715,
+              "ground": 0.012,
+              "footY": 0.015,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.022
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.003,
+          "rest": false,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "staticMergeSafe": true
+        },
+        "diagnostics": [
+          {
+            "species": "horse",
+            "url": "../.taste-skill/assets/runtime/horse.glb",
+            "state": "failed",
+            "error": "mount SHA-256 mismatch",
+            "startedAt": 1795191332278,
+            "elapsedMs": 38,
+            "bytes": 884424,
+            "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+            "checks": []
+          }
+        ],
+        "fallbackVisible": true,
+        "importedReady": false,
+        "decisionAt": 432.5,
+        "firstFrameAt": 435.3000000715256,
+        "requestsAt": 191.60000002384186,
+        "frames": 4,
+        "position": [
+          0,
+          0.013,
+          0
+        ]
+      },
+      "interacted": {
+        "frames0": 5,
+        "frames1": 8,
+        "interactions": 2,
+        "cameraMoved": true,
+        "orbit": {
+          "yaw": 0.79,
+          "pitch": 0.36
+        },
+        "seek": {
+          "x": 1.2,
+          "z": -0.4,
+          "heading": 0.9,
+          "time": 0.5,
+          "distance": 1.4,
+          "speed": 0.8,
+          "heightAt": {},
+          "clip": "idle"
+        },
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "horse",
+          "mesh": "HorseGeneratedSkin",
+          "vertices": 3089,
+          "triangles": 6030,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "sink"
+          ],
+          "active": "idle",
+          "time": 0.5,
+          "distance": 1.4,
+          "speed": 0.8,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 1.43,
+              "z": 0.044,
+              "ground": 0.025,
+              "footY": 0.0284,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.0016
+            },
+            {
+              "leg": "FR",
+              "x": 1.992,
+              "z": -0.033,
+              "ground": 0.029,
+              "footY": 0.0594,
+              "err": 0.0301,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": 0.646,
+              "z": -0.578,
+              "ground": 0.019,
+              "footY": 0.0217,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.0278
+            },
+            {
+              "leg": "HR",
+              "x": 0.601,
+              "z": -1.137,
+              "ground": 0.018,
+              "footY": 0.052,
+              "err": 0.0343,
+              "reached": true,
+              "extend": 0.0111
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.0343,
+          "rest": false,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "staticMergeSafe": true
+        }
+      },
+      "after": {
+        "mode": "fallback",
+        "source": "generated",
+        "mount": true,
+        "importedReady": false
+      },
+      "consoleErrors": []
+    },
+    {
+      "id": "valid-camel",
+      "viewport": "portrait",
+      "expect": "loaded",
+      "before": {
+        "ready": true,
+        "mode": "loaded",
+        "preload": {
+          "species": "camel",
+          "url": "../.taste-skill/assets/runtime/camel.glb",
+          "state": "loaded",
+          "bytes": 720956,
+          "sha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+          "triangles": 3354,
+          "elapsedMs": 111,
+          "diagnostics": {
+            "species": "camel",
+            "url": "../.taste-skill/assets/runtime/camel.glb",
+            "state": "loaded",
+            "error": null,
+            "startedAt": 1795191334656,
+            "elapsedMs": 111,
+            "bytes": 720956,
+            "sha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+            "checks": [
+              {
+                "name": "glTF 2.0 asset",
+                "pass": true,
+                "detail": "2.0"
+              },
+              {
+                "name": "no unsupported required extension",
+                "pass": true,
+                "detail": []
+              },
+              {
+                "name": "skinned geometry present",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "within triangle ceiling",
+                "pass": true,
+                "detail": 3354
+              },
+              {
+                "name": "animation clips present",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "finite bounds",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Bip01 Head_027",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Bip01 Neck_020",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Bip01 L Hand_00",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Bip01 R Hand_032",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Bip01 L Foot_09",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Bip01 R Foot_015",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "seat bone",
+                "pass": true,
+                "detail": [
+                  "Bip01 Spine2_019",
+                  "Bip01 Spine1_018",
+                  "Bip01 Spine_05"
+                ]
+              }
+            ]
+          }
+        },
+        "info": {
+          "source": "imported",
+          "version": "original-mount-v2",
+          "kind": "camel",
+          "mesh": "Object_7",
+          "vertices": 2012,
+          "triangles": 3354,
+          "bones": 39,
+          "materials": 1,
+          "asset": {
+            "url": "../.taste-skill/assets/runtime/camel.glb",
+            "sha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+            "bytes": 720956
+          },
+          "clips": [
+            "Take 001",
+            "Take 001_1",
+            "Take 001_2",
+            "Take 001_3",
+            "Take 001_4"
+          ],
+          "active": "Take 001",
+          "clipTime": 0,
+          "duration": 2,
+          "distanceKeyed": false,
+          "time": 0,
+          "distance": 0,
+          "speed": 0,
+          "contacts": [
+            {
+              "leg": "FL",
+              "bone": "Bip01_L_Hand_00",
+              "x": 0.0699,
+              "y": 0.0892,
+              "z": -0.1397,
+              "ground": 0.0136,
+              "jointHeight": 0.0756
+            },
+            {
+              "leg": "FR",
+              "bone": "Bip01_R_Hand_032",
+              "x": -0.1489,
+              "y": 0.0892,
+              "z": -0.0472,
+              "ground": 0.0116,
+              "jointHeight": 0.0776
+            },
+            {
+              "leg": "BL",
+              "bone": "Bip01_L_Foot_09",
+              "x": -0.1534,
+              "y": 0.1053,
+              "z": -0.7127,
+              "ground": 0.0113,
+              "jointHeight": 0.094
+            },
+            {
+              "leg": "BR",
+              "bone": "Bip01_R_Foot_015",
+              "x": -0.4044,
+              "y": 0.1053,
+              "z": -0.6066,
+              "ground": 0.0091,
+              "jointHeight": 0.0962
+            }
+          ],
+          "reachedAll": false,
+          "maxContactErr": null,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "attachments": {
+            "seat": {
+              "name": "Mount.Seat",
+              "local": [
+                -0.00001,
+                0.9838,
+                -0.27812
+              ]
+            },
+            "pack": {
+              "name": "Mount.Pack",
+              "local": [
+                -0.00001,
+                0.9838,
+                -0.27812
+              ]
+            },
+            "head": {
+              "name": "Mount.Bridle",
+              "local": [
+                0,
+                1.25622,
+                0.36761
+              ]
+            },
+            "neck": {
+              "name": "Mount.Neck",
+              "local": [
+                -0.00001,
+                0.9628,
+                -0.10553
+              ]
+            }
+          },
+          "staticMergeSafe": true,
+          "rejectedForPackedRest": "Take 001_3"
+        },
+        "diagnostics": [
+          {
+            "species": "camel",
+            "url": "../.taste-skill/assets/runtime/camel.glb",
+            "state": "loaded",
+            "error": null,
+            "startedAt": 1795191334656,
+            "elapsedMs": 111,
+            "bytes": 720956,
+            "sha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+            "checks": [
+              {
+                "name": "glTF 2.0 asset",
+                "pass": true,
+                "detail": "2.0"
+              },
+              {
+                "name": "no unsupported required extension",
+                "pass": true,
+                "detail": []
+              },
+              {
+                "name": "skinned geometry present",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "within triangle ceiling",
+                "pass": true,
+                "detail": 3354
+              },
+              {
+                "name": "animation clips present",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "finite bounds",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Bip01 Head_027",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Bip01 Neck_020",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Bip01 L Hand_00",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Bip01 R Hand_032",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Bip01 L Foot_09",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "attachment/contact bone Bip01 R Foot_015",
+                "pass": true,
+                "detail": null
+              },
+              {
+                "name": "seat bone",
+                "pass": true,
+                "detail": [
+                  "Bip01 Spine2_019",
+                  "Bip01 Spine1_018",
+                  "Bip01 Spine_05"
+                ]
+              }
+            ]
+          }
+        ],
+        "fallbackVisible": false,
+        "importedReady": true,
+        "decisionAt": 451.3000000715256,
+        "firstFrameAt": 454,
+        "requestsAt": 192.30000007152557,
+        "frames": 4,
+        "position": [
+          0,
+          0.013,
+          0
+        ]
+      },
+      "interacted": {
+        "frames0": 5,
+        "frames1": 8,
+        "interactions": 2,
+        "cameraMoved": true,
+        "orbit": {
+          "yaw": 0.89,
+          "pitch": 0.36
+        },
+        "seek": {
+          "x": 1.2,
+          "z": -0.4,
+          "heading": 0.9,
+          "time": 0.5,
+          "distance": 1.4,
+          "speed": 0.8,
+          "heightAt": {},
+          "clip": "idle"
+        },
+        "info": {
+          "source": "imported",
+          "version": "original-mount-v2",
+          "kind": "camel",
+          "mesh": "Object_7",
+          "vertices": 2012,
+          "triangles": 3354,
+          "bones": 39,
+          "materials": 1,
+          "asset": {
+            "url": "../.taste-skill/assets/runtime/camel.glb",
+            "sha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+            "bytes": 720956
+          },
+          "clips": [
+            "Take 001",
+            "Take 001_1",
+            "Take 001_2",
+            "Take 001_3",
+            "Take 001_4"
+          ],
+          "active": "Take 001_1",
+          "clipTime": 0.56,
+          "duration": 1.2,
+          "distanceKeyed": true,
+          "time": 0.5,
+          "distance": 1.4,
+          "speed": 0.8,
+          "contacts": [
+            {
+              "leg": "FL",
+              "bone": "Bip01_L_Hand_00",
+              "x": 1.1519,
+              "y": 0.1627,
+              "z": -0.5152,
+              "ground": 0.0231,
+              "jointHeight": 0.1396
+            },
+            {
+              "leg": "FR",
+              "bone": "Bip01_R_Hand_032",
+              "x": 1.1008,
+              "y": 0.1008,
+              "z": -0.3724,
+              "ground": 0.0227,
+              "jointHeight": 0.0781
+            },
+            {
+              "leg": "BL",
+              "bone": "Bip01_L_Foot_09",
+              "x": 0.8919,
+              "y": 0.1339,
+              "z": -0.7553,
+              "ground": 0.0207,
+              "jointHeight": 0.1132
+            },
+            {
+              "leg": "BR",
+              "bone": "Bip01_R_Foot_015",
+              "x": 0.4377,
+              "y": 0.1295,
+              "z": -0.894,
+              "ground": 0.0165,
+              "jointHeight": 0.113
+            }
+          ],
+          "reachedAll": false,
+          "maxContactErr": null,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "attachments": {
+            "seat": {
+              "name": "Mount.Seat",
+              "local": [
+                -0.0263,
+                0.96127,
+                -0.27845
+              ]
+            },
+            "pack": {
+              "name": "Mount.Pack",
+              "local": [
+                -0.0263,
+                0.96127,
+                -0.27845
+              ]
+            },
+            "head": {
+              "name": "Mount.Bridle",
+              "local": [
+                -0.00982,
+                1.32477,
+                0.31625
+              ]
+            },
+            "neck": {
+              "name": "Mount.Neck",
+              "local": [
+                -0.02017,
+                0.96418,
+                -0.10472
+              ]
+            }
+          },
+          "staticMergeSafe": true,
+          "rejectedForPackedRest": "Take 001_3"
+        }
+      },
+      "after": {
+        "mode": "loaded",
+        "source": "imported",
+        "mount": false,
+        "importedReady": true
+      },
+      "consoleErrors": []
+    },
+    {
+      "id": "404-camel",
+      "viewport": "portrait",
+      "expect": "fallback",
+      "before": {
+        "ready": true,
+        "mode": "fallback",
+        "preload": {
+          "species": "camel",
+          "url": "../.taste-skill/assets/runtime/not-there.glb",
+          "state": "failed",
+          "error": "HTTP 404 while fetching mount",
+          "bytes": null,
+          "sha256": null,
+          "elapsedMs": 32,
+          "diagnostics": {
+            "species": "camel",
+            "url": "../.taste-skill/assets/runtime/not-there.glb",
+            "state": "failed",
+            "error": "HTTP 404 while fetching mount",
+            "startedAt": 1795191336497,
+            "elapsedMs": 32,
+            "bytes": null,
+            "sha256": null,
+            "checks": []
+          }
+        },
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "camel",
+          "mesh": "CamelGeneratedSkin",
+          "vertices": 3091,
+          "triangles": 6034,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "kneel",
+            "rest"
+          ],
+          "active": "idle",
+          "time": 0,
+          "distance": 0,
+          "speed": 0,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 0.047,
+              "z": 0.637,
+              "ground": 0.013,
+              "footY": 0.015,
+              "err": 0.0019,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": 0.424,
+              "z": 0.477,
+              "ground": 0.017,
+              "footY": 0.017,
+              "err": 0.0002,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": -0.461,
+              "z": -0.565,
+              "ground": 0.009,
+              "footY": 0.0116,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.0234
+            },
+            {
+              "leg": "HR",
+              "x": -0.084,
+              "z": -0.725,
+              "ground": 0.012,
+              "footY": 0.0149,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.0221
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.003,
+          "rest": false,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "staticMergeSafe": true
+        },
+        "diagnostics": [
+          {
+            "species": "camel",
+            "url": "../.taste-skill/assets/runtime/not-there.glb",
+            "state": "failed",
+            "error": "HTTP 404 while fetching mount",
+            "startedAt": 1795191336497,
+            "elapsedMs": 32,
+            "bytes": null,
+            "sha256": null,
+            "checks": []
+          }
+        ],
+        "fallbackVisible": true,
+        "importedReady": false,
+        "decisionAt": 473,
+        "firstFrameAt": 474.8000000715256,
+        "requestsAt": 215,
+        "frames": 7,
+        "position": [
+          0,
+          0.013,
+          0
+        ]
+      },
+      "interacted": {
+        "frames0": 8,
+        "frames1": 11,
+        "interactions": 2,
+        "cameraMoved": true,
+        "orbit": {
+          "yaw": 0.89,
+          "pitch": 0.36
+        },
+        "seek": {
+          "x": 1.2,
+          "z": -0.4,
+          "heading": 0.9,
+          "time": 0.5,
+          "distance": 1.4,
+          "speed": 0.8,
+          "heightAt": {},
+          "clip": "idle"
+        },
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "camel",
+          "mesh": "CamelGeneratedSkin",
+          "vertices": 3091,
+          "triangles": 6034,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "kneel",
+            "rest"
+          ],
+          "active": "idle",
+          "time": 0.5,
+          "distance": 1.4,
+          "speed": 0.8,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 1.616,
+              "z": 0.192,
+              "ground": 0.027,
+              "footY": 0.0268,
+              "err": 0,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": 1.677,
+              "z": -0.283,
+              "ground": 0.027,
+              "footY": 0.074,
+              "err": 0.0468,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": 0.617,
+              "z": -0.601,
+              "ground": 0.018,
+              "footY": 0.0214,
+              "err": 0.003,
+              "reached": true,
+              "extend": 0.0243
+            },
+            {
+              "leg": "HR",
+              "x": 0.615,
+              "z": -1.126,
+              "ground": 0.018,
+              "footY": 0.0561,
+              "err": 0.0383,
+              "reached": true,
+              "extend": 0
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.0468,
+          "rest": false,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "staticMergeSafe": true
+        }
+      },
+      "after": {
+        "mode": "fallback",
+        "source": "generated",
+        "mount": true,
+        "importedReady": false
+      },
+      "consoleErrors": []
+    }
+  ],
+  "consoleErrors": []
+}

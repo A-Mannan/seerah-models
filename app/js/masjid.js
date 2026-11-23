@@ -1760,7 +1760,9 @@
     ],
     umayyad: [
       { t0: 0, t1: 0.5, p0: [152, 64, -118], p1: [118, 70, -138], l0: [-14, 10, 20], l1: [-14, 12, 22],
-        portrait: { p0: [206, 96, -160], p1: [168, 104, -186], l0: [-14, 10, 20], l1: [-14, 12, 22] } },
+        /* portrait: a steep three-quarter so the courtyard's depth runs up the
+           tall frame and the whole footprint fits — the plan is the story */
+        portrait: { p0: [88, 99, -70], p1: [76, 88, -60], l0: [0, 2, 0], l1: [0, 2, 2] } },
       { t0: 0.5, t1: 1.001, p0: [6, 10, 34], p1: [8, 8.5, 26], l0: [17.6, 4.2, 6], l1: [17.6, 3.8, 2],
         portrait: { p0: [4, 12, 38], p1: [7, 10, 30], l0: [17.6, 4.2, 6], l1: [17.6, 3.8, 2] } }
     ],

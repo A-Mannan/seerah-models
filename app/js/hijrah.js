@@ -2688,7 +2688,9 @@
     { key: 'evGuide', label: 'the guide · ʿAbdullāh ibn Urayqiṭ', e: 'HIJ-011', x: -206, y: 9, z: 124, ph: [2], tRange: [0.80, 0.99], priority: 4 },
     /* Suraqah */
     { key: 'evSuraqah', label: 'Surāqah (RA) · the pursuer', e: 'HIJ-018', x: CREST.x, y: 9, z: CREST.z, ph: [3], tRange: [0.04, 0.28], priority: 5 },
-    { key: 'evSink', label: 'the horse sinks to its chest', e: 'HIJ-018', x: CREST.x, y: 5, z: CREST.z + 2, ph: [3], tRange: [0.26, 0.50], priority: 5 },
+    /* the slip marks the crest; it appears only once the horse is actually at
+       it, so it never hovers over empty dune ahead of the rider */
+    { key: 'evSink', label: 'the horse sinks to its chest', e: 'HIJ-018', x: CREST.x, y: 4, z: CREST.z + 2, ph: [3], tRange: [0.44, 0.50], priority: 5 },
     { key: 'evAsk', label: 'he asks for safety · and is forgiven', e: 'HIJ-018', x: CREST.x + 2, y: 12, z: CREST.z - 2, ph: [3], tRange: [0.48, 0.70], priority: 5 },
     { key: 'evScreen', label: 'he turns back · and screens them', e: 'HIJ-018', x: CREST.x + 6, y: 8, z: CREST.z + 4, ph: [3], tRange: [0.68, 0.97], priority: 5 },
     /* the tent */
@@ -2954,8 +2956,10 @@
     ],
     suraqah: [
       /* the horse down to its chest, the pair already past the crest */
-      { t0: 0, t1: 0.52, p0: [-222, 5.0, 148], p1: [-218, 4.6, 144], l0: [-204, 1.5, 132], l1: [-203, 1.5, 131],
-        portrait: { p0: [-228, 7.4, 153], p1: [-224, 7.0, 148], l0: [-204, 2.1, 132], l1: [-203, 2.1, 131] } },
+      /* close on the sinking horse above the local dune (ground-relative y):
+         the pair already past at left, the pursuit down to its chest at right */
+      { t0: 0, t1: 0.52, p0: [-216, 5.0, 142], p1: [-213, 4.8, 139.5], l0: [-204, 1.4, 132], l1: [-203, 1.4, 131],
+        portrait: { p0: [-214, 5.4, 140], p1: [-212.5, 5.1, 138.5], l0: [-204, 1.3, 132], l1: [-203.5, 1.3, 131.5] } },
       { t0: 0.52, t1: 1.001, p0: [-220, 14, 158], p1: [-212, 9, 148], l0: [-204, 1.5, 132], l1: [-200, 1.5, 130],
         portrait: { p0: [-226, 18, 166], p1: [-217, 12, 154], l0: [-204, 2.1, 132], l1: [-200, 2.1, 130] } }
     ],

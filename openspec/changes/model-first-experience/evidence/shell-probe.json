@@ -1,0 +1,566 @@
+{
+  "generatedFor": "model-first-experience tasks 3.1-3.6",
+  "cases": [
+    {
+      "route": "hijrah",
+      "viewport": "desktop",
+      "title": "Hijrah · The Seerah Atlas",
+      "lang": "en",
+      "dir": "ltr",
+      "play": {
+        "el": true,
+        "text": "play",
+        "pressed": "false"
+      },
+      "timeline": true,
+      "speed": true,
+      "reset": true,
+      "battles": true,
+      "map": true,
+      "sound": true,
+      "langBtn": true,
+      "walk": true,
+      "walkPressed": "false",
+      "barInside": true,
+      "deckInside": true,
+      "banner": true,
+      "err": false,
+      "info": {
+        "calls": 30,
+        "tris": 543818,
+        "geoms": 31
+      }
+    },
+    {
+      "route": "hijrah",
+      "viewport": "portrait",
+      "title": "Hijrah · The Seerah Atlas",
+      "lang": "en",
+      "dir": "ltr",
+      "play": {
+        "el": true,
+        "text": "play",
+        "pressed": "false"
+      },
+      "timeline": true,
+      "speed": true,
+      "reset": true,
+      "battles": true,
+      "map": true,
+      "sound": true,
+      "langBtn": true,
+      "walk": true,
+      "walkPressed": "false",
+      "barInside": true,
+      "deckInside": true,
+      "banner": true,
+      "err": false,
+      "info": {
+        "calls": 27,
+        "tris": 356100,
+        "geoms": 29
+      }
+    },
+    {
+      "route": "badr",
+      "viewport": "desktop",
+      "title": "Badr · The Seerah Atlas",
+      "lang": "en",
+      "dir": "ltr",
+      "play": {
+        "el": true,
+        "text": "play",
+        "pressed": "false"
+      },
+      "timeline": true,
+      "speed": true,
+      "reset": true,
+      "battles": true,
+      "map": true,
+      "sound": true,
+      "langBtn": true,
+      "walk": false,
+      "walkPressed": null,
+      "barInside": true,
+      "deckInside": true,
+      "banner": true,
+      "err": false,
+      "info": {
+        "calls": 191,
+        "tris": 935826,
+        "geoms": 190
+      }
+    },
+    {
+      "route": "badr",
+      "viewport": "portrait",
+      "title": "Badr · The Seerah Atlas",
+      "lang": "en",
+      "dir": "ltr",
+      "play": {
+        "el": true,
+        "text": "play",
+        "pressed": "false"
+      },
+      "timeline": true,
+      "speed": true,
+      "reset": true,
+      "battles": true,
+      "map": true,
+      "sound": true,
+      "langBtn": true,
+      "walk": false,
+      "walkPressed": null,
+      "barInside": true,
+      "deckInside": true,
+      "banner": true,
+      "err": false,
+      "info": {
+        "calls": 191,
+        "tris": 935106,
+        "geoms": 190
+      }
+    },
+    {
+      "route": "uhud",
+      "viewport": "desktop",
+      "title": "Uhud · The Seerah Atlas",
+      "lang": "en",
+      "dir": "ltr",
+      "play": {
+        "el": true,
+        "text": "play",
+        "pressed": "false"
+      },
+      "timeline": true,
+      "speed": true,
+      "reset": true,
+      "battles": true,
+      "map": true,
+      "sound": true,
+      "langBtn": true,
+      "walk": false,
+      "walkPressed": null,
+      "barInside": true,
+      "deckInside": true,
+      "banner": true,
+      "err": false,
+      "info": {
+        "calls": 112,
+        "tris": 2353590,
+        "geoms": 108
+      }
+    },
+    {
+      "route": "uhud",
+      "viewport": "portrait",
+      "title": "Uhud · The Seerah Atlas",
+      "lang": "en",
+      "dir": "ltr",
+      "play": {
+        "el": true,
+        "text": "play",
+        "pressed": "false"
+      },
+      "timeline": true,
+      "speed": true,
+      "reset": true,
+      "battles": true,
+      "map": true,
+      "sound": true,
+      "langBtn": true,
+      "walk": false,
+      "walkPressed": null,
+      "barInside": true,
+      "deckInside": true,
+      "banner": true,
+      "err": false,
+      "info": {
+        "calls": 107,
+        "tris": 2353206,
+        "geoms": 105
+      }
+    },
+    {
+      "route": "khandaq",
+      "viewport": "desktop",
+      "title": "Khandaq · The Seerah Atlas",
+      "lang": "en",
+      "dir": "ltr",
+      "play": {
+        "el": true,
+        "text": "play",
+        "pressed": "false"
+      },
+      "timeline": true,
+      "speed": true,
+      "reset": true,
+      "battles": true,
+      "map": true,
+      "sound": true,
+      "langBtn": true,
+      "walk": false,
+      "walkPressed": null,
+      "barInside": true,
+      "deckInside": true,
+      "banner": true,
+      "err": false,
+      "info": {
+        "calls": 169,
+        "tris": 6177910,
+        "geoms": 171
+      }
+    },
+    {
+      "route": "khandaq",
+      "viewport": "portrait",
+      "title": "Khandaq · The Seerah Atlas",
+      "lang": "en",
+      "dir": "ltr",
+      "play": {
+        "el": true,
+        "text": "play",
+        "pressed": "false"
+      },
+      "timeline": true,
+      "speed": true,
+      "reset": true,
+      "battles": true,
+      "map": true,
+      "sound": true,
+      "langBtn": true,
+      "walk": false,
+      "walkPressed": null,
+      "barInside": true,
+      "deckInside": true,
+      "banner": true,
+      "err": false,
+      "info": {
+        "calls": 164,
+        "tris": 6177646,
+        "geoms": 170
+      }
+    },
+    {
+      "route": "khaybar",
+      "viewport": "desktop",
+      "title": "Khaybar · The Seerah Atlas",
+      "lang": "en",
+      "dir": "ltr",
+      "play": {
+        "el": true,
+        "text": "play",
+        "pressed": "false"
+      },
+      "timeline": true,
+      "speed": true,
+      "reset": true,
+      "battles": true,
+      "map": true,
+      "sound": true,
+      "langBtn": true,
+      "walk": false,
+      "walkPressed": null,
+      "barInside": true,
+      "deckInside": true,
+      "banner": true,
+      "err": false,
+      "info": {
+        "calls": 120,
+        "tris": 1084130,
+        "geoms": 117
+      }
+    },
+    {
+      "route": "khaybar",
+      "viewport": "portrait",
+      "title": "Khaybar · The Seerah Atlas",
+      "lang": "en",
+      "dir": "ltr",
+      "play": {
+        "el": true,
+        "text": "play",
+        "pressed": "false"
+      },
+      "timeline": true,
+      "speed": true,
+      "reset": true,
+      "battles": true,
+      "map": true,
+      "sound": true,
+      "langBtn": true,
+      "walk": false,
+      "walkPressed": null,
+      "barInside": true,
+      "deckInside": true,
+      "banner": true,
+      "err": false,
+      "info": {
+        "calls": 118,
+        "tris": 1076498,
+        "geoms": 117
+      }
+    },
+    {
+      "route": "mutah",
+      "viewport": "desktop",
+      "title": "Muʿtah · The Seerah Atlas",
+      "lang": "en",
+      "dir": "ltr",
+      "play": {
+        "el": true,
+        "text": "play",
+        "pressed": "false"
+      },
+      "timeline": true,
+      "speed": true,
+      "reset": true,
+      "battles": true,
+      "map": true,
+      "sound": true,
+      "langBtn": true,
+      "walk": false,
+      "walkPressed": null,
+      "barInside": true,
+      "deckInside": true,
+      "banner": true,
+      "err": false,
+      "info": {
+        "calls": 92,
+        "tris": 4307055,
+        "geoms": 92
+      }
+    },
+    {
+      "route": "mutah",
+      "viewport": "portrait",
+      "title": "Muʿtah · The Seerah Atlas",
+      "lang": "en",
+      "dir": "ltr",
+      "play": {
+        "el": true,
+        "text": "play",
+        "pressed": "false"
+      },
+      "timeline": true,
+      "speed": true,
+      "reset": true,
+      "battles": true,
+      "map": true,
+      "sound": true,
+      "langBtn": true,
+      "walk": false,
+      "walkPressed": null,
+      "barInside": true,
+      "deckInside": true,
+      "banner": true,
+      "err": false,
+      "info": {
+        "calls": 90,
+        "tris": 4299495,
+        "geoms": 90
+      }
+    },
+    {
+      "route": "makkah",
+      "viewport": "desktop",
+      "title": "Makkah · The Seerah Atlas",
+      "lang": "en",
+      "dir": "ltr",
+      "play": {
+        "el": true,
+        "text": "play",
+        "pressed": "false"
+      },
+      "timeline": true,
+      "speed": true,
+      "reset": true,
+      "battles": true,
+      "map": true,
+      "sound": true,
+      "langBtn": true,
+      "walk": false,
+      "walkPressed": null,
+      "barInside": true,
+      "deckInside": true,
+      "banner": true,
+      "err": false,
+      "info": {
+        "calls": 117,
+        "tris": 523587,
+        "geoms": 119
+      }
+    },
+    {
+      "route": "makkah",
+      "viewport": "portrait",
+      "title": "Makkah · The Seerah Atlas",
+      "lang": "en",
+      "dir": "ltr",
+      "play": {
+        "el": true,
+        "text": "play",
+        "pressed": "false"
+      },
+      "timeline": true,
+      "speed": true,
+      "reset": true,
+      "battles": true,
+      "map": true,
+      "sound": true,
+      "langBtn": true,
+      "walk": false,
+      "walkPressed": null,
+      "barInside": true,
+      "deckInside": true,
+      "banner": true,
+      "err": false,
+      "info": {
+        "calls": 115,
+        "tris": 447875,
+        "geoms": 119
+      }
+    },
+    {
+      "route": "hunayn",
+      "viewport": "desktop",
+      "title": "Ḥunayn · The Seerah Atlas",
+      "lang": "en",
+      "dir": "ltr",
+      "play": {
+        "el": true,
+        "text": "play",
+        "pressed": "false"
+      },
+      "timeline": true,
+      "speed": true,
+      "reset": true,
+      "battles": true,
+      "map": true,
+      "sound": true,
+      "langBtn": true,
+      "walk": false,
+      "walkPressed": null,
+      "barInside": true,
+      "deckInside": true,
+      "banner": true,
+      "err": false,
+      "info": {
+        "calls": 195,
+        "tris": 5268334,
+        "geoms": 196
+      }
+    },
+    {
+      "route": "hunayn",
+      "viewport": "portrait",
+      "title": "Ḥunayn · The Seerah Atlas",
+      "lang": "en",
+      "dir": "ltr",
+      "play": {
+        "el": true,
+        "text": "play",
+        "pressed": "false"
+      },
+      "timeline": true,
+      "speed": true,
+      "reset": true,
+      "battles": true,
+      "map": true,
+      "sound": true,
+      "langBtn": true,
+      "walk": false,
+      "walkPressed": null,
+      "barInside": true,
+      "deckInside": true,
+      "banner": true,
+      "err": false,
+      "info": {
+        "calls": 36,
+        "tris": 5251650,
+        "geoms": 156
+      }
+    },
+    {
+      "route": "masjid",
+      "viewport": "desktop",
+      "title": "Masjid an-Nabawī · The Seerah Atlas",
+      "lang": "en",
+      "dir": "ltr",
+      "play": {
+        "el": true,
+        "text": "play",
+        "pressed": "false"
+      },
+      "timeline": true,
+      "speed": true,
+      "reset": true,
+      "battles": true,
+      "map": false,
+      "sound": true,
+      "langBtn": true,
+      "walk": false,
+      "walkPressed": null,
+      "barInside": true,
+      "deckInside": true,
+      "banner": true,
+      "err": false,
+      "info": {
+        "calls": 23,
+        "tris": 126866,
+        "geoms": 20
+      }
+    },
+    {
+      "route": "masjid",
+      "viewport": "portrait",
+      "title": "Masjid an-Nabawī · The Seerah Atlas",
+      "lang": "en",
+      "dir": "ltr",
+      "play": {
+        "el": true,
+        "text": "play",
+        "pressed": "false"
+      },
+      "timeline": true,
+      "speed": true,
+      "reset": true,
+      "battles": true,
+      "map": false,
+      "sound": true,
+      "langBtn": true,
+      "walk": false,
+      "walkPressed": null,
+      "barInside": true,
+      "deckInside": true,
+      "banner": true,
+      "err": false,
+      "info": {
+        "calls": 21,
+        "tris": 126862,
+        "geoms": 20
+      }
+    }
+  ],
+  "language": {
+    "ur": {
+      "lang": "ur",
+      "dir": "rtl",
+      "play": "چلائیں",
+      "walk": "چلیں",
+      "phases": [
+        "رات",
+        "غار",
+        "راستہ"
+      ],
+      "timeline": "میدان کی ٹائم لائن: گھسیٹ کر آگے پیچھے کریں"
+    },
+    "walking": {
+      "hint": "چلنے کے لیے WASD یا تیر · دیکھنے کے لیے گھسیٹیں · تیز کے لیے شفٹ · واپسی کے لیے esc",
+      "pressed": "true",
+      "aria": "نمونے کے منظر پر واپس",
+      "dir": "rtl"
+    }
+  },
+  "consoleErrors": []
+}

@@ -1,0 +1,261 @@
+{
+  "generatedFor": "model-first-experience tasks 4.1-4.5",
+  "pilot": "hijrah",
+  "cases": [
+    {
+      "viewport": "desktop",
+      "orbitCam": [
+        224.1,
+        4.2,
+        341.4
+      ],
+      "entered": {
+        "active": true,
+        "p": [
+          216.566,
+          1.62,
+          320.566
+        ],
+        "ground": 0,
+        "clearance": 1.62,
+        "yaw": -2.7798,
+        "pitch": -0.04,
+        "steps": 0,
+        "radius": 0.24,
+        "eye": 1.62,
+        "bounds": {
+          "x0": 194,
+          "x1": 238,
+          "z0": 298,
+          "z1": 342
+        },
+        "collisions": 0,
+        "cells": 9640,
+        "buildMs": 0
+      },
+      "padMove": {
+        "from": [
+          216.566,
+          1.62,
+          320.566
+        ],
+        "to": [
+          216.07,
+          1.62,
+          320.435
+        ],
+        "d": 0.513,
+        "clearance": 1.62
+      },
+      "padDom": null,
+      "look": {
+        "before": -2.7798,
+        "after": -2.9718
+      },
+      "keyMove": {
+        "from": [
+          216.07,
+          1.62,
+          320.435
+        ],
+        "to": [
+          216.007,
+          1.62,
+          320.435
+        ],
+        "d": 0.063,
+        "inside": true,
+        "clearance": 1.62
+      },
+      "space": {
+        "before": false,
+        "after": false
+      },
+      "resized": {
+        "active": true,
+        "info": {
+          "active": true,
+          "p": [
+            216.007,
+            1.62,
+            320.435
+          ],
+          "ground": 0,
+          "clearance": 1.62,
+          "yaw": -2.9718,
+          "pitch": -0.04,
+          "steps": 120,
+          "radius": 0.24,
+          "eye": 1.62,
+          "bounds": {
+            "x0": 194,
+            "x1": 238,
+            "z0": 298,
+            "z1": 342
+          },
+          "collisions": 0,
+          "cells": 9640,
+          "buildMs": 0
+        }
+      },
+      "relocated": {
+        "from": [
+          216.007,
+          1.62,
+          320.435
+        ],
+        "to": [
+          216.566,
+          1.62,
+          320.566
+        ],
+        "steps": 0,
+        "clearance": 1.62
+      },
+      "resumed": {
+        "d": 0,
+        "clearance": 1.62
+      },
+      "exited": {
+        "active": false,
+        "pressed": "false",
+        "body": false,
+        "cam": [
+          -215,
+          20.4,
+          94.6
+        ]
+      }
+    },
+    {
+      "viewport": "portrait",
+      "orbitCam": [
+        226.9,
+        6.6,
+        348.4
+      ],
+      "entered": {
+        "active": true,
+        "p": [
+          216,
+          1.62,
+          319
+        ],
+        "ground": 0,
+        "clearance": 1.62,
+        "yaw": -2.8108,
+        "pitch": -0.04,
+        "steps": 0,
+        "radius": 0.24,
+        "eye": 1.62,
+        "bounds": {
+          "x0": 194,
+          "x1": 238,
+          "z0": 297,
+          "z1": 341
+        },
+        "collisions": 0,
+        "cells": 9488,
+        "buildMs": 0
+      },
+      "padMove": {
+        "from": [
+          216,
+          1.62,
+          319
+        ],
+        "to": [
+          215.545,
+          1.62,
+          317.676
+        ],
+        "d": 1.4,
+        "clearance": 1.62
+      },
+      "padDom": {
+        "d": 0.528,
+        "clearance": 1.62
+      },
+      "look": {
+        "before": -2.8108,
+        "after": -3.0028
+      },
+      "keyMove": {
+        "from": [
+          215.263,
+          1.62,
+          317.23
+        ],
+        "to": [
+          215.205,
+          1.62,
+          317.23
+        ],
+        "d": 0.058,
+        "inside": true,
+        "clearance": 1.62
+      },
+      "space": {
+        "before": false,
+        "after": false
+      },
+      "resized": {
+        "active": true,
+        "info": {
+          "active": true,
+          "p": [
+            215.205,
+            1.62,
+            317.23
+          ],
+          "ground": 0,
+          "clearance": 1.62,
+          "yaw": -3.0028,
+          "pitch": -0.04,
+          "steps": 144,
+          "radius": 0.24,
+          "eye": 1.62,
+          "bounds": {
+            "x0": 194,
+            "x1": 238,
+            "z0": 297,
+            "z1": 341
+          },
+          "collisions": 0,
+          "cells": 9488,
+          "buildMs": 0
+        }
+      },
+      "relocated": {
+        "from": [
+          215.205,
+          1.62,
+          317.23
+        ],
+        "to": [
+          216,
+          1.62,
+          319
+        ],
+        "steps": 0,
+        "clearance": 1.62
+      },
+      "resumed": {
+        "d": 0,
+        "clearance": 1.62
+      },
+      "exited": {
+        "active": false,
+        "pressed": "false",
+        "body": false,
+        "cam": [
+          -209.1,
+          25.1,
+          100.5
+        ]
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "nonPilot": "walk control absent on the eight unreviewed fields"
+}

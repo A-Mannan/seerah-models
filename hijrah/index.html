@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0b100e">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#d9d8d1">
+<meta name="color-scheme" content="light">
 <title>Hijrah · The Seerah Atlas</title>
 <meta name="description" content="The Hijrah as an interactive 3D terrain model: the night departure from Makkah, the two she-camels in the lane, the cave of Jabal Thawr with its mouth left empty, the search below the ledge, the sea-shore road with ʿĀmir ibn Fuhayrah walking ahead, the noon halt at Umm Maʿbad's tent, Suraqah sinking in the sand, Qubāʾ and the first mosque, the entry into Madīnah and the welcome. Faceless figures; the Prophet ﷺ is never depicted.">
 <link rel="icon" href="../assets/landing/favicon.svg" type="image/svg+xml">
@@ -18,99 +18,93 @@
      night to sepia, so the scene drops it while the night key is up */
   body.is-night .grade-warm { opacity: 0; }
 
-  /* a field name over basalt or shadow needs the bone ink: the shared muted
-     ink disappears on Thawr's rock and on the mosque roof */
-  .hud-label.is-land-name { color: #efe6d2; background: rgba(14, 12, 10, 0.66); }
-  .hud-label.is-land { color: #efe6d2; background: rgba(14, 12, 10, 0.5); padding: 2px 6px; }
-
   /* the survey: the model seen whole. A brass road over the relief, a pip at
      every station, and the caravan token walking the line as the reel plays. */
   .tool-view { gap: 7px; }
   .tool-view .tool-icon { width: 15px; height: 15px; }
-  .tool-view[aria-pressed="true"] { color: var(--bone); background: rgba(200, 168, 75, 0.16); }
+  .tool-view[aria-pressed="true"] { color: var(--ink); background: rgba(122, 90, 18, 0.14); }
   .view-short { display: none; }
   @media (max-width: 700px) {
     .brand em { display: none; }
     .view-long { display: none; }
     .view-short { display: inline; }
   }
+  /* the survey stage is printed on the same stone paper as the running head:
+     a plate caption, a key, a strip of station labels. No glass, no glow. */
   .map-stage { position: fixed; inset: 0; z-index: 6; pointer-events: none; }
   .map-stage[hidden] { display: none; }
   .map-plate {
     position: absolute; left: var(--edge); top: calc(70px + env(safe-area-inset-top, 0px));
-    max-width: 344px; padding: 12px 15px 13px;
-    background: linear-gradient(180deg, rgba(249, 243, 229, 0.86), rgba(243, 235, 217, 0.74)); /* taste-skill-ignore: the survey plate is a paper scrim over the model */
-    border: 1px solid rgba(120, 94, 42, 0.20);
-    box-shadow: 0 3px 22px rgba(58, 42, 18, 0.13), inset 0 0 0 1px rgba(255, 252, 244, 0.55);
-    backdrop-filter: blur(7px);
+    max-width: 344px; padding: 13px 16px 14px 14px;
+    background: rgba(217, 216, 209, 0.95);
+    border-inline-start: 3px solid var(--brass-ink);
   }
   .map-kicker {
-    margin: 0 0 4px; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase;
-    color: #7d5f22; text-shadow: 0 1px 0 rgba(248, 241, 225, 0.72);
+    margin: 0 0 5px; font-size: 12px; letter-spacing: 0.02em;
+    color: var(--brass-ink);
   }
   .map-title {
     margin: 0; font-family: var(--display); font-weight: 400; font-size: 32px; line-height: 1.1;
-    color: #241f16; letter-spacing: -0.01em;
-    text-shadow: 0 1px 0 rgba(250, 244, 230, 0.55);
+    color: var(--ink); letter-spacing: -0.01em;
   }
   .map-sub {
-    margin: 6px 0 0; font-size: 12px; color: #574b38;
-    text-shadow: 0 1px 0 rgba(250, 244, 230, 0.6);
+    margin: 7px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--ink-3);
   }
   .map-legend {
     position: absolute; left: var(--edge); bottom: calc(132px + env(safe-area-inset-bottom, 0px));
-    display: grid; gap: 6px; font-size: 11.5px; color: #4f4432;
-    padding: 9px 12px 10px;
-    background: rgba(247, 240, 224, 0.72);
-    border: 1px solid rgba(120, 94, 42, 0.18);
-    backdrop-filter: blur(6px);
+    display: grid; gap: 7px; font-size: 12px; color: var(--ink-2);
+    padding: 10px 13px 11px;
+    background: rgba(217, 216, 209, 0.95);
+    border-inline-start: 2px solid var(--brass-ink);
   }
-  .map-legend p { margin: 0; display: flex; align-items: center; gap: 8px; }
-  .map-key-route { width: 18px; height: 2px; background: #8a6a28; box-shadow: 0 0 6px rgba(138, 106, 40, 0.55); }
-  .map-key-stop { width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid #8a6a28; background: rgba(247, 240, 224, 0.8); }
-  .map-key-token { width: 7px; height: 7px; transform: rotate(45deg); background: #8a6a28; }
+  .map-legend p { margin: 0; display: flex; align-items: center; gap: 9px; }
+  .map-key-route { width: 18px; height: 2px; background: var(--brass-ink); }
+  .map-key-stop { width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--brass-ink); }
+  .map-key-token { width: 7px; height: 7px; transform: rotate(45deg); background: var(--brass-ink); }
   .map-actions {
-    position: absolute; right: var(--edge); bottom: calc(132px + env(safe-area-inset-bottom, 0px));
-    pointer-events: auto;
+    position: absolute; right: var(--edge); top: calc(70px + env(safe-area-inset-top, 0px));
+    display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
+    pointer-events: auto; text-align: end;
   }
+  .map-actions-row { display: flex; gap: 8px; }
   .map-btn {
-    appearance: none; border: 1px solid rgba(120, 94, 42, 0.34); background: rgba(247, 240, 224, 0.82);
-    color: #2c261b; font: inherit; font-size: 12px; padding: 9px 14px; border-radius: 2px;
-    cursor: pointer; backdrop-filter: blur(6px);
-    box-shadow: 0 1px 12px rgba(50, 38, 18, 0.12);
+    appearance: none; border: 0; border-inline-start: 2px solid var(--brass-ink);
+    background: rgba(217, 216, 209, 0.95);
+    color: var(--ink); font: inherit; font-size: 12.5px; padding: 10px 14px 10px 12px;
+    cursor: pointer;
+    transition: background 0.15s var(--ease), color 0.15s var(--ease);
   }
-  .map-btn:hover { border-color: rgba(120, 94, 42, 0.65); background: #fbf5e6; }
+  .map-btn:hover { background: var(--ink); color: var(--page); }
   .map-hint {
-    position: absolute; left: 50%; transform: translateX(-50%);
-    bottom: calc(120px + env(safe-area-inset-bottom, 0px));
-    margin: 0; font-size: 11px; color: #4f4432; white-space: nowrap;
-    padding: 5px 11px; background: rgba(247, 240, 224, 0.66);
-    border: 1px solid rgba(120, 94, 42, 0.14); backdrop-filter: blur(5px);
+    margin: 0; font-size: 12px; color: var(--ink-3); white-space: nowrap;
+    padding: 7px 13px; background: rgba(217, 216, 209, 0.95);
+    border-inline-end: 2px solid var(--brass-ink);
   }
   .map-labels { position: absolute; inset: 0; }
   .map-stop {
     position: absolute; transform: translate(-50%, -50%);
-    appearance: none; border: 1px solid rgba(120, 94, 42, 0.24); border-radius: 2px;
-    background: rgba(247, 240, 224, 0.78); box-shadow: 0 1px 4px rgba(50, 38, 18, 0.14);
-    padding: 3px 8px 3px 7px; margin: 0;
-    color: #2c261b; font: inherit; font-size: 12px; font-weight: 500; letter-spacing: 0.005em;
+    appearance: none; border: 0; border-inline-start: 2px solid var(--brass-ink);
+    background: rgba(217, 216, 209, 0.95);
+    padding: 4px 9px 4px 8px; margin: 0;
+    color: var(--ink); font: inherit; font-size: 12px; font-weight: 500; letter-spacing: 0.005em;
     cursor: pointer; pointer-events: auto; white-space: nowrap;
-    display: flex; align-items: center; gap: 6px;
+    display: flex; align-items: center; gap: 7px;
   }
   .map-stop::before {
     content: ""; width: 6px; height: 6px; flex: none; border-radius: 50%;
-    border: 1.4px solid #8a6a28; background: #f7f0e0;
+    border: 1.4px solid var(--brass-ink);
     transition: background 0.15s, transform 0.15s;
   }
   .map-stop:hover, .map-stop:focus-visible {
-    color: #14110c; background: #fbf5e6; border-color: rgba(120, 94, 42, 0.55); outline: none;
+    background: var(--ink); color: var(--page); outline: none;
   }
-  .map-stop:hover::before, .map-stop:focus-visible::before { background: #8a6a28; transform: scale(1.2); }
-  .map-stop.is-now { color: #14110c; background: rgba(240, 218, 163, 0.94); border-color: rgba(138, 106, 40, 0.6); }
-  .map-stop.is-now::before { background: #8a6a28; box-shadow: 0 0 10px rgba(138, 106, 40, 0.75); }
+  .map-stop:hover::before, .map-stop:focus-visible::before { background: var(--page); transform: scale(1.2); }
+  .map-stop.is-now { background: var(--brass-ink); color: #f2ecd8; }
+  .map-stop.is-now::before { background: #f2ecd8; }
+  /* the travelling pip: one quiet brass echo, no glow */
   .map-stop.is-now::after {
     content: ""; position: absolute; left: 7px; top: 50%; width: 6px; height: 6px;
-    margin-top: -3px; border-radius: 50%; border: 1px solid rgba(138, 106, 40, 0.7);
+    margin-top: -3px; border-radius: 50%; border: 1px solid rgba(242, 236, 216, 0.8);
     animation: mapPulse 2.4s ease-out infinite;
   }
   @keyframes mapPulse {
@@ -122,14 +116,21 @@
   @keyframes mapIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   @media (max-width: 700px) {
     .map-title { font-size: 24px; }
-    .map-plate { top: calc(62px + env(safe-area-inset-top, 0px)); max-width: 250px; }
-    .map-sub { font-size: 11px; }
+    .map-plate { top: calc(62px + env(safe-area-inset-top, 0px)); max-width: 262px; }
+    .map-sub { font-size: 11.5px; }
     .map-legend { display: none; }
-    .map-actions { right: auto; left: var(--edge); bottom: calc(126px + env(safe-area-inset-bottom, 0px)); }
+    .map-actions {
+      top: auto; right: auto; left: var(--edge);
+      bottom: calc(126px + env(safe-area-inset-bottom, 0px));
+      align-items: flex-start; text-align: start;
+    }
     .map-hint { display: none; }
-    .map-stop { font-size: 11px; padding: 3px 7px 3px 6px; }
+    .map-stop { font-size: 11.5px; padding: 4px 8px 4px 7px; }
   }
+  body.is-ur .map-kicker { font-family: var(--urdu); font-size: 12.5px; line-height: 2; letter-spacing: 0; }
   body.is-ur .map-title { font-family: var(--urdu); font-size: 30px; line-height: 1.6; }
+  body.is-ur .map-sub { font-family: var(--urdu); font-size: 12.5px; line-height: 2; }
+  body.is-ur .map-btn { font-family: var(--urdu); font-size: 13px; line-height: 1.9; padding-block: 7px; }
   body.is-ur .map-stop { font-family: var(--urdu); font-size: 13px; line-height: 1.55; }
   @media (max-width: 700px) { body.is-ur .map-title { font-size: 24px; } }
 </style>
@@ -155,7 +156,7 @@
 
 <header class="bar">
   <h1 class="brand">
-    <a class="brand-link" href="../index.html" aria-label="The Seerah Atlas — all eight fields" data-i18n-aria="homeAria">
+    <a class="brand-link" href="../index.html" aria-label="The Seerah Atlas — all nine fields" data-i18n-aria="homeAria">
       <svg class="mark" viewBox="0 0 20 22" aria-hidden="true" focusable="false"><rect x="8.6" y="1" width="1.8" height="20" fill="currentColor"/><rect x="10.4" y="3" width="8.6" height="6" fill="currentColor"/></svg>
       <span class="brand-name" data-i18n="brand">hijrah <em>· the migration</em></span>
     </a>
@@ -199,10 +200,12 @@
   </div>
   <div class="map-labels" id="mapLabels"></div>
   <div class="map-actions">
-    <button id="mapSheet" class="map-btn" type="button" data-i18n="surveySheet">the drawn sheet</button>
-    <button id="mapFilm" class="map-btn" type="button" data-i18n="surveyFilm">return to the journey</button>
+    <p class="map-hint" data-i18n="surveyHint">drag to turn the sheet · scroll to zoom · choose a station</p>
+    <div class="map-actions-row">
+      <button id="mapSheet" class="map-btn" type="button" data-i18n="surveySheet">the drawn sheet</button>
+      <button id="mapFilm" class="map-btn" type="button" data-i18n="surveyFilm">return to the journey</button>
+    </div>
   </div>
-  <p class="map-hint" data-i18n="surveyHint">drag to turn the sheet · scroll to zoom · choose a station</p>
 </section>
 
 <div class="legend" role="group" aria-label="field key" data-i18n-aria="fieldKey">

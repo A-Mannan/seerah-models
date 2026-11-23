@@ -1,0 +1,2094 @@
+{
+  "generatedFor": "task 2.2",
+  "cases": [
+    {
+      "kind": "horse",
+      "viewport": "desktop",
+      "mode": "loaded",
+      "ready": true,
+      "preload": {
+        "species": "horse",
+        "url": "../.taste-skill/assets/runtime/horse.glb",
+        "state": "loaded",
+        "bytes": 884424,
+        "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+        "triangles": 3902,
+        "elapsedMs": 158,
+        "diagnostics": {
+          "species": "horse",
+          "url": "../.taste-skill/assets/runtime/horse.glb",
+          "state": "loaded",
+          "error": null,
+          "startedAt": 1795190993034,
+          "elapsedMs": 158,
+          "bytes": 884424,
+          "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+          "checks": [
+            {
+              "name": "glTF 2.0 asset",
+              "pass": true,
+              "detail": "2.0"
+            },
+            {
+              "name": "no unsupported required extension",
+              "pass": true,
+              "detail": []
+            },
+            {
+              "name": "skinned geometry present",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "within triangle ceiling",
+              "pass": true,
+              "detail": 3902
+            },
+            {
+              "name": "animation clips present",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "finite bounds",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Head_024",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Neck.001_023",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Foot.F.L_032",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Foot.F.R_037",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Foot.B.L_010",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Foot.B.R_019",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "seat bone",
+              "pass": true,
+              "detail": [
+                "Spine.002_05",
+                "Spine.003_020",
+                "Spine.001_04"
+              ]
+            }
+          ]
+        }
+      },
+      "importedMeta": {
+        "species": "horse",
+        "url": "../.taste-skill/assets/runtime/horse.glb",
+        "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+        "bytes": 884424,
+        "triangles": 3902,
+        "vertices": 7828,
+        "bones": 66,
+        "clips": [
+          "Armature|ArmatureAction",
+          "Armature|Run",
+          "Armature|Run_Left",
+          "Armature|Run_Right",
+          "Armature|Run_To_Stop",
+          "Armature|Walk",
+          "Armature|Walk_Left",
+          "Armature|Walk_Right"
+        ],
+        "cycleDistance": 2.2,
+        "rejectedForPackedRest": null
+      },
+      "info": {
+        "source": "imported",
+        "version": "original-mount-v2",
+        "kind": "horse",
+        "mesh": "Object_13",
+        "vertices": 7828,
+        "triangles": 3902,
+        "bones": 66,
+        "materials": 6,
+        "asset": {
+          "url": "../.taste-skill/assets/runtime/horse.glb",
+          "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+          "bytes": 884424
+        },
+        "clips": [
+          "Armature|ArmatureAction",
+          "Armature|Run",
+          "Armature|Run_Left",
+          "Armature|Run_Right",
+          "Armature|Run_To_Stop",
+          "Armature|Walk",
+          "Armature|Walk_Left",
+          "Armature|Walk_Right"
+        ],
+        "active": "Armature|ArmatureAction",
+        "clipTime": 0,
+        "duration": 1.033333,
+        "distanceKeyed": false,
+        "time": 0,
+        "distance": 0,
+        "speed": 0,
+        "contacts": [
+          {
+            "leg": "FL",
+            "bone": "FootFL_032",
+            "x": 0.6493,
+            "y": 1.6803,
+            "z": 1.318,
+            "ground": 0.0179,
+            "jointHeight": 1.6624
+          },
+          {
+            "leg": "FR",
+            "bone": "FootFR_037",
+            "x": 0.4717,
+            "y": 1.667,
+            "z": 1.3339,
+            "ground": 0.0162,
+            "jointHeight": 1.6508
+          },
+          {
+            "leg": "BL",
+            "bone": "FootBL_010",
+            "x": 0.4248,
+            "y": 1.6919,
+            "z": 0.7694,
+            "ground": 0.0165,
+            "jointHeight": 1.6754
+          },
+          {
+            "leg": "BR",
+            "bone": "FootBR_019",
+            "x": 0.2553,
+            "y": 1.6883,
+            "z": 0.8308,
+            "ground": 0.0149,
+            "jointHeight": 1.6734
+          }
+        ],
+        "reachedAll": false,
+        "maxContactErr": null,
+        "rider": false,
+        "tack": true,
+        "reins": 0,
+        "attachments": {
+          "seat": {
+            "name": "Mount.Seat",
+            "local": [
+              -0.00612,
+              2.2676,
+              1.12753
+            ]
+          },
+          "pack": {
+            "name": "Mount.Pack",
+            "local": [
+              -0.00612,
+              2.2676,
+              1.12753
+            ]
+          },
+          "head": {
+            "name": "Mount.Bridle",
+            "local": [
+              0,
+              2.4829,
+              1.6954
+            ]
+          },
+          "neck": {
+            "name": "Mount.Neck",
+            "local": [
+              0,
+              2.43975,
+              1.61543
+            ]
+          }
+        },
+        "staticMergeSafe": true,
+        "rejectedForPackedRest": null
+      },
+      "meshes": [
+        {
+          "name": "Object_13",
+          "skinned": true,
+          "keep": true,
+          "dynamicRoot": true,
+          "visible": true,
+          "tris": 1824
+        },
+        {
+          "name": "Object_14",
+          "skinned": true,
+          "keep": true,
+          "dynamicRoot": true,
+          "visible": true,
+          "tris": 324
+        },
+        {
+          "name": "Object_16",
+          "skinned": true,
+          "keep": true,
+          "dynamicRoot": true,
+          "visible": true,
+          "tris": 104
+        },
+        {
+          "name": "Object_17",
+          "skinned": true,
+          "keep": true,
+          "dynamicRoot": true,
+          "visible": true,
+          "tris": 826
+        },
+        {
+          "name": "Object_18",
+          "skinned": true,
+          "keep": true,
+          "dynamicRoot": true,
+          "visible": false,
+          "tris": 180
+        },
+        {
+          "name": "Object_19",
+          "skinned": true,
+          "keep": true,
+          "dynamicRoot": true,
+          "visible": true,
+          "tris": 16
+        },
+        {
+          "name": "Object_21",
+          "skinned": true,
+          "keep": true,
+          "dynamicRoot": true,
+          "visible": false,
+          "tris": 628
+        }
+      ],
+      "boneCount": 66,
+      "rootKeep": true,
+      "rootDynamic": true,
+      "sceneKeep": true,
+      "sceneDynamic": true,
+      "names": [
+        "seat",
+        "pack",
+        "head",
+        "neck",
+        "FL",
+        "FR",
+        "BL",
+        "BR"
+      ],
+      "attachments": {
+        "seat": "Mount.Seat",
+        "pack": "Mount.Pack",
+        "head": "Mount.Bridle",
+        "neck": "Mount.Neck",
+        "FL": "FootFL_032",
+        "FR": "FootFR_037",
+        "BL": "FootBL_010",
+        "BR": "FootBR_019"
+      },
+      "cloneBoneCounts": [
+        66,
+        66
+      ],
+      "clonePositions": [
+        [
+          3,
+          0.033,
+          1
+        ],
+        [
+          -3,
+          -0.01,
+          2
+        ]
+      ],
+      "cloneRootsIndependent": true,
+      "walk": {
+        "source": "imported",
+        "version": "original-mount-v2",
+        "kind": "horse",
+        "mesh": "Object_13",
+        "vertices": 7828,
+        "triangles": 3902,
+        "bones": 66,
+        "materials": 6,
+        "asset": {
+          "url": "../.taste-skill/assets/runtime/horse.glb",
+          "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+          "bytes": 884424
+        },
+        "clips": [
+          "Armature|ArmatureAction",
+          "Armature|Run",
+          "Armature|Run_Left",
+          "Armature|Run_Right",
+          "Armature|Run_To_Stop",
+          "Armature|Walk",
+          "Armature|Walk_Left",
+          "Armature|Walk_Right"
+        ],
+        "active": "Armature|Walk",
+        "clipTime": 0.563636,
+        "duration": 1.033333,
+        "distanceKeyed": true,
+        "time": 0.37,
+        "distance": 1.2,
+        "speed": 1,
+        "contacts": [
+          {
+            "leg": "FL",
+            "bone": "FootFL_032",
+            "x": 0.6534,
+            "y": 1.6847,
+            "z": 1.3408,
+            "ground": 0.0179,
+            "jointHeight": 1.6668
+          },
+          {
+            "leg": "FR",
+            "bone": "FootFR_037",
+            "x": 0.5794,
+            "y": 1.7618,
+            "z": 1.556,
+            "ground": 0.0168,
+            "jointHeight": 1.745
+          },
+          {
+            "leg": "BL",
+            "bone": "FootBL_010",
+            "x": 0.3882,
+            "y": 1.7038,
+            "z": 0.701,
+            "ground": 0.0163,
+            "jointHeight": 1.6876
+          },
+          {
+            "leg": "BR",
+            "bone": "FootBR_019",
+            "x": 0.3778,
+            "y": 1.7397,
+            "z": 1.1024,
+            "ground": 0.0157,
+            "jointHeight": 1.724
+          }
+        ],
+        "reachedAll": false,
+        "maxContactErr": null,
+        "rider": false,
+        "tack": true,
+        "reins": 0,
+        "attachments": {
+          "seat": {
+            "name": "Mount.Seat",
+            "local": [
+              -0.00707,
+              2.2662,
+              1.12792
+            ]
+          },
+          "pack": {
+            "name": "Mount.Pack",
+            "local": [
+              -0.00707,
+              2.2662,
+              1.12792
+            ]
+          },
+          "head": {
+            "name": "Mount.Bridle",
+            "local": [
+              0,
+              2.49078,
+              1.69137
+            ]
+          },
+          "neck": {
+            "name": "Mount.Neck",
+            "local": [
+              0,
+              2.44602,
+              1.61228
+            ]
+          }
+        },
+        "staticMergeSafe": true,
+        "rejectedForPackedRest": null
+      },
+      "repeat": {
+        "source": "imported",
+        "version": "original-mount-v2",
+        "kind": "horse",
+        "mesh": "Object_13",
+        "vertices": 7828,
+        "triangles": 3902,
+        "bones": 66,
+        "materials": 6,
+        "asset": {
+          "url": "../.taste-skill/assets/runtime/horse.glb",
+          "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+          "bytes": 884424
+        },
+        "clips": [
+          "Armature|ArmatureAction",
+          "Armature|Run",
+          "Armature|Run_Left",
+          "Armature|Run_Right",
+          "Armature|Run_To_Stop",
+          "Armature|Walk",
+          "Armature|Walk_Left",
+          "Armature|Walk_Right"
+        ],
+        "active": "Armature|Walk",
+        "clipTime": 0.563636,
+        "duration": 1.033333,
+        "distanceKeyed": true,
+        "time": 0.37,
+        "distance": 1.2,
+        "speed": 1,
+        "contacts": [
+          {
+            "leg": "FL",
+            "bone": "FootFL_032",
+            "x": 0.6534,
+            "y": 1.6847,
+            "z": 1.3408,
+            "ground": 0.0179,
+            "jointHeight": 1.6668
+          },
+          {
+            "leg": "FR",
+            "bone": "FootFR_037",
+            "x": 0.5794,
+            "y": 1.7618,
+            "z": 1.556,
+            "ground": 0.0168,
+            "jointHeight": 1.745
+          },
+          {
+            "leg": "BL",
+            "bone": "FootBL_010",
+            "x": 0.3882,
+            "y": 1.7038,
+            "z": 0.701,
+            "ground": 0.0163,
+            "jointHeight": 1.6876
+          },
+          {
+            "leg": "BR",
+            "bone": "FootBR_019",
+            "x": 0.3778,
+            "y": 1.7397,
+            "z": 1.1024,
+            "ground": 0.0157,
+            "jointHeight": 1.724
+          }
+        ],
+        "reachedAll": false,
+        "maxContactErr": null,
+        "rider": false,
+        "tack": true,
+        "reins": 0,
+        "attachments": {
+          "seat": {
+            "name": "Mount.Seat",
+            "local": [
+              -0.00707,
+              2.2662,
+              1.12792
+            ]
+          },
+          "pack": {
+            "name": "Mount.Pack",
+            "local": [
+              -0.00707,
+              2.2662,
+              1.12792
+            ]
+          },
+          "head": {
+            "name": "Mount.Bridle",
+            "local": [
+              0,
+              2.49078,
+              1.69137
+            ]
+          },
+          "neck": {
+            "name": "Mount.Neck",
+            "local": [
+              0,
+              2.44602,
+              1.61228
+            ]
+          }
+        },
+        "staticMergeSafe": true,
+        "rejectedForPackedRest": null
+      },
+      "deterministic": true,
+      "frames": 6
+    },
+    {
+      "kind": "horse",
+      "viewport": "portrait",
+      "mode": "loaded",
+      "ready": true,
+      "preload": {
+        "species": "horse",
+        "url": "../.taste-skill/assets/runtime/horse.glb",
+        "state": "loaded",
+        "bytes": 884424,
+        "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+        "triangles": 3902,
+        "elapsedMs": 69,
+        "diagnostics": {
+          "species": "horse",
+          "url": "../.taste-skill/assets/runtime/horse.glb",
+          "state": "loaded",
+          "error": null,
+          "startedAt": 1795190995766,
+          "elapsedMs": 69,
+          "bytes": 884424,
+          "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+          "checks": [
+            {
+              "name": "glTF 2.0 asset",
+              "pass": true,
+              "detail": "2.0"
+            },
+            {
+              "name": "no unsupported required extension",
+              "pass": true,
+              "detail": []
+            },
+            {
+              "name": "skinned geometry present",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "within triangle ceiling",
+              "pass": true,
+              "detail": 3902
+            },
+            {
+              "name": "animation clips present",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "finite bounds",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Head_024",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Neck.001_023",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Foot.F.L_032",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Foot.F.R_037",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Foot.B.L_010",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Foot.B.R_019",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "seat bone",
+              "pass": true,
+              "detail": [
+                "Spine.002_05",
+                "Spine.003_020",
+                "Spine.001_04"
+              ]
+            }
+          ]
+        }
+      },
+      "importedMeta": {
+        "species": "horse",
+        "url": "../.taste-skill/assets/runtime/horse.glb",
+        "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+        "bytes": 884424,
+        "triangles": 3902,
+        "vertices": 7828,
+        "bones": 66,
+        "clips": [
+          "Armature|ArmatureAction",
+          "Armature|Run",
+          "Armature|Run_Left",
+          "Armature|Run_Right",
+          "Armature|Run_To_Stop",
+          "Armature|Walk",
+          "Armature|Walk_Left",
+          "Armature|Walk_Right"
+        ],
+        "cycleDistance": 2.2,
+        "rejectedForPackedRest": null
+      },
+      "info": {
+        "source": "imported",
+        "version": "original-mount-v2",
+        "kind": "horse",
+        "mesh": "Object_13",
+        "vertices": 7828,
+        "triangles": 3902,
+        "bones": 66,
+        "materials": 6,
+        "asset": {
+          "url": "../.taste-skill/assets/runtime/horse.glb",
+          "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+          "bytes": 884424
+        },
+        "clips": [
+          "Armature|ArmatureAction",
+          "Armature|Run",
+          "Armature|Run_Left",
+          "Armature|Run_Right",
+          "Armature|Run_To_Stop",
+          "Armature|Walk",
+          "Armature|Walk_Left",
+          "Armature|Walk_Right"
+        ],
+        "active": "Armature|ArmatureAction",
+        "clipTime": 0,
+        "duration": 1.033333,
+        "distanceKeyed": false,
+        "time": 0,
+        "distance": 0,
+        "speed": 0,
+        "contacts": [
+          {
+            "leg": "FL",
+            "bone": "FootFL_032",
+            "x": 0.6493,
+            "y": 1.6803,
+            "z": 1.318,
+            "ground": 0.0179,
+            "jointHeight": 1.6624
+          },
+          {
+            "leg": "FR",
+            "bone": "FootFR_037",
+            "x": 0.4717,
+            "y": 1.667,
+            "z": 1.3339,
+            "ground": 0.0162,
+            "jointHeight": 1.6508
+          },
+          {
+            "leg": "BL",
+            "bone": "FootBL_010",
+            "x": 0.4248,
+            "y": 1.6919,
+            "z": 0.7694,
+            "ground": 0.0165,
+            "jointHeight": 1.6754
+          },
+          {
+            "leg": "BR",
+            "bone": "FootBR_019",
+            "x": 0.2553,
+            "y": 1.6883,
+            "z": 0.8308,
+            "ground": 0.0149,
+            "jointHeight": 1.6734
+          }
+        ],
+        "reachedAll": false,
+        "maxContactErr": null,
+        "rider": false,
+        "tack": true,
+        "reins": 0,
+        "attachments": {
+          "seat": {
+            "name": "Mount.Seat",
+            "local": [
+              -0.00612,
+              2.2676,
+              1.12753
+            ]
+          },
+          "pack": {
+            "name": "Mount.Pack",
+            "local": [
+              -0.00612,
+              2.2676,
+              1.12753
+            ]
+          },
+          "head": {
+            "name": "Mount.Bridle",
+            "local": [
+              0,
+              2.4829,
+              1.6954
+            ]
+          },
+          "neck": {
+            "name": "Mount.Neck",
+            "local": [
+              0,
+              2.43975,
+              1.61543
+            ]
+          }
+        },
+        "staticMergeSafe": true,
+        "rejectedForPackedRest": null
+      },
+      "meshes": [
+        {
+          "name": "Object_13",
+          "skinned": true,
+          "keep": true,
+          "dynamicRoot": true,
+          "visible": true,
+          "tris": 1824
+        },
+        {
+          "name": "Object_14",
+          "skinned": true,
+          "keep": true,
+          "dynamicRoot": true,
+          "visible": true,
+          "tris": 324
+        },
+        {
+          "name": "Object_16",
+          "skinned": true,
+          "keep": true,
+          "dynamicRoot": true,
+          "visible": true,
+          "tris": 104
+        },
+        {
+          "name": "Object_17",
+          "skinned": true,
+          "keep": true,
+          "dynamicRoot": true,
+          "visible": true,
+          "tris": 826
+        },
+        {
+          "name": "Object_18",
+          "skinned": true,
+          "keep": true,
+          "dynamicRoot": true,
+          "visible": false,
+          "tris": 180
+        },
+        {
+          "name": "Object_19",
+          "skinned": true,
+          "keep": true,
+          "dynamicRoot": true,
+          "visible": true,
+          "tris": 16
+        },
+        {
+          "name": "Object_21",
+          "skinned": true,
+          "keep": true,
+          "dynamicRoot": true,
+          "visible": false,
+          "tris": 628
+        }
+      ],
+      "boneCount": 66,
+      "rootKeep": true,
+      "rootDynamic": true,
+      "sceneKeep": true,
+      "sceneDynamic": true,
+      "names": [
+        "seat",
+        "pack",
+        "head",
+        "neck",
+        "FL",
+        "FR",
+        "BL",
+        "BR"
+      ],
+      "attachments": {
+        "seat": "Mount.Seat",
+        "pack": "Mount.Pack",
+        "head": "Mount.Bridle",
+        "neck": "Mount.Neck",
+        "FL": "FootFL_032",
+        "FR": "FootFR_037",
+        "BL": "FootBL_010",
+        "BR": "FootBR_019"
+      },
+      "cloneBoneCounts": [
+        66,
+        66
+      ],
+      "clonePositions": [
+        [
+          3,
+          0.033,
+          1
+        ],
+        [
+          -3,
+          -0.01,
+          2
+        ]
+      ],
+      "cloneRootsIndependent": true,
+      "walk": {
+        "source": "imported",
+        "version": "original-mount-v2",
+        "kind": "horse",
+        "mesh": "Object_13",
+        "vertices": 7828,
+        "triangles": 3902,
+        "bones": 66,
+        "materials": 6,
+        "asset": {
+          "url": "../.taste-skill/assets/runtime/horse.glb",
+          "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+          "bytes": 884424
+        },
+        "clips": [
+          "Armature|ArmatureAction",
+          "Armature|Run",
+          "Armature|Run_Left",
+          "Armature|Run_Right",
+          "Armature|Run_To_Stop",
+          "Armature|Walk",
+          "Armature|Walk_Left",
+          "Armature|Walk_Right"
+        ],
+        "active": "Armature|Walk",
+        "clipTime": 0.563636,
+        "duration": 1.033333,
+        "distanceKeyed": true,
+        "time": 0.37,
+        "distance": 1.2,
+        "speed": 1,
+        "contacts": [
+          {
+            "leg": "FL",
+            "bone": "FootFL_032",
+            "x": 0.6534,
+            "y": 1.6847,
+            "z": 1.3408,
+            "ground": 0.0179,
+            "jointHeight": 1.6668
+          },
+          {
+            "leg": "FR",
+            "bone": "FootFR_037",
+            "x": 0.5794,
+            "y": 1.7618,
+            "z": 1.556,
+            "ground": 0.0168,
+            "jointHeight": 1.745
+          },
+          {
+            "leg": "BL",
+            "bone": "FootBL_010",
+            "x": 0.3882,
+            "y": 1.7038,
+            "z": 0.701,
+            "ground": 0.0163,
+            "jointHeight": 1.6876
+          },
+          {
+            "leg": "BR",
+            "bone": "FootBR_019",
+            "x": 0.3778,
+            "y": 1.7397,
+            "z": 1.1024,
+            "ground": 0.0157,
+            "jointHeight": 1.724
+          }
+        ],
+        "reachedAll": false,
+        "maxContactErr": null,
+        "rider": false,
+        "tack": true,
+        "reins": 0,
+        "attachments": {
+          "seat": {
+            "name": "Mount.Seat",
+            "local": [
+              -0.00707,
+              2.2662,
+              1.12792
+            ]
+          },
+          "pack": {
+            "name": "Mount.Pack",
+            "local": [
+              -0.00707,
+              2.2662,
+              1.12792
+            ]
+          },
+          "head": {
+            "name": "Mount.Bridle",
+            "local": [
+              0,
+              2.49078,
+              1.69137
+            ]
+          },
+          "neck": {
+            "name": "Mount.Neck",
+            "local": [
+              0,
+              2.44602,
+              1.61228
+            ]
+          }
+        },
+        "staticMergeSafe": true,
+        "rejectedForPackedRest": null
+      },
+      "repeat": {
+        "source": "imported",
+        "version": "original-mount-v2",
+        "kind": "horse",
+        "mesh": "Object_13",
+        "vertices": 7828,
+        "triangles": 3902,
+        "bones": 66,
+        "materials": 6,
+        "asset": {
+          "url": "../.taste-skill/assets/runtime/horse.glb",
+          "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+          "bytes": 884424
+        },
+        "clips": [
+          "Armature|ArmatureAction",
+          "Armature|Run",
+          "Armature|Run_Left",
+          "Armature|Run_Right",
+          "Armature|Run_To_Stop",
+          "Armature|Walk",
+          "Armature|Walk_Left",
+          "Armature|Walk_Right"
+        ],
+        "active": "Armature|Walk",
+        "clipTime": 0.563636,
+        "duration": 1.033333,
+        "distanceKeyed": true,
+        "time": 0.37,
+        "distance": 1.2,
+        "speed": 1,
+        "contacts": [
+          {
+            "leg": "FL",
+            "bone": "FootFL_032",
+            "x": 0.6534,
+            "y": 1.6847,
+            "z": 1.3408,
+            "ground": 0.0179,
+            "jointHeight": 1.6668
+          },
+          {
+            "leg": "FR",
+            "bone": "FootFR_037",
+            "x": 0.5794,
+            "y": 1.7618,
+            "z": 1.556,
+            "ground": 0.0168,
+            "jointHeight": 1.745
+          },
+          {
+            "leg": "BL",
+            "bone": "FootBL_010",
+            "x": 0.3882,
+            "y": 1.7038,
+            "z": 0.701,
+            "ground": 0.0163,
+            "jointHeight": 1.6876
+          },
+          {
+            "leg": "BR",
+            "bone": "FootBR_019",
+            "x": 0.3778,
+            "y": 1.7397,
+            "z": 1.1024,
+            "ground": 0.0157,
+            "jointHeight": 1.724
+          }
+        ],
+        "reachedAll": false,
+        "maxContactErr": null,
+        "rider": false,
+        "tack": true,
+        "reins": 0,
+        "attachments": {
+          "seat": {
+            "name": "Mount.Seat",
+            "local": [
+              -0.00707,
+              2.2662,
+              1.12792
+            ]
+          },
+          "pack": {
+            "name": "Mount.Pack",
+            "local": [
+              -0.00707,
+              2.2662,
+              1.12792
+            ]
+          },
+          "head": {
+            "name": "Mount.Bridle",
+            "local": [
+              0,
+              2.49078,
+              1.69137
+            ]
+          },
+          "neck": {
+            "name": "Mount.Neck",
+            "local": [
+              0,
+              2.44602,
+              1.61228
+            ]
+          }
+        },
+        "staticMergeSafe": true,
+        "rejectedForPackedRest": null
+      },
+      "deterministic": true,
+      "frames": 6
+    },
+    {
+      "kind": "camel",
+      "viewport": "desktop",
+      "mode": "loaded",
+      "ready": true,
+      "preload": {
+        "species": "camel",
+        "url": "../.taste-skill/assets/runtime/camel.glb",
+        "state": "loaded",
+        "bytes": 720956,
+        "sha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+        "triangles": 3354,
+        "elapsedMs": 124,
+        "diagnostics": {
+          "species": "camel",
+          "url": "../.taste-skill/assets/runtime/camel.glb",
+          "state": "loaded",
+          "error": null,
+          "startedAt": 1795190997496,
+          "elapsedMs": 124,
+          "bytes": 720956,
+          "sha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+          "checks": [
+            {
+              "name": "glTF 2.0 asset",
+              "pass": true,
+              "detail": "2.0"
+            },
+            {
+              "name": "no unsupported required extension",
+              "pass": true,
+              "detail": []
+            },
+            {
+              "name": "skinned geometry present",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "within triangle ceiling",
+              "pass": true,
+              "detail": 3354
+            },
+            {
+              "name": "animation clips present",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "finite bounds",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Bip01 Head_027",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Bip01 Neck_020",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Bip01 L Hand_00",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Bip01 R Hand_032",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Bip01 L Foot_09",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Bip01 R Foot_015",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "seat bone",
+              "pass": true,
+              "detail": [
+                "Bip01 Spine2_019",
+                "Bip01 Spine1_018",
+                "Bip01 Spine_05"
+              ]
+            }
+          ]
+        }
+      },
+      "importedMeta": {
+        "species": "camel",
+        "url": "../.taste-skill/assets/runtime/camel.glb",
+        "sha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+        "bytes": 720956,
+        "triangles": 3354,
+        "vertices": 2012,
+        "bones": 39,
+        "clips": [
+          "Take 001",
+          "Take 001_1",
+          "Take 001_2",
+          "Take 001_3",
+          "Take 001_4"
+        ],
+        "cycleDistance": 3,
+        "rejectedForPackedRest": "Take 001_3"
+      },
+      "info": {
+        "source": "imported",
+        "version": "original-mount-v2",
+        "kind": "camel",
+        "mesh": "Object_7",
+        "vertices": 2012,
+        "triangles": 3354,
+        "bones": 39,
+        "materials": 1,
+        "asset": {
+          "url": "../.taste-skill/assets/runtime/camel.glb",
+          "sha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+          "bytes": 720956
+        },
+        "clips": [
+          "Take 001",
+          "Take 001_1",
+          "Take 001_2",
+          "Take 001_3",
+          "Take 001_4"
+        ],
+        "active": "Take 001",
+        "clipTime": 0,
+        "duration": 2,
+        "distanceKeyed": false,
+        "time": 0,
+        "distance": 0,
+        "speed": 0,
+        "contacts": [
+          {
+            "leg": "FL",
+            "bone": "Bip01_L_Hand_00",
+            "x": 0.0699,
+            "y": 0.0892,
+            "z": -0.1397,
+            "ground": 0.0136,
+            "jointHeight": 0.0756
+          },
+          {
+            "leg": "FR",
+            "bone": "Bip01_R_Hand_032",
+            "x": -0.1489,
+            "y": 0.0892,
+            "z": -0.0472,
+            "ground": 0.0116,
+            "jointHeight": 0.0776
+          },
+          {
+            "leg": "BL",
+            "bone": "Bip01_L_Foot_09",
+            "x": -0.1534,
+            "y": 0.1053,
+            "z": -0.7127,
+            "ground": 0.0113,
+            "jointHeight": 0.094
+          },
+          {
+            "leg": "BR",
+            "bone": "Bip01_R_Foot_015",
+            "x": -0.4044,
+            "y": 0.1053,
+            "z": -0.6066,
+            "ground": 0.0091,
+            "jointHeight": 0.0962
+          }
+        ],
+        "reachedAll": false,
+        "maxContactErr": null,
+        "rider": false,
+        "tack": true,
+        "reins": 0,
+        "attachments": {
+          "seat": {
+            "name": "Mount.Seat",
+            "local": [
+              -0.00001,
+              0.9838,
+              -0.27812
+            ]
+          },
+          "pack": {
+            "name": "Mount.Pack",
+            "local": [
+              -0.00001,
+              0.9838,
+              -0.27812
+            ]
+          },
+          "head": {
+            "name": "Mount.Bridle",
+            "local": [
+              0,
+              1.25622,
+              0.36761
+            ]
+          },
+          "neck": {
+            "name": "Mount.Neck",
+            "local": [
+              -0.00001,
+              0.9628,
+              -0.10553
+            ]
+          }
+        },
+        "staticMergeSafe": true,
+        "rejectedForPackedRest": "Take 001_3"
+      },
+      "meshes": [
+        {
+          "name": "Object_7",
+          "skinned": true,
+          "keep": true,
+          "dynamicRoot": true,
+          "visible": true,
+          "tris": 3354
+        }
+      ],
+      "boneCount": 39,
+      "rootKeep": true,
+      "rootDynamic": true,
+      "sceneKeep": true,
+      "sceneDynamic": true,
+      "names": [
+        "seat",
+        "pack",
+        "head",
+        "neck",
+        "FL",
+        "FR",
+        "BL",
+        "BR"
+      ],
+      "attachments": {
+        "seat": "Mount.Seat",
+        "pack": "Mount.Pack",
+        "head": "Mount.Bridle",
+        "neck": "Mount.Neck",
+        "FL": "Bip01_L_Hand_00",
+        "FR": "Bip01_R_Hand_032",
+        "BL": "Bip01_L_Foot_09",
+        "BR": "Bip01_R_Foot_015"
+      },
+      "cloneBoneCounts": [
+        39,
+        39
+      ],
+      "clonePositions": [
+        [
+          3,
+          0.033,
+          1
+        ],
+        [
+          -3,
+          -0.01,
+          2
+        ]
+      ],
+      "cloneRootsIndependent": true,
+      "walk": {
+        "source": "imported",
+        "version": "original-mount-v2",
+        "kind": "camel",
+        "mesh": "Object_7",
+        "vertices": 2012,
+        "triangles": 3354,
+        "bones": 39,
+        "materials": 1,
+        "asset": {
+          "url": "../.taste-skill/assets/runtime/camel.glb",
+          "sha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+          "bytes": 720956
+        },
+        "clips": [
+          "Take 001",
+          "Take 001_1",
+          "Take 001_2",
+          "Take 001_3",
+          "Take 001_4"
+        ],
+        "active": "Take 001_1",
+        "clipTime": 0.48,
+        "duration": 1.2,
+        "distanceKeyed": true,
+        "time": 0.37,
+        "distance": 1.2,
+        "speed": 1,
+        "contacts": [
+          {
+            "leg": "FL",
+            "bone": "Bip01_L_Hand_00",
+            "x": -0.0029,
+            "y": 0.1321,
+            "z": -0.1836,
+            "ground": 0.013,
+            "jointHeight": 0.1191
+          },
+          {
+            "leg": "FR",
+            "bone": "Bip01_R_Hand_032",
+            "x": -0.0791,
+            "y": 0.084,
+            "z": 0.0433,
+            "ground": 0.0123,
+            "jointHeight": 0.0717
+          },
+          {
+            "leg": "BL",
+            "bone": "Bip01_L_Foot_09",
+            "x": -0.1096,
+            "y": 0.1222,
+            "z": -0.4834,
+            "ground": 0.0118,
+            "jointHeight": 0.1104
+          },
+          {
+            "leg": "BR",
+            "bone": "Bip01_R_Foot_015",
+            "x": -0.425,
+            "y": 0.1146,
+            "z": -0.7881,
+            "ground": 0.0087,
+            "jointHeight": 0.1059
+          }
+        ],
+        "reachedAll": false,
+        "maxContactErr": null,
+        "rider": false,
+        "tack": true,
+        "reins": 0,
+        "attachments": {
+          "seat": {
+            "name": "Mount.Seat",
+            "local": [
+              -0.03224,
+              0.95192,
+              -0.27994
+            ]
+          },
+          "pack": {
+            "name": "Mount.Pack",
+            "local": [
+              -0.03224,
+              0.95192,
+              -0.27994
+            ]
+          },
+          "head": {
+            "name": "Mount.Bridle",
+            "local": [
+              -0.00682,
+              1.30266,
+              0.31917
+            ]
+          },
+          "neck": {
+            "name": "Mount.Neck",
+            "local": [
+              -0.02173,
+              0.95443,
+              -0.10642
+            ]
+          }
+        },
+        "staticMergeSafe": true,
+        "rejectedForPackedRest": "Take 001_3"
+      },
+      "repeat": {
+        "source": "imported",
+        "version": "original-mount-v2",
+        "kind": "camel",
+        "mesh": "Object_7",
+        "vertices": 2012,
+        "triangles": 3354,
+        "bones": 39,
+        "materials": 1,
+        "asset": {
+          "url": "../.taste-skill/assets/runtime/camel.glb",
+          "sha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+          "bytes": 720956
+        },
+        "clips": [
+          "Take 001",
+          "Take 001_1",
+          "Take 001_2",
+          "Take 001_3",
+          "Take 001_4"
+        ],
+        "active": "Take 001_1",
+        "clipTime": 0.48,
+        "duration": 1.2,
+        "distanceKeyed": true,
+        "time": 0.37,
+        "distance": 1.2,
+        "speed": 1,
+        "contacts": [
+          {
+            "leg": "FL",
+            "bone": "Bip01_L_Hand_00",
+            "x": -0.0029,
+            "y": 0.1321,
+            "z": -0.1836,
+            "ground": 0.013,
+            "jointHeight": 0.1191
+          },
+          {
+            "leg": "FR",
+            "bone": "Bip01_R_Hand_032",
+            "x": -0.0791,
+            "y": 0.084,
+            "z": 0.0433,
+            "ground": 0.0123,
+            "jointHeight": 0.0717
+          },
+          {
+            "leg": "BL",
+            "bone": "Bip01_L_Foot_09",
+            "x": -0.1096,
+            "y": 0.1222,
+            "z": -0.4834,
+            "ground": 0.0118,
+            "jointHeight": 0.1104
+          },
+          {
+            "leg": "BR",
+            "bone": "Bip01_R_Foot_015",
+            "x": -0.425,
+            "y": 0.1146,
+            "z": -0.7881,
+            "ground": 0.0087,
+            "jointHeight": 0.1059
+          }
+        ],
+        "reachedAll": false,
+        "maxContactErr": null,
+        "rider": false,
+        "tack": true,
+        "reins": 0,
+        "attachments": {
+          "seat": {
+            "name": "Mount.Seat",
+            "local": [
+              -0.03224,
+              0.95192,
+              -0.27994
+            ]
+          },
+          "pack": {
+            "name": "Mount.Pack",
+            "local": [
+              -0.03224,
+              0.95192,
+              -0.27994
+            ]
+          },
+          "head": {
+            "name": "Mount.Bridle",
+            "local": [
+              -0.00682,
+              1.30266,
+              0.31917
+            ]
+          },
+          "neck": {
+            "name": "Mount.Neck",
+            "local": [
+              -0.02173,
+              0.95443,
+              -0.10642
+            ]
+          }
+        },
+        "staticMergeSafe": true,
+        "rejectedForPackedRest": "Take 001_3"
+      },
+      "deterministic": true,
+      "frames": 6
+    },
+    {
+      "kind": "camel",
+      "viewport": "portrait",
+      "mode": "loaded",
+      "ready": true,
+      "preload": {
+        "species": "camel",
+        "url": "../.taste-skill/assets/runtime/camel.glb",
+        "state": "loaded",
+        "bytes": 720956,
+        "sha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+        "triangles": 3354,
+        "elapsedMs": 71,
+        "diagnostics": {
+          "species": "camel",
+          "url": "../.taste-skill/assets/runtime/camel.glb",
+          "state": "loaded",
+          "error": null,
+          "startedAt": 1795191000114,
+          "elapsedMs": 71,
+          "bytes": 720956,
+          "sha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+          "checks": [
+            {
+              "name": "glTF 2.0 asset",
+              "pass": true,
+              "detail": "2.0"
+            },
+            {
+              "name": "no unsupported required extension",
+              "pass": true,
+              "detail": []
+            },
+            {
+              "name": "skinned geometry present",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "within triangle ceiling",
+              "pass": true,
+              "detail": 3354
+            },
+            {
+              "name": "animation clips present",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "finite bounds",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Bip01 Head_027",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Bip01 Neck_020",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Bip01 L Hand_00",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Bip01 R Hand_032",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Bip01 L Foot_09",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Bip01 R Foot_015",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "seat bone",
+              "pass": true,
+              "detail": [
+                "Bip01 Spine2_019",
+                "Bip01 Spine1_018",
+                "Bip01 Spine_05"
+              ]
+            }
+          ]
+        }
+      },
+      "importedMeta": {
+        "species": "camel",
+        "url": "../.taste-skill/assets/runtime/camel.glb",
+        "sha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+        "bytes": 720956,
+        "triangles": 3354,
+        "vertices": 2012,
+        "bones": 39,
+        "clips": [
+          "Take 001",
+          "Take 001_1",
+          "Take 001_2",
+          "Take 001_3",
+          "Take 001_4"
+        ],
+        "cycleDistance": 3,
+        "rejectedForPackedRest": "Take 001_3"
+      },
+      "info": {
+        "source": "imported",
+        "version": "original-mount-v2",
+        "kind": "camel",
+        "mesh": "Object_7",
+        "vertices": 2012,
+        "triangles": 3354,
+        "bones": 39,
+        "materials": 1,
+        "asset": {
+          "url": "../.taste-skill/assets/runtime/camel.glb",
+          "sha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+          "bytes": 720956
+        },
+        "clips": [
+          "Take 001",
+          "Take 001_1",
+          "Take 001_2",
+          "Take 001_3",
+          "Take 001_4"
+        ],
+        "active": "Take 001",
+        "clipTime": 0,
+        "duration": 2,
+        "distanceKeyed": false,
+        "time": 0,
+        "distance": 0,
+        "speed": 0,
+        "contacts": [
+          {
+            "leg": "FL",
+            "bone": "Bip01_L_Hand_00",
+            "x": 0.0699,
+            "y": 0.0892,
+            "z": -0.1397,
+            "ground": 0.0136,
+            "jointHeight": 0.0756
+          },
+          {
+            "leg": "FR",
+            "bone": "Bip01_R_Hand_032",
+            "x": -0.1489,
+            "y": 0.0892,
+            "z": -0.0472,
+            "ground": 0.0116,
+            "jointHeight": 0.0776
+          },
+          {
+            "leg": "BL",
+            "bone": "Bip01_L_Foot_09",
+            "x": -0.1534,
+            "y": 0.1053,
+            "z": -0.7127,
+            "ground": 0.0113,
+            "jointHeight": 0.094
+          },
+          {
+            "leg": "BR",
+            "bone": "Bip01_R_Foot_015",
+            "x": -0.4044,
+            "y": 0.1053,
+            "z": -0.6066,
+            "ground": 0.0091,
+            "jointHeight": 0.0962
+          }
+        ],
+        "reachedAll": false,
+        "maxContactErr": null,
+        "rider": false,
+        "tack": true,
+        "reins": 0,
+        "attachments": {
+          "seat": {
+            "name": "Mount.Seat",
+            "local": [
+              -0.00001,
+              0.9838,
+              -0.27812
+            ]
+          },
+          "pack": {
+            "name": "Mount.Pack",
+            "local": [
+              -0.00001,
+              0.9838,
+              -0.27812
+            ]
+          },
+          "head": {
+            "name": "Mount.Bridle",
+            "local": [
+              0,
+              1.25622,
+              0.36761
+            ]
+          },
+          "neck": {
+            "name": "Mount.Neck",
+            "local": [
+              -0.00001,
+              0.9628,
+              -0.10553
+            ]
+          }
+        },
+        "staticMergeSafe": true,
+        "rejectedForPackedRest": "Take 001_3"
+      },
+      "meshes": [
+        {
+          "name": "Object_7",
+          "skinned": true,
+          "keep": true,
+          "dynamicRoot": true,
+          "visible": true,
+          "tris": 3354
+        }
+      ],
+      "boneCount": 39,
+      "rootKeep": true,
+      "rootDynamic": true,
+      "sceneKeep": true,
+      "sceneDynamic": true,
+      "names": [
+        "seat",
+        "pack",
+        "head",
+        "neck",
+        "FL",
+        "FR",
+        "BL",
+        "BR"
+      ],
+      "attachments": {
+        "seat": "Mount.Seat",
+        "pack": "Mount.Pack",
+        "head": "Mount.Bridle",
+        "neck": "Mount.Neck",
+        "FL": "Bip01_L_Hand_00",
+        "FR": "Bip01_R_Hand_032",
+        "BL": "Bip01_L_Foot_09",
+        "BR": "Bip01_R_Foot_015"
+      },
+      "cloneBoneCounts": [
+        39,
+        39
+      ],
+      "clonePositions": [
+        [
+          3,
+          0.033,
+          1
+        ],
+        [
+          -3,
+          -0.01,
+          2
+        ]
+      ],
+      "cloneRootsIndependent": true,
+      "walk": {
+        "source": "imported",
+        "version": "original-mount-v2",
+        "kind": "camel",
+        "mesh": "Object_7",
+        "vertices": 2012,
+        "triangles": 3354,
+        "bones": 39,
+        "materials": 1,
+        "asset": {
+          "url": "../.taste-skill/assets/runtime/camel.glb",
+          "sha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+          "bytes": 720956
+        },
+        "clips": [
+          "Take 001",
+          "Take 001_1",
+          "Take 001_2",
+          "Take 001_3",
+          "Take 001_4"
+        ],
+        "active": "Take 001_1",
+        "clipTime": 0.48,
+        "duration": 1.2,
+        "distanceKeyed": true,
+        "time": 0.37,
+        "distance": 1.2,
+        "speed": 1,
+        "contacts": [
+          {
+            "leg": "FL",
+            "bone": "Bip01_L_Hand_00",
+            "x": -0.0029,
+            "y": 0.1321,
+            "z": -0.1836,
+            "ground": 0.013,
+            "jointHeight": 0.1191
+          },
+          {
+            "leg": "FR",
+            "bone": "Bip01_R_Hand_032",
+            "x": -0.0791,
+            "y": 0.084,
+            "z": 0.0433,
+            "ground": 0.0123,
+            "jointHeight": 0.0717
+          },
+          {
+            "leg": "BL",
+            "bone": "Bip01_L_Foot_09",
+            "x": -0.1096,
+            "y": 0.1222,
+            "z": -0.4834,
+            "ground": 0.0118,
+            "jointHeight": 0.1104
+          },
+          {
+            "leg": "BR",
+            "bone": "Bip01_R_Foot_015",
+            "x": -0.425,
+            "y": 0.1146,
+            "z": -0.7881,
+            "ground": 0.0087,
+            "jointHeight": 0.1059
+          }
+        ],
+        "reachedAll": false,
+        "maxContactErr": null,
+        "rider": false,
+        "tack": true,
+        "reins": 0,
+        "attachments": {
+          "seat": {
+            "name": "Mount.Seat",
+            "local": [
+              -0.03224,
+              0.95192,
+              -0.27994
+            ]
+          },
+          "pack": {
+            "name": "Mount.Pack",
+            "local": [
+              -0.03224,
+              0.95192,
+              -0.27994
+            ]
+          },
+          "head": {
+            "name": "Mount.Bridle",
+            "local": [
+              -0.00682,
+              1.30266,
+              0.31917
+            ]
+          },
+          "neck": {
+            "name": "Mount.Neck",
+            "local": [
+              -0.02173,
+              0.95443,
+              -0.10642
+            ]
+          }
+        },
+        "staticMergeSafe": true,
+        "rejectedForPackedRest": "Take 001_3"
+      },
+      "repeat": {
+        "source": "imported",
+        "version": "original-mount-v2",
+        "kind": "camel",
+        "mesh": "Object_7",
+        "vertices": 2012,
+        "triangles": 3354,
+        "bones": 39,
+        "materials": 1,
+        "asset": {
+          "url": "../.taste-skill/assets/runtime/camel.glb",
+          "sha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+          "bytes": 720956
+        },
+        "clips": [
+          "Take 001",
+          "Take 001_1",
+          "Take 001_2",
+          "Take 001_3",
+          "Take 001_4"
+        ],
+        "active": "Take 001_1",
+        "clipTime": 0.48,
+        "duration": 1.2,
+        "distanceKeyed": true,
+        "time": 0.37,
+        "distance": 1.2,
+        "speed": 1,
+        "contacts": [
+          {
+            "leg": "FL",
+            "bone": "Bip01_L_Hand_00",
+            "x": -0.0029,
+            "y": 0.1321,
+            "z": -0.1836,
+            "ground": 0.013,
+            "jointHeight": 0.1191
+          },
+          {
+            "leg": "FR",
+            "bone": "Bip01_R_Hand_032",
+            "x": -0.0791,
+            "y": 0.084,
+            "z": 0.0433,
+            "ground": 0.0123,
+            "jointHeight": 0.0717
+          },
+          {
+            "leg": "BL",
+            "bone": "Bip01_L_Foot_09",
+            "x": -0.1096,
+            "y": 0.1222,
+            "z": -0.4834,
+            "ground": 0.0118,
+            "jointHeight": 0.1104
+          },
+          {
+            "leg": "BR",
+            "bone": "Bip01_R_Foot_015",
+            "x": -0.425,
+            "y": 0.1146,
+            "z": -0.7881,
+            "ground": 0.0087,
+            "jointHeight": 0.1059
+          }
+        ],
+        "reachedAll": false,
+        "maxContactErr": null,
+        "rider": false,
+        "tack": true,
+        "reins": 0,
+        "attachments": {
+          "seat": {
+            "name": "Mount.Seat",
+            "local": [
+              -0.03224,
+              0.95192,
+              -0.27994
+            ]
+          },
+          "pack": {
+            "name": "Mount.Pack",
+            "local": [
+              -0.03224,
+              0.95192,
+              -0.27994
+            ]
+          },
+          "head": {
+            "name": "Mount.Bridle",
+            "local": [
+              -0.00682,
+              1.30266,
+              0.31917
+            ]
+          },
+          "neck": {
+            "name": "Mount.Neck",
+            "local": [
+              -0.02173,
+              0.95443,
+              -0.10642
+            ]
+          }
+        },
+        "staticMergeSafe": true,
+        "rejectedForPackedRest": "Take 001_3"
+      },
+      "deterministic": true,
+      "frames": 6
+    }
+  ],
+  "consoleErrors": []
+}

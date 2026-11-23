@@ -1,0 +1,1626 @@
+{
+  "method": "Neutral-light source derivative turnaround; no rider, procedural tack or cargo.",
+  "captures": [
+    {
+      "ready": true,
+      "file": "../.taste-skill/assets/runtime/horse.glb",
+      "error": null,
+      "setupErrors": [],
+      "activeClip": [
+        "Armature|ArmatureAction"
+      ],
+      "bones": 66,
+      "count": 1,
+      "inventory": [
+        {
+          "name": "Object_13",
+          "skinned": true,
+          "visible": true,
+          "vertices": 3664,
+          "triangles": 1824,
+          "materials": [
+            "Horse_Skin"
+          ]
+        },
+        {
+          "name": "Object_14",
+          "skinned": true,
+          "visible": true,
+          "vertices": 648,
+          "triangles": 324,
+          "materials": [
+            "Black"
+          ]
+        },
+        {
+          "name": "Object_16",
+          "skinned": true,
+          "visible": true,
+          "vertices": 208,
+          "triangles": 104,
+          "materials": [
+            "Saddle"
+          ]
+        },
+        {
+          "name": "Object_17",
+          "skinned": true,
+          "visible": true,
+          "vertices": 1652,
+          "triangles": 826,
+          "materials": [
+            "DarkLeather"
+          ]
+        },
+        {
+          "name": "Object_18",
+          "skinned": true,
+          "visible": false,
+          "vertices": 360,
+          "triangles": 180,
+          "materials": [
+            "Metal"
+          ]
+        },
+        {
+          "name": "Object_19",
+          "skinned": true,
+          "visible": true,
+          "vertices": 32,
+          "triangles": 16,
+          "materials": [
+            "Mask"
+          ]
+        },
+        {
+          "name": "Object_21",
+          "skinned": true,
+          "visible": false,
+          "vertices": 1264,
+          "triangles": 628,
+          "materials": [
+            "Saddle"
+          ]
+        }
+      ],
+      "textureSlots": [],
+      "render": {
+        "frame": 8,
+        "calls": 6,
+        "triangles": 3102,
+        "points": 0,
+        "lines": 0
+      },
+      "id": "horse",
+      "view": "side",
+      "viewport": "desktop",
+      "plate": "mount-source-horse-side-desktop.png"
+    },
+    {
+      "ready": true,
+      "file": "../.taste-skill/assets/runtime/horse.glb",
+      "error": null,
+      "setupErrors": [],
+      "activeClip": [
+        "Armature|ArmatureAction"
+      ],
+      "bones": 66,
+      "count": 1,
+      "inventory": [
+        {
+          "name": "Object_13",
+          "skinned": true,
+          "visible": true,
+          "vertices": 3664,
+          "triangles": 1824,
+          "materials": [
+            "Horse_Skin"
+          ]
+        },
+        {
+          "name": "Object_14",
+          "skinned": true,
+          "visible": true,
+          "vertices": 648,
+          "triangles": 324,
+          "materials": [
+            "Black"
+          ]
+        },
+        {
+          "name": "Object_16",
+          "skinned": true,
+          "visible": true,
+          "vertices": 208,
+          "triangles": 104,
+          "materials": [
+            "Saddle"
+          ]
+        },
+        {
+          "name": "Object_17",
+          "skinned": true,
+          "visible": true,
+          "vertices": 1652,
+          "triangles": 826,
+          "materials": [
+            "DarkLeather"
+          ]
+        },
+        {
+          "name": "Object_18",
+          "skinned": true,
+          "visible": false,
+          "vertices": 360,
+          "triangles": 180,
+          "materials": [
+            "Metal"
+          ]
+        },
+        {
+          "name": "Object_19",
+          "skinned": true,
+          "visible": true,
+          "vertices": 32,
+          "triangles": 16,
+          "materials": [
+            "Mask"
+          ]
+        },
+        {
+          "name": "Object_21",
+          "skinned": true,
+          "visible": false,
+          "vertices": 1264,
+          "triangles": 628,
+          "materials": [
+            "Saddle"
+          ]
+        }
+      ],
+      "textureSlots": [],
+      "render": {
+        "frame": 8,
+        "calls": 6,
+        "triangles": 3102,
+        "points": 0,
+        "lines": 0
+      },
+      "id": "horse",
+      "view": "offside",
+      "viewport": "desktop",
+      "plate": "mount-source-horse-offside-desktop.png"
+    },
+    {
+      "ready": true,
+      "file": "../.taste-skill/assets/runtime/horse.glb",
+      "error": null,
+      "setupErrors": [],
+      "activeClip": [
+        "Armature|ArmatureAction"
+      ],
+      "bones": 66,
+      "count": 1,
+      "inventory": [
+        {
+          "name": "Object_13",
+          "skinned": true,
+          "visible": true,
+          "vertices": 3664,
+          "triangles": 1824,
+          "materials": [
+            "Horse_Skin"
+          ]
+        },
+        {
+          "name": "Object_14",
+          "skinned": true,
+          "visible": true,
+          "vertices": 648,
+          "triangles": 324,
+          "materials": [
+            "Black"
+          ]
+        },
+        {
+          "name": "Object_16",
+          "skinned": true,
+          "visible": true,
+          "vertices": 208,
+          "triangles": 104,
+          "materials": [
+            "Saddle"
+          ]
+        },
+        {
+          "name": "Object_17",
+          "skinned": true,
+          "visible": true,
+          "vertices": 1652,
+          "triangles": 826,
+          "materials": [
+            "DarkLeather"
+          ]
+        },
+        {
+          "name": "Object_18",
+          "skinned": true,
+          "visible": false,
+          "vertices": 360,
+          "triangles": 180,
+          "materials": [
+            "Metal"
+          ]
+        },
+        {
+          "name": "Object_19",
+          "skinned": true,
+          "visible": true,
+          "vertices": 32,
+          "triangles": 16,
+          "materials": [
+            "Mask"
+          ]
+        },
+        {
+          "name": "Object_21",
+          "skinned": true,
+          "visible": false,
+          "vertices": 1264,
+          "triangles": 628,
+          "materials": [
+            "Saddle"
+          ]
+        }
+      ],
+      "textureSlots": [],
+      "render": {
+        "frame": 8,
+        "calls": 6,
+        "triangles": 3102,
+        "points": 0,
+        "lines": 0
+      },
+      "id": "horse",
+      "view": "front",
+      "viewport": "desktop",
+      "plate": "mount-source-horse-front-desktop.png"
+    },
+    {
+      "ready": true,
+      "file": "../.taste-skill/assets/runtime/horse.glb",
+      "error": null,
+      "setupErrors": [],
+      "activeClip": [
+        "Armature|ArmatureAction"
+      ],
+      "bones": 66,
+      "count": 1,
+      "inventory": [
+        {
+          "name": "Object_13",
+          "skinned": true,
+          "visible": true,
+          "vertices": 3664,
+          "triangles": 1824,
+          "materials": [
+            "Horse_Skin"
+          ]
+        },
+        {
+          "name": "Object_14",
+          "skinned": true,
+          "visible": true,
+          "vertices": 648,
+          "triangles": 324,
+          "materials": [
+            "Black"
+          ]
+        },
+        {
+          "name": "Object_16",
+          "skinned": true,
+          "visible": true,
+          "vertices": 208,
+          "triangles": 104,
+          "materials": [
+            "Saddle"
+          ]
+        },
+        {
+          "name": "Object_17",
+          "skinned": true,
+          "visible": true,
+          "vertices": 1652,
+          "triangles": 826,
+          "materials": [
+            "DarkLeather"
+          ]
+        },
+        {
+          "name": "Object_18",
+          "skinned": true,
+          "visible": false,
+          "vertices": 360,
+          "triangles": 180,
+          "materials": [
+            "Metal"
+          ]
+        },
+        {
+          "name": "Object_19",
+          "skinned": true,
+          "visible": true,
+          "vertices": 32,
+          "triangles": 16,
+          "materials": [
+            "Mask"
+          ]
+        },
+        {
+          "name": "Object_21",
+          "skinned": true,
+          "visible": false,
+          "vertices": 1264,
+          "triangles": 628,
+          "materials": [
+            "Saddle"
+          ]
+        }
+      ],
+      "textureSlots": [],
+      "render": {
+        "frame": 8,
+        "calls": 6,
+        "triangles": 3102,
+        "points": 0,
+        "lines": 0
+      },
+      "id": "horse",
+      "view": "rear",
+      "viewport": "desktop",
+      "plate": "mount-source-horse-rear-desktop.png"
+    },
+    {
+      "ready": true,
+      "file": "../.taste-skill/assets/runtime/horse.glb",
+      "error": null,
+      "setupErrors": [],
+      "activeClip": [
+        "Armature|ArmatureAction"
+      ],
+      "bones": 66,
+      "count": 1,
+      "inventory": [
+        {
+          "name": "Object_13",
+          "skinned": true,
+          "visible": true,
+          "vertices": 3664,
+          "triangles": 1824,
+          "materials": [
+            "Horse_Skin"
+          ]
+        },
+        {
+          "name": "Object_14",
+          "skinned": true,
+          "visible": true,
+          "vertices": 648,
+          "triangles": 324,
+          "materials": [
+            "Black"
+          ]
+        },
+        {
+          "name": "Object_16",
+          "skinned": true,
+          "visible": true,
+          "vertices": 208,
+          "triangles": 104,
+          "materials": [
+            "Saddle"
+          ]
+        },
+        {
+          "name": "Object_17",
+          "skinned": true,
+          "visible": true,
+          "vertices": 1652,
+          "triangles": 826,
+          "materials": [
+            "DarkLeather"
+          ]
+        },
+        {
+          "name": "Object_18",
+          "skinned": true,
+          "visible": false,
+          "vertices": 360,
+          "triangles": 180,
+          "materials": [
+            "Metal"
+          ]
+        },
+        {
+          "name": "Object_19",
+          "skinned": true,
+          "visible": true,
+          "vertices": 32,
+          "triangles": 16,
+          "materials": [
+            "Mask"
+          ]
+        },
+        {
+          "name": "Object_21",
+          "skinned": true,
+          "visible": false,
+          "vertices": 1264,
+          "triangles": 628,
+          "materials": [
+            "Saddle"
+          ]
+        }
+      ],
+      "textureSlots": [],
+      "render": {
+        "frame": 7,
+        "calls": 6,
+        "triangles": 3102,
+        "points": 0,
+        "lines": 0
+      },
+      "id": "horse",
+      "view": "high",
+      "viewport": "desktop",
+      "plate": "mount-source-horse-high-desktop.png"
+    },
+    {
+      "ready": true,
+      "file": "../.taste-skill/assets/runtime/horse.glb",
+      "error": null,
+      "setupErrors": [],
+      "activeClip": [
+        "Armature|ArmatureAction"
+      ],
+      "bones": 66,
+      "count": 1,
+      "inventory": [
+        {
+          "name": "Object_13",
+          "skinned": true,
+          "visible": true,
+          "vertices": 3664,
+          "triangles": 1824,
+          "materials": [
+            "Horse_Skin"
+          ]
+        },
+        {
+          "name": "Object_14",
+          "skinned": true,
+          "visible": true,
+          "vertices": 648,
+          "triangles": 324,
+          "materials": [
+            "Black"
+          ]
+        },
+        {
+          "name": "Object_16",
+          "skinned": true,
+          "visible": true,
+          "vertices": 208,
+          "triangles": 104,
+          "materials": [
+            "Saddle"
+          ]
+        },
+        {
+          "name": "Object_17",
+          "skinned": true,
+          "visible": true,
+          "vertices": 1652,
+          "triangles": 826,
+          "materials": [
+            "DarkLeather"
+          ]
+        },
+        {
+          "name": "Object_18",
+          "skinned": true,
+          "visible": false,
+          "vertices": 360,
+          "triangles": 180,
+          "materials": [
+            "Metal"
+          ]
+        },
+        {
+          "name": "Object_19",
+          "skinned": true,
+          "visible": true,
+          "vertices": 32,
+          "triangles": 16,
+          "materials": [
+            "Mask"
+          ]
+        },
+        {
+          "name": "Object_21",
+          "skinned": true,
+          "visible": false,
+          "vertices": 1264,
+          "triangles": 628,
+          "materials": [
+            "Saddle"
+          ]
+        }
+      ],
+      "textureSlots": [],
+      "render": {
+        "frame": 9,
+        "calls": 6,
+        "triangles": 3102,
+        "points": 0,
+        "lines": 0
+      },
+      "id": "horse",
+      "view": "underside",
+      "viewport": "desktop",
+      "plate": "mount-source-horse-underside-desktop.png"
+    },
+    {
+      "ready": true,
+      "file": "../.taste-skill/assets/runtime/horse.glb",
+      "error": null,
+      "setupErrors": [],
+      "activeClip": [
+        "Armature|ArmatureAction"
+      ],
+      "bones": 66,
+      "count": 1,
+      "inventory": [
+        {
+          "name": "Object_13",
+          "skinned": true,
+          "visible": true,
+          "vertices": 3664,
+          "triangles": 1824,
+          "materials": [
+            "Horse_Skin"
+          ]
+        },
+        {
+          "name": "Object_14",
+          "skinned": true,
+          "visible": true,
+          "vertices": 648,
+          "triangles": 324,
+          "materials": [
+            "Black"
+          ]
+        },
+        {
+          "name": "Object_16",
+          "skinned": true,
+          "visible": true,
+          "vertices": 208,
+          "triangles": 104,
+          "materials": [
+            "Saddle"
+          ]
+        },
+        {
+          "name": "Object_17",
+          "skinned": true,
+          "visible": true,
+          "vertices": 1652,
+          "triangles": 826,
+          "materials": [
+            "DarkLeather"
+          ]
+        },
+        {
+          "name": "Object_18",
+          "skinned": true,
+          "visible": false,
+          "vertices": 360,
+          "triangles": 180,
+          "materials": [
+            "Metal"
+          ]
+        },
+        {
+          "name": "Object_19",
+          "skinned": true,
+          "visible": true,
+          "vertices": 32,
+          "triangles": 16,
+          "materials": [
+            "Mask"
+          ]
+        },
+        {
+          "name": "Object_21",
+          "skinned": true,
+          "visible": false,
+          "vertices": 1264,
+          "triangles": 628,
+          "materials": [
+            "Saddle"
+          ]
+        }
+      ],
+      "textureSlots": [],
+      "render": {
+        "frame": 12,
+        "calls": 6,
+        "triangles": 3102,
+        "points": 0,
+        "lines": 0
+      },
+      "id": "horse",
+      "view": "side",
+      "viewport": "portrait",
+      "plate": "mount-source-horse-side-portrait.png"
+    },
+    {
+      "ready": true,
+      "file": "../.taste-skill/assets/runtime/horse.glb",
+      "error": null,
+      "setupErrors": [],
+      "activeClip": [
+        "Armature|ArmatureAction"
+      ],
+      "bones": 66,
+      "count": 1,
+      "inventory": [
+        {
+          "name": "Object_13",
+          "skinned": true,
+          "visible": true,
+          "vertices": 3664,
+          "triangles": 1824,
+          "materials": [
+            "Horse_Skin"
+          ]
+        },
+        {
+          "name": "Object_14",
+          "skinned": true,
+          "visible": true,
+          "vertices": 648,
+          "triangles": 324,
+          "materials": [
+            "Black"
+          ]
+        },
+        {
+          "name": "Object_16",
+          "skinned": true,
+          "visible": true,
+          "vertices": 208,
+          "triangles": 104,
+          "materials": [
+            "Saddle"
+          ]
+        },
+        {
+          "name": "Object_17",
+          "skinned": true,
+          "visible": true,
+          "vertices": 1652,
+          "triangles": 826,
+          "materials": [
+            "DarkLeather"
+          ]
+        },
+        {
+          "name": "Object_18",
+          "skinned": true,
+          "visible": false,
+          "vertices": 360,
+          "triangles": 180,
+          "materials": [
+            "Metal"
+          ]
+        },
+        {
+          "name": "Object_19",
+          "skinned": true,
+          "visible": true,
+          "vertices": 32,
+          "triangles": 16,
+          "materials": [
+            "Mask"
+          ]
+        },
+        {
+          "name": "Object_21",
+          "skinned": true,
+          "visible": false,
+          "vertices": 1264,
+          "triangles": 628,
+          "materials": [
+            "Saddle"
+          ]
+        }
+      ],
+      "textureSlots": [],
+      "render": {
+        "frame": 12,
+        "calls": 6,
+        "triangles": 3102,
+        "points": 0,
+        "lines": 0
+      },
+      "id": "horse",
+      "view": "offside",
+      "viewport": "portrait",
+      "plate": "mount-source-horse-offside-portrait.png"
+    },
+    {
+      "ready": true,
+      "file": "../.taste-skill/assets/runtime/horse.glb",
+      "error": null,
+      "setupErrors": [],
+      "activeClip": [
+        "Armature|ArmatureAction"
+      ],
+      "bones": 66,
+      "count": 1,
+      "inventory": [
+        {
+          "name": "Object_13",
+          "skinned": true,
+          "visible": true,
+          "vertices": 3664,
+          "triangles": 1824,
+          "materials": [
+            "Horse_Skin"
+          ]
+        },
+        {
+          "name": "Object_14",
+          "skinned": true,
+          "visible": true,
+          "vertices": 648,
+          "triangles": 324,
+          "materials": [
+            "Black"
+          ]
+        },
+        {
+          "name": "Object_16",
+          "skinned": true,
+          "visible": true,
+          "vertices": 208,
+          "triangles": 104,
+          "materials": [
+            "Saddle"
+          ]
+        },
+        {
+          "name": "Object_17",
+          "skinned": true,
+          "visible": true,
+          "vertices": 1652,
+          "triangles": 826,
+          "materials": [
+            "DarkLeather"
+          ]
+        },
+        {
+          "name": "Object_18",
+          "skinned": true,
+          "visible": false,
+          "vertices": 360,
+          "triangles": 180,
+          "materials": [
+            "Metal"
+          ]
+        },
+        {
+          "name": "Object_19",
+          "skinned": true,
+          "visible": true,
+          "vertices": 32,
+          "triangles": 16,
+          "materials": [
+            "Mask"
+          ]
+        },
+        {
+          "name": "Object_21",
+          "skinned": true,
+          "visible": false,
+          "vertices": 1264,
+          "triangles": 628,
+          "materials": [
+            "Saddle"
+          ]
+        }
+      ],
+      "textureSlots": [],
+      "render": {
+        "frame": 13,
+        "calls": 6,
+        "triangles": 3102,
+        "points": 0,
+        "lines": 0
+      },
+      "id": "horse",
+      "view": "front",
+      "viewport": "portrait",
+      "plate": "mount-source-horse-front-portrait.png"
+    },
+    {
+      "ready": true,
+      "file": "../.taste-skill/assets/runtime/horse.glb",
+      "error": null,
+      "setupErrors": [],
+      "activeClip": [
+        "Armature|ArmatureAction"
+      ],
+      "bones": 66,
+      "count": 1,
+      "inventory": [
+        {
+          "name": "Object_13",
+          "skinned": true,
+          "visible": true,
+          "vertices": 3664,
+          "triangles": 1824,
+          "materials": [
+            "Horse_Skin"
+          ]
+        },
+        {
+          "name": "Object_14",
+          "skinned": true,
+          "visible": true,
+          "vertices": 648,
+          "triangles": 324,
+          "materials": [
+            "Black"
+          ]
+        },
+        {
+          "name": "Object_16",
+          "skinned": true,
+          "visible": true,
+          "vertices": 208,
+          "triangles": 104,
+          "materials": [
+            "Saddle"
+          ]
+        },
+        {
+          "name": "Object_17",
+          "skinned": true,
+          "visible": true,
+          "vertices": 1652,
+          "triangles": 826,
+          "materials": [
+            "DarkLeather"
+          ]
+        },
+        {
+          "name": "Object_18",
+          "skinned": true,
+          "visible": false,
+          "vertices": 360,
+          "triangles": 180,
+          "materials": [
+            "Metal"
+          ]
+        },
+        {
+          "name": "Object_19",
+          "skinned": true,
+          "visible": true,
+          "vertices": 32,
+          "triangles": 16,
+          "materials": [
+            "Mask"
+          ]
+        },
+        {
+          "name": "Object_21",
+          "skinned": true,
+          "visible": false,
+          "vertices": 1264,
+          "triangles": 628,
+          "materials": [
+            "Saddle"
+          ]
+        }
+      ],
+      "textureSlots": [],
+      "render": {
+        "frame": 13,
+        "calls": 6,
+        "triangles": 3102,
+        "points": 0,
+        "lines": 0
+      },
+      "id": "horse",
+      "view": "rear",
+      "viewport": "portrait",
+      "plate": "mount-source-horse-rear-portrait.png"
+    },
+    {
+      "ready": true,
+      "file": "../.taste-skill/assets/runtime/horse.glb",
+      "error": null,
+      "setupErrors": [],
+      "activeClip": [
+        "Armature|ArmatureAction"
+      ],
+      "bones": 66,
+      "count": 1,
+      "inventory": [
+        {
+          "name": "Object_13",
+          "skinned": true,
+          "visible": true,
+          "vertices": 3664,
+          "triangles": 1824,
+          "materials": [
+            "Horse_Skin"
+          ]
+        },
+        {
+          "name": "Object_14",
+          "skinned": true,
+          "visible": true,
+          "vertices": 648,
+          "triangles": 324,
+          "materials": [
+            "Black"
+          ]
+        },
+        {
+          "name": "Object_16",
+          "skinned": true,
+          "visible": true,
+          "vertices": 208,
+          "triangles": 104,
+          "materials": [
+            "Saddle"
+          ]
+        },
+        {
+          "name": "Object_17",
+          "skinned": true,
+          "visible": true,
+          "vertices": 1652,
+          "triangles": 826,
+          "materials": [
+            "DarkLeather"
+          ]
+        },
+        {
+          "name": "Object_18",
+          "skinned": true,
+          "visible": false,
+          "vertices": 360,
+          "triangles": 180,
+          "materials": [
+            "Metal"
+          ]
+        },
+        {
+          "name": "Object_19",
+          "skinned": true,
+          "visible": true,
+          "vertices": 32,
+          "triangles": 16,
+          "materials": [
+            "Mask"
+          ]
+        },
+        {
+          "name": "Object_21",
+          "skinned": true,
+          "visible": false,
+          "vertices": 1264,
+          "triangles": 628,
+          "materials": [
+            "Saddle"
+          ]
+        }
+      ],
+      "textureSlots": [],
+      "render": {
+        "frame": 11,
+        "calls": 6,
+        "triangles": 3102,
+        "points": 0,
+        "lines": 0
+      },
+      "id": "horse",
+      "view": "high",
+      "viewport": "portrait",
+      "plate": "mount-source-horse-high-portrait.png"
+    },
+    {
+      "ready": true,
+      "file": "../.taste-skill/assets/runtime/horse.glb",
+      "error": null,
+      "setupErrors": [],
+      "activeClip": [
+        "Armature|ArmatureAction"
+      ],
+      "bones": 66,
+      "count": 1,
+      "inventory": [
+        {
+          "name": "Object_13",
+          "skinned": true,
+          "visible": true,
+          "vertices": 3664,
+          "triangles": 1824,
+          "materials": [
+            "Horse_Skin"
+          ]
+        },
+        {
+          "name": "Object_14",
+          "skinned": true,
+          "visible": true,
+          "vertices": 648,
+          "triangles": 324,
+          "materials": [
+            "Black"
+          ]
+        },
+        {
+          "name": "Object_16",
+          "skinned": true,
+          "visible": true,
+          "vertices": 208,
+          "triangles": 104,
+          "materials": [
+            "Saddle"
+          ]
+        },
+        {
+          "name": "Object_17",
+          "skinned": true,
+          "visible": true,
+          "vertices": 1652,
+          "triangles": 826,
+          "materials": [
+            "DarkLeather"
+          ]
+        },
+        {
+          "name": "Object_18",
+          "skinned": true,
+          "visible": false,
+          "vertices": 360,
+          "triangles": 180,
+          "materials": [
+            "Metal"
+          ]
+        },
+        {
+          "name": "Object_19",
+          "skinned": true,
+          "visible": true,
+          "vertices": 32,
+          "triangles": 16,
+          "materials": [
+            "Mask"
+          ]
+        },
+        {
+          "name": "Object_21",
+          "skinned": true,
+          "visible": false,
+          "vertices": 1264,
+          "triangles": 628,
+          "materials": [
+            "Saddle"
+          ]
+        }
+      ],
+      "textureSlots": [],
+      "render": {
+        "frame": 13,
+        "calls": 6,
+        "triangles": 3102,
+        "points": 0,
+        "lines": 0
+      },
+      "id": "horse",
+      "view": "underside",
+      "viewport": "portrait",
+      "plate": "mount-source-horse-underside-portrait.png"
+    },
+    {
+      "ready": true,
+      "file": "../.taste-skill/assets/runtime/camel.glb",
+      "error": null,
+      "setupErrors": [],
+      "activeClip": [
+        "Take 001"
+      ],
+      "bones": 39,
+      "count": 1,
+      "inventory": [
+        {
+          "name": "Object_7",
+          "skinned": true,
+          "visible": true,
+          "vertices": 2012,
+          "triangles": 3354,
+          "materials": [
+            "camel1"
+          ]
+        }
+      ],
+      "textureSlots": [
+        {
+          "mesh": "Object_7",
+          "slot": "map"
+        }
+      ],
+      "render": {
+        "frame": 9,
+        "calls": 2,
+        "triangles": 3362,
+        "points": 0,
+        "lines": 0
+      },
+      "id": "camel",
+      "view": "side",
+      "viewport": "desktop",
+      "plate": "mount-source-camel-side-desktop.png"
+    },
+    {
+      "ready": true,
+      "file": "../.taste-skill/assets/runtime/camel.glb",
+      "error": null,
+      "setupErrors": [],
+      "activeClip": [
+        "Take 001"
+      ],
+      "bones": 39,
+      "count": 1,
+      "inventory": [
+        {
+          "name": "Object_7",
+          "skinned": true,
+          "visible": true,
+          "vertices": 2012,
+          "triangles": 3354,
+          "materials": [
+            "camel1"
+          ]
+        }
+      ],
+      "textureSlots": [
+        {
+          "mesh": "Object_7",
+          "slot": "map"
+        }
+      ],
+      "render": {
+        "frame": 9,
+        "calls": 2,
+        "triangles": 3362,
+        "points": 0,
+        "lines": 0
+      },
+      "id": "camel",
+      "view": "offside",
+      "viewport": "desktop",
+      "plate": "mount-source-camel-offside-desktop.png"
+    },
+    {
+      "ready": true,
+      "file": "../.taste-skill/assets/runtime/camel.glb",
+      "error": null,
+      "setupErrors": [],
+      "activeClip": [
+        "Take 001"
+      ],
+      "bones": 39,
+      "count": 1,
+      "inventory": [
+        {
+          "name": "Object_7",
+          "skinned": true,
+          "visible": true,
+          "vertices": 2012,
+          "triangles": 3354,
+          "materials": [
+            "camel1"
+          ]
+        }
+      ],
+      "textureSlots": [
+        {
+          "mesh": "Object_7",
+          "slot": "map"
+        }
+      ],
+      "render": {
+        "frame": 8,
+        "calls": 2,
+        "triangles": 3362,
+        "points": 0,
+        "lines": 0
+      },
+      "id": "camel",
+      "view": "front",
+      "viewport": "desktop",
+      "plate": "mount-source-camel-front-desktop.png"
+    },
+    {
+      "ready": true,
+      "file": "../.taste-skill/assets/runtime/camel.glb",
+      "error": null,
+      "setupErrors": [],
+      "activeClip": [
+        "Take 001"
+      ],
+      "bones": 39,
+      "count": 1,
+      "inventory": [
+        {
+          "name": "Object_7",
+          "skinned": true,
+          "visible": true,
+          "vertices": 2012,
+          "triangles": 3354,
+          "materials": [
+            "camel1"
+          ]
+        }
+      ],
+      "textureSlots": [
+        {
+          "mesh": "Object_7",
+          "slot": "map"
+        }
+      ],
+      "render": {
+        "frame": 8,
+        "calls": 2,
+        "triangles": 3362,
+        "points": 0,
+        "lines": 0
+      },
+      "id": "camel",
+      "view": "rear",
+      "viewport": "desktop",
+      "plate": "mount-source-camel-rear-desktop.png"
+    },
+    {
+      "ready": true,
+      "file": "../.taste-skill/assets/runtime/camel.glb",
+      "error": null,
+      "setupErrors": [],
+      "activeClip": [
+        "Take 001"
+      ],
+      "bones": 39,
+      "count": 1,
+      "inventory": [
+        {
+          "name": "Object_7",
+          "skinned": true,
+          "visible": true,
+          "vertices": 2012,
+          "triangles": 3354,
+          "materials": [
+            "camel1"
+          ]
+        }
+      ],
+      "textureSlots": [
+        {
+          "mesh": "Object_7",
+          "slot": "map"
+        }
+      ],
+      "render": {
+        "frame": 8,
+        "calls": 2,
+        "triangles": 3362,
+        "points": 0,
+        "lines": 0
+      },
+      "id": "camel",
+      "view": "high",
+      "viewport": "desktop",
+      "plate": "mount-source-camel-high-desktop.png"
+    },
+    {
+      "ready": true,
+      "file": "../.taste-skill/assets/runtime/camel.glb",
+      "error": null,
+      "setupErrors": [],
+      "activeClip": [
+        "Take 001"
+      ],
+      "bones": 39,
+      "count": 1,
+      "inventory": [
+        {
+          "name": "Object_7",
+          "skinned": true,
+          "visible": true,
+          "vertices": 2012,
+          "triangles": 3354,
+          "materials": [
+            "camel1"
+          ]
+        }
+      ],
+      "textureSlots": [
+        {
+          "mesh": "Object_7",
+          "slot": "map"
+        }
+      ],
+      "render": {
+        "frame": 7,
+        "calls": 2,
+        "triangles": 3362,
+        "points": 0,
+        "lines": 0
+      },
+      "id": "camel",
+      "view": "underside",
+      "viewport": "desktop",
+      "plate": "mount-source-camel-underside-desktop.png"
+    },
+    {
+      "ready": true,
+      "file": "../.taste-skill/assets/runtime/camel.glb",
+      "error": null,
+      "setupErrors": [],
+      "activeClip": [
+        "Take 001"
+      ],
+      "bones": 39,
+      "count": 1,
+      "inventory": [
+        {
+          "name": "Object_7",
+          "skinned": true,
+          "visible": true,
+          "vertices": 2012,
+          "triangles": 3354,
+          "materials": [
+            "camel1"
+          ]
+        }
+      ],
+      "textureSlots": [
+        {
+          "mesh": "Object_7",
+          "slot": "map"
+        }
+      ],
+      "render": {
+        "frame": 9,
+        "calls": 2,
+        "triangles": 3362,
+        "points": 0,
+        "lines": 0
+      },
+      "id": "camel",
+      "view": "side",
+      "viewport": "portrait",
+      "plate": "mount-source-camel-side-portrait.png"
+    },
+    {
+      "ready": true,
+      "file": "../.taste-skill/assets/runtime/camel.glb",
+      "error": null,
+      "setupErrors": [],
+      "activeClip": [
+        "Take 001"
+      ],
+      "bones": 39,
+      "count": 1,
+      "inventory": [
+        {
+          "name": "Object_7",
+          "skinned": true,
+          "visible": true,
+          "vertices": 2012,
+          "triangles": 3354,
+          "materials": [
+            "camel1"
+          ]
+        }
+      ],
+      "textureSlots": [
+        {
+          "mesh": "Object_7",
+          "slot": "map"
+        }
+      ],
+      "render": {
+        "frame": 9,
+        "calls": 2,
+        "triangles": 3362,
+        "points": 0,
+        "lines": 0
+      },
+      "id": "camel",
+      "view": "offside",
+      "viewport": "portrait",
+      "plate": "mount-source-camel-offside-portrait.png"
+    },
+    {
+      "ready": true,
+      "file": "../.taste-skill/assets/runtime/camel.glb",
+      "error": null,
+      "setupErrors": [],
+      "activeClip": [
+        "Take 001"
+      ],
+      "bones": 39,
+      "count": 1,
+      "inventory": [
+        {
+          "name": "Object_7",
+          "skinned": true,
+          "visible": true,
+          "vertices": 2012,
+          "triangles": 3354,
+          "materials": [
+            "camel1"
+          ]
+        }
+      ],
+      "textureSlots": [
+        {
+          "mesh": "Object_7",
+          "slot": "map"
+        }
+      ],
+      "render": {
+        "frame": 9,
+        "calls": 2,
+        "triangles": 3362,
+        "points": 0,
+        "lines": 0
+      },
+      "id": "camel",
+      "view": "front",
+      "viewport": "portrait",
+      "plate": "mount-source-camel-front-portrait.png"
+    },
+    {
+      "ready": true,
+      "file": "../.taste-skill/assets/runtime/camel.glb",
+      "error": null,
+      "setupErrors": [],
+      "activeClip": [
+        "Take 001"
+      ],
+      "bones": 39,
+      "count": 1,
+      "inventory": [
+        {
+          "name": "Object_7",
+          "skinned": true,
+          "visible": true,
+          "vertices": 2012,
+          "triangles": 3354,
+          "materials": [
+            "camel1"
+          ]
+        }
+      ],
+      "textureSlots": [
+        {
+          "mesh": "Object_7",
+          "slot": "map"
+        }
+      ],
+      "render": {
+        "frame": 9,
+        "calls": 2,
+        "triangles": 3362,
+        "points": 0,
+        "lines": 0
+      },
+      "id": "camel",
+      "view": "rear",
+      "viewport": "portrait",
+      "plate": "mount-source-camel-rear-portrait.png"
+    },
+    {
+      "ready": true,
+      "file": "../.taste-skill/assets/runtime/camel.glb",
+      "error": null,
+      "setupErrors": [],
+      "activeClip": [
+        "Take 001"
+      ],
+      "bones": 39,
+      "count": 1,
+      "inventory": [
+        {
+          "name": "Object_7",
+          "skinned": true,
+          "visible": true,
+          "vertices": 2012,
+          "triangles": 3354,
+          "materials": [
+            "camel1"
+          ]
+        }
+      ],
+      "textureSlots": [
+        {
+          "mesh": "Object_7",
+          "slot": "map"
+        }
+      ],
+      "render": {
+        "frame": 8,
+        "calls": 2,
+        "triangles": 3362,
+        "points": 0,
+        "lines": 0
+      },
+      "id": "camel",
+      "view": "high",
+      "viewport": "portrait",
+      "plate": "mount-source-camel-high-portrait.png"
+    },
+    {
+      "ready": true,
+      "file": "../.taste-skill/assets/runtime/camel.glb",
+      "error": null,
+      "setupErrors": [],
+      "activeClip": [
+        "Take 001"
+      ],
+      "bones": 39,
+      "count": 1,
+      "inventory": [
+        {
+          "name": "Object_7",
+          "skinned": true,
+          "visible": true,
+          "vertices": 2012,
+          "triangles": 3354,
+          "materials": [
+            "camel1"
+          ]
+        }
+      ],
+      "textureSlots": [
+        {
+          "mesh": "Object_7",
+          "slot": "map"
+        }
+      ],
+      "render": {
+        "frame": 9,
+        "calls": 2,
+        "triangles": 3362,
+        "points": 0,
+        "lines": 0
+      },
+      "id": "camel",
+      "view": "underside",
+      "viewport": "portrait",
+      "plate": "mount-source-camel-underside-portrait.png"
+    }
+  ],
+  "consoleErrors": []
+}

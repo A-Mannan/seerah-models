@@ -1,0 +1,5274 @@
+{
+  "generatedFor": "task 2.4",
+  "cases": [
+    {
+      "kind": "horse",
+      "action": "idle",
+      "seek": {
+        "source": "imported",
+        "version": "original-mount-v2",
+        "kind": "horse",
+        "mesh": "Object_13",
+        "vertices": 7828,
+        "triangles": 3902,
+        "bones": 66,
+        "materials": 6,
+        "asset": {
+          "url": "../.taste-skill/assets/runtime/horse.glb",
+          "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+          "bytes": 884424,
+          "sourceLength": 2.60091,
+          "normaliseScale": 0.94198,
+          "targetLength": 2.45
+        },
+        "bounds": {
+          "min": [
+            0.23688,
+            -0.01792,
+            -1.79766
+          ],
+          "max": [
+            1.25469,
+            2.127,
+            0.49511
+          ],
+          "size": [
+            1.0178,
+            2.14492,
+            2.29277
+          ]
+        },
+        "orientation": {
+          "localForward": "+Z",
+          "heading": 0.35,
+          "accepted": true
+        },
+        "skeleton": {
+          "root": "_rootJoint",
+          "count": 66,
+          "names": [
+            "_rootJoint",
+            "Root_01",
+            "TailIK_02",
+            "TailIK_end_047",
+            "Body_03",
+            "Spine001_04",
+            "Spine002_05",
+            "Spine002_end_048",
+            "ThighBL_06",
+            "ThighBL001_07",
+            "ShinBL_08",
+            "AnkleBL_09",
+            "FootBL_010",
+            "FootBL_end_049",
+            "Tail001_011",
+            "Tail004_012",
+            "Tail002_013",
+            "Tail003_014",
+            "Tail003_end_050",
+            "ThighBR_015",
+            "ThighBR001_016",
+            "ShinBR_017",
+            "AnkleBR_018",
+            "FootBR_019",
+            "FootBR_end_051",
+            "Spine003_020",
+            "Spine004_021",
+            "Neck_022",
+            "Neck001_023",
+            "Head_024",
+            "EarL_025",
+            "EarL_end_052",
+            "EarR_026",
+            "EarR_end_00",
+            "Chest_027",
+            "Chest_end_053",
+            "ShoulderL_028",
+            "ThighFL_029",
+            "ShinFL_030",
+            "AnkleFL_031",
+            "FootFL_032",
+            "FootFL_end_054",
+            "ShoulderR_033",
+            "ThighFR_034",
+            "ShinFR_035",
+            "AnkleFR_036",
+            "FootFR_037",
+            "FootFR_end_055",
+            "FrontPoleL_038",
+            "FrontPoleL_end_056",
+            "FrontPoleR_039",
+            "FrontPoleR_end_057",
+            "BackIKL_040",
+            "BackIKL_end_058",
+            "BackIKR_041",
+            "BackIKR_end_059",
+            "FrontIKR_042",
+            "FrontIKR_end_060",
+            "FrontIKL_043",
+            "FrontIKL_end_061",
+            "BackPoleL_044",
+            "BackPoleL_end_062",
+            "BackPoleR_045",
+            "BackPoleR_end_063",
+            "HandPos_046",
+            "HandPos_end_064"
+          ]
+        },
+        "materialSlots": [
+          {
+            "name": "Horse_Skin",
+            "type": "MeshStandardMaterial",
+            "color": "#210a03",
+            "map": false,
+            "transparent": false,
+            "opacity": 1,
+            "flatShading": true
+          },
+          {
+            "name": "Black",
+            "type": "MeshStandardMaterial",
+            "color": "#000000",
+            "map": false,
+            "transparent": false,
+            "opacity": 1,
+            "flatShading": true
+          },
+          {
+            "name": "Saddle",
+            "type": "MeshStandardMaterial",
+            "color": "#080605",
+            "map": false,
+            "transparent": false,
+            "opacity": 1,
+            "flatShading": true
+          },
+          {
+            "name": "DarkLeather",
+            "type": "MeshStandardMaterial",
+            "color": "#0e0501",
+            "map": false,
+            "transparent": false,
+            "opacity": 1,
+            "flatShading": true
+          },
+          {
+            "name": "Metal",
+            "type": "MeshStandardMaterial",
+            "color": "#5b5b5b",
+            "map": false,
+            "transparent": false,
+            "opacity": 1,
+            "flatShading": true
+          },
+          {
+            "name": "Mask",
+            "type": "MeshStandardMaterial",
+            "color": "#470306",
+            "map": false,
+            "transparent": false,
+            "opacity": 1,
+            "flatShading": true
+          }
+        ],
+        "clips": [
+          "Armature|ArmatureAction",
+          "Armature|Run",
+          "Armature|Run_Left",
+          "Armature|Run_Right",
+          "Armature|Run_To_Stop",
+          "Armature|Walk",
+          "Armature|Walk_Left",
+          "Armature|Walk_Right"
+        ],
+        "active": "Armature|ArmatureAction",
+        "clipTime": 0.1197,
+        "duration": 1.033333,
+        "distanceKeyed": false,
+        "cycleDistance": null,
+        "time": 0.63,
+        "distance": 0,
+        "speed": 0,
+        "boneContacts": [
+          {
+            "leg": "FL",
+            "bone": "FootFL_032",
+            "x": 1.1693,
+            "y": 0.0852,
+            "z": -0.2436,
+            "ground": 0.0258,
+            "clearance": 0.0594,
+            "correction": null
+          },
+          {
+            "leg": "FR",
+            "bone": "FootFR_037",
+            "x": 0.7348,
+            "y": 0.0449,
+            "z": -0.3826,
+            "ground": 0.0134,
+            "clearance": 0.0315,
+            "correction": null
+          },
+          {
+            "leg": "BL",
+            "bone": "FootBL_010",
+            "x": 0.7592,
+            "y": 0.0214,
+            "z": -1.3472,
+            "ground": -0.012,
+            "clearance": 0.0334,
+            "correction": null
+          },
+          {
+            "leg": "BR",
+            "bone": "FootBR_019",
+            "x": 0.3451,
+            "y": -0.0179,
+            "z": -1.2697,
+            "ground": -0.0179,
+            "clearance": 0,
+            "correction": null
+          }
+        ],
+        "contactCorrection": null,
+        "groundLift": 0.00089,
+        "contactSamples": [
+          {
+            "leg": "FL",
+            "bone": "FootFL_032",
+            "samples": 460,
+            "world": [
+              1.16928,
+              0.08522,
+              -0.24361
+            ],
+            "ground": 0.02582,
+            "clearance": 0.05939
+          },
+          {
+            "leg": "FR",
+            "bone": "FootFR_037",
+            "samples": 533,
+            "world": [
+              0.73484,
+              0.04491,
+              -0.38265
+            ],
+            "ground": 0.01339,
+            "clearance": 0.03152
+          },
+          {
+            "leg": "BL",
+            "bone": "FootBL_010",
+            "samples": 382,
+            "world": [
+              0.63479,
+              0.03949,
+              -1.38297
+            ],
+            "ground": -0.01504,
+            "clearance": 0.05453
+          },
+          {
+            "leg": "BR",
+            "bone": "FootBR_019",
+            "samples": 424,
+            "world": [
+              0.34512,
+              -0.01792,
+              -1.26974
+            ],
+            "ground": -0.01792,
+            "clearance": 0
+          }
+        ],
+        "reachedAll": false,
+        "maxContactErr": null,
+        "rider": null,
+        "riderOffset": null,
+        "tack": true,
+        "reins": 0,
+        "attachments": {
+          "seat": {
+            "name": "Mount.Seat",
+            "local": [
+              -0.01331,
+              1.39995,
+              -0.3177
+            ],
+            "world": [
+              0.67856,
+              1.3957,
+              -0.94847
+            ]
+          },
+          "pack": {
+            "name": "Mount.Pack",
+            "local": [
+              -0.01331,
+              1.39995,
+              -0.3177
+            ],
+            "world": [
+              0.67856,
+              1.3957,
+              -0.94847
+            ]
+          },
+          "head": {
+            "name": "Mount.Bridle",
+            "local": [
+              -0.00065,
+              1.84529,
+              0.85689
+            ],
+            "world": [
+              1.09322,
+              1.88373,
+              0.13228
+            ]
+          },
+          "neck": {
+            "name": "Mount.Neck",
+            "local": [
+              -0.00065,
+              1.75602,
+              0.69147
+            ],
+            "world": [
+              1.0365,
+              1.78845,
+              -0.01949
+            ]
+          }
+        },
+        "staticMergeSafe": true,
+        "rejectedForPackedRest": null
+      },
+      "rates": [
+        {
+          "rate": 0.5,
+          "clipTime": 0.1197,
+          "active": "Armature|ArmatureAction",
+          "contacts": [
+            {
+              "leg": "FL",
+              "bone": "FootFL_032",
+              "samples": 460,
+              "world": [
+                1.16928,
+                0.08522,
+                -0.24361
+              ],
+              "ground": 0.02582,
+              "clearance": 0.05939
+            },
+            {
+              "leg": "FR",
+              "bone": "FootFR_037",
+              "samples": 533,
+              "world": [
+                0.73484,
+                0.04491,
+                -0.38265
+              ],
+              "ground": 0.01339,
+              "clearance": 0.03152
+            },
+            {
+              "leg": "BL",
+              "bone": "FootBL_010",
+              "samples": 382,
+              "world": [
+                0.63479,
+                0.03949,
+                -1.38297
+              ],
+              "ground": -0.01504,
+              "clearance": 0.05453
+            },
+            {
+              "leg": "BR",
+              "bone": "FootBR_019",
+              "samples": 424,
+              "world": [
+                0.34512,
+                -0.01792,
+                -1.26974
+              ],
+              "ground": -0.01792,
+              "clearance": 0
+            }
+          ],
+          "attachments": {
+            "seat": {
+              "name": "Mount.Seat",
+              "local": [
+                -0.01331,
+                1.39995,
+                -0.3177
+              ],
+              "world": [
+                0.67856,
+                1.3957,
+                -0.94847
+              ]
+            },
+            "pack": {
+              "name": "Mount.Pack",
+              "local": [
+                -0.01331,
+                1.39995,
+                -0.3177
+              ],
+              "world": [
+                0.67856,
+                1.3957,
+                -0.94847
+              ]
+            },
+            "head": {
+              "name": "Mount.Bridle",
+              "local": [
+                -0.00065,
+                1.84529,
+                0.85689
+              ],
+              "world": [
+                1.09322,
+                1.88373,
+                0.13228
+              ]
+            },
+            "neck": {
+              "name": "Mount.Neck",
+              "local": [
+                -0.00065,
+                1.75602,
+                0.69147
+              ],
+              "world": [
+                1.0365,
+                1.78845,
+                -0.01949
+              ]
+            }
+          },
+          "sameClipTime": true,
+          "sameContacts": true,
+          "sameAttachments": true
+        },
+        {
+          "rate": 1,
+          "clipTime": 0.1197,
+          "active": "Armature|ArmatureAction",
+          "contacts": [
+            {
+              "leg": "FL",
+              "bone": "FootFL_032",
+              "samples": 460,
+              "world": [
+                1.16928,
+                0.08522,
+                -0.24361
+              ],
+              "ground": 0.02582,
+              "clearance": 0.05939
+            },
+            {
+              "leg": "FR",
+              "bone": "FootFR_037",
+              "samples": 533,
+              "world": [
+                0.73484,
+                0.04491,
+                -0.38265
+              ],
+              "ground": 0.01339,
+              "clearance": 0.03152
+            },
+            {
+              "leg": "BL",
+              "bone": "FootBL_010",
+              "samples": 382,
+              "world": [
+                0.63479,
+                0.03949,
+                -1.38297
+              ],
+              "ground": -0.01504,
+              "clearance": 0.05453
+            },
+            {
+              "leg": "BR",
+              "bone": "FootBR_019",
+              "samples": 424,
+              "world": [
+                0.34512,
+                -0.01792,
+                -1.26974
+              ],
+              "ground": -0.01792,
+              "clearance": 0
+            }
+          ],
+          "attachments": {
+            "seat": {
+              "name": "Mount.Seat",
+              "local": [
+                -0.01331,
+                1.39995,
+                -0.3177
+              ],
+              "world": [
+                0.67856,
+                1.3957,
+                -0.94847
+              ]
+            },
+            "pack": {
+              "name": "Mount.Pack",
+              "local": [
+                -0.01331,
+                1.39995,
+                -0.3177
+              ],
+              "world": [
+                0.67856,
+                1.3957,
+                -0.94847
+              ]
+            },
+            "head": {
+              "name": "Mount.Bridle",
+              "local": [
+                -0.00065,
+                1.84529,
+                0.85689
+              ],
+              "world": [
+                1.09322,
+                1.88373,
+                0.13228
+              ]
+            },
+            "neck": {
+              "name": "Mount.Neck",
+              "local": [
+                -0.00065,
+                1.75602,
+                0.69147
+              ],
+              "world": [
+                1.0365,
+                1.78845,
+                -0.01949
+              ]
+            }
+          },
+          "sameClipTime": true,
+          "sameContacts": true,
+          "sameAttachments": true
+        },
+        {
+          "rate": 1.5,
+          "clipTime": 0.1197,
+          "active": "Armature|ArmatureAction",
+          "contacts": [
+            {
+              "leg": "FL",
+              "bone": "FootFL_032",
+              "samples": 460,
+              "world": [
+                1.16928,
+                0.08522,
+                -0.24361
+              ],
+              "ground": 0.02582,
+              "clearance": 0.05939
+            },
+            {
+              "leg": "FR",
+              "bone": "FootFR_037",
+              "samples": 533,
+              "world": [
+                0.73484,
+                0.04491,
+                -0.38265
+              ],
+              "ground": 0.01339,
+              "clearance": 0.03152
+            },
+            {
+              "leg": "BL",
+              "bone": "FootBL_010",
+              "samples": 382,
+              "world": [
+                0.63479,
+                0.03949,
+                -1.38297
+              ],
+              "ground": -0.01504,
+              "clearance": 0.05453
+            },
+            {
+              "leg": "BR",
+              "bone": "FootBR_019",
+              "samples": 424,
+              "world": [
+                0.34512,
+                -0.01792,
+                -1.26974
+              ],
+              "ground": -0.01792,
+              "clearance": 0
+            }
+          ],
+          "attachments": {
+            "seat": {
+              "name": "Mount.Seat",
+              "local": [
+                -0.01331,
+                1.39995,
+                -0.3177
+              ],
+              "world": [
+                0.67856,
+                1.3957,
+                -0.94847
+              ]
+            },
+            "pack": {
+              "name": "Mount.Pack",
+              "local": [
+                -0.01331,
+                1.39995,
+                -0.3177
+              ],
+              "world": [
+                0.67856,
+                1.3957,
+                -0.94847
+              ]
+            },
+            "head": {
+              "name": "Mount.Bridle",
+              "local": [
+                -0.00065,
+                1.84529,
+                0.85689
+              ],
+              "world": [
+                1.09322,
+                1.88373,
+                0.13228
+              ]
+            },
+            "neck": {
+              "name": "Mount.Neck",
+              "local": [
+                -0.00065,
+                1.75602,
+                0.69147
+              ],
+              "world": [
+                1.0365,
+                1.78845,
+                -0.01949
+              ]
+            }
+          },
+          "sameClipTime": true,
+          "sameContacts": true,
+          "sameAttachments": true
+        },
+        {
+          "rate": 2,
+          "clipTime": 0.1197,
+          "active": "Armature|ArmatureAction",
+          "contacts": [
+            {
+              "leg": "FL",
+              "bone": "FootFL_032",
+              "samples": 460,
+              "world": [
+                1.16928,
+                0.08522,
+                -0.24361
+              ],
+              "ground": 0.02582,
+              "clearance": 0.05939
+            },
+            {
+              "leg": "FR",
+              "bone": "FootFR_037",
+              "samples": 533,
+              "world": [
+                0.73484,
+                0.04491,
+                -0.38265
+              ],
+              "ground": 0.01339,
+              "clearance": 0.03152
+            },
+            {
+              "leg": "BL",
+              "bone": "FootBL_010",
+              "samples": 382,
+              "world": [
+                0.63479,
+                0.03949,
+                -1.38297
+              ],
+              "ground": -0.01504,
+              "clearance": 0.05453
+            },
+            {
+              "leg": "BR",
+              "bone": "FootBR_019",
+              "samples": 424,
+              "world": [
+                0.34512,
+                -0.01792,
+                -1.26974
+              ],
+              "ground": -0.01792,
+              "clearance": 0
+            }
+          ],
+          "attachments": {
+            "seat": {
+              "name": "Mount.Seat",
+              "local": [
+                -0.01331,
+                1.39995,
+                -0.3177
+              ],
+              "world": [
+                0.67856,
+                1.3957,
+                -0.94847
+              ]
+            },
+            "pack": {
+              "name": "Mount.Pack",
+              "local": [
+                -0.01331,
+                1.39995,
+                -0.3177
+              ],
+              "world": [
+                0.67856,
+                1.3957,
+                -0.94847
+              ]
+            },
+            "head": {
+              "name": "Mount.Bridle",
+              "local": [
+                -0.00065,
+                1.84529,
+                0.85689
+              ],
+              "world": [
+                1.09322,
+                1.88373,
+                0.13228
+              ]
+            },
+            "neck": {
+              "name": "Mount.Neck",
+              "local": [
+                -0.00065,
+                1.75602,
+                0.69147
+              ],
+              "world": [
+                1.0365,
+                1.78845,
+                -0.01949
+              ]
+            }
+          },
+          "sameClipTime": true,
+          "sameContacts": true,
+          "sameAttachments": true
+        }
+      ],
+      "attachmentNames": [
+        "seat",
+        "pack",
+        "head",
+        "neck",
+        "FL",
+        "FR",
+        "BL",
+        "BR"
+      ],
+      "importedMeta": {
+        "species": "horse",
+        "url": "../.taste-skill/assets/runtime/horse.glb",
+        "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+        "bytes": 884424,
+        "triangles": 3902,
+        "vertices": 7828,
+        "bones": 66,
+        "clips": [
+          "Armature|ArmatureAction",
+          "Armature|Run",
+          "Armature|Run_Left",
+          "Armature|Run_Right",
+          "Armature|Run_To_Stop",
+          "Armature|Walk",
+          "Armature|Walk_Left",
+          "Armature|Walk_Right"
+        ],
+        "cycleDistance": null,
+        "rejectedForPackedRest": null
+      },
+      "preload": {
+        "species": "horse",
+        "url": "../.taste-skill/assets/runtime/horse.glb",
+        "state": "loaded",
+        "bytes": 884424,
+        "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+        "triangles": 3902,
+        "elapsedMs": 90,
+        "diagnostics": {
+          "species": "horse",
+          "url": "../.taste-skill/assets/runtime/horse.glb",
+          "state": "loaded",
+          "error": null,
+          "startedAt": 1795195756335,
+          "elapsedMs": 90,
+          "bytes": 884424,
+          "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+          "checks": [
+            {
+              "name": "glTF 2.0 asset",
+              "pass": true,
+              "detail": "2.0"
+            },
+            {
+              "name": "no unsupported required extension",
+              "pass": true,
+              "detail": []
+            },
+            {
+              "name": "skinned geometry present",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "within triangle ceiling",
+              "pass": true,
+              "detail": 3902
+            },
+            {
+              "name": "animation clips present",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "finite bounds",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Head_024",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Neck.001_023",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Foot.F.L_032",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Foot.F.R_037",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Foot.B.L_010",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Foot.B.R_019",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "seat bone",
+              "pass": true,
+              "detail": [
+                "Spine.002_05",
+                "Spine.003_020",
+                "Spine.001_04"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "horse",
+      "action": "walk",
+      "seek": {
+        "source": "imported",
+        "version": "original-mount-v2",
+        "kind": "horse",
+        "mesh": "Object_13",
+        "vertices": 7828,
+        "triangles": 3902,
+        "bones": 66,
+        "materials": 6,
+        "asset": {
+          "url": "../.taste-skill/assets/runtime/horse.glb",
+          "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+          "bytes": 884424,
+          "sourceLength": 2.60091,
+          "normaliseScale": 0.94198,
+          "targetLength": 2.45
+        },
+        "bounds": {
+          "min": [
+            0.3042,
+            0.06323,
+            -1.84934
+          ],
+          "max": [
+            1.25721,
+            2.09281,
+            0.50187
+          ],
+          "size": [
+            0.95301,
+            2.02958,
+            2.35121
+          ]
+        },
+        "orientation": {
+          "localForward": "+Z",
+          "heading": 0.35,
+          "accepted": true
+        },
+        "skeleton": {
+          "root": "_rootJoint",
+          "count": 66,
+          "names": [
+            "_rootJoint",
+            "Root_01",
+            "TailIK_02",
+            "TailIK_end_047",
+            "Body_03",
+            "Spine001_04",
+            "Spine002_05",
+            "Spine002_end_048",
+            "ThighBL_06",
+            "ThighBL001_07",
+            "ShinBL_08",
+            "AnkleBL_09",
+            "FootBL_010",
+            "FootBL_end_049",
+            "Tail001_011",
+            "Tail004_012",
+            "Tail002_013",
+            "Tail003_014",
+            "Tail003_end_050",
+            "ThighBR_015",
+            "ThighBR001_016",
+            "ShinBR_017",
+            "AnkleBR_018",
+            "FootBR_019",
+            "FootBR_end_051",
+            "Spine003_020",
+            "Spine004_021",
+            "Neck_022",
+            "Neck001_023",
+            "Head_024",
+            "EarL_025",
+            "EarL_end_052",
+            "EarR_026",
+            "EarR_end_00",
+            "Chest_027",
+            "Chest_end_053",
+            "ShoulderL_028",
+            "ThighFL_029",
+            "ShinFL_030",
+            "AnkleFL_031",
+            "FootFL_032",
+            "FootFL_end_054",
+            "ShoulderR_033",
+            "ThighFR_034",
+            "ShinFR_035",
+            "AnkleFR_036",
+            "FootFR_037",
+            "FootFR_end_055",
+            "FrontPoleL_038",
+            "FrontPoleL_end_056",
+            "FrontPoleR_039",
+            "FrontPoleR_end_057",
+            "BackIKL_040",
+            "BackIKL_end_058",
+            "BackIKR_041",
+            "BackIKR_end_059",
+            "FrontIKR_042",
+            "FrontIKR_end_060",
+            "FrontIKL_043",
+            "FrontIKL_end_061",
+            "BackPoleL_044",
+            "BackPoleL_end_062",
+            "BackPoleR_045",
+            "BackPoleR_end_063",
+            "HandPos_046",
+            "HandPos_end_064"
+          ]
+        },
+        "materialSlots": [
+          {
+            "name": "Horse_Skin",
+            "type": "MeshStandardMaterial",
+            "color": "#210a03",
+            "map": false,
+            "transparent": false,
+            "opacity": 1,
+            "flatShading": true
+          },
+          {
+            "name": "Black",
+            "type": "MeshStandardMaterial",
+            "color": "#000000",
+            "map": false,
+            "transparent": false,
+            "opacity": 1,
+            "flatShading": true
+          },
+          {
+            "name": "Saddle",
+            "type": "MeshStandardMaterial",
+            "color": "#080605",
+            "map": false,
+            "transparent": false,
+            "opacity": 1,
+            "flatShading": true
+          },
+          {
+            "name": "DarkLeather",
+            "type": "MeshStandardMaterial",
+            "color": "#0e0501",
+            "map": false,
+            "transparent": false,
+            "opacity": 1,
+            "flatShading": true
+          },
+          {
+            "name": "Metal",
+            "type": "MeshStandardMaterial",
+            "color": "#5b5b5b",
+            "map": false,
+            "transparent": false,
+            "opacity": 1,
+            "flatShading": true
+          },
+          {
+            "name": "Mask",
+            "type": "MeshStandardMaterial",
+            "color": "#470306",
+            "map": false,
+            "transparent": false,
+            "opacity": 1,
+            "flatShading": true
+          }
+        ],
+        "clips": [
+          "Armature|ArmatureAction",
+          "Armature|Run",
+          "Armature|Run_Left",
+          "Armature|Run_Right",
+          "Armature|Run_To_Stop",
+          "Armature|Walk",
+          "Armature|Walk_Left",
+          "Armature|Walk_Right"
+        ],
+        "active": "Armature|Walk",
+        "clipTime": 0.698647,
+        "duration": 1.033333,
+        "distanceKeyed": true,
+        "cycleDistance": 0.8472,
+        "time": 0.91,
+        "distance": 1.42,
+        "speed": 1.15,
+        "boneContacts": [
+          {
+            "leg": "FL",
+            "bone": "FootFL_032",
+            "x": 1.1168,
+            "y": 0.0633,
+            "z": -0.349,
+            "ground": 0.021,
+            "clearance": 0.0423,
+            "correction": null
+          },
+          {
+            "leg": "FR",
+            "bone": "FootFR_037",
+            "x": 1.0087,
+            "y": 0.241,
+            "z": 0.3137,
+            "ground": 0.052,
+            "clearance": 0.189,
+            "correction": null
+          },
+          {
+            "leg": "BL",
+            "bone": "FootBL_010",
+            "x": 0.5722,
+            "y": 0.0641,
+            "z": -1.7677,
+            "ground": -0.0243,
+            "clearance": 0.0884,
+            "correction": null
+          },
+          {
+            "leg": "BR",
+            "bone": "FootBR_019",
+            "x": 0.5469,
+            "y": 0.0823,
+            "z": -0.7469,
+            "ground": -0.0013,
+            "clearance": 0.0837,
+            "correction": null
+          }
+        ],
+        "contactCorrection": null,
+        "groundLift": 0,
+        "contactSamples": [
+          {
+            "leg": "FL",
+            "bone": "FootFL_032",
+            "samples": 437,
+            "world": [
+              1.11676,
+              0.06323,
+              -0.34903
+            ],
+            "ground": 0.021,
+            "clearance": 0.04223
+          },
+          {
+            "leg": "FR",
+            "bone": "FootFR_037",
+            "samples": 346,
+            "world": [
+              0.97074,
+              0.23576,
+              0.32273
+            ],
+            "ground": 0.05195,
+            "clearance": 0.18382
+          },
+          {
+            "leg": "BL",
+            "bone": "FootBL_010",
+            "samples": 228,
+            "world": [
+              0.5722,
+              0.06406,
+              -1.76766
+            ],
+            "ground": -0.02431,
+            "clearance": 0.08836
+          },
+          {
+            "leg": "BR",
+            "bone": "FootBR_019",
+            "samples": 311,
+            "world": [
+              0.43551,
+              0.08192,
+              -0.81543
+            ],
+            "ground": -0.00526,
+            "clearance": 0.08718
+          }
+        ],
+        "reachedAll": false,
+        "maxContactErr": null,
+        "rider": null,
+        "riderOffset": null,
+        "tack": true,
+        "reins": 0,
+        "attachments": {
+          "seat": {
+            "name": "Mount.Seat",
+            "local": [
+              -0.00524,
+              1.41028,
+              -0.31618
+            ],
+            "world": [
+              0.68666,
+              1.40507,
+              -0.95022
+            ]
+          },
+          "pack": {
+            "name": "Mount.Pack",
+            "local": [
+              -0.00524,
+              1.41028,
+              -0.31618
+            ],
+            "world": [
+              0.68666,
+              1.40507,
+              -0.95022
+            ]
+          },
+          "head": {
+            "name": "Mount.Bridle",
+            "local": [
+              -0.00065,
+              1.81319,
+              0.8714
+            ],
+            "world": [
+              1.09819,
+              1.85131,
+              0.14716
+            ]
+          },
+          "neck": {
+            "name": "Mount.Neck",
+            "local": [
+              -0.00065,
+              1.72925,
+              0.70323
+            ],
+            "world": [
+              1.04053,
+              1.76124,
+              -0.00741
+            ]
+          }
+        },
+        "staticMergeSafe": true,
+        "rejectedForPackedRest": null
+      },
+      "rates": [
+        {
+          "rate": 0.5,
+          "clipTime": 0.698647,
+          "active": "Armature|Walk",
+          "contacts": [
+            {
+              "leg": "FL",
+              "bone": "FootFL_032",
+              "samples": 437,
+              "world": [
+                1.11676,
+                0.06323,
+                -0.34903
+              ],
+              "ground": 0.021,
+              "clearance": 0.04223
+            },
+            {
+              "leg": "FR",
+              "bone": "FootFR_037",
+              "samples": 346,
+              "world": [
+                0.97074,
+                0.23576,
+                0.32273
+              ],
+              "ground": 0.05195,
+              "clearance": 0.18382
+            },
+            {
+              "leg": "BL",
+              "bone": "FootBL_010",
+              "samples": 228,
+              "world": [
+                0.5722,
+                0.06406,
+                -1.76766
+              ],
+              "ground": -0.02431,
+              "clearance": 0.08836
+            },
+            {
+              "leg": "BR",
+              "bone": "FootBR_019",
+              "samples": 311,
+              "world": [
+                0.43551,
+                0.08192,
+                -0.81543
+              ],
+              "ground": -0.00526,
+              "clearance": 0.08718
+            }
+          ],
+          "attachments": {
+            "seat": {
+              "name": "Mount.Seat",
+              "local": [
+                -0.00524,
+                1.41028,
+                -0.31618
+              ],
+              "world": [
+                0.68666,
+                1.40507,
+                -0.95022
+              ]
+            },
+            "pack": {
+              "name": "Mount.Pack",
+              "local": [
+                -0.00524,
+                1.41028,
+                -0.31618
+              ],
+              "world": [
+                0.68666,
+                1.40507,
+                -0.95022
+              ]
+            },
+            "head": {
+              "name": "Mount.Bridle",
+              "local": [
+                -0.00065,
+                1.81319,
+                0.8714
+              ],
+              "world": [
+                1.09819,
+                1.85131,
+                0.14716
+              ]
+            },
+            "neck": {
+              "name": "Mount.Neck",
+              "local": [
+                -0.00065,
+                1.72925,
+                0.70323
+              ],
+              "world": [
+                1.04053,
+                1.76124,
+                -0.00741
+              ]
+            }
+          },
+          "sameClipTime": true,
+          "sameContacts": true,
+          "sameAttachments": true
+        },
+        {
+          "rate": 1,
+          "clipTime": 0.698647,
+          "active": "Armature|Walk",
+          "contacts": [
+            {
+              "leg": "FL",
+              "bone": "FootFL_032",
+              "samples": 437,
+              "world": [
+                1.11676,
+                0.06323,
+                -0.34903
+              ],
+              "ground": 0.021,
+              "clearance": 0.04223
+            },
+            {
+              "leg": "FR",
+              "bone": "FootFR_037",
+              "samples": 346,
+              "world": [
+                0.97074,
+                0.23576,
+                0.32273
+              ],
+              "ground": 0.05195,
+              "clearance": 0.18382
+            },
+            {
+              "leg": "BL",
+              "bone": "FootBL_010",
+              "samples": 228,
+              "world": [
+                0.5722,
+                0.06406,
+                -1.76766
+              ],
+              "ground": -0.02431,
+              "clearance": 0.08836
+            },
+            {
+              "leg": "BR",
+              "bone": "FootBR_019",
+              "samples": 311,
+              "world": [
+                0.43551,
+                0.08192,
+                -0.81543
+              ],
+              "ground": -0.00526,
+              "clearance": 0.08718
+            }
+          ],
+          "attachments": {
+            "seat": {
+              "name": "Mount.Seat",
+              "local": [
+                -0.00524,
+                1.41028,
+                -0.31618
+              ],
+              "world": [
+                0.68666,
+                1.40507,
+                -0.95022
+              ]
+            },
+            "pack": {
+              "name": "Mount.Pack",
+              "local": [
+                -0.00524,
+                1.41028,
+                -0.31618
+              ],
+              "world": [
+                0.68666,
+                1.40507,
+                -0.95022
+              ]
+            },
+            "head": {
+              "name": "Mount.Bridle",
+              "local": [
+                -0.00065,
+                1.81319,
+                0.8714
+              ],
+              "world": [
+                1.09819,
+                1.85131,
+                0.14716
+              ]
+            },
+            "neck": {
+              "name": "Mount.Neck",
+              "local": [
+                -0.00065,
+                1.72925,
+                0.70323
+              ],
+              "world": [
+                1.04053,
+                1.76124,
+                -0.00741
+              ]
+            }
+          },
+          "sameClipTime": true,
+          "sameContacts": true,
+          "sameAttachments": true
+        },
+        {
+          "rate": 1.5,
+          "clipTime": 0.698647,
+          "active": "Armature|Walk",
+          "contacts": [
+            {
+              "leg": "FL",
+              "bone": "FootFL_032",
+              "samples": 437,
+              "world": [
+                1.11676,
+                0.06323,
+                -0.34903
+              ],
+              "ground": 0.021,
+              "clearance": 0.04223
+            },
+            {
+              "leg": "FR",
+              "bone": "FootFR_037",
+              "samples": 346,
+              "world": [
+                0.97074,
+                0.23576,
+                0.32273
+              ],
+              "ground": 0.05195,
+              "clearance": 0.18382
+            },
+            {
+              "leg": "BL",
+              "bone": "FootBL_010",
+              "samples": 228,
+              "world": [
+                0.5722,
+                0.06406,
+                -1.76766
+              ],
+              "ground": -0.02431,
+              "clearance": 0.08836
+            },
+            {
+              "leg": "BR",
+              "bone": "FootBR_019",
+              "samples": 311,
+              "world": [
+                0.43551,
+                0.08192,
+                -0.81543
+              ],
+              "ground": -0.00526,
+              "clearance": 0.08718
+            }
+          ],
+          "attachments": {
+            "seat": {
+              "name": "Mount.Seat",
+              "local": [
+                -0.00524,
+                1.41028,
+                -0.31618
+              ],
+              "world": [
+                0.68666,
+                1.40507,
+                -0.95022
+              ]
+            },
+            "pack": {
+              "name": "Mount.Pack",
+              "local": [
+                -0.00524,
+                1.41028,
+                -0.31618
+              ],
+              "world": [
+                0.68666,
+                1.40507,
+                -0.95022
+              ]
+            },
+            "head": {
+              "name": "Mount.Bridle",
+              "local": [
+                -0.00065,
+                1.81319,
+                0.8714
+              ],
+              "world": [
+                1.09819,
+                1.85131,
+                0.14716
+              ]
+            },
+            "neck": {
+              "name": "Mount.Neck",
+              "local": [
+                -0.00065,
+                1.72925,
+                0.70323
+              ],
+              "world": [
+                1.04053,
+                1.76124,
+                -0.00741
+              ]
+            }
+          },
+          "sameClipTime": true,
+          "sameContacts": true,
+          "sameAttachments": true
+        },
+        {
+          "rate": 2,
+          "clipTime": 0.698647,
+          "active": "Armature|Walk",
+          "contacts": [
+            {
+              "leg": "FL",
+              "bone": "FootFL_032",
+              "samples": 437,
+              "world": [
+                1.11676,
+                0.06323,
+                -0.34903
+              ],
+              "ground": 0.021,
+              "clearance": 0.04223
+            },
+            {
+              "leg": "FR",
+              "bone": "FootFR_037",
+              "samples": 346,
+              "world": [
+                0.97074,
+                0.23576,
+                0.32273
+              ],
+              "ground": 0.05195,
+              "clearance": 0.18382
+            },
+            {
+              "leg": "BL",
+              "bone": "FootBL_010",
+              "samples": 228,
+              "world": [
+                0.5722,
+                0.06406,
+                -1.76766
+              ],
+              "ground": -0.02431,
+              "clearance": 0.08836
+            },
+            {
+              "leg": "BR",
+              "bone": "FootBR_019",
+              "samples": 311,
+              "world": [
+                0.43551,
+                0.08192,
+                -0.81543
+              ],
+              "ground": -0.00526,
+              "clearance": 0.08718
+            }
+          ],
+          "attachments": {
+            "seat": {
+              "name": "Mount.Seat",
+              "local": [
+                -0.00524,
+                1.41028,
+                -0.31618
+              ],
+              "world": [
+                0.68666,
+                1.40507,
+                -0.95022
+              ]
+            },
+            "pack": {
+              "name": "Mount.Pack",
+              "local": [
+                -0.00524,
+                1.41028,
+                -0.31618
+              ],
+              "world": [
+                0.68666,
+                1.40507,
+                -0.95022
+              ]
+            },
+            "head": {
+              "name": "Mount.Bridle",
+              "local": [
+                -0.00065,
+                1.81319,
+                0.8714
+              ],
+              "world": [
+                1.09819,
+                1.85131,
+                0.14716
+              ]
+            },
+            "neck": {
+              "name": "Mount.Neck",
+              "local": [
+                -0.00065,
+                1.72925,
+                0.70323
+              ],
+              "world": [
+                1.04053,
+                1.76124,
+                -0.00741
+              ]
+            }
+          },
+          "sameClipTime": true,
+          "sameContacts": true,
+          "sameAttachments": true
+        }
+      ],
+      "attachmentNames": [
+        "seat",
+        "pack",
+        "head",
+        "neck",
+        "FL",
+        "FR",
+        "BL",
+        "BR"
+      ],
+      "importedMeta": {
+        "species": "horse",
+        "url": "../.taste-skill/assets/runtime/horse.glb",
+        "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+        "bytes": 884424,
+        "triangles": 3902,
+        "vertices": 7828,
+        "bones": 66,
+        "clips": [
+          "Armature|ArmatureAction",
+          "Armature|Run",
+          "Armature|Run_Left",
+          "Armature|Run_Right",
+          "Armature|Run_To_Stop",
+          "Armature|Walk",
+          "Armature|Walk_Left",
+          "Armature|Walk_Right"
+        ],
+        "cycleDistance": null,
+        "rejectedForPackedRest": null
+      },
+      "preload": {
+        "species": "horse",
+        "url": "../.taste-skill/assets/runtime/horse.glb",
+        "state": "loaded",
+        "bytes": 884424,
+        "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+        "triangles": 3902,
+        "elapsedMs": 90,
+        "diagnostics": {
+          "species": "horse",
+          "url": "../.taste-skill/assets/runtime/horse.glb",
+          "state": "loaded",
+          "error": null,
+          "startedAt": 1795195756335,
+          "elapsedMs": 90,
+          "bytes": 884424,
+          "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+          "checks": [
+            {
+              "name": "glTF 2.0 asset",
+              "pass": true,
+              "detail": "2.0"
+            },
+            {
+              "name": "no unsupported required extension",
+              "pass": true,
+              "detail": []
+            },
+            {
+              "name": "skinned geometry present",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "within triangle ceiling",
+              "pass": true,
+              "detail": 3902
+            },
+            {
+              "name": "animation clips present",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "finite bounds",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Head_024",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Neck.001_023",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Foot.F.L_032",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Foot.F.R_037",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Foot.B.L_010",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Foot.B.R_019",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "seat bone",
+              "pass": true,
+              "detail": [
+                "Spine.002_05",
+                "Spine.003_020",
+                "Spine.001_04"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "horse",
+      "action": "gallop",
+      "seek": {
+        "source": "imported",
+        "version": "original-mount-v2",
+        "kind": "horse",
+        "mesh": "Object_13",
+        "vertices": 7828,
+        "triangles": 3902,
+        "bones": 66,
+        "materials": 6,
+        "asset": {
+          "url": "../.taste-skill/assets/runtime/horse.glb",
+          "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+          "bytes": 884424,
+          "sourceLength": 2.60091,
+          "normaliseScale": 0.94198,
+          "targetLength": 2.45
+        },
+        "bounds": {
+          "min": [
+            0.29683,
+            0.06117,
+            -1.98748
+          ],
+          "max": [
+            1.26502,
+            2.23222,
+            0.46817
+          ],
+          "size": [
+            0.96819,
+            2.17106,
+            2.45565
+          ]
+        },
+        "orientation": {
+          "localForward": "+Z",
+          "heading": 0.35,
+          "accepted": true
+        },
+        "skeleton": {
+          "root": "_rootJoint",
+          "count": 66,
+          "names": [
+            "_rootJoint",
+            "Root_01",
+            "TailIK_02",
+            "TailIK_end_047",
+            "Body_03",
+            "Spine001_04",
+            "Spine002_05",
+            "Spine002_end_048",
+            "ThighBL_06",
+            "ThighBL001_07",
+            "ShinBL_08",
+            "AnkleBL_09",
+            "FootBL_010",
+            "FootBL_end_049",
+            "Tail001_011",
+            "Tail004_012",
+            "Tail002_013",
+            "Tail003_014",
+            "Tail003_end_050",
+            "ThighBR_015",
+            "ThighBR001_016",
+            "ShinBR_017",
+            "AnkleBR_018",
+            "FootBR_019",
+            "FootBR_end_051",
+            "Spine003_020",
+            "Spine004_021",
+            "Neck_022",
+            "Neck001_023",
+            "Head_024",
+            "EarL_025",
+            "EarL_end_052",
+            "EarR_026",
+            "EarR_end_00",
+            "Chest_027",
+            "Chest_end_053",
+            "ShoulderL_028",
+            "ThighFL_029",
+            "ShinFL_030",
+            "AnkleFL_031",
+            "FootFL_032",
+            "FootFL_end_054",
+            "ShoulderR_033",
+            "ThighFR_034",
+            "ShinFR_035",
+            "AnkleFR_036",
+            "FootFR_037",
+            "FootFR_end_055",
+            "FrontPoleL_038",
+            "FrontPoleL_end_056",
+            "FrontPoleR_039",
+            "FrontPoleR_end_057",
+            "BackIKL_040",
+            "BackIKL_end_058",
+            "BackIKR_041",
+            "BackIKR_end_059",
+            "FrontIKR_042",
+            "FrontIKR_end_060",
+            "FrontIKL_043",
+            "FrontIKL_end_061",
+            "BackPoleL_044",
+            "BackPoleL_end_062",
+            "BackPoleR_045",
+            "BackPoleR_end_063",
+            "HandPos_046",
+            "HandPos_end_064"
+          ]
+        },
+        "materialSlots": [
+          {
+            "name": "Horse_Skin",
+            "type": "MeshStandardMaterial",
+            "color": "#210a03",
+            "map": false,
+            "transparent": false,
+            "opacity": 1,
+            "flatShading": true
+          },
+          {
+            "name": "Black",
+            "type": "MeshStandardMaterial",
+            "color": "#000000",
+            "map": false,
+            "transparent": false,
+            "opacity": 1,
+            "flatShading": true
+          },
+          {
+            "name": "Saddle",
+            "type": "MeshStandardMaterial",
+            "color": "#080605",
+            "map": false,
+            "transparent": false,
+            "opacity": 1,
+            "flatShading": true
+          },
+          {
+            "name": "DarkLeather",
+            "type": "MeshStandardMaterial",
+            "color": "#0e0501",
+            "map": false,
+            "transparent": false,
+            "opacity": 1,
+            "flatShading": true
+          },
+          {
+            "name": "Metal",
+            "type": "MeshStandardMaterial",
+            "color": "#5b5b5b",
+            "map": false,
+            "transparent": false,
+            "opacity": 1,
+            "flatShading": true
+          },
+          {
+            "name": "Mask",
+            "type": "MeshStandardMaterial",
+            "color": "#470306",
+            "map": false,
+            "transparent": false,
+            "opacity": 1,
+            "flatShading": true
+          }
+        ],
+        "clips": [
+          "Armature|ArmatureAction",
+          "Armature|Run",
+          "Armature|Run_Left",
+          "Armature|Run_Right",
+          "Armature|Run_To_Stop",
+          "Armature|Walk",
+          "Armature|Walk_Left",
+          "Armature|Walk_Right"
+        ],
+        "active": "Armature|Run",
+        "clipTime": 0.97406,
+        "duration": 1.033333,
+        "distanceKeyed": true,
+        "cycleDistance": 1.0059,
+        "time": 0.47,
+        "distance": 2.96,
+        "speed": 2.4,
+        "boneContacts": [
+          {
+            "leg": "FL",
+            "bone": "FootFL_032",
+            "x": 1.2648,
+            "y": 0.102,
+            "z": -0.1366,
+            "ground": 0.0317,
+            "clearance": 0.0703,
+            "correction": null
+          },
+          {
+            "leg": "FR",
+            "bone": "FootFR_037",
+            "x": 0.9901,
+            "y": 0.5937,
+            "z": 0.4145,
+            "ground": 0.0586,
+            "clearance": 0.5351,
+            "correction": null
+          },
+          {
+            "leg": "BL",
+            "bone": "FootBL_010",
+            "x": 0.6296,
+            "y": 0.0612,
+            "z": -1.7326,
+            "ground": -0.0225,
+            "clearance": 0.0837,
+            "correction": null
+          },
+          {
+            "leg": "BR",
+            "bone": "FootBR_019",
+            "x": 0.4155,
+            "y": 0.075,
+            "z": -1.003,
+            "ground": -0.0104,
+            "clearance": 0.0854,
+            "correction": null
+          }
+        ],
+        "contactCorrection": null,
+        "groundLift": 0,
+        "contactSamples": [
+          {
+            "leg": "FL",
+            "bone": "FootFL_032",
+            "samples": 389,
+            "world": [
+              1.20697,
+              0.09773,
+              -0.0888
+            ],
+            "ground": 0.03298,
+            "clearance": 0.06475
+          },
+          {
+            "leg": "FR",
+            "bone": "FootFR_037",
+            "samples": 204,
+            "world": [
+              0.9566,
+              0.59246,
+              0.43529
+            ],
+            "ground": 0.05957,
+            "clearance": 0.53289
+          },
+          {
+            "leg": "BL",
+            "bone": "FootBL_010",
+            "samples": 220,
+            "world": [
+              0.62961,
+              0.06117,
+              -1.73261
+            ],
+            "ground": -0.02254,
+            "clearance": 0.0837
+          },
+          {
+            "leg": "BR",
+            "bone": "FootBR_019",
+            "samples": 265,
+            "world": [
+              0.48354,
+              0.07593,
+              -1.11453
+            ],
+            "ground": -0.01178,
+            "clearance": 0.08771
+          }
+        ],
+        "reachedAll": false,
+        "maxContactErr": null,
+        "rider": null,
+        "riderOffset": null,
+        "tack": true,
+        "reins": 0,
+        "attachments": {
+          "seat": {
+            "name": "Mount.Seat",
+            "local": [
+              -0.00065,
+              1.41915,
+              -0.3166
+            ],
+            "world": [
+              0.69083,
+              1.41386,
+              -0.95253
+            ]
+          },
+          "pack": {
+            "name": "Mount.Pack",
+            "local": [
+              -0.00065,
+              1.41915,
+              -0.3166
+            ],
+            "world": [
+              0.69083,
+              1.41386,
+              -0.95253
+            ]
+          },
+          "head": {
+            "name": "Mount.Bridle",
+            "local": [
+              -0.00065,
+              1.9488,
+              0.7833
+            ],
+            "world": [
+              1.06798,
+              1.98357,
+              0.05915
+            ]
+          },
+          "neck": {
+            "name": "Mount.Neck",
+            "local": [
+              -0.00065,
+              1.82976,
+              0.63784
+            ],
+            "world": [
+              1.01811,
+              1.85927,
+              -0.07272
+            ]
+          }
+        },
+        "staticMergeSafe": true,
+        "rejectedForPackedRest": null
+      },
+      "rates": [
+        {
+          "rate": 0.5,
+          "clipTime": 0.97406,
+          "active": "Armature|Run",
+          "contacts": [
+            {
+              "leg": "FL",
+              "bone": "FootFL_032",
+              "samples": 389,
+              "world": [
+                1.20697,
+                0.09773,
+                -0.0888
+              ],
+              "ground": 0.03298,
+              "clearance": 0.06475
+            },
+            {
+              "leg": "FR",
+              "bone": "FootFR_037",
+              "samples": 204,
+              "world": [
+                0.9566,
+                0.59246,
+                0.43529
+              ],
+              "ground": 0.05957,
+              "clearance": 0.53289
+            },
+            {
+              "leg": "BL",
+              "bone": "FootBL_010",
+              "samples": 220,
+              "world": [
+                0.62961,
+                0.06117,
+                -1.73261
+              ],
+              "ground": -0.02254,
+              "clearance": 0.0837
+            },
+            {
+              "leg": "BR",
+              "bone": "FootBR_019",
+              "samples": 265,
+              "world": [
+                0.48354,
+                0.07593,
+                -1.11453
+              ],
+              "ground": -0.01178,
+              "clearance": 0.08771
+            }
+          ],
+          "attachments": {
+            "seat": {
+              "name": "Mount.Seat",
+              "local": [
+                -0.00065,
+                1.41915,
+                -0.3166
+              ],
+              "world": [
+                0.69083,
+                1.41386,
+                -0.95253
+              ]
+            },
+            "pack": {
+              "name": "Mount.Pack",
+              "local": [
+                -0.00065,
+                1.41915,
+                -0.3166
+              ],
+              "world": [
+                0.69083,
+                1.41386,
+                -0.95253
+              ]
+            },
+            "head": {
+              "name": "Mount.Bridle",
+              "local": [
+                -0.00065,
+                1.9488,
+                0.7833
+              ],
+              "world": [
+                1.06798,
+                1.98357,
+                0.05915
+              ]
+            },
+            "neck": {
+              "name": "Mount.Neck",
+              "local": [
+                -0.00065,
+                1.82976,
+                0.63784
+              ],
+              "world": [
+                1.01811,
+                1.85927,
+                -0.07272
+              ]
+            }
+          },
+          "sameClipTime": true,
+          "sameContacts": true,
+          "sameAttachments": true
+        },
+        {
+          "rate": 1,
+          "clipTime": 0.97406,
+          "active": "Armature|Run",
+          "contacts": [
+            {
+              "leg": "FL",
+              "bone": "FootFL_032",
+              "samples": 389,
+              "world": [
+                1.20697,
+                0.09773,
+                -0.0888
+              ],
+              "ground": 0.03298,
+              "clearance": 0.06475
+            },
+            {
+              "leg": "FR",
+              "bone": "FootFR_037",
+              "samples": 204,
+              "world": [
+                0.9566,
+                0.59246,
+                0.43529
+              ],
+              "ground": 0.05957,
+              "clearance": 0.53289
+            },
+            {
+              "leg": "BL",
+              "bone": "FootBL_010",
+              "samples": 220,
+              "world": [
+                0.62961,
+                0.06117,
+                -1.73261
+              ],
+              "ground": -0.02254,
+              "clearance": 0.0837
+            },
+            {
+              "leg": "BR",
+              "bone": "FootBR_019",
+              "samples": 265,
+              "world": [
+                0.48354,
+                0.07593,
+                -1.11453
+              ],
+              "ground": -0.01178,
+              "clearance": 0.08771
+            }
+          ],
+          "attachments": {
+            "seat": {
+              "name": "Mount.Seat",
+              "local": [
+                -0.00065,
+                1.41915,
+                -0.3166
+              ],
+              "world": [
+                0.69083,
+                1.41386,
+                -0.95253
+              ]
+            },
+            "pack": {
+              "name": "Mount.Pack",
+              "local": [
+                -0.00065,
+                1.41915,
+                -0.3166
+              ],
+              "world": [
+                0.69083,
+                1.41386,
+                -0.95253
+              ]
+            },
+            "head": {
+              "name": "Mount.Bridle",
+              "local": [
+                -0.00065,
+                1.9488,
+                0.7833
+              ],
+              "world": [
+                1.06798,
+                1.98357,
+                0.05915
+              ]
+            },
+            "neck": {
+              "name": "Mount.Neck",
+              "local": [
+                -0.00065,
+                1.82976,
+                0.63784
+              ],
+              "world": [
+                1.01811,
+                1.85927,
+                -0.07272
+              ]
+            }
+          },
+          "sameClipTime": true,
+          "sameContacts": true,
+          "sameAttachments": true
+        },
+        {
+          "rate": 1.5,
+          "clipTime": 0.97406,
+          "active": "Armature|Run",
+          "contacts": [
+            {
+              "leg": "FL",
+              "bone": "FootFL_032",
+              "samples": 389,
+              "world": [
+                1.20697,
+                0.09773,
+                -0.0888
+              ],
+              "ground": 0.03298,
+              "clearance": 0.06475
+            },
+            {
+              "leg": "FR",
+              "bone": "FootFR_037",
+              "samples": 204,
+              "world": [
+                0.9566,
+                0.59246,
+                0.43529
+              ],
+              "ground": 0.05957,
+              "clearance": 0.53289
+            },
+            {
+              "leg": "BL",
+              "bone": "FootBL_010",
+              "samples": 220,
+              "world": [
+                0.62961,
+                0.06117,
+                -1.73261
+              ],
+              "ground": -0.02254,
+              "clearance": 0.0837
+            },
+            {
+              "leg": "BR",
+              "bone": "FootBR_019",
+              "samples": 265,
+              "world": [
+                0.48354,
+                0.07593,
+                -1.11453
+              ],
+              "ground": -0.01178,
+              "clearance": 0.08771
+            }
+          ],
+          "attachments": {
+            "seat": {
+              "name": "Mount.Seat",
+              "local": [
+                -0.00065,
+                1.41915,
+                -0.3166
+              ],
+              "world": [
+                0.69083,
+                1.41386,
+                -0.95253
+              ]
+            },
+            "pack": {
+              "name": "Mount.Pack",
+              "local": [
+                -0.00065,
+                1.41915,
+                -0.3166
+              ],
+              "world": [
+                0.69083,
+                1.41386,
+                -0.95253
+              ]
+            },
+            "head": {
+              "name": "Mount.Bridle",
+              "local": [
+                -0.00065,
+                1.9488,
+                0.7833
+              ],
+              "world": [
+                1.06798,
+                1.98357,
+                0.05915
+              ]
+            },
+            "neck": {
+              "name": "Mount.Neck",
+              "local": [
+                -0.00065,
+                1.82976,
+                0.63784
+              ],
+              "world": [
+                1.01811,
+                1.85927,
+                -0.07272
+              ]
+            }
+          },
+          "sameClipTime": true,
+          "sameContacts": true,
+          "sameAttachments": true
+        },
+        {
+          "rate": 2,
+          "clipTime": 0.97406,
+          "active": "Armature|Run",
+          "contacts": [
+            {
+              "leg": "FL",
+              "bone": "FootFL_032",
+              "samples": 389,
+              "world": [
+                1.20697,
+                0.09773,
+                -0.0888
+              ],
+              "ground": 0.03298,
+              "clearance": 0.06475
+            },
+            {
+              "leg": "FR",
+              "bone": "FootFR_037",
+              "samples": 204,
+              "world": [
+                0.9566,
+                0.59246,
+                0.43529
+              ],
+              "ground": 0.05957,
+              "clearance": 0.53289
+            },
+            {
+              "leg": "BL",
+              "bone": "FootBL_010",
+              "samples": 220,
+              "world": [
+                0.62961,
+                0.06117,
+                -1.73261
+              ],
+              "ground": -0.02254,
+              "clearance": 0.0837
+            },
+            {
+              "leg": "BR",
+              "bone": "FootBR_019",
+              "samples": 265,
+              "world": [
+                0.48354,
+                0.07593,
+                -1.11453
+              ],
+              "ground": -0.01178,
+              "clearance": 0.08771
+            }
+          ],
+          "attachments": {
+            "seat": {
+              "name": "Mount.Seat",
+              "local": [
+                -0.00065,
+                1.41915,
+                -0.3166
+              ],
+              "world": [
+                0.69083,
+                1.41386,
+                -0.95253
+              ]
+            },
+            "pack": {
+              "name": "Mount.Pack",
+              "local": [
+                -0.00065,
+                1.41915,
+                -0.3166
+              ],
+              "world": [
+                0.69083,
+                1.41386,
+                -0.95253
+              ]
+            },
+            "head": {
+              "name": "Mount.Bridle",
+              "local": [
+                -0.00065,
+                1.9488,
+                0.7833
+              ],
+              "world": [
+                1.06798,
+                1.98357,
+                0.05915
+              ]
+            },
+            "neck": {
+              "name": "Mount.Neck",
+              "local": [
+                -0.00065,
+                1.82976,
+                0.63784
+              ],
+              "world": [
+                1.01811,
+                1.85927,
+                -0.07272
+              ]
+            }
+          },
+          "sameClipTime": true,
+          "sameContacts": true,
+          "sameAttachments": true
+        }
+      ],
+      "attachmentNames": [
+        "seat",
+        "pack",
+        "head",
+        "neck",
+        "FL",
+        "FR",
+        "BL",
+        "BR"
+      ],
+      "importedMeta": {
+        "species": "horse",
+        "url": "../.taste-skill/assets/runtime/horse.glb",
+        "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+        "bytes": 884424,
+        "triangles": 3902,
+        "vertices": 7828,
+        "bones": 66,
+        "clips": [
+          "Armature|ArmatureAction",
+          "Armature|Run",
+          "Armature|Run_Left",
+          "Armature|Run_Right",
+          "Armature|Run_To_Stop",
+          "Armature|Walk",
+          "Armature|Walk_Left",
+          "Armature|Walk_Right"
+        ],
+        "cycleDistance": null,
+        "rejectedForPackedRest": null
+      },
+      "preload": {
+        "species": "horse",
+        "url": "../.taste-skill/assets/runtime/horse.glb",
+        "state": "loaded",
+        "bytes": 884424,
+        "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+        "triangles": 3902,
+        "elapsedMs": 90,
+        "diagnostics": {
+          "species": "horse",
+          "url": "../.taste-skill/assets/runtime/horse.glb",
+          "state": "loaded",
+          "error": null,
+          "startedAt": 1795195756335,
+          "elapsedMs": 90,
+          "bytes": 884424,
+          "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+          "checks": [
+            {
+              "name": "glTF 2.0 asset",
+              "pass": true,
+              "detail": "2.0"
+            },
+            {
+              "name": "no unsupported required extension",
+              "pass": true,
+              "detail": []
+            },
+            {
+              "name": "skinned geometry present",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "within triangle ceiling",
+              "pass": true,
+              "detail": 3902
+            },
+            {
+              "name": "animation clips present",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "finite bounds",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Head_024",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Neck.001_023",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Foot.F.L_032",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Foot.F.R_037",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Foot.B.L_010",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Foot.B.R_019",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "seat bone",
+              "pass": true,
+              "detail": [
+                "Spine.002_05",
+                "Spine.003_020",
+                "Spine.001_04"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "camel",
+      "action": "idle",
+      "seek": {
+        "source": "imported",
+        "version": "original-mount-v2",
+        "kind": "camel",
+        "mesh": "Object_7",
+        "vertices": 2012,
+        "triangles": 3354,
+        "bones": 39,
+        "materials": 1,
+        "asset": {
+          "url": "../.taste-skill/assets/runtime/camel.glb",
+          "sha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+          "bytes": 720956,
+          "sourceLength": 0.02071,
+          "normaliseScale": 131.357355,
+          "targetLength": 2.72
+        },
+        "bounds": {
+          "min": [
+            0.14386,
+            -0.01756,
+            -1.90752
+          ],
+          "max": [
+            1.30659,
+            2.44138,
+            0.60064
+          ],
+          "size": [
+            1.16273,
+            2.45894,
+            2.50816
+          ]
+        },
+        "orientation": {
+          "localForward": "+Z",
+          "heading": 0.35,
+          "accepted": true
+        },
+        "skeleton": {
+          "root": "_rootJoint",
+          "count": 39,
+          "names": [
+            "_rootJoint",
+            "Camel_5_01",
+            "Bip01_02",
+            "Bip01_Footsteps_03",
+            "Bip01_Pelvis_04",
+            "Bip01_Spine_05",
+            "Bip01_L_Thigh_06",
+            "Bip01_L_Calf_07",
+            "Bip01_L_HorseLink_08",
+            "Bip01_L_Foot_09",
+            "Bip01_L_Toe0_010",
+            "Bip01_L_Toe0Nub_011",
+            "Bip01_R_Thigh_012",
+            "Bip01_R_Calf_013",
+            "Bip01_R_HorseLink_014",
+            "Bip01_R_Foot_015",
+            "Bip01_R_Toe0_016",
+            "Bip01_R_Toe0Nub_017",
+            "Bip01_Spine1_018",
+            "Bip01_Spine2_019",
+            "Bip01_Neck_020",
+            "Bip01_L_Clavicle_021",
+            "Bip01_L_UpperArm_022",
+            "Bip01_L_Forearm_023",
+            "Bip01_L_Hand_00",
+            "Bip01_Neck1_024",
+            "Bip01_Neck2_025",
+            "Bip01_Neck3_026",
+            "Bip01_Head_027",
+            "Bip01_HeadNub_028",
+            "Bip01_R_Clavicle_029",
+            "Bip01_R_UpperArm_030",
+            "Bip01_R_Forearm_031",
+            "Bip01_R_Hand_032",
+            "Bip01_Tail_033",
+            "Bip01_Tail1_034",
+            "Bip01_Tail2_035",
+            "Bip01_Tail3_036",
+            "Bip01_TailNub_037"
+          ]
+        },
+        "materialSlots": [
+          {
+            "name": "camel1",
+            "type": "MeshStandardMaterial",
+            "color": "#ffffff",
+            "map": true,
+            "transparent": false,
+            "opacity": 1,
+            "flatShading": true
+          }
+        ],
+        "clips": [
+          "Take 001",
+          "Take 001_1",
+          "Take 001_2",
+          "Take 001_3",
+          "Take 001_4"
+        ],
+        "active": "Take 001",
+        "clipTime": 0.1008,
+        "duration": 2,
+        "distanceKeyed": false,
+        "cycleDistance": null,
+        "time": 0.63,
+        "distance": 0,
+        "speed": 0,
+        "boneContacts": [
+          {
+            "leg": "FL",
+            "bone": "Bip01_L_Hand_00",
+            "x": 1.0223,
+            "y": 0.0168,
+            "z": -0.5916,
+            "ground": 0.0114,
+            "clearance": 0.0053,
+            "correction": null
+          },
+          {
+            "leg": "FR",
+            "bone": "Bip01_R_Hand_032",
+            "x": 0.6354,
+            "y": 0.0223,
+            "z": -0.4505,
+            "ground": 0.0093,
+            "clearance": 0.013,
+            "correction": null
+          },
+          {
+            "leg": "BL",
+            "bone": "Bip01_L_Foot_09",
+            "x": 0.7034,
+            "y": -0.017,
+            "z": -1.5324,
+            "ground": -0.017,
+            "clearance": 0,
+            "correction": null
+          },
+          {
+            "leg": "BR",
+            "bone": "Bip01_R_Foot_015",
+            "x": 0.2728,
+            "y": -0.0109,
+            "z": -1.3753,
+            "ground": -0.0216,
+            "clearance": 0.0108,
+            "correction": null
+          }
+        ],
+        "contactCorrection": null,
+        "groundLift": 0.009,
+        "contactSamples": [
+          {
+            "leg": "FL",
+            "bone": "Bip01_L_Hand_00",
+            "samples": 222,
+            "world": [
+              0.99244,
+              0.01545,
+              -0.63662
+            ],
+            "ground": 0.00961,
+            "clearance": 0.00584
+          },
+          {
+            "leg": "FR",
+            "bone": "Bip01_R_Hand_032",
+            "samples": 213,
+            "world": [
+              0.62921,
+              0.02064,
+              -0.50413
+            ],
+            "ground": 0.00739,
+            "clearance": 0.01325
+          },
+          {
+            "leg": "BL",
+            "bone": "Bip01_L_Foot_09",
+            "samples": 232,
+            "world": [
+              0.75236,
+              -0.01756,
+              -1.55325
+            ],
+            "ground": -0.01659,
+            "clearance": -0.00097
+          },
+          {
+            "leg": "BR",
+            "bone": "Bip01_R_Foot_015",
+            "samples": 223,
+            "world": [
+              0.27282,
+              -0.01086,
+              -1.3753
+            ],
+            "ground": -0.02162,
+            "clearance": 0.01076
+          }
+        ],
+        "reachedAll": false,
+        "maxContactErr": null,
+        "rider": null,
+        "riderOffset": null,
+        "tack": true,
+        "reins": 0,
+        "attachments": {
+          "seat": {
+            "name": "Mount.Seat",
+            "local": [
+              -0.00001,
+              1.63625,
+              -0.25382
+            ],
+            "world": [
+              0.71296,
+              1.6421,
+              -0.90232
+            ]
+          },
+          "pack": {
+            "name": "Mount.Pack",
+            "local": [
+              -0.00001,
+              1.63625,
+              -0.25382
+            ],
+            "world": [
+              0.71296,
+              1.6421,
+              -0.90232
+            ]
+          },
+          "head": {
+            "name": "Mount.Bridle",
+            "local": [
+              0,
+              2.09115,
+              0.82437
+            ],
+            "world": [
+              1.08267,
+              2.13631,
+              0.0919
+            ]
+          },
+          "neck": {
+            "name": "Mount.Neck",
+            "local": [
+              0,
+              1.6012,
+              0.03436
+            ],
+            "world": [
+              0.81178,
+              1.61767,
+              -0.63045
+            ]
+          }
+        },
+        "staticMergeSafe": true,
+        "rejectedForPackedRest": "Take 001_3"
+      },
+      "rates": [
+        {
+          "rate": 0.5,
+          "clipTime": 0.1008,
+          "active": "Take 001",
+          "contacts": [
+            {
+              "leg": "FL",
+              "bone": "Bip01_L_Hand_00",
+              "samples": 222,
+              "world": [
+                0.99244,
+                0.01545,
+                -0.63662
+              ],
+              "ground": 0.00961,
+              "clearance": 0.00584
+            },
+            {
+              "leg": "FR",
+              "bone": "Bip01_R_Hand_032",
+              "samples": 213,
+              "world": [
+                0.62921,
+                0.02064,
+                -0.50413
+              ],
+              "ground": 0.00739,
+              "clearance": 0.01325
+            },
+            {
+              "leg": "BL",
+              "bone": "Bip01_L_Foot_09",
+              "samples": 232,
+              "world": [
+                0.75236,
+                -0.01756,
+                -1.55325
+              ],
+              "ground": -0.01659,
+              "clearance": -0.00097
+            },
+            {
+              "leg": "BR",
+              "bone": "Bip01_R_Foot_015",
+              "samples": 223,
+              "world": [
+                0.27282,
+                -0.01086,
+                -1.3753
+              ],
+              "ground": -0.02162,
+              "clearance": 0.01076
+            }
+          ],
+          "attachments": {
+            "seat": {
+              "name": "Mount.Seat",
+              "local": [
+                -0.00001,
+                1.63625,
+                -0.25382
+              ],
+              "world": [
+                0.71296,
+                1.6421,
+                -0.90232
+              ]
+            },
+            "pack": {
+              "name": "Mount.Pack",
+              "local": [
+                -0.00001,
+                1.63625,
+                -0.25382
+              ],
+              "world": [
+                0.71296,
+                1.6421,
+                -0.90232
+              ]
+            },
+            "head": {
+              "name": "Mount.Bridle",
+              "local": [
+                0,
+                2.09115,
+                0.82437
+              ],
+              "world": [
+                1.08267,
+                2.13631,
+                0.0919
+              ]
+            },
+            "neck": {
+              "name": "Mount.Neck",
+              "local": [
+                0,
+                1.6012,
+                0.03436
+              ],
+              "world": [
+                0.81178,
+                1.61767,
+                -0.63045
+              ]
+            }
+          },
+          "sameClipTime": true,
+          "sameContacts": true,
+          "sameAttachments": true
+        },
+        {
+          "rate": 1,
+          "clipTime": 0.1008,
+          "active": "Take 001",
+          "contacts": [
+            {
+              "leg": "FL",
+              "bone": "Bip01_L_Hand_00",
+              "samples": 222,
+              "world": [
+                0.99244,
+                0.01545,
+                -0.63662
+              ],
+              "ground": 0.00961,
+              "clearance": 0.00584
+            },
+            {
+              "leg": "FR",
+              "bone": "Bip01_R_Hand_032",
+              "samples": 213,
+              "world": [
+                0.62921,
+                0.02064,
+                -0.50413
+              ],
+              "ground": 0.00739,
+              "clearance": 0.01325
+            },
+            {
+              "leg": "BL",
+              "bone": "Bip01_L_Foot_09",
+              "samples": 232,
+              "world": [
+                0.75236,
+                -0.01756,
+                -1.55325
+              ],
+              "ground": -0.01659,
+              "clearance": -0.00097
+            },
+            {
+              "leg": "BR",
+              "bone": "Bip01_R_Foot_015",
+              "samples": 223,
+              "world": [
+                0.27282,
+                -0.01086,
+                -1.3753
+              ],
+              "ground": -0.02162,
+              "clearance": 0.01076
+            }
+          ],
+          "attachments": {
+            "seat": {
+              "name": "Mount.Seat",
+              "local": [
+                -0.00001,
+                1.63625,
+                -0.25382
+              ],
+              "world": [
+                0.71296,
+                1.6421,
+                -0.90232
+              ]
+            },
+            "pack": {
+              "name": "Mount.Pack",
+              "local": [
+                -0.00001,
+                1.63625,
+                -0.25382
+              ],
+              "world": [
+                0.71296,
+                1.6421,
+                -0.90232
+              ]
+            },
+            "head": {
+              "name": "Mount.Bridle",
+              "local": [
+                0,
+                2.09115,
+                0.82437
+              ],
+              "world": [
+                1.08267,
+                2.13631,
+                0.0919
+              ]
+            },
+            "neck": {
+              "name": "Mount.Neck",
+              "local": [
+                0,
+                1.6012,
+                0.03436
+              ],
+              "world": [
+                0.81178,
+                1.61767,
+                -0.63045
+              ]
+            }
+          },
+          "sameClipTime": true,
+          "sameContacts": true,
+          "sameAttachments": true
+        },
+        {
+          "rate": 1.5,
+          "clipTime": 0.1008,
+          "active": "Take 001",
+          "contacts": [
+            {
+              "leg": "FL",
+              "bone": "Bip01_L_Hand_00",
+              "samples": 222,
+              "world": [
+                0.99244,
+                0.01545,
+                -0.63662
+              ],
+              "ground": 0.00961,
+              "clearance": 0.00584
+            },
+            {
+              "leg": "FR",
+              "bone": "Bip01_R_Hand_032",
+              "samples": 213,
+              "world": [
+                0.62921,
+                0.02064,
+                -0.50413
+              ],
+              "ground": 0.00739,
+              "clearance": 0.01325
+            },
+            {
+              "leg": "BL",
+              "bone": "Bip01_L_Foot_09",
+              "samples": 232,
+              "world": [
+                0.75236,
+                -0.01756,
+                -1.55325
+              ],
+              "ground": -0.01659,
+              "clearance": -0.00097
+            },
+            {
+              "leg": "BR",
+              "bone": "Bip01_R_Foot_015",
+              "samples": 223,
+              "world": [
+                0.27282,
+                -0.01086,
+                -1.3753
+              ],
+              "ground": -0.02162,
+              "clearance": 0.01076
+            }
+          ],
+          "attachments": {
+            "seat": {
+              "name": "Mount.Seat",
+              "local": [
+                -0.00001,
+                1.63625,
+                -0.25382
+              ],
+              "world": [
+                0.71296,
+                1.6421,
+                -0.90232
+              ]
+            },
+            "pack": {
+              "name": "Mount.Pack",
+              "local": [
+                -0.00001,
+                1.63625,
+                -0.25382
+              ],
+              "world": [
+                0.71296,
+                1.6421,
+                -0.90232
+              ]
+            },
+            "head": {
+              "name": "Mount.Bridle",
+              "local": [
+                0,
+                2.09115,
+                0.82437
+              ],
+              "world": [
+                1.08267,
+                2.13631,
+                0.0919
+              ]
+            },
+            "neck": {
+              "name": "Mount.Neck",
+              "local": [
+                0,
+                1.6012,
+                0.03436
+              ],
+              "world": [
+                0.81178,
+                1.61767,
+                -0.63045
+              ]
+            }
+          },
+          "sameClipTime": true,
+          "sameContacts": true,
+          "sameAttachments": true
+        },
+        {
+          "rate": 2,
+          "clipTime": 0.1008,
+          "active": "Take 001",
+          "contacts": [
+            {
+              "leg": "FL",
+              "bone": "Bip01_L_Hand_00",
+              "samples": 222,
+              "world": [
+                0.99244,
+                0.01545,
+                -0.63662
+              ],
+              "ground": 0.00961,
+              "clearance": 0.00584
+            },
+            {
+              "leg": "FR",
+              "bone": "Bip01_R_Hand_032",
+              "samples": 213,
+              "world": [
+                0.62921,
+                0.02064,
+                -0.50413
+              ],
+              "ground": 0.00739,
+              "clearance": 0.01325
+            },
+            {
+              "leg": "BL",
+              "bone": "Bip01_L_Foot_09",
+              "samples": 232,
+              "world": [
+                0.75236,
+                -0.01756,
+                -1.55325
+              ],
+              "ground": -0.01659,
+              "clearance": -0.00097
+            },
+            {
+              "leg": "BR",
+              "bone": "Bip01_R_Foot_015",
+              "samples": 223,
+              "world": [
+                0.27282,
+                -0.01086,
+                -1.3753
+              ],
+              "ground": -0.02162,
+              "clearance": 0.01076
+            }
+          ],
+          "attachments": {
+            "seat": {
+              "name": "Mount.Seat",
+              "local": [
+                -0.00001,
+                1.63625,
+                -0.25382
+              ],
+              "world": [
+                0.71296,
+                1.6421,
+                -0.90232
+              ]
+            },
+            "pack": {
+              "name": "Mount.Pack",
+              "local": [
+                -0.00001,
+                1.63625,
+                -0.25382
+              ],
+              "world": [
+                0.71296,
+                1.6421,
+                -0.90232
+              ]
+            },
+            "head": {
+              "name": "Mount.Bridle",
+              "local": [
+                0,
+                2.09115,
+                0.82437
+              ],
+              "world": [
+                1.08267,
+                2.13631,
+                0.0919
+              ]
+            },
+            "neck": {
+              "name": "Mount.Neck",
+              "local": [
+                0,
+                1.6012,
+                0.03436
+              ],
+              "world": [
+                0.81178,
+                1.61767,
+                -0.63045
+              ]
+            }
+          },
+          "sameClipTime": true,
+          "sameContacts": true,
+          "sameAttachments": true
+        }
+      ],
+      "attachmentNames": [
+        "seat",
+        "pack",
+        "head",
+        "neck",
+        "FL",
+        "FR",
+        "BL",
+        "BR"
+      ],
+      "importedMeta": {
+        "species": "camel",
+        "url": "../.taste-skill/assets/runtime/camel.glb",
+        "sha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+        "bytes": 720956,
+        "triangles": 3354,
+        "vertices": 2012,
+        "bones": 39,
+        "clips": [
+          "Take 001",
+          "Take 001_1",
+          "Take 001_2",
+          "Take 001_3",
+          "Take 001_4"
+        ],
+        "cycleDistance": null,
+        "rejectedForPackedRest": "Take 001_3"
+      },
+      "preload": {
+        "species": "camel",
+        "url": "../.taste-skill/assets/runtime/camel.glb",
+        "state": "loaded",
+        "bytes": 720956,
+        "sha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+        "triangles": 3354,
+        "elapsedMs": 103,
+        "diagnostics": {
+          "species": "camel",
+          "url": "../.taste-skill/assets/runtime/camel.glb",
+          "state": "loaded",
+          "error": null,
+          "startedAt": 1795195758885,
+          "elapsedMs": 103,
+          "bytes": 720956,
+          "sha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+          "checks": [
+            {
+              "name": "glTF 2.0 asset",
+              "pass": true,
+              "detail": "2.0"
+            },
+            {
+              "name": "no unsupported required extension",
+              "pass": true,
+              "detail": []
+            },
+            {
+              "name": "skinned geometry present",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "within triangle ceiling",
+              "pass": true,
+              "detail": 3354
+            },
+            {
+              "name": "animation clips present",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "finite bounds",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Bip01 Head_027",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Bip01 Neck_020",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Bip01 L Hand_00",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Bip01 R Hand_032",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Bip01 L Foot_09",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Bip01 R Foot_015",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "seat bone",
+              "pass": true,
+              "detail": [
+                "Bip01 Spine2_019",
+                "Bip01 Spine1_018",
+                "Bip01 Spine_05"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "camel",
+      "action": "walk",
+      "seek": {
+        "source": "imported",
+        "version": "original-mount-v2",
+        "kind": "camel",
+        "mesh": "Object_7",
+        "vertices": 2012,
+        "triangles": 3354,
+        "bones": 39,
+        "materials": 1,
+        "asset": {
+          "url": "../.taste-skill/assets/runtime/camel.glb",
+          "sha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+          "bytes": 720956,
+          "sourceLength": 0.02071,
+          "normaliseScale": 131.357355,
+          "targetLength": 2.72
+        },
+        "bounds": {
+          "min": [
+            0.22122,
+            -0.01904,
+            -1.88673
+          ],
+          "max": [
+            1.28145,
+            2.52046,
+            0.52891
+          ],
+          "size": [
+            1.06023,
+            2.5395,
+            2.41564
+          ]
+        },
+        "orientation": {
+          "localForward": "+Z",
+          "heading": 0.35,
+          "accepted": true
+        },
+        "skeleton": {
+          "root": "_rootJoint",
+          "count": 39,
+          "names": [
+            "_rootJoint",
+            "Camel_5_01",
+            "Bip01_02",
+            "Bip01_Footsteps_03",
+            "Bip01_Pelvis_04",
+            "Bip01_Spine_05",
+            "Bip01_L_Thigh_06",
+            "Bip01_L_Calf_07",
+            "Bip01_L_HorseLink_08",
+            "Bip01_L_Foot_09",
+            "Bip01_L_Toe0_010",
+            "Bip01_L_Toe0Nub_011",
+            "Bip01_R_Thigh_012",
+            "Bip01_R_Calf_013",
+            "Bip01_R_HorseLink_014",
+            "Bip01_R_Foot_015",
+            "Bip01_R_Toe0_016",
+            "Bip01_R_Toe0Nub_017",
+            "Bip01_Spine1_018",
+            "Bip01_Spine2_019",
+            "Bip01_Neck_020",
+            "Bip01_L_Clavicle_021",
+            "Bip01_L_UpperArm_022",
+            "Bip01_L_Forearm_023",
+            "Bip01_L_Hand_00",
+            "Bip01_Neck1_024",
+            "Bip01_Neck2_025",
+            "Bip01_Neck3_026",
+            "Bip01_Head_027",
+            "Bip01_HeadNub_028",
+            "Bip01_R_Clavicle_029",
+            "Bip01_R_UpperArm_030",
+            "Bip01_R_Forearm_031",
+            "Bip01_R_Hand_032",
+            "Bip01_Tail_033",
+            "Bip01_Tail1_034",
+            "Bip01_Tail2_035",
+            "Bip01_Tail3_036",
+            "Bip01_TailNub_037"
+          ]
+        },
+        "materialSlots": [
+          {
+            "name": "camel1",
+            "type": "MeshStandardMaterial",
+            "color": "#ffffff",
+            "map": true,
+            "transparent": false,
+            "opacity": 1,
+            "flatShading": true
+          }
+        ],
+        "clips": [
+          "Take 001",
+          "Take 001_1",
+          "Take 001_2",
+          "Take 001_3",
+          "Take 001_4"
+        ],
+        "active": "Take 001_1",
+        "clipTime": 0.817523,
+        "duration": 1.2,
+        "distanceKeyed": true,
+        "cycleDistance": 0.5296,
+        "time": 0.91,
+        "distance": 1.42,
+        "speed": 1.15,
+        "boneContacts": [
+          {
+            "leg": "FL",
+            "bone": "Bip01_L_Hand_00",
+            "x": 1.0304,
+            "y": 0.0568,
+            "z": -0.3343,
+            "ground": 0.0202,
+            "clearance": 0.0367,
+            "correction": null
+          },
+          {
+            "leg": "FR",
+            "bone": "Bip01_R_Hand_032",
+            "x": 0.6123,
+            "y": 0.0239,
+            "z": -0.6672,
+            "ground": 0.0021,
+            "clearance": 0.0218,
+            "correction": null
+          },
+          {
+            "leg": "BL",
+            "bone": "Bip01_L_Foot_09",
+            "x": 0.6579,
+            "y": -0.0156,
+            "z": -1.4271,
+            "ground": -0.0156,
+            "clearance": 0,
+            "correction": null
+          },
+          {
+            "leg": "BR",
+            "bone": "Bip01_R_Foot_015",
+            "x": 0.3419,
+            "y": 0.0158,
+            "z": -1.416,
+            "ground": -0.0212,
+            "clearance": 0.037,
+            "correction": null
+          }
+        ],
+        "contactCorrection": null,
+        "groundLift": 0.01166,
+        "contactSamples": [
+          {
+            "leg": "FL",
+            "bone": "Bip01_L_Hand_00",
+            "samples": 246,
+            "world": [
+              1.13497,
+              0.03399,
+              -0.29449
+            ],
+            "ground": 0.02332,
+            "clearance": 0.01068
+          },
+          {
+            "leg": "FR",
+            "bone": "Bip01_R_Hand_032",
+            "samples": 215,
+            "world": [
+              0.6123,
+              0.02392,
+              -0.6672
+            ],
+            "ground": 0.00211,
+            "clearance": 0.02181
+          },
+          {
+            "leg": "BL",
+            "bone": "Bip01_L_Foot_09",
+            "samples": 243,
+            "world": [
+              0.6279,
+              -0.01904,
+              -1.52744
+            ],
+            "ground": -0.01827,
+            "clearance": -0.00077
+          },
+          {
+            "leg": "BR",
+            "bone": "Bip01_R_Foot_015",
+            "samples": 230,
+            "world": [
+              0.35675,
+              -0.00035,
+              -1.35949
+            ],
+            "ground": -0.01968,
+            "clearance": 0.01933
+          }
+        ],
+        "reachedAll": false,
+        "maxContactErr": null,
+        "rider": null,
+        "riderOffset": null,
+        "tack": true,
+        "reins": 0,
+        "attachments": {
+          "seat": {
+            "name": "Mount.Seat",
+            "local": [
+              0.01212,
+              1.58792,
+              -0.25461
+            ],
+            "world": [
+              0.72408,
+              1.59627,
+              -0.90533
+            ]
+          },
+          "pack": {
+            "name": "Mount.Pack",
+            "local": [
+              0.01212,
+              1.58792,
+              -0.25461
+            ],
+            "world": [
+              0.72408,
+              1.59627,
+              -0.90533
+            ]
+          },
+          "head": {
+            "name": "Mount.Bridle",
+            "local": [
+              -0.00055,
+              2.16913,
+              0.7505
+            ],
+            "world": [
+              1.05683,
+              2.21418,
+              0.0197
+            ]
+          },
+          "neck": {
+            "name": "Mount.Neck",
+            "local": [
+              0.00162,
+              1.59225,
+              0.03547
+            ],
+            "world": [
+              0.81368,
+              1.61141,
+              -0.62961
+            ]
+          }
+        },
+        "staticMergeSafe": true,
+        "rejectedForPackedRest": "Take 001_3"
+      },
+      "rates": [
+        {
+          "rate": 0.5,
+          "clipTime": 0.817523,
+          "active": "Take 001_1",
+          "contacts": [
+            {
+              "leg": "FL",
+              "bone": "Bip01_L_Hand_00",
+              "samples": 246,
+              "world": [
+                1.13497,
+                0.03399,
+                -0.29449
+              ],
+              "ground": 0.02332,
+              "clearance": 0.01068
+            },
+            {
+              "leg": "FR",
+              "bone": "Bip01_R_Hand_032",
+              "samples": 215,
+              "world": [
+                0.6123,
+                0.02392,
+                -0.6672
+              ],
+              "ground": 0.00211,
+              "clearance": 0.02181
+            },
+            {
+              "leg": "BL",
+              "bone": "Bip01_L_Foot_09",
+              "samples": 243,
+              "world": [
+                0.6279,
+                -0.01904,
+                -1.52744
+              ],
+              "ground": -0.01827,
+              "clearance": -0.00077
+            },
+            {
+              "leg": "BR",
+              "bone": "Bip01_R_Foot_015",
+              "samples": 230,
+              "world": [
+                0.35675,
+                -0.00035,
+                -1.35949
+              ],
+              "ground": -0.01968,
+              "clearance": 0.01933
+            }
+          ],
+          "attachments": {
+            "seat": {
+              "name": "Mount.Seat",
+              "local": [
+                0.01212,
+                1.58792,
+                -0.25461
+              ],
+              "world": [
+                0.72408,
+                1.59627,
+                -0.90533
+              ]
+            },
+            "pack": {
+              "name": "Mount.Pack",
+              "local": [
+                0.01212,
+                1.58792,
+                -0.25461
+              ],
+              "world": [
+                0.72408,
+                1.59627,
+                -0.90533
+              ]
+            },
+            "head": {
+              "name": "Mount.Bridle",
+              "local": [
+                -0.00055,
+                2.16913,
+                0.7505
+              ],
+              "world": [
+                1.05683,
+                2.21418,
+                0.0197
+              ]
+            },
+            "neck": {
+              "name": "Mount.Neck",
+              "local": [
+                0.00162,
+                1.59225,
+                0.03547
+              ],
+              "world": [
+                0.81368,
+                1.61141,
+                -0.62961
+              ]
+            }
+          },
+          "sameClipTime": true,
+          "sameContacts": true,
+          "sameAttachments": true
+        },
+        {
+          "rate": 1,
+          "clipTime": 0.817523,
+          "active": "Take 001_1",
+          "contacts": [
+            {
+              "leg": "FL",
+              "bone": "Bip01_L_Hand_00",
+              "samples": 246,
+              "world": [
+                1.13497,
+                0.03399,
+                -0.29449
+              ],
+              "ground": 0.02332,
+              "clearance": 0.01068
+            },
+            {
+              "leg": "FR",
+              "bone": "Bip01_R_Hand_032",
+              "samples": 215,
+              "world": [
+                0.6123,
+                0.02392,
+                -0.6672
+              ],
+              "ground": 0.00211,
+              "clearance": 0.02181
+            },
+            {
+              "leg": "BL",
+              "bone": "Bip01_L_Foot_09",
+              "samples": 243,
+              "world": [
+                0.6279,
+                -0.01904,
+                -1.52744
+              ],
+              "ground": -0.01827,
+              "clearance": -0.00077
+            },
+            {
+              "leg": "BR",
+              "bone": "Bip01_R_Foot_015",
+              "samples": 230,
+              "world": [
+                0.35675,
+                -0.00035,
+                -1.35949
+              ],
+              "ground": -0.01968,
+              "clearance": 0.01933
+            }
+          ],
+          "attachments": {
+            "seat": {
+              "name": "Mount.Seat",
+              "local": [
+                0.01212,
+                1.58792,
+                -0.25461
+              ],
+              "world": [
+                0.72408,
+                1.59627,
+                -0.90533
+              ]
+            },
+            "pack": {
+              "name": "Mount.Pack",
+              "local": [
+                0.01212,
+                1.58792,
+                -0.25461
+              ],
+              "world": [
+                0.72408,
+                1.59627,
+                -0.90533
+              ]
+            },
+            "head": {
+              "name": "Mount.Bridle",
+              "local": [
+                -0.00055,
+                2.16913,
+                0.7505
+              ],
+              "world": [
+                1.05683,
+                2.21418,
+                0.0197
+              ]
+            },
+            "neck": {
+              "name": "Mount.Neck",
+              "local": [
+                0.00162,
+                1.59225,
+                0.03547
+              ],
+              "world": [
+                0.81368,
+                1.61141,
+                -0.62961
+              ]
+            }
+          },
+          "sameClipTime": true,
+          "sameContacts": true,
+          "sameAttachments": true
+        },
+        {
+          "rate": 1.5,
+          "clipTime": 0.817523,
+          "active": "Take 001_1",
+          "contacts": [
+            {
+              "leg": "FL",
+              "bone": "Bip01_L_Hand_00",
+              "samples": 246,
+              "world": [
+                1.13497,
+                0.03399,
+                -0.29449
+              ],
+              "ground": 0.02332,
+              "clearance": 0.01068
+            },
+            {
+              "leg": "FR",
+              "bone": "Bip01_R_Hand_032",
+              "samples": 215,
+              "world": [
+                0.6123,
+                0.02392,
+                -0.6672
+              ],
+              "ground": 0.00211,
+              "clearance": 0.02181
+            },
+            {
+              "leg": "BL",
+              "bone": "Bip01_L_Foot_09",
+              "samples": 243,
+              "world": [
+                0.6279,
+                -0.01904,
+                -1.52744
+              ],
+              "ground": -0.01827,
+              "clearance": -0.00077
+            },
+            {
+              "leg": "BR",
+              "bone": "Bip01_R_Foot_015",
+              "samples": 230,
+              "world": [
+                0.35675,
+                -0.00035,
+                -1.35949
+              ],
+              "ground": -0.01968,
+              "clearance": 0.01933
+            }
+          ],
+          "attachments": {
+            "seat": {
+              "name": "Mount.Seat",
+              "local": [
+                0.01212,
+                1.58792,
+                -0.25461
+              ],
+              "world": [
+                0.72408,
+                1.59627,
+                -0.90533
+              ]
+            },
+            "pack": {
+              "name": "Mount.Pack",
+              "local": [
+                0.01212,
+                1.58792,
+                -0.25461
+              ],
+              "world": [
+                0.72408,
+                1.59627,
+                -0.90533
+              ]
+            },
+            "head": {
+              "name": "Mount.Bridle",
+              "local": [
+                -0.00055,
+                2.16913,
+                0.7505
+              ],
+              "world": [
+                1.05683,
+                2.21418,
+                0.0197
+              ]
+            },
+            "neck": {
+              "name": "Mount.Neck",
+              "local": [
+                0.00162,
+                1.59225,
+                0.03547
+              ],
+              "world": [
+                0.81368,
+                1.61141,
+                -0.62961
+              ]
+            }
+          },
+          "sameClipTime": true,
+          "sameContacts": true,
+          "sameAttachments": true
+        },
+        {
+          "rate": 2,
+          "clipTime": 0.817523,
+          "active": "Take 001_1",
+          "contacts": [
+            {
+              "leg": "FL",
+              "bone": "Bip01_L_Hand_00",
+              "samples": 246,
+              "world": [
+                1.13497,
+                0.03399,
+                -0.29449
+              ],
+              "ground": 0.02332,
+              "clearance": 0.01068
+            },
+            {
+              "leg": "FR",
+              "bone": "Bip01_R_Hand_032",
+              "samples": 215,
+              "world": [
+                0.6123,
+                0.02392,
+                -0.6672
+              ],
+              "ground": 0.00211,
+              "clearance": 0.02181
+            },
+            {
+              "leg": "BL",
+              "bone": "Bip01_L_Foot_09",
+              "samples": 243,
+              "world": [
+                0.6279,
+                -0.01904,
+                -1.52744
+              ],
+              "ground": -0.01827,
+              "clearance": -0.00077
+            },
+            {
+              "leg": "BR",
+              "bone": "Bip01_R_Foot_015",
+              "samples": 230,
+              "world": [
+                0.35675,
+                -0.00035,
+                -1.35949
+              ],
+              "ground": -0.01968,
+              "clearance": 0.01933
+            }
+          ],
+          "attachments": {
+            "seat": {
+              "name": "Mount.Seat",
+              "local": [
+                0.01212,
+                1.58792,
+                -0.25461
+              ],
+              "world": [
+                0.72408,
+                1.59627,
+                -0.90533
+              ]
+            },
+            "pack": {
+              "name": "Mount.Pack",
+              "local": [
+                0.01212,
+                1.58792,
+                -0.25461
+              ],
+              "world": [
+                0.72408,
+                1.59627,
+                -0.90533
+              ]
+            },
+            "head": {
+              "name": "Mount.Bridle",
+              "local": [
+                -0.00055,
+                2.16913,
+                0.7505
+              ],
+              "world": [
+                1.05683,
+                2.21418,
+                0.0197
+              ]
+            },
+            "neck": {
+              "name": "Mount.Neck",
+              "local": [
+                0.00162,
+                1.59225,
+                0.03547
+              ],
+              "world": [
+                0.81368,
+                1.61141,
+                -0.62961
+              ]
+            }
+          },
+          "sameClipTime": true,
+          "sameContacts": true,
+          "sameAttachments": true
+        }
+      ],
+      "attachmentNames": [
+        "seat",
+        "pack",
+        "head",
+        "neck",
+        "FL",
+        "FR",
+        "BL",
+        "BR"
+      ],
+      "importedMeta": {
+        "species": "camel",
+        "url": "../.taste-skill/assets/runtime/camel.glb",
+        "sha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+        "bytes": 720956,
+        "triangles": 3354,
+        "vertices": 2012,
+        "bones": 39,
+        "clips": [
+          "Take 001",
+          "Take 001_1",
+          "Take 001_2",
+          "Take 001_3",
+          "Take 001_4"
+        ],
+        "cycleDistance": null,
+        "rejectedForPackedRest": "Take 001_3"
+      },
+      "preload": {
+        "species": "camel",
+        "url": "../.taste-skill/assets/runtime/camel.glb",
+        "state": "loaded",
+        "bytes": 720956,
+        "sha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+        "triangles": 3354,
+        "elapsedMs": 103,
+        "diagnostics": {
+          "species": "camel",
+          "url": "../.taste-skill/assets/runtime/camel.glb",
+          "state": "loaded",
+          "error": null,
+          "startedAt": 1795195758885,
+          "elapsedMs": 103,
+          "bytes": 720956,
+          "sha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+          "checks": [
+            {
+              "name": "glTF 2.0 asset",
+              "pass": true,
+              "detail": "2.0"
+            },
+            {
+              "name": "no unsupported required extension",
+              "pass": true,
+              "detail": []
+            },
+            {
+              "name": "skinned geometry present",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "within triangle ceiling",
+              "pass": true,
+              "detail": 3354
+            },
+            {
+              "name": "animation clips present",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "finite bounds",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Bip01 Head_027",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Bip01 Neck_020",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Bip01 L Hand_00",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Bip01 R Hand_032",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Bip01 L Foot_09",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Bip01 R Foot_015",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "seat bone",
+              "pass": true,
+              "detail": [
+                "Bip01 Spine2_019",
+                "Bip01 Spine1_018",
+                "Bip01 Spine_05"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "camel",
+      "action": "gallop",
+      "seek": {
+        "source": "imported",
+        "version": "original-mount-v2",
+        "kind": "camel",
+        "mesh": "Object_7",
+        "vertices": 2012,
+        "triangles": 3354,
+        "bones": 39,
+        "materials": 1,
+        "asset": {
+          "url": "../.taste-skill/assets/runtime/camel.glb",
+          "sha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+          "bytes": 720956,
+          "sourceLength": 0.02071,
+          "normaliseScale": 131.357355,
+          "targetLength": 2.72
+        },
+        "bounds": {
+          "min": [
+            0.16971,
+            0.01363,
+            -2.47315
+          ],
+          "max": [
+            1.28436,
+            2.55052,
+            0.69079
+          ],
+          "size": [
+            1.11466,
+            2.53688,
+            3.16394
+          ]
+        },
+        "orientation": {
+          "localForward": "+Z",
+          "heading": 0.35,
+          "accepted": true
+        },
+        "skeleton": {
+          "root": "_rootJoint",
+          "count": 39,
+          "names": [
+            "_rootJoint",
+            "Camel_5_01",
+            "Bip01_02",
+            "Bip01_Footsteps_03",
+            "Bip01_Pelvis_04",
+            "Bip01_Spine_05",
+            "Bip01_L_Thigh_06",
+            "Bip01_L_Calf_07",
+            "Bip01_L_HorseLink_08",
+            "Bip01_L_Foot_09",
+            "Bip01_L_Toe0_010",
+            "Bip01_L_Toe0Nub_011",
+            "Bip01_R_Thigh_012",
+            "Bip01_R_Calf_013",
+            "Bip01_R_HorseLink_014",
+            "Bip01_R_Foot_015",
+            "Bip01_R_Toe0_016",
+            "Bip01_R_Toe0Nub_017",
+            "Bip01_Spine1_018",
+            "Bip01_Spine2_019",
+            "Bip01_Neck_020",
+            "Bip01_L_Clavicle_021",
+            "Bip01_L_UpperArm_022",
+            "Bip01_L_Forearm_023",
+            "Bip01_L_Hand_00",
+            "Bip01_Neck1_024",
+            "Bip01_Neck2_025",
+            "Bip01_Neck3_026",
+            "Bip01_Head_027",
+            "Bip01_HeadNub_028",
+            "Bip01_R_Clavicle_029",
+            "Bip01_R_UpperArm_030",
+            "Bip01_R_Forearm_031",
+            "Bip01_R_Hand_032",
+            "Bip01_Tail_033",
+            "Bip01_Tail1_034",
+            "Bip01_Tail2_035",
+            "Bip01_Tail3_036",
+            "Bip01_TailNub_037"
+          ]
+        },
+        "materialSlots": [
+          {
+            "name": "camel1",
+            "type": "MeshStandardMaterial",
+            "color": "#ffffff",
+            "map": true,
+            "transparent": false,
+            "opacity": 1,
+            "flatShading": true
+          }
+        ],
+        "clips": [
+          "Take 001",
+          "Take 001_1",
+          "Take 001_2",
+          "Take 001_3",
+          "Take 001_4"
+        ],
+        "active": "Take 001_4",
+        "clipTime": 0.200073,
+        "duration": 0.52,
+        "distanceKeyed": true,
+        "cycleDistance": 0.5497,
+        "time": 0.47,
+        "distance": 2.96,
+        "speed": 2.4,
+        "boneContacts": [
+          {
+            "leg": "FL",
+            "bone": "Bip01_L_Hand_00",
+            "x": 1.1834,
+            "y": 0.3971,
+            "z": 0.0591,
+            "ground": 0.0398,
+            "clearance": 0.3572,
+            "correction": null
+          },
+          {
+            "leg": "FR",
+            "bone": "Bip01_R_Hand_032",
+            "x": 0.6517,
+            "y": 0.6626,
+            "z": -0.6896,
+            "ground": 0.0022,
+            "clearance": 0.6604,
+            "correction": null
+          },
+          {
+            "leg": "BL",
+            "bone": "Bip01_L_Foot_09",
+            "x": 0.6041,
+            "y": 0.0281,
+            "z": -1.6229,
+            "ground": -0.0207,
+            "clearance": 0.0488,
+            "correction": null
+          },
+          {
+            "leg": "BR",
+            "bone": "Bip01_R_Foot_015",
+            "x": 0.4531,
+            "y": 0.2833,
+            "z": -1.1698,
+            "ground": -0.0136,
+            "clearance": 0.2969,
+            "correction": null
+          }
+        ],
+        "contactCorrection": null,
+        "groundLift": 0,
+        "contactSamples": [
+          {
+            "leg": "FL",
+            "bone": "Bip01_L_Hand_00",
+            "samples": 326,
+            "world": [
+              1.19859,
+              0.33192,
+              0.1416
+            ],
+            "ground": 0.0445,
+            "clearance": 0.28742
+          },
+          {
+            "leg": "FR",
+            "bone": "Bip01_R_Hand_032",
+            "samples": 134,
+            "world": [
+              0.67485,
+              0.53344,
+              -0.61162
+            ],
+            "ground": 0.00487,
+            "clearance": 0.52857
+          },
+          {
+            "leg": "BL",
+            "bone": "Bip01_L_Foot_09",
+            "samples": 247,
+            "world": [
+              0.57379,
+              0.01363,
+              -1.72218
+            ],
+            "ground": -0.02334,
+            "clearance": 0.03697
+          },
+          {
+            "leg": "BR",
+            "bone": "Bip01_R_Foot_015",
+            "samples": 179,
+            "world": [
+              0.40933,
+              0.24016,
+              -1.27535
+            ],
+            "ground": -0.01683,
+            "clearance": 0.25699
+          }
+        ],
+        "reachedAll": false,
+        "maxContactErr": null,
+        "rider": null,
+        "riderOffset": null,
+        "tack": true,
+        "reins": 0,
+        "attachments": {
+          "seat": {
+            "name": "Mount.Seat",
+            "local": [
+              -0.00033,
+              1.60371,
+              -0.2482
+            ],
+            "world": [
+              0.71459,
+              1.60079,
+              -0.89566
+            ]
+          },
+          "pack": {
+            "name": "Mount.Pack",
+            "local": [
+              -0.00033,
+              1.60371,
+              -0.2482
+            ],
+            "world": [
+              0.71459,
+              1.60079,
+              -0.89566
+            ]
+          },
+          "head": {
+            "name": "Mount.Bridle",
+            "local": [
+              -0.04195,
+              2.20386,
+              0.90498
+            ],
+            "world": [
+              1.07091,
+              2.24346,
+              0.17753
+            ]
+          },
+          "neck": {
+            "name": "Mount.Neck",
+            "local": [
+              -0.01011,
+              1.62656,
+              0.04099
+            ],
+            "world": [
+              0.80455,
+              1.63439,
+              -0.62176
+            ]
+          }
+        },
+        "staticMergeSafe": true,
+        "rejectedForPackedRest": "Take 001_3"
+      },
+      "rates": [
+        {
+          "rate": 0.5,
+          "clipTime": 0.200073,
+          "active": "Take 001_4",
+          "contacts": [
+            {
+              "leg": "FL",
+              "bone": "Bip01_L_Hand_00",
+              "samples": 326,
+              "world": [
+                1.19859,
+                0.33192,
+                0.1416
+              ],
+              "ground": 0.0445,
+              "clearance": 0.28742
+            },
+            {
+              "leg": "FR",
+              "bone": "Bip01_R_Hand_032",
+              "samples": 134,
+              "world": [
+                0.67485,
+                0.53344,
+                -0.61162
+              ],
+              "ground": 0.00487,
+              "clearance": 0.52857
+            },
+            {
+              "leg": "BL",
+              "bone": "Bip01_L_Foot_09",
+              "samples": 247,
+              "world": [
+                0.57379,
+                0.01363,
+                -1.72218
+              ],
+              "ground": -0.02334,
+              "clearance": 0.03697
+            },
+            {
+              "leg": "BR",
+              "bone": "Bip01_R_Foot_015",
+              "samples": 179,
+              "world": [
+                0.40933,
+                0.24016,
+                -1.27535
+              ],
+              "ground": -0.01683,
+              "clearance": 0.25699
+            }
+          ],
+          "attachments": {
+            "seat": {
+              "name": "Mount.Seat",
+              "local": [
+                -0.00033,
+                1.60371,
+                -0.2482
+              ],
+              "world": [
+                0.71459,
+                1.60079,
+                -0.89566
+              ]
+            },
+            "pack": {
+              "name": "Mount.Pack",
+              "local": [
+                -0.00033,
+                1.60371,
+                -0.2482
+              ],
+              "world": [
+                0.71459,
+                1.60079,
+                -0.89566
+              ]
+            },
+            "head": {
+              "name": "Mount.Bridle",
+              "local": [
+                -0.04195,
+                2.20386,
+                0.90498
+              ],
+              "world": [
+                1.07091,
+                2.24346,
+                0.17753
+              ]
+            },
+            "neck": {
+              "name": "Mount.Neck",
+              "local": [
+                -0.01011,
+                1.62656,
+                0.04099
+              ],
+              "world": [
+                0.80455,
+                1.63439,
+                -0.62176
+              ]
+            }
+          },
+          "sameClipTime": true,
+          "sameContacts": true,
+          "sameAttachments": true
+        },
+        {
+          "rate": 1,
+          "clipTime": 0.200073,
+          "active": "Take 001_4",
+          "contacts": [
+            {
+              "leg": "FL",
+              "bone": "Bip01_L_Hand_00",
+              "samples": 326,
+              "world": [
+                1.19859,
+                0.33192,
+                0.1416
+              ],
+              "ground": 0.0445,
+              "clearance": 0.28742
+            },
+            {
+              "leg": "FR",
+              "bone": "Bip01_R_Hand_032",
+              "samples": 134,
+              "world": [
+                0.67485,
+                0.53344,
+                -0.61162
+              ],
+              "ground": 0.00487,
+              "clearance": 0.52857
+            },
+            {
+              "leg": "BL",
+              "bone": "Bip01_L_Foot_09",
+              "samples": 247,
+              "world": [
+                0.57379,
+                0.01363,
+                -1.72218
+              ],
+              "ground": -0.02334,
+              "clearance": 0.03697
+            },
+            {
+              "leg": "BR",
+              "bone": "Bip01_R_Foot_015",
+              "samples": 179,
+              "world": [
+                0.40933,
+                0.24016,
+                -1.27535
+              ],
+              "ground": -0.01683,
+              "clearance": 0.25699
+            }
+          ],
+          "attachments": {
+            "seat": {
+              "name": "Mount.Seat",
+              "local": [
+                -0.00033,
+                1.60371,
+                -0.2482
+              ],
+              "world": [
+                0.71459,
+                1.60079,
+                -0.89566
+              ]
+            },
+            "pack": {
+              "name": "Mount.Pack",
+              "local": [
+                -0.00033,
+                1.60371,
+                -0.2482
+              ],
+              "world": [
+                0.71459,
+                1.60079,
+                -0.89566
+              ]
+            },
+            "head": {
+              "name": "Mount.Bridle",
+              "local": [
+                -0.04195,
+                2.20386,
+                0.90498
+              ],
+              "world": [
+                1.07091,
+                2.24346,
+                0.17753
+              ]
+            },
+            "neck": {
+              "name": "Mount.Neck",
+              "local": [
+                -0.01011,
+                1.62656,
+                0.04099
+              ],
+              "world": [
+                0.80455,
+                1.63439,
+                -0.62176
+              ]
+            }
+          },
+          "sameClipTime": true,
+          "sameContacts": true,
+          "sameAttachments": true
+        },
+        {
+          "rate": 1.5,
+          "clipTime": 0.200073,
+          "active": "Take 001_4",
+          "contacts": [
+            {
+              "leg": "FL",
+              "bone": "Bip01_L_Hand_00",
+              "samples": 326,
+              "world": [
+                1.19859,
+                0.33192,
+                0.1416
+              ],
+              "ground": 0.0445,
+              "clearance": 0.28742
+            },
+            {
+              "leg": "FR",
+              "bone": "Bip01_R_Hand_032",
+              "samples": 134,
+              "world": [
+                0.67485,
+                0.53344,
+                -0.61162
+              ],
+              "ground": 0.00487,
+              "clearance": 0.52857
+            },
+            {
+              "leg": "BL",
+              "bone": "Bip01_L_Foot_09",
+              "samples": 247,
+              "world": [
+                0.57379,
+                0.01363,
+                -1.72218
+              ],
+              "ground": -0.02334,
+              "clearance": 0.03697
+            },
+            {
+              "leg": "BR",
+              "bone": "Bip01_R_Foot_015",
+              "samples": 179,
+              "world": [
+                0.40933,
+                0.24016,
+                -1.27535
+              ],
+              "ground": -0.01683,
+              "clearance": 0.25699
+            }
+          ],
+          "attachments": {
+            "seat": {
+              "name": "Mount.Seat",
+              "local": [
+                -0.00033,
+                1.60371,
+                -0.2482
+              ],
+              "world": [
+                0.71459,
+                1.60079,
+                -0.89566
+              ]
+            },
+            "pack": {
+              "name": "Mount.Pack",
+              "local": [
+                -0.00033,
+                1.60371,
+                -0.2482
+              ],
+              "world": [
+                0.71459,
+                1.60079,
+                -0.89566
+              ]
+            },
+            "head": {
+              "name": "Mount.Bridle",
+              "local": [
+                -0.04195,
+                2.20386,
+                0.90498
+              ],
+              "world": [
+                1.07091,
+                2.24346,
+                0.17753
+              ]
+            },
+            "neck": {
+              "name": "Mount.Neck",
+              "local": [
+                -0.01011,
+                1.62656,
+                0.04099
+              ],
+              "world": [
+                0.80455,
+                1.63439,
+                -0.62176
+              ]
+            }
+          },
+          "sameClipTime": true,
+          "sameContacts": true,
+          "sameAttachments": true
+        },
+        {
+          "rate": 2,
+          "clipTime": 0.200073,
+          "active": "Take 001_4",
+          "contacts": [
+            {
+              "leg": "FL",
+              "bone": "Bip01_L_Hand_00",
+              "samples": 326,
+              "world": [
+                1.19859,
+                0.33192,
+                0.1416
+              ],
+              "ground": 0.0445,
+              "clearance": 0.28742
+            },
+            {
+              "leg": "FR",
+              "bone": "Bip01_R_Hand_032",
+              "samples": 134,
+              "world": [
+                0.67485,
+                0.53344,
+                -0.61162
+              ],
+              "ground": 0.00487,
+              "clearance": 0.52857
+            },
+            {
+              "leg": "BL",
+              "bone": "Bip01_L_Foot_09",
+              "samples": 247,
+              "world": [
+                0.57379,
+                0.01363,
+                -1.72218
+              ],
+              "ground": -0.02334,
+              "clearance": 0.03697
+            },
+            {
+              "leg": "BR",
+              "bone": "Bip01_R_Foot_015",
+              "samples": 179,
+              "world": [
+                0.40933,
+                0.24016,
+                -1.27535
+              ],
+              "ground": -0.01683,
+              "clearance": 0.25699
+            }
+          ],
+          "attachments": {
+            "seat": {
+              "name": "Mount.Seat",
+              "local": [
+                -0.00033,
+                1.60371,
+                -0.2482
+              ],
+              "world": [
+                0.71459,
+                1.60079,
+                -0.89566
+              ]
+            },
+            "pack": {
+              "name": "Mount.Pack",
+              "local": [
+                -0.00033,
+                1.60371,
+                -0.2482
+              ],
+              "world": [
+                0.71459,
+                1.60079,
+                -0.89566
+              ]
+            },
+            "head": {
+              "name": "Mount.Bridle",
+              "local": [
+                -0.04195,
+                2.20386,
+                0.90498
+              ],
+              "world": [
+                1.07091,
+                2.24346,
+                0.17753
+              ]
+            },
+            "neck": {
+              "name": "Mount.Neck",
+              "local": [
+                -0.01011,
+                1.62656,
+                0.04099
+              ],
+              "world": [
+                0.80455,
+                1.63439,
+                -0.62176
+              ]
+            }
+          },
+          "sameClipTime": true,
+          "sameContacts": true,
+          "sameAttachments": true
+        }
+      ],
+      "attachmentNames": [
+        "seat",
+        "pack",
+        "head",
+        "neck",
+        "FL",
+        "FR",
+        "BL",
+        "BR"
+      ],
+      "importedMeta": {
+        "species": "camel",
+        "url": "../.taste-skill/assets/runtime/camel.glb",
+        "sha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+        "bytes": 720956,
+        "triangles": 3354,
+        "vertices": 2012,
+        "bones": 39,
+        "clips": [
+          "Take 001",
+          "Take 001_1",
+          "Take 001_2",
+          "Take 001_3",
+          "Take 001_4"
+        ],
+        "cycleDistance": null,
+        "rejectedForPackedRest": "Take 001_3"
+      },
+      "preload": {
+        "species": "camel",
+        "url": "../.taste-skill/assets/runtime/camel.glb",
+        "state": "loaded",
+        "bytes": 720956,
+        "sha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+        "triangles": 3354,
+        "elapsedMs": 103,
+        "diagnostics": {
+          "species": "camel",
+          "url": "../.taste-skill/assets/runtime/camel.glb",
+          "state": "loaded",
+          "error": null,
+          "startedAt": 1795195758885,
+          "elapsedMs": 103,
+          "bytes": 720956,
+          "sha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+          "checks": [
+            {
+              "name": "glTF 2.0 asset",
+              "pass": true,
+              "detail": "2.0"
+            },
+            {
+              "name": "no unsupported required extension",
+              "pass": true,
+              "detail": []
+            },
+            {
+              "name": "skinned geometry present",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "within triangle ceiling",
+              "pass": true,
+              "detail": 3354
+            },
+            {
+              "name": "animation clips present",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "finite bounds",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Bip01 Head_027",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Bip01 Neck_020",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Bip01 L Hand_00",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Bip01 R Hand_032",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Bip01 L Foot_09",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "attachment/contact bone Bip01 R Foot_015",
+              "pass": true,
+              "detail": null
+            },
+            {
+              "name": "seat bone",
+              "pass": true,
+              "detail": [
+                "Bip01 Spine2_019",
+                "Bip01 Spine1_018",
+                "Bip01 Spine_05"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "consoleErrors": []
+}

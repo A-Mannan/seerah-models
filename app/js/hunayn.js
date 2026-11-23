@@ -470,6 +470,26 @@
      The station is a place, not a person: a white standard, the white mule
      held at the head, the reins hanging. No figure stands in the Prophet's
      place, at any moment, in any shot. */
+  /* a woven linen sheet, generated once: fine warp/weft tonal variation, a
+     stitched hem on three edges and a sleeve band along the hoist (the top,
+     where the cloth hangs from the crossbar). Without it a plain tinted plane
+     reads as a blank billboard, not textile. */
+  var linenTex = (function () {
+    var c = document.createElement('canvas'); c.width = c.height = 128;
+    var g = c.getContext('2d');
+    g.fillStyle = '#efe9dc'; g.fillRect(0, 0, 128, 128);
+    for (var y = 0; y < 128; y += 2) { g.fillStyle = 'rgba(120,110,90,' + (0.05 + ((y / 2) % 2) * 0.05) + ')'; g.fillRect(0, y, 128, 1); }
+    for (var x = 0; x < 128; x += 2) { g.fillStyle = 'rgba(120,110,90,' + (0.04 + ((x / 2) % 2) * 0.04) + ')'; g.fillRect(x, 0, 1, 128); }
+    g.strokeStyle = 'rgba(90,80,62,0.5)'; g.lineWidth = 4;
+    g.beginPath(); g.moveTo(2, 6); g.lineTo(2, 126); g.lineTo(126, 126); g.lineTo(126, 6); g.stroke();
+    g.fillStyle = 'rgba(90,80,62,0.32)'; g.fillRect(0, 0, 128, 9);
+    g.fillStyle = 'rgba(255,255,255,0.28)';
+    for (var s = 6; s < 128; s += 12) { g.fillRect(s, 3, 6, 2); }
+    var t = new THREE.CanvasTexture(c);
+    t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.anisotropy = 4;
+    return t;
+  })();
+
   function standard(x, z, tint, withWeapons) {
     var g = new THREE.Group();
     var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 4.35, 6), cast.mats.poleM);
@@ -485,12 +505,18 @@
     bar.position.set(0.72, 4.22, 0); g.add(bar);
     var geo = new THREE.PlaneGeometry(1.62, 1.06, 10, 6);
     var cloth = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({
-      color: tint, emissive: 0x2c261e, side: THREE.DoubleSide
+      color: tint, map: linenTex, emissive: 0x1a1510, side: THREE.DoubleSide
     }));
     cloth.position.set(0.84, 3.65, 0);
     cloth.castShadow = true;
     cloth.userData.keep = true;
     g.add(cloth);
+    /* the sleeve: cloth wrapped over the crossbar, so the banner hangs from
+       something physical instead of floating beside the pole */
+    var sleeve = new THREE.Mesh(new THREE.BoxGeometry(1.62, 0.1, 0.1),
+      new THREE.MeshLambertMaterial({ color: tint }));
+    sleeve.position.set(0.84, 4.17, 0);
+    sleeve.castShadow = true; g.add(sleeve);
     cast.wavers.push({ mesh: cloth, base: geo.attributes.position.array.slice(0), w: 1.62, phase: Math.random() * 6.28 });
     if (withWeapons) {
       [[-0.55, 0.1, 0.28], [0.55, -0.12, -0.22], [0.1, 0.5, 0.34]].forEach(function (p, i) {
@@ -519,58 +545,17 @@
   whiteStd.k = 'whiteStd'; whiteStd.label = 'the white standard';
   ansarStd.k = 'ansarStd'; ansarStd.label = 'the standard of the Anṣār';
 
-  /* the white mule, held, with the reins hanging */
+  /* the white mule, held, with the reins hanging. Built from the same carved
+     equine maquette as every other mount (two-segment neck joining chest to
+     head, haunch, two-segment legs with hooves, tack seated on the barrel),
+     in a white coat with mule ears and a rein that drapes from the bit. */
   function whiteMule(x, z, ry) {
-    var g = new THREE.Group();
-    var coat = new THREE.MeshLambertMaterial({ color: 0xe4dccb });
-    var shade = new THREE.MeshLambertMaterial({ color: 0xc9bfa9 });
-    var dark = new THREE.MeshLambertMaterial({ color: 0x3a3025 });
-    var body = new THREE.Mesh(new THREE.SphereGeometry(0.62, 8, 6), coat);
-    body.scale.set(1.5, 0.72, 0.72);
-    body.position.set(0, 1.30, 0);
-    body.castShadow = true; g.add(body);
-    var chest = new THREE.Mesh(new THREE.SphereGeometry(0.34, 7, 5), coat);
-    chest.position.set(0.74, 1.32, 0);
-    chest.scale.set(0.9, 0.9, 0.8);
-    chest.castShadow = true; g.add(chest);
-    var neck = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.22, 0.95, 6), coat);
-    neck.position.set(1.0, 1.72, 0);
-    neck.rotation.z = -0.62;
-    neck.castShadow = true; g.add(neck);
-    var head = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.22, 0.20), coat);
-    head.position.set(1.36, 2.06, 0);
-    head.rotation.z = -0.08;
-    head.castShadow = true; g.add(head);
-    [-1, 1].forEach(function (s) {
-      var ear = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.18, 4), shade);
-      ear.position.set(1.16, 2.20, s * 0.07);
-      ear.rotation.z = -0.2; ear.rotation.x = s * 0.15;
-      g.add(ear);
+    var g = props.horse(x, z, ry, false, null, {
+      coat: 0xe4dccb, coatDark: 0xc9bfa9, tack: 0x3a3025, mule: true, rein: true
     });
-    var mane = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.08, 0.06), shade);
-    mane.position.set(1.1, 1.95, 0);
-    mane.rotation.z = -0.62; g.add(mane);
-    [[-0.5, 0.26], [-0.5, -0.26], [0.52, 0.26], [0.52, -0.26]].forEach(function (l) {
-      var leg = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.075, 1.1, 5), coat);
-      leg.position.set(l[0], 0.55, l[1]);
-      leg.castShadow = true; g.add(leg);
-    });
-    var tail = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.06, 0.9, 5), shade);
-    tail.position.set(-0.92, 1.28, 0);
-    tail.rotation.z = 0.5; g.add(tail);
-    var saddle = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.08, 0.52), dark);
-    saddle.position.set(0.02, 1.86, 0); g.add(saddle);
-    var rein = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.5, 4), dark);
-    rein.position.set(1.42, 1.35, 0.1);
-    rein.rotation.z = 0.28; g.add(rein);
-    var rein2 = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.7, 4), dark);
-    rein2.position.set(1.72, 0.35, 0.1);
-    rein2.rotation.z = 1.1; g.add(rein2);
-    g.position.set(x, heightAt(x, z), z);
-    g.rotation.y = ry;
+    g.position.y = heightAt(x, z);
     merge.mergeMeshList(merge.collectMergeable(g), g, true);
     g.userData.dynamicRoot = true;
-    scene.add(g);
     return g;
   }
   var mule = whiteMule(12.4, -35.6, -Math.PI / 2);
@@ -1051,9 +1036,11 @@
     call: [
       { t0: 0, t1: 0.55, p0: [16, 10, -62], p1: [12, 8, -52], l0: [8, 4, -30], l1: [8, 3.6, -26],
         portrait: { p0: [6, 10, -62], p1: [6, 9, -52], l0: [6, 5, -32], l1: [6, 4.6, -28] } },
-      /* the station: the mule held, the reins hanging, the hundred answering */
-      { t0: 0.55, t1: 1.001, p0: [14, 4.2, -40], p1: [12, 3.4, -37], l0: [9, 2.2, -31], l1: [9.5, 2.0, -29.5],
-        portrait: { p0: [13, 5.4, -38], p1: [11.5, 4.4, -36], l0: [9, 2.4, -31], l1: [9.5, 2.2, -29.5] } }
+      /* the station: the mule held, the reins hanging, the hundred answering.
+         Side-on from the east so the whole mule and the white standard share
+         the frame; the mule is never a foreground wedge between lens and look. */
+      { t0: 0.55, t1: 1.001, p0: [22, 3.4, -31], p1: [20, 3.0, -33], l0: [11, 1.9, -35], l1: [11.5, 1.8, -35],
+        portrait: { p0: [26, 5.2, -26], p1: [24, 4.6, -28], l0: [10.5, 2.3, -35], l1: [11, 2.1, -35] } }
     ],
     break: [
       { t0: 0, t1: 0.30, p0: [8, 20, -58], p1: [26, 15, -36], l0: [22, 6, 18], l1: [38, 5, 28],

@@ -1,0 +1,3440 @@
+{
+  "generatedFor": "task 5.4",
+  "views": [
+    {
+      "action": "idle",
+      "view": "front",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "side",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "rear",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "head",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "headrear",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "headside",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "close",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "action",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "melee",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "bow",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "bowquarter",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "distance",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "front",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "side",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "rear",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "head",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "headrear",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "headside",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "close",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "action",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "melee",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "bow",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "bowquarter",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "distance",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "front",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 15,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "side",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 15,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "rear",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 15,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "head",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 15,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "headrear",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 15,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "headside",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 15,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "close",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 15,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "action",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 15,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "melee",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 15,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "bow",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 15,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "bowquarter",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 15,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "distance",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 15,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "front",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 14,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "side",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 14,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "rear",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 14,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "head",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 14,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "headrear",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 14,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "headside",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 14,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "close",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 14,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "action",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 14,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "melee",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 14,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "bow",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 14,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "bowquarter",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 14,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "distance",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 14,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "front",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 16,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "side",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 16,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "rear",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 16,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "head",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 16,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "headrear",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 16,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "headside",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 16,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "close",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 16,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "action",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 16,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "melee",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 16,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "bow",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 16,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "bowquarter",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 16,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "distance",
+      "kit": "none",
+      "viewport": "desktop",
+      "meshes": 19,
+      "visible": 16,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "front",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "side",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "rear",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "head",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "headrear",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "headside",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "close",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "action",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "melee",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "bow",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "bowquarter",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "distance",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "front",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "side",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "rear",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "head",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "headrear",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "headside",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "close",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "action",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "melee",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "bow",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "bowquarter",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "distance",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 13,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "front",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 15,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "side",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 15,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "rear",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 15,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "head",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 15,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "headrear",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 15,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "headside",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 15,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "close",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 15,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "action",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 15,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "melee",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 15,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "bow",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 15,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "bowquarter",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 15,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "distance",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 15,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "front",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 14,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "side",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 14,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "rear",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 14,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "head",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 14,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "headrear",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 14,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "headside",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 14,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "close",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 14,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "action",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 14,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "melee",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 14,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "bow",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 14,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "bowquarter",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 14,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "distance",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 14,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "front",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 16,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "side",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 16,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "rear",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 16,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "head",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 16,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "headrear",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 16,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "headside",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 16,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "close",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 16,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "action",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 16,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "melee",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 16,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "bow",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 16,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "bowquarter",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 16,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "distance",
+      "kit": "none",
+      "viewport": "portrait",
+      "meshes": 19,
+      "visible": 16,
+      "sources": 21,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "front",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "side",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "rear",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "head",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "headrear",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "headside",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "close",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "action",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "melee",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "bow",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "bowquarter",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "distance",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "front",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "side",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "rear",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "head",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "headrear",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "headside",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "close",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "action",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "melee",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "bow",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "bowquarter",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "distance",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "front",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 14,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "side",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 14,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "rear",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 14,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "head",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 14,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "headrear",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 14,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "headside",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 14,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "close",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 14,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "action",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 14,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "melee",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 14,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "bow",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 14,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "bowquarter",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 14,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "distance",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 14,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "front",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 13,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "side",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 13,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "rear",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 13,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "head",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 13,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "headrear",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 13,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "headside",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 13,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "close",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 13,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "action",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 13,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "melee",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 13,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "bow",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 13,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "bowquarter",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 13,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "distance",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 13,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "front",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 15,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "side",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 15,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "rear",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 15,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "head",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 15,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "headrear",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 15,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "headside",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 15,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "close",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 15,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "action",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 15,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "melee",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 15,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "bow",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 15,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "bowquarter",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 15,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "distance",
+      "kit": "mailed",
+      "viewport": "desktop",
+      "meshes": 18,
+      "visible": 15,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "front",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "side",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "rear",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "head",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "headrear",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "headside",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "close",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "action",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "melee",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "bow",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "bowquarter",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "idle",
+      "view": "distance",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "front",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "side",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "rear",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "head",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "headrear",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "headside",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "close",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "action",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "melee",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "bow",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "bowquarter",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "distance",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 12,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "front",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 14,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "side",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 14,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "rear",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 14,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "head",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 14,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "headrear",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 14,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "headside",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 14,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "close",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 14,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "action",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 14,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "melee",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 14,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "bow",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 14,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "bowquarter",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 14,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "sword",
+      "view": "distance",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 14,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "front",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 13,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "side",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 13,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "rear",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 13,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "head",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 13,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "headrear",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 13,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "headside",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 13,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "close",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 13,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "action",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 13,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "melee",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 13,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "bow",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 13,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "bowquarter",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 13,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "spear",
+      "view": "distance",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 13,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "front",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 15,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "side",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 15,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "rear",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 15,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "head",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 15,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "headrear",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 15,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "headside",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 15,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "close",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 15,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "action",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 15,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "melee",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 15,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "bow",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 15,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "bowquarter",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 15,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "bow",
+      "view": "distance",
+      "kit": "mailed",
+      "viewport": "portrait",
+      "meshes": 18,
+      "visible": 15,
+      "sources": 22,
+      "materials": [
+        "MeshStandardMaterial",
+        "MeshBasicMaterial"
+      ]
+    },
+    {
+      "action": "walk",
+      "view": "formation",
+      "kit": "none",
+      "viewport": "desktop",
+      "formationInfo": {
+        "action": "walk",
+        "count": 6,
+        "countClaim": "nonhistorical representative squad",
+        "batches": 6,
+        "mixers": 0,
+        "clipSteps": 24,
+        "clipIndices": [
+          11,
+          18,
+          1,
+          8,
+          15,
+          22
+        ],
+        "perFigureClipIndices": [
+          11,
+          18,
+          1,
+          8,
+          15,
+          22
+        ],
+        "triangleCount": 18216,
+        "evaluatedBodyTriangles": [
+          {
+            "index": 11,
+            "triangles": 3036,
+            "figures": 1
+          },
+          {
+            "index": 18,
+            "triangles": 3036,
+            "figures": 1
+          },
+          {
+            "index": 1,
+            "triangles": 3036,
+            "figures": 1
+          },
+          {
+            "index": 8,
+            "triangles": 3036,
+            "figures": 1
+          },
+          {
+            "index": 15,
+            "triangles": 3036,
+            "figures": 1
+          },
+          {
+            "index": 22,
+            "triangles": 3036,
+            "figures": 1
+          }
+        ],
+        "matrixElements": 96,
+        "instanceMatrixUpdates": 6,
+        "bakedFromSameActions": true
+      }
+    },
+    {
+      "action": "sword",
+      "view": "formation",
+      "kit": "none",
+      "viewport": "desktop",
+      "formationInfo": {
+        "action": "sword",
+        "count": 6,
+        "countClaim": "nonhistorical representative squad",
+        "batches": 6,
+        "mixers": 0,
+        "clipSteps": 24,
+        "clipIndices": [
+          5,
+          12,
+          19,
+          2,
+          9,
+          16
+        ],
+        "perFigureClipIndices": [
+          5,
+          12,
+          19,
+          2,
+          9,
+          16
+        ],
+        "triangleCount": 20232,
+        "evaluatedBodyTriangles": [
+          {
+            "index": 5,
+            "triangles": 3372,
+            "figures": 1
+          },
+          {
+            "index": 12,
+            "triangles": 3372,
+            "figures": 1
+          },
+          {
+            "index": 19,
+            "triangles": 3372,
+            "figures": 1
+          },
+          {
+            "index": 2,
+            "triangles": 3372,
+            "figures": 1
+          },
+          {
+            "index": 9,
+            "triangles": 3372,
+            "figures": 1
+          },
+          {
+            "index": 16,
+            "triangles": 3372,
+            "figures": 1
+          }
+        ],
+        "matrixElements": 96,
+        "instanceMatrixUpdates": 6,
+        "bakedFromSameActions": true
+      }
+    },
+    {
+      "action": "spear",
+      "view": "formation",
+      "kit": "none",
+      "viewport": "desktop",
+      "formationInfo": {
+        "action": "spear",
+        "count": 6,
+        "countClaim": "nonhistorical representative squad",
+        "batches": 6,
+        "mixers": 0,
+        "clipSteps": 24,
+        "clipIndices": [
+          5,
+          12,
+          19,
+          2,
+          9,
+          16
+        ],
+        "perFigureClipIndices": [
+          5,
+          12,
+          19,
+          2,
+          9,
+          16
+        ],
+        "triangleCount": 18840,
+        "evaluatedBodyTriangles": [
+          {
+            "index": 5,
+            "triangles": 3140,
+            "figures": 1
+          },
+          {
+            "index": 12,
+            "triangles": 3140,
+            "figures": 1
+          },
+          {
+            "index": 19,
+            "triangles": 3140,
+            "figures": 1
+          },
+          {
+            "index": 2,
+            "triangles": 3140,
+            "figures": 1
+          },
+          {
+            "index": 9,
+            "triangles": 3140,
+            "figures": 1
+          },
+          {
+            "index": 16,
+            "triangles": 3140,
+            "figures": 1
+          }
+        ],
+        "matrixElements": 96,
+        "instanceMatrixUpdates": 6,
+        "bakedFromSameActions": true
+      }
+    },
+    {
+      "action": "bow",
+      "view": "formation",
+      "kit": "none",
+      "viewport": "desktop",
+      "formationInfo": {
+        "action": "bow",
+        "count": 6,
+        "countClaim": "nonhistorical representative squad",
+        "batches": 6,
+        "mixers": 0,
+        "clipSteps": 24,
+        "clipIndices": [
+          3,
+          10,
+          17,
+          0,
+          7,
+          14
+        ],
+        "perFigureClipIndices": [
+          3,
+          10,
+          17,
+          0,
+          7,
+          14
+        ],
+        "triangleCount": 19644,
+        "evaluatedBodyTriangles": [
+          {
+            "index": 3,
+            "triangles": 3274,
+            "figures": 1
+          },
+          {
+            "index": 10,
+            "triangles": 3274,
+            "figures": 1
+          },
+          {
+            "index": 17,
+            "triangles": 3274,
+            "figures": 1
+          },
+          {
+            "index": 0,
+            "triangles": 3274,
+            "figures": 1
+          },
+          {
+            "index": 7,
+            "triangles": 3274,
+            "figures": 1
+          },
+          {
+            "index": 14,
+            "triangles": 3274,
+            "figures": 1
+          }
+        ],
+        "matrixElements": 96,
+        "instanceMatrixUpdates": 6,
+        "bakedFromSameActions": true
+      }
+    }
+  ],
+  "names": [
+    "Anonymous study",
+    "Blank head",
+    "Chest surfaces",
+    "Cloth crown",
+    "Cloth waist sash",
+    "Collar",
+    "Continuous trouser shin",
+    "Continuous wound turban cloth",
+    "Elbow.L surfaces",
+    "Elbow.R surfaces",
+    "Forearm sleeve",
+    "Gathered sleeve",
+    "Helmet nasal",
+    "Helmet rim",
+    "Iron helmet",
+    "Layered shamlah at nape",
+    "Leather shoe",
+    "Long tunic lower cloth",
+    "Mail neck curtain",
+    "Mailed hauberk",
+    "Mailed short sleeve",
+    "Original bow grip surfaces",
+    "Original shield surfaces",
+    "Original sword surfaces",
+    "Shallow winding fold over crown",
+    "Shoulder.L surfaces",
+    "Shoulder.R surfaces",
+    "Single angular fist",
+    "Single evaluated arrow surfaces",
+    "Sliding spear shaft surfaces",
+    "Trouser thigh",
+    "Tunic torso",
+    "Two mutable string spans"
+  ],
+  "routeIsolation": {
+    "publicReferences": [],
+    "routeScriptExists": false
+  },
+  "syntax": [
+    ".taste-skill/figure-craft.js",
+    ".taste-skill/probe-figure-craft.mjs",
+    ".taste-skill/probe-formation.mjs",
+    ".taste-skill/probe-robustness.mjs",
+    ".taste-skill/probe-inspection.mjs"
+  ],
+  "consoleErrors": [],
+  "materialTypes": [
+    "MeshStandardMaterial",
+    "MeshBasicMaterial"
+  ]
+}

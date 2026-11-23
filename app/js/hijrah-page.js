@@ -1,6 +1,8 @@
 /* Hijrah · the page descriptor. Copy, sound cues and the build tag for the shell. */
 window.BATTLE_PAGE = {
   key: 'hijrah',
+  /* the pilot field: walking is bounded to the phase's safe station */
+  walk: { enabled: true },
   build: 'build aq · the Hijrah on the shared engine',
   speeds: [0.5, 1, 1.5, 2],
   copy: {
@@ -26,7 +28,7 @@ window.BATTLE_PAGE = {
       brand: 'ہجرت <em>· مدینہ کا سفر</em>',
       legendM: '<b>دو اونٹنیاں</b> · لدی ہوئی، گلی میں',
       legendQ: '<b>تعاقب</b> · راستے پر قریش کے سوار',
-      hint: 'دیکھنے کے لیے گھمائیں · زوم کے لیے دو انگلیاں · مڑنے کے لیے انگلیاں گھمائیں',
+      hint: 'گھسیٹ کر دیکھیں · زوم کریں · موڑیں',
       map: 'نقشہ',
       survey: '3D نقشہ', surveyShort: '3D', surveyAria: 'ہجرت کا 3D نقشہ',
       surveyKicker: 'ہجرت · ایک نقشہ', surveyTitle: 'مکہ سے مدینہ',

@@ -1,0 +1,65 @@
+[
+ {
+  "route": "hunayn",
+  "view": "desk",
+  "over": false,
+  "clippingLabels": 0,
+  "errors": 0
+ },
+ {
+  "route": "hunayn",
+  "view": "phone",
+  "over": false,
+  "clippingLabels": 0,
+  "errors": 0
+ },
+ {
+  "route": "hunayn",
+  "view": "urdu",
+  "over": false,
+  "clippingLabels": 0,
+  "errors": 0
+ },
+ {
+  "route": "uhud",
+  "view": "desk",
+  "over": false,
+  "clippingLabels": 0,
+  "errors": 0
+ },
+ {
+  "route": "uhud",
+  "view": "phone",
+  "over": false,
+  "clippingLabels": 0,
+  "errors": 0
+ },
+ {
+  "route": "uhud",
+  "view": "urdu",
+  "over": false,
+  "clippingLabels": 0,
+  "errors": 0
+ },
+ {
+  "route": "khaybar",
+  "view": "desk",
+  "over": false,
+  "clippingLabels": 0,
+  "errors": 0
+ },
+ {
+  "route": "khaybar",
+  "view": "phone",
+  "over": false,
+  "clippingLabels": 0,
+  "errors": 0
+ },
+ {
+  "route": "khaybar",
+  "view": "urdu",
+  "over": false,
+  "clippingLabels": 0,
+  "errors": 0
+ }
+]

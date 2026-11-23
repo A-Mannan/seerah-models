@@ -84,8 +84,11 @@
       soundOn: 'sound on', soundOff: 'sound off',
       sound: 'sound', lang: 'اردو', battles: 'battles',
       restart: 'restart', speed: 'playback speed',
+      walk: 'walk', orbit: 'orbit', walkAria: 'walk through the field', orbitAria: 'return to the model view',
+      walkHint: 'WASD or arrows to walk · drag to look · shift to quicken · esc to return',
+      walkHintTouch: 'left thumb to walk · drag the field to look · tap orbit to return',
       close: 'close', here: 'here',
-      homeAria: 'The Seerah Atlas — all nine fields',
+      homeAria: 'The Seerah Atlas, all nine fields',
       fieldKey: 'field key', tools: 'experience tools',
       timeline: 'battle timeline: drag to scrub',
       hint: 'drag to look · pinch or scroll to zoom · twist to turn',
@@ -95,8 +98,8 @@
       map: 'map',
       map3d: '3D survey',
       mapKicker: 'the seerah atlas',
-      mapTitle: 'the nine fields · a survey',
-      mapNote: 'bearings true to the country · distances compressed · Muʿtah continues on the Levant sheet',
+      mapTitle: 'the Ḥijāz · a survey',
+      mapNote: 'bearings true to the country · distances compressed · Mutah continues on the Levant sheet',
       mapWhole: 'the whole road',
       mapHere: 'your field',
       mapRoute: 'the route',
@@ -113,18 +116,21 @@
       soundOn: 'آواز چالو', soundOff: 'آواز بند',
       sound: 'آواز', lang: 'EN', battles: 'معرکے',
       restart: 'دوبارہ شروع', speed: 'رفتار',
+      walk: 'چلیں', orbit: 'گردش', walkAria: 'میدان میں چل کر دیکھیں', orbitAria: 'نمونے کے منظر پر واپس',
+      walkHint: 'چلنے کے لیے WASD یا تیر · دیکھنے کے لیے گھسیٹیں · تیز کے لیے شفٹ · واپسی کے لیے esc',
+      walkHintTouch: 'بائیں انگوٹھے سے چلیں · دیکھنے کے لیے گھسیٹیں · واپسی گردش',
       close: 'بند کریں', here: 'یہاں',
-      homeAria: 'اطلسِ سیرت — نو میدان',
+      homeAria: 'اطلسِ سیرت، نو میدان',
       fieldKey: 'میدان کی علامات', tools: 'تجربے کے اختیارات',
       timeline: 'میدان کی ٹائم لائن: گھسیٹ کر آگے پیچھے کریں',
-      hint: 'دیکھنے کے لیے گھمائیں · زوم کے لیے دو انگلیاں · مڑنے کے لیے انگلیاں گھمائیں',
+      hint: 'گھسیٹ کر دیکھیں · زوم کریں · موڑیں',
       atlasKicker: 'اطلسِ سیرت',
       atlasTitle: 'نو میدان',
       atlasNote: '۱ ہجری – آج · نو نمونے، ایک انجن',
       map: 'نقشہ',
       map3d: '3D نقشہ',
       mapKicker: 'اطلسِ سیرت',
-      mapTitle: 'آٹھ میدان — نقشہ',
+      mapTitle: 'الحجاز، نقشہ',
       mapNote: 'سمتیں ملک کے مطابق · فاصلے مختصر کیے گئے ہیں · مؤتہ شام کے شیٹ پر جاری ہے',
       mapWhole: 'پورا نقشہ',
       mapHere: 'آپ کا میدان',
@@ -144,11 +150,34 @@
     return String(n).split('').map(function (d) { return UR_DIGITS[+d] || d; }).join('');
   }
 
+  /* bounded boot: a scene script that never arrives must not leave a blank
+     field pretending to be loading */
+  var bootWatch = setTimeout(function () {
+    if (window.BATTLE) return;
+    var banner = document.getElementById('errBanner');
+    if (banner) {
+      banner.hidden = false;
+      banner.setAttribute('role', 'alert');
+      banner.textContent = 'the model did not finish loading · نمونہ لوڈ نہیں ہو سکا';
+    }
+    var deck = document.getElementById('deck');
+    if (deck) deck.setAttribute('aria-hidden', 'true');
+    var fail = document.createElement('div');
+    fail.className = 'boot-fail';
+    fail.setAttribute('role', 'alert');
+    fail.innerHTML = '<p class="boot-fail-title">the model could not load</p>' +
+      '<p class="boot-fail-line" lang="ur" dir="rtl">نمونہ لوڈ نہیں ہو سکا</p>' +
+      '<button class="boot-fail-retry" type="button">reload · دوبارہ کھولیں</button>';
+    fail.querySelector('.boot-fail-retry').addEventListener('click', function () { location.reload(); });
+    document.body.appendChild(fail);
+  }, 6000);
+
   function run() {
     if (booted) return;
     B = window.BATTLE;
     if (!B) return;
     booted = true;
+    clearTimeout(bootWatch);
 
     var copy = page.copy || {};
     var lang = 'en';
@@ -216,6 +245,11 @@
     closeBtn.innerHTML = '<svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M1 1l12 12M13 1L1 13" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
     head.appendChild(headText);
     head.appendChild(closeBtn);
+
+    /* the field's Arabic name is a parallel title, exactly as on the gate */
+    var hereEntry = null;
+    for (var bi = 0; bi < ATLAS.length; bi++) if (ATLAS[bi].key === (page.key || 'badr')) hereEntry = ATLAS[bi];
+    var brandAr = null;
 
     var list = el('nav', 'atlas-list');
     ATLAS.forEach(function (b) {
@@ -316,9 +350,8 @@
       mapSheet.setAttribute('tabindex', '-1');
       var mapHead = el('div', 'hmap-head');
       var mapHeading = el('div', 'hmap-heading');
-      var mapKicker = el('p', 'hmap-kicker');
-      /* taste-skill-ignore: the sheet's kicker is the atlas sheet's own pattern */
-      mapKicker.innerHTML = SIGIL + '<span class="hmap-kicker-txt"></span>';
+      var mapKicker = el('p', 'hmap-folio');
+      mapKicker.innerHTML = SIGIL + '<span class="hmap-folio-txt"></span>';
       var mapTitleEl = el('h2', 'hmap-title');
       mapTitleEl.id = 'hmapTitle';
       var mapNote = el('p', 'hmap-note');
@@ -493,6 +526,37 @@
       var s = T().phasesShort || [];
       return s[i] || phaseName(i);
     }
+    /* a scale label may be shortened, never cut: if the full short name does
+       not fit its cell, drop the article, then any qualifier. The aria-label
+       still carries the whole phase name. */
+    function fitSegNames() {
+      /* a scale sets all its labels one way. If the full names overflow, every
+         label drops its article together; only then does a straggler shorten.
+         The aria-label always keeps the whole phase name. */
+      var shorts = [], i, n, full, tight = false, tighter = false;
+      for (i = 0; i < nameEls.length; i++) {
+        n = nameEls[i];
+        if (!n.clientWidth) return;    /* not laid out yet: measure later */
+        shorts.push(phaseShort(i));
+      }
+      for (i = 0; i < nameEls.length; i++) {
+        n = nameEls[i];
+        n.textContent = shorts[i];
+        if (n.scrollWidth > n.clientWidth) tight = true;
+      }
+      if (!tight) return;
+      for (i = 0; i < nameEls.length; i++) {
+        n = nameEls[i];
+        n.textContent = shorts[i].replace(/^the\s+/i, '');
+        if (n.scrollWidth > n.clientWidth) tighter = true;
+      }
+      if (!tighter) return;
+      for (i = 0; i < nameEls.length; i++) {
+        n = nameEls[i];
+        full = shorts[i].replace(/^the\s+/i, '');
+        if (n.scrollWidth > n.clientWidth) n.textContent = full.split(/\s·\s|[,(]/)[0].trim();
+      }
+    }
 
     /* ------------------------------ language */
     function applyLang() {
@@ -513,13 +577,33 @@
       document.querySelectorAll('[data-i18n-aria]').forEach(function (n) {
         if (t[n.dataset.i18nAria]) n.setAttribute('aria-label', t[n.dataset.i18nAria]);
       });
+      /* the wordmark and its kind on one line, the Arabic as the caption
+         beneath them: a plate lockup, and the only arrangement that survives
+         a 390 px masthead without the tools riding over the Arabic. */
+      var brandName = document.querySelector('.brand-name');
+      if (brandName && hereEntry) {
+        if (!brandAr) {
+          brandAr = el('span', 'brand-ar');
+          brandAr.lang = 'ar';
+          brandAr.dir = 'rtl';
+          brandAr.textContent = hereEntry.ar;
+        }
+        var brandEn = brandName.querySelector('.brand-en');
+        if (!brandEn) {
+          brandEn = el('span', 'brand-en');
+          while (brandName.firstChild) brandEn.appendChild(brandName.firstChild);
+          brandName.appendChild(brandEn);
+        }
+        if (brandAr.parentNode !== brandName) brandName.appendChild(brandAr);
+      }
       if (soundBtn) soundBtn.setAttribute('aria-label', soundOn ? t.soundOn : t.soundOff);
       if (soundLabel) soundLabel.textContent = soundOn ? t.soundOn : t.soundOff;
       if (speedBtn) speedBtn.setAttribute('aria-label', t.speed);
       if (resetBtn) resetBtn.setAttribute('aria-label', t.restart);
       if (timeline) timeline.setAttribute('aria-label', t.timeline);
+      if (walkBtn) paintWalk();
 
-      nameEls.forEach(function (n, i) { n.textContent = phaseShort(i); });
+      fitSegNames();
       segEls.forEach(function (s, i) { s.setAttribute('aria-label', phaseName(i)); });
 
       kickerTxt.textContent = t.atlasKicker;
@@ -536,7 +620,7 @@
         if (b._els.here) b._els.here.textContent = t.here;
       });
       if (mapApi) {
-        var mk = document.querySelector('.hmap-kicker-txt');
+        var mk = document.querySelector('.hmap-folio-txt');
         if (mk) mk.textContent = t.mapKicker;
         if (mapClose) mapClose.setAttribute('aria-label', t.close);
         if (map3d) map3d.textContent = t.map3d;
@@ -709,6 +793,7 @@
       canvasEl.addEventListener('wheel', dismissHint, { once: true, passive: true });
     }
     function togglePlay() {
+      if (window.MODEL_WALK && window.MODEL_WALK.isActive()) window.MODEL_WALK.exit();
       if (B.isPlaying()) { B.pause(); setPlayState(false); return; }
       if (B.frac() >= 1) B.seek(0);
       ensureSoundChosen();
@@ -773,9 +858,15 @@
     }
 
     /* ------------------------------ caption + clock */
+    /* the width at which the ruler stops carrying phase names: below it the
+       caption is the only place the era can be named, so the hint yields */
+    function narrowSheet() { return window.matchMedia('(max-width: 900px)').matches; }
     function updateCaption(info) {
       if (!deckPhase) return;
-      var hint = !dismissed;
+      /* a phone has no wheel: the hint would be wrong there, and the caption
+         is the only place the era's name can appear once the track is a
+         scrubber with no names under it */
+      var hint = !dismissed && !narrowSheet();
       var key = (hint ? 'h' : 'p') + info.i + lang;
       if (key === lastCaption) return;
       lastCaption = key;
@@ -852,7 +943,13 @@
       });
       window.ENGINE.labels.reserved = rects;
     }
-    window.addEventListener('resize', syncReserved);
+    window.addEventListener('resize', function () {
+      syncReserved();
+      requestAnimationFrame(fitSegNames);
+      lastCaption = '';
+      updateCaption(B.phaseInfo(B.frac()));
+    });
+    requestAnimationFrame(fitSegNames);
     window.addEventListener('load', syncReserved);
     if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
       document.fonts.ready.then(syncReserved).catch(function () {});
@@ -871,6 +968,129 @@
         if (d) dbg.textContent += ' · sound ' + (d.mode || '?') + (d.booted ? ' booted' : ' NOT booted') + ' beds ' + d.bedsStarted;
       }, 6000);
     }
+    /* ------------------------------ ground walking.
+       A viewer state, not a character. The field keeps its phase and labels;
+       the walker owns the camera until the visitor returns to the model. */
+    var walkBtn = null, walkHintEl = null, walkPad = null, walkPadKnob = null;
+    var walkSpawn = { x: 0, z: 0 }, walkYaw = 0;
+    var walker = null;
+
+    function walkCopy() {
+      var t = T();
+      return { walk: t.walk, orbit: t.orbit, walkAria: t.walkAria,
+        orbitAria: t.orbitAria, hint: (matchMedia('(pointer: coarse)').matches ? t.walkHintTouch : t.walkHint) };
+    }
+    function paintWalk() {
+      if (!walkBtn) return;
+      var c = walkCopy(), on = walker && walker.isActive();
+      walkBtn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8.4" cy="3.1" r="1.6"/><path d="M7.2 5.4l-1 3.1 2.1 1.2.8 3.6M7.4 5.5l2.7 1.4 1.7-.9M6.2 8.5l-2.4 1.2" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg><span>' + (on ? c.orbit : c.walk) + '</span>';
+      walkBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      walkBtn.setAttribute('aria-label', on ? c.orbitAria : c.walkAria);
+      document.body.classList.toggle('is-walking', !!on);
+      if (walkHintEl) {
+        walkHintEl.textContent = on ? c.hint : '';
+        walkHintEl.hidden = !on;
+      }
+      if (walkPad) walkPad.hidden = !on;
+    }
+    function leaveWalk() {
+      if (walker && walker.isActive()) walker.exit();
+    }
+    function enterWalk() {
+      if (!walker) return;
+      var cam = B.camInfo();
+      var tgt = cam.tgt || [0, 0, 0];
+      walkSpawn = { x: tgt[0], z: tgt[2] };
+      /* face the way the shot was looking: from the camera toward its target */
+      var p = cam.p || [0, 20, 30];
+      walkYaw = Math.atan2(tgt[0] - p[0], tgt[2] - p[2]);
+      B.pause();
+      setPlayState(false);
+      walker.enter({ yaw: walkYaw });
+      paintWalk();
+    }
+    (function initWalk() {
+      if (!window.ENGINE || !ENGINE.walk || !B.createWalk) return;
+      /* a field enables walking only after its own safe-bounds review */
+      if (!page.walk || page.walk.enabled !== true) return;
+      var tools = document.querySelector('.bar-tools');
+      if (!tools) return;
+      walkBtn = el('button', 'tool tool-walk');
+      walkBtn.type = 'button';
+      walkBtn.setAttribute('aria-pressed', 'false');
+      var before = tools.querySelector('#soundBtn') || tools.querySelector('#langBtn');
+      tools.insertBefore(walkBtn, before);
+      walkBtn.addEventListener('click', function () {
+        if (walker.isActive()) leaveWalk(); else enterWalk();
+      });
+      walker = B.createWalk({
+        spawn: function () { return walkSpawn; },
+        bounds: function () {
+          return { x0: walkSpawn.x - 22, x1: walkSpawn.x + 22, z0: walkSpawn.z - 22, z1: walkSpawn.z + 22 };
+        },
+        onExit: function () { paintWalk(); }
+      });
+      window.MODEL_WALK = walker;
+      /* warm the pilot colliders in idle time so the first entry does not
+         freeze on a half-second scan */
+      function warm() {
+        if (!walker || walker.isActive()) return;
+        var cam = B.camInfo(), tgt = cam.tgt || [0,0,0], r = 22;
+        walker.prepare({ x0:tgt[0]-r, x1:tgt[0]+r, z0:tgt[2]-r, z1:tgt[2]+r });
+      }
+      if (window.requestIdleCallback) requestIdleCallback(warm, { timeout: 4000 });
+      else setTimeout(warm, 2200);
+      walkHintEl = el('p', 'walk-hint');
+      walkHintEl.hidden = true;
+      walkHintEl.setAttribute('aria-live', 'polite');
+      document.body.appendChild(walkHintEl);
+      walkPad = el('div', 'walk-pad');
+      walkPad.hidden = true;
+      walkPad.setAttribute('aria-hidden', 'true');
+      walkPadKnob = el('span', 'walk-knob');
+      walkPad.appendChild(walkPadKnob);
+      document.body.appendChild(walkPad);
+      var padPointer = null;
+      function padMove(e) {
+        if (!walker.isActive()) return;
+        var r = walkPad.getBoundingClientRect();
+        var x = (e.clientX - (r.left + r.width / 2)) / (r.width * .42);
+        var y = (e.clientY - (r.top + r.height / 2)) / (r.height * .42);
+        x = Math.max(-1, Math.min(1, x)); y = Math.max(-1, Math.min(1, y));
+        walker.setPad(x, y);
+        walkPadKnob.style.transform = 'translate(' + (x * 26).toFixed(1) + 'px,' + (y * 26).toFixed(1) + 'px)';
+      }
+      walkPad.addEventListener('pointerdown', function (e) {
+        padPointer = e.pointerId; padMove(e); try { walkPad.setPointerCapture(e.pointerId); } catch (err) {} e.preventDefault();
+      });
+      walkPad.addEventListener('pointermove', function (e) {
+        if (padPointer === e.pointerId) { padMove(e); e.preventDefault(); }
+      });
+      ['pointerup', 'pointercancel'].forEach(function (n) {
+        walkPad.addEventListener(n, function (e) {
+          if (padPointer !== e.pointerId) return;
+          padPointer = null; walker.setPad(0, 0);
+          walkPadKnob.style.transform = 'translate(0,0)';
+        });
+      });
+      paintWalk();
+    })();
+
+    /* a phase or era change relocates the walker before the new geometry */
+    var walkPhase = -1;
+    B.onTick(function (frac, info) {
+      if (info.i !== walkPhase) {
+        walkPhase = info.i;
+        if (walker && walker.isActive()) {
+          var cam = B.camInfo();
+          var tgt = cam.tgt || [0, 0, 0];
+          var keepYaw = walker.info().yaw;
+          walkSpawn = { x: tgt[0], z: tgt[2] };
+          walker.enter({ yaw: keepYaw });
+        }
+      }
+    });
+
     B.setSpeed(SPEEDS[speedIdx]);
     setPlayState(false);
     setScrub(B.frac());

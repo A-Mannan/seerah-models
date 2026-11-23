@@ -14,18 +14,21 @@
   var plate = document.getElementById('fieldPlate');
   var plateYear = document.getElementById('fieldYear');
   var plateName = document.getElementById('fieldName');
-  var plateTimer = null;
+  var platePlace = document.getElementById('fieldPlace');
+  var plateAr = document.getElementById('fieldAr');
+  var plateMark = document.getElementById('plateMark');
+  var enterField = document.getElementById('fieldEnter');
 
   var FIELDS = {
-    hijrah: { year: '1 AH', name: 'Hijrah', place: 'the migration' },
-    badr: { year: '2 AH', name: 'Badr', place: 'the wells' },
-    uhud: { year: '3 AH', name: 'Uhud', place: 'the archers’ hill' },
-    khandaq: { year: '5 AH', name: 'Khandaq', place: 'the trench' },
-    khaybar: { year: '7 AH', name: 'Khaybar', place: 'the forts' },
-    mutah: { year: '8 AH', name: 'Muʿtah', place: 'the wādī' },
-    makkah: { year: '8 AH', name: 'Makkah', place: 'the opened city' },
-    hunayn: { year: '8 AH', name: 'Ḥunayn', place: 'the valley' },
-    masjid: { year: '1 AH – today', name: 'Masjid an-Nabawī', place: 'fourteen centuries' }
+    hijrah: { year: '1 AH', name: 'Hijrah', place: 'the migration', ar: 'الهجرة' },
+    badr: { year: '2 AH', name: 'Badr', place: 'the wells', ar: 'بدر' },
+    uhud: { year: '3 AH', name: 'Uhud', place: 'the archers’ hill', ar: 'أحد' },
+    khandaq: { year: '5 AH', name: 'Khandaq', place: 'the trench', ar: 'الخندق' },
+    khaybar: { year: '7 AH', name: 'Khaybar', place: 'the forts', ar: 'خيبر' },
+    mutah: { year: '8 AH', name: 'Muʿtah', place: 'the wādī', ar: 'مؤتة' },
+    makkah: { year: '8 AH', name: 'Makkah', place: 'the opened city', ar: 'مكة' },
+    hunayn: { year: '8 AH', name: 'Ḥunayn', place: 'the valley', ar: 'حنين' },
+    masjid: { year: '1 AH – today', name: 'Masjid an-Nabawī', place: 'fourteen centuries', ar: 'المسجد النبوي' }
   };
 
   var active = 'badr';
@@ -36,27 +39,39 @@
     return !!(reduce && reduce.matches);
   }
 
-  function paintPlate(name) {
-    var field = FIELDS[name] || FIELDS.badr;
-    if (plate) plate.setAttribute('data-field', FIELDS[name] ? name : 'badr');
+  function paintPlate(name, quiet) {
+    var key = FIELDS[name] ? name : 'badr';
+    var field = FIELDS[key];
+    if (plate) plate.setAttribute('data-field', key);
+    if (enterField) {
+      enterField.href = key + '/index.html';
+      enterField.setAttribute('aria-label', 'Enter the ' + field.name + ' model');
+    }
     if (!plate || !plateYear || !plateName) return;
     plateYear.textContent = field.year;
     plateName.textContent = field.name;
-    var place = document.createElement('span');
-    place.className = 'field-plate-place';
-    place.textContent = '· ' + field.place;
-    plateName.appendChild(place);
+    if (platePlace) platePlace.textContent = field.place;
+    if (plateAr) plateAr.textContent = field.ar;
+    if (plateMark) plateMark.textContent = field.name + ' · ' + field.year;
+    if (!quiet) stamp();
+  }
+
+  /* the plate is pressed, not faded: a short settle on the caption only */
+  var stampTimer = null;
+  function stamp() {
+    if (!plate || isReduced()) return;
+    window.clearTimeout(stampTimer);
+    plate.classList.remove('is-stamped');
+    /* force the animation to restart when a new field is chosen mid-settle */
+    void plate.offsetWidth;
+    plate.classList.add('is-stamped');
+    stampTimer = window.setTimeout(function () {
+      plate.classList.remove('is-stamped');
+    }, 360);
   }
 
   function setPlate(name) {
-    if (!plate) return;
-    window.clearTimeout(plateTimer);
-    if (isReduced() || !plateYear) { paintPlate(name); return; }
-    plate.classList.add('is-swapping');
-    plateTimer = window.setTimeout(function () {
-      paintPlate(name);
-      plate.classList.remove('is-swapping');
-    }, 150);
+    paintPlate(name);
   }
 
   function advance() {
@@ -80,62 +95,28 @@
     if (!name || !FIELDS[name] || name === active) return;
     active = name;
     gate.setAttribute('data-battle', name);
+    /* the visible action follows the selection immediately, even when the
+       caption is still settling */
+    if (enterField) {
+      enterField.href = name + '/index.html';
+      enterField.setAttribute('aria-label', 'Enter the ' + FIELDS[name].name + ' model');
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('a[data-door]'), function (a) {
+      if (a.getAttribute('data-door') === name) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
     setPlate(name);
     schedule();
   }
 
-  /* On a narrow screen the field is a gallery you swipe; the plate rides with it.
-     The register below still enters on one tap, so this is an enhancement. */
-  var track = document.getElementById('stageTrack');
-  var layers = track ? Array.prototype.slice.call(track.querySelectorAll('.stage-layer')) : [];
-  var order = layers.map(function (layer) { return layer.getAttribute('data-field'); });
-  var trackTick = false;
-
-  function syncTrack() {
-    trackTick = false;
-    if (!track || !order.length) return;
-    var width = track.clientWidth;
-    if (!width || track.scrollWidth <= width + 4) return;
-    var index = Math.round(track.scrollLeft / width);
-    index = Math.max(0, Math.min(order.length - 1, index));
-    if (order[index]) setBattle(order[index]);
-  }
-
-  function revealField(name) {
-    if (!track || !order.length) return;
-    var width = track.clientWidth;
-    var index = order.indexOf(name);
-    if (!width || index < 0 || track.scrollWidth <= width + 4) return;
-    var left = index * width;
-    if (Math.abs(track.scrollLeft - left) > 1) track.scrollLeft = left;
-  }
-
-  if (track) {
-    track.addEventListener('scroll', function () {
-      if (trackTick) return;
-      trackTick = true;
-      window.requestAnimationFrame(syncTrack);
-    }, { passive: true });
-
-    var resizeTick = false;
-    window.addEventListener('resize', function () {
-      if (resizeTick) return;
-      resizeTick = true;
-      window.requestAnimationFrame(function () {
-        resizeTick = false;
-        revealField(active);
-      });
-    }, { passive: true });
-  }
-
+  /* Hovering or tabbing the register previews the field. A finger follows the
+     link straight into the model, which is the better action on a phone. */
   if (doors) {
-    /* A mouse or pen previews the field its door opens; a finger follows the link. */
     doors.addEventListener('pointerover', function (event) {
       if (event.pointerType && event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
       var door = event.target.closest ? event.target.closest('[data-door]') : null;
       if (!door) return;
       setBattle(door.getAttribute('data-door'));
-      revealField(door.getAttribute('data-door'));
     });
 
     /* keyboard travel is a preview too */
@@ -143,42 +124,19 @@
       var door = event.target.closest ? event.target.closest('[data-door]') : null;
       if (!door) return;
       setBattle(door.getAttribute('data-door'));
-      revealField(door.getAttribute('data-door'));
     });
   }
 
   document.addEventListener('visibilitychange', schedule);
   if (reduce && reduce.addEventListener) reduce.addEventListener('change', schedule);
 
-  paintPlate(active);
+  paintPlate(active, true);
+  Array.prototype.forEach.call(document.querySelectorAll('a[data-door]'), function (a) {
+    if (a.getAttribute('data-door') === active) a.setAttribute('aria-current', 'true');
+  });
   schedule();
 
-  /* The last register keeps its separator; if it begins a new line, the dot would
-     read as a bullet, so drop it there. */
-  var ahead = document.querySelector('.ahead');
-  var aheadLine = ahead ? ahead.querySelector('.ahead-line') : null;
-  var aheadTail = ahead ? ahead.querySelector('.ahead-tail') : null;
   var mapBtn = document.getElementById('mapBtn');
-
-  function fitAhead() {
-    var orphan = false;
-    if (aheadLine && aheadTail) {
-      var line = aheadLine.getBoundingClientRect();
-      var tail = aheadTail.getBoundingClientRect();
-      orphan = tail.left - line.left < 12;
-    }
-    /* the map button is part of the same line: hide the separator if it wraps */
-    if (aheadLine && mapBtn) {
-      var lb = aheadLine.getBoundingClientRect();
-      var bb = mapBtn.getBoundingClientRect();
-      if (bb.left - lb.left < 12) orphan = true;
-    }
-    if (ahead) ahead.classList.toggle('ahead--orphan', orphan);
-  }
-
-  fitAhead();
-  window.addEventListener('resize', fitAhead, { passive: true });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAhead);
 
   /* ------------------------------ the survey map.
      The same Ḥijāz sheet the model pages carry, opened from the register.
@@ -202,12 +160,12 @@
     var heading = document.createElement('div');
     heading.className = 'hmap-heading';
     var kicker = document.createElement('p');
-    kicker.className = 'hmap-kicker';
+    kicker.className = 'hmap-folio';
     kicker.innerHTML = '<svg viewBox="0 0 20 22" aria-hidden="true" focusable="false"><rect x="8.6" y="1" width="1.8" height="20" fill="currentColor"/><rect x="10.4" y="3" width="8.6" height="6" fill="currentColor"/></svg><span>the seerah atlas</span>';
     var title = document.createElement('h2');
     title.className = 'hmap-title';
     title.id = 'hmapTitle';
-    title.textContent = 'the eight fields · a survey';
+    title.textContent = 'the fields · a survey';
     var note = document.createElement('p');
     note.className = 'hmap-note';
     note.textContent = 'bearings true to the country · distances compressed · Muʿtah continues on the Levant sheet';
@@ -289,6 +247,7 @@
       setMode('focus', true);
       if (typeof dialog.showModal === 'function') dialog.showModal();
       else dialog.setAttribute('open', '');
+      mapBtn.setAttribute('aria-expanded', 'true');
       sheet.focus({ preventScroll: true });
     });
     modeBtn.addEventListener('click', function () {
@@ -297,6 +256,10 @@
     close.addEventListener('click', function () {
       if (typeof dialog.close === 'function') dialog.close();
       else dialog.removeAttribute('open');
+    });
+    dialog.addEventListener('close', function () {
+      mapBtn.setAttribute('aria-expanded', 'false');
+      mapBtn.focus({ preventScroll: true });
     });
     dialog.addEventListener('click', function (e) {
       if (e.target === dialog) close.click();
