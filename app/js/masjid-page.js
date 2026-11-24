@@ -1,15 +1,15 @@
 /* Masjid an-Nabawī · the page descriptor. Copy, sound cues and build tag. */
 window.BATTLE_PAGE = {
   key: 'masjid',
-  build: 'build aq · Masjid an-Nabawī on the shared engine',
+  build: 'build ar · Masjid an-Nabawī on the shared engine',
   speeds: [0.5, 1, 1.5, 2],
   copy: {
     en: {
       play: 'play', pause: 'pause', replay: 'replay',
       soundOn: 'sound on', soundOff: 'sound off', lang: 'اردو', home: 'atlas',
       brand: 'masjid an-nabawī <em>· fourteen centuries</em>',
-      legendM: '<b>the built fabric</b> · only what stood in its year',
-      legendQ: '<b>the earlier footprint</b> · traced on the floor',
+      legendM: '<b>the built fabric</b><span class="legend-detail"> · only what stood in its year</span>',
+      legendQ: '<b>the earlier footprint</b><span class="legend-detail"> · traced on the floor</span>',
       hint: 'drag to look around · scroll to zoom',
       teardown: 'take apart', teardownOn: 'put back',
       phases: ['the first build', 'the turning', 'the enlargement', 'ʿUmar’s expansion',
@@ -22,8 +22,8 @@ window.BATTLE_PAGE = {
       play: 'چلائیں', pause: 'وقفہ', replay: 'دوبارہ',
       soundOn: 'آواز آن', soundOff: 'آواز آف', lang: 'EN', home: 'اطلس',
       brand: 'مسجد نبوی <em>· چودہ صدیاں</em>',
-      legendM: '<b>عمارت</b> · ہر دور میں صرف وہی جو اس سال موجود تھا',
-      legendQ: '<b>پرانہ نقش</b> · فرش پر لکیر',
+      legendM: '<b>عمارت</b><span class="legend-detail"> · ہر دور میں صرف وہی جو اس سال موجود تھا</span>',
+      legendQ: '<b>پرانہ نقش</b><span class="legend-detail"> · فرش پر لکیر</span>',
       hint: 'گھسیٹ کر دیکھیں · زوم کریں · موڑیں',
       teardown: 'کھولیں', teardownOn: 'دوبارہ جوڑیں',
       phases: ['پہلی تعمیر', 'قبلہ کی تبدیلی', 'توسیع', 'عمر کی توسیع',

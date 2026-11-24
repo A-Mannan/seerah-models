@@ -230,13 +230,9 @@
     sheet.setAttribute('tabindex', '-1');
     var head = el('div', 'atlas-head');
     var headText = el('div', 'atlas-heading');
-    var kicker = el('p', 'atlas-kicker');
-    kicker.innerHTML = SIGIL + '<span class="atlas-kicker-txt"></span>';
-    var kickerTxt = kicker.querySelector('.atlas-kicker-txt');
     var atlasTitle = el('h2', 'atlas-title');
     atlasTitle.id = 'atlasTitle';
     var atlasNote = el('p', 'atlas-note');
-    headText.appendChild(kicker);
     headText.appendChild(atlasTitle);
     headText.appendChild(atlasNote);
 
@@ -334,8 +330,8 @@
 
     /* ------------------------------ the survey map.
        The sheet itself is the shared module (hijaz-map.js): the Ḥijāz drawn
-       once. It opens where you stand — the current field framed and lit, the
-       head saying so like a plate caption — and one control gives the whole
+       once. It opens where you stand: the current field framed and lit, the
+       head saying so like a plate caption. One control gives the whole
        road back. Every other marker is a door. */
     var mapBtn = $('#mapBtn');
     var mapApi = null;
@@ -444,11 +440,13 @@
         if (battlesBtn) battlesBtn.setAttribute('aria-expanded', 'false');
         closeAtlas();
         if (mapBtn) mapBtn.setAttribute('aria-expanded', 'true');
-        /* the Hijrah is a road, not a point: on a desk its sheet opens on the
-           whole road; on a phone the portrait route crop fills the frame */
-        setMapMode((page.key === 'hijrah' && window.innerWidth > 700) ? 'survey' : 'focus', !mapDialog.open);
         if (typeof mapDialog.showModal === 'function') mapDialog.showModal();
         else mapDialog.setAttribute('open', '');
+        /* the Hijrah is a road, not a point: on a desk its sheet opens on the
+           whole road; on a phone the portrait route crop fills the frame.
+           The frame exists before the camera is set, so the label cull can
+           measure the sheet. */
+        setMapMode((page.key === 'hijrah' && window.innerWidth > 700) ? 'survey' : 'focus', true);
         mapSheet.focus({ preventScroll: true });
       }
       function closeMap() {
@@ -606,7 +604,6 @@
       fitSegNames();
       segEls.forEach(function (s, i) { s.setAttribute('aria-label', phaseName(i)); });
 
-      kickerTxt.textContent = t.atlasKicker;
       atlasTitle.textContent = t.atlasTitle;
       atlasNote.textContent = t.atlasNote;
       ethic.innerHTML = t.ethic;
@@ -652,8 +649,8 @@
     var soundOn = false, soundSet = false;
     try {
       /* the sound layer was rebuilt (build ab): a choice made under the old
-         synth does not describe what the visitor wants for real recordings —
-         clear it once, so the first play press turns sound on */
+         synth does not describe what the visitor wants for real recordings.
+         Clear it once, so the first play press turns sound on. */
       if (!window.localStorage.getItem(storeKey + '-sound-reset-ab')) {
         window.localStorage.removeItem(storeKey + '-sound');
         window.localStorage.setItem(storeKey + '-sound-reset-ab', '1');

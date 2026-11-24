@@ -35,8 +35,8 @@ dialog.hmap:focus-visible,
 .hmap-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
 .hmap-heading { min-width: 0; }
 .hmap-folio {
-  margin: 0 0 7px; font-family: var(--sans); font-size: 11.5px; font-weight: 400;
-  letter-spacing: 0.015em; color: var(--faint);
+  margin: 0 0 7px; font-family: var(--sans); font-size: 13px; font-weight: 400;
+  letter-spacing: 0.01em; color: var(--faint);
 }
 .hmap-folio svg { width: 12px; height: 14px; vertical-align: -2px; margin-right: 8px; color: var(--brass, #c8a84b); }
 .hmap-title {
@@ -44,13 +44,13 @@ dialog.hmap:focus-visible,
   font-weight: 400; line-height: 1.04; letter-spacing: 0.01em;
 }
 .hmap-note {
-  margin: 8px 0 0; font-family: var(--sans); font-size: 12.5px; color: var(--muted);
+  margin: 8px 0 0; font-family: var(--sans); font-size: 13px; line-height: 1.45; color: var(--muted);
 }
 body.is-ur .hmap-note { font-family: var(--urdu); font-size: 12.5px; line-height: 1.9; }
 /* the field you stand on, said once in the head like a plate caption */
 .hmap-here { display: flex; align-items: baseline; gap: 12px; margin-top: 10px; min-width: 0; }
 .hmap-here-year {
-  font-family: var(--sans); font-size: 12px; font-weight: 500; letter-spacing: 0.02em;
+  font-family: var(--sans); font-size: 13px; font-weight: 500; letter-spacing: 0.02em;
   color: var(--brass); white-space: nowrap;
 }
 .hmap-here-name {
@@ -58,7 +58,7 @@ body.is-ur .hmap-note { font-family: var(--urdu); font-size: 12.5px; line-height
   color: var(--bone); white-space: nowrap;
 }
 .hmap-here-name .hmap-here-ar { font-family: var(--arabic); font-size: 17px; color: var(--muted); margin-left: 0.4em; }
-.hmap-here-place { font-family: var(--sans); font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hmap-here-place { font-family: var(--sans); font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 body.is-ur .hmap-here-name { font-family: var(--urdu); font-size: 19px; }
 body.is-ur .hmap-here-place { font-family: var(--urdu); }
 
@@ -67,7 +67,7 @@ body.is-ur .hmap-here-place { font-family: var(--urdu); }
   flex: 0 0 auto; height: 38px; padding: 0 12px 0 10px;
   border: 0; border-inline-start: 2px solid var(--brass);
   background: transparent; color: var(--ink-3, #4f4b42);
-  font-family: var(--sans); font-size: 12.5px; cursor: pointer; white-space: nowrap;
+  font-family: var(--sans); font-size: 13px; cursor: pointer; white-space: nowrap;
   transition: background 180ms var(--ease), color 180ms var(--ease);
 }
 .hmap-mode:hover { color: var(--ink, #16150f); background: rgba(22, 21, 15, 0.055); }
@@ -99,7 +99,7 @@ body.is-ur .hmap-here-place { font-family: var(--urdu); }
 .hmap-foot {
   display: flex; justify-content: space-between; gap: 18px; align-items: baseline;
   border-top: 1px solid var(--line-soft); padding-top: 10px;
-  font-family: var(--sans); font-size: 11.5px; color: var(--faint);
+  font-family: var(--sans); font-size: 13px; color: var(--faint);
 }
 .hmap-foot p { margin: 0; }
 body.is-ur .hmap-foot p { font-family: var(--urdu); line-height: 1.9; }
@@ -113,7 +113,7 @@ body.is-ur .hmap-foot p { font-family: var(--urdu); line-height: 1.9; }
 .hmap-lining2 { stroke: rgba(22, 21, 15, 0.13); }
 .hmap-dunes path { stroke: rgba(22, 21, 15, 0.18); stroke-width: 1; fill: none; stroke-linecap: round; }
 .hmap-road { fill: none; stroke: rgba(22, 21, 15, 0.55); stroke-width: 1.3; stroke-linecap: round; }
-.hmap-road-t { font-family: var(--sans); font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; fill: rgba(22, 21, 15, 0.58); }
+.hmap-road-t { font-family: var(--sans); font-size: 13px; font-weight: 500; letter-spacing: 0.03em; fill: rgba(22, 21, 15, 0.68); }
 .hmap-svg[lang="ur"] .hmap-road-t { letter-spacing: 0; }
 .hmap-spur { fill: none; stroke: rgba(22, 21, 15, 0.4); stroke-width: 1.1; stroke-dasharray: 3 3.4; }
 .hmap-break { stroke: rgba(22, 21, 15, 0.55); stroke-width: 1.1; fill: none; }
@@ -130,28 +130,28 @@ body.is-ur .hmap-foot p { font-family: var(--urdu); line-height: 1.9; }
   fill: none; stroke: var(--brass); stroke-width: 1.5;
   stroke-dasharray: 5 4; stroke-linecap: round;
 }
-.hmap-hijrah-t { font-family: var(--sans); font-size: 11px; font-weight: 500; fill: var(--brass); letter-spacing: 0.02em; }
-.hmap-hijrah-ar { font-family: var(--arabic); font-size: 12.5px; fill: var(--brass); }
+.hmap-hijrah-t { font-family: var(--sans); font-size: 13px; font-weight: 500; fill: var(--brass); letter-spacing: 0.02em; }
+.hmap-hijrah-ar { font-family: var(--arabic); font-size: 14px; fill: var(--brass); }
 .hmap-route-hit { fill: transparent; pointer-events: all; }
 .hmap-route.is-here .hmap-hijrah-t,
 .hmap-route.is-here .hmap-hijrah-ar { fill: var(--brass-soft); }
 
 .hmap-city circle { fill: none; stroke: rgba(22, 21, 15, 0.7); stroke-width: 1.3; }
-.hmap-en { font-family: var(--sans); font-size: 11px; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; fill: rgba(22, 21, 15, 0.86); }
-.hmap-city-t { font-size: 10.5px; font-weight: 500; }
-.hmap-ar { font-family: var(--arabic); font-size: 13px; fill: rgba(22, 21, 15, 0.6); }
-.hmap-tiny { font-family: var(--sans); font-size: 11px; letter-spacing: 0.04em; fill: rgba(22, 21, 15, 0.55); text-transform: uppercase; }
+.hmap-en { font-family: var(--sans); font-size: 13px; font-weight: 500; letter-spacing: 0.04em; fill: rgba(22, 21, 15, 0.86); }
+.hmap-city-t { font-size: 13px; font-weight: 500; }
+.hmap-ar { font-family: var(--arabic); font-size: 14px; fill: rgba(22, 21, 15, 0.66); }
+.hmap-tiny { font-family: var(--sans); font-size: 13px; letter-spacing: 0.01em; fill: rgba(22, 21, 15, 0.63); }
 /* sea names are set in italic serif, the way charts set them */
-.hmap-sea-t { font-family: var(--serif); font-style: italic; font-size: 14px; letter-spacing: 0.18em; fill: rgba(22, 21, 15, 0.48); }
-.hmap-sea-ar { font-family: var(--arabic); font-size: 13px; fill: rgba(22, 21, 15, 0.42); }
+.hmap-sea-t { font-family: var(--serif); font-style: italic; font-size: 15px; letter-spacing: 0.14em; fill: rgba(22, 21, 15, 0.55); }
+.hmap-sea-ar { font-family: var(--arabic); font-size: 14px; fill: rgba(22, 21, 15, 0.5); }
 .hmap-north { stroke: rgba(22, 21, 15, 0.5); stroke-width: 1.1; fill: none; }
-.hmap-north-t { font-family: var(--sans); font-size: 11px; fill: rgba(22, 21, 15, 0.5); }
+.hmap-north-t { font-family: var(--sans); font-size: 13px; fill: rgba(22, 21, 15, 0.6); }
 .hmap-inset rect { fill: #d3d2ca; stroke: var(--line); }
-.hmap-inset-t { font-size: 10px; letter-spacing: 0.03em; }
+.hmap-inset-t { font-size: 13px; letter-spacing: 0.01em; }
 /* the key: marks and their names, set once in the empty quarter */
 .hmap-key-t {
-  font-family: var(--sans); font-size: 11.5px; letter-spacing: 0.01em;
-  fill: rgba(22, 21, 15, 0.68);
+  font-family: var(--sans); font-size: 13px; letter-spacing: 0.01em;
+  fill: rgba(22, 21, 15, 0.72);
 }
 .hmap-key .hmap-g { fill: #d9d8d1; }
 .hmap-key .hmap-city-c { fill: none; stroke: rgba(22, 21, 15, 0.7); stroke-width: 1.3; }
@@ -161,6 +161,15 @@ body.is-ur .hmap-foot p { font-family: var(--urdu); line-height: 1.9; }
 
 /* field markers: brass diamonds; the field you stand on is filled and ringed */
 .hmap-m { transition: opacity 320ms var(--ease); }
+/* the focus crop never slices a name: the script hides any label that would
+   cross the frame edge, so the sheet reads as drawn, not clipped */
+.hmap-svg text { transition: opacity 160ms linear; }
+.hmap-svg text.is-clipped,
+.hmap-svg.has-focus text.is-clipped,
+.hmap-svg .hmap-m.is-cropped text,
+.hmap-svg .hmap-city.is-cropped text { opacity: 0; }
+.hmap-svg .hmap-m.is-cropped .hmap-leader,
+.hmap-svg .hmap-city.is-cropped .hmap-leader { opacity: 0; }
 .hmap-hit { cursor: pointer; outline: none; }
 .hmap-g {
   fill: #d9d8d1; stroke: var(--brass); stroke-width: 1.4;
@@ -199,11 +208,11 @@ body.is-ur .hmap-foot p { font-family: var(--urdu); line-height: 1.9; }
 .hmap-svg[lang="ur"] .hmap-sea-t,
 .hmap-svg[lang="ur"] .hmap-hijrah-t,
 .hmap-svg[lang="ur"] .hmap-north-t {
-  font-family: var(--urdu); text-transform: none; letter-spacing: 0;
-  font-size: 12.5px; font-weight: 400;
+  font-family: var(--urdu); letter-spacing: 0;
+  font-size: 13.5px; font-weight: 400;
 }
 .hmap-svg[lang="ur"] .hmap-tiny,
-.hmap-svg[lang="ur"] .hmap-sea-t { font-size: 12px; }
+.hmap-svg[lang="ur"] .hmap-sea-t { font-size: 13.5px; }
 
 /* the map tool in the bar matches the battles tool */
 .tool-map svg { width: 15px; height: 15px; }
@@ -211,7 +220,7 @@ body.is-ur .hmap-foot p { font-family: var(--urdu); line-height: 1.9; }
 @media (max-width: 480px) {
   /* three controls in a 320px head: wrap rather than clip the first button */
   .hmap-head-actions { flex-wrap: wrap; }
-  .hmap-mode { height: 34px; padding: 0 9px; font-size: 11px; }
+  .hmap-mode { height: 34px; padding: 0 9px; font-size: 13px; }
   .hmap-close { width: 34px; height: 34px; }
   .tool-map span { display: none; }
   .tool-map { padding: 0 9px; }
@@ -228,7 +237,7 @@ body.is-ur .hmap-foot p { font-family: var(--urdu); line-height: 1.9; }
   .hmap-note { display: none; }
   .hmap-here { margin-top: 7px; gap: 8px; }
   .hmap-here-name { font-size: 18px; }
-  .hmap-mode { height: 36px; padding: 0 10px; font-size: 11.5px; }
+  .hmap-mode { height: 36px; padding: 0 10px; font-size: 13px; }
   .hmap-close { width: 36px; height: 36px; }
   /* the viewBox zoom carries the framing: the sheet fills the phone at every
      depth, so nothing pans and nothing needs a scroll rail */

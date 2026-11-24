@@ -1,5 +1,56 @@
 # Progress
 
+## Build ar — the survey atlas, finished: the gate's composition, the printed shell, the phone, and a map that never slices a name (local, not pushed)
+The owner kept the restored stone-paper survey atlas and asked for craft, not a new concept. This
+pass works the four surfaces in that order: gate composition, model-page shell, phone experience,
+identity. No new content, no new historical claims; the only map edits are structural (how labels
+are grouped and culled).
+
+### Shipped
+- **The gate.** The year is a brass serif folio at the plate's top right; the Arabic name and the
+  place read as one bilingual context line; the field name grows to `clamp(56px, 5.7vw, 84px)`;
+  `enter the field` becomes the spread's one filled ink action. On the phone the register gains
+  76 px real model thumbnails (64 px at the smallest width), so every door is identifiable before
+  selection. Masjid an-Nabawī's long name steps down at each breakpoint rather than crowding the
+  folio, and the 320 px masthead note holds one line.
+- **The shell.** Fine paper grain on the bar and deck; the play control is filled ink; the type
+  floor rises to 12.5–13 px across tools, scale names and legend; legend detail is wrapped in
+  `.legend-detail` and the scene labels are opaque paper plates, event labels inverted to ink.
+- **The phone.** `--bar-h: 54px`, `--deck-h: 44px`, `--edge: 16px`; scale names hide at ≤900 px
+  and the deck caption names the phase instead, so nothing clips. The mosque's `take apart` moves
+  to a second row at ≤360 px, in Urdu as well.
+- **The atlas sheet.** The kicker is gone and the title leads the head; row rhythm is
+  `clamp(9px, 1.4vh, 15px)`, so all nine fields fit a 900 px sheet with no dead scroll.
+- **The survey map.** A label that would cross the frame edge now steps out whole instead of being
+  sliced: `cullText()` measures every text against the sheet, a marker keeps its bilingual name
+  pair and leader together or loses them together (Thawr and the Hijrah route are grouped so their
+  leaders follow the same rule), and a `ResizeObserver` re-measures when the dialog becomes
+  visible. The map dialog now opens before its camera is set, so the first cull measures a real
+  frame. `map-kicker` is renamed `map-folio`: it is a folio, not an eyebrow.
+- **Build.** All nine descriptors at `build ar`, every page at `?v=20261124ar`, routes regenerated.
+
+### Verified
+- `node --check` clean on every touched script; `lint.mjs --app` **0 FAIL / 0 WARN** over the gate,
+  shell and survey-map files; `inspect.mjs --app` **0 FAIL / 1 WARN** on `/`, `/app/index.html`,
+  `/app/masjid.html` and `/app/hijrah.html` (the intentional three-typeface count).
+- Map probes on the gate, Badr and the Hijrah at 1440×900 and 390×844, focus and whole-road modes:
+  **zero sliced labels**, zero console errors. Focus crops cull 20 texts / 7 mark groups on the
+  desk and 10 / 2 on the phone; the whole road culls none.
+- Transport measured: track 46 px tall on the desk, 44 px on the phone, 124 px wide at 320; full
+  phase names kept on each segment's `aria-label` in both languages; Urdu deck reads
+  زمین ۰:۰۰ / ۱:۱۶ with `dir="rtl"`. A real drag seeks (0 → 0.618) while an instrumented canvas
+  listener records no pointer events, so scrubbing never orbits the camera by accident.
+- Legend and deck never overlap at 1440, 768, 390 or 320; the desk atlas sheet measures 900/900,
+  the phone sheet 957/844 by design.
+
+### Known limits
+- Three typefaces remain intentional: Archivo, Cormorant and Amiri as a parallel language, not a
+  decorative third face.
+- The focus crop hides edge labels by design rather than reflowing the survey; the whole-road view
+  always shows every name.
+- The phone atlas sheet scrolls deliberately; the nine rows are not squeezed into one screen.
+- Per-field checks that no panel covers a phase's focal object stay with the 5.x field reviews.
+
 ## Build aq — masjid-presence, the grade pass: soft light, a sheen on the stone, the city on the skyline (local, not pushed)
 The owner's second review: the signatures were in but the frame read flat — hard shadow edges,
 matte surfaces, an empty sky, and no context. This pass finishes the frame.

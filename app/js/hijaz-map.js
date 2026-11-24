@@ -3,7 +3,7 @@
    Sea coast, the two holy cities, the caravan road north, and the fields of
    the series as brass markers. The Hijrah is drawn along the sea-shore road
    the guide took (HIJ-015, CERTAIN); bearings follow the country, distances
-   are compressed, and Muʿtah — a thousand kilometres north — continues on its
+   are compressed, and Muʿtah, a thousand kilometres north, continues on its
    own Levant sheet, the way a survey carries what does not fit the frame.
 
    The sheet opens where you stand: each model page focuses its own field
@@ -75,7 +75,7 @@
       ? 'M' + (f.x - 4.5) + ',' + (f.y - 4.5) + 'h9v9h-9z'
       : 'M' + f.x + ',' + (f.y - 7.5) + 'L' + (f.x + 7) + ',' + f.y + 'L' + f.x + ',' + (f.y + 7.5) + 'L' + (f.x - 7) + ',' + f.y + 'Z';
     return '<g class="hmap-m hmap-field" data-key="' + f.key + '">' +
-      '<a class="hmap-hit" href="' + link + '" tabindex="0" role="link" aria-label="' + f.en + ' — ' + T.en.ariaFocus + '">' +
+      '<a class="hmap-hit" href="' + link + '" tabindex="0" role="link" aria-label="' + f.en + ', ' + T.en.ariaFocus + '">' +
       '<path class="hmap-g" d="' + glyph + '"/></a>' +
       (f.lead ? '<path class="hmap-leader" d="' + f.lead + '"/>' : '') +
       text(lx, ly, 'hmap-en', f.en, f.ur, 'start') +
@@ -130,16 +130,18 @@
       '<path class="hmap-hijrah" d="M280,492 C284,502 288,509 290,514 C268,528 228,538 196,528 C174,520 162,506 166,494 C160,478 156,464 150,452 C146,438 148,426 150,414 C152,398 152,384 150,380 C152,368 156,356 168,338 C178,322 196,304 208,292 C218,280 228,268 242,254 C250,248 256,244 262,242"/>' +
       /* the road is itself a field: its label is the door and the focus mark */
       '<g class="hmap-m hmap-field hmap-route" data-key="hijrah">' +
-        '<a class="hmap-hit" href="' + (links.hijrah || '#') + '" role="link" aria-label="the Hijrah — open the model">' +
+        '<a class="hmap-hit" href="' + (links.hijrah || '#') + '" role="link" aria-label="the Hijrah, open the model">' +
           '<rect class="hmap-route-hit" x="184" y="444" width="116" height="38"/>' +
         '</a>' +
         '<text class="hmap-hijrah-t" x="200" y="462" data-en="the Hijrah · 1 AH" data-ur="ہجرت · ۱ ہجری">the Hijrah · 1 AH</text>' +
         '<text class="hmap-hijrah-ar" x="200" y="476" lang="ar" dir="rtl">الهجرة</text>' +
+        '<path class="hmap-leader" d="M198,458 C182,454 170,450 160,446"/>' +
       '</g>' +
-      '<path class="hmap-leader" d="M198,458 C182,454 170,450 160,446"/>' +
+      '<g class="hmap-city">' +
       '<circle class="hmap-dot" cx="290" cy="514" r="2"/>' +
       '<path class="hmap-leader" d="M287,518 L264,540"/>' +
       text(260, 547, 'hmap-tiny', T.en.thawr, T.ur.thawr, 'end') +
+      '</g>' +
       '<circle class="hmap-dot" cx="242" cy="254" r="1.8"/>' +
       /* the cities */
       '<g class="hmap-city"><circle cx="262" cy="242" r="5"/>' +
@@ -232,8 +234,30 @@
       var v = (svgEl.getAttribute('viewBox') || '0 0 ' + W + ' ' + H).split(/\s+/).map(Number);
       return v;
     }
+    /* a survey never crops a name: labels that cross the frame edge step out
+       whole, so the focus crop reads as drawn rather than clipped */
+    function cullText() {
+      var host = svgEl.getBoundingClientRect();
+      var texts = svgEl.querySelectorAll('text');
+      for (var i = 0; i < texts.length; i++) {
+        var r = texts[i].getBoundingClientRect();
+        var clipped = r.width > 0 && (r.left < host.left - 0.5 || r.right > host.right + 0.5 ||
+          r.top < host.top - 0.5 || r.bottom > host.bottom + 0.5);
+        texts[i].classList.toggle('is-clipped', clipped);
+      }
+      /* a marker keeps its name pair or none: half a bilingual label is worse
+         than a bare brass mark */
+      var groups = svgEl.querySelectorAll('.hmap-m, .hmap-city');
+      for (var g = 0; g < groups.length; g++) {
+        var gt = groups[g].querySelectorAll('text');
+        var cut = false;
+        for (var k = 0; k < gt.length; k++) if (gt[k].classList.contains('is-clipped')) cut = true;
+        groups[g].classList.toggle('is-cropped', cut);
+      }
+    }
     function setBox(box) {
       svgEl.setAttribute('viewBox', clampBox(box).map(function (n) { return n.toFixed(2); }).join(' '));
+      cullText();
     }
     function stop() { if (raf) { window.cancelAnimationFrame(raf); raf = null; } }
     function tweenBox(to) {
@@ -242,6 +266,7 @@
       var d = [to[0] - from[0], to[1] - from[1], to[2] - from[2], to[3] - from[3]];
       if (reduce || !d.some(function (x) { return Math.abs(x) > 0.5; })) {
         svgEl.setAttribute('viewBox', to.join(' '));
+        cullText();
         return;
       }
       var t0 = performance.now(), dur = 760;
@@ -251,6 +276,7 @@
         svgEl.setAttribute('viewBox',
           [from[0] + d[0] * e, from[1] + d[1] * e, from[2] + d[2] * e, from[3] + d[3] * e]
             .map(function (n) { return n.toFixed(2); }).join(' '));
+        cullText();
         if (t < 1) raf = window.requestAnimationFrame(step);
         else raf = null;
       }
@@ -258,8 +284,8 @@
     }
 
     /* the sheet is an instrument, not a picture: drag it, roll into it, and a
-       double-click carries it home. Panning away hands it to you — the marks
-       step back out — and the host is told so its caption follows. */
+       double-click carries it home. Panning away hands it to you: the marks
+       step back out, and the host is told so its caption follows. */
     function goFree() {
       if (mode === 'free') return;
       mode = 'free';
@@ -369,10 +395,15 @@
         var a = g.querySelector('.hmap-hit');
         var f = null;
         for (var k = 0; k < FIELDS.length; k++) if (FIELDS[k].key === g.getAttribute('data-key')) f = FIELDS[k];
-        if (a && f) a.setAttribute('aria-label', (lang === 'ur' ? f.ur : f.en) + ' — ' + dict.ariaFocus);
+        if (a && f) a.setAttribute('aria-label', (lang === 'ur' ? f.ur : f.en) + ', ' + dict.ariaFocus);
       });
       return dict;
     }
+
+    /* the sheet is measured when it becomes visible: a dialog that opens
+       after mount gets the same label cull as a resize */
+    if (window.ResizeObserver) new ResizeObserver(cullText).observe(svgEl);
+    else window.addEventListener('resize', cullText);
 
     return {
       setCurrent: setCurrent,
