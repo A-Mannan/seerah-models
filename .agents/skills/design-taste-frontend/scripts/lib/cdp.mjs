@@ -149,6 +149,8 @@ export class Browser {
     const p = new Page(this, targetId, sessionId);
     await p.send('Page.enable');
     await p.send('Runtime.enable');
+    /* probes iterate on JS files; never let the browser serve a stale script */
+    try { await p.send('Network.enable'); await p.send('Network.setCacheDisabled', { cacheDisabled: true }); } catch {}
     await p.setViewport({ width, height, dsf, mobile });
     if (reducedMotion) {
       await p.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });

@@ -1,0 +1,542 @@
+[
+ {
+  "route": "hijrah",
+  "view": "desk",
+  "over": false,
+  "bar": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 64
+  },
+  "deck": {
+   "x": 0,
+   "y": 810,
+   "w": 1440,
+   "h": 90
+  },
+  "clippingLabels": 0,
+  "title": "\n    \n      \n      hijrah الهجرة· the migration\n    \n  ",
+  "errors": 0
+ },
+ {
+  "route": "hijrah",
+  "view": "phone",
+  "over": false,
+  "bar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 54
+  },
+  "deck": {
+   "x": 0,
+   "y": 752,
+   "w": 390,
+   "h": 93
+  },
+  "clippingLabels": 0,
+  "title": "\n    \n      \n      hijrah الهجرة· the migration\n    \n  ",
+  "errors": 0
+ },
+ {
+  "route": "hijrah",
+  "view": "urdu",
+  "over": false,
+  "bar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 54
+  },
+  "deck": {
+   "x": 0,
+   "y": 747,
+   "w": 390,
+   "h": 97
+  },
+  "clippingLabels": 0,
+  "title": "\n    \n      \n      ہجرت الهجرة· مدینہ کا سفر\n    \n  ",
+  "errors": 0
+ },
+ {
+  "route": "badr",
+  "view": "desk",
+  "over": false,
+  "bar": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 64
+  },
+  "deck": {
+   "x": 0,
+   "y": 810,
+   "w": 1440,
+   "h": 90
+  },
+  "clippingLabels": 0,
+  "title": "\n    \n      \n      badr بدر· the battle\n    \n  ",
+  "errors": 0
+ },
+ {
+  "route": "badr",
+  "view": "phone",
+  "over": false,
+  "bar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 54
+  },
+  "deck": {
+   "x": 0,
+   "y": 752,
+   "w": 390,
+   "h": 93
+  },
+  "clippingLabels": 0,
+  "title": "\n    \n      \n      badr بدر· the battle\n    \n  ",
+  "errors": 0
+ },
+ {
+  "route": "badr",
+  "view": "urdu",
+  "over": false,
+  "bar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 54
+  },
+  "deck": {
+   "x": 0,
+   "y": 747,
+   "w": 390,
+   "h": 97
+  },
+  "clippingLabels": 0,
+  "title": "\n    \n      \n      بدر بدر· معرکۂ بدر\n    \n  ",
+  "errors": 0
+ },
+ {
+  "route": "uhud",
+  "view": "desk",
+  "over": false,
+  "bar": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 64
+  },
+  "deck": {
+   "x": 0,
+   "y": 810,
+   "w": 1440,
+   "h": 90
+  },
+  "clippingLabels": 0,
+  "title": "\n    \n      \n      uhud أُحد· the battle\n    \n  ",
+  "errors": 0
+ },
+ {
+  "route": "uhud",
+  "view": "phone",
+  "over": false,
+  "bar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 54
+  },
+  "deck": {
+   "x": 0,
+   "y": 752,
+   "w": 390,
+   "h": 93
+  },
+  "clippingLabels": 0,
+  "title": "\n    \n      \n      uhud أُحد· the battle\n    \n  ",
+  "errors": 0
+ },
+ {
+  "route": "uhud",
+  "view": "urdu",
+  "over": false,
+  "bar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 54
+  },
+  "deck": {
+   "x": 0,
+   "y": 747,
+   "w": 390,
+   "h": 97
+  },
+  "clippingLabels": 0,
+  "title": "\n    \n      \n      اُحد أُحد· معرکۂ اُحد\n    \n  ",
+  "errors": 0
+ },
+ {
+  "route": "khandaq",
+  "view": "desk",
+  "over": false,
+  "bar": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 64
+  },
+  "deck": {
+   "x": 0,
+   "y": 810,
+   "w": 1440,
+   "h": 90
+  },
+  "clippingLabels": 0,
+  "title": "\n    \n      \n      khandaq الخندق· the battle\n    \n  ",
+  "errors": 0
+ },
+ {
+  "route": "khandaq",
+  "view": "phone",
+  "over": false,
+  "bar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 54
+  },
+  "deck": {
+   "x": 0,
+   "y": 752,
+   "w": 390,
+   "h": 93
+  },
+  "clippingLabels": 0,
+  "title": "\n    \n      \n      khandaq الخندق· the battle\n    \n  ",
+  "errors": 0
+ },
+ {
+  "route": "khandaq",
+  "view": "urdu",
+  "over": false,
+  "bar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 54
+  },
+  "deck": {
+   "x": 0,
+   "y": 747,
+   "w": 390,
+   "h": 97
+  },
+  "clippingLabels": 0,
+  "title": "\n    \n      \n      خندق الخندق· معرکۂ خندق\n    \n  ",
+  "errors": 0
+ },
+ {
+  "route": "khaybar",
+  "view": "desk",
+  "over": false,
+  "bar": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 64
+  },
+  "deck": {
+   "x": 0,
+   "y": 810,
+   "w": 1440,
+   "h": 90
+  },
+  "clippingLabels": 0,
+  "title": "\n    \n      \n      khaybar خيبر· the battle\n    \n  ",
+  "errors": 0
+ },
+ {
+  "route": "khaybar",
+  "view": "phone",
+  "over": false,
+  "bar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 54
+  },
+  "deck": {
+   "x": 0,
+   "y": 752,
+   "w": 390,
+   "h": 93
+  },
+  "clippingLabels": 0,
+  "title": "\n    \n      \n      khaybar خيبر· the battle\n    \n  ",
+  "errors": 0
+ },
+ {
+  "route": "khaybar",
+  "view": "urdu",
+  "over": false,
+  "bar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 54
+  },
+  "deck": {
+   "x": 0,
+   "y": 747,
+   "w": 390,
+   "h": 97
+  },
+  "clippingLabels": 0,
+  "title": "\n    \n      \n      خیبر خيبر· معرکۂ خیبر\n    \n  ",
+  "errors": 0
+ },
+ {
+  "route": "mutah",
+  "view": "desk",
+  "over": false,
+  "bar": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 64
+  },
+  "deck": {
+   "x": 0,
+   "y": 810,
+   "w": 1440,
+   "h": 90
+  },
+  "clippingLabels": 0,
+  "title": "\n    \n      \n      muʿtah مؤتة· the battle\n    \n  ",
+  "errors": 0
+ },
+ {
+  "route": "mutah",
+  "view": "phone",
+  "over": false,
+  "bar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 54
+  },
+  "deck": {
+   "x": 0,
+   "y": 752,
+   "w": 390,
+   "h": 93
+  },
+  "clippingLabels": 0,
+  "title": "\n    \n      \n      muʿtah مؤتة· the battle\n    \n  ",
+  "errors": 0
+ },
+ {
+  "route": "mutah",
+  "view": "urdu",
+  "over": false,
+  "bar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 54
+  },
+  "deck": {
+   "x": 0,
+   "y": 747,
+   "w": 390,
+   "h": 97
+  },
+  "clippingLabels": 0,
+  "title": "\n    \n      \n      مؤتہ مؤتة· معرکۂ مؤتہ\n    \n  ",
+  "errors": 0
+ },
+ {
+  "route": "makkah",
+  "view": "desk",
+  "over": false,
+  "bar": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 64
+  },
+  "deck": {
+   "x": 0,
+   "y": 810,
+   "w": 1440,
+   "h": 90
+  },
+  "clippingLabels": 0,
+  "title": "\n    \n      \n      makkah مكة· the opening\n    \n  ",
+  "errors": 0
+ },
+ {
+  "route": "makkah",
+  "view": "phone",
+  "over": false,
+  "bar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 54
+  },
+  "deck": {
+   "x": 0,
+   "y": 752,
+   "w": 390,
+   "h": 93
+  },
+  "clippingLabels": 0,
+  "title": "\n    \n      \n      makkah مكة· the opening\n    \n  ",
+  "errors": 0
+ },
+ {
+  "route": "makkah",
+  "view": "urdu",
+  "over": false,
+  "bar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 54
+  },
+  "deck": {
+   "x": 0,
+   "y": 747,
+   "w": 390,
+   "h": 97
+  },
+  "clippingLabels": 0,
+  "title": "\n    \n      \n      مکہ مكة· فتح مکہ\n    \n  ",
+  "errors": 0
+ },
+ {
+  "route": "hunayn",
+  "view": "desk",
+  "over": false,
+  "bar": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 64
+  },
+  "deck": {
+   "x": 0,
+   "y": 810,
+   "w": 1440,
+   "h": 90
+  },
+  "clippingLabels": 0,
+  "title": "\n    \n      \n      ḥunayn حنين· the battle\n    \n  ",
+  "errors": 0
+ },
+ {
+  "route": "hunayn",
+  "view": "phone",
+  "over": false,
+  "bar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 54
+  },
+  "deck": {
+   "x": 0,
+   "y": 752,
+   "w": 390,
+   "h": 93
+  },
+  "clippingLabels": 0,
+  "title": "\n    \n      \n      ḥunayn حنين· the battle\n    \n  ",
+  "errors": 0
+ },
+ {
+  "route": "hunayn",
+  "view": "urdu",
+  "over": false,
+  "bar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 54
+  },
+  "deck": {
+   "x": 0,
+   "y": 747,
+   "w": 390,
+   "h": 97
+  },
+  "clippingLabels": 0,
+  "title": "\n    \n      \n      حنین حنين· معرکۂ حنین\n    \n  ",
+  "errors": 0
+ },
+ {
+  "route": "masjid",
+  "view": "desk",
+  "over": false,
+  "bar": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 64
+  },
+  "deck": {
+   "x": 0,
+   "y": 810,
+   "w": 1440,
+   "h": 90
+  },
+  "clippingLabels": 0,
+  "title": "\n    \n      \n      masjid an-nabawī المسجد النبوي· fourteen centuries\n    \n  ",
+  "errors": 0
+ },
+ {
+  "route": "masjid",
+  "view": "phone",
+  "over": false,
+  "bar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 54
+  },
+  "deck": {
+   "x": 0,
+   "y": 752,
+   "w": 390,
+   "h": 93
+  },
+  "clippingLabels": 0,
+  "title": "\n    \n      \n      masjid an-nabawī المسجد النبوي· fourteen centuries\n    \n  ",
+  "errors": 0
+ },
+ {
+  "route": "masjid",
+  "view": "urdu",
+  "over": false,
+  "bar": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 54
+  },
+  "deck": {
+   "x": 0,
+   "y": 714,
+   "w": 390,
+   "h": 130
+  },
+  "clippingLabels": 0,
+  "title": "\n    \n      \n      مسجد نبوی المسجد النبوي· چودہ صدیاں\n    \n  ",
+  "errors": 0
+ }
+]

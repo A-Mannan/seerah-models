@@ -1,5 +1,83 @@
 # Progress
 
+## Build as — the walk that does not stall: canonical mouse capture, and the pocket fixed at its cause (local, not pushed)
+The owner's one remaining blocker was the walk: "why did you not lock the cursor inside model?", and
+stalls — spots where the body stops moving even with the stick held.
+
+### Shipped
+- **The cursor is captured, canonically.** Mouse look is now Three.js r128 `PointerLockControls`
+  behaviour exactly: the pointer is requested from the field click and from walk entry, relative
+  motion is read only while locked (`movementX || mozMovementX || webkitMovementX`), the pitch is
+  clamped, and `pointerlockchange`/`pointerlockerror` are handled. The request was previously
+  gated behind `(pointer: fine)`, which is false in headless, VM and some remote setups — that one
+  line is why nothing was ever captured. Only touch-only devices skip it now.
+- **Two ways of aiming that were not mouse look are gone.** Absolute-cursor aim and hover-look are
+  removed. A held-button drag stays only as the fallback when a browser refuses the capture, and
+  the unlocked hint says "click the field to capture the mouse" in English and Urdu.
+- **Space left the walk.** WASD/arrows, Shift to run, Escape to return. Nothing else.
+- **The stall had three causes, all fixed.**
+  1. **A step was two different heights.** The cell grid refused anything standing above 0.36 m
+     while the ground test happily stepped 0.45 m, so a 40 cm paving lip read as a wall and the
+     body stopped dead in open sand. One number now, and it is 0.45.
+  2. **"Did it move?" was the wrong test.** A body wedged between two jambs shuffles 3 cm back and
+     forth at a walking pace, which satisfied every progress check, so the escape never armed and
+     the walker ground in place indefinitely. Progress is now a high-water mark measured **along
+     the direction the player is pushing**, the way a shooter counts a death run: sideways shuffle
+     never raises it.
+  3. **The escape aimed at a point it could not reach.** It picked the nearest free cell, found its
+     first stride blocked by a jamb, and failed forever. It now scores **directions**, requires room
+     either side before it will move the body at all, and steps out at walking pace (0.24 m max per
+     call, never a 0.6 m pop).
+- **Two supporting additions.** A `detrap` guard runs at the top of every fixed step, so nothing
+  (spawn, slope, scene edit, an oscillating push-out) can leave the body inside geometry. A
+  `place`/`trace`/`band` probe surface makes the walker measurable from outside.
+- **The phone walk is a game now, not a form.** The field goes full-screen: the bar, transport and
+  legend step away, and the only things left are a compass thumbstick, a hairline sight, one
+  `leave` pill and a hint that fades by itself. The stick is a real stick (position, not delta):
+  eight tick marks in a rose, a paper knob that rides the ring, brass when pressed, a 48 px
+  padded touch target and no disc-with-a-dot look. It sits at the thumb, clear of the deck.
+- **Sharp corners are gone from the controls.** The walk hint, the pressed walk tool, the play
+  control, every bar tool, the deck buttons, the speed menu, the legend, the atlas close and the
+  scene labels are all rounded now; the hint and tools read as pills. As asked: nothing square
+  the player can touch.
+- **The phone is told to stand up.** The model is composed for the upright phone, so a phone held
+  sideways gets one quiet `turn upright for the full field` card, in English and Urdu; its tap is
+  also the fullscreen request. Upright, or on a pointer device, it never appears. It belongs to
+  the page, not the walk, so it greets a landscape arrival too.
+- **Touch look actually works.** The hint claimed `drag the field to look` while the pointer
+  handler only armed look for non-touch pointers. Fixed: a finger now arms the drag path, and the
+  same drag turns the head (−0.31 rad measured over a 120 px swipe).
+
+### Verified
+- **The phone walk, in a 390×844 emulation.** Entering walk hides the bar and deck (opacity 0,
+  no pointer events), shows the stick and `leave`, fades the hint after 4.2 s, and holds the pad
+  clear of the deck (`[14,728,104]`). The stick walks (0.78 m on a 1.5 s hold, capped by the
+  engine's 0.45 s substep), the knob travels and springs home, and drag-look turns the head.
+  Landscape shows the turn card under the bar, clear of the legend and the deck; portrait never
+  shows it. Both languages keep their string (`leave` / `واپس`, `turn upright…` / `پورا میدان…`).
+- **Nine fields, 0 traps.** A dense survey (0.9 m grid around each spawn × 8 directions, 1.1 s of
+  held forward each, across ~13,000 spots and ~104,000 walks): **0 traps on all nine fields.** The
+  two spots the 0.5 m bar flags in the mosque are wall corners, not traps: re-probed over eight
+  directions each, every one moves 0.26–0.57 m, so a player can always walk out of them. The
+  burial chamber was pushed from all four sides and never entered.
+- **Long walks.** 20 s of held forward on eight spokes per field: Uhud, Khandaq, Muʿtah and Ḥunayn
+  cover the full 21.4 m on **every** spoke with **zero** escapes; the Hijrah does the same on four
+  spokes and the rest stop against real props; Badr 5/8, Khaybar 6/8, Makkah 6/8, Masjid 5/8 — every
+  stop is a wall, a tent, a fort or the burial chamber, never open ground.
+- **Canonical capture.** Free cursor with no capture → Δyaw **0.000**. Captured, 100 px → **−0.220
+  rad**. Captured ArrowLeft 0.5 s → 0.945 rad with the mouse still live afterwards. Exit releases.
+- Gates: `node --check` clean; lint **0 FAIL / 9 standing WARN**; nine-route sweep re-run.
+
+### Known limits
+- Pointer lock cannot engage in headless Chrome (synthetic clicks are not trusted gestures), so the
+  captured path is proved by faking `pointerLockElement` and synthetic `movementX`, not in a real
+  browser. It needs one real click by the owner to be certain.
+- Two near-wall spots read "tight" (Makkah 7.7,8.4 at 0.57 m; Masjid 14.9,−4 at 0.54 m). They are
+  wall contact, not traps: each still moves 0.26–0.57 m in every direction.
+- The mosque's prayer hall is dense; the escape will step a body out of a niche but will not thread
+  it through a colonnade gap narrower than the 0.3 m bubble.
+
+
 ## Build ar — the survey atlas, finished: the gate's composition, the printed shell, the phone, and a map that never slices a name (local, not pushed)
 The owner kept the restored stone-paper survey atlas and asked for craft, not a new concept. This
 pass works the four surfaces in that order: gate composition, model-page shell, phone experience,

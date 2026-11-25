@@ -1,0 +1,44 @@
+[
+ {
+  "route": "badr",
+  "view": "desk",
+  "over": false,
+  "clippingLabels": 0,
+  "errors": 0
+ },
+ {
+  "route": "badr",
+  "view": "phone",
+  "over": false,
+  "clippingLabels": 0,
+  "errors": 0
+ },
+ {
+  "route": "badr",
+  "view": "urdu",
+  "over": false,
+  "clippingLabels": 0,
+  "errors": 0
+ },
+ {
+  "route": "mutah",
+  "view": "desk",
+  "over": false,
+  "clippingLabels": 0,
+  "errors": 0
+ },
+ {
+  "route": "mutah",
+  "view": "phone",
+  "over": false,
+  "clippingLabels": 0,
+  "errors": 0
+ },
+ {
+  "route": "mutah",
+  "view": "urdu",
+  "over": false,
+  "clippingLabels": 0,
+  "errors": 0
+ }
+]
