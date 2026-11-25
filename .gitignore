@@ -5,6 +5,11 @@
 # review evidence (landing/design screenshots) stays local: the app never
 # references it and it is tens of megabytes of rendered stills
 docs/
+# scene-craft candidate binaries: third-party meshes whose licences the change
+# itself flags for re-check before distribution. The hashes and decisions are
+# recorded in evidence/model-manifest.json; the files stay on this machine.
+openspec/changes/scene-craft/evidence/models/
+openspec/changes/scene-craft/evidence/bench/
 openspec/changes/*/evidence/*.png
 openspec/changes/*/evidence/*.jpg
 openspec/changes/*/evidence/*.webp

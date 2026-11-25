@@ -26,6 +26,22 @@ Each upgraded animal, building, plant and equipment form SHALL be identifiable w
 - **WHEN** a Kaʿbah, house, fort, tent, well or mosque part is viewed from a supported exterior angle
 - **THEN** its massing, openings, base and crown read as the intended structure rather than a tinted primitive
 
+### Requirement: Scene and action readability
+
+Every field phase SHALL compose the camera, geography and ledger-backed action so the viewer can identify what is happening and where, without relying on real-time shadows or ambient motion.
+
+#### Scenario: Phase read
+- **WHEN** a phase is viewed at desktop or 390×844
+- **THEN** the focal subject, main action and relevant spatial relationship remain readable without decorative motion or shadow detail
+
+#### Scenario: Meaningful action
+- **WHEN** choreography is required to communicate a ledger-backed event
+- **THEN** its timing, path and focal framing support deterministic seek/replay at the shared playback rates
+
+#### Scenario: Decorative motion omitted
+- **WHEN** leaf sway, birds, flicker or other ambient movement does not clarify a meaningful action
+- **THEN** it is omitted rather than treated as acceptance work
+
 ### Requirement: Ground and attachment contact
 
 Every upgraded object SHALL seat on the represented surface and attach moving subparts to measured contacts without a root-height fudge.
@@ -68,7 +84,7 @@ Repeated animals, buildings, plants and formations SHALL retain shared geometry,
 
 ### Requirement: Review and reversible adoption
 
-Each accepted asset SHALL pass close and field-distance review, deterministic behaviour where applicable, no-face and rights checks, and SHALL be substituted only with explicit owner approval while the previous representation remains available.
+Each accepted asset SHALL pass close and field-distance review, deterministic action playback where applicable, no-face and rights checks, and SHALL be substituted only with explicit owner approval while the previous representation remains available.
 
 #### Scenario: Rejected candidate
 - **WHEN** a candidate fails silhouette, contact, cost, period or owner review

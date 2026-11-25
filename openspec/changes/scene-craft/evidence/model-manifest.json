@@ -1,0 +1,222 @@
+{
+  "recorded": "2026-11-25",
+  "scope": "Private scene-craft evidence; no file in this manifest is loaded by a live route.",
+  "ownerDirection": {
+    "priority": "Scene composition, staging and readable actions.",
+    "motion": "Static by default. No subtle leaf/wind motion or decorative fire animation.",
+    "shadows": "Real-time shadows are not an acceptance target.",
+    "adoption": "Owner acceptance, phone testing and route regression are still required before live use."
+  },
+  "assets": [
+    {
+      "id": "goat-1804830-2000",
+      "family": "goat",
+      "decision": "Selected private static candidate.",
+      "source": {
+        "title": "Low Poly Goat",
+        "url": "https://www.printables.com/model/1804830-low-poly-goat",
+        "localFile": "1e5ffcc5b6e5e17347422bd35bdcf5d3.stl",
+        "bytes": 2500084,
+        "triangles": 50000,
+        "weldedVertices": 25002,
+        "sha256": "0c19fd2b99da60c1f277634b2a42cefeaf953c543337362b94658a0a8912cd48",
+        "rights": "Owner approved personal/non-commercial project use. The listing could not be re-fetched in this pass (HTTP 403); re-check the license before any public distribution."
+      },
+      "final": {
+        "path": "models/goat-1804830-2000.stl",
+        "bytes": 100084,
+        "triangles": 2000,
+        "usedVertices": 1002,
+        "sha256": "c7cdce9a8ef39167bf64548a84c2cb39de028833731bf283540fa555d782b457",
+        "simplifierError": 0.0006714403280057013
+      },
+      "reduction": {
+        "trianglePercent": 96,
+        "filePercent": 96
+      },
+      "topology": {
+        "degenerateTriangles": 0,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "connectedComponents": 1,
+        "watertight": true
+      },
+      "visualEvidence": "images/goat-comparison.png",
+      "visualVerdict": "The 2,000-triangle cut preserves the selected source's back line, horns, head carriage and four-leg stance in three-quarter, side, front and rear views. The 1,582-triangle 453996 alternative was not selected because its silhouette/pose was weaker.",
+      "integration": "Not integrated. Static only; no idle or walk work planned."
+    },
+    {
+      "id": "sheep-1804831-2000",
+      "family": "sheep",
+      "decision": "Selected private static candidate.",
+      "source": {
+        "title": "Low Poly Sheep",
+        "url": "https://www.printables.com/model/1804831-low-poly-sheep",
+        "localFile": "6d7133879670a742214360d3048d74b8.stl",
+        "bytes": 2500084,
+        "triangles": 50000,
+        "weldedVertices": 25002,
+        "sha256": "4912a4831e62d7d0e23a69336ad901a9a24425f17efc85ec40a88a09b1da9934",
+        "rights": "Owner approved personal/non-commercial project use. The listing could not be re-fetched in this pass (HTTP 403); re-check the license before any public distribution."
+      },
+      "final": {
+        "path": "models/sheep-1804831-2000.stl",
+        "bytes": 100084,
+        "triangles": 2000,
+        "usedVertices": 1002,
+        "sha256": "ed8ecb2d84f733c77cf2b52098dd01041cf42f61c1e79c770a3bfd3ea6fc77e9",
+        "simplifierError": 0.0009995363652706146
+      },
+      "reduction": {
+        "trianglePercent": 96,
+        "filePercent": 96
+      },
+      "topology": {
+        "degenerateTriangles": 0,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "connectedComponents": 1,
+        "watertight": true
+      },
+      "visualEvidence": "images/sheep-comparison.png",
+      "visualVerdict": "The 2,000-triangle cut preserves the dense fleece mass, horn curl, head and four planted legs. It remains visually distinct from the goat without recolouring alone.",
+      "integration": "Not integrated. Static only; no idle or walk work planned."
+    },
+    {
+      "id": "acacia-optimized",
+      "family": "acacia",
+      "decision": "Keep geometry; compress texture only.",
+      "source": {
+        "title": "Acacia",
+        "creator": "Poly by Google",
+        "url": "https://poly.pizza/m/0j86RMO4kQC",
+        "localFile": "Acacia by Poly by Google - 0j86RMO4kQC.glb",
+        "bytes": 3726676,
+        "mebibytes": 3.554,
+        "triangles": 1644,
+        "sha256": "735aa1b5cd9911359f4f85241c80d99134bed72d4f66603afe737526f2084b83",
+        "rights": "Creative Commons Attribution; credit Poly by Google."
+      },
+      "final": {
+        "path": "models/acacia-optimized.glb",
+        "bytes": 199448,
+        "mebibytes": 0.190,
+        "triangles": 1644,
+        "sha256": "38d3610deeb14c4a1e2652b55150d833e9b8cde8efd1ba9c67e66cc0cf8eb3ef",
+        "texture": "1024x1024 WebP",
+        "extensionRequired": "EXT_texture_webp"
+      },
+      "reduction": {
+        "trianglePercent": 0,
+        "filePercent": 95
+      },
+      "topology": {
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "connectedComponents": 1021,
+        "boundsPreserved": true
+      },
+      "visualEvidence": "images/acacia-comparison.png",
+      "visualVerdict": "Geometry was already light. The 2048 PNG atlas dominated file size; resizing to 1024 and converting to WebP preserved the canopy, trunk and contact read in neutral/dawn, field and portrait checks.",
+      "integration": "Not integrated. Three.js r128 GLTFLoader supports the required WebP extension."
+    },
+    {
+      "id": "date-palm-2049",
+      "family": "date-palm",
+      "decision": "Recommended private candidate; use over the procedural live palm for visible hero trees.",
+      "source": {
+        "title": "Date Palm",
+        "creator": "evolveduk",
+        "url": "https://sketchfab.com/3d-models/date-palm-11acf710e6c149daa8d6fb8cdc5d087f",
+        "localFile": "date_palm.glb",
+        "bytes": 7300460,
+        "mebibytes": 6.962,
+        "triangles": 9941,
+        "sha256": "0e7b711aa530489a3ae580f2bcd43843ca95abf11668041874708a6dedc9b8d6",
+        "rights": "Creative Commons Attribution 4.0; credit evolveduk.",
+        "authority": "The downloaded GLB is authoritative for geometry/material measurements; listing counts may describe another LOD."
+      },
+      "final": {
+        "path": "models/date-palm-2049.glb",
+        "bytes": 665832,
+        "mebibytes": 0.635,
+        "triangles": 2049,
+        "usedVertices": 2048,
+        "sha256": "2a3c8590dde1a17c55ab578e17fbffc62cc3935413bc1f830af35a934a70c158",
+        "meshes": 4,
+        "materials": 4,
+        "textures": 12,
+        "textureMaximumDimension": 512,
+        "extensionRequired": "EXT_texture_webp",
+        "foliageAlphaCutoff": 0.2151264381584376
+      },
+      "reduction": {
+        "trianglePercent": 79,
+        "filePercent": 91
+      },
+      "topology": {
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "connectedComponents": 201,
+        "boundsPreserved": true
+      },
+      "visualEvidence": "images/date-palm-comparison.png",
+      "visualVerdict": "Each of the 70 frond cards was rebuilt from a 5x11 grid to 3x6, with sampled positions, normals, tangents and UVs retained. Trunk and relief were simplified more aggressively. Crown silhouette and field/portrait read remain intact; the 2,484-triangle alternative retains more trunk relief for only 19,036 extra bytes.",
+      "integration": "Not integrated. Best for visible hero palms; distant groves should be measured with instancing before replacement."
+    }
+  ],
+  "fire": {
+    "decision": "No imported fire model adopted.",
+    "reason": "The owner does not need fire animation, shadows or ambient motion. A static import would not improve the mass fire field and the strongest supplied candidate is not downloadable or licensed.",
+    "candidateReviews": [
+      {
+        "title": "Quaternius Bonfire",
+        "url": "https://poly.pizza/m/Azj9hJwwwG",
+        "triangles": 602,
+        "license": "CC0",
+        "animation": false,
+        "status": "Not selected; static whole prop, no motion/alpha evidence."
+      },
+      {
+        "title": "Kenney Campfire",
+        "url": "https://poly.pizza/m/i6UFAevfcu",
+        "triangles": 641,
+        "license": "CC0",
+        "animation": false,
+        "status": "Not selected; static whole prop."
+      },
+      {
+        "title": "Jakob Hippe Fire",
+        "url": "https://poly.pizza/m/1QpMTUO7P-G",
+        "triangles": 732,
+        "license": "CC-BY 3.0",
+        "animation": false,
+        "status": "Not selected; heavier static flame option."
+      },
+      {
+        "title": "gmeyerp Low Poly Fire",
+        "url": "https://sketchfab.com/3d-models/low-poly-fire-97814378e39c45a4b04de43ff4598e62",
+        "triangles": 160,
+        "vertices": 160,
+        "textures": 0,
+        "animations": 1,
+        "license": "CC-BY 4.0",
+        "status": "Fallback only for a single close-up after loop/alpha verification; account login and attribution required."
+      },
+      {
+        "title": "Graffimiao Low Poly Campfire",
+        "url": "https://sketchfab.com/3d-models/low-poly-campfire-99e2047d0b214542b6a1237131010d02",
+        "triangles": 1515,
+        "vertices": 826,
+        "materials": 2,
+        "textures": 1,
+        "animations": 0,
+        "license": null,
+        "isDownloadable": false,
+        "status": "Rejected; useful only as a visual reference."
+      }
+    ],
+    "nextAction": "If fire still weakens scene/action readability, craft a static asymmetric carved flame in the private bench and retain the existing logs, stones, tripod and pot. Do not add flicker or animation by default.",
+    "integration": "No fire model downloaded or integrated."
+  }
+}

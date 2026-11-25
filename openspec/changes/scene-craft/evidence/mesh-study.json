@@ -1,0 +1,910 @@
+{
+  "generatedAt": "2026-11-25T13:46:24.236Z",
+  "method": "Offline parsing of the selected local STL/GLB files; no browser, network or third-party package.",
+  "assets": {
+    "goat-1804830-2000": {
+      "file": "models/goat-1804830-2000.stl",
+      "bytes": 100084,
+      "format": "binary STL",
+      "triangles": 2000,
+      "uniqueVertices": 1002,
+      "edges": 3000,
+      "eulerCharacteristic": 2,
+      "bounds": {
+        "min": [
+          -0.140981,
+          -0.511068,
+          0.000221
+        ],
+        "max": [
+          0.139467,
+          0.472312,
+          0.875041
+        ],
+        "dimensions": [
+          0.280448,
+          0.98338,
+          0.87482
+        ]
+      },
+      "centroid": [
+        -0.000584,
+        -0.098468,
+        0.446712
+      ],
+      "surfaceArea": 1.157254,
+      "signedVolume": 0.047578,
+      "topology": {
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "degenerateTriangles": 0
+      },
+      "facets": {
+        "adjacentDihedralBinsDegrees": {
+          "0-1": 204,
+          "1-5": 468,
+          "5-20": 940,
+          "20-60": 1033,
+          "60-180": 355
+        },
+        "edgeLengthWeightedMeanDihedralDegrees": 22.491,
+        "storedNormalMinimumDot": 1
+      },
+      "triangleQuality": {
+        "minimum": 0.001089,
+        "median": 0.643524,
+        "belowPointOne": 97
+      },
+      "axisAreaDistribution": [
+        {
+          "axis": 0,
+          "slices": [
+            {
+              "slice": 0,
+              "triangles": 69,
+              "areaFraction": 0.097
+            },
+            {
+              "slice": 1,
+              "triangles": 309,
+              "areaFraction": 0.1557
+            },
+            {
+              "slice": 2,
+              "triangles": 355,
+              "areaFraction": 0.1486
+            },
+            {
+              "slice": 3,
+              "triangles": 260,
+              "areaFraction": 0.0992
+            },
+            {
+              "slice": 4,
+              "triangles": 273,
+              "areaFraction": 0.0955
+            },
+            {
+              "slice": 5,
+              "triangles": 355,
+              "areaFraction": 0.1511
+            },
+            {
+              "slice": 6,
+              "triangles": 307,
+              "areaFraction": 0.1529
+            },
+            {
+              "slice": 7,
+              "triangles": 72,
+              "areaFraction": 0.0999
+            }
+          ]
+        },
+        {
+          "axis": 1,
+          "slices": [
+            {
+              "slice": 0,
+              "triangles": 436,
+              "areaFraction": 0.0503
+            },
+            {
+              "slice": 1,
+              "triangles": 392,
+              "areaFraction": 0.1157
+            },
+            {
+              "slice": 2,
+              "triangles": 184,
+              "areaFraction": 0.1135
+            },
+            {
+              "slice": 3,
+              "triangles": 390,
+              "areaFraction": 0.1921
+            },
+            {
+              "slice": 4,
+              "triangles": 31,
+              "areaFraction": 0.1132
+            },
+            {
+              "slice": 5,
+              "triangles": 55,
+              "areaFraction": 0.1082
+            },
+            {
+              "slice": 6,
+              "triangles": 169,
+              "areaFraction": 0.1385
+            },
+            {
+              "slice": 7,
+              "triangles": 343,
+              "areaFraction": 0.1685
+            }
+          ]
+        },
+        {
+          "axis": 2,
+          "slices": [
+            {
+              "slice": 0,
+              "triangles": 448,
+              "areaFraction": 0.0805
+            },
+            {
+              "slice": 1,
+              "triangles": 140,
+              "areaFraction": 0.0605
+            },
+            {
+              "slice": 2,
+              "triangles": 133,
+              "areaFraction": 0.1422
+            },
+            {
+              "slice": 3,
+              "triangles": 165,
+              "areaFraction": 0.19
+            },
+            {
+              "slice": 4,
+              "triangles": 121,
+              "areaFraction": 0.1807
+            },
+            {
+              "slice": 5,
+              "triangles": 352,
+              "areaFraction": 0.2228
+            },
+            {
+              "slice": 6,
+              "triangles": 426,
+              "areaFraction": 0.0723
+            },
+            {
+              "slice": 7,
+              "triangles": 215,
+              "areaFraction": 0.0509
+            }
+          ]
+        }
+      ]
+    },
+    "sheep-1804831-2000": {
+      "file": "models/sheep-1804831-2000.stl",
+      "bytes": 100084,
+      "format": "binary STL",
+      "triangles": 2000,
+      "uniqueVertices": 1002,
+      "edges": 3000,
+      "eulerCharacteristic": 2,
+      "bounds": {
+        "min": [
+          -0.201119,
+          -0.557744,
+          0.000174
+        ],
+        "max": [
+          0.200138,
+          0.563235,
+          0.843418
+        ],
+        "dimensions": [
+          0.401257,
+          1.120979,
+          0.843244
+        ]
+      },
+      "centroid": [
+        -0.002157,
+        -0.071493,
+        0.43713
+      ],
+      "surfaceArea": 1.795103,
+      "signedVolume": 0.120813,
+      "topology": {
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "degenerateTriangles": 0
+      },
+      "facets": {
+        "adjacentDihedralBinsDegrees": {
+          "0-1": 134,
+          "1-5": 418,
+          "5-20": 909,
+          "20-60": 1156,
+          "60-180": 383
+        },
+        "edgeLengthWeightedMeanDihedralDegrees": 23.73,
+        "storedNormalMinimumDot": 1
+      },
+      "triangleQuality": {
+        "minimum": 0.008122,
+        "median": 0.719203,
+        "belowPointOne": 32
+      },
+      "axisAreaDistribution": [
+        {
+          "axis": 0,
+          "slices": [
+            {
+              "slice": 0,
+              "triangles": 85,
+              "areaFraction": 0.114
+            },
+            {
+              "slice": 1,
+              "triangles": 246,
+              "areaFraction": 0.1555
+            },
+            {
+              "slice": 2,
+              "triangles": 440,
+              "areaFraction": 0.1265
+            },
+            {
+              "slice": 3,
+              "triangles": 240,
+              "areaFraction": 0.1038
+            },
+            {
+              "slice": 4,
+              "triangles": 240,
+              "areaFraction": 0.1077
+            },
+            {
+              "slice": 5,
+              "triangles": 445,
+              "areaFraction": 0.1251
+            },
+            {
+              "slice": 6,
+              "triangles": 222,
+              "areaFraction": 0.1543
+            },
+            {
+              "slice": 7,
+              "triangles": 82,
+              "areaFraction": 0.1131
+            }
+          ]
+        },
+        {
+          "axis": 1,
+          "slices": [
+            {
+              "slice": 0,
+              "triangles": 305,
+              "areaFraction": 0.0434
+            },
+            {
+              "slice": 1,
+              "triangles": 486,
+              "areaFraction": 0.158
+            },
+            {
+              "slice": 2,
+              "triangles": 314,
+              "areaFraction": 0.1562
+            },
+            {
+              "slice": 3,
+              "triangles": 235,
+              "areaFraction": 0.1334
+            },
+            {
+              "slice": 4,
+              "triangles": 30,
+              "areaFraction": 0.0994
+            },
+            {
+              "slice": 5,
+              "triangles": 56,
+              "areaFraction": 0.1192
+            },
+            {
+              "slice": 6,
+              "triangles": 297,
+              "areaFraction": 0.152
+            },
+            {
+              "slice": 7,
+              "triangles": 277,
+              "areaFraction": 0.1385
+            }
+          ]
+        },
+        {
+          "axis": 2,
+          "slices": [
+            {
+              "slice": 0,
+              "triangles": 426,
+              "areaFraction": 0.0537
+            },
+            {
+              "slice": 1,
+              "triangles": 149,
+              "areaFraction": 0.0427
+            },
+            {
+              "slice": 2,
+              "triangles": 232,
+              "areaFraction": 0.1608
+            },
+            {
+              "slice": 3,
+              "triangles": 102,
+              "areaFraction": 0.1532
+            },
+            {
+              "slice": 4,
+              "triangles": 69,
+              "areaFraction": 0.135
+            },
+            {
+              "slice": 5,
+              "triangles": 266,
+              "areaFraction": 0.1486
+            },
+            {
+              "slice": 6,
+              "triangles": 459,
+              "areaFraction": 0.2183
+            },
+            {
+              "slice": 7,
+              "triangles": 297,
+              "areaFraction": 0.0877
+            }
+          ]
+        }
+      ]
+    },
+    "acacia-optimized": {
+      "file": "models/acacia-optimized.glb",
+      "bytes": 199448,
+      "format": "GLB",
+      "triangles": 1644,
+      "uniqueVertices": 827,
+      "edges": 2469,
+      "eulerCharacteristic": 2,
+      "bounds": {
+        "min": [
+          -11.658645,
+          -0.007775,
+          -6.3795
+        ],
+        "max": [
+          11.658645,
+          10.195925,
+          6.3795
+        ],
+        "dimensions": [
+          23.317289,
+          10.2037,
+          12.759
+        ]
+      },
+      "centroid": [
+        -0.347115,
+        5.71,
+        0.036292
+      ],
+      "surfaceArea": 589.178374,
+      "signedVolume": 351.899753,
+      "topology": {
+        "boundaryEdges": 6,
+        "nonManifoldEdges": 6,
+        "degenerateTriangles": 0
+      },
+      "facets": {
+        "adjacentDihedralBinsDegrees": {
+          "0-1": 58,
+          "1-5": 213,
+          "5-20": 750,
+          "20-60": 1051,
+          "60-180": 391
+        },
+        "edgeLengthWeightedMeanDihedralDegrees": 29.804,
+        "storedNormalMinimumDot": null
+      },
+      "triangleQuality": {
+        "minimum": 0.022176,
+        "median": 0.53504,
+        "belowPointOne": 12
+      },
+      "axisAreaDistribution": [
+        {
+          "axis": 0,
+          "slices": [
+            {
+              "slice": 0,
+              "triangles": 84,
+              "areaFraction": 0.0509
+            },
+            {
+              "slice": 1,
+              "triangles": 183,
+              "areaFraction": 0.1146
+            },
+            {
+              "slice": 2,
+              "triangles": 242,
+              "areaFraction": 0.152
+            },
+            {
+              "slice": 3,
+              "triangles": 381,
+              "areaFraction": 0.1981
+            },
+            {
+              "slice": 4,
+              "triangles": 328,
+              "areaFraction": 0.1976
+            },
+            {
+              "slice": 5,
+              "triangles": 189,
+              "areaFraction": 0.1402
+            },
+            {
+              "slice": 6,
+              "triangles": 162,
+              "areaFraction": 0.0984
+            },
+            {
+              "slice": 7,
+              "triangles": 75,
+              "areaFraction": 0.0483
+            }
+          ]
+        },
+        {
+          "axis": 1,
+          "slices": [
+            {
+              "slice": 0,
+              "triangles": 32,
+              "areaFraction": 0.0135
+            },
+            {
+              "slice": 1,
+              "triangles": 18,
+              "areaFraction": 0.0077
+            },
+            {
+              "slice": 2,
+              "triangles": 124,
+              "areaFraction": 0.0352
+            },
+            {
+              "slice": 3,
+              "triangles": 312,
+              "areaFraction": 0.0765
+            },
+            {
+              "slice": 4,
+              "triangles": 719,
+              "areaFraction": 0.3963
+            },
+            {
+              "slice": 5,
+              "triangles": 264,
+              "areaFraction": 0.2616
+            },
+            {
+              "slice": 6,
+              "triangles": 117,
+              "areaFraction": 0.1279
+            },
+            {
+              "slice": 7,
+              "triangles": 58,
+              "areaFraction": 0.0813
+            }
+          ]
+        },
+        {
+          "axis": 2,
+          "slices": [
+            {
+              "slice": 0,
+              "triangles": 79,
+              "areaFraction": 0.0491
+            },
+            {
+              "slice": 1,
+              "triangles": 134,
+              "areaFraction": 0.1001
+            },
+            {
+              "slice": 2,
+              "triangles": 237,
+              "areaFraction": 0.14
+            },
+            {
+              "slice": 3,
+              "triangles": 400,
+              "areaFraction": 0.1989
+            },
+            {
+              "slice": 4,
+              "triangles": 307,
+              "areaFraction": 0.1874
+            },
+            {
+              "slice": 5,
+              "triangles": 234,
+              "areaFraction": 0.1567
+            },
+            {
+              "slice": 6,
+              "triangles": 188,
+              "areaFraction": 0.1293
+            },
+            {
+              "slice": 7,
+              "triangles": 65,
+              "areaFraction": 0.0385
+            }
+          ]
+        }
+      ],
+      "meshes": 1,
+      "primitives": [
+        {
+          "mesh": "Acacia_Mesh_1",
+          "material": 0,
+          "triangles": 1644,
+          "positionAccessorCount": 3687
+        }
+      ],
+      "materials": [
+        {
+          "name": "Acacia_Mat",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false
+        }
+      ],
+      "textures": 1,
+      "images": [
+        {
+          "mimeType": "image/webp",
+          "name": "Acacia_BaseColor"
+        }
+      ],
+      "extensionsUsed": [
+        "EXT_texture_webp"
+      ],
+      "extensionsRequired": [
+        "EXT_texture_webp"
+      ],
+      "animations": 0,
+      "skins": 0
+    },
+    "date-palm-2049": {
+      "file": "models/date-palm-2049.glb",
+      "bytes": 665832,
+      "format": "GLB",
+      "triangles": 2049,
+      "uniqueVertices": 1355,
+      "edges": 2507,
+      "eulerCharacteristic": 897,
+      "bounds": {
+        "min": [
+          -264.428986,
+          0,
+          -248.974686
+        ],
+        "max": [
+          281.421173,
+          733.875916,
+          272.365173
+        ],
+        "dimensions": [
+          545.850159,
+          733.875916,
+          521.339859
+        ]
+      },
+      "centroid": [
+        3.801802,
+        441.399681,
+        4.139842
+      ],
+      "surfaceArea": 1485189.14533,
+      "signedVolume": -164119360.977084,
+      "topology": {
+        "boundaryEdges": 481,
+        "nonManifoldEdges": 1288,
+        "degenerateTriangles": 0
+      },
+      "facets": {
+        "adjacentDihedralBinsDegrees": {
+          "0-1": 495,
+          "1-5": 22,
+          "5-20": 136,
+          "20-60": 206,
+          "60-180": 360
+        },
+        "edgeLengthWeightedMeanDihedralDegrees": 29.579,
+        "storedNormalMinimumDot": null
+      },
+      "triangleQuality": {
+        "minimum": 0.016347,
+        "median": 0.611748,
+        "belowPointOne": 79
+      },
+      "axisAreaDistribution": [
+        {
+          "axis": 0,
+          "slices": [
+            {
+              "slice": 0,
+              "triangles": 8,
+              "areaFraction": 0.0067
+            },
+            {
+              "slice": 1,
+              "triangles": 124,
+              "areaFraction": 0.0798
+            },
+            {
+              "slice": 2,
+              "triangles": 264,
+              "areaFraction": 0.1851
+            },
+            {
+              "slice": 3,
+              "triangles": 794,
+              "areaFraction": 0.2504
+            },
+            {
+              "slice": 4,
+              "triangles": 497,
+              "areaFraction": 0.2274
+            },
+            {
+              "slice": 5,
+              "triangles": 256,
+              "areaFraction": 0.1813
+            },
+            {
+              "slice": 6,
+              "triangles": 92,
+              "areaFraction": 0.0588
+            },
+            {
+              "slice": 7,
+              "triangles": 14,
+              "areaFraction": 0.0106
+            }
+          ]
+        },
+        {
+          "axis": 1,
+          "slices": [
+            {
+              "slice": 0,
+              "triangles": 73,
+              "areaFraction": 0.0051
+            },
+            {
+              "slice": 1,
+              "triangles": 155,
+              "areaFraction": 0.0074
+            },
+            {
+              "slice": 2,
+              "triangles": 128,
+              "areaFraction": 0.0064
+            },
+            {
+              "slice": 3,
+              "triangles": 209,
+              "areaFraction": 0.075
+            },
+            {
+              "slice": 4,
+              "triangles": 404,
+              "areaFraction": 0.2156
+            },
+            {
+              "slice": 5,
+              "triangles": 472,
+              "areaFraction": 0.2659
+            },
+            {
+              "slice": 6,
+              "triangles": 456,
+              "areaFraction": 0.3276
+            },
+            {
+              "slice": 7,
+              "triangles": 152,
+              "areaFraction": 0.097
+            }
+          ]
+        },
+        {
+          "axis": 2,
+          "slices": [
+            {
+              "slice": 0,
+              "triangles": 14,
+              "areaFraction": 0.0094
+            },
+            {
+              "slice": 1,
+              "triangles": 142,
+              "areaFraction": 0.0858
+            },
+            {
+              "slice": 2,
+              "triangles": 272,
+              "areaFraction": 0.1934
+            },
+            {
+              "slice": 3,
+              "triangles": 904,
+              "areaFraction": 0.248
+            },
+            {
+              "slice": 4,
+              "triangles": 353,
+              "areaFraction": 0.2342
+            },
+            {
+              "slice": 5,
+              "triangles": 254,
+              "areaFraction": 0.1646
+            },
+            {
+              "slice": 6,
+              "triangles": 102,
+              "areaFraction": 0.0587
+            },
+            {
+              "slice": 7,
+              "triangles": 8,
+              "areaFraction": 0.006
+            }
+          ]
+        }
+      ],
+      "meshes": 4,
+      "primitives": [
+        {
+          "mesh": "Tree_0_Tree_0Mat_0",
+          "material": 0,
+          "triangles": 139,
+          "positionAccessorCount": 96
+        },
+        {
+          "mesh": "Tree_1_Tree_1Mat_0",
+          "material": 1,
+          "triangles": 1400,
+          "positionAccessorCount": 1260
+        },
+        {
+          "mesh": "Tree_2_Tree_2Mat_0",
+          "material": 2,
+          "triangles": 432,
+          "positionAccessorCount": 539
+        },
+        {
+          "mesh": "Tree_3_Tree_3Mat_0",
+          "material": 3,
+          "triangles": 78,
+          "positionAccessorCount": 153
+        }
+      ],
+      "materials": [
+        {
+          "name": "Tree_0Mat",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false
+        },
+        {
+          "name": "Tree_1Mat",
+          "alphaMode": "MASK",
+          "alphaCutoff": 0.2151264381584376,
+          "doubleSided": false
+        },
+        {
+          "name": "Tree_2Mat",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false
+        },
+        {
+          "name": "Tree_3Mat",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true
+        }
+      ],
+      "textures": 12,
+      "images": [
+        {
+          "mimeType": "image/webp",
+          "name": null
+        },
+        {
+          "mimeType": "image/webp",
+          "name": null
+        },
+        {
+          "mimeType": "image/webp",
+          "name": null
+        },
+        {
+          "mimeType": "image/webp",
+          "name": null
+        },
+        {
+          "mimeType": "image/webp",
+          "name": null
+        },
+        {
+          "mimeType": "image/webp",
+          "name": null
+        },
+        {
+          "mimeType": "image/webp",
+          "name": null
+        },
+        {
+          "mimeType": "image/webp",
+          "name": null
+        },
+        {
+          "mimeType": "image/webp",
+          "name": null
+        },
+        {
+          "mimeType": "image/webp",
+          "name": null
+        },
+        {
+          "mimeType": "image/webp",
+          "name": null
+        },
+        {
+          "mimeType": "image/webp",
+          "name": null
+        }
+      ],
+      "extensionsUsed": [
+        "EXT_texture_webp"
+      ],
+      "extensionsRequired": [
+        "EXT_texture_webp"
+      ],
+      "animations": 0,
+      "skins": 0
+    }
+  }
+}

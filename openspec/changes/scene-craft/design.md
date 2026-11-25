@@ -2,9 +2,9 @@
 
 ## 1. The direction
 
-**A field of carved evidence, not a catalogue of upgraded primitives.** Each object is judged in the camera that tells its story: a hero silhouette at 2–8 m, a formation marker at 20 m, or a landscape family at 60 m and beyond. Detail that cannot be read there is cost without benefit. The current hybrid maquette remains the target: sculpted matte volumes, a dawn key, restrained material response, no face geometry, no photorealistic texture patch pasted beside carved neighbours.
+**A field of carved evidence, not a catalogue of upgraded primitives.** Each object is judged in the camera that tells its story: a hero silhouette at 2–8 m, a formation marker at 20 m, or a landscape family at 60 m and beyond. Detail that cannot be read there is cost without benefit. The current hybrid maquette remains the target: sculpted matte volumes, a dawn key, restrained material response, no face geometry, no photorealistic texture patch pasted beside carved neighbours. Scene composition and readable action are the primary acceptance targets; shadows and ambient motion are not.
 
-The scene's source code remains vanilla JS + Three.js r128. New forms are original procedural surfaces, instanced/baked through the existing merge conventions. No automatic rig retargeting, runtime dependency, paid model or forced static bake of a dynamic part.
+The scene's source code remains vanilla JS + Three.js r128. New forms may be original procedural surfaces or explicitly inventoried zero-cost third-party geometry with verified rights, source/derivative hashes and validation evidence. The selected static goat, sheep, acacia and date-palm candidates in `evidence/model-decisions.md` follow the latter path and remain private until their acceptance gates. Live forms are instanced/baked through the existing merge conventions. No automatic rig retargeting, runtime dependency, paid model or forced static bake of a dynamic part.
 
 ## 2. Asset inventory and priority
 
@@ -35,7 +35,8 @@ The inventory records the actual builders found in the repository, not a wish li
 ## 4. Adoption and cost
 
 - Each family gets a private neutral-light turnaround plus its intended dawn field light, a 2–8 m close pass, its actual 20 m/field-distance read, and portrait at 390×844.
-- An animated object gets a measured deterministic seek/replay test at 0.5×/1×/1.5×/2× and reduced motion; a static object gets ground/contact and orientation tests instead.
+- A meaningful action gets a measured deterministic seek/replay test at 0.5×/1×/1.5×/2× and reduced motion; a static object gets ground/contact and orientation tests instead. Decorative animation is omitted rather than treated as acceptance work.
+- Real-time shadows and ambient leaf/wind/bird/fire flicker are not required. Static contact, silhouette and focal contrast carry the read; existing effects may be removed when they obscure action or cost performance.
 - Representative hero geometry should normally remain below **2,500 evaluated triangles** for a goat/sheep and **5,000** for a small architectural hero, with one to three material groups. Larger architecture and mosque parts are budgeted per part, not by deleting signatures. These are review ceilings, not permission to spend them.
 - Mass objects retain shared geometry/materials and instancing. No per-goat `AnimationMixer`, no per-house material allocation, no automatic high-poly formation replacement. Draw-call and boot costs are measured against the same baseline route.
 - Every public substitution retains the previous object until a new form is accepted, reaches the same camera/label/honorific/RTL/controls gates, and receives owner approval. Rejected candidates stay private.
@@ -43,6 +44,7 @@ The inventory records the actual builders found in the repository, not a wish li
 
 ## 5. Suggested sequence
 
+0. Nine-field scene/action audit at desktop and portrait; rank the weakest focal compositions and choreography before more asset polish.
 1. Baseline and silhouette/contact bench; **goat/sheep** first because the gap is obvious and isolated.
 2. Period architecture: **Kaʿbah**, Makkah houses, then forts/tents/wells and Hijrah stations.
 3. Shared landscape/equipment and mass formations.
