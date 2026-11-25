@@ -841,29 +841,47 @@
      camera paths (origin/main, build q) — no cuts, no shakes */
   var SHOTS = {
     ground: [
-      { t0: 0, t1: 1.001, p0: [0, 30, 44], p1: [4, 27, 40], l0: [0, 1.4, 0], l1: [0, 1.4, -1] }
+      { t0: 0, t1: 1.001, p0: [0, 30, 44], p1: [4, 27, 40], l0: [0, 1.4, 0], l1: [0, 1.4, -1],
+        /* portrait: a high oblique down the valley — both ranks and the wells */
+        portrait: { p0: [2, 36, 42], p1: [3, 33, 38], l0: [0, 1.2, -8], l1: [0, 1.2, -9] } }
     ],
     duel: [
-      { t0: 0, t1: 0.5, p0: [15, 6, 10], p1: [9, 3.4, 4.5], l0: [0, 1.2, 1.6], l1: [0, 1.3, 1.2] },
+      { t0: 0, t1: 0.5, p0: [15, 6, 10], p1: [9, 3.4, 4.5], l0: [0, 1.2, 1.6], l1: [0, 1.3, 1.2],
+        /* portrait: down the lane, the two closing ranks stacked in depth */
+        portrait: { p0: [0, 13, 40], p1: [2, 12, 36], l0: [0, 0.8, -6], l1: [0, 0.9, -8] } },
       /* the lane: down at sword height with the pairs as the film cuts in */
-      { t0: 0.5, t1: 1.001, p0: [7.5, 2.6, 6.5], p1: [3.5, 1.9, 3.0], l0: [-1.5, 1.3, -0.5], l1: [0.5, 1.1, -1.2] }
+      { t0: 0.5, t1: 1.001, p0: [7.5, 2.6, 6.5], p1: [3.5, 1.9, 3.0], l0: [-1.5, 1.3, -0.5], l1: [0.5, 1.1, -1.2],
+        /* portrait: the three pairs across the frame at sword height */
+        portrait: { p0: [4, 3.6, 17], p1: [3.4, 3.4, 15.4], l0: [0, 1.5, 1], l1: [0, 1.5, 1] } }
     ],
     advance: [
-      { t0: 0, t1: 1.001, p0: [34, 20, 22], p1: [24, 15, 8], l0: [-2, 1, 0], l1: [-4, 1, -2] }
+      { t0: 0, t1: 1.001, p0: [34, 20, 22], p1: [24, 15, 8], l0: [-2, 1, 0], l1: [-4, 1, -2],
+        /* portrait: at the line, the rank running off both edges toward the wells */
+        portrait: { p0: [28, 8.4, 4], p1: [25, 8.0, 3], l0: [-6, 1.4, -2], l1: [-7, 1.4, -2.5] } }
     ],
     clash: [
-      { t0: 0, t1: 0.5, p0: [30, 13, 20], p1: [20, 9, 8], l0: [-2, 1, 0], l1: [-4, 1, -2] },
+      { t0: 0, t1: 0.5, p0: [30, 13, 20], p1: [20, 9, 8], l0: [-2, 1, 0], l1: [-4, 1, -2],
+        /* portrait: across the closing ranks */
+        portrait: { p0: [20, 8, 16], p1: [17, 7, 13], l0: [3, 1.2, 0], l1: [2.5, 1.2, 0] } },
       /* low over the closing ranks: the lines meet at the wells */
-      { t0: 0.5, t1: 1.001, p0: [16, 4.5, 13], p1: [11, 3.2, 9.5], l0: [5, 1.4, 1], l1: [2, 1.2, -2] }
+      { t0: 0.5, t1: 1.001, p0: [16, 4.5, 13], p1: [11, 3.2, 9.5], l0: [5, 1.4, 1], l1: [2, 1.2, -2],
+        /* portrait: low across the lines as they meet at the wells */
+        portrait: { p0: [15, 4.4, 7], p1: [13, 3.8, 6], l0: [0, 1.3, 0], l1: [0, 1.3, -0.4] } }
     ],
     turn: [
-      { t0: 0, t1: 1.001, p0: [24, 16, 26], p1: [12, 13, 18], l0: [-4, 1, -4], l1: [-8, 1, -8] }
+      { t0: 0, t1: 1.001, p0: [24, 16, 26], p1: [12, 13, 18], l0: [-4, 1, -4], l1: [-8, 1, -8],
+        /* portrait: in on the vignette — the armour bundle and its claimers */
+        portrait: { p0: [-4, 4.0, 8], p1: [-5, 3.6, 7], l0: [-9.6, 1.3, 0], l1: [-9.6, 1.2, -0.6] } }
     ],
     rout: [
-      { t0: 0, t1: 1.001, p0: [14, 22, 34], p1: [2, 20, 30], l0: [-14, 0, -18], l1: [-18, 0, -22] }
+      { t0: 0, t1: 1.001, p0: [14, 22, 34], p1: [2, 20, 30], l0: [-14, 0, -18], l1: [-18, 0, -22],
+        /* portrait: chasing the rout, the backs going away from the lens */
+        portrait: { p0: [0, 8, 2], p1: [-2, 7, 0], l0: [-16, 0.8, -20], l1: [-17, 0.7, -21] } }
     ],
     quiet: [
-      { t0: 0, t1: 1.001, p0: [32, 18, 30], p1: [30, 9, 19], l0: [0, 0.6, 0], l1: [36, 1.2, 8] }
+      { t0: 0, t1: 1.001, p0: [32, 18, 30], p1: [30, 9, 19], l0: [0, 0.6, 0], l1: [36, 1.2, 8],
+        /* portrait: over the marks left on the field */
+        portrait: { p0: [26, 9, 18], p1: [22, 8, 15], l0: [6, 1.0, 2], l1: [6, 1.0, 0] } }
     ]
   };
   /* no impact shakes: the pushed build's steady camera reads better */

@@ -597,14 +597,14 @@
     { key: 'form', label: 'the two hosts form at Muʿtah', e: 'MUT-009', x: 0, y: 10.0, z: 0, ph: [2], tRange: [0.02, 0.24], priority: 4 },
     { key: 'counsel', label: 'ʿAbdullāh ibn Rawāḥah (RA) · “victory or martyrdom”', e: 'MUT-008', x: 0, y: 7.4, z: -44, ph: [2], tRange: [0.24, 0.48], priority: 4 },
     { key: 'numbers', label: 'the enemy numbers are reports, not a count', e: 'MUT-007', x: 0, y: 11.0, z: 30, ph: [2], tRange: [0.50, 0.82], priority: 4 },
-    { key: 'zaydTakes', label: 'Zayd (RA) carries the standard', e: 'MUT-011', x: -9, y: 5.0, z: -10, ph: [3], tRange: [0.02, 0.20], priority: 5 },
-    { key: 'zaydFalls', label: 'Zayd (RA) falls', e: 'MUT-011', x: -9, y: 4.4, z: -10, ph: [3], tRange: [0.22, 0.38], priority: 5 },
-    { key: 'jafarTakes', label: 'Jaʿfar (RA) takes the standard', e: 'MUT-012', x: 0, y: 5.0, z: -10, ph: [3], tRange: [0.34, 0.48], priority: 5 },
-    { key: 'hands', label: 'the standard is cut from his hands · reported', e: 'MUT-013', x: 0, y: 4.2, z: -8, ph: [3], tRange: [0.48, 0.60], priority: 5 },
-    { key: 'jafarFalls', label: 'Jaʿfar (RA) falls · fifty wounds, none in his back', e: 'MUT-012', x: 0, y: 4.6, z: -10, ph: [3], tRange: [0.58, 0.72], priority: 5 },
-    { key: 'rawahahTakes', label: 'ʿAbdullāh ibn Rawāḥah (RA) takes the standard', e: 'MUT-014', x: 9, y: 5.0, z: -10, ph: [3], tRange: [0.64, 0.74], priority: 5 },
-    { key: 'rawahahFalls', label: 'ʿAbdullāh ibn Rawāḥah (RA) falls', e: 'MUT-014', x: 9, y: 4.4, z: -10, ph: [3], tRange: [0.74, 0.88], priority: 5 },
-    { key: 'stdDown', label: 'the standard is down', e: 'MUT-014', x: 0, y: 5.2, z: -10, ph: [3], tRange: [0.86, 0.99], priority: 5 },
+    { key: 'zaydTakes', label: 'Zayd (RA) carries the standard', e: 'MUT-011', x: -9, y: 4.6, z: -13, ph: [3], tRange: [0.02, 0.20], priority: 5 },
+    { key: 'zaydFalls', label: 'Zayd (RA) falls', e: 'MUT-011', x: -9, y: 3.4, z: -13, ph: [3], tRange: [0.22, 0.38], priority: 5 },
+    { key: 'jafarTakes', label: 'Jaʿfar (RA) takes the standard', e: 'MUT-012', x: 0, y: 4.6, z: -13, ph: [3], tRange: [0.34, 0.48], priority: 5 },
+    { key: 'hands', label: 'the standard is cut from his hands · reported', e: 'MUT-013', x: 0, y: 4.0, z: -13, ph: [3], tRange: [0.48, 0.60], priority: 5 },
+    { key: 'jafarFalls', label: 'Jaʿfar (RA) falls · fifty wounds, none in his back', e: 'MUT-012', x: 0, y: 3.6, z: -13, ph: [3], tRange: [0.58, 0.72], priority: 5 },
+    { key: 'rawahahTakes', label: 'ʿAbdullāh ibn Rawāḥah (RA) takes the standard', e: 'MUT-014', x: 9, y: 4.6, z: -13, ph: [3], tRange: [0.64, 0.74], priority: 5 },
+    { key: 'rawahahFalls', label: 'ʿAbdullāh ibn Rawāḥah (RA) falls', e: 'MUT-014', x: 9, y: 3.4, z: -13, ph: [3], tRange: [0.74, 0.88], priority: 5 },
+    { key: 'stdDown', label: 'the standard is down', e: 'MUT-014', x: 0, y: 2.6, z: -13, ph: [3], tRange: [0.86, 0.99], priority: 5 },
     { key: 'khalid', label: 'Khālid (RA) takes the banner', e: 'MUT-016', x: 18, y: 5.2, z: -6, ph: [4], tRange: [0.02, 0.20], priority: 5 },
     { key: 'nine', label: 'nine swords break in his hand', e: 'MUT-016', x: 18, y: 3.0, z: -5, ph: [4], tRange: [0.22, 0.44], priority: 5 },
     { key: 'yemeni', label: 'only a Yemeni sword remains', e: 'MUT-016', x: 18, y: 2.6, z: -4, ph: [4], tRange: [0.44, 0.64], priority: 5 },
@@ -783,22 +783,25 @@
     ],
     standards: [
       { t0: 0, t1: 0.55, p0: [8, 14, -50], p1: [6, 11, -38], l0: [0, 3, -14], l1: [0, 2, -12],
-        portrait: { p0: [10, 34, -72], p1: [8, 24, -54], l0: [0, 3, -12], l1: [0, 3, -11] } },
+        /* portrait: in on the three standards, seen along the row so the
+           cloths stack into depth instead of shrinking to three distant tags */
+        portrait: { p0: [-27, 7.2, -1], p1: [-24, 6.8, -2], l0: [-2.5, 3.0, -13], l1: [-2.5, 3.0, -13] } },
       /* low behind the standards: the host the reports speak of bears down */
       { t0: 0.55, t1: 1.001, p0: [-7.5, 2.8, -24], p1: [-5.5, 2.4, -21], l0: [2.5, 2.8, -12], l1: [3.5, 2.6, -9.5],
         portrait: { p0: [-9, 6.5, -32], p1: [-6.5, 5.5, -28], l0: [2.5, 3, -12], l1: [3.5, 2.8, -9.5] } }
     ],
     swords: [
       { t0: 0, t1: 1.001, p0: [22, 9, -30], p1: [18, 7, -20], l0: [17, 2, -9], l1: [17, 1.6, -7],
-        portrait: { p0: [30, 30, -50], p1: [24, 22, -36], l0: [17, 2, -7], l1: [17, 2, -6] } }
+        /* portrait: Khalid at the banner, close enough for the swords to read */
+        portrait: { p0: [31, 7.4, -21], p1: [28.5, 7.0, -22], l0: [18, 1.6, -5], l1: [18, 1.6, -4.6] } }
     ],
     withdrawal: [
       { t0: 0, t1: 1.001, p0: [0, 30, -160], p1: [0, 24, -140], l0: [0, 4, -70], l1: [0, 4, -62],
-        portrait: { p0: [0, 64, -196], p1: [0, 48, -168], l0: [0, 5, -70], l1: [0, 5, -62] } }
+        portrait: { p0: [0, 24, -96], p1: [0, 20, -78], l0: [0, 3.4, -48], l1: [0, 3.2, -42] } }
     ],
     reckoning: [
       { t0: 0, t1: 1.001, p0: [8, 20, -80], p1: [4, 12, -52], l0: [0, 3, -24], l1: [1, 2.5, -18],
-        portrait: { p0: [10, 44, -104], p1: [6, 24, -66], l0: [0, 4, -24], l1: [1, 3, -18] } }
+        portrait: { p0: [8, 22, -64], p1: [5, 18, -48], l0: [0, 2.2, -26], l1: [1, 2, -20] } }
     ]
   };
   var IMPACTS = [
