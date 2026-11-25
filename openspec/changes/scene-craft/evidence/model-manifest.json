@@ -43,7 +43,67 @@
       },
       "visualEvidence": "images/goat-comparison.png",
       "visualVerdict": "The 2,000-triangle cut preserves the selected source's back line, horns, head carriage and four-leg stance in three-quarter, side, front and rear views. The 1,582-triangle 453996 alternative was not selected because its silhouette/pose was weaker.",
-      "integration": "Not integrated. Static only; no idle or walk work planned."
+      "integration": "Not integrated. Static only; no idle or walk work planned.",
+      "work": "third-party",
+      "price": 0,
+      "evaluated": {
+        "triangles": 2000,
+        "vertices": 1002,
+        "materialGroups": 1,
+        "textures": 0,
+        "benchDrawCallsIncludingGround": 2
+      },
+      "joints": 0,
+      "clips": 0,
+      "dynamicRoot": false,
+      "validation": {
+        "offlineMeshStudy": "mesh-study.json",
+        "browserLoad": "bench/summary.json",
+        "consoleErrors": 0,
+        "deterministicStatic": true,
+        "maximumFlatContactError": 0,
+        "maximumSlopeContactError": 3.469446951953614e-18
+      },
+      "runtime": {
+        "format": "Indexed BufferGeometry in private generated payload",
+        "orientation": "STL Z-up converted to Three.js Y-up; candidate forward converted to source +X convention",
+        "targetHeight": 0.75,
+        "material": "One flat-shaded MeshLambertMaterial with deterministic anatomical vertex colours",
+        "textures": 0,
+        "attachmentNames": [
+          "front-left",
+          "rear-left",
+          "front-right",
+          "rear-right"
+        ],
+        "contactCorrections": [
+          {
+            "name": "front-left",
+            "down": 0.000036999990697950125,
+            "ankleFalloff": 0.22
+          },
+          {
+            "name": "rear-left",
+            "down": 0.00013003640924580395,
+            "ankleFalloff": 0.22
+          },
+          {
+            "name": "front-right",
+            "down": 0,
+            "ankleFalloff": 0.22
+          },
+          {
+            "name": "rear-right",
+            "down": 0.00012503712787292898,
+            "ankleFalloff": 0.22
+          }
+        ],
+        "mergeTreatment": "THREE.InstancedMesh; userData.keep=true; excluded from static merge; no dynamicRoot; no per-instance geometry/material",
+        "stationEvidence": "stations/summary.json",
+        "stationCount": 10,
+        "maximumStationXZChange": 0,
+        "maximumStationContactError": 0.010701228092706572
+      }
     },
     {
       "id": "sheep-1804831-2000",
@@ -80,7 +140,67 @@
       },
       "visualEvidence": "images/sheep-comparison.png",
       "visualVerdict": "The 2,000-triangle cut preserves the dense fleece mass, horn curl, head and four planted legs. It remains visually distinct from the goat without recolouring alone.",
-      "integration": "Not integrated. Static only; no idle or walk work planned."
+      "integration": "Not integrated. Static only; no idle or walk work planned.",
+      "work": "third-party",
+      "price": 0,
+      "evaluated": {
+        "triangles": 2000,
+        "vertices": 1002,
+        "materialGroups": 1,
+        "textures": 0,
+        "benchDrawCallsIncludingGround": 2
+      },
+      "joints": 0,
+      "clips": 0,
+      "dynamicRoot": false,
+      "validation": {
+        "offlineMeshStudy": "mesh-study.json",
+        "browserLoad": "bench/summary.json",
+        "consoleErrors": 0,
+        "deterministicStatic": true,
+        "maximumFlatContactError": 0,
+        "maximumSlopeContactError": 6.938893903907228e-18
+      },
+      "runtime": {
+        "format": "Indexed BufferGeometry in private generated payload",
+        "orientation": "STL Z-up converted to Three.js Y-up; candidate forward converted to source +X convention",
+        "targetHeight": 0.85,
+        "material": "One flat-shaded MeshLambertMaterial with deterministic anatomical vertex colours",
+        "textures": 0,
+        "attachmentNames": [
+          "front-left",
+          "rear-left",
+          "front-right",
+          "rear-right"
+        ],
+        "contactCorrections": [
+          {
+            "name": "front-left",
+            "down": 0.00005095872620586306,
+            "ankleFalloff": 0.22
+          },
+          {
+            "name": "rear-left",
+            "down": 0,
+            "ankleFalloff": 0.22
+          },
+          {
+            "name": "front-right",
+            "down": 0.00006295880302786827,
+            "ankleFalloff": 0.22
+          },
+          {
+            "name": "rear-right",
+            "down": 0.00003099514287896454,
+            "ankleFalloff": 0.22
+          }
+        ],
+        "mergeTreatment": "THREE.InstancedMesh; userData.keep=true; excluded from static merge; no dynamicRoot; no per-instance geometry/material",
+        "stationEvidence": "stations/summary.json",
+        "stationCount": 5,
+        "maximumStationXZChange": 0,
+        "maximumStationContactError": 0.010701228092706572
+      }
     },
     {
       "id": "acacia-optimized",
@@ -100,7 +220,7 @@
       "final": {
         "path": "models/acacia-optimized.glb",
         "bytes": 199448,
-        "mebibytes": 0.190,
+        "mebibytes": 0.19,
         "triangles": 1644,
         "sha256": "38d3610deeb14c4a1e2652b55150d833e9b8cde8efd1ba9c67e66cc0cf8eb3ef",
         "texture": "1024x1024 WebP",
@@ -118,7 +238,43 @@
       },
       "visualEvidence": "images/acacia-comparison.png",
       "visualVerdict": "Geometry was already light. The 2048 PNG atlas dominated file size; resizing to 1024 and converting to WebP preserved the canopy, trunk and contact read in neutral/dawn, field and portrait checks.",
-      "integration": "Not integrated. Three.js r128 GLTFLoader supports the required WebP extension."
+      "integration": "Not integrated. Three.js r128 GLTFLoader supports the required WebP extension.",
+      "work": "third-party",
+      "price": 0,
+      "evaluated": {
+        "triangles": 1644,
+        "vertices": 3687,
+        "materialGroups": 1,
+        "textures": 1,
+        "benchDrawCallsIncludingGround": 2
+      },
+      "joints": 0,
+      "clips": 0,
+      "dynamicRoot": false,
+      "validation": {
+        "offlineMeshStudy": "mesh-study.json",
+        "browserLoad": "bench/summary.json",
+        "consoleErrors": 0,
+        "deterministicStatic": true,
+        "maximumFlatContactError": 0,
+        "maximumSlopeContactError": 0
+      },
+      "runtime": {
+        "format": "Local GLB loaded with the project GLTFLoader",
+        "orientation": "Y-up; measured world bounds before uniform normalization",
+        "normalization": {
+          "sourceHeight": 10.203699758742005,
+          "targetHeight": 8,
+          "scale": 0.7840293412343902
+        },
+        "materials": 1,
+        "textures": 1,
+        "attachmentNames": [
+          "trunk-base"
+        ],
+        "mergeTreatment": "Private only. If accepted, share GLB resources and instance compatible primitives with keep=true; no dynamicRoot. No vegetation instancing is claimed yet.",
+        "fieldEvidence": null
+      }
     },
     {
       "id": "date-palm-2049",
@@ -162,7 +318,43 @@
       },
       "visualEvidence": "images/date-palm-comparison.png",
       "visualVerdict": "Each of the 70 frond cards was rebuilt from a 5x11 grid to 3x6, with sampled positions, normals, tangents and UVs retained. Trunk and relief were simplified more aggressively. Crown silhouette and field/portrait read remain intact; the 2,484-triangle alternative retains more trunk relief for only 19,036 extra bytes.",
-      "integration": "Not integrated. Best for visible hero palms; distant groves should be measured with instancing before replacement."
+      "integration": "Not integrated. Best for visible hero palms; distant groves should be measured with instancing before replacement.",
+      "work": "third-party",
+      "price": 0,
+      "evaluated": {
+        "triangles": 2049,
+        "vertices": 2048,
+        "materialGroups": 4,
+        "textures": 12,
+        "benchDrawCallsIncludingGround": 5
+      },
+      "joints": 0,
+      "clips": 0,
+      "dynamicRoot": false,
+      "validation": {
+        "offlineMeshStudy": "mesh-study.json",
+        "browserLoad": "bench/summary.json",
+        "consoleErrors": 0,
+        "deterministicStatic": true,
+        "maximumFlatContactError": 0,
+        "maximumSlopeContactError": 0
+      },
+      "runtime": {
+        "format": "Local GLB loaded with the project GLTFLoader",
+        "orientation": "Y-up; measured world bounds before uniform normalization",
+        "normalization": {
+          "sourceHeight": 7.338758991239388,
+          "targetHeight": 9,
+          "scale": 1.2263653855840901
+        },
+        "materials": 4,
+        "textures": 12,
+        "attachmentNames": [
+          "trunk-base"
+        ],
+        "mergeTreatment": "Private only. If accepted, share GLB resources and instance compatible primitives with keep=true; no dynamicRoot. No vegetation instancing is claimed yet.",
+        "fieldEvidence": null
+      }
     }
   ],
   "fire": {
@@ -218,5 +410,20 @@
     ],
     "nextAction": "If fire still weakens scene/action readability, craft a static asymmetric carved flame in the private bench and retain the existing logs, stones, tripod and pot. Do not add flicker or animation by default.",
     "integration": "No fire model downloaded or integrated."
+  },
+  "rightsReview": "Owner-managed since 2026-11-25. Implementation records sources/hashes but performs no further licence research.",
+  "runtimeEvidence": {
+    "bench": "bench/summary.json",
+    "stationProbe": "stations/summary.json",
+    "meshStudy": "mesh-study.json",
+    "meshStudyTool": {
+      "path": ".taste-skill/scene-craft-mesh-study.mjs",
+      "sha256": "a6ef55119497d2d45ab3d4c07de4a896f12c019187cedf03b05985fc88eb660e"
+    },
+    "stationPayload": {
+      "path": ".taste-skill/scene-craft-station-geometry.js",
+      "bytes": 288880,
+      "sha256": "71a02baf9f6e183c1c65f88a94a51d11a77ddd66809a230038ad4c1cd74dda60"
+    }
   }
 }

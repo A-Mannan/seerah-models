@@ -1,1 +1,2914 @@
-[{"route":"hijrah","view":"desk","phaseIndex":0,"phaseId":"night","phaseName":"the night","phaseDuration":14,"phaseT":0.5,"globalFraction":0.0625,"camera":{"fov":36,"aspect":1.6,"p":[236.5,17.9,357.6],"l":[214,5,313.7],"mode":"orbit","tgt":[214,5,313.7],"r":51,"az":1.12,"pol":1.32,"goal":null,"playing":false,"limits":{"polMin":0.04,"polMax":1.545,"rMin":3.5,"rMax":430,"pan":420,"yClear":0.8}},"render":{"calls":34,"tris":549074,"geoms":35},"sceneStats":{"meshes":58,"instanced":49,"points":11,"topMats":[["MeshLambertMaterial · #ffffff",27],["MeshPhongMaterial · #ffffff · map",2],["MeshBasicMaterial · #ffffff",2],["MeshBasicMaterial · #ff9f45",2],["MeshBasicMaterial · #ffe0a0",2],["undefined · #----",2],["MeshBasicMaterial · #f0d79a",2],["MeshBasicMaterial · #171614",1],["MeshBasicMaterial · #cfd8e6 · map",1],["MeshBasicMaterial · #e9edf5",1],["MeshPhongMaterial · #40606a",1],["MeshLambertMaterial · #e6ebe6",1]],"topGeos":[["BufferGeometry",33],["PlaneGeometry",7],["ConeGeometry",6],["IcosahedronGeometry",4],["CircleGeometry",2],["CylinderGeometry",2],["RingGeometry",2],["SphereGeometry",1],["OctahedronGeometry",1]]},"errors":[],"errorBanner":true,"plate":"plates/hijrah-01-night-desk.jpeg"},{"route":"hijrah","view":"desk","phaseIndex":1,"phaseId":"cave","phaseName":"the cave","phaseDuration":15,"phaseT":0.5,"globalFraction":0.19196428571428573,"camera":{"fov":36,"aspect":1.6,"p":[76.6,36.1,330.2],"l":[150,33,382],"mode":"orbit","tgt":[150,33,382],"r":89.9,"az":-2.5,"pol":1.54,"goal":null,"playing":false,"limits":{"polMin":0.04,"polMax":1.545,"rMin":3.5,"rMax":430,"pan":420,"yClear":0.8}},"render":{"calls":26,"tris":555098,"geoms":38},"sceneStats":{"meshes":58,"instanced":49,"points":11,"topMats":[["MeshLambertMaterial · #ffffff",27],["MeshPhongMaterial · #ffffff · map",2],["MeshBasicMaterial · #ffffff",2],["MeshBasicMaterial · #ff9f45",2],["MeshBasicMaterial · #ffe0a0",2],["undefined · #----",2],["MeshBasicMaterial · #f0d79a",2],["MeshBasicMaterial · #171614",1],["MeshBasicMaterial · #cfd8e6 · map",1],["MeshBasicMaterial · #e9edf5",1],["MeshPhongMaterial · #40606a",1],["MeshLambertMaterial · #e6ebe6",1]],"topGeos":[["BufferGeometry",33],["PlaneGeometry",7],["ConeGeometry",6],["IcosahedronGeometry",4],["CircleGeometry",2],["CylinderGeometry",2],["RingGeometry",2],["SphereGeometry",1],["OctahedronGeometry",1]]},"errors":[],"errorBanner":true,"plate":"plates/hijrah-02-cave-desk.jpeg"},{"route":"hijrah","view":"desk","phaseIndex":2,"phaseId":"road","phaseName":"the road","phaseDuration":13,"phaseT":0.5,"globalFraction":0.3169642857142857,"camera":{"fov":36,"aspect":1.6,"p":[-152.7,26.8,197.8],"l":[-196,11.2,132],"mode":"orbit","tgt":[-196,11.2,132],"r":80.3,"az":1.01,"pol":1.38,"goal":null,"playing":false,"limits":{"polMin":0.04,"polMax":1.545,"rMin":3.5,"rMax":430,"pan":420,"yClear":0.8}},"render":{"calls":27,"tris":544002,"geoms":43},"sceneStats":{"meshes":58,"instanced":49,"points":11,"topMats":[["MeshLambertMaterial · #ffffff",27],["MeshPhongMaterial · #ffffff · map",2],["MeshBasicMaterial · #ffffff",2],["MeshBasicMaterial · #ff9f45",2],["MeshBasicMaterial · #ffe0a0",2],["undefined · #----",2],["MeshBasicMaterial · #f0d79a",2],["MeshBasicMaterial · #171614",1],["MeshBasicMaterial · #cfd8e6 · map",1],["MeshBasicMaterial · #e9edf5",1],["MeshPhongMaterial · #40606a",1],["MeshLambertMaterial · #e6ebe6",1]],"topGeos":[["BufferGeometry",33],["PlaneGeometry",7],["ConeGeometry",6],["IcosahedronGeometry",4],["CircleGeometry",2],["CylinderGeometry",2],["RingGeometry",2],["SphereGeometry",1],["OctahedronGeometry",1]]},"errors":[],"errorBanner":true,"plate":"plates/hijrah-03-road-desk.jpeg"},{"route":"hijrah","view":"desk","phaseIndex":3,"phaseId":"suraqah","phaseName":"Suraqah","phaseDuration":12,"phaseT":0.5,"globalFraction":0.42857142857142855,"camera":{"fov":36,"aspect":1.6,"p":[-213.4,16.7,139.2],"l":[-203,14,131],"mode":"orbit","tgt":[-203,14,131],"r":13.5,"az":2.5,"pol":1.37,"goal":null,"playing":false,"limits":{"polMin":0.04,"polMax":1.545,"rMin":3.5,"rMax":430,"pan":420,"yClear":0.8}},"render":{"calls":30,"tris":551489,"geoms":48},"sceneStats":{"meshes":58,"instanced":49,"points":11,"topMats":[["MeshLambertMaterial · #ffffff",27],["MeshPhongMaterial · #ffffff · map",2],["MeshBasicMaterial · #ffffff",2],["MeshBasicMaterial · #ff9f45",2],["MeshBasicMaterial · #ffe0a0",2],["undefined · #----",2],["MeshBasicMaterial · #f0d79a",2],["MeshBasicMaterial · #171614",1],["MeshBasicMaterial · #cfd8e6 · map",1],["MeshBasicMaterial · #e9edf5",1],["MeshPhongMaterial · #40606a",1],["MeshLambertMaterial · #e6ebe6",1]],"topGeos":[["BufferGeometry",33],["PlaneGeometry",7],["ConeGeometry",6],["IcosahedronGeometry",4],["CircleGeometry",2],["CylinderGeometry",2],["RingGeometry",2],["SphereGeometry",1],["OctahedronGeometry",1]]},"errors":[],"errorBanner":true,"plate":"plates/hijrah-04-suraqah-desk.jpeg"},{"route":"hijrah","view":"desk","phaseIndex":4,"phaseId":"tent","phaseName":"the tent","phaseDuration":15,"phaseT":0.5,"globalFraction":0.5491071428571429,"camera":{"fov":36,"aspect":1.6,"p":[-216.2,20.4,95.7],"l":[-239,8.2,62.2],"mode":"orbit","tgt":[-239,8.2,62.2],"r":42.4,"az":0.99,"pol":1.28,"goal":null,"playing":false,"limits":{"polMin":0.04,"polMax":1.545,"rMin":3.5,"rMax":430,"pan":420,"yClear":0.8}},"render":{"calls":31,"tris":556797,"geoms":56},"sceneStats":{"meshes":58,"instanced":49,"points":11,"topMats":[["MeshLambertMaterial · #ffffff",27],["MeshPhongMaterial · #ffffff · map",2],["MeshBasicMaterial · #ffffff",2],["MeshBasicMaterial · #ff9f45",2],["MeshBasicMaterial · #ffe0a0",2],["undefined · #----",2],["MeshBasicMaterial · #f0d79a",2],["MeshBasicMaterial · #171614",1],["MeshBasicMaterial · #cfd8e6 · map",1],["MeshBasicMaterial · #e9edf5",1],["MeshPhongMaterial · #40606a",1],["MeshLambertMaterial · #e6ebe6",1]],"topGeos":[["BufferGeometry",33],["PlaneGeometry",7],["ConeGeometry",6],["IcosahedronGeometry",4],["CircleGeometry",2],["CylinderGeometry",2],["RingGeometry",2],["SphereGeometry",1],["OctahedronGeometry",1]]},"errors":[],"errorBanner":true,"plate":"plates/hijrah-05-tent-desk.jpeg"},{"route":"hijrah","view":"desk","phaseIndex":5,"phaseId":"quba","phaseName":"Qubāʾ","phaseDuration":14,"phaseT":0.5,"globalFraction":0.6785714285714286,"camera":{"fov":36,"aspect":1.6,"p":[57.1,15,-240.4],"l":[68,13.6,-264],"mode":"orbit","tgt":[68,13.6,-264],"r":26,"az":2.02,"pol":1.52,"goal":null,"playing":false,"limits":{"polMin":0.04,"polMax":1.545,"rMin":3.5,"rMax":430,"pan":420,"yClear":0.8}},"render":{"calls":24,"tris":547694,"geoms":57},"sceneStats":{"meshes":58,"instanced":49,"points":11,"topMats":[["MeshLambertMaterial · #ffffff",27],["MeshPhongMaterial · #ffffff · map",2],["MeshBasicMaterial · #ffffff",2],["MeshBasicMaterial · #ff9f45",2],["MeshBasicMaterial · #ffe0a0",2],["undefined · #----",2],["MeshBasicMaterial · #f0d79a",2],["MeshBasicMaterial · #171614",1],["MeshBasicMaterial · #cfd8e6 · map",1],["MeshBasicMaterial · #e9edf5",1],["MeshPhongMaterial · #40606a",1],["MeshLambertMaterial · #e6ebe6",1]],"topGeos":[["BufferGeometry",33],["PlaneGeometry",7],["ConeGeometry",6],["IcosahedronGeometry",4],["CircleGeometry",2],["CylinderGeometry",2],["RingGeometry",2],["SphereGeometry",1],["OctahedronGeometry",1]]},"errors":[],"errorBanner":true,"plate":"plates/hijrah-06-quba-desk.jpeg"},{"route":"hijrah","view":"desk","phaseIndex":6,"phaseId":"entry","phaseName":"the entry","phaseDuration":13,"phaseT":0.5,"globalFraction":0.7991071428571429,"camera":{"fov":36,"aspect":1.6,"p":[51.4,22.1,-295],"l":[33,15.2,-317.9],"mode":"orbit","tgt":[33,15.2,-317.9],"r":30.1,"az":0.92,"pol":1.34,"goal":null,"playing":false,"limits":{"polMin":0.04,"polMax":1.545,"rMin":3.5,"rMax":430,"pan":420,"yClear":0.8}},"render":{"calls":30,"tris":577864,"geoms":63},"sceneStats":{"meshes":58,"instanced":49,"points":11,"topMats":[["MeshLambertMaterial · #ffffff",27],["MeshPhongMaterial · #ffffff · map",2],["MeshBasicMaterial · #ffffff",2],["MeshBasicMaterial · #ff9f45",2],["MeshBasicMaterial · #ffe0a0",2],["undefined · #----",2],["MeshBasicMaterial · #f0d79a",2],["MeshBasicMaterial · #171614",1],["MeshBasicMaterial · #cfd8e6 · map",1],["MeshBasicMaterial · #e9edf5",1],["MeshPhongMaterial · #40606a",1],["MeshLambertMaterial · #e6ebe6",1]],"topGeos":[["BufferGeometry",33],["PlaneGeometry",7],["ConeGeometry",6],["IcosahedronGeometry",4],["CircleGeometry",2],["CylinderGeometry",2],["RingGeometry",2],["SphereGeometry",1],["OctahedronGeometry",1]]},"errors":[],"errorBanner":true,"plate":"plates/hijrah-07-entry-desk.jpeg"},{"route":"hijrah","view":"desk","phaseIndex":7,"phaseId":"madinah","phaseName":"Madīnah","phaseDuration":16,"phaseT":0.5,"globalFraction":0.9285714285714286,"camera":{"fov":36,"aspect":1.6,"p":[37.5,21.9,-311.6],"l":[16,15,-336.4],"mode":"orbit","tgt":[16,15,-336.4],"r":33.5,"az":0.88,"pol":1.36,"goal":null,"playing":false,"limits":{"polMin":0.04,"polMax":1.545,"rMin":3.5,"rMax":430,"pan":420,"yClear":0.8}},"render":{"calls":30,"tris":590700,"geoms":69},"sceneStats":{"meshes":58,"instanced":49,"points":11,"topMats":[["MeshLambertMaterial · #ffffff",27],["MeshPhongMaterial · #ffffff · map",2],["MeshBasicMaterial · #ffffff",2],["MeshBasicMaterial · #ff9f45",2],["MeshBasicMaterial · #ffe0a0",2],["undefined · #----",2],["MeshBasicMaterial · #f0d79a",2],["MeshBasicMaterial · #171614",1],["MeshBasicMaterial · #cfd8e6 · map",1],["MeshBasicMaterial · #e9edf5",1],["MeshPhongMaterial · #40606a",1],["MeshLambertMaterial · #e6ebe6",1]],"topGeos":[["BufferGeometry",33],["PlaneGeometry",7],["ConeGeometry",6],["IcosahedronGeometry",4],["CircleGeometry",2],["CylinderGeometry",2],["RingGeometry",2],["SphereGeometry",1],["OctahedronGeometry",1]]},"errors":[],"errorBanner":true,"plate":"plates/hijrah-08-madinah-desk.jpeg"},{"route":"hijrah","view":"phone","phaseIndex":0,"phaseId":"night","phaseName":"the night","phaseDuration":14,"phaseT":0.5,"globalFraction":0.0625,"camera":{"fov":52,"aspect":0.462,"p":[242,32.4,365.9],"l":[214,6,311.7],"mode":"orbit","tgt":[214,6,311.7],"r":66.4,"az":1.12,"pol":1.16,"goal":null,"playing":false,"limits":{"polMin":0.04,"polMax":1.545,"rMin":3.5,"rMax":430,"pan":420,"yClear":0.8}},"render":{"calls":32,"tris":361356,"geoms":33},"sceneStats":{"meshes":56,"instanced":49,"points":11,"topMats":[["MeshLambertMaterial · #ffffff",25],["MeshPhongMaterial · #ffffff · map",2],["MeshBasicMaterial · #ffffff",2],["MeshBasicMaterial · #ff9f45",2],["MeshBasicMaterial · #ffe0a0",2],["undefined · #----",2],["MeshBasicMaterial · #f0d79a",2],["MeshBasicMaterial · #171614",1],["MeshBasicMaterial · #cfd8e6 · map",1],["MeshBasicMaterial · #e9edf5",1],["MeshPhongMaterial · #40606a",1],["MeshLambertMaterial · #e6ebe6",1]],"topGeos":[["BufferGeometry",31],["PlaneGeometry",7],["ConeGeometry",6],["IcosahedronGeometry",4],["CircleGeometry",2],["CylinderGeometry",2],["RingGeometry",2],["SphereGeometry",1],["OctahedronGeometry",1]]},"errors":[],"errorBanner":true,"plate":"plates/hijrah-01-night-phone.jpeg"},{"route":"hijrah","view":"phone","phaseIndex":1,"phaseId":"cave","phaseName":"the cave","phaseDuration":15,"phaseT":0.5,"globalFraction":0.19196428571428573,"camera":{"fov":52,"aspect":0.462,"p":[65,38.3,324.5],"l":[150,33.6,382],"mode":"orbit","tgt":[150,33.6,382],"r":102.7,"az":-2.53,"pol":1.53,"goal":null,"playing":false,"limits":{"polMin":0.04,"polMax":1.545,"rMin":3.5,"rMax":430,"pan":420,"yClear":0.8}},"render":{"calls":26,"tris":367380,"geoms":36},"sceneStats":{"meshes":56,"instanced":49,"points":11,"topMats":[["MeshLambertMaterial · #ffffff",25],["MeshPhongMaterial · #ffffff · map",2],["MeshBasicMaterial · #ffffff",2],["MeshBasicMaterial · #ff9f45",2],["MeshBasicMaterial · #ffe0a0",2],["undefined · #----",2],["MeshBasicMaterial · #f0d79a",2],["MeshBasicMaterial · #171614",1],["MeshBasicMaterial · #cfd8e6 · map",1],["MeshBasicMaterial · #e9edf5",1],["MeshPhongMaterial · #40606a",1],["MeshLambertMaterial · #e6ebe6",1]],"topGeos":[["BufferGeometry",31],["PlaneGeometry",7],["ConeGeometry",6],["IcosahedronGeometry",4],["CircleGeometry",2],["CylinderGeometry",2],["RingGeometry",2],["SphereGeometry",1],["OctahedronGeometry",1]]},"errors":[],"errorBanner":true,"plate":"plates/hijrah-02-cave-phone.jpeg"},{"route":"hijrah","view":"phone","phaseIndex":2,"phaseId":"road","phaseName":"the road","phaseDuration":13,"phaseT":0.5,"globalFraction":0.3169642857142857,"camera":{"fov":52,"aspect":0.462,"p":[-141.3,35.6,205],"l":[-196,11.8,132],"mode":"orbit","tgt":[-196,11.8,132],"r":94.3,"az":0.94,"pol":1.32,"goal":null,"playing":false,"limits":{"polMin":0.04,"polMax":1.545,"rMin":3.5,"rMax":430,"pan":420,"yClear":0.8}},"render":{"calls":26,"tris":356310,"geoms":42},"sceneStats":{"meshes":56,"instanced":49,"points":11,"topMats":[["MeshLambertMaterial · #ffffff",25],["MeshPhongMaterial · #ffffff · map",2],["MeshBasicMaterial · #ffffff",2],["MeshBasicMaterial · #ff9f45",2],["MeshBasicMaterial · #ffe0a0",2],["undefined · #----",2],["MeshBasicMaterial · #f0d79a",2],["MeshBasicMaterial · #171614",1],["MeshBasicMaterial · #cfd8e6 · map",1],["MeshBasicMaterial · #e9edf5",1],["MeshPhongMaterial · #40606a",1],["MeshLambertMaterial · #e6ebe6",1]],"topGeos":[["BufferGeometry",31],["PlaneGeometry",7],["ConeGeometry",6],["IcosahedronGeometry",4],["CircleGeometry",2],["CylinderGeometry",2],["RingGeometry",2],["SphereGeometry",1],["OctahedronGeometry",1]]},"errors":[],"errorBanner":true,"plate":"plates/hijrah-03-road-phone.jpeg"},{"route":"hijrah","view":"phone","phaseIndex":3,"phaseId":"suraqah","phaseName":"Suraqah","phaseDuration":12,"phaseT":0.5,"globalFraction":0.42857142857142855,"camera":{"fov":52,"aspect":0.462,"p":[-212.7,17.8,138.4],"l":[-203.5,14.2,131.5],"mode":"orbit","tgt":[-203.5,14.2,131.5],"r":12,"az":2.51,"pol":1.27,"goal":null,"playing":false,"limits":{"polMin":0.04,"polMax":1.545,"rMin":3.5,"rMax":430,"pan":420,"yClear":0.8}},"render":{"calls":27,"tris":363603,"geoms":47},"sceneStats":{"meshes":56,"instanced":49,"points":11,"topMats":[["MeshLambertMaterial · #ffffff",25],["MeshPhongMaterial · #ffffff · map",2],["MeshBasicMaterial · #ffffff",2],["MeshBasicMaterial · #ff9f45",2],["MeshBasicMaterial · #ffe0a0",2],["undefined · #----",2],["MeshBasicMaterial · #f0d79a",2],["MeshBasicMaterial · #171614",1],["MeshBasicMaterial · #cfd8e6 · map",1],["MeshBasicMaterial · #e9edf5",1],["MeshPhongMaterial · #40606a",1],["MeshLambertMaterial · #e6ebe6",1]],"topGeos":[["BufferGeometry",31],["PlaneGeometry",7],["ConeGeometry",6],["IcosahedronGeometry",4],["CircleGeometry",2],["CylinderGeometry",2],["RingGeometry",2],["SphereGeometry",1],["OctahedronGeometry",1]]},"errors":[],"errorBanner":true,"plate":"plates/hijrah-04-suraqah-phone.jpeg"},{"route":"hijrah","view":"phone","phaseIndex":4,"phaseId":"tent","phaseName":"the tent","phaseDuration":15,"phaseT":0.5,"globalFraction":0.5491071428571429,"camera":{"fov":52,"aspect":0.462,"p":[-209.1,25.1,100.9],"l":[-239,8.8,62.2],"mode":"orbit","tgt":[-239,8.8,62.2],"r":51.5,"az":0.92,"pol":1.25,"goal":null,"playing":false,"limits":{"polMin":0.04,"polMax":1.545,"rMin":3.5,"rMax":430,"pan":420,"yClear":0.8}},"render":{"calls":30,"tris":369081,"geoms":55},"sceneStats":{"meshes":56,"instanced":49,"points":11,"topMats":[["MeshLambertMaterial · #ffffff",25],["MeshPhongMaterial · #ffffff · map",2],["MeshBasicMaterial · #ffffff",2],["MeshBasicMaterial · #ff9f45",2],["MeshBasicMaterial · #ffe0a0",2],["undefined · #----",2],["MeshBasicMaterial · #f0d79a",2],["MeshBasicMaterial · #171614",1],["MeshBasicMaterial · #cfd8e6 · map",1],["MeshBasicMaterial · #e9edf5",1],["MeshPhongMaterial · #40606a",1],["MeshLambertMaterial · #e6ebe6",1]],"topGeos":[["BufferGeometry",31],["PlaneGeometry",7],["ConeGeometry",6],["IcosahedronGeometry",4],["CircleGeometry",2],["CylinderGeometry",2],["RingGeometry",2],["SphereGeometry",1],["OctahedronGeometry",1]]},"errors":[],"errorBanner":true,"plate":"plates/hijrah-05-tent-phone.jpeg"},{"route":"hijrah","view":"phone","phaseIndex":5,"phaseId":"quba","phaseName":"Qubāʾ","phaseDuration":14,"phaseT":0.5,"globalFraction":0.6785714285714286,"camera":{"fov":52,"aspect":0.462,"p":[51.9,16.8,-236.1],"l":[68,14,-264],"mode":"orbit","tgt":[68,14,-264],"r":32.4,"az":2.1,"pol":1.48,"goal":null,"playing":false,"limits":{"polMin":0.04,"polMax":1.545,"rMin":3.5,"rMax":430,"pan":420,"yClear":0.8}},"render":{"calls":22,"tris":359976,"geoms":56},"sceneStats":{"meshes":56,"instanced":49,"points":11,"topMats":[["MeshLambertMaterial · #ffffff",25],["MeshPhongMaterial · #ffffff · map",2],["MeshBasicMaterial · #ffffff",2],["MeshBasicMaterial · #ff9f45",2],["MeshBasicMaterial · #ffe0a0",2],["undefined · #----",2],["MeshBasicMaterial · #f0d79a",2],["MeshBasicMaterial · #171614",1],["MeshBasicMaterial · #cfd8e6 · map",1],["MeshBasicMaterial · #e9edf5",1],["MeshPhongMaterial · #40606a",1],["MeshLambertMaterial · #e6ebe6",1]],"topGeos":[["BufferGeometry",31],["PlaneGeometry",7],["ConeGeometry",6],["IcosahedronGeometry",4],["CircleGeometry",2],["CylinderGeometry",2],["RingGeometry",2],["SphereGeometry",1],["OctahedronGeometry",1]]},"errors":[],"errorBanner":true,"plate":"plates/hijrah-06-quba-phone.jpeg"},{"route":"hijrah","view":"phone","phaseIndex":6,"phaseId":"entry","phaseName":"the entry","phaseDuration":13,"phaseT":0.5,"globalFraction":0.7991071428571429,"camera":{"fov":52,"aspect":0.462,"p":[57.2,26.1,-290.6],"l":[33,15.8,-317.9],"mode":"orbit","tgt":[33,15.8,-317.9],"r":37.8,"az":0.85,"pol":1.3,"goal":null,"playing":false,"limits":{"polMin":0.04,"polMax":1.545,"rMin":3.5,"rMax":430,"pan":420,"yClear":0.8}},"render":{"calls":29,"tris":378890,"geoms":62},"sceneStats":{"meshes":56,"instanced":49,"points":11,"topMats":[["MeshLambertMaterial · #ffffff",25],["MeshPhongMaterial · #ffffff · map",2],["MeshBasicMaterial · #ffffff",2],["MeshBasicMaterial · #ff9f45",2],["MeshBasicMaterial · #ffe0a0",2],["undefined · #----",2],["MeshBasicMaterial · #f0d79a",2],["MeshBasicMaterial · #171614",1],["MeshBasicMaterial · #cfd8e6 · map",1],["MeshBasicMaterial · #e9edf5",1],["MeshPhongMaterial · #40606a",1],["MeshLambertMaterial · #e6ebe6",1]],"topGeos":[["BufferGeometry",31],["PlaneGeometry",7],["ConeGeometry",6],["IcosahedronGeometry",4],["CircleGeometry",2],["CylinderGeometry",2],["RingGeometry",2],["SphereGeometry",1],["OctahedronGeometry",1]]},"errors":[],"errorBanner":true,"plate":"plates/hijrah-07-entry-phone.jpeg"},{"route":"hijrah","view":"phone","phaseIndex":7,"phaseId":"madinah","phaseName":"Madīnah","phaseDuration":16,"phaseT":0.5,"globalFraction":0.9285714285714286,"camera":{"fov":52,"aspect":0.462,"p":[41.8,24.9,-305.9],"l":[16,15.6,-336.4],"mode":"orbit","tgt":[16,15.6,-336.4],"r":41,"az":0.88,"pol":1.34,"goal":null,"playing":false,"limits":{"polMin":0.04,"polMax":1.545,"rMin":3.5,"rMax":430,"pan":420,"yClear":0.8}},"render":{"calls":28,"tris":388294,"geoms":68},"sceneStats":{"meshes":56,"instanced":49,"points":11,"topMats":[["MeshLambertMaterial · #ffffff",25],["MeshPhongMaterial · #ffffff · map",2],["MeshBasicMaterial · #ffffff",2],["MeshBasicMaterial · #ff9f45",2],["MeshBasicMaterial · #ffe0a0",2],["undefined · #----",2],["MeshBasicMaterial · #f0d79a",2],["MeshBasicMaterial · #171614",1],["MeshBasicMaterial · #cfd8e6 · map",1],["MeshBasicMaterial · #e9edf5",1],["MeshPhongMaterial · #40606a",1],["MeshLambertMaterial · #e6ebe6",1]],"topGeos":[["BufferGeometry",31],["PlaneGeometry",7],["ConeGeometry",6],["IcosahedronGeometry",4],["CircleGeometry",2],["CylinderGeometry",2],["RingGeometry",2],["SphereGeometry",1],["OctahedronGeometry",1]]},"errors":[],"errorBanner":true,"plate":"plates/hijrah-08-madinah-phone.jpeg"}]
+[
+  {
+    "route": "hijrah",
+    "phaseIndex": 0,
+    "phaseId": "night",
+    "phaseName": "the night",
+    "phaseDuration": 14,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/hijrah-01-night-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 0,
+      "t": 0.5
+    },
+    "globalFraction": 0.0625,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        238.7,
+        17.9,
+        356.4
+      ],
+      "l": [
+        214,
+        5,
+        313.7
+      ],
+      "mode": "orbit",
+      "tgt": [
+        214,
+        5,
+        313.7
+      ],
+      "r": 51,
+      "az": 1.05,
+      "pol": 1.32,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 3.5,
+        "rMax": 430,
+        "pan": 420,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 34,
+      "tris": 549074,
+      "geoms": 35
+    },
+    "sceneStats": {
+      "meshes": 58,
+      "instanced": 49,
+      "points": 11,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          27
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ff9f45",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffe0a0",
+          2
+        ],
+        [
+          "undefined · #----",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #f0d79a",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #171614",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #cfd8e6 · map",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #e9edf5",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #40606a",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #e6ebe6",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          33
+        ],
+        [
+          "PlaneGeometry",
+          7
+        ],
+        [
+          "ConeGeometry",
+          6
+        ],
+        [
+          "IcosahedronGeometry",
+          4
+        ],
+        [
+          "CircleGeometry",
+          2
+        ],
+        [
+          "CylinderGeometry",
+          2
+        ],
+        [
+          "RingGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ],
+        [
+          "OctahedronGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 1.7333333330849807,
+    "labels": [
+      {
+        "text": "the Kaʿbah",
+        "rect": [
+          860.2,
+          159.4,
+          77.1,
+          24.9
+        ]
+      },
+      {
+        "text": "the house of Abū Bakr (RA)",
+        "rect": [
+          329.9,
+          421.4,
+          167.6,
+          24.9
+        ]
+      },
+      {
+        "text": "the watchers",
+        "rect": [
+          732,
+          469.7,
+          90.6,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "hijrah",
+    "phaseIndex": 1,
+    "phaseId": "cave",
+    "phaseName": "the cave",
+    "phaseDuration": 15,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/hijrah-02-cave-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 1,
+      "t": 0.5
+    },
+    "globalFraction": 0.19196428571428573,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        74,
+        36.1,
+        334
+      ],
+      "l": [
+        150,
+        33,
+        382
+      ],
+      "mode": "orbit",
+      "tgt": [
+        150,
+        33,
+        382
+      ],
+      "r": 89.9,
+      "az": -2.58,
+      "pol": 1.54,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 3.5,
+        "rMax": 430,
+        "pan": 420,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 26,
+      "tris": 555098,
+      "geoms": 38
+    },
+    "sceneStats": {
+      "meshes": 58,
+      "instanced": 49,
+      "points": 11,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          27
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ff9f45",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffe0a0",
+          2
+        ],
+        [
+          "undefined · #----",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #f0d79a",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #171614",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #cfd8e6 · map",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #e9edf5",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #40606a",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #e6ebe6",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          33
+        ],
+        [
+          "PlaneGeometry",
+          7
+        ],
+        [
+          "ConeGeometry",
+          6
+        ],
+        [
+          "IcosahedronGeometry",
+          4
+        ],
+        [
+          "CircleGeometry",
+          2
+        ],
+        [
+          "CylinderGeometry",
+          2
+        ],
+        [
+          "RingGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ],
+        [
+          "OctahedronGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 1.6999999998758237,
+    "labels": [
+      {
+        "text": "the cave · empty",
+        "rect": [
+          628.8,
+          274.7,
+          107.7,
+          24.9
+        ]
+      },
+      {
+        "text": "9:40 · “indeed Allah is with us”",
+        "rect": [
+          585.7,
+          144.7,
+          193.5,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "hijrah",
+    "phaseIndex": 2,
+    "phaseId": "road",
+    "phaseName": "the road",
+    "phaseDuration": 13,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/hijrah-03-road-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 2,
+      "t": 0.5
+    },
+    "globalFraction": 0.3169642857142857,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        -150,
+        26.8,
+        196
+      ],
+      "l": [
+        -196,
+        11.2,
+        132
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -196,
+        11.2,
+        132
+      ],
+      "r": 80.3,
+      "az": 0.95,
+      "pol": 1.38,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 3.5,
+        "rMax": 430,
+        "pan": 420,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 27,
+      "tris": 544002,
+      "geoms": 43
+    },
+    "sceneStats": {
+      "meshes": 58,
+      "instanced": 49,
+      "points": 11,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          27
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ff9f45",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffe0a0",
+          2
+        ],
+        [
+          "undefined · #----",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #f0d79a",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #171614",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #cfd8e6 · map",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #e9edf5",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #40606a",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #e6ebe6",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          33
+        ],
+        [
+          "PlaneGeometry",
+          7
+        ],
+        [
+          "ConeGeometry",
+          6
+        ],
+        [
+          "IcosahedronGeometry",
+          4
+        ],
+        [
+          "CircleGeometry",
+          2
+        ],
+        [
+          "CylinderGeometry",
+          2
+        ],
+        [
+          "RingGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ],
+        [
+          "OctahedronGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 1.283333333209157,
+    "labels": [
+      {
+        "text": "the sea-shore",
+        "rect": [
+          387.2,
+          236.4,
+          92.8,
+          24.9
+        ]
+      },
+      {
+        "text": "the two she-camels · unridden, laden",
+        "rect": [
+          791.1,
+          519.7,
+          229.4,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "hijrah",
+    "phaseIndex": 3,
+    "phaseId": "suraqah",
+    "phaseName": "Suraqah",
+    "phaseDuration": 12,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/hijrah-04-suraqah-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 3,
+      "t": 0.5
+    },
+    "globalFraction": 0.42857142857142855,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        -213.1,
+        16.7,
+        139.6
+      ],
+      "l": [
+        -203,
+        14,
+        131
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -203,
+        14,
+        131
+      ],
+      "r": 13.5,
+      "az": 2.44,
+      "pol": 1.37,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 3.5,
+        "rMax": 430,
+        "pan": 420,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 30,
+      "tris": 551489,
+      "geoms": 48
+    },
+    "sceneStats": {
+      "meshes": 58,
+      "instanced": 49,
+      "points": 11,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          27
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ff9f45",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffe0a0",
+          2
+        ],
+        [
+          "undefined · #----",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #f0d79a",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #171614",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #cfd8e6 · map",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #e9edf5",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #40606a",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #e6ebe6",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          33
+        ],
+        [
+          "PlaneGeometry",
+          7
+        ],
+        [
+          "ConeGeometry",
+          6
+        ],
+        [
+          "IcosahedronGeometry",
+          4
+        ],
+        [
+          "CircleGeometry",
+          2
+        ],
+        [
+          "CylinderGeometry",
+          2
+        ],
+        [
+          "RingGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ],
+        [
+          "OctahedronGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 0.4499999998758237,
+    "labels": [
+      {
+        "text": "the two she-camels · unridden, laden",
+        "rect": [
+          529.5,
+          335.8,
+          229.4,
+          24.9
+        ]
+      },
+      {
+        "text": "the horse sinks to its chest",
+        "rect": [
+          853.8,
+          110.8,
+          171.3,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "hijrah",
+    "phaseIndex": 4,
+    "phaseId": "tent",
+    "phaseName": "the tent",
+    "phaseDuration": 15,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/hijrah-05-tent-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 4,
+      "t": 0.5000000000000004
+    },
+    "globalFraction": 0.5491071428571429,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        -214.9,
+        20.4,
+        94.8
+      ],
+      "l": [
+        -239,
+        8.2,
+        62.2
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -239,
+        8.2,
+        62.2
+      ],
+      "r": 42.4,
+      "az": 0.93,
+      "pol": 1.28,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 3.5,
+        "rMax": 430,
+        "pan": 420,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 31,
+      "tris": 556797,
+      "geoms": 56
+    },
+    "sceneStats": {
+      "meshes": 58,
+      "instanced": 49,
+      "points": 11,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          27
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ff9f45",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffe0a0",
+          2
+        ],
+        [
+          "undefined · #----",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #f0d79a",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #171614",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #cfd8e6 · map",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #e9edf5",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #40606a",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #e6ebe6",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          33
+        ],
+        [
+          "PlaneGeometry",
+          7
+        ],
+        [
+          "ConeGeometry",
+          6
+        ],
+        [
+          "IcosahedronGeometry",
+          4
+        ],
+        [
+          "CircleGeometry",
+          2
+        ],
+        [
+          "CylinderGeometry",
+          2
+        ],
+        [
+          "RingGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ],
+        [
+          "OctahedronGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 4.850000000248353,
+    "labels": [
+      {
+        "text": "the sea-shore",
+        "rect": [
+          41.6,
+          112.1,
+          92.8,
+          24.9
+        ]
+      },
+      {
+        "text": "the two she-camels · unridden, laden",
+        "rect": [
+          310.2,
+          280.7,
+          229.4,
+          24.9
+        ]
+      },
+      {
+        "text": "Abū Buraydah (RA) · the turbaned lance",
+        "rect": [
+          792.4,
+          288.4,
+          246.8,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "hijrah",
+    "phaseIndex": 5,
+    "phaseId": "quba",
+    "phaseName": "Qubāʾ",
+    "phaseDuration": 14,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/hijrah-06-quba-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 5,
+      "t": 0.5
+    },
+    "globalFraction": 0.6785714285714286,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        58,
+        15,
+        -240
+      ],
+      "l": [
+        68,
+        13.6,
+        -264
+      ],
+      "mode": "orbit",
+      "tgt": [
+        68,
+        13.6,
+        -264
+      ],
+      "r": 26,
+      "az": 1.97,
+      "pol": 1.52,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 3.5,
+        "rMax": 430,
+        "pan": 420,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 25,
+      "tris": 547862,
+      "geoms": 57
+    },
+    "sceneStats": {
+      "meshes": 58,
+      "instanced": 49,
+      "points": 11,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          27
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ff9f45",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffe0a0",
+          2
+        ],
+        [
+          "undefined · #----",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #f0d79a",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #171614",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #cfd8e6 · map",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #e9edf5",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #40606a",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #e6ebe6",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          33
+        ],
+        [
+          "PlaneGeometry",
+          7
+        ],
+        [
+          "ConeGeometry",
+          6
+        ],
+        [
+          "IcosahedronGeometry",
+          4
+        ],
+        [
+          "CircleGeometry",
+          2
+        ],
+        [
+          "CylinderGeometry",
+          2
+        ],
+        [
+          "RingGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ],
+        [
+          "OctahedronGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 0.433333333581686,
+    "labels": [
+      {
+        "text": "Qubāʾ · the palm village",
+        "rect": [
+          690.9,
+          157.8,
+          147.1,
+          24.9
+        ]
+      },
+      {
+        "text": "the two she-camels · unridden, laden",
+        "rect": [
+          68.6,
+          292.3,
+          229.4,
+          24.9
+        ]
+      },
+      {
+        "text": "9:108 · “a mosque founded from the first day”",
+        "rect": [
+          542.4,
+          278.1,
+          278.4,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "hijrah",
+    "phaseIndex": 6,
+    "phaseId": "entry",
+    "phaseName": "the entry",
+    "phaseDuration": 13,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/hijrah-07-entry-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 6,
+      "t": 0.5
+    },
+    "globalFraction": 0.7991071428571429,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        52.2,
+        22.1,
+        -295.8
+      ],
+      "l": [
+        33,
+        15.2,
+        -317.9
+      ],
+      "mode": "orbit",
+      "tgt": [
+        33,
+        15.2,
+        -317.9
+      ],
+      "r": 30.1,
+      "az": 0.86,
+      "pol": 1.34,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 3.5,
+        "rMax": 430,
+        "pan": 420,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 30,
+      "tris": 577864,
+      "geoms": 63
+    },
+    "sceneStats": {
+      "meshes": 58,
+      "instanced": 49,
+      "points": 11,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          27
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ff9f45",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffe0a0",
+          2
+        ],
+        [
+          "undefined · #----",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #f0d79a",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #171614",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #cfd8e6 · map",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #e9edf5",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #40606a",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #e6ebe6",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          33
+        ],
+        [
+          "PlaneGeometry",
+          7
+        ],
+        [
+          "ConeGeometry",
+          6
+        ],
+        [
+          "IcosahedronGeometry",
+          4
+        ],
+        [
+          "CircleGeometry",
+          2
+        ],
+        [
+          "CylinderGeometry",
+          2
+        ],
+        [
+          "RingGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ],
+        [
+          "OctahedronGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 0.283333333209157,
+    "labels": [
+      {
+        "text": "the gate of Abū Ayyūb (RA)",
+        "rect": [
+          637.7,
+          242.4,
+          166.6,
+          24.9
+        ]
+      },
+      {
+        "text": "the escort of the Anṣār",
+        "rect": [
+          131.9,
+          294.1,
+          148.9,
+          24.9
+        ]
+      },
+      {
+        "text": "the camel at the gate",
+        "rect": [
+          581.3,
+          388.8,
+          137.3,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "hijrah",
+    "phaseIndex": 7,
+    "phaseId": "madinah",
+    "phaseName": "Madīnah",
+    "phaseDuration": 16,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/hijrah-08-madinah-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 7,
+      "t": 0.5
+    },
+    "globalFraction": 0.9285714285714286,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        38.4,
+        21.9,
+        -312.4
+      ],
+      "l": [
+        16,
+        15,
+        -336.4
+      ],
+      "mode": "orbit",
+      "tgt": [
+        16,
+        15,
+        -336.4
+      ],
+      "r": 33.5,
+      "az": 0.82,
+      "pol": 1.36,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 3.5,
+        "rMax": 430,
+        "pan": 420,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 30,
+      "tris": 590700,
+      "geoms": 69
+    },
+    "sceneStats": {
+      "meshes": 58,
+      "instanced": 49,
+      "points": 11,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          27
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ff9f45",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffe0a0",
+          2
+        ],
+        [
+          "undefined · #----",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #f0d79a",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #171614",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #cfd8e6 · map",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #e9edf5",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #40606a",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #e6ebe6",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          33
+        ],
+        [
+          "PlaneGeometry",
+          7
+        ],
+        [
+          "ConeGeometry",
+          6
+        ],
+        [
+          "IcosahedronGeometry",
+          4
+        ],
+        [
+          "CircleGeometry",
+          2
+        ],
+        [
+          "CylinderGeometry",
+          2
+        ],
+        [
+          "RingGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ],
+        [
+          "OctahedronGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 1.6666666666666667,
+    "labels": [
+      {
+        "text": "Madīnah · the city",
+        "rect": [
+          640.3,
+          185.8,
+          114.8,
+          24.9
+        ]
+      },
+      {
+        "text": "the mosque · adobe and palm trunks",
+        "rect": [
+          601.1,
+          296.9,
+          217.5,
+          24.9
+        ]
+      },
+      {
+        "text": "the household · at dusk",
+        "rect": [
+          240.7,
+          229.3,
+          145.1,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "hijrah",
+    "phaseIndex": 0,
+    "phaseId": "night",
+    "phaseName": "the night",
+    "phaseDuration": 14,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/hijrah-01-night-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 0,
+      "t": 0.5
+    },
+    "globalFraction": 0.0625,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        244.7,
+        32.4,
+        364.4
+      ],
+      "l": [
+        214,
+        6,
+        311.7
+      ],
+      "mode": "orbit",
+      "tgt": [
+        214,
+        6,
+        311.7
+      ],
+      "r": 66.4,
+      "az": 1.04,
+      "pol": 1.16,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 3.5,
+        "rMax": 430,
+        "pan": 420,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 31,
+      "tris": 361188,
+      "geoms": 33
+    },
+    "sceneStats": {
+      "meshes": 56,
+      "instanced": 49,
+      "points": 11,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          25
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ff9f45",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffe0a0",
+          2
+        ],
+        [
+          "undefined · #----",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #f0d79a",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #171614",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #cfd8e6 · map",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #e9edf5",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #40606a",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #e6ebe6",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          31
+        ],
+        [
+          "PlaneGeometry",
+          7
+        ],
+        [
+          "ConeGeometry",
+          6
+        ],
+        [
+          "IcosahedronGeometry",
+          4
+        ],
+        [
+          "CircleGeometry",
+          2
+        ],
+        [
+          "CylinderGeometry",
+          2
+        ],
+        [
+          "RingGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ],
+        [
+          "OctahedronGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 1.0500000001241763,
+    "labels": [
+      {
+        "text": "the Kaʿbah",
+        "rect": [
+          249,
+          244.9,
+          69.3,
+          23.5
+        ]
+      },
+      {
+        "text": "the watchers",
+        "rect": [
+          168.5,
+          439.2,
+          81.9,
+          23.5
+        ]
+      },
+      {
+        "text": "the two she-camels wait · fed four months",
+        "rect": [
+          104.5,
+          476.5,
+          233.6,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "hijrah",
+    "phaseIndex": 1,
+    "phaseId": "cave",
+    "phaseName": "the cave",
+    "phaseDuration": 15,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/hijrah-02-cave-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 1,
+      "t": 0.5
+    },
+    "globalFraction": 0.19196428571428573,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        64,
+        38.3,
+        326
+      ],
+      "l": [
+        150,
+        33.6,
+        382
+      ],
+      "mode": "orbit",
+      "tgt": [
+        150,
+        33.6,
+        382
+      ],
+      "r": 102.7,
+      "az": -2.56,
+      "pol": 1.53,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 3.5,
+        "rMax": 430,
+        "pan": 420,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 26,
+      "tris": 367380,
+      "geoms": 36
+    },
+    "sceneStats": {
+      "meshes": 56,
+      "instanced": 49,
+      "points": 11,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          25
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ff9f45",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffe0a0",
+          2
+        ],
+        [
+          "undefined · #----",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #f0d79a",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #171614",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #cfd8e6 · map",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #e9edf5",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #40606a",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #e6ebe6",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          31
+        ],
+        [
+          "PlaneGeometry",
+          7
+        ],
+        [
+          "ConeGeometry",
+          6
+        ],
+        [
+          "IcosahedronGeometry",
+          4
+        ],
+        [
+          "CircleGeometry",
+          2
+        ],
+        [
+          "CylinderGeometry",
+          2
+        ],
+        [
+          "RingGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ],
+        [
+          "OctahedronGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 0.3999999997516473,
+    "labels": [
+      {
+        "text": "the cave · empty",
+        "rect": [
+          126.4,
+          319.2,
+          97.4,
+          23.5
+        ]
+      },
+      {
+        "text": "the searchers · reported",
+        "rect": [
+          26.6,
+          608.8,
+          137.9,
+          23.5
+        ]
+      },
+      {
+        "text": "9:40 · “indeed Allah is with us”",
+        "rect": [
+          86.8,
+          248.5,
+          176.6,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "hijrah",
+    "phaseIndex": 2,
+    "phaseId": "road",
+    "phaseName": "the road",
+    "phaseDuration": 13,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/hijrah-03-road-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 2,
+      "t": 0.5
+    },
+    "globalFraction": 0.3169642857142857,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        -140,
+        35.6,
+        204
+      ],
+      "l": [
+        -196,
+        11.8,
+        132
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -196,
+        11.8,
+        132
+      ],
+      "r": 94.3,
+      "az": 0.91,
+      "pol": 1.32,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 3.5,
+        "rMax": 430,
+        "pan": 420,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 26,
+      "tris": 356310,
+      "geoms": 42
+    },
+    "sceneStats": {
+      "meshes": 56,
+      "instanced": 49,
+      "points": 11,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          25
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ff9f45",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffe0a0",
+          2
+        ],
+        [
+          "undefined · #----",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #f0d79a",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #171614",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #cfd8e6 · map",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #e9edf5",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #40606a",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #e6ebe6",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          31
+        ],
+        [
+          "PlaneGeometry",
+          7
+        ],
+        [
+          "ConeGeometry",
+          6
+        ],
+        [
+          "IcosahedronGeometry",
+          4
+        ],
+        [
+          "CircleGeometry",
+          2
+        ],
+        [
+          "CylinderGeometry",
+          2
+        ],
+        [
+          "RingGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ],
+        [
+          "OctahedronGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 0.16666666666666666,
+    "labels": [],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "hijrah",
+    "phaseIndex": 3,
+    "phaseId": "suraqah",
+    "phaseName": "Suraqah",
+    "phaseDuration": 12,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/hijrah-04-suraqah-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 3,
+      "t": 0.5
+    },
+    "globalFraction": 0.42857142857142855,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        -212.6,
+        17.8,
+        138.6
+      ],
+      "l": [
+        -203.5,
+        14.2,
+        131.5
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -203.5,
+        14.2,
+        131.5
+      ],
+      "r": 12,
+      "az": 2.48,
+      "pol": 1.27,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 3.5,
+        "rMax": 430,
+        "pan": 420,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 27,
+      "tris": 363603,
+      "geoms": 47
+    },
+    "sceneStats": {
+      "meshes": 56,
+      "instanced": 49,
+      "points": 11,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          25
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ff9f45",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffe0a0",
+          2
+        ],
+        [
+          "undefined · #----",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #f0d79a",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #171614",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #cfd8e6 · map",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #e9edf5",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #40606a",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #e6ebe6",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          31
+        ],
+        [
+          "PlaneGeometry",
+          7
+        ],
+        [
+          "ConeGeometry",
+          6
+        ],
+        [
+          "IcosahedronGeometry",
+          4
+        ],
+        [
+          "CircleGeometry",
+          2
+        ],
+        [
+          "CylinderGeometry",
+          2
+        ],
+        [
+          "RingGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ],
+        [
+          "OctahedronGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 0.18333333358168602,
+    "labels": [],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "hijrah",
+    "phaseIndex": 4,
+    "phaseId": "tent",
+    "phaseName": "the tent",
+    "phaseDuration": 15,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/hijrah-05-tent-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 4,
+      "t": 0.5000000000000004
+    },
+    "globalFraction": 0.5491071428571429,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        -209,
+        25.1,
+        100.7
+      ],
+      "l": [
+        -239,
+        8.8,
+        62.2
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -239,
+        8.8,
+        62.2
+      ],
+      "r": 51.5,
+      "az": 0.91,
+      "pol": 1.25,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 3.5,
+        "rMax": 430,
+        "pan": 420,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 30,
+      "tris": 369081,
+      "geoms": 55
+    },
+    "sceneStats": {
+      "meshes": 56,
+      "instanced": 49,
+      "points": 11,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          25
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ff9f45",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffe0a0",
+          2
+        ],
+        [
+          "undefined · #----",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #f0d79a",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #171614",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #cfd8e6 · map",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #e9edf5",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #40606a",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #e6ebe6",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          31
+        ],
+        [
+          "PlaneGeometry",
+          7
+        ],
+        [
+          "ConeGeometry",
+          6
+        ],
+        [
+          "IcosahedronGeometry",
+          4
+        ],
+        [
+          "CircleGeometry",
+          2
+        ],
+        [
+          "CylinderGeometry",
+          2
+        ],
+        [
+          "RingGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ],
+        [
+          "OctahedronGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 1.5,
+    "labels": [
+      {
+        "text": "Umm Maʿbad’s tent",
+        "rect": [
+          31.2,
+          298.6,
+          113.7,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "hijrah",
+    "phaseIndex": 5,
+    "phaseId": "quba",
+    "phaseName": "Qubāʾ",
+    "phaseDuration": 14,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/hijrah-06-quba-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 5,
+      "t": 0.5
+    },
+    "globalFraction": 0.6785714285714286,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        52,
+        16.8,
+        -236
+      ],
+      "l": [
+        68,
+        14,
+        -264
+      ],
+      "mode": "orbit",
+      "tgt": [
+        68,
+        14,
+        -264
+      ],
+      "r": 32.4,
+      "az": 2.09,
+      "pol": 1.48,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 3.5,
+        "rMax": 430,
+        "pan": 420,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 22,
+      "tris": 359976,
+      "geoms": 56
+    },
+    "sceneStats": {
+      "meshes": 56,
+      "instanced": 49,
+      "points": 11,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          25
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ff9f45",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffe0a0",
+          2
+        ],
+        [
+          "undefined · #----",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #f0d79a",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #171614",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #cfd8e6 · map",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #e9edf5",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #40606a",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #e6ebe6",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          31
+        ],
+        [
+          "PlaneGeometry",
+          7
+        ],
+        [
+          "ConeGeometry",
+          6
+        ],
+        [
+          "IcosahedronGeometry",
+          4
+        ],
+        [
+          "CircleGeometry",
+          2
+        ],
+        [
+          "CylinderGeometry",
+          2
+        ],
+        [
+          "RingGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ],
+        [
+          "OctahedronGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 0.3833333334575097,
+    "labels": [
+      {
+        "text": "Qubāʾ · the palm village",
+        "rect": [
+          156.5,
+          276.1,
+          133.7,
+          23.5
+        ]
+      },
+      {
+        "text": "9:108 · “a mosque founded from the first day”",
+        "rect": [
+          42.3,
+          329.1,
+          254.7,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "hijrah",
+    "phaseIndex": 6,
+    "phaseId": "entry",
+    "phaseName": "the entry",
+    "phaseDuration": 13,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/hijrah-07-entry-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 6,
+      "t": 0.5
+    },
+    "globalFraction": 0.7991071428571429,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        57.3,
+        26.1,
+        -290.7
+      ],
+      "l": [
+        33,
+        15.8,
+        -317.9
+      ],
+      "mode": "orbit",
+      "tgt": [
+        33,
+        15.8,
+        -317.9
+      ],
+      "r": 37.8,
+      "az": 0.84,
+      "pol": 1.3,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 3.5,
+        "rMax": 430,
+        "pan": 420,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 29,
+      "tris": 378890,
+      "geoms": 62
+    },
+    "sceneStats": {
+      "meshes": 56,
+      "instanced": 49,
+      "points": 11,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          25
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ff9f45",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffe0a0",
+          2
+        ],
+        [
+          "undefined · #----",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #f0d79a",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #171614",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #cfd8e6 · map",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #e9edf5",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #40606a",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #e6ebe6",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          31
+        ],
+        [
+          "PlaneGeometry",
+          7
+        ],
+        [
+          "ConeGeometry",
+          6
+        ],
+        [
+          "IcosahedronGeometry",
+          4
+        ],
+        [
+          "CircleGeometry",
+          2
+        ],
+        [
+          "CylinderGeometry",
+          2
+        ],
+        [
+          "RingGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ],
+        [
+          "OctahedronGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 6.066666666418314,
+    "labels": [
+      {
+        "text": "the gate of Abū Ayyūb (RA)",
+        "rect": [
+          119.7,
+          319.1,
+          151.6,
+          23.5
+        ]
+      },
+      {
+        "text": "the camel at the gate",
+        "rect": [
+          97.5,
+          398,
+          125,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "hijrah",
+    "phaseIndex": 7,
+    "phaseId": "madinah",
+    "phaseName": "Madīnah",
+    "phaseDuration": 16,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/hijrah-08-madinah-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 7,
+      "t": 0.5
+    },
+    "globalFraction": 0.9285714285714286,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        42.4,
+        24.9,
+        -306.4
+      ],
+      "l": [
+        16,
+        15.6,
+        -336.4
+      ],
+      "mode": "orbit",
+      "tgt": [
+        16,
+        15.6,
+        -336.4
+      ],
+      "r": 41,
+      "az": 0.85,
+      "pol": 1.34,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 3.5,
+        "rMax": 430,
+        "pan": 420,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 28,
+      "tris": 388294,
+      "geoms": 68
+    },
+    "sceneStats": {
+      "meshes": 56,
+      "instanced": 49,
+      "points": 11,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          25
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ff9f45",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffe0a0",
+          2
+        ],
+        [
+          "undefined · #----",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #f0d79a",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #171614",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #cfd8e6 · map",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #e9edf5",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #40606a",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #e6ebe6",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          31
+        ],
+        [
+          "PlaneGeometry",
+          7
+        ],
+        [
+          "ConeGeometry",
+          6
+        ],
+        [
+          "IcosahedronGeometry",
+          4
+        ],
+        [
+          "CircleGeometry",
+          2
+        ],
+        [
+          "CylinderGeometry",
+          2
+        ],
+        [
+          "RingGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ],
+        [
+          "OctahedronGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 0.18333333358168602,
+    "labels": [
+      {
+        "text": "Madīnah · the city",
+        "rect": [
+          124.5,
+          272,
+          104,
+          23.5
+        ]
+      },
+      {
+        "text": "the mosque · adobe and palm trunks",
+        "rect": [
+          90.8,
+          343.1,
+          198.4,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  }
+]

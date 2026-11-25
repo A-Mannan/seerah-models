@@ -48,6 +48,28 @@ stalls — spots where the body stops moving even with the stick held.
   handler only armed look for non-touch pointers. Fixed: a finger now arms the drag path, and the
   same drag turns the head (−0.31 rad measured over a 120 px swipe).
 
+### Fixed after the owner's first pass
+- **The arrows are WASD.** ArrowUp is W and ArrowLeft is A; the left and right arrows no longer
+  turn. Two names for the same four directions, as a game binds them.
+- **A laptop touchpad looks now, four ways.** The walk used to read look only while the pointer
+  was captured, so a touchpad (which reports motion without a held button) felt dead. Moving the
+  pointer over the field turns the head; when a driver reports `movementX` as 0 while the cursor
+  is moving, the change in `clientX` is used instead; two-finger scroll turns and pitches; and a
+  capture that produces no motion at all while the player is walking is handed straight back —
+  an absolute-position touchpad freezes under pointer lock, so the lock itself was the problem,
+  not the input. That watch does not fire during a pause: it waits for a movement key. Measured:
+  motion −0.238 rad, zero-movement fallback +0.204, scroll −0.264 pitch / −0.286 yaw, hover after
+  a dropped lock −0.169, W held with pointer motion 10.9 m and −0.367 rad in the same second.
+  Moving over the bar still does nothing (0.000).
+- **The masjid's blocked point was invisible walls from ten other eras.** The collider scan tested
+  `o.visible` on the mesh alone, but the mosque hides whole eras by switching a *group*; 158 of
+  its 176 meshes stayed `visible === true` inside hidden groups, so the walk was walled by every
+  era at once. The scan now walks the parent chain, and the collider cache key carries a signature
+  of the visible set so an era swap rebuilds instead of keeping the last era's walls. Collider
+  cells: masjid **34,696 → 1,199**, Badr 10,484 → 8,585, Ḥunayn 227 → 77. Walking the mosque now
+  covers the full 21.4 m on seven of eight spokes (was 1.8–8.6 m); the eighth stops at the burial
+  chamber's own wall. The chamber was pushed from six directions and never entered.
+
 ### Verified
 - **The phone walk, in a 390×844 emulation.** Entering walk hides the bar and deck (opacity 0,
   no pointer events), shows the stick and `leave`, fades the hint after 4.2 s, and holds the pad
@@ -65,7 +87,13 @@ stalls — spots where the body stops moving even with the stick held.
   spokes and the rest stop against real props; Badr 5/8, Khaybar 6/8, Makkah 6/8, Masjid 5/8 — every
   stop is a wall, a tent, a fort or the burial chamber, never open ground.
 - **Canonical capture.** Free cursor with no capture → Δyaw **0.000**. Captured, 100 px → **−0.220
-  rad**. Captured ArrowLeft 0.5 s → 0.945 rad with the mouse still live afterwards. Exit releases.
+  rad**. Captured, the mouse stays live while walking. Exit releases.
+- **Arrows and WASD agree.** ArrowRight and D each move the body 0.90 m in 0.8 s and turn it 0.000
+  rad; ArrowUp/ArrowDown are W/S.
+- **Touchpad.** Real dispatched pointer motion over the field turns the head (−0.238 rad), the
+  zero-`movementX` fallback works (+0.204), two-finger scroll pitches and yaws (−0.264 / −0.286),
+  and a move over the bar turns nothing (0.000). W held while the pointer moves: 7.5 m walked and
+  −0.408 rad turned in the same second.
 - Gates: `node --check` clean; lint **0 FAIL / 9 standing WARN**; nine-route sweep re-run.
 
 ### Known limits

@@ -32,7 +32,7 @@ Renderer totals below include the two-triangle support plane and its single draw
 | Acacia | 1,644 / 3,687 accessor vertices / 1 | 1 | 2 / 1,646 |
 | Date palm | 2,049 / 2,048 accessor vertices / 4 | 12 | 5 / 2,051 |
 
-The animals use one welded, indexed geometry and one flat-shaded material each. Their STL coordinates are converted `(x,y,z) → (x,z,−y)` once in the candidate loader. The acacia normalizes from a measured world height of 10.2037 to 8; the palm from 7.33876 to 9. Their source-node transforms are included in that measurement; no per-instance scale guess is used.
+The animals use one welded, indexed geometry and one flat-shaded, vertex-coloured material each. Their natural coat treatment is deterministic: tawny goat hide with a lighter underside and darker face/lower legs/horns; warm ivory sheep fleece with subtle variation and darker face/legs. No image texture or per-animal material is allocated. Their STL coordinates are converted `(x,y,z) → (x,z,−y)` once in the candidate loader. The acacia normalizes from a measured world height of 10.2037 to 8; the palm from 7.33876 to 9. Their source-node transforms are included in that measurement; no per-instance scale guess is used.
 
 ## Four-foot and terrain contact
 
