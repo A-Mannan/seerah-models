@@ -85,8 +85,11 @@
       sound: 'sound', lang: 'اردو', battles: 'battles',
       restart: 'restart', speed: 'playback speed',
       walk: 'walk', orbit: 'orbit', walkAria: 'walk through the field', orbitAria: 'return to the model view',
-      walkHint: 'WASD or arrows to walk · drag to look · shift to quicken · esc to return',
-      walkHintTouch: 'left thumb to walk · drag the field to look · tap orbit to return',
+      walkHint: 'WASD to walk · arrows turn · mouse to look · esc to return',
+      walkLock: 'click the field to capture the mouse',
+      walkHintTouch: 'left thumb to walk · drag the field to look',
+      walkExit: 'leave',
+      walkTurn: 'turn upright for the full field',
       close: 'close', here: 'here',
       homeAria: 'The Seerah Atlas, all nine fields',
       fieldKey: 'field key', tools: 'experience tools',
@@ -117,8 +120,11 @@
       sound: 'آواز', lang: 'EN', battles: 'معرکے',
       restart: 'دوبارہ شروع', speed: 'رفتار',
       walk: 'چلیں', orbit: 'گردش', walkAria: 'میدان میں چل کر دیکھیں', orbitAria: 'نمونے کے منظر پر واپس',
-      walkHint: 'چلنے کے لیے WASD یا تیر · دیکھنے کے لیے گھسیٹیں · تیز کے لیے شفٹ · واپسی کے لیے esc',
-      walkHintTouch: 'بائیں انگوٹھے سے چلیں · دیکھنے کے لیے گھسیٹیں · واپسی گردش',
+      walkHint: 'چلنے کے لیے WASD · مڑنے کے لیے تیر · دیکھنے کے لیے ماؤس · واپسی کے لیے esc',
+      walkLock: 'ماؤس پکڑنے کے لیے میدان پر کلک کریں',
+      walkHintTouch: 'بائیں انگوٹھے سے چلیں · دیکھنے کے لیے گھسیٹیں',
+      walkExit: 'واپس',
+      walkTurn: 'پورا میدان: فون سیدھا رکھیں',
       close: 'بند کریں', here: 'یہاں',
       homeAria: 'اطلسِ سیرت، نو میدان',
       fieldKey: 'میدان کی علامات', tools: 'تجربے کے اختیارات',
@@ -592,7 +598,12 @@
           while (brandName.firstChild) brandEn.appendChild(brandName.firstChild);
           brandName.appendChild(brandEn);
         }
-        if (brandAr.parentNode !== brandName) brandName.appendChild(brandAr);
+        /* the Arabic name rides beside the wordmark, before its kind */
+        if (brandAr.parentNode !== brandEn) {
+          var kindEm = brandEn.querySelector('em');
+          if (kindEm) brandEn.insertBefore(brandAr, kindEm);
+          else brandEn.appendChild(brandAr);
+        }
       }
       if (soundBtn) soundBtn.setAttribute('aria-label', soundOn ? t.soundOn : t.soundOff);
       if (soundLabel) soundLabel.textContent = soundOn ? t.soundOn : t.soundOff;
@@ -831,12 +842,13 @@
     /* ------------------------------ scrub */
     var scrubbing = false;
     function setScrub(frac) {
-      if (scrubHead) scrubHead.style.left = ((lang === 'ur' ? 1 - frac : frac) * 100).toFixed(2) + '%';
+      /* the track keeps one physical direction in both languages: the head
+         always runs left to right, so a language flip never reverses it */
+      if (scrubHead) scrubHead.style.left = (frac * 100).toFixed(2) + '%';
     }
     function fracFromEvent(e) {
       var r = timeline.getBoundingClientRect();
-      var f = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-      return lang === 'ur' ? 1 - f : f;
+      return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
     }
     if (timeline) {
       timeline.addEventListener('pointerdown', function (e) {
@@ -903,8 +915,8 @@
       if (e.code === 'Space') { e.preventDefault(); togglePlay(); return; }
       if (e.code === 'KeyB') { e.preventDefault(); openAtlas(); return; }
       if (e.code === 'KeyM' && openMapFn) { e.preventDefault(); openMapFn(); return; }
-      var back = lang === 'ur' ? 'ArrowRight' : 'ArrowLeft';
-      var fwd = lang === 'ur' ? 'ArrowLeft' : 'ArrowRight';
+      var back = 'ArrowLeft';
+      var fwd = 'ArrowRight';
       if (e.code === fwd) B.seek(Math.min(1, B.frac() + 0.02));
       if (e.code === back) B.seek(Math.max(0, B.frac() - 0.02));
     });
@@ -972,23 +984,81 @@
     var walkSpawn = { x: 0, z: 0 }, walkYaw = 0;
     var walker = null;
 
+    var walkDebugTimer = null;
+    function paintWalkDebug() {
+      if (!walkHintEl || !walker || !walker.isActive()) return;
+      var i = walker.info();
+      var st = walker.stats ? walker.stats() : {};
+      walkHintEl.textContent = 'ptr ' + (st.pointer || 0) +
+        ' · ' + (st.locked ? 'LOCKED' : 'free') +
+        ' · try ' + (st.tries || 0) + (st.err ? ' ' + st.err : '') +
+        ' · Δ ' + (st.dx || 0) + ' · yaw ' + i.yaw.toFixed(2) +
+        ' · keys ' + (st.keys || '-') + ' · ' + i.rev;
+    }
     function walkCopy() {
       var t = T();
       return { walk: t.walk, orbit: t.orbit, walkAria: t.walkAria,
-        orbitAria: t.orbitAria, hint: (matchMedia('(pointer: coarse)').matches ? t.walkHintTouch : t.walkHint) };
+        orbitAria: t.orbitAria, lock: t.walkLock, exit: t.walkExit, turn: t.walkTurn,
+        hint: (matchMedia('(pointer: coarse)').matches ? t.walkHintTouch : t.walkHint) };
+    }
+    var walkQuietTimer = null, walkTurnDismissed = false;
+    /* the hint is a first-time nudge: it goes quiet once the player has moved,
+       and it never comes back in this visit unless they ask for it */
+    function hushWalkHint(after) {
+      if (!walkHintEl) return;
+      walkHintEl.classList.remove('is-quiet');
+      if (walkQuietTimer) { clearTimeout(walkQuietTimer); walkQuietTimer = null; }
+      if (after) walkQuietTimer = setTimeout(function () {
+        walkHintEl.classList.add('is-quiet');
+        walkQuietTimer = null;
+      }, after);
+    }
+    /* This model is composed for the upright phone: a field laid out in a
+       landscape slot loses its framing, so the phone held sideways is the one
+       case worth interrupting, exactly as a game asks you to turn the device
+       before it starts. The invitation belongs to the page, not to the walk: a
+       visitor arriving sideways is told once, and the same tap is the way to
+       the whole screen. */
+    function paintTurn() {
+      var turn = document.querySelector('.walk-turn');
+      if (!turn) return;
+      turn.querySelector('span').textContent = walkCopy().turn;
+      var phone = matchMedia('(pointer: coarse)').matches;
+      var sideways = window.innerWidth > window.innerHeight;
+      turn.hidden = !(phone && sideways) || walkTurnDismissed;
     }
     function paintWalk() {
       if (!walkBtn) return;
       var c = walkCopy(), on = walker && walker.isActive();
+      var held = walker && walker.locked && walker.locked();
+      var touchOnly = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches;
       walkBtn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8.4" cy="3.1" r="1.6"/><path d="M7.2 5.4l-1 3.1 2.1 1.2.8 3.6M7.4 5.5l2.7 1.4 1.7-.9M6.2 8.5l-2.4 1.2" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg><span>' + (on ? c.orbit : c.walk) + '</span>';
       walkBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
       walkBtn.setAttribute('aria-label', on ? c.orbitAria : c.walkAria);
       document.body.classList.toggle('is-walking', !!on);
       if (walkHintEl) {
-        walkHintEl.textContent = on ? c.hint : '';
+        walkHintEl.textContent = on ? c.hint + (held || touchOnly ? '' : ' · ' + c.lock) : '';
         walkHintEl.hidden = !on;
+        /* a fresh entry gets the hint, and it lets go by itself: a game does
+           not leave a control legend across the player's view */
+        if (on) hushWalkHint(4200); else if (walkQuietTimer) { clearTimeout(walkQuietTimer); walkQuietTimer = null; }
+        /* with ?debug=1 the hint carries a live readout: pointer events seen,
+           current heading, and which movement keys are down. One glance tells
+         us whether the mouse is reaching the page at all. */
+        if (on && /(\?|&)debug=1/.test(location.search)) {
+          if (!walkDebugTimer) walkDebugTimer = setInterval(paintWalkDebug, 150);
+        } else if (walkDebugTimer) {
+          clearInterval(walkDebugTimer); walkDebugTimer = null;
+        }
       }
       if (walkPad) walkPad.hidden = !on;
+      var ex = document.querySelector('.walk-exit');
+      if (ex) {
+        ex.querySelector('span').textContent = on ? c.exit : '';
+        ex.setAttribute('aria-label', c.orbitAria);
+        ex.hidden = !on;
+      }
+      paintTurn();
     }
     function leaveWalk() {
       if (walker && walker.isActive()) walker.exit();
@@ -997,19 +1067,24 @@
       if (!walker) return;
       var cam = B.camInfo();
       var tgt = cam.tgt || [0, 0, 0];
-      walkSpawn = { x: tgt[0], z: tgt[2] };
-      /* face the way the shot was looking: from the camera toward its target */
       var p = cam.p || [0, 20, 30];
-      walkYaw = Math.atan2(tgt[0] - p[0], tgt[2] - p[2]);
+      var dx = tgt[0] - p[0], dz = tgt[2] - p[2];
+      var len = Math.hypot(dx, dz) || 1;
+      /* you arrive where the film stood, a few paces short of its subject,
+         so the first view is the shot you were already watching */
+      var back = Math.min(7, Math.max(2.5, len * 0.12));
+      walkSpawn = { x: tgt[0] - (dx / len) * back, z: tgt[2] - (dz / len) * back };
+      walkYaw = Math.atan2(tgt[0] - walkSpawn.x, tgt[2] - walkSpawn.z);
       B.pause();
       setPlayState(false);
-      walker.enter({ yaw: walkYaw });
+      /* hand the walker the retreat direction so it can find clear ground */
+      walker.enter({ yaw: walkYaw, back: [dx / len, dz / len] });
       paintWalk();
     }
     (function initWalk() {
       if (!window.ENGINE || !ENGINE.walk || !B.createWalk) return;
-      /* a field enables walking only after its own safe-bounds review */
-      if (!page.walk || page.walk.enabled !== true) return;
+      /* every field walks; a page can still opt out with walk.enabled:false */
+      if (page.walk && page.walk.enabled === false) return;
       var tools = document.querySelector('.bar-tools');
       if (!tools) return;
       walkBtn = el('button', 'tool tool-walk');
@@ -1022,44 +1097,98 @@
       });
       walker = B.createWalk({
         spawn: function () { return walkSpawn; },
-        bounds: function () {
-          return { x0: walkSpawn.x - 22, x1: walkSpawn.x + 22, z0: walkSpawn.z - 22, z1: walkSpawn.z + 22 };
-        },
-        onExit: function () { paintWalk(); }
+        /* no bounds here: the engine reads the walkable reach off the field's
+           own masses instead of a fixed box round one station */
+        onExit: function () { paintWalk(); },
+        onLock: function () { paintWalk(); }
       });
       window.MODEL_WALK = walker;
       /* warm the pilot colliders in idle time so the first entry does not
          freeze on a half-second scan */
       function warm() {
         if (!walker || walker.isActive()) return;
-        var cam = B.camInfo(), tgt = cam.tgt || [0,0,0], r = 22;
+        var cam = B.camInfo(), tgt = cam.tgt || [0,0,0], r = 70;
         walker.prepare({ x0:tgt[0]-r, x1:tgt[0]+r, z0:tgt[2]-r, z1:tgt[2]+r });
       }
+      paintTurn();
+      window.addEventListener('resize', paintTurn);
+      window.addEventListener('orientationchange', function () { setTimeout(paintTurn, 120); });
       if (window.requestIdleCallback) requestIdleCallback(warm, { timeout: 4000 });
       else setTimeout(warm, 2200);
       walkHintEl = el('p', 'walk-hint');
       walkHintEl.hidden = true;
       walkHintEl.setAttribute('aria-live', 'polite');
       document.body.appendChild(walkHintEl);
+      /* the way out. On a phone the bar is hidden while walking, so the exit
+         has to be its own control rather than a tool that just left the
+         screen. */
+      var walkExitBtn = el('button', 'walk-exit');
+      walkExitBtn.type = 'button';
+      walkExitBtn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9.6 3.2 4.8 8l4.8 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.9 8h8.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span></span>';
+      document.body.appendChild(walkExitBtn);
+      walkExitBtn.addEventListener('click', function () { leaveWalk(); });
+      /* the phone held upright sees a slot of a wide field; ask for the turn
+         once, and let the request itself be the button */
+      var walkTurn = el('button', 'walk-turn');
+      walkTurn.type = 'button';
+      walkTurn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="7.5" y="3" width="9" height="18" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M19 8.5a8 8 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M21.4 10.4 19 8.5l-2.4 1.9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span>';
+      document.body.appendChild(walkTurn);
+      walkTurn.addEventListener('click', function () {
+        /* the browser cannot force the rotation; a fullscreen request is the
+           honest version of "give me the whole screen", and it is only made
+           from this deliberate tap */
+        var root = document.documentElement;
+        var req = root.requestFullscreen || root.webkitRequestFullscreen;
+        if (req) { try { req.call(root); } catch (e) {} }
+        walkTurn.hidden = true;
+        walkTurnDismissed = true;
+      });
       walkPad = el('div', 'walk-pad');
       walkPad.hidden = true;
       walkPad.setAttribute('aria-hidden', 'true');
+      /* the compass rose: four cardinal ticks long, four diagonal short */
+      for (var ti = 0; ti < 8; ti++) {
+        var tick = el('span', 'walk-tick' + (ti % 2 === 0 ? ' is-major' : ''));
+        walkPad.appendChild(tick);
+        (function (t, i) {
+          var deg = i * 45;
+          t.style.transform = 'rotate(' + deg + 'deg) translateY(-46px)';
+        })(tick, ti);
+      }
       walkPadKnob = el('span', 'walk-knob');
       walkPad.appendChild(walkPadKnob);
       document.body.appendChild(walkPad);
+      var walkDot = el('span', 'walk-dot');
+      walkDot.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(walkDot);
       var padPointer = null;
+      var knobTravel = 30;
+      /* a stick is a position, not a delta: the knob follows the thumb exactly
+         while it is inside the ring, and the vector is the offset from the
+         ring's centre. The ring is 104-118 px but the touch target is padded
+         to 48 px beyond it, so the thumb can land a little wide. */
       function padMove(e) {
         if (!walker.isActive()) return;
         var r = walkPad.getBoundingClientRect();
-        var x = (e.clientX - (r.left + r.width / 2)) / (r.width * .42);
-        var y = (e.clientY - (r.top + r.height / 2)) / (r.height * .42);
-        x = Math.max(-1, Math.min(1, x)); y = Math.max(-1, Math.min(1, y));
+        var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        var dx = e.clientX - cx, dy = e.clientY - cy;
+        var lim = r.width * 0.42;
+        var d = Math.hypot(dx, dy) || 1;
+        var k = Math.min(1, lim / d);
+        var x = (dx * k) / lim, y = (dy * k) / lim;
         walker.setPad(x, y);
-        walkPadKnob.style.transform = 'translate(' + (x * 26).toFixed(1) + 'px,' + (y * 26).toFixed(1) + 'px)';
+        knobTravel = r.width * 0.30;
+        walkPadKnob.style.transform = 'translate(' + (x * knobTravel).toFixed(1) + 'px,' + (y * knobTravel).toFixed(1) + 'px)';
+        if (Math.hypot(x, y) > 0.28) hushWalkHint(1200);
       }
-      walkPad.addEventListener('pointerdown', function (e) {
-        padPointer = e.pointerId; padMove(e); try { walkPad.setPointerCapture(e.pointerId); } catch (err) {} e.preventDefault();
-      });
+      function padStart(e) {
+        padPointer = e.pointerId;
+        walkPad.classList.add('is-live');
+        padMove(e);
+        try { walkPad.setPointerCapture(e.pointerId); } catch (err) {}
+        e.preventDefault();
+      }
+      walkPad.addEventListener('pointerdown', padStart);
       walkPad.addEventListener('pointermove', function (e) {
         if (padPointer === e.pointerId) { padMove(e); e.preventDefault(); }
       });
@@ -1067,6 +1196,7 @@
         walkPad.addEventListener(n, function (e) {
           if (padPointer !== e.pointerId) return;
           padPointer = null; walker.setPad(0, 0);
+          walkPad.classList.remove('is-live');
           walkPadKnob.style.transform = 'translate(0,0)';
         });
       });

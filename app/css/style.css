@@ -100,10 +100,15 @@ svg { display: block; }
    below them. One plate of type, not two things laid side by side. */
 .brand-name { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 5px; }
 .brand-en { display: inline-flex; align-items: baseline; white-space: nowrap; }
+/* the Arabic name sits beside the wordmark, on the same baseline, ahead of
+   the kind: the plate is named in both scripts in one reading */
 .brand-ar {
-  font-family: var(--arabic); font-size: 13px; line-height: 1;
-  letter-spacing: 0.01em; color: var(--ink-3); margin-inline-start: 0;
-  white-space: nowrap;
+  font-family: var(--arabic); font-size: 15px; line-height: 1;
+  letter-spacing: 0.01em; color: var(--ink-3);
+  /* physical margin: the span carries dir="rtl", so an inline-start margin
+     would land on its far side and collapse the gap */
+  margin-left: 15px; white-space: nowrap;
+  transform: translateY(1px);
 }
 body.is-ur .brand-ar { display: none; }
 .brand em {
@@ -117,8 +122,8 @@ body.is-ur .brand-ar { display: none; }
 .bar-tools { display: flex; align-items: center; gap: 3px; flex: none; }
 .tool {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  height: 42px; padding: 0 11px;
-  border-radius: 0;
+  height: 42px; padding: 0 12px;
+  border-radius: 999px;
   font-size: 14px; line-height: 1; color: var(--ink-3);
   white-space: nowrap;
   transition: color 0.2s var(--ease), background 0.2s var(--ease);
@@ -148,19 +153,20 @@ body.is-ur .brand-ar { display: none; }
 .legend {
   position: fixed;
   top: calc(var(--bar-h) + env(safe-area-inset-top, 0px) + 14px);
-  inset-inline-end: var(--edge); z-index: 9;
+  /* pinned physically: the key keeps its corner when the language flips */
+  right: var(--edge); z-index: 9;
   display: flex; flex-direction: column; gap: 7px;
   max-width: 310px;
   padding: 11px 14px 12px 12px;
   background: var(--page);
   border: 0;
-  border-inline-start: 3px solid var(--brass-ink);
-  border-radius: 0;
+  border-left: 3px solid var(--brass-ink);
+  border-radius: 10px;
 }
 .legend-row { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.4; color: var(--ink-3); }
 .legend-row b { color: var(--ink); font-weight: 500; }
 .legend-detail { color: var(--ink-3); }
-.legend-row .swatch { width: 9px; height: 9px; flex: none; border-radius: 0; }
+.legend-row .swatch { width: 9px; height: 9px; flex: none; border-radius: 2px; }
 .legend-m .swatch { background: var(--page); border: 1.5px solid var(--ink); }
 .legend-q .swatch { background: var(--ink); }
 
@@ -169,16 +175,17 @@ body.is-ur .brand-ar { display: none; }
 .hud-label {
   position: absolute; transform: translate(-50%, -130%);
   font-size: 12.5px; line-height: 1.35; color: var(--ink); font-family: var(--sans);
-  background: var(--page);
+  /* a hair of transparency so the ground reads through; the copy stays opaque */
+  background: rgb(217 216 209 / 0.92);
   border: 0;
-  border-inline-start: 3px solid var(--brass-ink);
-  padding: 4px 8px 4px 7px; border-radius: 0;
+  border-left: 3px solid var(--brass-ink);
+  padding: 4px 9px 4px 8px; border-radius: 4px 999px 999px 4px;
   white-space: nowrap; will-change: left, top;
 }
-.hud-label.is-side { background: var(--page); border-inline-start-color: var(--brass-ink); color: var(--brass-ink); font-weight: 600; }
-.hud-label.is-event { border-inline-start-color: var(--brass-ink); background: var(--ink); color: var(--page); }
-.hud-label.is-land { background: var(--page); border: 0; color: var(--ink-2); padding: 3px 6px; font-size: 12px; letter-spacing: 0.01em; }
-.hud-label.is-land-name { background: var(--page); border-inline-start-width: 0; color: var(--ink-2); }
+.hud-label.is-side { background: rgb(217 216 209 / 0.92); border-left-color: var(--brass-ink); color: var(--brass-ink); font-weight: 600; }
+.hud-label.is-event { border-left-color: var(--brass-ink); background: rgb(22 21 15 / 0.9); color: var(--page); }
+.hud-label.is-land { background: rgb(217 216 209 / 0.9); border: 0; color: var(--ink-2); padding: 3px 6px; font-size: 12px; letter-spacing: 0.01em; }
+.hud-label.is-land-name { background: rgb(217 216 209 / 0.9); border-left-width: 0; color: var(--ink-2); }
 @media (max-width: 700px) {
   .hud-label.is-far { display: none; }
   .hud-label { font-size: 11.5px; padding: 4px 7px; }
@@ -212,8 +219,8 @@ body.is-ur .brand-ar { display: none; }
 #playBtn {
   display: inline-flex; align-items: center; justify-content: center; gap: 9px; flex: none;
   position: relative;
-  height: var(--deck-h); min-width: 94px; padding: 0 15px;
-  border: 0;
+  height: var(--deck-h); min-width: 94px; padding: 0 16px;
+  border: 0; border-radius: 999px;
   background: var(--ink); color: var(--page);
   font-size: 14px; font-weight: 500; letter-spacing: 0.005em;
   transition: background 0.2s var(--ease), color 0.2s var(--ease), transform 0.12s var(--ease);
@@ -221,6 +228,10 @@ body.is-ur .brand-ar { display: none; }
 #playBtn::after { display: none; }
 html[dir="rtl"] #playBtn { padding-bottom: 6px; }
 #playBtn .glyph { color: var(--brass-lt); }
+/* the label is set, not shouted: a tight lowercase beside the mark */
+#playBtn .txt { font-size: 13.5px; font-weight: 500; letter-spacing: 0.02em; line-height: 1; }
+/* Nastaliq needs the extra point or the bowl of the word closes up */
+html[dir="rtl"] #playBtn .txt { font-size: 15.5px; letter-spacing: 0; }
 #playBtn:hover { background: #2d2a20; }
 #playBtn:hover .glyph { color: var(--brass-lt); }
 #playBtn:active { transform: scale(0.975); }
@@ -232,14 +243,31 @@ html[dir="rtl"] #playBtn { padding-bottom: 6px; }
 .glyph .i-pause { display: none; }
 /* the tape runs right-to-left in Urdu: the play mark points the way the
    timeline does, not against it */
+
+/* A language TOGGLE changes the words, not the furniture: the bar and the
+   deck keep their physical order (brand left, tools right, transport from the
+   left) and only the text inside turns rtl. A full RTL locale build would
+   mirror the layout; an in-place toggle that did so would jump under the
+   viewer's finger. The directional affordances still mirror, because the
+   reading direction really has changed. */
+html[dir="rtl"] .bar,
+html[dir="rtl"] .deck-row { direction: ltr; }
+/* the words turn, the furniture does not: marks, swatches and chevrons keep
+   their slots in both languages */
+html[dir="rtl"] .brand-name,
+html[dir="rtl"] .tool > span,
+html[dir="rtl"] #playBtn .txt,
+html[dir="rtl"] .legend-row > span[data-i18n],
+html[dir="rtl"] .deck-phase,
+html[dir="rtl"] .speed-menu button { direction: rtl; }
 [dir="rtl"] .glyph svg { transform: scaleX(-1); }
 #playBtn[aria-pressed="true"] .i-play { display: none; }
 #playBtn[aria-pressed="true"] .i-pause { display: block; }
 
 .deck-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px; flex: none;
-  height: var(--deck-h); min-width: 46px; padding: 0 10px;
-  border-radius: 0;
+  height: var(--deck-h); min-width: 46px; padding: 0 11px;
+  border-radius: 999px;
   font-size: 14px; color: var(--ink-3);
   white-space: nowrap; font-variant-numeric: tabular-nums;
   transition: color 0.2s var(--ease), background 0.2s var(--ease);
@@ -299,16 +327,16 @@ html[dir="rtl"] #playBtn { padding-bottom: 6px; }
   min-width: 96px; padding: 5px;
   background: var(--page);
   border: 2px solid var(--ink);
-  border-radius: 0;
+  border-radius: 10px;
 }
 .speed-menu button {
   display: flex; align-items: center; justify-content: space-between; gap: 14px;
   width: 100%; height: 38px; padding: 0 9px;
-  border-radius: 0;
   font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums;
   transition: background 0.15s var(--ease), color 0.15s var(--ease);
 }
 .speed-menu button:hover { background: rgba(22, 21, 15, 0.06); color: var(--ink); }
+.speed-menu button { border-radius: 7px; }
 .speed-menu button::after { content: ''; width: 5px; height: 5px; border-radius: 50%; background: transparent; }
 .speed-menu button[aria-checked="true"] { color: var(--ink); }
 .speed-menu button[aria-checked="true"]::after { background: var(--brass-ink); }
@@ -400,7 +428,7 @@ dialog.atlas:focus-visible,
 .atlas-close {
   flex: none; display: inline-flex; align-items: center; justify-content: center;
   width: 46px; height: 46px;
-  border: 1px solid var(--line); border-radius: 0;
+  border: 1px solid var(--line); border-radius: 12px;
   color: var(--muted);
   transition: color 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
 }
@@ -500,13 +528,18 @@ a.atlas-row:hover .atlas-flag svg { color: var(--brass); transform: translateX(4
   :root { --deck-h: 44px; }
   .brand { font-size: 29px; }
   .brand-link { font-size: 29px; }
-  .brand-ar { font-size: 12px; }
+  .brand-ar { font-size: 14px; margin-left: 12px; }
   .deck-row { gap: 11px; }
   #playBtn { padding: 0 16px; }
   /* below this width the model's own phase caption names the phase and the
      track stays a scrubber, so no segment label can clip */
   .seg .name { display: none; }
   .atlas-row { grid-template-columns: 62px minmax(0, 1fr) auto 48px; gap: 14px; }
+  /* the longest field name and seven tools cannot share a phone bar: the walk
+     tool becomes its glyph there, like the battles one */
+  .tool-walk span { display: none; }
+  .tool-walk { padding: 0 9px; }
+  .tool-walk svg { width: 17px; height: 17px; }
 }
 
 /* ------------------------------ phone */
@@ -518,7 +551,10 @@ a.atlas-row:hover .atlas-flag svg { color: var(--brass); transform: translateX(4
   .brand .mark { width: 10px; height: 13px; }
   .brand em { display: none; }
   .brand-name { gap: 4px; }
-  .brand-ar { font-size: 12px; }
+  /* the parallel Arabic title cannot share a 390 px bar with seven tools: the
+     Urdu switch already gives the second language, and the field's Arabic is
+     on its labels. Below 430 it stands down rather than riding over the tools. */
+  .brand-ar { display: none; }
   /* six tools cannot spell themselves at 390 px: the glyph carries each one */
   .tool-battles > span, .tool-battles .chev { display: none; }
   .bar-tools { gap: 1px; }
@@ -713,69 +749,186 @@ body.is-ur .atlas-keys b { unicode-bidi: isolate; direction: ltr; display: inlin
 }
 .tool-walk[aria-pressed="true"] { color: var(--brass-ink); }
 body.is-walking .legend { opacity: 0; pointer-events: none; }
-body.is-walking #gl { cursor: grab; }
-body.is-walking #gl.is-dragging { cursor: grabbing; }
+/* the walk control reads as engaged, and a small brass dot marks the eye line */
+.tool-walk[aria-pressed="true"] { color: var(--page); background: var(--brass-ink); }
+.tool-walk[aria-pressed="true"]:hover { background: #7a5a12; }
+.walk-dot {
+  position: fixed; left: 50%; top: 50%; z-index: 12;
+  width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%; background: var(--page);
+  border: 1.5px solid var(--brass-ink);
+  pointer-events: none; opacity: 0; transition: opacity 0.25s var(--ease);
+}
+body.is-walking .walk-dot { opacity: 0.9; }
+body.is-walking .deck-phase { color: var(--ink-2); }
+/* walking is not a drag: a pointer when free, none when captured */
+body.is-walking #gl { cursor: default; }
+body.is-walking.is-locked #gl { cursor: none; }
+body.is-walking.is-locked { cursor: none; }
 
+/* ------------------------------ the field is full-screen while you walk.
+   A game hides its HUD when the player takes the controls: the transport,
+   the legend and the bar step back, and the only things left are the thumb,
+   a compass rose and one way out. */
+body.is-walking .deck { opacity: 0; pointer-events: none; transform: translateY(6px); }
+body.is-walking .bar { opacity: 0; pointer-events: none; }
+body.is-walking .label-layer, body.is-walking .tags { opacity: 0.55; }
+.deck { transition: opacity 0.28s var(--ease), transform 0.28s var(--ease); }
+.bar { transition: opacity 0.28s var(--ease); }
+
+/* the way out: a real control, top-left, where a game puts its pause */
+.walk-exit {
+  position: fixed; z-index: 15;
+  top: calc(var(--bar-h) + 14px + env(safe-area-inset-top, 0px));
+  left: max(var(--edge), env(safe-area-inset-left, 0px));
+  display: none; align-items: center; gap: 7px;
+  min-height: 40px; padding: 0 13px 0 10px;
+  background: rgba(22, 21, 15, 0.82);
+  color: var(--page);
+  border: 0; border-radius: 20px;
+  font-family: var(--sans); font-size: 12px; letter-spacing: 0.06em;
+  cursor: pointer;
+}
+body.is-walking .walk-exit:not([hidden]) { display: inline-flex; }
+.walk-exit svg { width: 13px; height: 13px; flex: none; }
+.walk-exit:hover { background: rgba(22, 21, 15, 0.95); }
+.walk-exit:focus-visible { outline: 2px solid var(--brass-soft); outline-offset: 2px; }
+html[dir="rtl"] .walk-exit { font-family: var(--urdu); font-size: 13px; letter-spacing: 0; }
+
+/* the hint is a nudge, not a banner: it fades on its own once the player has
+   moved, the way a first-time prompt does in a game */
 .walk-hint {
   position: fixed;
-  left: 50%; bottom: calc(var(--deck-h) + 66px + env(safe-area-inset-bottom, 0px));
+  left: 50%; bottom: calc(var(--deck-h) + 74px + env(safe-area-inset-bottom, 0px));
   z-index: 12;
   transform: translateX(-50%);
-  max-width: min(560px, calc(100vw - 32px));
-  margin: 0; padding: 8px 12px 8px 10px;
-  background: rgba(217, 216, 209, 0.96);
-  color: var(--ink);
-  border: 0;
-  border-inline-start: 2px solid var(--brass-ink);
-  border-radius: 0;
-  font-size: 12px; line-height: 1.35; text-align: center;
+  max-width: min(460px, calc(100vw - 40px));
+  margin: 0; padding: 9px 14px;
+  background: rgba(22, 21, 15, 0.8);
+  color: var(--page);
+  border: 0; border-radius: 999px;
+  font-size: 12px; line-height: 1.4; text-align: center;
+  letter-spacing: 0.015em;
   pointer-events: none;
+  transition: opacity 0.7s var(--ease);
 }
-html[dir="rtl"] .walk-hint { font-family: var(--urdu); font-size: 13px; line-height: 2; }
+.walk-hint.is-quiet { opacity: 0; }
+html[dir="rtl"] .walk-hint { font-family: var(--urdu); font-size: 13px; line-height: 1.9; }
 
+/* ------------------------------ the thumbstick.
+   Not a disc with a dot in it: a compass rose, with the eight points marked
+   and the knob riding inside it, so the pad reads as an instrument of the
+   same make as the ruler. It sits where a left thumb rests and it is the only
+   thing on the field while walking. Flat fills only — a translucent wash over
+   the model, an ink ring, a paper knob. */
 .walk-pad {
   position: fixed;
-  left: max(16px, env(safe-area-inset-left, 0px));
-  bottom: calc(var(--deck-h) + 26px + env(safe-area-inset-bottom, 0px));
-  z-index: 13;
-  width: 104px; height: 104px;
+  left: max(18px, env(safe-area-inset-left, 0px));
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 14;
+  width: 118px; height: 118px;
   border-radius: 50%;
   touch-action: none;
-  background: rgba(217, 216, 209, 0.88);
-  border: 2px solid var(--ink);
+  -webkit-user-select: none; user-select: none;
+  background: rgba(22, 21, 15, 0.33);
+  border: 1px solid rgba(217, 216, 209, 0.55);
 }
+.walk-pad[hidden] { display: none !important; }
+/* the rose: eight ticks, each a real element so the ring reads at a glance */
+.walk-tick {
+  position: absolute; left: 50%; top: 50%;
+  width: 1px; height: 7px;
+  margin: -3.5px 0 0;
+  transform-origin: 50% 50%;
+  background: rgba(217, 216, 209, 0.6);
+  pointer-events: none;
+}
+.walk-tick.is-major { height: 10px; margin-top: -5px; background: rgba(217, 216, 209, 0.85); }
 .walk-knob {
   position: absolute; left: 50%; top: 50%;
-  width: 42px; height: 42px; margin: -21px 0 0 -21px;
+  width: 52px; height: 52px; margin: -26px 0 0 -26px;
   border-radius: 50%;
-  background: var(--brass-ink);
+  background: var(--page);
+  border: 2px solid rgba(22, 21, 15, 0.2);
   pointer-events: none;
-  transition: transform 0.06s linear;
+  transition: transform 0.05s linear, background 0.12s linear, border-color 0.12s linear;
 }
+.walk-pad.is-live .walk-knob { background: var(--brass-soft); border-color: var(--brass-ink); }
 @media (hover: hover) and (pointer: fine) {
   .walk-pad { display: none !important; }
 }
 @media (min-width: 901px) {
   .walk-pad { display: none !important; }
 }
-@media (max-width: 900px) {
-  .tool-walk span { display: none; }
-  .tool-walk { padding: 0 8px; }
-  .tool-walk svg { width: 16px; height: 16px; }
+
+/* the turn-the-phone invitation. The model is landscape architecture: on a
+   portrait phone a field is a slot, and a game asks you to turn the device
+   rather than pretending the slot is the view. */
+.walk-turn {
+  position: fixed; z-index: 16;
+  left: max(14px, env(safe-area-inset-left, 0px));
+  top: calc(var(--bar-h) + 14px + env(safe-area-inset-top, 0px));
+  display: none;
+  align-items: center; gap: 8px;
+  max-width: 168px;
+  padding: 10px 12px;
+  background: rgba(22, 21, 15, 0.78);
+  color: var(--page);
+  border: 0; border-radius: 12px;
+  font-family: var(--sans); font-size: 11px; line-height: 1.35;
+  letter-spacing: 0.01em;
+  cursor: pointer;
 }
+.walk-turn svg { width: 20px; height: 20px; flex: none; opacity: 0.9; }
+.walk-turn:not([hidden]) { display: inline-flex; }
+.walk-turn:focus-visible { outline: 2px solid var(--brass-soft); outline-offset: 2px; }
+html[dir="rtl"] .walk-turn { font-family: var(--urdu); font-size: 12.5px; line-height: 1.85; }
+/* upright, or a pointer device: no invitation needed */
+@media (orientation: portrait), (hover: hover) and (pointer: fine) {
+  .walk-turn:not([hidden]) { display: none; }
+}
+
+/* ------------------------------ portrait framing for the walk.
+   A portrait phone sees a narrow slot of a wide field. The field itself
+   cannot be re-projected, but the view can be: the walker's eye sits lower
+   and the lens opens, so the ground and the horizon both read and the player
+   is not looking at a letterbox. */
+body.is-walking.is-portrait #gl { }
+
 @media (max-width: 700px) {
   .walk-hint {
-    top: calc(54px + env(safe-area-inset-top, 0px) + 10px);
-    bottom: auto;
-    left: 16px; right: 16px; transform: none;
-    max-width: none;
-    padding: 7px 10px;
+    top: auto;
+    bottom: calc(148px + env(safe-area-inset-bottom, 0px));
+    left: 50%; right: auto; transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100vw - 56px);
+    padding: 7px 11px;
     font-size: 11px;
   }
-  .brand { margin-right: 6px; }
   html[dir="rtl"] .walk-hint { font-size: 12px; }
   .walk-pad {
-    width: 92px; height: 92px;
-    bottom: calc(var(--deck-h) + 54px + env(safe-area-inset-bottom, 0px));
+    width: 104px; height: 104px;
+    left: max(14px, env(safe-area-inset-left, 0px));
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   }
+  .walk-knob { width: 46px; height: 46px; margin: -23px 0 0 -23px; }
+  .walk-exit {
+    top: calc(12px + env(safe-area-inset-top, 0px));
+    min-height: 38px;
+  }
+  .walk-turn {
+    max-width: 150px;
+    padding: 9px 10px;
+    font-size: 10.5px;
+  }
+}
+
+/* the narrowest phones cannot hold a long model name and seven tools on one
+   line: the head takes two rows there rather than letting the title run under
+   the tools. Placed last so it wins over the phone root variables. */
+@media (max-width: 380px) {
+  :root { --bar-h: 100px; }
+  .bar { height: auto; min-height: calc(var(--bar-h) + env(safe-area-inset-top, 0px)); flex-wrap: wrap; row-gap: 2px; padding-bottom: 6px; }
+  .brand { flex: 0 0 100%; }
+  .bar-tools { flex: 0 0 100%; justify-content: flex-end; }
 }
