@@ -345,6 +345,7 @@
     var lid = new THREE.Mesh(new THREE.PlaneGeometry(T, T), new THREE.MeshBasicMaterial({ color: opts.lidColor || 0x2a251d }));
     lid.rotation.x = -Math.PI / 2;
     lid.position.y = opts.lidY || -6.5;
+    lid.userData.terrain = true;
     ctx.scene.add(lid);
     var groundMat = opts.material || new THREE.MeshStandardMaterial({
       vertexColors: true, roughness: 1, metalness: 0,
@@ -353,6 +354,7 @@
     });
     var ground = new THREE.Mesh(groundGeo, groundMat);
     ground.receiveShadow = true;
+    ground.userData.terrain = true;
     ctx.scene.add(ground);
     return { ground: ground, lid: lid };
   };
@@ -2344,7 +2346,7 @@
         if (!moved) break;
       }
       return p;
-    }
+    },
   };
 
   /* ------------------------------ ground walking.
@@ -2356,9 +2358,9 @@
     cfg = cfg || {};
     var T = THREE;
     var eye = cfg.eye || 1.62;
-    var radius = cfg.radius || 0.24;
-    var walkSpeed = cfg.walkSpeed || 1.4;
-    var fastSpeed = cfg.fastSpeed || 2.2;
+    var radius = cfg.radius || 0.15;
+    var walkSpeed = cfg.walkSpeed || 2.4;
+    var fastSpeed = cfg.fastSpeed || 5.4;
     var canvas = ctx.canvas;
     var ground = cfg.ground || function () { return 0; };
     var vols = cfg.volumes || function () { return []; };
@@ -2366,15 +2368,48 @@
     var keys = {}, look = null, prev = new T.Vector3();
     var pad = { x: 0, y: 0 }, padId = null;
     var last = 0, steps = 0;
+    /* movement is integrated on a fixed step so a slow frame still walks the
+       same distance, and the body carries momentum instead of snapping */
+    var FIXED = 1 / 60, acc = 0;
+    var vel = { x: 0, z: 0 }, bobT = 0, bobY = 0, roll = 0, blocked = 0, stuck = 0;
+    /* which way round an obstacle the body is committed to: flipping sides
+       every frame made it shuttle on the spot instead of walking past */
+    var slideSign = 0, slideHold = 0, escapes = 0;
+    /* Progress is measured as the best ground gained ALONG the direction the
+       player is asking for: a high-water mark, the way a death-run counter
+       in a shooter works. Distance moved is the wrong test: a body wedged
+       between two jambs shuffles three centimetres back and forth at a
+       walking pace, which any "did it move?" check reads as success, so the
+       escape never armed and the walker ground in place forever. Sideways
+       shuffle never raises the mark; only real forward ground does. */
+    var progOX = 0, progOZ = 0, progBest = 0, progT = 0, progDirX = 0, progDirZ = 0;
+    var detraps = 0, unstickTries = 0, unstickOks = 0, unstickFails = 0;
+    var trace = [], tracing = false;
+    var footY = 0;
     var scene = ctx.scene;
-    var solid = new Map();
+    var solid = new Map(), solidHi = new Map();
     var solidCache = {};
-    var CELL = 0.4;
+    var extCache = {};
+    var CELL = 0.22;
     var buildMs = 0;
     var v = new T.Vector3(), a = new T.Vector3(), b = new T.Vector3(), c = new T.Vector3();
 
     function cellKey(x, z) { return Math.floor(x / CELL) + ',' + Math.floor(z / CELL); }
-    function occupied(x, z) { return solid.has(cellKey(x, z)); }
+    /* a cell remembers both where its lowest obstacle starts and where its
+       highest ends. One number was wrong both ways: a paving slab and a wall
+       are identical in plan, and an arch overhead made every cell beneath it
+       read as solid. A cell blocks only when its obstacle stands at foot
+       height and rises past the step. */
+    /* One number for "a step, not a wall". It used to be 0.36 here and 0.45 in
+       the ground-rise test, so a 40 cm paving lip that the ground test
+       happily accepted read as a wall in the cell grid and stopped the walker
+       dead in open sand. The two must agree, and they must agree on the more
+       generous of the two: a person steps 45 cm. */
+    var STEP_UP = 0.45;
+    function cellRange(x, z) {
+      var k = cellKey(x, z);
+      return [solid.get(k), solidHi.get(k)];
+    }
 
     /* A one-time coarse occupancy scan for walking. Only triangles crossing
        body height become cells: roofs, floors and ground are ignored, walls,
@@ -2384,17 +2419,18 @@
       var started = performance.now();
       var cacheKey = [lim.x0, lim.x1, lim.z0, lim.z1].map(function (n) { return Math.round(n / 4); }).join(':');
       if (solidCache[cacheKey]) {
-        solid = solidCache[cacheKey];
+        solid = solidCache[cacheKey].lo; solidHi = solidCache[cacheKey].hi;
+        extCache[cacheKey] = extCache[cacheKey] || null;
         buildMs = 0;
         return solid.size;
       }
-      solid = new Map();
+      solid = new Map(); solidHi = new Map();
       if (!scene) return 0;
       var minX = lim.x0, maxX = lim.x1, minZ = lim.z0, maxZ = lim.z1;
       scene.updateMatrixWorld(true);
       scene.traverse(function (o) {
         if (!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh) return;
-        if (o.userData && (o.userData.dynamicRoot || o.userData.keep)) return;
+        if (o.userData && (o.userData.dynamicRoot || o.userData.keep || o.userData.terrain)) return;
         if (!o.visible) return;
         var g = o.geometry;
         if (!g || !g.attributes || !g.attributes.position) return;
@@ -2414,6 +2450,16 @@
           if (cx < minX - 2 || cx > maxX + 2 || cz < minZ - 2 || cz > maxZ + 2) continue;
           var gy = ground(cx, cz);
           if (ymax < gy + .22 || ymin > gy + 2.25) continue;
+          /* a walkable surface is horizontal-ish: floors, decks, slopes. The
+             heightfield already owns those, and marking them solid walled the
+             walker into the terrain on every incline. */
+          var e1x = b.x - a.x, e1y = b.y - a.y, e1z = b.z - a.z;
+          var e2x = c.x - a.x, e2y = c.y - a.y, e2z = c.z - a.z;
+          var nx = e1y * e2z - e1z * e2y;
+          var ny = e1z * e2x - e1x * e2z;
+          var nz = e1x * e2y - e1y * e2x;
+          var nl = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
+          if (Math.abs(ny / nl) > 0.72) continue;
           var x0 = Math.min(a.x, b.x, c.x), x1 = Math.max(a.x, b.x, c.x);
           var z0 = Math.min(a.z, b.z, c.z), z1 = Math.max(a.z, b.z, c.z);
           if (x1 - x0 > 8 || z1 - z0 > 8) continue;
@@ -2421,22 +2467,97 @@
           var iz0 = Math.floor(z0 / CELL), iz1 = Math.floor(z1 / CELL);
           if ((ix1 - ix0 + 1) * (iz1 - iz0 + 1) > 400) continue;
           for (var ix = ix0; ix <= ix1; ix++) for (var iz = iz0; iz <= iz1; iz++) {
-            solid.set(ix + ',' + iz, 1);
+            var ck = ix + ',' + iz;
+            var was = solid.get(ck);
+            if (was === undefined || ymin < was) solid.set(ck, ymin);
+            var hi = solidHi.get(ck);
+            if (hi === undefined || ymax > hi) solidHi.set(ck, ymax);
           }
         }
       });
       buildMs = +(performance.now() - started).toFixed(1);
-      solidCache[cacheKey] = solid;
+      /* the walkable area is where the field's masses are, not an arbitrary
+         box around one station: read the extents back off the grid */
+      var e = { x0: 1e9, x1: -1e9, z0: 1e9, z1: -1e9 };
+      solid.forEach(function (v, k) {
+        var parts = k.split(',');
+        var x = (+parts[0] + 0.5) * CELL, z = (+parts[1] + 0.5) * CELL;
+        if (x < e.x0) e.x0 = x; if (x > e.x1) e.x1 = x;
+        if (z < e.z0) e.z0 = z; if (z > e.z1) e.z1 = z;
+      });
+      extCache[cacheKey] = solid.size ? e : null;
+      solidCache[cacheKey] = { lo: solid, hi: solidHi };
       return solid.size;
     }
-    function freeSpot(x, z, lim) {
-      if (!occupied(x, z)) return { x:x, z:z };
-      for (var r = 1; r <= 24; r++) {
+    function solidAt(x, z, feet) {
+      var r = cellRange(x, z), lo = r[0], hi = r[1];
+      if (lo === undefined) return false;
+      var f = (feet === undefined ? -1e9 : feet) + STEP_UP;
+      return lo <= f && hi > f;
+    }
+    function blockedAt(x, z, feet) {
+      if (solidAt(x, z, feet)) return true;
+      for (var i = 0; i < 6; i++) {
+        var an = i * Math.PI / 3;
+        if (solidAt(x + Math.cos(an) * radius, z + Math.sin(an) * radius, feet)) return true;
+      }
+      return false;
+    }
+    /* a body needs a bubble, not a point: an arrival that clears only the
+       centre still reads as standing inside the tent */
+    /* a spot is only clear if it is clear of the scene AND of the wall volumes
+       (the mosque's arcade is boxes: an arrival inside one is boxed in) */
+    function inVolume(x, z, feet) {
+      var list = vols() || [];
+      for (var i = 0; i < list.length; i++) {
+        var b = expanded(list[i], radius);
+        if (feet + 1.7 < b.y0 || feet > b.y1) continue;
+        if (x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1) return true;
+      }
+      return false;
+    }
+    function depenetrate(v) {
+      var list = vols() || [];
+      if (!list.length) return v;
+      for (var pass = 0; pass < 6; pass++) {
+        var moved = false;
+        for (var i = 0; i < list.length; i++) {
+          var b = expanded(list[i], radius);
+          if (v.y < b.y0 || v.y > b.y1) continue;
+          if (ENGINE.built.pushOut(v, b, 0)) moved = true;
+        }
+        if (!moved) break;
+      }
+      return v;
+    }
+    function clearBubble(x, z, feet) {
+      if (blockedAt(x, z, feet) || inVolume(x, z, feet)) return false;
+      for (var i = 0; i < 8; i++) {
+        var an = i * Math.PI / 4;
+        for (var r = 0.3; r <= 1.15; r += 0.28) {
+          if (blockedAt(x + Math.cos(an) * r, z + Math.sin(an) * r, feet)) return false;
+        }
+      }
+      return true;
+    }
+    /* how far can you walk out of this spot, not just stand in it? a distance,
+       not a yes/no: in a colonnade the least-bad direction still beats a
+       corner, and a hard 6.5 m test would reject every interior spot */
+    function clearRun(x, z, dx, dz, feet) {
+      var d = 0.5;
+      for (; d <= 8; d += 0.55) {
+        if (blockedAt(x + dx * d, z + dz * d, feet)) break;
+      }
+      return d;
+    }
+    function freeSpot(x, z, lim, feet) {
+      if (clearBubble(x, z, feet)) return { x:x, z:z };
+      for (var r = 1; r <= 40; r++) {
         for (var k = 0; k < r * 8; k++) {
           var an = k / (r * 8) * Math.PI * 2;
           var px = x + Math.cos(an) * r * CELL, pz = z + Math.sin(an) * r * CELL;
           if (px < lim.x0 || px > lim.x1 || pz < lim.z0 || pz > lim.z1) continue;
-          if (!occupied(px, pz)) return { x:px, z:pz };
+          if (clearBubble(px, pz, feet)) return { x:px, z:pz };
         }
       }
       return { x:x, z:z };
@@ -2458,9 +2579,10 @@
       var p = b.clone();
       /* the local occupancy scan: try the full move, then each axis alone, so
          a wall stops the walker instead of dragging him through it */
-      if (occupied(p.x, p.z)) {
-        if (!occupied(p.x, a.z)) p.z = a.z;
-        else if (!occupied(a.x, p.z)) p.x = a.x;
+      var ft = p.y - eye;
+      if (blockedAt(p.x, p.z, ft)) {
+        if (!blockedAt(p.x, a.z, ft)) p.z = a.z;
+        else if (!blockedAt(a.x, p.z, ft)) p.x = a.x;
         else { p.x = a.x; p.z = a.z; }
       }
       var moved = false;
@@ -2470,58 +2592,283 @@
           var box = expanded(list[i], radius);
           var y0 = box.y0, y1 = box.y1;
           if (p.y < y0 || p.y > y1) continue;
-          if (ENGINE.built.pushOut(p, box, 0)) { moved = true; continue; }
-          var t = ENGINE.built.hit(a, p, box);
-          if (t !== null && t > 0.0001) {
-            var dx = p.x - a.x, dz = p.z - a.z;
-            var len = Math.sqrt(dx * dx + dz * dz);
-            var back = Math.max(0.02, t - (len > 0.001 ? Math.min(0.5, radius / len) : 0));
-            p.set(a.x + dx * back, p.y, a.z + dz * back);
-            moved = true;
-          }
+          /* push out, never truncate: a step is 4 cm, so nothing can tunnel a
+             1.2 m wall, and pushing keeps the tangential part of the move: the
+             ray-truncation collapsed every step to millimetres whenever the
+             body was already touching the wall's inflated surface. */
+          if (ENGINE.built.pushOut(p, box, 0)) { moved = true; }
         }
         if (!moved) break;
       }
+      /* push-out can oscillate between two overlapping boxes and end inside
+         one of them; a move that finishes inside a wall is not a move */
+      if (blockedAt(p.x, p.z, p.y - eye) || inVolume(p.x, p.z, p.y - eye)) return a.clone();
       return p;
     }
+    /* How far the body could keep walking if it set off this way. Used both to
+       rank escape directions and to tell a wall the player can steer around
+       from a pocket that has closed on them. */
+    function localRun(x, z, dx, dz, feet) {
+      var run = 0;
+      for (var d = 0.35; d <= 2.6; d += 0.35) {
+        if (blockedAt(x + dx * d, z + dz * d, feet) || inVolume(x + dx * d, z + dz * d, feet)) break;
+        run = d;
+      }
+      return run;
+    }
+    /* How much walking room a body has, summed round the compass. This is the
+       discriminator between the two situations that look alike from the
+       inside: pressed against a wall in the open (plenty of room to the sides,
+       the player can steer, and stopping is exactly what a game does) and
+       actually wedged in a pocket of geometry (room on no side, and the only
+       way out is a step the player cannot aim). */
+    function openTotal(x, z, feet, maxR) {
+      var R = maxR || 1.6, total = 0, open = 0;
+      for (var k = 0; k < 32; k++) {
+        var an = k / 32 * Math.PI * 2;
+        var cx = Math.cos(an), cz = Math.sin(an), run = 0;
+        for (var d = 0.22; d <= R; d += 0.22) {
+          if (blockedAt(x + cx * d, z + cz * d, feet) || inVolume(x + cx * d, z + cz * d, feet)) break;
+          run = d;
+        }
+        if (run >= 0.44) open++;
+        total += run;
+      }
+      return { run: total, open: open };
+    }
+    /* Held a direction and gained no ground: leave the pocket. Directions are
+       scored, never points: a far, tidy-looking cell is useless when the
+       straight line to it crosses a jamb, and the old code picked exactly
+       such a cell, found its first stride blocked, and failed forever, which
+       is the stall a player feels walking out of a doorway. Heading still
+       counts, so a sidestep that keeps the player facing their goal wins over
+       one that reverses them. The camera is never touched. */
+    function unstick(dx, dz, feet) {
+      unstickTries++;
+      var bnd = bounds();
+      /* pressed against a wall with room either side is not a trap: the player
+         steers. Escape only from geometry that has closed around the body. */
+      var room = openTotal(pos.x, pos.z, feet);
+      if (room.open > 5 || room.run > 7.5) { unstickFails++; return false; }
+      /* Score directions, not distant points. A far "best" cell is useless if
+         the straight line to it crosses a jamb: the old code picked it, found
+         its first stride blocked, and returned failure forever, which is
+         exactly the stall a player feels walking out of a doorway. */
+      var bestA = null, bestScore = -1e9;
+      for (var k = 0; k < 32; k++) {
+        var an = k / 32 * Math.PI * 2;
+        var cx = Math.cos(an), cz = Math.sin(an);
+        /* the direction must be open at arm's length… */
+        if (blockedAt(pos.x + cx * 0.42, pos.z + cz * 0.42, feet)) continue;
+        if (blockedAt(pos.x + cx * 0.7, pos.z + cz * 0.7, feet)) continue;
+        /* …and it must lead somewhere: room ahead scores, heading is a tiebreak */
+        var run = localRun(pos.x, pos.z, cx, cz, feet);
+        var sc = Math.min(run, 4) * 1.15 + (cx * dx + cz * dz) * 0.6;
+        if (sc > bestScore) { bestScore = sc; bestA = an; }
+      }
+      if (bestA === null) { unstickFails++; return false; }
+      var ux = Math.cos(bestA), uz = Math.sin(bestA);
+      /* one clear stride in that direction, as far as it goes: a step out of
+         the pocket, never a teleport. Capped at a single walking step: a
+         0.6 m jump in one frame is a visible pop, and the call repeats while
+         the stick is held, so several small steps still clear a niche. */
+      var step = 0;
+      for (var d = 0.06; d <= 0.24; d += 0.03) {
+        var tx = pos.x + ux * d, tz = pos.z + uz * d;
+        if (tx < bnd.x0 || tx > bnd.x1 || tz < bnd.z0 || tz > bnd.z1) break;
+        if (blockedAt(tx, tz, feet) || inVolume(tx, tz, feet)) break;
+        step = d;
+      }
+      if (step < 0.05) { unstickFails++; return false; }
+      pos.x += ux * step; pos.z += uz * step;
+      pos.y = ground(pos.x, pos.z) + eye;
+      prev.copy(pos); vel.x = vel.z = 0;
+      unstickOks++;
+      return true;
+    }
+    /* last-resort de-trap: if anything ever leaves the body inside geometry
+       (a spawn, a slope, a scene edit, a push-out that oscillated), lift it to
+       the nearest clear spot at once. The camera is not touched, so this reads
+       as a small step, never as a turn. */
+    function detrap(feet) {
+      if (!blockedAt(pos.x, pos.z, feet) && !inVolume(pos.x, pos.z, feet)) return false;
+      /* the nearest merely-unobstructed spot, not the nearest roomy one: a guard
+         that hunts for a 1.15 m bubble can throw the body across an arcade, and
+         a correction the player can see as a jump is worse than the overlap it
+         was fixing. Outward rings, ~2 m at most, first clear cell wins. */
+      for (var r = 1; r <= 9; r++) {
+        var n = r * 6;
+        for (var k = 0; k < n; k++) {
+          var an = k / n * Math.PI * 2;
+          var x = pos.x + Math.cos(an) * r * CELL;
+          var z = pos.z + Math.sin(an) * r * CELL;
+          var b = bounds();
+          if (x < b.x0 || x > b.x1 || z < b.z0 || z > b.z1) continue;
+          if (blockedAt(x, z, feet) || inVolume(x, z, feet)) continue;
+          pos.x = x; pos.z = z;
+          pos.y = ground(x, z) + eye;
+          prev.copy(pos); vel.x = vel.z = 0;
+          return true;
+        }
+      }
+      return false;
+    }
+    var boundCache = null, spawnAt = null;
     function bounds() {
-      var b = cfg.bounds ? cfg.bounds() : null;
-      return b || { x0:-80, x1:80, z0:-80, z1:80 };
+      if (cfg.bounds) {
+        var given = cfg.bounds();
+        if (given) return given;
+      }
+      if (boundCache) return boundCache;
+      /* the field is a landscape, not a list of props: walk to the edge of the
+         scanned sand rather than to the nearest tent. 70 m each way. */
+      var c = spawnAt || { x: 0, z: 0 };
+      var REACH = 190;
+      boundCache = { x0: c.x - REACH, x1: c.x + REACH, z0: c.z - REACH, z1: c.z + REACH };
+      return boundCache;
     }
     function apply(camera) {
       if (!active || !pos) return;
       var cp = Math.cos(pitch), sp = Math.sin(pitch);
-      camera.position.copy(pos);
+      /* the bob and the roll are the body's, not the model's: they ride on
+         the eye, so the field itself never moves */
+      camera.position.set(pos.x, pos.y + bobY, pos.z);
       camera.lookAt(new T.Vector3(
         pos.x + Math.sin(yaw) * cp,
-        pos.y + sp,
+        pos.y + bobY + sp,
         pos.z + Math.cos(yaw) * cp
       ));
+      if (roll) camera.rotateZ(roll);
     }
     function step(dt) {
       if (!active) return;
+      if (detrap(pos.y - eye)) { detraps++; stuck = 0; }
       var f = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0);
-      var r = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0);
+      /* A/D strafe; the left and right arrows TURN, so looking never competes
+         with walking and needs no mouse at all */
+      var r = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0);
+      var turn = (keys.ArrowLeft ? 1 : 0) - (keys.ArrowRight ? 1 : 0);
+      if (turn) yaw += turn * 2.1 * dt;
+
       /* touch pad: x strafes, -y walks forward */
       f += -pad.y; r += pad.x;
       var mag = Math.hypot(f, r);
       if (mag > 1) { f /= mag; r /= mag; }
+      var speed = keys.ShiftLeft || keys.ShiftRight ? fastSpeed : walkSpeed;
+      var wantX = 0, wantZ = 0;
       if (f || r) {
-        var speed = keys.ShiftLeft || keys.ShiftRight ? fastSpeed : walkSpeed;
         var sy = Math.sin(yaw), cy = Math.cos(yaw);
-        var dx = (sy * f + cy * r) * speed * dt;
-        var dz = (cy * f - sy * r) * speed * dt;
-        var next = new T.Vector3(prev.x + dx, prev.y, prev.z + dz);
+        /* yaw 0 faces +z, where screen-right is -x */
+        wantX = (sy * f - cy * r) * speed;
+        wantZ = (cy * f + sy * r) * speed;
+      }
+      /* carry momentum in, settle out of it: a body, not a slider */
+      var k = 1 - Math.exp(-12 * dt);
+      vel.x += (wantX - vel.x) * k;
+      vel.z += (wantZ - vel.z) * k;
+      var sp = Math.hypot(vel.x, vel.z);
+      if (!f && !r && sp < 0.03) { vel.x = 0; vel.z = 0; sp = 0; }
+      if (sp > 0.0001) {
         var lim = bounds();
+        var nx = Math.max(lim.x0, Math.min(lim.x1, prev.x + vel.x * dt));
+        var nz = Math.max(lim.z0, Math.min(lim.z1, prev.z + vel.z * dt));
+        var feet = prev.y - eye;
+        /* a rise of 0.45 m is a step; more than that is a wall. Probe the
+           footprint, never the centre alone, and slide along what blocks */
+        var okStep = function (x, z) { return !blockedAt(x, z, feet) && ground(x, z) - feet <= 0.45; };
+        var next = prev.clone();
+        var moved = false;
+        /* a candidate only counts if the volume solver leaves you somewhere:
+           a wall in front cancels the whole move, and accepting that silently
+           was standing still while the step counter ran */
+        /* accept a fraction of the step being taken, not a fixed 4 mm: as the
+           body decelerates every step is legitimately short, and a fixed floor
+           read that as "blocked" and fired the escape on every key release */
+        var sp0 = Math.hypot(vel.x, vel.z);
+        var need = Math.max(0.0008, sp0 * dt * 0.3);
+        var attempt = function (tx, tz) {
+          if (!okStep(tx, tz)) return null;
+          var c = collide(prev, new T.Vector3(tx, prev.y, tz));
+          var m = Math.hypot(c.x - prev.x, c.z - prev.z);
+          return m > need ? c : null;
+        };
+        var straight = attempt(nx, nz);
+        if (straight) { next = straight; moved = true; slideHold = Math.max(0, slideHold - dt); }
+        else {
+          /* A person steps around a tent, not into it: feel the way at widening
+             angles, keeping the pace and the side already chosen. */
+          var want = (f || r) ? Math.atan2(wantX, wantZ) : Math.atan2(vel.x, vel.z);
+          var tries = [0.42, -0.42, 0.85, -0.85, 1.3, -1.3, 1.9, -1.9];
+          if (slideSign < 0) tries = tries.map(function (n) { return -n; });
+          if (!slideHold) slideSign = 1;
+          for (var wi = 0; wi < tries.length && !moved; wi++) {
+            var ang = want + tries[wi];
+            var cand = attempt(prev.x + Math.sin(ang) * sp0 * dt, prev.z + Math.cos(ang) * sp0 * dt);
+            if (cand) {
+              next = cand; moved = true;
+              vel.x = (cand.x - prev.x) / dt; vel.z = (cand.z - prev.z) / dt;
+            }
+          }
+          if (!moved) {
+            var ax = attempt(nx, prev.z);
+            if (ax) { next = ax; vel.z = 0; moved = true; }
+            else {
+              var az = attempt(prev.x, nz);
+              if (az) { next = az; vel.x = 0; moved = true; }
+            }
+          }
+          if (moved) {
+            /* turn the body with the deflection, but only while the line ahead
+               is shut: re-arming it every step spun the walker in circles */
+            /* the camera belongs to the player: collision never turns the
+               view. A deflection assist here was fighting the mouse at
+               0.95 rad/s, which is why the mouse looked dead whenever the
+               body was pressed against something. */
+            slideHold = 0.4; stuck = 0;
+          } else {
+            /* nothing at all accepted this step. The pocket exit is unstick's
+               job: it runs on net progress a third of a second later and
+               picks the direction with the most room, which is a better
+               choice than the nearest free cell this branch used to jump to */
+            vel.x = 0; vel.z = 0; blocked++; stuck++;
+          }
+        }
         next.x = Math.max(lim.x0, Math.min(lim.x1, next.x));
         next.z = Math.max(lim.z0, Math.min(lim.z1, next.z));
-        next.y = ground(next.x, next.z) + eye;
-        next = collide(prev, next);
-        next.y = ground(next.x, next.z) + eye;
+        if (moved) steps++;
+        if (tracing && trace.length < 6000) trace.push([+next.x.toFixed(2), +next.z.toFixed(2), +sp.toFixed(2), +progT.toFixed(2), moved ? 1 : 0]);
+        var gy = ground(next.x, next.z);
+        next.y = pos.y + (gy + eye - pos.y) * Math.min(1, dt * 16);
         pos.copy(next);
         prev.copy(next);
-        steps++;
       }
+      /* Pushing and gaining no ground is a pocket, not a wall. */
+      if (f || r) {
+        var wl = Math.hypot(wantX, wantZ) || 1;
+        var idnX = wantX / wl, idnZ = wantZ / wl;
+        if (idnX * progDirX + idnZ * progDirZ < 0.86) {
+          /* the player turned: a new run starts here */
+          progOX = pos.x; progOZ = pos.z; progBest = 0; progT = 0;
+          progDirX = idnX; progDirZ = idnZ;
+        }
+        var proj = (pos.x - progOX) * idnX + (pos.z - progOZ) * idnZ;
+        progT += dt;
+        if (proj > progBest + 0.12) { progBest = proj; progT = 0; }
+        else if (progT > 0.4) {
+          if (unstick(idnX, idnZ, pos.y - eye)) escapes++;
+          progOX = pos.x; progOZ = pos.z; progBest = 0; progT = 0;
+        }
+      } else {
+        progT = 0; progBest = 0;
+        progOX = pos.x; progOZ = pos.z;
+        progDirX = 0; progDirZ = 0;
+      }
+      /* the gait follows the real speed, so a body stopped by a wall stops
+         bobbing too */
+      bobT += sp * dt * 2.9;
+      var gait = Math.min(1, sp / walkSpeed);
+      bobY = Math.sin(bobT) * 0.022 * gait;
+      roll = Math.sin(bobT * 0.5) * 0.006 * gait;
       last = dt;
     }
     function key(e, down) {
@@ -2537,22 +2884,85 @@
       keys[e.code] = down;
       return true;
     }
+    var pointerCount = 0, lockTries = 0, lockErr = '';
+    var locked = false;
+    var lastDX = 0, lastDY = 0;
+    /* Mouse look, exactly as Three.js PointerLockControls (r128, the version
+       this project runs) does it: capture the pointer from a click, then read
+       relative motion from mousemove with the vendor-prefixed fallbacks. No
+       cursor position, no hover, no held button, and no media-query guess:
+       the request is made and the browser's answer is handled. */
+    function lock() {
+      if (!active || locked || !canvas || !canvas.requestPointerLock) return;
+      /* touch-only devices cannot capture a mouse; a touch laptop with a mouse
+         attached can, so coarse alone is not a reason to refuse */
+      var mm = window.matchMedia;
+      if (mm && mm('(pointer: coarse)').matches && !(mm('(any-pointer: fine)') && mm('(any-pointer: fine)').matches)) return;
+      lockTries++;
+      try {
+        var r = canvas.requestPointerLock();
+        if (r && r.catch) r.catch(function () {
+          lockErr = 'refused';
+          if (cfg.onLock) cfg.onLock(false);
+        });
+      } catch (err) {
+        lockErr = 'threw';
+        if (cfg.onLock) cfg.onLock(false);
+      }
+    }
     function bind() {
       if (!canvas) return;
-      canvas.addEventListener('pointerdown', function (e) {
-        if (!active || e.target !== canvas) return;
-        look = { id:e.pointerId, x:e.clientX, y:e.clientY, yaw:yaw, pitch:pitch };
-        try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+      /* a click anywhere in the field captures the pointer, as a game does;
+         controls keep their own clicks */
+      var CONTROL = '.bar, .deck, .walk-pad, .walk-hint, .atlas-sheet, .map-stage, dialog';
+      document.addEventListener('pointerdown', function (e) {
+        if (!active) return;
+        var t = e.target;
+        if (t && t.closest && t.closest(CONTROL)) return;
         e.preventDefault();
+        lock();
+        /* a finger has no relative motion, so a touch drag is always the drag
+           path: without this the field looks dead on a phone while the hint
+           tells the player to drag it */
+        look = { id:e.pointerId, x:e.clientX, y:e.clientY };
       }, true);
-      canvas.addEventListener('pointermove', function (e) {
-        if (!active || !look || e.pointerId !== look.id) return;
-        yaw = look.yaw - (e.clientX - look.x) * 0.0032;
-        pitch = Math.max(-1.18, Math.min(1.05, look.pitch - (e.clientY - look.y) * 0.0026));
-        e.preventDefault();
+      /* captured: relative motion. The prefixed forms are not decoration:
+         Firefox has shipped builds that expose only mozMovementX. */
+      document.addEventListener('mousemove', function (e) {
+        if (!active || !locked) return;
+        var mx = e.movementX || e.mozMovementX || e.webkitMovementX || 0;
+        var my = e.movementY || e.mozMovementY || e.webkitMovementY || 0;
+        if (!mx && !my) return;
+        pointerCount++;
+        lastDX = mx; lastDY = my;
+        yaw -= mx * 0.0022;
+        pitch = Math.max(-1.18, Math.min(1.05, pitch - my * 0.0022));
       }, true);
+      /* not captured: a held button drags. This is the fallback for embeds
+         that refuse pointer lock, never the primary path. */
+      document.addEventListener('pointermove', function (e) {
+        if (!active || locked || !look || e.pointerId !== look.id) return;
+        var mx = e.clientX - look.x, my = e.clientY - look.y;
+        look.x = e.clientX; look.y = e.clientY;
+        if (!mx && !my) return;
+        pointerCount++;
+        lastDX = mx; lastDY = my;
+        yaw -= mx * 0.0062;
+        pitch = Math.max(-1.18, Math.min(1.05, pitch - my * 0.0044));
+      }, true);
+      document.addEventListener('pointerlockchange', function () {
+        locked = document.pointerLockElement === canvas;
+        document.body.classList.toggle('is-locked', locked);
+        look = null;
+        if (locked) lockErr = '';
+        if (cfg.onLock) cfg.onLock(locked);
+      });
+      document.addEventListener('pointerlockerror', function () {
+        lockErr = 'error';
+        if (cfg.onLock) cfg.onLock(false);
+      });
       ['pointerup','pointercancel'].forEach(function (n) {
-        canvas.addEventListener(n, function (e) {
+        document.addEventListener(n, function (e) {
           if (look && e.pointerId === look.id) look = null;
         }, true);
       });
@@ -2570,39 +2980,106 @@
       prepare: function (lim) { return { cells:buildColliders(lim || bounds()), ms:buildMs }; },
       enter: function (opts) {
         opts = opts || {};
+        /* scan a generous box round the arrival point first: the walkable
+           bounds are read from what the scan finds, not assumed */
+        var s0 = (cfg.spawn ? cfg.spawn() : null) || { x: 0, z: 0 };
+        spawnAt = { x: s0.x, z: s0.z };
+        boundCache = null;
+        buildColliders({ x0: spawnAt.x - 55, x1: spawnAt.x + 55, z0: spawnAt.z - 55, z1: spawnAt.z + 55 });
         var lim = bounds();
-        buildColliders(lim);
         pos = spawnPoint();
-        var free = freeSpot(pos.x, pos.z, lim);
+        /* retreat along the way the camera came until there is room to stand
+           and to turn: the arrival still faces the subject, but from open
+           ground rather than from inside its props */
+        var back = opts.back || [0, 0];
+        var fwd = opts.yaw === undefined ? [0, 1] : [Math.sin(opts.yaw), Math.cos(opts.yaw)];
+        var spot = null, bestRun = -1;
+        for (var bi = 0; bi <= 20; bi++) {
+          var bx = pos.x + back[0] * bi, bz = pos.z + back[1] * bi;
+          if (bx < lim.x0 || bx > lim.x1 || bz < lim.z0 || bz > lim.z1) break;
+          var bft = ground(bx, bz);
+          if (!clearBubble(bx, bz, bft)) continue;
+          /* the most open spot along the retreat wins: room to stand and room
+             to walk, facing the subject */
+          var run = clearRun(bx, bz, fwd[0], fwd[1], bft) + bi * 0.35;
+          if (run > bestRun) { bestRun = run; spot = { x: bx, z: bz }; }
+          if (clearRun(bx, bz, fwd[0], fwd[1], bft) >= 7.5) break;
+        }
+        var free = spot || freeSpot(pos.x, pos.z, lim, ground(pos.x, pos.z));
         pos.x = free.x; pos.z = free.z;
+        depenetrate(pos);
         pos.y = ground(pos.x, pos.z) + eye;
         prev.copy(pos);
+        progOX = pos.x; progOZ = pos.z; progBest = 0; progT = 0;
+        progDirX = 0; progDirZ = 0;
         yaw = opts.yaw === undefined ? 0 : opts.yaw;
         pitch = -.04;
-        keys = {}; pad.x = pad.y = 0; look = null; steps = 0;
-        active = true;
+        keys = {}; pad.x = pad.y = 0; look = null;
+        steps = 0; slideSign = 0; slideHold = 0;
+        vel.x = vel.z = 0; acc = 0; bobT = 0; bobY = 0; roll = 0;
+        active = true; this._enters = (this._enters || 0) + 1;
         ENGINE._walking = true;
+        lock();
         return { p: pos.toArray(), ground: +(pos.y - eye).toFixed(3) };
       },
       exit: function () {
         if (!active) return false;
+        if (document.pointerLockElement === canvas) { try { document.exitPointerLock(); } catch (err) {} }
         active = false;
         ENGINE._walking = false;
         keys = {}; look = null; pad.x = pad.y = 0;
+        document.body.classList.remove('is-locked');
         if (cfg.exit) cfg.exit();
         return true;
       },
       update: function (dt) {
-        /* cap the step so a resumed tab cannot cross the whole field at once */
-        step(Math.min(0.05, Math.max(0, dt || 0)));
+        /* consume real time in fixed sub-steps: a slow frame still covers the
+           distance, and a resumed tab cannot cross the field in one jump */
+        if (!active) return;
+        acc = Math.min(0.45, acc + Math.max(0, dt || 0));
+        var n = 0;
+        while (acc >= FIXED && n++ < 32) { step(FIXED); acc -= FIXED; }
       },
       apply: apply,
       setPad: function (x, y) { pad.x = Math.max(-1, Math.min(1, x)); pad.y = Math.max(-1, Math.min(1, y)); },
+      /* put the body somewhere else: used by the stuck survey and by any
+         future "return me to the path" affordance */
+      place: function (x, z, face) {
+        if (!active) return null;
+        pos.set(x, ground(x, z) + eye, z);
+        depenetrate(pos);
+        pos.y = Math.max(pos.y, ground(pos.x, pos.z) + eye);
+        prev.copy(pos);
+        vel.x = vel.z = 0; acc = 0; blocked = 0; stuck = 0;
+        progOX = pos.x; progOZ = pos.z; progBest = 0; progT = 0;
+        progDirX = 0; progDirZ = 0;
+        if (face !== undefined) yaw = face;
+        return { x: +pos.x.toFixed(2), z: +pos.z.toFixed(2), ground: +ground(pos.x, pos.z).toFixed(2) };
+      },
       look: function (dy, dp) { yaw -= dy; pitch = Math.max(-1.18, Math.min(1.05, pitch - dp)); },
+      trace: function (on) { tracing = !!on; if (on) trace = []; return trace; },
+      occupied: function (x, z) { return blockedAt(x, z, pos ? pos.y - eye : -1e9); },
+      /* the height band of the obstacle under a cell, relative to the ground:
+         { lo, hi } above local ground, or null when the cell is clear */
+      band: function (x, z) {
+        var r = cellRange(x, z);
+        if (r[0] === undefined) return null;
+        var g = ground(x, z);
+        return { lo:+(r[0]-g).toFixed(2), hi:+(r[1]-g).toFixed(2) };
+      },
+      enters: function () { return api._enters || 0; },
+      locked: function () { return locked; },
+      stats: function () {
+        return { pointer: pointerCount, locked: locked, tries: lockTries, err: lockErr,
+          dx: lastDX, dy: lastDY,
+          keys: Object.keys(keys).filter(function (k) { return keys[k]; }).join('+') || '-' };
+      },
       info: function () {
         return { active:active, p:pos ? pos.toArray().map(function (n) { return +n.toFixed(3); }) : null,
           ground:pos ? +(ground(pos.x, pos.z)).toFixed(3) : null, clearance:pos ? +(pos.y - ground(pos.x, pos.z)).toFixed(3) : null,
           yaw:+yaw.toFixed(4), pitch:+pitch.toFixed(4), steps:steps, radius:radius, eye:eye,
+          vel:+Math.hypot(vel.x, vel.z).toFixed(3), blocked:blocked, escapes:escapes, detraps:detraps, stuck:stuck,
+          unstick:[unstickTries, unstickOks, unstickFails], rev:'wb',
           bounds:bounds(), collisions:(vols() || []).length, cells:solid.size, buildMs:buildMs };
       }
     };
@@ -3177,7 +3654,16 @@
     director.setup({ phases: o.phases, shots: o.shots, impacts: o.impacts || [], presets: o.presets || {}, portrait: o.portrait, limits: o.limits });
     var clock = director.clock;
     var TOTAL = o.total || director.total();
-    var tickCb = null;
+    /* tick listeners: the shell registers several (scrub, caption, clock,
+       walker respawn) and every one of them must run */
+    var tickFns = [];
+    function fireTick() {
+      var info = director.phaseInfo(clock.frac);
+      for (var ti = 0; ti < tickFns.length; ti++) {
+        try { tickFns[ti](clock.frac, info); }
+        catch (err) { console.error('[battle] tick', err); }
+      }
+    }
     var placedRects = [];
     var curPhaseIdx = 0, curPhaseT = 0;
     var walker = null;
@@ -3211,10 +3697,7 @@
       if (clock.frac >= 1) { clock.frac = 1; clock.playing = false; }
       apply(clock.frac);
       if (o.updateMass) o.updateMass();
-      if (tickCb) {
-        try { tickCb(clock.frac, director.phaseInfo(clock.frac)); }
-        catch (err) { console.error('[battle] tick', err); }
-      }
+      fireTick();
     }
     var lastRaf = 0, lastPaint = 0, idleSince = 0;
     function frame(now) {
@@ -3222,7 +3705,8 @@
       /* paused and untouched: the turntable is a slow drift, so 30 fps is
          visually identical and leaves the machine cool. Keep full rate for
          the first seconds, during a drag, and while playing. */
-      var idle = !clock.playing && !director.isInteracting();
+      /* walking is live input: never drop it to the idle rate */
+      var idle = !clock.playing && !director.isInteracting() && !(walker && walker.isActive());
       if (idle) {
         if (!idleSince) idleSince = now;
       } else {
@@ -3288,7 +3772,7 @@
       if (document.hidden) {
         if (clock.playing) {
           clock.playing = false;
-          if (tickCb) tickCb(clock.frac, director.phaseInfo(clock.frac));
+          fireTick();
         }
       } else {
         clock.last = performance.now();
@@ -3324,7 +3808,7 @@
         clock.frac = U.clamp01(f);
         apply(clock.frac);
         if (o.updateMass) o.updateMass();
-        if (tickCb) tickCb(clock.frac, director.phaseInfo(clock.frac));
+        fireTick();
       },
       play: function () {
         clock.playing = true;
@@ -3339,7 +3823,7 @@
       pause: function () { clock.playing = false; shadowDirty = true; },
       isPlaying: function () { return clock.playing; },
       setSpeed: function (x) { clock.speed = x; },
-      onTick: function (fn) { tickCb = fn; },
+      onTick: function (fn) { if (fn) tickFns.push(fn); },
       cam: function (name) {
         if (!name || name === 'ground') { director.setMode('phase'); return; }
         director.preset(name);
@@ -3359,7 +3843,10 @@
         if (walker) return walker;
         var cfg = Object.assign({}, opts || {});
         cfg.ground = function (x, z) { return ctx.heightAt ? ctx.heightAt(x, z) : 0; };
-        cfg.volumes = function () { return director.keepOut() || []; };
+        /* the camera's keep-out volumes are inflated by up to 1.8 m and run
+           straight across door openings. They are not walk collision: the
+           mesh grid is the visible truth, openings included. */
+        cfg.volumes = function () { return []; };
         cfg.exit = function () {
           director.setMode('phase');
           director.applyCamera(curPhaseIdx, curPhaseT, true);
