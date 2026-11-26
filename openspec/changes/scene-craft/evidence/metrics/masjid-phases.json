@@ -1,0 +1,3000 @@
+[
+  {
+    "route": "masjid",
+    "phaseIndex": 0,
+    "phaseId": "first",
+    "phaseName": "the first build",
+    "phaseDuration": 14,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/masjid-01-first-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 0,
+      "t": 0.5
+    },
+    "globalFraction": 0.041176470588235294,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        48,
+        17,
+        -35
+      ],
+      "l": [
+        0,
+        2.5,
+        1
+      ],
+      "mode": "orbit",
+      "tgt": [
+        0,
+        2.5,
+        1
+      ],
+      "r": 61.7,
+      "az": -0.64,
+      "pol": 1.33,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4,
+        "rMax": 99.5,
+        "pan": 160,
+        "yClear": 0.9
+      }
+    },
+    "render": {
+      "calls": 23,
+      "tris": 126866,
+      "geoms": 20
+    },
+    "sceneStats": {
+      "meshes": 176,
+      "instanced": 4,
+      "points": 0,
+      "topMats": [
+        [
+          "MeshStandardMaterial · #ffffff",
+          156
+        ],
+        [
+          "MeshStandardMaterial · #ffffff · map",
+          17
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          173
+        ],
+        [
+          "PlaneGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 0,
+    "labels": [
+      {
+        "text": "1 AH / 622 · the first build",
+        "rect": [
+          607,
+          277.8,
+          153.7,
+          24.9
+        ]
+      },
+      {
+        "text": "the qibla · facing Bayt al-Maqdis",
+        "rect": [
+          411.9,
+          339.3,
+          192.1,
+          24.9
+        ]
+      },
+      {
+        "text": "the open courtyard (ṣaḥn)",
+        "rect": [
+          735.1,
+          409.1,
+          159.1,
+          24.9
+        ]
+      },
+      {
+        "text": "three doors",
+        "rect": [
+          1091.5,
+          471.6,
+          80,
+          24.9
+        ]
+      },
+      {
+        "text": "the chambers (ḥujurāt)",
+        "rect": [
+          216.2,
+          409.1,
+          142.9,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "masjid",
+    "phaseIndex": 1,
+    "phaseId": "turning",
+    "phaseName": "the turning",
+    "phaseDuration": 13,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/masjid-02-turning-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 1,
+      "t": 0.5
+    },
+    "globalFraction": 0.12058823529411765,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        -39.3,
+        16.6,
+        -38.3
+      ],
+      "l": [
+        0,
+        2.6,
+        0.1
+      ],
+      "mode": "orbit",
+      "tgt": [
+        0,
+        2.6,
+        0.1
+      ],
+      "r": 56.7,
+      "az": -2.37,
+      "pol": 1.32,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4,
+        "rMax": 99.5,
+        "pan": 160,
+        "yClear": 0.9
+      }
+    },
+    "render": {
+      "calls": 25,
+      "tris": 127906,
+      "geoms": 35
+    },
+    "sceneStats": {
+      "meshes": 176,
+      "instanced": 4,
+      "points": 0,
+      "topMats": [
+        [
+          "MeshStandardMaterial · #ffffff",
+          156
+        ],
+        [
+          "MeshStandardMaterial · #ffffff · map",
+          17
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          173
+        ],
+        [
+          "PlaneGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 0,
+    "labels": [
+      {
+        "text": "2 AH / 624 · the turning",
+        "rect": [
+          682.5,
+          257.3,
+          142.8,
+          24.9
+        ]
+      },
+      {
+        "text": "the open courtyard (ṣaḥn)",
+        "rect": [
+          623.5,
+          410.2,
+          159.1,
+          24.9
+        ]
+      },
+      {
+        "text": "the chambers (ḥujurāt)",
+        "rect": [
+          419.4,
+          328.3,
+          142.9,
+          24.9
+        ]
+      },
+      {
+        "text": "Q 2:144 · the qiblah turns to the Kaʿbah",
+        "rect": [
+          528.7,
+          370.5,
+          231,
+          24.9
+        ]
+      },
+      {
+        "text": "the rectangle is unchanged · the south wall becomes the qibla",
+        "rect": [
+          699.6,
+          333,
+          353.9,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "masjid",
+    "phaseIndex": 2,
+    "phaseId": "enlargement",
+    "phaseName": "the enlargement",
+    "phaseDuration": 14,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/masjid-03-enlargement-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 2,
+      "t": 0.5
+    },
+    "globalFraction": 0.2,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        87,
+        31,
+        -63
+      ],
+      "l": [
+        -8,
+        2.7,
+        5
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -8,
+        2.7,
+        5
+      ],
+      "r": 120.2,
+      "az": -0.62,
+      "pol": 1.33,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4,
+        "rMax": 125,
+        "pan": 160,
+        "yClear": 0.9
+      }
+    },
+    "render": {
+      "calls": 25,
+      "tris": 130450,
+      "geoms": 50
+    },
+    "sceneStats": {
+      "meshes": 176,
+      "instanced": 4,
+      "points": 0,
+      "topMats": [
+        [
+          "MeshStandardMaterial · #ffffff",
+          156
+        ],
+        [
+          "MeshStandardMaterial · #ffffff · map",
+          17
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          173
+        ],
+        [
+          "PlaneGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 0,
+    "labels": [
+      {
+        "text": "7 AH / 628 · the enlargement",
+        "rect": [
+          609.3,
+          321.2,
+          174,
+          24.9
+        ]
+      },
+      {
+        "text": "the chambers (ḥujurāt)",
+        "rect": [
+          411.9,
+          445.6,
+          142.9,
+          24.9
+        ]
+      },
+      {
+        "text": "the earlier footprint, traced on the floor",
+        "rect": [
+          741.7,
+          398.2,
+          225.6,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "masjid",
+    "phaseIndex": 3,
+    "phaseId": "umar",
+    "phaseName": "ʿUmar’s expansion",
+    "phaseDuration": 14,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/masjid-04-umar-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 3,
+      "t": 0.5
+    },
+    "globalFraction": 0.2823529411764706,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        -119,
+        38,
+        -33.5
+      ],
+      "l": [
+        -17,
+        3.4,
+        9
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -17,
+        3.4,
+        9
+      ],
+      "r": 115.8,
+      "az": -2.75,
+      "pol": 1.27,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4,
+        "rMax": 159,
+        "pan": 160,
+        "yClear": 0.9
+      }
+    },
+    "render": {
+      "calls": 28,
+      "tris": 136658,
+      "geoms": 65
+    },
+    "sceneStats": {
+      "meshes": 176,
+      "instanced": 4,
+      "points": 0,
+      "topMats": [
+        [
+          "MeshStandardMaterial · #ffffff",
+          156
+        ],
+        [
+          "MeshStandardMaterial · #ffffff · map",
+          17
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          173
+        ],
+        [
+          "PlaneGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 0,
+    "labels": [
+      {
+        "text": "17 AH / 638 · ʿUmar’s expansion",
+        "rect": [
+          641.9,
+          300.8,
+          194.6,
+          24.9
+        ]
+      },
+      {
+        "text": "the chambers (ḥujurāt)",
+        "rect": [
+          478.4,
+          357.6,
+          142.9,
+          24.9
+        ]
+      },
+      {
+        "text": "the earlier footprint, traced on the floor",
+        "rect": [
+          627.6,
+          454.9,
+          225.6,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "masjid",
+    "phaseIndex": 4,
+    "phaseId": "uthman",
+    "phaseName": "ʿUthmān’s stone",
+    "phaseDuration": 15,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/masjid-05-uthman-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 4,
+      "t": 0.5000000000000004
+    },
+    "globalFraction": 0.36764705882352944,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        91,
+        50,
+        -75
+      ],
+      "l": [
+        -13,
+        4.5,
+        -1
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -13,
+        4.5,
+        -1
+      ],
+      "r": 135.5,
+      "az": -0.62,
+      "pol": 1.23,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4,
+        "rMax": 176,
+        "pan": 160,
+        "yClear": 0.9
+      }
+    },
+    "render": {
+      "calls": 26,
+      "tris": 148304,
+      "geoms": 82
+    },
+    "sceneStats": {
+      "meshes": 176,
+      "instanced": 4,
+      "points": 0,
+      "topMats": [
+        [
+          "MeshStandardMaterial · #ffffff",
+          156
+        ],
+        [
+          "MeshStandardMaterial · #ffffff · map",
+          17
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          173
+        ],
+        [
+          "PlaneGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 0,
+    "labels": [
+      {
+        "text": "29–30 AH / 649–650 · ʿUthmān’s stone",
+        "rect": [
+          529.2,
+          288.8,
+          232.5,
+          24.9
+        ]
+      },
+      {
+        "text": "the Rawḍah · marked floor, conventional extent",
+        "rect": [
+          511.8,
+          501.7,
+          274.2,
+          24.9
+        ]
+      },
+      {
+        "text": "the earlier footprint, traced on the floor",
+        "rect": [
+          643.6,
+          417,
+          225.6,
+          24.9
+        ]
+      },
+      {
+        "text": "dressed stone, gypsum and teak · 29–30 AH",
+        "rect": [
+          888.7,
+          418.2,
+          261,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "masjid",
+    "phaseIndex": 5,
+    "phaseId": "umayyad",
+    "phaseName": "the Umayyad mosque",
+    "phaseDuration": 18,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/masjid-06-umayyad-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 5,
+      "t": 0.5
+    },
+    "globalFraction": 0.4647058823529412,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        6,
+        10,
+        34
+      ],
+      "l": [
+        17.6,
+        4.2,
+        6
+      ],
+      "mode": "orbit",
+      "tgt": [
+        17.6,
+        4.2,
+        6
+      ],
+      "r": 30.9,
+      "az": 1.96,
+      "pol": 1.38,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4,
+        "rMax": 210,
+        "pan": 160,
+        "yClear": 0.9
+      }
+    },
+    "render": {
+      "calls": 27,
+      "tris": 167364,
+      "geoms": 96
+    },
+    "sceneStats": {
+      "meshes": 176,
+      "instanced": 4,
+      "points": 0,
+      "topMats": [
+        [
+          "MeshStandardMaterial · #ffffff",
+          156
+        ],
+        [
+          "MeshStandardMaterial · #ffffff · map",
+          17
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          173
+        ],
+        [
+          "PlaneGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 0,
+    "labels": [
+      {
+        "text": "the chambers (ḥujurāt)",
+        "rect": [
+          680.9,
+          387.5,
+          142.9,
+          24.9
+        ]
+      },
+      {
+        "text": "the Rawḍah · marked floor, conventional extent",
+        "rect": [
+          135.3,
+          460.3,
+          274.2,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "masjid",
+    "phaseIndex": 6,
+    "phaseId": "abbasid",
+    "phaseName": "the ʿAbbāsid enlargement",
+    "phaseDuration": 14,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/masjid-07-abbasid-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 6,
+      "t": 0.5
+    },
+    "globalFraction": 0.5588235294117647,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        123.2,
+        54.5,
+        151.1
+      ],
+      "l": [
+        -2.2,
+        11.9,
+        44.3
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -2.2,
+        11.9,
+        44.3
+      ],
+      "r": 170.1,
+      "az": 0.71,
+      "pol": 1.32,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4,
+        "rMax": 261,
+        "pan": 208,
+        "yClear": 0.9
+      }
+    },
+    "render": {
+      "calls": 23,
+      "tris": 168846,
+      "geoms": 109
+    },
+    "sceneStats": {
+      "meshes": 176,
+      "instanced": 4,
+      "points": 0,
+      "topMats": [
+        [
+          "MeshStandardMaterial · #ffffff",
+          156
+        ],
+        [
+          "MeshStandardMaterial · #ffffff · map",
+          17
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          173
+        ],
+        [
+          "PlaneGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 0,
+    "labels": [
+      {
+        "text": "161–165 AH / 779–782 · the ʿAbbāsid enlargement",
+        "rect": [
+          359,
+          432.7,
+          295.4,
+          24.9
+        ]
+      },
+      {
+        "text": "the Rawḍah · marked floor, conventional extent",
+        "rect": [
+          874.4,
+          432.5,
+          274.2,
+          24.9
+        ]
+      },
+      {
+        "text": "the ʿAbbāsid northward extension · 161–165 AH",
+        "rect": [
+          211.5,
+          492.7,
+          280.6,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "masjid",
+    "phaseIndex": 7,
+    "phaseId": "dome",
+    "phaseName": "the dome",
+    "phaseDuration": 16,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/masjid-08-dome-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 7,
+      "t": 0.5
+    },
+    "globalFraction": 0.6470588235294118,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        -13.3,
+        22.9,
+        -49.3
+      ],
+      "l": [
+        17.5,
+        14.1,
+        -10
+      ],
+      "mode": "orbit",
+      "tgt": [
+        17.5,
+        14.1,
+        -10
+      ],
+      "r": 50.7,
+      "az": -2.24,
+      "pol": 1.4,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4,
+        "rMax": 261,
+        "pan": 208,
+        "yClear": 0.9
+      }
+    },
+    "render": {
+      "calls": 26,
+      "tris": 188994,
+      "geoms": 125
+    },
+    "sceneStats": {
+      "meshes": 176,
+      "instanced": 4,
+      "points": 0,
+      "topMats": [
+        [
+          "MeshStandardMaterial · #ffffff",
+          156
+        ],
+        [
+          "MeshStandardMaterial · #ffffff · map",
+          17
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          173
+        ],
+        [
+          "PlaneGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 0,
+    "labels": [
+      {
+        "text": "the Rawḍah · marked floor, conventional extent",
+        "rect": [
+          936.8,
+          652.6,
+          274.2,
+          24.9
+        ]
+      },
+      {
+        "text": "the first dome over the chamber · 678 AH",
+        "rect": [
+          599.2,
+          198.7,
+          241.6,
+          24.9
+        ]
+      },
+      {
+        "text": "wood, then brick, under lead · unpainted",
+        "rect": [
+          601.7,
+          127.1,
+          236.6,
+          24.9
+        ]
+      },
+      {
+        "text": "Qaitbay rebuilds after the 1481 fire · 887–888 AH",
+        "rect": [
+          625.9,
+          696.5,
+          282.9,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "masjid",
+    "phaseIndex": 8,
+    "phaseId": "ottoman",
+    "phaseName": "the Ottoman mosque",
+    "phaseDuration": 17,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/masjid-09-ottoman-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 8,
+      "t": 0.5
+    },
+    "globalFraction": 0.7441176470588236,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        151.4,
+        75.2,
+        -98.4
+      ],
+      "l": [
+        -0.6,
+        15.8,
+        29.6
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -0.6,
+        15.8,
+        29.6
+      ],
+      "r": 207.4,
+      "az": -0.7,
+      "pol": 1.28,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4,
+        "rMax": 261,
+        "pan": 208,
+        "yClear": 0.9
+      }
+    },
+    "render": {
+      "calls": 26,
+      "tris": 266438,
+      "geoms": 141
+    },
+    "sceneStats": {
+      "meshes": 176,
+      "instanced": 4,
+      "points": 0,
+      "topMats": [
+        [
+          "MeshStandardMaterial · #ffffff",
+          156
+        ],
+        [
+          "MeshStandardMaterial · #ffffff · map",
+          17
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          173
+        ],
+        [
+          "PlaneGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 0,
+    "labels": [
+      {
+        "text": "1265–1277 AH / 1849–1860 · the Ottoman mosque",
+        "rect": [
+          541.6,
+          315.7,
+          298.2,
+          24.9
+        ]
+      },
+      {
+        "text": "the Rawḍah · marked floor, conventional extent",
+        "rect": [
+          760.3,
+          567.3,
+          274.2,
+          24.9
+        ]
+      },
+      {
+        "text": "about 170 lead domes · the Majīdī roof",
+        "rect": [
+          769.5,
+          381.4,
+          227.2,
+          24.9
+        ]
+      },
+      {
+        "text": "the green · 1837–38",
+        "rect": [
+          811.2,
+          430.1,
+          126.7,
+          24.9
+        ]
+      },
+      {
+        "text": "five minarets · 47.5–60 m",
+        "rect": [
+          920.8,
+          133.3,
+          154.7,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "masjid",
+    "phaseIndex": 9,
+    "phaseId": "saudi",
+    "phaseName": "the first Saudi",
+    "phaseDuration": 15,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/masjid-10-saudi-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 9,
+      "t": 0.5
+    },
+    "globalFraction": 0.8382352941176471,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        182.7,
+        124.2,
+        -159
+      ],
+      "l": [
+        0,
+        29.9,
+        41.9
+      ],
+      "mode": "orbit",
+      "tgt": [
+        0,
+        29.9,
+        41.9
+      ],
+      "r": 264.4,
+      "az": -0.83,
+      "pol": 1.24,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4,
+        "rMax": 264.4,
+        "pan": 211.20000000000002,
+        "yClear": 0.9
+      }
+    },
+    "render": {
+      "calls": 41,
+      "tris": 397714,
+      "geoms": 160
+    },
+    "sceneStats": {
+      "meshes": 176,
+      "instanced": 4,
+      "points": 0,
+      "topMats": [
+        [
+          "MeshStandardMaterial · #ffffff",
+          156
+        ],
+        [
+          "MeshStandardMaterial · #ffffff · map",
+          17
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          173
+        ],
+        [
+          "PlaneGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 0,
+    "labels": [
+      {
+        "text": "1372–1375 AH / 1952–1955 · the first Saudi expansion",
+        "rect": [
+          549.1,
+          403.8,
+          316.3,
+          24.9
+        ]
+      },
+      {
+        "text": "the Rawḍah · marked floor, conventional extent",
+        "rect": [
+          745.8,
+          591.3,
+          274.2,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "masjid",
+    "phaseIndex": 10,
+    "phaseId": "present",
+    "phaseName": "the present",
+    "phaseDuration": 20,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/masjid-11-present-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 10,
+      "t": 0.5
+    },
+    "globalFraction": 0.9411764705882353,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        7.5,
+        3.7,
+        -24
+      ],
+      "l": [
+        17.5,
+        2.9,
+        -10
+      ],
+      "mode": "orbit",
+      "tgt": [
+        17.5,
+        2.9,
+        -10
+      ],
+      "r": 17.2,
+      "az": -2.19,
+      "pol": 1.53,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4,
+        "rMax": 397,
+        "pan": 336,
+        "yClear": 0.9
+      }
+    },
+    "render": {
+      "calls": 41,
+      "tris": 406750,
+      "geoms": 180
+    },
+    "sceneStats": {
+      "meshes": 176,
+      "instanced": 4,
+      "points": 0,
+      "topMats": [
+        [
+          "MeshStandardMaterial · #ffffff",
+          156
+        ],
+        [
+          "MeshStandardMaterial · #ffffff · map",
+          17
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          173
+        ],
+        [
+          "PlaneGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 0,
+    "labels": [],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "masjid",
+    "phaseIndex": 0,
+    "phaseId": "first",
+    "phaseName": "the first build",
+    "phaseDuration": 14,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/masjid-01-first-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 0,
+      "t": 0.5
+    },
+    "globalFraction": 0.041176470588235294,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        59,
+        25,
+        -43
+      ],
+      "l": [
+        0,
+        2.5,
+        1
+      ],
+      "mode": "orbit",
+      "tgt": [
+        0,
+        2.5,
+        1
+      ],
+      "r": 77,
+      "az": -0.64,
+      "pol": 1.27,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4,
+        "rMax": 99.5,
+        "pan": 160,
+        "yClear": 0.9
+      }
+    },
+    "render": {
+      "calls": 20,
+      "tris": 126860,
+      "geoms": 20
+    },
+    "sceneStats": {
+      "meshes": 176,
+      "instanced": 4,
+      "points": 0,
+      "topMats": [
+        [
+          "MeshStandardMaterial · #ffffff",
+          156
+        ],
+        [
+          "MeshStandardMaterial · #ffffff · map",
+          17
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          173
+        ],
+        [
+          "PlaneGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 0,
+    "labels": [
+      {
+        "text": "1 AH / 622 · the first build",
+        "rect": [
+          106.9,
+          321.3,
+          139.8,
+          23.5
+        ]
+      },
+      {
+        "text": "the open courtyard (ṣaḥn)",
+        "rect": [
+          169.6,
+          389.3,
+          144.7,
+          23.5
+        ]
+      },
+      {
+        "text": "three doors",
+        "rect": [
+          292,
+          425.7,
+          71.9,
+          23.5
+        ]
+      },
+      {
+        "text": "the chambers (ḥujurāt)",
+        "rect": [
+          26.1,
+          395.2,
+          129.8,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "masjid",
+    "phaseIndex": 1,
+    "phaseId": "turning",
+    "phaseName": "the turning",
+    "phaseDuration": 13,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/masjid-02-turning-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 1,
+      "t": 0.5
+    },
+    "globalFraction": 0.12058823529411765,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        -51.1,
+        25.5,
+        -46.2
+      ],
+      "l": [
+        0,
+        2.6,
+        0.1
+      ],
+      "mode": "orbit",
+      "tgt": [
+        0,
+        2.6,
+        0.1
+      ],
+      "r": 72.6,
+      "az": -2.41,
+      "pol": 1.25,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4,
+        "rMax": 99.5,
+        "pan": 160,
+        "yClear": 0.9
+      }
+    },
+    "render": {
+      "calls": 22,
+      "tris": 127900,
+      "geoms": 35
+    },
+    "sceneStats": {
+      "meshes": 176,
+      "instanced": 4,
+      "points": 0,
+      "topMats": [
+        [
+          "MeshStandardMaterial · #ffffff",
+          156
+        ],
+        [
+          "MeshStandardMaterial · #ffffff · map",
+          17
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          173
+        ],
+        [
+          "PlaneGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 0,
+    "labels": [
+      {
+        "text": "2 AH / 624 · the turning",
+        "rect": [
+          147.3,
+          313.3,
+          129.8,
+          23.5
+        ]
+      },
+      {
+        "text": "the open courtyard (ṣaḥn)",
+        "rect": [
+          85.3,
+          390.3,
+          144.7,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "masjid",
+    "phaseIndex": 2,
+    "phaseId": "enlargement",
+    "phaseName": "the enlargement",
+    "phaseDuration": 14,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/masjid-03-enlargement-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 2,
+      "t": 0.5
+    },
+    "globalFraction": 0.2,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        88.3,
+        38.9,
+        -65.9
+      ],
+      "l": [
+        -8,
+        2.7,
+        5
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -8,
+        2.7,
+        5
+      ],
+      "r": 125,
+      "az": -0.63,
+      "pol": 1.28,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4,
+        "rMax": 125,
+        "pan": 160,
+        "yClear": 0.9
+      }
+    },
+    "render": {
+      "calls": 22,
+      "tris": 130444,
+      "geoms": 50
+    },
+    "sceneStats": {
+      "meshes": 176,
+      "instanced": 4,
+      "points": 0,
+      "topMats": [
+        [
+          "MeshStandardMaterial · #ffffff",
+          156
+        ],
+        [
+          "MeshStandardMaterial · #ffffff · map",
+          17
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          173
+        ],
+        [
+          "PlaneGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 0,
+    "labels": [
+      {
+        "text": "7 AH / 628 · the enlargement",
+        "rect": [
+          101.9,
+          332.5,
+          158.4,
+          23.5
+        ]
+      },
+      {
+        "text": "the chambers (ḥujurāt)",
+        "rect": [
+          26.1,
+          416.1,
+          129.8,
+          23.5
+        ]
+      },
+      {
+        "text": "the earlier footprint, traced on the floor",
+        "rect": [
+          158,
+          375.5,
+          205.9,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "masjid",
+    "phaseIndex": 3,
+    "phaseId": "umar",
+    "phaseName": "ʿUmar’s expansion",
+    "phaseDuration": 14,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/masjid-04-umar-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 3,
+      "t": 0.5
+    },
+    "globalFraction": 0.2823529411764706,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        -144,
+        49,
+        -43
+      ],
+      "l": [
+        -17,
+        3.4,
+        9
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -17,
+        3.4,
+        9
+      ],
+      "r": 144.6,
+      "az": -2.75,
+      "pol": 1.25,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4,
+        "rMax": 159,
+        "pan": 160,
+        "yClear": 0.9
+      }
+    },
+    "render": {
+      "calls": 23,
+      "tris": 135326,
+      "geoms": 65
+    },
+    "sceneStats": {
+      "meshes": 176,
+      "instanced": 4,
+      "points": 0,
+      "topMats": [
+        [
+          "MeshStandardMaterial · #ffffff",
+          156
+        ],
+        [
+          "MeshStandardMaterial · #ffffff · map",
+          17
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          173
+        ],
+        [
+          "PlaneGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 0,
+    "labels": [
+      {
+        "text": "17 AH / 638 · ʿUmar’s expansion",
+        "rect": [
+          116.1,
+          332.7,
+          177.4,
+          23.5
+        ]
+      },
+      {
+        "text": "the earlier footprint, traced on the floor",
+        "rect": [
+          72.3,
+          425.2,
+          205.9,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "masjid",
+    "phaseIndex": 4,
+    "phaseId": "uthman",
+    "phaseName": "ʿUthmān’s stone",
+    "phaseDuration": 15,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/masjid-05-uthman-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 4,
+      "t": 0.5000000000000004
+    },
+    "globalFraction": 0.36764705882352944,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        117,
+        67,
+        -93
+      ],
+      "l": [
+        -13,
+        4.5,
+        -1
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -13,
+        4.5,
+        -1
+      ],
+      "r": 171.1,
+      "az": -0.62,
+      "pol": 1.2,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4,
+        "rMax": 176,
+        "pan": 160,
+        "yClear": 0.9
+      }
+    },
+    "render": {
+      "calls": 24,
+      "tris": 148300,
+      "geoms": 82
+    },
+    "sceneStats": {
+      "meshes": 176,
+      "instanced": 4,
+      "points": 0,
+      "topMats": [
+        [
+          "MeshStandardMaterial · #ffffff",
+          156
+        ],
+        [
+          "MeshStandardMaterial · #ffffff · map",
+          17
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          173
+        ],
+        [
+          "PlaneGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 0,
+    "labels": [
+      {
+        "text": "29–30 AH / 649–650 · ʿUthmān’s stone",
+        "rect": [
+          51.4,
+          325.7,
+          212.3,
+          23.5
+        ]
+      },
+      {
+        "text": "the Rawḍah · marked floor, conventional extent",
+        "rect": [
+          35.7,
+          434.5,
+          250.7,
+          23.5
+        ]
+      },
+      {
+        "text": "the earlier footprint, traced on the floor",
+        "rect": [
+          115.8,
+          383.3,
+          205.9,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "masjid",
+    "phaseIndex": 5,
+    "phaseId": "umayyad",
+    "phaseName": "the Umayyad mosque",
+    "phaseDuration": 18,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/masjid-06-umayyad-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 5,
+      "t": 0.5
+    },
+    "globalFraction": 0.4647058823529412,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        4,
+        12,
+        38
+      ],
+      "l": [
+        17.6,
+        4.2,
+        6
+      ],
+      "mode": "orbit",
+      "tgt": [
+        17.6,
+        4.2,
+        6
+      ],
+      "r": 35.6,
+      "az": 1.97,
+      "pol": 1.35,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4,
+        "rMax": 210,
+        "pan": 160,
+        "yClear": 0.9
+      }
+    },
+    "render": {
+      "calls": 20,
+      "tris": 156134,
+      "geoms": 96
+    },
+    "sceneStats": {
+      "meshes": 176,
+      "instanced": 4,
+      "points": 0,
+      "topMats": [
+        [
+          "MeshStandardMaterial · #ffffff",
+          156
+        ],
+        [
+          "MeshStandardMaterial · #ffffff · map",
+          17
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          173
+        ],
+        [
+          "PlaneGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 0,
+    "labels": [
+      {
+        "text": "the chambers (ḥujurāt)",
+        "rect": [
+          147.9,
+          376.9,
+          129.8,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "masjid",
+    "phaseIndex": 6,
+    "phaseId": "abbasid",
+    "phaseName": "the ʿAbbāsid enlargement",
+    "phaseDuration": 14,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/masjid-07-abbasid-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 6,
+      "t": 0.5
+    },
+    "globalFraction": 0.5588235294117647,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        149.5,
+        78.6,
+        181.2
+      ],
+      "l": [
+        -2.2,
+        11.9,
+        44.3
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -2.2,
+        11.9,
+        44.3
+      ],
+      "r": 214.9,
+      "az": 0.73,
+      "pol": 1.26,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4,
+        "rMax": 261,
+        "pan": 208,
+        "yClear": 0.9
+      }
+    },
+    "render": {
+      "calls": 21,
+      "tris": 166018,
+      "geoms": 109
+    },
+    "sceneStats": {
+      "meshes": 176,
+      "instanced": 4,
+      "points": 0,
+      "topMats": [
+        [
+          "MeshStandardMaterial · #ffffff",
+          156
+        ],
+        [
+          "MeshStandardMaterial · #ffffff · map",
+          17
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          173
+        ],
+        [
+          "PlaneGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 0,
+    "labels": [
+      {
+        "text": "161–165 AH / 779–782 · the ʿAbbāsid enlargement",
+        "rect": [
+          25.9,
+          405.9,
+          270.1,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "masjid",
+    "phaseIndex": 7,
+    "phaseId": "dome",
+    "phaseName": "the dome",
+    "phaseDuration": 16,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/masjid-08-dome-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 7,
+      "t": 0.5
+    },
+    "globalFraction": 0.6470588235294118,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        -17.2,
+        25.8,
+        -57.2
+      ],
+      "l": [
+        17.5,
+        14.1,
+        -10
+      ],
+      "mode": "orbit",
+      "tgt": [
+        17.5,
+        14.1,
+        -10
+      ],
+      "r": 59.7,
+      "az": -2.2,
+      "pol": 1.37,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4,
+        "rMax": 261,
+        "pan": 208,
+        "yClear": 0.9
+      }
+    },
+    "render": {
+      "calls": 21,
+      "tris": 183090,
+      "geoms": 125
+    },
+    "sceneStats": {
+      "meshes": 176,
+      "instanced": 4,
+      "points": 0,
+      "topMats": [
+        [
+          "MeshStandardMaterial · #ffffff",
+          156
+        ],
+        [
+          "MeshStandardMaterial · #ffffff · map",
+          17
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          173
+        ],
+        [
+          "PlaneGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 0,
+    "labels": [
+      {
+        "text": "the Rawḍah · marked floor, conventional extent",
+        "rect": [
+          113.2,
+          573,
+          250.7,
+          23.5
+        ]
+      },
+      {
+        "text": "the first dome over the chamber · 678 AH",
+        "rect": [
+          84.7,
+          275.8,
+          220.6,
+          23.5
+        ]
+      },
+      {
+        "text": "wood, then brick, under lead · unpainted",
+        "rect": [
+          87,
+          238,
+          216,
+          23.5
+        ]
+      },
+      {
+        "text": "Qaitbay rebuilds after the 1481 fire · 887–888 AH",
+        "rect": [
+          105.2,
+          533.6,
+          258.6,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "masjid",
+    "phaseIndex": 8,
+    "phaseId": "ottoman",
+    "phaseName": "the Ottoman mosque",
+    "phaseDuration": 17,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/masjid-09-ottoman-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 8,
+      "t": 0.5
+    },
+    "globalFraction": 0.7441176470588236,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        191.4,
+        103.5,
+        -123.9
+      ],
+      "l": [
+        -0.6,
+        15.8,
+        29.6
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -0.6,
+        15.8,
+        29.6
+      ],
+      "r": 261,
+      "az": -0.67,
+      "pol": 1.23,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4,
+        "rMax": 261,
+        "pan": 208,
+        "yClear": 0.9
+      }
+    },
+    "render": {
+      "calls": 23,
+      "tris": 266432,
+      "geoms": 141
+    },
+    "sceneStats": {
+      "meshes": 176,
+      "instanced": 4,
+      "points": 0,
+      "topMats": [
+        [
+          "MeshStandardMaterial · #ffffff",
+          156
+        ],
+        [
+          "MeshStandardMaterial · #ffffff · map",
+          17
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          173
+        ],
+        [
+          "PlaneGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 0,
+    "labels": [
+      {
+        "text": "1265–1277 AH / 1849–1860 · the Ottoman mosque",
+        "rect": [
+          43.1,
+          339.4,
+          272.7,
+          23.5
+        ]
+      },
+      {
+        "text": "the Rawḍah · marked floor, conventional extent",
+        "rect": [
+          113.2,
+          468.1,
+          250.7,
+          23.5
+        ]
+      },
+      {
+        "text": "the green · 1837–38",
+        "rect": [
+          214.1,
+          404.9,
+          114.9,
+          23.5
+        ]
+      },
+      {
+        "text": "five minarets · 47.5–60 m",
+        "rect": [
+          223.2,
+          240.5,
+          140.7,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "masjid",
+    "phaseIndex": 9,
+    "phaseId": "saudi",
+    "phaseName": "the first Saudi",
+    "phaseDuration": 15,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/masjid-10-saudi-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 9,
+      "t": 0.5
+    },
+    "globalFraction": 0.8382352941176471,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        171,
+        131.8,
+        -142
+      ],
+      "l": [
+        0,
+        29.9,
+        41.9
+      ],
+      "mode": "orbit",
+      "tgt": [
+        0,
+        29.9,
+        41.9
+      ],
+      "r": 264.4,
+      "az": -0.82,
+      "pol": 1.19,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4,
+        "rMax": 264.4,
+        "pan": 211.20000000000002,
+        "yClear": 0.9
+      }
+    },
+    "render": {
+      "calls": 26,
+      "tris": 246296,
+      "geoms": 160
+    },
+    "sceneStats": {
+      "meshes": 176,
+      "instanced": 4,
+      "points": 0,
+      "topMats": [
+        [
+          "MeshStandardMaterial · #ffffff",
+          156
+        ],
+        [
+          "MeshStandardMaterial · #ffffff · map",
+          17
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          173
+        ],
+        [
+          "PlaneGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 0,
+    "labels": [
+      {
+        "text": "1372–1375 AH / 1952–1955 · the first Saudi expansion",
+        "rect": [
+          42,
+          382.2,
+          289.4,
+          23.5
+        ]
+      },
+      {
+        "text": "the Rawḍah · marked floor, conventional extent",
+        "rect": [
+          113.2,
+          512.8,
+          250.7,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "masjid",
+    "phaseIndex": 10,
+    "phaseId": "present",
+    "phaseName": "the present",
+    "phaseDuration": 20,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/masjid-11-present-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 10,
+      "t": 0.5
+    },
+    "globalFraction": 0.9411764705882353,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        9.3,
+        4.8,
+        -26.3
+      ],
+      "l": [
+        17.5,
+        2.9,
+        -10
+      ],
+      "mode": "orbit",
+      "tgt": [
+        17.5,
+        2.9,
+        -10
+      ],
+      "r": 18.3,
+      "az": -2.03,
+      "pol": 1.47,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4,
+        "rMax": 397,
+        "pan": 336,
+        "yClear": 0.9
+      }
+    },
+    "render": {
+      "calls": 31,
+      "tris": 352042,
+      "geoms": 180
+    },
+    "sceneStats": {
+      "meshes": 176,
+      "instanced": 4,
+      "points": 0,
+      "topMats": [
+        [
+          "MeshStandardMaterial · #ffffff",
+          156
+        ],
+        [
+          "MeshStandardMaterial · #ffffff · map",
+          17
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          173
+        ],
+        [
+          "PlaneGeometry",
+          2
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 0,
+    "labels": [],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  }
+]

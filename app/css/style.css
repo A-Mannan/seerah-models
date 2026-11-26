@@ -782,19 +782,31 @@ body.is-walking .label-layer, body.is-walking .tags { opacity: 0.55; }
   position: fixed; z-index: 40;
   right: max(12px, env(safe-area-inset-right, 0px));
   top: calc(var(--bar-h) + 12px + env(safe-area-inset-top, 0px));
-  margin: 0; padding: 9px 11px;
-  min-width: 208px;
+  margin: 0; padding: 9px 11px 7px;
+  min-width: 226px;
   background: rgba(12, 11, 7, 0.92);
   color: #ece7d8;
   border: 0; border-radius: 8px;
+  font-size: 11px; line-height: 1.5;
+  letter-spacing: 0;
+  -webkit-user-select: text; user-select: text;
+}
+.walk-debug-pre {
+  margin: 0;
   font-family: var(--sans); /* taste-skill-ignore: a diagnostic, not prose */
   font-variant-numeric: tabular-nums;
   font-size: 11px; line-height: 1.5;
-  letter-spacing: 0;
   white-space: pre;
-  pointer-events: none;
-  -webkit-user-select: none; user-select: none;
 }
+.walk-debug-copy {
+  margin-top: 6px; padding: 4px 10px;
+  border: 1px solid rgba(236, 231, 216, 0.35); border-radius: 999px;
+  background: transparent; color: #ece7d8;
+  font-family: var(--sans); font-size: 10.5px; letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.walk-debug-copy:hover { background: rgba(236, 231, 216, 0.12); }
 
 /* the way out: a real control, top-left, where a game puts its pause */
 .walk-exit {

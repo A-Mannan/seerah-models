@@ -1,0 +1,15 @@
+{
+  "generatedAt": "2026-11-26T03:24:50.422Z",
+  "method": "Every authored phase at local t=0.5; isolated headless Chrome; exact CSS viewport; camera drift disabled.",
+  "routes": [
+    {
+      "route": "masjid",
+      "captures": 22,
+      "exceptions": [],
+      "visibleErrorBanners": 0,
+      "maxCalls": 41,
+      "maxTriangles": 406750,
+      "maxBenchMassMs": 0
+    }
+  ]
+}

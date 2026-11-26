@@ -1,0 +1,2988 @@
+[
+  {
+    "route": "hunayn",
+    "phaseIndex": 0,
+    "phaseId": "ground",
+    "phaseName": "the valley",
+    "phaseDuration": 10,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/hunayn-01-ground-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 0,
+      "t": 0.5
+    },
+    "globalFraction": 0.045871559633027525,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        0,
+        22,
+        -218
+      ],
+      "l": [
+        0,
+        5.5,
+        -40
+      ],
+      "mode": "orbit",
+      "tgt": [
+        0,
+        5.5,
+        -40
+      ],
+      "r": 178.8,
+      "az": -1.57,
+      "pol": 1.48,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 156,
+      "tris": 5265802,
+      "geoms": 196
+    },
+    "sceneStats": {
+      "meshes": 302,
+      "instanced": 37,
+      "points": 6,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          91
+        ],
+        [
+          "MeshLambertMaterial · #b59a6d",
+          34
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          32
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          31
+        ],
+        [
+          "MeshLambertMaterial · #7a6446",
+          22
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          17
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          13
+        ],
+        [
+          "MeshLambertMaterial · #54422f",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #16100b",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #6b5f4a",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #b9ac92",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #8f826a",
+          5
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          107
+        ],
+        [
+          "CylinderGeometry",
+          92
+        ],
+        [
+          "BoxGeometry",
+          37
+        ],
+        [
+          "SphereGeometry",
+          26
+        ],
+        [
+          "PlaneGeometry",
+          22
+        ],
+        [
+          "ConeGeometry",
+          9
+        ],
+        [
+          "TorusGeometry",
+          5
+        ],
+        [
+          "DodecahedronGeometry",
+          3
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 24.96666666616996,
+    "labels": [
+      {
+        "text": "the valley of Ḥunayn",
+        "rect": [
+          663.3,
+          388.1,
+          128.1,
+          24.9
+        ]
+      },
+      {
+        "text": "the road to Ṭā’if",
+        "rect": [
+          415.6,
+          357.6,
+          102.2,
+          24.9
+        ]
+      },
+      {
+        "text": "Awtas · the families · reported",
+        "rect": [
+          26.1,
+          369.5,
+          179.8,
+          24.9
+        ]
+      },
+      {
+        "text": "Ṭā’if · the walled town",
+        "rect": [
+          106.1,
+          237.7,
+          135.3,
+          24.9
+        ]
+      },
+      {
+        "text": "the narrow places of the valley",
+        "rect": [
+          1181.9,
+          330.3,
+          182.2,
+          24.9
+        ]
+      },
+      {
+        "text": "the army · ten thousand and the freed",
+        "rect": [
+          619.6,
+          506.3,
+          231,
+          24.9
+        ]
+      },
+      {
+        "text": "Hawāzin and Thaqīf gather · reported",
+        "rect": [
+          583.3,
+          348.6,
+          230.4,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "hunayn",
+    "phaseIndex": 1,
+    "phaseId": "march",
+    "phaseName": "the night march",
+    "phaseDuration": 13,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/hunayn-02-march-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 1,
+      "t": 0.5
+    },
+    "globalFraction": 0.15137614678899083,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        -22,
+        13,
+        -172
+      ],
+      "l": [
+        -19,
+        4,
+        -82
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -19,
+        4,
+        -82
+      ],
+      "r": 90.5,
+      "az": -1.6,
+      "pol": 1.47,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 41,
+      "tris": 5259657,
+      "geoms": 200
+    },
+    "sceneStats": {
+      "meshes": 302,
+      "instanced": 37,
+      "points": 6,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          91
+        ],
+        [
+          "MeshLambertMaterial · #b59a6d",
+          34
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          32
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          31
+        ],
+        [
+          "MeshLambertMaterial · #7a6446",
+          22
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          17
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          13
+        ],
+        [
+          "MeshLambertMaterial · #54422f",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #16100b",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #6b5f4a",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #b9ac92",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #8f826a",
+          5
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          107
+        ],
+        [
+          "CylinderGeometry",
+          92
+        ],
+        [
+          "BoxGeometry",
+          37
+        ],
+        [
+          "SphereGeometry",
+          26
+        ],
+        [
+          "PlaneGeometry",
+          22
+        ],
+        [
+          "ConeGeometry",
+          9
+        ],
+        [
+          "TorusGeometry",
+          5
+        ],
+        [
+          "DodecahedronGeometry",
+          3
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 33.63333333283663,
+    "labels": [
+      {
+        "text": "the road to Ṭā’if",
+        "rect": [
+          370,
+          351.8,
+          102.2,
+          24.9
+        ]
+      },
+      {
+        "text": "the army · ten thousand and the freed",
+        "rect": [
+          495.9,
+          481.6,
+          231,
+          24.9
+        ]
+      },
+      {
+        "text": "Dhāt Anwāṭ · the hanging tree · reported",
+        "rect": [
+          1036.6,
+          387.1,
+          246.4,
+          24.9
+        ]
+      },
+      {
+        "text": "some ask for a tree like it · reported",
+        "rect": [
+          1034.2,
+          313.6,
+          217,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "hunayn",
+    "phaseIndex": 2,
+    "phaseId": "ambush",
+    "phaseName": "the ambush",
+    "phaseDuration": 13,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/hunayn-03-ambush-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 2,
+      "t": 0.5
+    },
+    "globalFraction": 0.2706422018348624,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        24,
+        9,
+        -64
+      ],
+      "l": [
+        6,
+        3.5,
+        -6
+      ],
+      "mode": "orbit",
+      "tgt": [
+        6,
+        3.5,
+        -6
+      ],
+      "r": 61,
+      "az": -1.27,
+      "pol": 1.48,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 75,
+      "tris": 7586699,
+      "geoms": 236
+    },
+    "sceneStats": {
+      "meshes": 302,
+      "instanced": 37,
+      "points": 6,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          91
+        ],
+        [
+          "MeshLambertMaterial · #b59a6d",
+          34
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          32
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          31
+        ],
+        [
+          "MeshLambertMaterial · #7a6446",
+          22
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          17
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          13
+        ],
+        [
+          "MeshLambertMaterial · #54422f",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #16100b",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #6b5f4a",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #b9ac92",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #8f826a",
+          5
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          107
+        ],
+        [
+          "CylinderGeometry",
+          92
+        ],
+        [
+          "BoxGeometry",
+          37
+        ],
+        [
+          "SphereGeometry",
+          26
+        ],
+        [
+          "PlaneGeometry",
+          22
+        ],
+        [
+          "ConeGeometry",
+          9
+        ],
+        [
+          "TorusGeometry",
+          5
+        ],
+        [
+          "DodecahedronGeometry",
+          3
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 30.766666665673256,
+    "labels": [
+      {
+        "text": "Hawāzin and Thaqīf · no count",
+        "rect": [
+          591.7,
+          314.3,
+          187.3,
+          24.9
+        ]
+      },
+      {
+        "text": "“I am the Prophet, no lie”",
+        "rect": [
+          774,
+          208.4,
+          161.8,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "hunayn",
+    "phaseIndex": 3,
+    "phaseId": "call",
+    "phaseName": "the call",
+    "phaseDuration": 16,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/hunayn-04-call-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 3,
+      "t": 0.5
+    },
+    "globalFraction": 0.4036697247706422,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        12.4,
+        8.2,
+        -52.9
+      ],
+      "l": [
+        8,
+        3.6,
+        -26.4
+      ],
+      "mode": "orbit",
+      "tgt": [
+        8,
+        3.6,
+        -26.4
+      ],
+      "r": 27.3,
+      "az": -1.41,
+      "pol": 1.4,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 108,
+      "tris": 7642331,
+      "geoms": 279
+    },
+    "sceneStats": {
+      "meshes": 302,
+      "instanced": 37,
+      "points": 6,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          91
+        ],
+        [
+          "MeshLambertMaterial · #b59a6d",
+          34
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          32
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          31
+        ],
+        [
+          "MeshLambertMaterial · #7a6446",
+          22
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          17
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          13
+        ],
+        [
+          "MeshLambertMaterial · #54422f",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #16100b",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #6b5f4a",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #b9ac92",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #8f826a",
+          5
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          107
+        ],
+        [
+          "CylinderGeometry",
+          92
+        ],
+        [
+          "BoxGeometry",
+          37
+        ],
+        [
+          "SphereGeometry",
+          26
+        ],
+        [
+          "PlaneGeometry",
+          22
+        ],
+        [
+          "ConeGeometry",
+          9
+        ],
+        [
+          "TorusGeometry",
+          5
+        ],
+        [
+          "DodecahedronGeometry",
+          3
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 17.96666666616996,
+    "labels": [
+      {
+        "text": "Hawāzin and Thaqīf · no count",
+        "rect": [
+          630.7,
+          279.3,
+          187.3,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "hunayn",
+    "phaseIndex": 4,
+    "phaseId": "break",
+    "phaseName": "the break",
+    "phaseDuration": 14,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/hunayn-05-break-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 4,
+      "t": 0.5
+    },
+    "globalFraction": 0.5412844036697247,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        55.3,
+        14.1,
+        -4.3
+      ],
+      "l": [
+        99.8,
+        8.7,
+        15.5
+      ],
+      "mode": "orbit",
+      "tgt": [
+        99.8,
+        8.7,
+        15.5
+      ],
+      "r": 49,
+      "az": -2.72,
+      "pol": 1.46,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 192,
+      "tris": 7648743,
+      "geoms": 282
+    },
+    "sceneStats": {
+      "meshes": 302,
+      "instanced": 37,
+      "points": 6,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          91
+        ],
+        [
+          "MeshLambertMaterial · #b59a6d",
+          34
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          32
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          31
+        ],
+        [
+          "MeshLambertMaterial · #7a6446",
+          22
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          17
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          13
+        ],
+        [
+          "MeshLambertMaterial · #54422f",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #16100b",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #6b5f4a",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #b9ac92",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #8f826a",
+          5
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          107
+        ],
+        [
+          "CylinderGeometry",
+          92
+        ],
+        [
+          "BoxGeometry",
+          37
+        ],
+        [
+          "SphereGeometry",
+          26
+        ],
+        [
+          "PlaneGeometry",
+          22
+        ],
+        [
+          "ConeGeometry",
+          9
+        ],
+        [
+          "TorusGeometry",
+          5
+        ],
+        [
+          "DodecahedronGeometry",
+          3
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 20.466666667411726,
+    "labels": [
+      {
+        "text": "Awtas · the families · reported",
+        "rect": [
+          244.1,
+          415.4,
+          179.8,
+          24.9
+        ]
+      },
+      {
+        "text": "a force is sent to Awtas",
+        "rect": [
+          857.4,
+          284.1,
+          151,
+          24.9
+        ]
+      },
+      {
+        "text": "Duraid is killed at Awtas",
+        "rect": [
+          895.4,
+          456.2,
+          155.5,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "hunayn",
+    "phaseIndex": 5,
+    "phaseId": "taif",
+    "phaseName": "Ṭā’if",
+    "phaseDuration": 15,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/hunayn-06-taif-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 5,
+      "t": 0.5
+    },
+    "globalFraction": 0.6743119266055045,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        75,
+        28,
+        53
+      ],
+      "l": [
+        131,
+        25.5,
+        135
+      ],
+      "mode": "orbit",
+      "tgt": [
+        131,
+        25.5,
+        135
+      ],
+      "r": 99.3,
+      "az": -2.17,
+      "pol": 1.54,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 37,
+      "tris": 5262048,
+      "geoms": 285
+    },
+    "sceneStats": {
+      "meshes": 302,
+      "instanced": 37,
+      "points": 6,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          91
+        ],
+        [
+          "MeshLambertMaterial · #b59a6d",
+          34
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          32
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          31
+        ],
+        [
+          "MeshLambertMaterial · #7a6446",
+          22
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          17
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          13
+        ],
+        [
+          "MeshLambertMaterial · #54422f",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #16100b",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #6b5f4a",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #b9ac92",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #8f826a",
+          5
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          107
+        ],
+        [
+          "CylinderGeometry",
+          92
+        ],
+        [
+          "BoxGeometry",
+          37
+        ],
+        [
+          "SphereGeometry",
+          26
+        ],
+        [
+          "PlaneGeometry",
+          22
+        ],
+        [
+          "ConeGeometry",
+          9
+        ],
+        [
+          "TorusGeometry",
+          5
+        ],
+        [
+          "DodecahedronGeometry",
+          3
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 22.883333332836628,
+    "labels": [
+      {
+        "text": "Ṭā’if · the walled town",
+        "rect": [
+          584.2,
+          316.1,
+          135.3,
+          24.9
+        ]
+      },
+      {
+        "text": "the siege · ten to twenty days · disputed",
+        "rect": [
+          570.7,
+          622.1,
+          243.8,
+          24.9
+        ]
+      },
+      {
+        "text": "twenty-three come down · reported",
+        "rect": [
+          646.4,
+          405.8,
+          219.1,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "hunayn",
+    "phaseIndex": 6,
+    "phaseId": "spoils",
+    "phaseName": "Jiʿrānah",
+    "phaseDuration": 16,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/hunayn-07-spoils-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 6,
+      "t": 0.5
+    },
+    "globalFraction": 0.8165137614678899,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        -29,
+        21,
+        -208
+      ],
+      "l": [
+        -3,
+        3.7,
+        -152
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -3,
+        3.7,
+        -152
+      ],
+      "r": 64.1,
+      "az": -2.01,
+      "pol": 1.3,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 55,
+      "tris": 5353433,
+      "geoms": 299
+    },
+    "sceneStats": {
+      "meshes": 302,
+      "instanced": 37,
+      "points": 6,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          91
+        ],
+        [
+          "MeshLambertMaterial · #b59a6d",
+          34
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          32
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          31
+        ],
+        [
+          "MeshLambertMaterial · #7a6446",
+          22
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          17
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          13
+        ],
+        [
+          "MeshLambertMaterial · #54422f",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #16100b",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #6b5f4a",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #b9ac92",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #8f826a",
+          5
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          107
+        ],
+        [
+          "CylinderGeometry",
+          92
+        ],
+        [
+          "BoxGeometry",
+          37
+        ],
+        [
+          "SphereGeometry",
+          26
+        ],
+        [
+          "PlaneGeometry",
+          22
+        ],
+        [
+          "ConeGeometry",
+          9
+        ],
+        [
+          "TorusGeometry",
+          5
+        ],
+        [
+          "DodecahedronGeometry",
+          3
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 21.683333332339924,
+    "labels": [
+      {
+        "text": "Jiʿrānah · the spoils",
+        "rect": [
+          662.1,
+          418.7,
+          125.1,
+          24.9
+        ]
+      },
+      {
+        "text": "the standard at Jiʿrānah",
+        "rect": [
+          897.5,
+          432.9,
+          155.4,
+          24.9
+        ]
+      },
+      {
+        "text": "the leather tent · reported",
+        "rect": [
+          371.7,
+          365.9,
+          163.3,
+          24.9
+        ]
+      },
+      {
+        "text": "“you go with the Messenger of Allah”",
+        "rect": [
+          364.4,
+          225.6,
+          230.2,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "hunayn",
+    "phaseIndex": 7,
+    "phaseId": "return",
+    "phaseName": "the return",
+    "phaseDuration": 12,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/hunayn-08-return-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 7,
+      "t": 0.5
+    },
+    "globalFraction": 0.944954128440367,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        -7,
+        36,
+        -133
+      ],
+      "l": [
+        -24,
+        2.5,
+        -201
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -24,
+        2.5,
+        -201
+      ],
+      "r": 77.7,
+      "az": 1.33,
+      "pol": 1.12,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 48,
+      "tris": 5353013,
+      "geoms": 299
+    },
+    "sceneStats": {
+      "meshes": 302,
+      "instanced": 37,
+      "points": 6,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          91
+        ],
+        [
+          "MeshLambertMaterial · #b59a6d",
+          34
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          32
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          31
+        ],
+        [
+          "MeshLambertMaterial · #7a6446",
+          22
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          17
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          13
+        ],
+        [
+          "MeshLambertMaterial · #54422f",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #16100b",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #6b5f4a",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #b9ac92",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #8f826a",
+          5
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          107
+        ],
+        [
+          "CylinderGeometry",
+          92
+        ],
+        [
+          "BoxGeometry",
+          37
+        ],
+        [
+          "SphereGeometry",
+          26
+        ],
+        [
+          "PlaneGeometry",
+          22
+        ],
+        [
+          "ConeGeometry",
+          9
+        ],
+        [
+          "TorusGeometry",
+          5
+        ],
+        [
+          "DodecahedronGeometry",
+          3
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 21.950000000496704,
+    "labels": [
+      {
+        "text": "the road to Makkah",
+        "rect": [
+          1063.4,
+          352.3,
+          122.2,
+          24.9
+        ]
+      },
+      {
+        "text": "the standard at Jiʿrānah",
+        "rect": [
+          783.8,
+          627.1,
+          155.4,
+          24.9
+        ]
+      },
+      {
+        "text": "the ʿumrah from Jiʿrānah · reported",
+        "rect": [
+          1045.9,
+          519.8,
+          219,
+          24.9
+        ]
+      },
+      {
+        "text": "the army leaves Jiʿrānah · reported",
+        "rect": [
+          987,
+          420.1,
+          218.1,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "hunayn",
+    "phaseIndex": 0,
+    "phaseId": "ground",
+    "phaseName": "the valley",
+    "phaseDuration": 10,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/hunayn-01-ground-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 0,
+      "t": 0.5
+    },
+    "globalFraction": 0.045871559633027525,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        -6,
+        12.5,
+        -186
+      ],
+      "l": [
+        1,
+        6.5,
+        -92
+      ],
+      "mode": "orbit",
+      "tgt": [
+        1,
+        6.5,
+        -92
+      ],
+      "r": 94.4,
+      "az": -1.65,
+      "pol": 1.51,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 36,
+      "tris": 5251650,
+      "geoms": 156
+    },
+    "sceneStats": {
+      "meshes": 280,
+      "instanced": 37,
+      "points": 6,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          69
+        ],
+        [
+          "MeshLambertMaterial · #b59a6d",
+          34
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          32
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          31
+        ],
+        [
+          "MeshLambertMaterial · #7a6446",
+          22
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          17
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          13
+        ],
+        [
+          "MeshLambertMaterial · #54422f",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #16100b",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #6b5f4a",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #b9ac92",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #8f826a",
+          5
+        ]
+      ],
+      "topGeos": [
+        [
+          "CylinderGeometry",
+          92
+        ],
+        [
+          "BufferGeometry",
+          85
+        ],
+        [
+          "BoxGeometry",
+          37
+        ],
+        [
+          "SphereGeometry",
+          26
+        ],
+        [
+          "PlaneGeometry",
+          22
+        ],
+        [
+          "ConeGeometry",
+          9
+        ],
+        [
+          "TorusGeometry",
+          5
+        ],
+        [
+          "DodecahedronGeometry",
+          3
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 13.51666666691502,
+    "labels": [
+      {
+        "text": "the army · ten thousand and the freed",
+        "rect": [
+          69.5,
+          417.9,
+          211.1,
+          23.5
+        ]
+      },
+      {
+        "text": "Hawāzin and Thaqīf gather · reported",
+        "rect": [
+          115.8,
+          342.1,
+          210.5,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "hunayn",
+    "phaseIndex": 1,
+    "phaseId": "march",
+    "phaseName": "the night march",
+    "phaseDuration": 13,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/hunayn-02-march-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 1,
+      "t": 0.5
+    },
+    "globalFraction": 0.15137614678899083,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        -42,
+        9.5,
+        -140
+      ],
+      "l": [
+        -42,
+        4.8,
+        -99
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -42,
+        4.8,
+        -99
+      ],
+      "r": 41.3,
+      "az": -1.57,
+      "pol": 1.46,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 38,
+      "tris": 5253033,
+      "geoms": 160
+    },
+    "sceneStats": {
+      "meshes": 280,
+      "instanced": 37,
+      "points": 6,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          69
+        ],
+        [
+          "MeshLambertMaterial · #b59a6d",
+          34
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          32
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          31
+        ],
+        [
+          "MeshLambertMaterial · #7a6446",
+          22
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          17
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          13
+        ],
+        [
+          "MeshLambertMaterial · #54422f",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #16100b",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #6b5f4a",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #b9ac92",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #8f826a",
+          5
+        ]
+      ],
+      "topGeos": [
+        [
+          "CylinderGeometry",
+          92
+        ],
+        [
+          "BufferGeometry",
+          85
+        ],
+        [
+          "BoxGeometry",
+          37
+        ],
+        [
+          "SphereGeometry",
+          26
+        ],
+        [
+          "PlaneGeometry",
+          22
+        ],
+        [
+          "ConeGeometry",
+          9
+        ],
+        [
+          "TorusGeometry",
+          5
+        ],
+        [
+          "DodecahedronGeometry",
+          3
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 9.316666666418314,
+    "labels": [
+      {
+        "text": "Dhāt Anwāṭ · the hanging tree · reported",
+        "rect": [
+          120.4,
+          339.6,
+          225.3,
+          23.5
+        ]
+      },
+      {
+        "text": "some ask for a tree like it · reported",
+        "rect": [
+          131.2,
+          265.9,
+          198.3,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "hunayn",
+    "phaseIndex": 2,
+    "phaseId": "ambush",
+    "phaseName": "the ambush",
+    "phaseDuration": 13,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/hunayn-03-ambush-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 2,
+      "t": 0.5
+    },
+    "globalFraction": 0.2706422018348624,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        11,
+        9.5,
+        -66
+      ],
+      "l": [
+        11,
+        5,
+        -25
+      ],
+      "mode": "orbit",
+      "tgt": [
+        11,
+        5,
+        -25
+      ],
+      "r": 41.2,
+      "az": -1.57,
+      "pol": 1.46,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 73,
+      "tris": 7580195,
+      "geoms": 196
+    },
+    "sceneStats": {
+      "meshes": 280,
+      "instanced": 37,
+      "points": 6,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          69
+        ],
+        [
+          "MeshLambertMaterial · #b59a6d",
+          34
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          32
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          31
+        ],
+        [
+          "MeshLambertMaterial · #7a6446",
+          22
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          17
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          13
+        ],
+        [
+          "MeshLambertMaterial · #54422f",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #16100b",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #6b5f4a",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #b9ac92",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #8f826a",
+          5
+        ]
+      ],
+      "topGeos": [
+        [
+          "CylinderGeometry",
+          92
+        ],
+        [
+          "BufferGeometry",
+          85
+        ],
+        [
+          "BoxGeometry",
+          37
+        ],
+        [
+          "SphereGeometry",
+          26
+        ],
+        [
+          "PlaneGeometry",
+          22
+        ],
+        [
+          "ConeGeometry",
+          9
+        ],
+        [
+          "TorusGeometry",
+          5
+        ],
+        [
+          "DodecahedronGeometry",
+          3
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 17.11666666592161,
+    "labels": [
+      {
+        "text": "the Prophet (PBUH) does not flee",
+        "rect": [
+          147.5,
+          332.8,
+          191.2,
+          23.5
+        ]
+      },
+      {
+        "text": "“I am the Prophet, no lie”",
+        "rect": [
+          121.3,
+          256.5,
+          147.4,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "hunayn",
+    "phaseIndex": 3,
+    "phaseId": "call",
+    "phaseName": "the call",
+    "phaseDuration": 16,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/hunayn-04-call-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 3,
+      "t": 0.5
+    },
+    "globalFraction": 0.4036697247706422,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        6,
+        9.1,
+        -52.9
+      ],
+      "l": [
+        6,
+        4.6,
+        -28.4
+      ],
+      "mode": "orbit",
+      "tgt": [
+        6,
+        4.6,
+        -28.4
+      ],
+      "r": 24.9,
+      "az": -1.57,
+      "pol": 1.39,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 107,
+      "tris": 7636091,
+      "geoms": 239
+    },
+    "sceneStats": {
+      "meshes": 280,
+      "instanced": 37,
+      "points": 6,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          69
+        ],
+        [
+          "MeshLambertMaterial · #b59a6d",
+          34
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          32
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          31
+        ],
+        [
+          "MeshLambertMaterial · #7a6446",
+          22
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          17
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          13
+        ],
+        [
+          "MeshLambertMaterial · #54422f",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #16100b",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #6b5f4a",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #b9ac92",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #8f826a",
+          5
+        ]
+      ],
+      "topGeos": [
+        [
+          "CylinderGeometry",
+          92
+        ],
+        [
+          "BufferGeometry",
+          85
+        ],
+        [
+          "BoxGeometry",
+          37
+        ],
+        [
+          "SphereGeometry",
+          26
+        ],
+        [
+          "PlaneGeometry",
+          22
+        ],
+        [
+          "ConeGeometry",
+          9
+        ],
+        [
+          "TorusGeometry",
+          5
+        ],
+        [
+          "DodecahedronGeometry",
+          3
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 19.233333334326744,
+    "labels": [
+      {
+        "text": "“Labbayk, O Messenger of Allah”",
+        "rect": [
+          99.3,
+          322.2,
+          191.4,
+          23.5
+        ]
+      },
+      {
+        "text": "“the battle has grown hot”",
+        "rect": [
+          118.2,
+          131.4,
+          153.5,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "hunayn",
+    "phaseIndex": 4,
+    "phaseId": "break",
+    "phaseName": "the break",
+    "phaseDuration": 14,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/hunayn-05-break-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 4,
+      "t": 0.5
+    },
+    "globalFraction": 0.5412844036697247,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        69.5,
+        12.4,
+        3.5
+      ],
+      "l": [
+        97,
+        7,
+        18.8
+      ],
+      "mode": "orbit",
+      "tgt": [
+        97,
+        7,
+        18.8
+      ],
+      "r": 31.9,
+      "az": -2.64,
+      "pol": 1.4,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 92,
+      "tris": 7636791,
+      "geoms": 250
+    },
+    "sceneStats": {
+      "meshes": 280,
+      "instanced": 37,
+      "points": 6,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          69
+        ],
+        [
+          "MeshLambertMaterial · #b59a6d",
+          34
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          32
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          31
+        ],
+        [
+          "MeshLambertMaterial · #7a6446",
+          22
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          17
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          13
+        ],
+        [
+          "MeshLambertMaterial · #54422f",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #16100b",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #6b5f4a",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #b9ac92",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #8f826a",
+          5
+        ]
+      ],
+      "topGeos": [
+        [
+          "CylinderGeometry",
+          92
+        ],
+        [
+          "BufferGeometry",
+          85
+        ],
+        [
+          "BoxGeometry",
+          37
+        ],
+        [
+          "SphereGeometry",
+          26
+        ],
+        [
+          "PlaneGeometry",
+          22
+        ],
+        [
+          "ConeGeometry",
+          9
+        ],
+        [
+          "TorusGeometry",
+          5
+        ],
+        [
+          "DodecahedronGeometry",
+          3
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 16.349999999006588,
+    "labels": [
+      {
+        "text": "a force is sent to Awtas",
+        "rect": [
+          223.3,
+          203.1,
+          137.5,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "hunayn",
+    "phaseIndex": 5,
+    "phaseId": "taif",
+    "phaseName": "Ṭā’if",
+    "phaseDuration": 15,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/hunayn-06-taif-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 5,
+      "t": 0.5
+    },
+    "globalFraction": 0.6743119266055045,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        69,
+        19.1,
+        71
+      ],
+      "l": [
+        123,
+        19,
+        126
+      ],
+      "mode": "orbit",
+      "tgt": [
+        123,
+        19,
+        126
+      ],
+      "r": 77.1,
+      "az": -2.35,
+      "pol": 1.54,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 38,
+      "tris": 5255928,
+      "geoms": 254
+    },
+    "sceneStats": {
+      "meshes": 280,
+      "instanced": 37,
+      "points": 6,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          69
+        ],
+        [
+          "MeshLambertMaterial · #b59a6d",
+          34
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          32
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          31
+        ],
+        [
+          "MeshLambertMaterial · #7a6446",
+          22
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          17
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          13
+        ],
+        [
+          "MeshLambertMaterial · #54422f",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #16100b",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #6b5f4a",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #b9ac92",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #8f826a",
+          5
+        ]
+      ],
+      "topGeos": [
+        [
+          "CylinderGeometry",
+          92
+        ],
+        [
+          "BufferGeometry",
+          85
+        ],
+        [
+          "BoxGeometry",
+          37
+        ],
+        [
+          "SphereGeometry",
+          26
+        ],
+        [
+          "PlaneGeometry",
+          22
+        ],
+        [
+          "ConeGeometry",
+          9
+        ],
+        [
+          "TorusGeometry",
+          5
+        ],
+        [
+          "DodecahedronGeometry",
+          3
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 15.816666666418314,
+    "labels": [
+      {
+        "text": "the siege · ten to twenty days · disputed",
+        "rect": [
+          68.6,
+          488,
+          222.9,
+          23.5
+        ]
+      },
+      {
+        "text": "twenty-three come down · reported",
+        "rect": [
+          122.9,
+          336,
+          200.2,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "hunayn",
+    "phaseIndex": 6,
+    "phaseId": "spoils",
+    "phaseName": "Jiʿrānah",
+    "phaseDuration": 16,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/hunayn-07-spoils-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 6,
+      "t": 0.5
+    },
+    "globalFraction": 0.8165137614678899,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        6,
+        12,
+        -192
+      ],
+      "l": [
+        6,
+        5,
+        -158
+      ],
+      "mode": "orbit",
+      "tgt": [
+        6,
+        5,
+        -158
+      ],
+      "r": 34.7,
+      "az": -1.57,
+      "pol": 1.37,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 49,
+      "tris": 5346893,
+      "geoms": 267
+    },
+    "sceneStats": {
+      "meshes": 280,
+      "instanced": 37,
+      "points": 6,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          69
+        ],
+        [
+          "MeshLambertMaterial · #b59a6d",
+          34
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          32
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          31
+        ],
+        [
+          "MeshLambertMaterial · #7a6446",
+          22
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          17
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          13
+        ],
+        [
+          "MeshLambertMaterial · #54422f",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #16100b",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #6b5f4a",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #b9ac92",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #8f826a",
+          5
+        ]
+      ],
+      "topGeos": [
+        [
+          "CylinderGeometry",
+          92
+        ],
+        [
+          "BufferGeometry",
+          85
+        ],
+        [
+          "BoxGeometry",
+          37
+        ],
+        [
+          "SphereGeometry",
+          26
+        ],
+        [
+          "PlaneGeometry",
+          22
+        ],
+        [
+          "ConeGeometry",
+          9
+        ],
+        [
+          "TorusGeometry",
+          5
+        ],
+        [
+          "DodecahedronGeometry",
+          3
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 12.216666667411724,
+    "labels": [
+      {
+        "text": "the leather tent · reported",
+        "rect": [
+          120.6,
+          349.8,
+          148.9,
+          23.5
+        ]
+      },
+      {
+        "text": "“you go with the Messenger of Allah”",
+        "rect": [
+          116.7,
+          185.8,
+          210.4,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "hunayn",
+    "phaseIndex": 7,
+    "phaseId": "return",
+    "phaseName": "the return",
+    "phaseDuration": 12,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/hunayn-08-return-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 7,
+      "t": 0.5
+    },
+    "globalFraction": 0.944954128440367,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        -1,
+        15,
+        -143
+      ],
+      "l": [
+        -4,
+        4,
+        -196
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -4,
+        4,
+        -196
+      ],
+      "r": 54.2,
+      "az": 1.51,
+      "pol": 1.37,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 48,
+      "tris": 5346701,
+      "geoms": 268
+    },
+    "sceneStats": {
+      "meshes": 280,
+      "instanced": 37,
+      "points": 6,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          69
+        ],
+        [
+          "MeshLambertMaterial · #b59a6d",
+          34
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          32
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          31
+        ],
+        [
+          "MeshLambertMaterial · #7a6446",
+          22
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          17
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          13
+        ],
+        [
+          "MeshLambertMaterial · #54422f",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #16100b",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #6b5f4a",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #b9ac92",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #8f826a",
+          5
+        ]
+      ],
+      "topGeos": [
+        [
+          "CylinderGeometry",
+          92
+        ],
+        [
+          "BufferGeometry",
+          85
+        ],
+        [
+          "BoxGeometry",
+          37
+        ],
+        [
+          "SphereGeometry",
+          26
+        ],
+        [
+          "PlaneGeometry",
+          22
+        ],
+        [
+          "ConeGeometry",
+          9
+        ],
+        [
+          "TorusGeometry",
+          5
+        ],
+        [
+          "DodecahedronGeometry",
+          3
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 20.266666666915018,
+    "labels": [
+      {
+        "text": "the army leaves Jiʿrānah · reported",
+        "rect": [
+          95.4,
+          344,
+          199.2,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  }
+]

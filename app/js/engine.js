@@ -2891,6 +2891,7 @@
       }
       /* the gait follows the real speed, so a body stopped by a wall stops
          bobbing too */
+      if (performance.now() - recAt > 2000) recReset(performance.now());
       bobT += sp * dt * 2.9;
       var gait = Math.min(1, sp / walkSpeed);
       bobY = Math.sin(bobT) * 0.022 * gait;
@@ -2909,13 +2910,30 @@
       /* the walker owns movement and space; the shell must not toggle play */
       if (e.code === 'Space') return true;
       keys[e.code] = down;
+      /* A keypress is a user gesture, and Chrome accepts it for pointer lock.
+         Capturing on the first movement key means look works with no click at
+         all — which is what a player expects after choosing "walk", and what
+         removes the "each input works alone" failure: hover look is spent at
+         the screen edge, but a captured pointer is not. */
+      if (down && !locked && !lockDead &&
+          ['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].indexOf(e.code) >= 0) {
+        lock();
+      }
       return true;
     }
     var pointerCount = 0, lockTries = 0, lockErr = '';
+    /* the last absolute pointer position, because hover look spends it */
+    var lastPX = null, lastPY = null;
     /* Delivered motion, and delivered motion while a movement key was down.
        These two numbers separate "the browser never saw the touchpad" from
        "the walker saw it and dropped it". */
-    var mmTotal = 0, mmWhileKey = 0, keyOpen = 0;
+    var mmTotal = 0, mmWhileKey = 0, keyOpen = 0, mmBlocked = 0;
+    /* recent, so the panel says what is happening now rather than what happened
+       once at the start of the walk */
+    var recYaw0 = 0, recAt = 0, recMoves = 0, recKeyMoves = 0, recBlocked = 0;
+    function recReset(nowMs) {
+      recYaw0 = yaw; recAt = nowMs; recMoves = 0; recKeyMoves = 0; recBlocked = 0;
+    }
     var locked = false;
     var lastDX = 0, lastDY = 0;
     /* A capture that produces no motion in its first moments is a capture this
@@ -2969,6 +2987,9 @@
         var t = e.target;
         if (t && t.closest && t.closest(CONTROL)) return;
         e.preventDefault();
+        /* a deliberate click is the one place a refusal may be retried: the
+           player is asking for the capture, not merely arriving in the walk */
+        lockDead = false;
         lock();
         /* a finger has no relative motion, so a touch drag is always the drag
            path: without this the field looks dead on a phone while the hint
@@ -2989,14 +3010,14 @@
           /* over any part of the field that is not a control: a pointer
              crossing the bar or the deck must not swing the view */
           var tn = e.target;
-          if (tn && tn.closest && tn.closest(CONTROL)) return;
+          if (tn && tn.closest && tn.closest(CONTROL)) { mmBlocked++; recBlocked++; return; }
           /* A drag marker left armed by a pointerup the page never saw — a
              click swallowed by the pointer-lock transition is the usual way —
              used to disable hover look for the rest of the walk. A mouse that
              is moving with no button held is not dragging, whatever the
              marker says. */
           if (look && !e.buttons) look = null;
-          if (look) return;
+          if (look) { mmBlocked++; recBlocked++; return; }
         }
         var mx = e.movementX || e.mozMovementX || e.webkitMovementX || 0;
         var my = e.movementY || e.mozMovementY || e.webkitMovementY || 0;
@@ -3016,12 +3037,16 @@
           if (!mx && !my) { lastCX = e.clientX; lastCY = e.clientY; return; }
         }
         lastCX = e.clientX; lastCY = e.clientY;
+        lastPX = e.clientX; lastPY = e.clientY;
         pointerCount++;
+
         lastDX = mx; lastDY = my;
-        mmTotal++;
+        mmTotal++; recMoves++;
         if (locked) lockZero = 0;
         if (keys.KeyW || keys.KeyA || keys.KeyS || keys.KeyD ||
-            keys.ArrowUp || keys.ArrowDown || keys.ArrowLeft || keys.ArrowRight) mmWhileKey++;
+            keys.ArrowUp || keys.ArrowDown || keys.ArrowLeft || keys.ArrowRight) {
+          mmWhileKey++; recKeyMoves++;
+        }
         if (locked && (mx || my)) lockMoved = true;
         var k = locked ? 0.0022 : 0.0034;
         yaw -= mx * k;
@@ -3064,21 +3089,12 @@
           lockStartedAt = performance.now();
           lockMoved = false;
           lockZero = 0;
-          /* Two ways a capture can be worthless, and they need different
-             evidence. If the device speaks and the lock swallows it, the move
-             handler sees zero-delta events and drops it there. If the device
-             says nothing at all — a touchpad that goes silent under pointer
-             lock — there is no event to observe, so only a clock can catch it.
-             The cost of the clock is only the visible cursor: once the lock is
-             gone, pointer motion looks anyway. */
-          if (lockWatch) clearInterval(lockWatch);
-          lockWatch = setInterval(function () {
-            if (!locked) { clearInterval(lockWatch); lockWatch = null; return; }
-            if (lockMoved) { clearInterval(lockWatch); lockWatch = null; return; }
-            if (performance.now() - lockStartedAt < 1200) return;
-            clearInterval(lockWatch); lockWatch = null;
-            dropLock('inert');
-          }, 200);
+          /* No clock here, deliberately. A silent capture and a player who
+             has simply not reached for the pointer yet look identical, and
+             guessing wrong tears down a working lock the moment somebody
+             enters the walk and starts typing. Only evidence counts: a
+             captured move that carries no motion at all. */
+          if (lockWatch) { clearInterval(lockWatch); lockWatch = null; }
         } else {
           if (lockWatch) { clearInterval(lockWatch); lockWatch = null; }
           if (was) lockStartedAt = 0;
@@ -3108,6 +3124,10 @@
       prepare: function (lim) { return { cells:buildColliders(lim || bounds()), ms:buildMs }; },
       enter: function (opts) {
         opts = opts || {};
+        /* Ask for the pointer FIRST, before the collider scan blocks the main
+           thread for up to a second. The request must land inside the click's
+           user activation, and a long synchronous scan can outlive it. */
+        lock();
         /* scan a generous box round the arrival point first: the walkable
            bounds are read from what the scan finds, not assumed */
         var s0 = (cfg.spawn ? cfg.spawn() : null) || { x: 0, z: 0 };
@@ -3146,7 +3166,9 @@
         steps = 0; slideSign = 0; slideHold = 0;
         vel.x = vel.z = 0; acc = 0; bobT = 0; bobY = 0; roll = 0;
         active = true; this._enters = (this._enters || 0) + 1;
+        recReset(performance.now());
         ENGINE._walking = true;
+        /* a second attempt now the walk is real; harmless if the first worked */
         lock();
         return { p: pos.toArray(), ground: +(pos.y - eye).toFixed(3) };
       },
@@ -3201,7 +3223,18 @@
       locked: function () { return locked; },
       stats: function () {
         return { pointer: pointerCount, locked: locked, tries: lockTries, err: lockErr,
-          dead: lockDead, moved: lockMoved, mm: mmTotal, mmKey: mmWhileKey,
+          dead: lockDead, moved: lockMoved, mm: mmTotal, mmKey: mmWhileKey, mmBlocked: mmBlocked,
+          recent: { ms: Math.round(performance.now() - recAt), moves: recMoves,
+            keyMoves: recKeyMoves, blocked: recBlocked, yaw: +(yaw - recYaw0).toFixed(3) },
+          ptr: { x: lastPX, y: lastPY,
+            edge: lastPX === null ? null :
+              (lastPX <= 2 ? 'left' : lastPY <= 2 ? 'top' :
+               lastPX >= window.innerWidth - 3 ? 'right' :
+               lastPY >= window.innerHeight - 3 ? 'bottom' : null),
+            w: window.innerWidth, h: window.innerHeight },
+          coarse: (window.matchMedia ? window.matchMedia('(pointer: coarse)').matches : null),
+          fine: (window.matchMedia ? window.matchMedia('(pointer: fine)').matches : null),
+          ua: navigator.userAgent,
           look: !!look, keysDown: Object.keys(keys).filter(function (k) { return keys[k]; }).join('+') || '-',
           dx: lastDX, dy: lastDY,
           keys: Object.keys(keys).filter(function (k) { return keys[k]; }).join('+') || '-' };
@@ -3211,7 +3244,7 @@
           ground:pos ? +(ground(pos.x, pos.z)).toFixed(3) : null, clearance:pos ? +(pos.y - ground(pos.x, pos.z)).toFixed(3) : null,
           yaw:+yaw.toFixed(4), pitch:+pitch.toFixed(4), steps:steps, radius:radius, eye:eye,
           vel:+Math.hypot(vel.x, vel.z).toFixed(3), blocked:blocked, escapes:escapes, detraps:detraps, stuck:stuck,
-          unstick:[unstickTries, unstickOks, unstickFails], rev:'wk',
+          unstick:[unstickTries, unstickOks, unstickFails], rev:'wr',
           bounds:bounds(), collisions:(vols() || []).length, cells:solid.size, buildMs:buildMs };
       }
     };

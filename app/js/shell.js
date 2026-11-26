@@ -990,11 +990,24 @@
        long as the walk does and never shares an element with the copy. */
     function ensureWalkDebug() {
       if (walkDebugEl) return walkDebugEl;
-      walkDebugEl = el('pre', 'walk-debug');
-      walkDebugEl.hidden = true;
-      walkDebugEl.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(walkDebugEl);
-      return walkDebugEl;
+      var wrap = el('div', 'walk-debug');
+      wrap.hidden = true;
+      var pre = el('pre', 'walk-debug-pre');
+      wrap.appendChild(pre);
+      var copy = el('button', 'walk-debug-copy', 'copy');
+      copy.type = 'button';
+      wrap.appendChild(copy);
+      copy.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        var text = pre.textContent;
+        var done = function () { copy.textContent = 'copied'; setTimeout(function () { copy.textContent = 'copy'; }, 1200); };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { copy.textContent = 'select it'; });
+        } else { copy.textContent = 'select it'; }
+      });
+      document.body.appendChild(wrap);
+      walkDebugEl = wrap;
+      return wrap;
     }
     function paintWalkDebug() {
       var box = ensureWalkDebug();
@@ -1006,19 +1019,29 @@
          If mm climbs and mmKey does not, the device and the page are fine and
          the key state is not reaching us. If both climb and the view still
          does not turn, the handler is dropping them. */
-      /* one plain sentence, so the numbers do not have to be interpreted */
+      /* One plain sentence, about the last two seconds rather than the whole
+         walk. A verdict built from lifetime counters said "arrives" forever
+         after one lucky event, which is worse than no verdict. */
+      var rc = st.recent || { moves: 0, keyMoves: 0, blocked: 0, yaw: 0 };
+      var pt = st.ptr || {};
       var verdict;
-      if (!st.mm) verdict = 'waiting for any pointer motion';
-      else if (st.mmKey) verdict = 'look arrives WHILE walking';
+      if (pt.edge) verdict = 'cursor is at the ' + pt.edge + ' edge';
+      else if (!rc.moves && !rc.blocked) verdict = 'no pointer motion in 2 s';
+      else if (rc.keyMoves) verdict = 'look arrives WHILE walking';
+      else if (rc.blocked) verdict = 'motion ignored (over a control)';
       else verdict = 'look does NOT arrive while a key is held';
-      box.textContent =
+      var pre = box.querySelector('.walk-debug-pre') || box;
+      pre.textContent =
         'rev      ' + i.rev + '\n' +
         'VERDICT  ' + verdict + '\n' +
         'keys     ' + (st.keysDown || '-') + '\n' +
-        'mm       ' + (st.mm || 0) + '  while key ' + (st.mmKey || 0) + '\n' +
+        'last 2s  ' + rc.moves + ' moves, ' + rc.keyMoves + ' while key, ' +
+          rc.blocked + ' ignored, yaw ' + rc.yaw + '\n' +
         'last dx  ' + (st.dx || 0) + '  dy ' + (st.dy || 0) + '\n' +
         'lock     ' + (st.locked ? 'LOCKED' : 'free') +
           '  dead ' + (st.dead ? 'yes' : 'no') + '  drag ' + (st.look ? 'yes' : 'no') + '\n' +
+        'pointer  ' + (pt.x === null || pt.x === undefined ? '-' : (pt.x + ',' + pt.y)) +
+          ' of ' + pt.w + 'x' + pt.h + (pt.edge ? '  AT EDGE' : '') + '\n' +
         'yaw      ' + i.yaw.toFixed(2) + '  pitch ' + i.pitch.toFixed(2) + '\n' +
         'pos      ' + i.p[0].toFixed(1) + ', ' + i.p[2].toFixed(1) + '\n' +
         'blocked  ' + i.blocked + '  escapes ' + i.escapes + '  detraps ' + (i.detraps || 0);

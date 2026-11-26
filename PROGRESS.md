@@ -51,6 +51,16 @@ stalls — spots where the body stops moving even with the stick held.
 ### Fixed after the owner's first pass
 - **The arrows are WASD.** ArrowUp is W and ArrowLeft is A; the left and right arrows no longer
   turn. Two names for the same four directions, as a game binds them.
+- **The root cause, found by measuring where the cursor was.** Hover look turns the view by
+  moving the real pointer, and a pointer that has reached the screen edge cannot move further, so
+  the view stops dead. A mouse cures that by being lifted and re-centred; a touchpad cannot. The
+  walk button sits in the top-right corner of the bar, so clicking "walk" parks the cursor at an
+  edge and the touchpad then appears to do nothing — which is exactly the owner's report, and
+  why moving the mouse first "fixed" it. Measured: yaw turns −0.544 between x=520 and 840, −0.201
+  more to x=899, then **0.000** for every further move at the edge. The capture is now requested
+  at the *start* of walk entry, before the collider scan can outlive the click's activation, and
+  again on the first movement key, so the pointer never reaches an edge at all. The panel now
+  prints the cursor position and names the edge it is stuck against.
 - **The diagnostic is now unmissable.** The panel was behind `?debug=1`, so the owner asked
   "what panel?". It opens by itself on the first walk of a visit, stays for the whole walk, and
   states a verdict in words. `?debug=0` turns it off; `?debug=1` forces it on every time.
