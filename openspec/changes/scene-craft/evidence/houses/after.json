@@ -1,0 +1,945 @@
+{
+  "sourceSha256": "07366de114af0a4f70d7a3d41dc7a4c601201e5230c49e491190f462186359b9",
+  "rows": [
+    {
+      "kind": 0,
+      "distance": "close",
+      "viewport": {
+        "id": "desk",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "houses/after-house0-close-desk.jpg",
+      "count": 36,
+      "trianglesPerInstance": 684,
+      "verticesPerInstance": 720,
+      "matrixHash": "451ab7c0",
+      "representative": {
+        "position": [
+          37.216556549072266,
+          -1.197970986366272,
+          186.50758361816406
+        ],
+        "quaternion": [
+          0,
+          0.9968174525509298,
+          0,
+          -0.07971804243629442
+        ],
+        "scale": [
+          1.0250740049454803,
+          1.0250740051269531,
+          1.0250740049454803
+        ]
+      },
+      "camera": [
+        26.582730550648748,
+        4.802029013633729,
+        177.0777509242478
+      ],
+      "render": {
+        "calls": 52,
+        "tris": 550123,
+        "geoms": 119
+      },
+      "consoleErrors": []
+    },
+    {
+      "kind": 0,
+      "distance": "field",
+      "viewport": {
+        "id": "desk",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "houses/after-house0-field-desk.jpg",
+      "count": 36,
+      "trianglesPerInstance": 684,
+      "verticesPerInstance": 720,
+      "matrixHash": "451ab7c0",
+      "representative": {
+        "position": [
+          37.216556549072266,
+          -1.197970986366272,
+          186.50758361816406
+        ],
+        "quaternion": [
+          0,
+          0.9968174525509298,
+          0,
+          -0.07971804243629442
+        ],
+        "scale": [
+          1.0250740049454803,
+          1.0250740051269531,
+          1.0250740049454803
+        ]
+      },
+      "camera": [
+        17.543978451988757,
+        7.52202901363373,
+        169.06239313441895
+      ],
+      "render": {
+        "calls": 52,
+        "tris": 550123,
+        "geoms": 119
+      },
+      "consoleErrors": []
+    },
+    {
+      "kind": 1,
+      "distance": "close",
+      "viewport": {
+        "id": "desk",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "houses/after-house1-close-desk.jpg",
+      "count": 37,
+      "trianglesPerInstance": 520,
+      "verticesPerInstance": 720,
+      "matrixHash": "d0f25234",
+      "representative": {
+        "position": [
+          79.10806274414062,
+          0.06723800301551819,
+          -173.51805114746094
+        ],
+        "quaternion": [
+          0,
+          -0.21042950042314557,
+          0,
+          0.9776090350194527
+        ],
+        "scale": [
+          1.004568286841364,
+          1.004568338394165,
+          1.004568286841364
+        ]
+      },
+      "camera": [
+        82.78522122180807,
+        6.067238003015519,
+        -159.78930373445496
+      ],
+      "render": {
+        "calls": 52,
+        "tris": 550123,
+        "geoms": 119
+      },
+      "consoleErrors": []
+    },
+    {
+      "kind": 1,
+      "distance": "field",
+      "viewport": {
+        "id": "desk",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "houses/after-house1-field-desk.jpg",
+      "count": 37,
+      "trianglesPerInstance": 520,
+      "verticesPerInstance": 720,
+      "matrixHash": "d0f25234",
+      "representative": {
+        "position": [
+          79.10806274414062,
+          0.06723800301551819,
+          -173.51805114746094
+        ],
+        "quaternion": [
+          0,
+          -0.21042950042314557,
+          0,
+          0.9776090350194527
+        ],
+        "scale": [
+          1.004568286841364,
+          1.004568338394165,
+          1.004568286841364
+        ]
+      },
+      "camera": [
+        85.91080592782541,
+        8.78723800301552,
+        -148.1198684333999
+      ],
+      "render": {
+        "calls": 52,
+        "tris": 550123,
+        "geoms": 119
+      },
+      "consoleErrors": []
+    },
+    {
+      "kind": 2,
+      "distance": "close",
+      "viewport": {
+        "id": "desk",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "houses/after-house2-close-desk.jpg",
+      "count": 49,
+      "trianglesPerInstance": 544,
+      "verticesPerInstance": 696,
+      "matrixHash": "ece8cc0e",
+      "representative": {
+        "position": [
+          -71.6906509399414,
+          -0.29761597514152527,
+          181.8904266357422
+        ],
+        "quaternion": [
+          0,
+          0.9899372053317622,
+          0,
+          0.1415073478655455
+        ],
+        "scale": [
+          1.054704376878591,
+          1.0547044277191162,
+          1.054704376878591
+        ]
+      },
+      "camera": [
+        -77.24837846238407,
+        5.702384024858475,
+        168.80946089210218
+      ],
+      "render": {
+        "calls": 52,
+        "tris": 550123,
+        "geoms": 119
+      },
+      "consoleErrors": []
+    },
+    {
+      "kind": 2,
+      "distance": "field",
+      "viewport": {
+        "id": "desk",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "houses/after-house2-field-desk.jpg",
+      "count": 49,
+      "trianglesPerInstance": 544,
+      "verticesPerInstance": 696,
+      "matrixHash": "ece8cc0e",
+      "representative": {
+        "position": [
+          -71.6906509399414,
+          -0.29761597514152527,
+          181.8904266357422
+        ],
+        "quaternion": [
+          0,
+          0.9899372053317622,
+          0,
+          0.1415073478655455
+        ],
+        "scale": [
+          1.054704376878591,
+          1.0547044277191162,
+          1.054704376878591
+        ]
+      },
+      "camera": [
+        -81.97244685646032,
+        8.422384024858475,
+        157.69064001000817
+      ],
+      "render": {
+        "calls": 52,
+        "tris": 550123,
+        "geoms": 119
+      },
+      "consoleErrors": []
+    },
+    {
+      "kind": 3,
+      "distance": "close",
+      "viewport": {
+        "id": "desk",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "houses/after-house3-close-desk.jpg",
+      "count": 38,
+      "trianglesPerInstance": 520,
+      "verticesPerInstance": 720,
+      "matrixHash": "e22df7f4",
+      "representative": {
+        "position": [
+          -55.6002082824707,
+          -0.11422236263751984,
+          184.43931579589844
+        ],
+        "quaternion": [
+          0,
+          0.9875818136418261,
+          0,
+          0.1571055739428789
+        ],
+        "scale": [
+          0.947076617254303,
+          0.9470766186714172,
+          0.947076617254303
+        ]
+      },
+      "camera": [
+        -60.742528009669655,
+        5.885777637362479,
+        171.18954040824525
+      ],
+      "render": {
+        "calls": 52,
+        "tris": 550123,
+        "geoms": 119
+      },
+      "consoleErrors": []
+    },
+    {
+      "kind": 3,
+      "distance": "field",
+      "viewport": {
+        "id": "desk",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "houses/after-house3-field-desk.jpg",
+      "count": 38,
+      "trianglesPerInstance": 520,
+      "verticesPerInstance": 720,
+      "matrixHash": "e22df7f4",
+      "representative": {
+        "position": [
+          -55.6002082824707,
+          -0.11422236263751984,
+          184.43931579589844
+        ],
+        "quaternion": [
+          0,
+          0.9875818136418261,
+          0,
+          0.1571055739428789
+        ],
+        "scale": [
+          0.947076617254303,
+          0.9470766186714172,
+          0.947076617254303
+        ]
+      },
+      "camera": [
+        -65.11349977778876,
+        8.605777637362479,
+        159.92723132874005
+      ],
+      "render": {
+        "calls": 52,
+        "tris": 550123,
+        "geoms": 119
+      },
+      "consoleErrors": []
+    },
+    {
+      "kind": "city",
+      "viewport": {
+        "id": "desk",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "houses/after-city-desk.jpg",
+      "render": {
+        "calls": 116,
+        "tris": 555771,
+        "geoms": 119
+      },
+      "houses": [
+        {
+          "kind": 0,
+          "count": 36,
+          "triangles": 684,
+          "vertices": 720,
+          "matrixHash": "451ab7c0",
+          "chosen": {
+            "position": [
+              37.216556549072266,
+              -1.197970986366272,
+              186.50758361816406
+            ],
+            "quaternion": [
+              0,
+              0.9968174525509298,
+              0,
+              -0.07971804243629442
+            ],
+            "scale": [
+              1.0250740049454803,
+              1.0250740051269531,
+              1.0250740049454803
+            ]
+          }
+        },
+        {
+          "kind": 1,
+          "count": 37,
+          "triangles": 520,
+          "vertices": 720,
+          "matrixHash": "d0f25234",
+          "chosen": {
+            "position": [
+              79.10806274414062,
+              0.06723800301551819,
+              -173.51805114746094
+            ],
+            "quaternion": [
+              0,
+              -0.21042950042314557,
+              0,
+              0.9776090350194527
+            ],
+            "scale": [
+              1.004568286841364,
+              1.004568338394165,
+              1.004568286841364
+            ]
+          }
+        },
+        {
+          "kind": 2,
+          "count": 49,
+          "triangles": 544,
+          "vertices": 696,
+          "matrixHash": "ece8cc0e",
+          "chosen": {
+            "position": [
+              -71.6906509399414,
+              -0.29761597514152527,
+              181.8904266357422
+            ],
+            "quaternion": [
+              0,
+              0.9899372053317622,
+              0,
+              0.1415073478655455
+            ],
+            "scale": [
+              1.054704376878591,
+              1.0547044277191162,
+              1.054704376878591
+            ]
+          }
+        },
+        {
+          "kind": 3,
+          "count": 38,
+          "triangles": 520,
+          "vertices": 720,
+          "matrixHash": "e22df7f4",
+          "chosen": {
+            "position": [
+              -55.6002082824707,
+              -0.11422236263751984,
+              184.43931579589844
+            ],
+            "quaternion": [
+              0,
+              0.9875818136418261,
+              0,
+              0.1571055739428789
+            ],
+            "scale": [
+              0.947076617254303,
+              0.9470766186714172,
+              0.947076617254303
+            ]
+          }
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "kind": 0,
+      "distance": "close",
+      "viewport": {
+        "id": "phone",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "houses/after-house0-close-phone.jpg",
+      "count": 36,
+      "trianglesPerInstance": 684,
+      "verticesPerInstance": 720,
+      "matrixHash": "451ab7c0",
+      "representative": {
+        "position": [
+          37.216556549072266,
+          -1.197970986366272,
+          186.50758361816406
+        ],
+        "quaternion": [
+          0,
+          0.9968174525509298,
+          0,
+          -0.07971804243629442
+        ],
+        "scale": [
+          1.0250740049454803,
+          1.0250740051269531,
+          1.0250740049454803
+        ]
+      },
+      "camera": [
+        23.392582751121694,
+        5.76202901363373,
+        174.2488011160729
+      ],
+      "render": {
+        "calls": 52,
+        "tris": 475323,
+        "geoms": 119
+      },
+      "consoleErrors": []
+    },
+    {
+      "kind": 0,
+      "distance": "field",
+      "viewport": {
+        "id": "phone",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "houses/after-house0-field-phone.jpg",
+      "count": 36,
+      "trianglesPerInstance": 684,
+      "verticesPerInstance": 720,
+      "matrixHash": "451ab7c0",
+      "representative": {
+        "position": [
+          37.216556549072266,
+          -1.197970986366272,
+          186.50758361816406
+        ],
+        "quaternion": [
+          0,
+          0.9968174525509298,
+          0,
+          -0.07971804243629442
+        ],
+        "scale": [
+          1.0250740049454803,
+          1.0250740051269531,
+          1.0250740049454803
+        ]
+      },
+      "camera": [
+        17.543978451988757,
+        7.52202901363373,
+        169.06239313441895
+      ],
+      "render": {
+        "calls": 52,
+        "tris": 475323,
+        "geoms": 119
+      },
+      "consoleErrors": []
+    },
+    {
+      "kind": 1,
+      "distance": "close",
+      "viewport": {
+        "id": "phone",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "houses/after-house1-close-phone.jpg",
+      "count": 37,
+      "trianglesPerInstance": 520,
+      "verticesPerInstance": 720,
+      "matrixHash": "d0f25234",
+      "representative": {
+        "position": [
+          79.10806274414062,
+          0.06723800301551819,
+          -173.51805114746094
+        ],
+        "quaternion": [
+          0,
+          -0.21042950042314557,
+          0,
+          0.9776090350194527
+        ],
+        "scale": [
+          1.004568286841364,
+          1.004568338394165,
+          1.004568286841364
+        ]
+      },
+      "camera": [
+        83.88836876510831,
+        7.02723800301552,
+        -155.67067951055316
+      ],
+      "render": {
+        "calls": 52,
+        "tris": 475323,
+        "geoms": 119
+      },
+      "consoleErrors": []
+    },
+    {
+      "kind": 1,
+      "distance": "field",
+      "viewport": {
+        "id": "phone",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "houses/after-house1-field-phone.jpg",
+      "count": 37,
+      "trianglesPerInstance": 520,
+      "verticesPerInstance": 720,
+      "matrixHash": "d0f25234",
+      "representative": {
+        "position": [
+          79.10806274414062,
+          0.06723800301551819,
+          -173.51805114746094
+        ],
+        "quaternion": [
+          0,
+          -0.21042950042314557,
+          0,
+          0.9776090350194527
+        ],
+        "scale": [
+          1.004568286841364,
+          1.004568338394165,
+          1.004568286841364
+        ]
+      },
+      "camera": [
+        85.91080592782541,
+        8.78723800301552,
+        -148.1198684333999
+      ],
+      "render": {
+        "calls": 52,
+        "tris": 475323,
+        "geoms": 119
+      },
+      "consoleErrors": []
+    },
+    {
+      "kind": 2,
+      "distance": "close",
+      "viewport": {
+        "id": "phone",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "houses/after-house2-close-phone.jpg",
+      "count": 49,
+      "trianglesPerInstance": 544,
+      "verticesPerInstance": 696,
+      "matrixHash": "ece8cc0e",
+      "representative": {
+        "position": [
+          -71.6906509399414,
+          -0.29761597514152527,
+          181.8904266357422
+        ],
+        "quaternion": [
+          0,
+          0.9899372053317622,
+          0,
+          0.1415073478655455
+        ],
+        "scale": [
+          1.054704376878591,
+          1.0547044277191162,
+          1.054704376878591
+        ]
+      },
+      "camera": [
+        -78.91569671911687,
+        6.662384024858475,
+        164.88517116901016
+      ],
+      "render": {
+        "calls": 52,
+        "tris": 475323,
+        "geoms": 119
+      },
+      "consoleErrors": []
+    },
+    {
+      "kind": 2,
+      "distance": "field",
+      "viewport": {
+        "id": "phone",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "houses/after-house2-field-phone.jpg",
+      "count": 49,
+      "trianglesPerInstance": 544,
+      "verticesPerInstance": 696,
+      "matrixHash": "ece8cc0e",
+      "representative": {
+        "position": [
+          -71.6906509399414,
+          -0.29761597514152527,
+          181.8904266357422
+        ],
+        "quaternion": [
+          0,
+          0.9899372053317622,
+          0,
+          0.1415073478655455
+        ],
+        "scale": [
+          1.054704376878591,
+          1.0547044277191162,
+          1.054704376878591
+        ]
+      },
+      "camera": [
+        -81.97244685646032,
+        8.422384024858475,
+        157.69064001000817
+      ],
+      "render": {
+        "calls": 52,
+        "tris": 475323,
+        "geoms": 119
+      },
+      "consoleErrors": []
+    },
+    {
+      "kind": 3,
+      "distance": "close",
+      "viewport": {
+        "id": "phone",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "houses/after-house3-close-phone.jpg",
+      "count": 38,
+      "trianglesPerInstance": 520,
+      "verticesPerInstance": 720,
+      "matrixHash": "e22df7f4",
+      "representative": {
+        "position": [
+          -55.6002082824707,
+          -0.11422236263751984,
+          184.43931579589844
+        ],
+        "quaternion": [
+          0,
+          0.9875818136418261,
+          0,
+          0.1571055739428789
+        ],
+        "scale": [
+          0.947076617254303,
+          0.9470766186714172,
+          0.947076617254303
+        ]
+      },
+      "camera": [
+        -62.28522392782934,
+        6.845777637362479,
+        167.2146077919493
+      ],
+      "render": {
+        "calls": 52,
+        "tris": 475323,
+        "geoms": 119
+      },
+      "consoleErrors": []
+    },
+    {
+      "kind": 3,
+      "distance": "field",
+      "viewport": {
+        "id": "phone",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "houses/after-house3-field-phone.jpg",
+      "count": 38,
+      "trianglesPerInstance": 520,
+      "verticesPerInstance": 720,
+      "matrixHash": "e22df7f4",
+      "representative": {
+        "position": [
+          -55.6002082824707,
+          -0.11422236263751984,
+          184.43931579589844
+        ],
+        "quaternion": [
+          0,
+          0.9875818136418261,
+          0,
+          0.1571055739428789
+        ],
+        "scale": [
+          0.947076617254303,
+          0.9470766186714172,
+          0.947076617254303
+        ]
+      },
+      "camera": [
+        -65.11349977778876,
+        8.605777637362479,
+        159.92723132874005
+      ],
+      "render": {
+        "calls": 52,
+        "tris": 475323,
+        "geoms": 119
+      },
+      "consoleErrors": []
+    },
+    {
+      "kind": "city",
+      "viewport": {
+        "id": "phone",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "houses/after-city-phone.jpg",
+      "render": {
+        "calls": 115,
+        "tris": 480515,
+        "geoms": 119
+      },
+      "houses": [
+        {
+          "kind": 0,
+          "count": 36,
+          "triangles": 684,
+          "vertices": 720,
+          "matrixHash": "451ab7c0",
+          "chosen": {
+            "position": [
+              37.216556549072266,
+              -1.197970986366272,
+              186.50758361816406
+            ],
+            "quaternion": [
+              0,
+              0.9968174525509298,
+              0,
+              -0.07971804243629442
+            ],
+            "scale": [
+              1.0250740049454803,
+              1.0250740051269531,
+              1.0250740049454803
+            ]
+          }
+        },
+        {
+          "kind": 1,
+          "count": 37,
+          "triangles": 520,
+          "vertices": 720,
+          "matrixHash": "d0f25234",
+          "chosen": {
+            "position": [
+              79.10806274414062,
+              0.06723800301551819,
+              -173.51805114746094
+            ],
+            "quaternion": [
+              0,
+              -0.21042950042314557,
+              0,
+              0.9776090350194527
+            ],
+            "scale": [
+              1.004568286841364,
+              1.004568338394165,
+              1.004568286841364
+            ]
+          }
+        },
+        {
+          "kind": 2,
+          "count": 49,
+          "triangles": 544,
+          "vertices": 696,
+          "matrixHash": "ece8cc0e",
+          "chosen": {
+            "position": [
+              -71.6906509399414,
+              -0.29761597514152527,
+              181.8904266357422
+            ],
+            "quaternion": [
+              0,
+              0.9899372053317622,
+              0,
+              0.1415073478655455
+            ],
+            "scale": [
+              1.054704376878591,
+              1.0547044277191162,
+              1.054704376878591
+            ]
+          }
+        },
+        {
+          "kind": 3,
+          "count": 38,
+          "triangles": 520,
+          "vertices": 720,
+          "matrixHash": "e22df7f4",
+          "chosen": {
+            "position": [
+              -55.6002082824707,
+              -0.11422236263751984,
+              184.43931579589844
+            ],
+            "quaternion": [
+              0,
+              0.9875818136418261,
+              0,
+              0.1571055739428789
+            ],
+            "scale": [
+              0.947076617254303,
+              0.9470766186714172,
+              0.947076617254303
+            ]
+          }
+        }
+      ],
+      "consoleErrors": []
+    }
+  ]
+}

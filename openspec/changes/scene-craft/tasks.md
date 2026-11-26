@@ -29,8 +29,8 @@ All tasks are implementation work for later execution. An unchecked item is not 
 
 ## 4. Period architecture and settlements
 
-- [ ] 4.1 Rebuild the four **Makkah house** archetypes as distinct courtyard/roof/second-storey forms with shaped masonry, parapets, lintels, roof access and restrained roof life. Verify real variation in silhouette rather than four tinted boxes and no anachronistic surveyed-house claims.
-- [ ] 4.2 Re-stage those houses in the existing city/lane layout without moving the Kaʿbah, roads, Khandamah or event stations. Check house footings on terrain, lane clearance, no floating roofs, instanced shared geometry and the same boot/call budget class.
+- [x] 4.1 Rebuild the four **Makkah house** archetypes as distinct courtyard/roof/second-storey forms with shaped masonry, parapets, lintels, roof access and restrained roof life. Verify real variation in silhouette rather than four tinted boxes and no anachronistic surveyed-house claims.
+- [x] 4.2 Re-stage those houses in the existing city/lane layout without moving the Kaʿbah, roads, Khandamah or event stations. Check house footings on terrain, lane clearance, no floating roofs, instanced shared geometry and the same boot/call budget class.
 - [ ] 4.3 Refine **Khaybar forts** with battered bases, wall thickness, usable gates, parapets, corner towers and an open-door read where the choreography requires it. Keep fort count/names/duel and gate-carry positions; no unexplored fort interiors.
 - [ ] 4.4 Upgrade the shared **ridge tent, wells, posts and camp clutter**: sagging cloth ridges, seams/hems/ropes, posts that meet their terrain, well lining/rim/shaft and sensible equipment placement. Verify repeated camp instances still batch correctly and do not gain decorative period claims.
 - [ ] 4.5 Review the Hijrah stations at walking scale: Thawr's bench and stone break, Umm Maʿbad's tent/mat/vessels/fire tripod, Qubāʾ and Abu Ayyub's house. Preserve the empty cave bench and any unverified interior closure; do not create a room for walking to enter.

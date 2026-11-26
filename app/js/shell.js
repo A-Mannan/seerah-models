@@ -85,7 +85,7 @@
       sound: 'sound', lang: 'اردو', battles: 'battles',
       restart: 'restart', speed: 'playback speed',
       walk: 'walk', orbit: 'orbit', walkAria: 'walk through the field', orbitAria: 'return to the model view',
-      walkHint: 'WASD or arrows to walk · mouse or trackpad to look · esc to return',
+      walkHint: 'WASD or arrows to walk · mouse or trackpad to look · Q/E turn · esc to return',
       walkLock: 'click the field to capture the mouse',
       walkHintTouch: 'left thumb to walk · drag the field to look',
       walkExit: 'leave',
@@ -120,7 +120,7 @@
       sound: 'آواز', lang: 'EN', battles: 'معرکے',
       restart: 'دوبارہ شروع', speed: 'رفتار',
       walk: 'چلیں', orbit: 'گردش', walkAria: 'میدان میں چل کر دیکھیں', orbitAria: 'نمونے کے منظر پر واپس',
-      walkHint: 'چلنے کے لیے WASD یا تیر · دیکھنے کے لیے ماؤس · واپسی کے لیے esc',
+      walkHint: 'چلنے کے لیے WASD یا تیر · دیکھنے کے لیے ماؤس · مڑنے کے لیے Q/E · واپسی کے لیے esc',
       walkLock: 'ماؤس پکڑنے کے لیے میدان پر کلک کریں',
       walkHintTouch: 'بائیں انگوٹھے سے چلیں · دیکھنے کے لیے گھسیٹیں',
       walkExit: 'واپس',
@@ -984,7 +984,7 @@
     var walkSpawn = { x: 0, z: 0 }, walkYaw = 0;
     var walker = null;
 
-    var walkDebugTimer = null, walkDebugEl = null;
+    var walkDebugTimer = null, walkDebugEl = null, panelSeen = false, debugThisWalk = false;
     /* A debug panel, not the hint. The hint fades after four seconds by design,
        which made a live readout impossible to read; this one stays exactly as
        long as the walk does and never shares an element with the copy. */
@@ -1080,7 +1080,12 @@
         /* with ?debug=1 the hint carries a live readout: pointer events seen,
            current heading, and which movement keys are down. One glance tells
          us whether the mouse is reaching the page at all. */
-        if (on && /(\?|&)debug=1/.test(location.search)) {
+        /* The panel is on by default for the first walk of a visit: the owner
+           asked twice where it was, which means a diagnostic behind a URL
+           parameter is not a diagnostic. It can be turned off again with
+           ?debug=0, and it stops after the first walk so it never becomes
+           part of the experience. */
+        if (on && debugThisWalk) {
           if (!walkDebugTimer) walkDebugTimer = setInterval(paintWalkDebug, 150);
         } else if (walkDebugTimer) {
           clearInterval(walkDebugTimer); walkDebugTimer = null;
@@ -1101,6 +1106,12 @@
     }
     function enterWalk() {
       if (!walker) return;
+      /* decided once per walk: paintWalk runs again on every lock change, and
+         re-deciding there hid the panel the moment it first appeared */
+      debugThisWalk = /(\?|&)debug=0/.test(location.search)
+        ? false
+        : (/(\?|&)debug=1/.test(location.search) || !panelSeen);
+      panelSeen = true;
       var cam = B.camInfo();
       var tgt = cam.tgt || [0, 0, 0];
       var p = cam.p || [0, 20, 30];

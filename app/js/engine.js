@@ -2768,7 +2768,13 @@
          strafe from one and a turn from the other. */
       var f = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0);
       var r = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0);
-      var turn = 0;
+      /* Q/E turn and R/F pitch: a look that needs no pointer at all, for a
+         keyboard, a touchpad the OS suppresses while typing, or a browser that
+         will not give the pointer up. */
+      var turn = (keys.KeyQ ? 1 : 0) - (keys.KeyE ? 1 : 0);
+      if (turn) yaw += turn * 1.9 * dt;
+      var tilt = (keys.KeyR ? 1 : 0) - (keys.KeyF ? 1 : 0);
+      if (tilt) pitch = Math.max(-1.18, Math.min(1.05, pitch + tilt * 1.3 * dt));
 
       /* touch pad: x strafes, -y walks forward */
       f += -pad.y; r += pad.x;
@@ -2893,7 +2899,8 @@
     }
     function key(e, down) {
       if (!active) return false;
-      var stop = ['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight','Space','Escape'];
+      var stop = ['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight',
+        'KeyQ','KeyE','KeyR','KeyF','ShiftLeft','ShiftRight','Space','Escape'];
       if (stop.indexOf(e.code) < 0) return false;
       if (e.code === 'Escape') {
         if (down) api.exit();
@@ -3057,13 +3064,21 @@
           lockStartedAt = performance.now();
           lockMoved = false;
           lockZero = 0;
-          /* Deliberately no timer here. Deciding a lock is dead because no
-             motion arrived for a moment punished the ordinary case — capture,
-             then start walking, then reach for the touchpad — by tearing the
-             lock down before the first look. The evidence that a lock is inert
-             is a mousemove that arrives *while captured* carrying no delta:
-             the device is delivering events and the browser is discarding
-             their motion. That is counted in the move handler. */
+          /* Two ways a capture can be worthless, and they need different
+             evidence. If the device speaks and the lock swallows it, the move
+             handler sees zero-delta events and drops it there. If the device
+             says nothing at all — a touchpad that goes silent under pointer
+             lock — there is no event to observe, so only a clock can catch it.
+             The cost of the clock is only the visible cursor: once the lock is
+             gone, pointer motion looks anyway. */
+          if (lockWatch) clearInterval(lockWatch);
+          lockWatch = setInterval(function () {
+            if (!locked) { clearInterval(lockWatch); lockWatch = null; return; }
+            if (lockMoved) { clearInterval(lockWatch); lockWatch = null; return; }
+            if (performance.now() - lockStartedAt < 1200) return;
+            clearInterval(lockWatch); lockWatch = null;
+            dropLock('inert');
+          }, 200);
         } else {
           if (lockWatch) { clearInterval(lockWatch); lockWatch = null; }
           if (was) lockStartedAt = 0;
@@ -3196,7 +3211,7 @@
           ground:pos ? +(ground(pos.x, pos.z)).toFixed(3) : null, clearance:pos ? +(pos.y - ground(pos.x, pos.z)).toFixed(3) : null,
           yaw:+yaw.toFixed(4), pitch:+pitch.toFixed(4), steps:steps, radius:radius, eye:eye,
           vel:+Math.hypot(vel.x, vel.z).toFixed(3), blocked:blocked, escapes:escapes, detraps:detraps, stuck:stuck,
-          unstick:[unstickTries, unstickOks, unstickFails], rev:'wj',
+          unstick:[unstickTries, unstickOks, unstickFails], rev:'wk',
           bounds:bounds(), collisions:(vols() || []).length, cells:solid.size, buildMs:buildMs };
       }
     };

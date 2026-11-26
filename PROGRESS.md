@@ -51,6 +51,14 @@ stalls — spots where the body stops moving even with the stick held.
 ### Fixed after the owner's first pass
 - **The arrows are WASD.** ArrowUp is W and ArrowLeft is A; the left and right arrows no longer
   turn. Two names for the same four directions, as a game binds them.
+- **The diagnostic is now unmissable.** The panel was behind `?debug=1`, so the owner asked
+  "what panel?". It opens by itself on the first walk of a visit, stays for the whole walk, and
+  states a verdict in words. `?debug=0` turns it off; `?debug=1` forces it on every time.
+- **Q/E turn and R/F pitch.** A look that needs no pointer at all, for a keyboard-only player, a
+  touchpad the OS suppresses while typing, or a browser that will not give the pointer up.
+- **A capture that is completely silent is now dropped too.** A touchpad that goes quiet under
+  pointer lock produces no events to observe, so nothing event-driven could catch it; a 1.2 s
+  clock does, and the cost is only a visible cursor because pointer motion looks anyway.
 - **A laptop touchpad looks now, five ways, and the readout is readable.** A click on the field
   arms a drag marker; if the browser then swallowed the release (the usual outcome when a
   pointer-lock request is refused), that marker stayed armed and silently disabled hover look for
