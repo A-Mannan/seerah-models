@@ -226,6 +226,12 @@ body.is-ur .hmap-foot p { font-family: var(--urdu); line-height: 1.9; }
   .tool-map { padding: 0 9px; }
 }
 
+/* a touch tablet gets the same thumb targets as a phone */
+@media (hover: none) and (pointer: coarse) {
+  .hmap-mode { height: 44px; }
+  .hmap-close { width: 44px; height: 44px; }
+}
+
 @media (max-width: 700px) {
   .hmap-sheet { padding: calc(12px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom)); }
   /* the head stacks on a phone: title first, the controls beneath it, so the
@@ -237,8 +243,8 @@ body.is-ur .hmap-foot p { font-family: var(--urdu); line-height: 1.9; }
   .hmap-note { display: none; }
   .hmap-here { margin-top: 7px; gap: 8px; }
   .hmap-here-name { font-size: 18px; }
-  .hmap-mode { height: 36px; padding: 0 10px; font-size: 13px; }
-  .hmap-close { width: 36px; height: 36px; }
+  .hmap-mode { height: 44px; padding: 0 11px; font-size: 13px; }
+  .hmap-close { width: 44px; height: 44px; }
   /* the viewBox zoom carries the framing: the sheet fills the phone at every
      depth, so nothing pans and nothing needs a scroll rail */
   .hmap-frame { overflow: hidden; align-items: center; padding: 8px 0; }

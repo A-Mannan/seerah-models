@@ -1,5 +1,42 @@
 # Progress
 
+## Phone pass — the instrument at thumb scale (local, not pushed)
+The chrome was still desktop-first under 700 px: five bar tools at 26–40 px wide, a 103 × 67 key
+card over the field, a 36 px reset, 17–28 px timeline cells and a 38 px leave pill. The gate put
+its first field row at y 669 on an 844 phone.
+
+### Shipped
+- **Every bar control is a 44 px square.** Battles, map, walk, sound and the language switch share
+  one 44 × 44 hit box. The brand falls to 21 px (19 px and no mark at ≤360) so 390 and 360 keep one
+  row; only ≤350 takes the two-row head. The masjid has four tools (no map), and at 340 the head
+  wraps rather than clipping `masjid an-nabawī`.
+- **The key is one strip.** `KEY | □ Muslims | ■ Confederates` is 216 × 28 at 390, down from
+  103 × 67. It stays in the physical right corner in Urdu — a logical inset met the base's physical
+  right and stretched it across the whole field.
+- **The deck is thumb-sized.** Reset and speed are 44 px and the speed menu's rows are 44. On a
+  phone the ruler is one 44 px scrub target rather than seven 17–28 px buttons (the segment buttons
+  are pointer-inert below 700; the drag still works). Play stays 82 × 46 and reads `play`.
+- **The teardown leaves the transport.** On the masjid, `take apart` now sits at the caption's
+  right end (44 px, fixed to the deck's foot), so the ruler keeps 170 px at 390 instead of 96. It
+  was 40 px high and took a transport slot.
+- **The walk fits a thumb.** The compass rose is 122 px (was 104), the knob 54, `leave` is 44 high,
+  and the hint sits 26 px above the rose. Labels cap at 11 px with an ellipsis at the screen edge.
+- **The gate gives the index its screen back.** At 390 the stage is 245 px (was 287), the masthead
+  and plate are tightened, and the register starts at 594 instead of 669; 575 at 360, 552 at 320.
+  Rows are 62 px with a 70 × 46 thumb. The tablet and landscape-phone registers now use 44 px rows
+  (they were 39 and 22). The map sheet's mode/close are 44, and the running-head home and survey
+  links carry 44 px hit areas without moving the printed line.
+- **No horizontal overflow** at 390 / 360 / 340 / 320, in English or Urdu.
+
+### Verified
+- CTA and register y stay constant for all nine previews at 390 (524 / 594), 360 (505 / 575) and
+  320 (482 / 552).
+- All nine routes at desktop, phone and Urdu: **27/27 clean**, the previous run's one Ḥunayn
+  desktop screenshot timeout re-ran clean with the same pause/seek (0 clipped labels, 0 console
+  errors).
+- `node --check` clean; lint 0 FAIL on the model page, the gate and the map sheet.
+- Stamped every `?v=` to `20261129d`; regenerated the nine routes.
+
 ## Build as — the walk that does not stall: canonical mouse capture, and the pocket fixed at its cause (local, not pushed)
 The owner's one remaining blocker was the walk: "why did you not lock the cursor inside model?", and
 stalls — spots where the body stops moving even with the stick held.

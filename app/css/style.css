@@ -233,7 +233,11 @@ body.is-index-open .legend { opacity: 0; pointer-events: none; }
 .hud-label.is-land-name { border-left-color: transparent; color: var(--ink-2); }
 @media (max-width: 700px) {
   .hud-label.is-far { display: none; }
-  .hud-label { font-size: 11.5px; padding: 4px 7px; }
+  .hud-label {
+    max-width: calc(100vw - 24px);
+    font-size: 11px; padding: 3px 6px 3px 6px;
+    overflow: hidden; text-overflow: ellipsis;
+  }
 }
 
 .debug-build {
@@ -576,7 +580,7 @@ a.atlas-row:hover .atlas-flag svg { opacity: 1; color: var(--brass); transform: 
   }
   .atlas-row { grid-template-columns: 62px minmax(0, 1fr) auto; padding: 10px 14px; }
   .atlas-name { font-size: 21px; }
-  .atlas-close { width: 34px; height: 34px; }
+  .atlas-close { width: 44px; height: 44px; }
   .atlas-keys { display: none; }
   @media (prefers-reduced-motion: no-preference) {
     dialog.atlas[open] { animation: atlas-rise 0.22s var(--ease) both; }
@@ -638,111 +642,105 @@ a.atlas-row:hover .atlas-flag svg { opacity: 1; color: var(--brass); transform: 
 /* ------------------------------ phone */
 @media (max-width: 700px) {
   :root { --bar-h: 54px; --deck-h: 44px; --edge: 16px; }
-  .bar { gap: 10px; }
-  .brand { font-size: 25px; }
-  .brand-link { font-size: 25px; gap: 8px; }
-  .brand .mark { width: 10px; height: 13px; }
+  .bar { gap: 6px; }
+  .brand { font-size: 21px; }
+  .brand-link { font-size: 21px; gap: 7px; min-width: 44px; }
+  .brand .mark { width: 9px; height: 12px; }
   .brand em { display: none; }
   .brand-name { gap: 4px; }
-  /* the parallel Arabic title cannot share a 390 px bar with seven tools: the
+  /* the parallel Arabic title cannot share a 390 px bar with five tools: the
      Urdu switch already gives the second language, and the field's Arabic is
      on its labels. Below 430 it stands down rather than riding over the tools. */
   .brand-ar { display: none; }
-  /* six tools cannot spell themselves at 390 px: the glyph carries each one */
+  /* five tools cannot spell themselves at 390 px: the glyph carries each one,
+     and every one keeps a full 44 px square to hit */
   .tool-battles > span, .tool-battles .chev { display: none; }
-  .bar-tools { gap: 6px; }
-  .tool { height: 44px; padding: 0 6px; font-size: 13px; letter-spacing: 0; }
+  .bar-tools { gap: 2px; }
+  .tool { height: 44px; min-width: 44px; padding: 0; font-size: 13px; letter-spacing: 0; }
   .tool + .tool::before { display: none; }
-  .tool::after { left: 6px; right: 6px; bottom: 7px; }
-  .tool-icon-btn { width: 38px; padding: 0; }
-  .tool-lang { font-size: 13px; min-width: 40px; }
+  .tool::after { left: 10px; right: 10px; bottom: 6px; }
+  .tool-icon-btn { width: 44px; padding: 0; }
+  .tool-walk { width: 44px; padding: 0; }
+  .tool-walk svg { width: 17px; height: 17px; }
+  .tool-lang { font-size: 13px; min-width: 44px; width: 44px; }
   .sound-label { display: none; }
 
+  /* the key is one line on a phone: a folio, then the two swatches. The
+     stacked card ate a 103 × 67 square of a 390 px field for two words. */
   .legend {
     top: calc(var(--bar-h) + env(safe-area-inset-top, 0px) + 9px);
-    inset-inline-end: var(--edge);
-    min-width: 0; max-width: 168px;
-    border-radius: 2px;
+    /* pinned physically, like the desk key: a logical inset here would meet
+       the base's physical right and stretch the strip across the field in Urdu */
+    right: var(--edge); left: auto;
+    flex-direction: row; align-items: stretch;
+    min-width: 0; max-width: none; padding: 0;
+    border-radius: 8px;
   }
-  .legend::before { padding: 3px 9px 3px; font-size: 9px; letter-spacing: 0.16em; }
-  .legend-row + .legend-row { border-top-style: solid; }
-  .legend-row { font-size: 11.5px; line-height: 1.25; gap: 6px; padding: 4px 9px; }
+  .legend::before {
+    display: flex; align-items: center;
+    padding: 0 9px; border-bottom: 0;
+    border-inline-end: 1px solid var(--rule-soft);
+    font-size: 9px; letter-spacing: 0.16em;
+  }
+  .legend-row + .legend-row { border-top: 0; border-inline-start: 1px dotted var(--rule-soft); }
+  .legend-row { font-size: 11px; line-height: 1.25; gap: 6px; padding: 6px 9px; }
   .legend-row .swatch { width: 7px; height: 7px; }
   .legend-detail { display: none; }
   #playBtn { min-width: 84px; padding: 0 13px; }
   #playBtn .txt { font-size: 12px; letter-spacing: 0.05em; }
 
-  .deck { padding: 8px var(--edge) calc(9px + env(safe-area-inset-bottom, 0px)); }
-  .deck-row { gap: 7px; }
+  .deck { padding: 7px var(--edge) calc(8px + env(safe-area-inset-bottom, 0px)); }
+  .deck-row { gap: 6px; }
   #playBtn { height: 46px; min-width: 82px; padding: 0 12px; font-size: 14px; }
-  .deck-btn { height: 44px; min-width: 36px; padding: 0 7px; }
+  .deck-btn { height: 44px; min-width: 44px; padding: 0 6px; }
   .timeline { height: 44px; }
+  /* on a phone the ruler is one scrub target, not seven 22 px buttons: a
+     finger drags the head and the whole 44 px track takes the touch */
+  .seg { pointer-events: none; }
   .seg .name { display: none; }
   .seg::after { bottom: 12px; }
   .seg::before { display: none; }
   .scrub-head { bottom: 8px; width: 9px; height: 9px; }
-  .speed-menu { min-width: 98px; }
-  .speed-menu button { height: 42px; }
+  .speed-menu { min-width: 104px; }
+  .speed-menu button { height: 44px; }
   .deck-caption { padding-top: 5px; gap: 10px; min-height: 21px; }
   .deck-phase { font-size: 18px; }
   .deck-phase.is-hint { font-size: 13px; }
   .deck-time { font-size: 12px; }
 
-  /* the teardown control shares the row where the phone has room; the
-     narrowest screens give it a second line so nothing is clipped */
+  /* the teardown is a state action, not transport: on the phone it sits at
+     the caption's right end, so the ruler keeps the transport row. Absolute
+     inside the fixed deck, so it leaves the flex line without a second row. */
+  body:has(#tearBtn) .deck-caption {
+    min-height: 50px;
+    padding: 0 90px 0 2px;
+    align-items: center;
+  }
   body:has(#tearBtn) #tearBtn {
-    height: 40px;
-    padding: 0 7px;
-    font-size: 12px;
-  }
-  body.is-ur:has(#tearBtn) .deck-row {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto auto;
-    grid-template-areas:
-      "play timeline speed reset"
-      "tear tear tear tear";
-    row-gap: 3px;
-  }
-  body.is-ur:has(#tearBtn) #tearBtn {
-    grid-area: tear;
-    justify-self: end;
-    height: 30px;
-    padding: 0 9px;
-    font-size: 13px;
+    /* fixed to the deck's own foot: the row is a positioned stacking child,
+       so an absolute tear would anchor to the transport row, not the deck */
+    position: fixed;
+    right: var(--edge);
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    z-index: 2;
+    height: 44px;
+    padding: 0 12px;
+    font-size: 12.5px;
   }
 
-}
-
-@media (max-width: 380px) {
-  :root { --edge: 16px; }
-  .brand { font-size: 21px; }
-  .brand .mark { display: none; }
-  .brand-link { gap: 6px; }
-  .bar-tools { gap: 0; }
-  .bar-tools .tool { min-width: 34px; padding: 0 5px; }
-  .tool-icon-btn, .tool-lang { min-width: 36px; width: 36px; }
-  #playBtn { min-width: 74px; padding: 0 9px; font-size: 13px; gap: 7px; }
-  .deck-row { gap: 5px; }
-  .deck-btn { min-width: 34px; padding: 0 5px; }
-  .deck-phase { font-size: 17px; }
-  .atlas-name { font-size: 29px; }
 }
 
 @media (max-width: 360px) {
-  body:has(#tearBtn) .deck-row {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto auto;
-    grid-template-areas:
-      "play timeline speed reset"
-      "tear tear tear tear";
-    row-gap: 3px;
-  }
-  body:has(#tearBtn) #tearBtn {
-    grid-area: tear;
-    justify-self: end;
-    height: 30px;
-    padding: 0 9px;
-  }
+  :root { --edge: 14px; }
+  .brand { font-size: 19px; }
+  .brand .mark { display: none; }
+  .brand-link { gap: 6px; }
+  .bar { gap: 4px; }
+  .bar-tools { gap: 0; }
+  #playBtn { min-width: 76px; padding: 0 10px; font-size: 13px; gap: 7px; }
+  .deck-row { gap: 4px; }
+  .deck-phase { font-size: 17px; }
+  .atlas-name { font-size: 29px; }
 }
 
 @media (max-width: 480px) {
@@ -982,7 +980,7 @@ body.is-walking.is-portrait #gl { }
 @media (max-width: 700px) {
   .walk-hint {
     top: auto;
-    bottom: calc(148px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(164px + env(safe-area-inset-bottom, 0px));
     left: 50%; right: auto; transform: translateX(-50%);
     width: max-content;
     max-width: calc(100vw - 56px);
@@ -991,14 +989,14 @@ body.is-walking.is-portrait #gl { }
   }
   html[dir="rtl"] .walk-hint { font-size: 12px; }
   .walk-pad {
-    width: 104px; height: 104px;
+    width: 122px; height: 122px;
     left: max(14px, env(safe-area-inset-left, 0px));
     bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   }
-  .walk-knob { width: 46px; height: 46px; margin: -23px 0 0 -23px; }
+  .walk-knob { width: 54px; height: 54px; margin: -27px 0 0 -27px; }
   .walk-exit {
     top: calc(12px + env(safe-area-inset-top, 0px));
-    min-height: 38px;
+    min-height: 44px; padding: 0 15px 0 12px;
   }
   .walk-turn {
     max-width: 150px;
@@ -1007,10 +1005,10 @@ body.is-walking.is-portrait #gl { }
   }
 }
 
-/* the narrowest phones cannot hold a long model name and seven tools on one
-   line: the head takes two rows there rather than letting the title run under
-   the tools. Placed last so it wins over the phone root variables. */
-@media (max-width: 380px) {
+/* the narrowest phones cannot hold a long model name and five 44 px tools on
+   one line: the head takes two rows there rather than letting the title run
+   under the tools. Placed last so it wins over the phone root variables. */
+@media (max-width: 350px) {
   :root { --bar-h: 100px; }
   .bar { height: auto; min-height: calc(var(--bar-h) + env(safe-area-inset-top, 0px)); flex-wrap: wrap; row-gap: 2px; padding-bottom: 6px; }
   .brand { flex: 0 0 100%; }
