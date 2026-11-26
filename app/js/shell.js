@@ -986,7 +986,7 @@
     var walkSpawn = { x: 0, z: 0 }, walkYaw = 0;
     var walker = null;
 
-    var walkDebugTimer = null, walkDebugEl = null, panelSeen = false, debugThisWalk = false;
+    var walkDebugTimer = null, walkDebugEl = null, debugThisWalk = false;
     var debugPanelDismissed = false;
     /* A debug panel, not the hint. The hint fades after four seconds by design,
        which made a live readout impossible to read; this one stays exactly as
@@ -1051,8 +1051,15 @@
          after one lucky event, which is worse than no verdict. */
       var rc = st.recent || { moves: 0, keyMoves: 0, blocked: 0, yaw: 0 };
       var pt = st.ptr || {};
+      var kd = st.keysDown && st.keysDown !== '-' ? st.keysDown : '';
       var verdict;
-      if (pt.edge) verdict = 'cursor is at the ' + pt.edge + ' edge';
+      if (!rc.moves && !rc.blocked && kd && !st.locked) {
+        /* Keys held first, then no pointer at all, and no capture involved: the
+           desktop is withholding the touchpad. GNOME's "disable touchpad while
+           typing" does exactly this, and libinput exempts modifier keys, so it
+           looks like Shift magically cures it. */
+        verdict = 'OS withholds the touchpad while a key is held';
+      } else if (pt.edge) verdict = 'cursor is at the ' + pt.edge + ' edge';
       else if (!rc.moves && !rc.blocked) verdict = 'no pointer motion in 2 s';
       else if (rc.keyMoves) verdict = 'look arrives WHILE walking';
       else if (rc.blocked) verdict = 'motion ignored (over a control)';
@@ -1164,11 +1171,9 @@
     function enterWalk() {
       if (!walker) return;
       /* decided once per walk: paintWalk runs again on every lock change, and
-         re-deciding there hid the panel the moment it first appeared */
-      debugThisWalk = /(\?|&)debug=0/.test(location.search)
-        ? false
-        : (/(\?|&)debug=1/.test(location.search) || !panelSeen);
-      panelSeen = true;
+         re-deciding there hid the panel the moment it first appeared. The panel
+         is a diagnostic now, not part of the experience: ?debug=1 opens it. */
+      debugThisWalk = /(\?|&)debug=1/.test(location.search);
       var cam = B.camInfo();
       var tgt = cam.tgt || [0, 0, 0];
       var p = cam.p || [0, 20, 30];

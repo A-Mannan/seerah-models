@@ -121,6 +121,23 @@ stalls — spots where the body stops moving even with the stick held.
   covers the full 21.4 m on seven of eight spokes (was 1.8–8.6 m); the eighth stops at the burial
   chamber's own wall. The chamber was pushed from six directions and never entered.
 
+### The touchpad fault, and what it taught the project
+- **The cause was not in the page.** The owner's touchpad produced `0 moves` for two seconds while
+  WASD was held, yet 51 moves with SHIFT+WASD, with the pointer captured in both cases. That
+  asymmetry — a modifier curing it — pointed below the browser. The desktop had
+  `org.gnome.desktop.peripherals.touchpad disable-while-typing = true`: GNOME disables the touchpad
+  while a key is held, and libinput **exempts modifier keys**, so SHIFT+WASD was never counted as
+  typing. Turning it off fixed it. Recorded here because the page cannot see it and no test that
+  fabricates pointer events can ever catch it.
+- **The lesson for the probes.** Headless Chrome cannot engage pointer lock, so every earlier test
+  faked `pointerLockElement` and hand-wrote the motion. That proves the rotation maths and nothing
+  about delivery. When a fault is reported as "it works only with SHIFT", test the input stack
+  underneath the page before touching the page again.
+- **What the page now does about it.** Walk entry no longer captures the pointer (only a deliberate
+  field click does), Q/E turn and R/F pitch work with no pointer at all, and with `?debug=1` the
+  panel names the exact case: `OS withholds the touchpad while a key is held`. The panel is a
+  diagnostic again, not part of the walk.
+
 ### Verified
 - **The phone walk, in a 390×844 emulation.** Entering walk hides the bar and deck (opacity 0,
   no pointer events), shows the stick and `leave`, fades the hint after 4.2 s, and holds the pad

@@ -49,8 +49,8 @@
           "plate": "camp/before-badr-clutter-desk.jpg",
           "consoleErrors": [],
           "render": {
-            "calls": 155,
-            "tris": 929682,
+            "calls": 152,
+            "tris": 927522,
             "geoms": 191
           },
           "contacts": []
@@ -100,8 +100,8 @@
           "plate": "camp/before-badr-clutter-phone.jpg",
           "consoleErrors": [],
           "render": {
-            "calls": 155,
-            "tris": 929682,
+            "calls": 152,
+            "tris": 927522,
             "geoms": 190
           },
           "contacts": []

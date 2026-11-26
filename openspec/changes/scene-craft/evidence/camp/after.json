@@ -15,9 +15,9 @@
           "plate": "camp/after-badr-tent-desk.jpg",
           "consoleErrors": [],
           "render": {
-            "calls": 158,
+            "calls": 157,
             "tris": 934652,
-            "geoms": 193
+            "geoms": 192
           },
           "contacts": [
             {
@@ -980,9 +980,9 @@
           "plate": "camp/after-badr-well-desk.jpg",
           "consoleErrors": [],
           "render": {
-            "calls": 174,
+            "calls": 173,
             "tris": 937530,
-            "geoms": 193
+            "geoms": 192
           },
           "contacts": [
             {
@@ -1945,9 +1945,9 @@
           "plate": "camp/after-badr-clutter-desk.jpg",
           "consoleErrors": [],
           "render": {
-            "calls": 157,
-            "tris": 934650,
-            "geoms": 193
+            "calls": 153,
+            "tris": 932490,
+            "geoms": 192
           },
           "contacts": [
             {
@@ -3875,7 +3875,7 @@
           "plate": "camp/after-badr-well-phone.jpg",
           "consoleErrors": [],
           "render": {
-            "calls": 170,
+            "calls": 169,
             "tris": 936044,
             "geoms": 191
           },
@@ -4840,9 +4840,9 @@
           "plate": "camp/after-badr-clutter-phone.jpg",
           "consoleErrors": [],
           "render": {
-            "calls": 157,
-            "tris": 934650,
-            "geoms": 192
+            "calls": 153,
+            "tris": 932490,
+            "geoms": 191
           },
           "contacts": [
             {
@@ -6015,9 +6015,9 @@
           "plate": "camp/after-khaybar-well-desk.jpg",
           "consoleErrors": [],
           "render": {
-            "calls": 112,
+            "calls": 111,
             "tris": 1082746,
-            "geoms": 119
+            "geoms": 118
           },
           "contacts": [
             {
@@ -6746,9 +6746,9 @@
           "plate": "camp/after-khaybar-clutter-desk.jpg",
           "consoleErrors": [],
           "render": {
-            "calls": 113,
+            "calls": 112,
             "tris": 1082746,
-            "geoms": 119
+            "geoms": 118
           },
           "contacts": [
             {
@@ -7477,9 +7477,9 @@
           "plate": "camp/after-khaybar-palm-desk.jpg",
           "consoleErrors": [],
           "render": {
-            "calls": 116,
+            "calls": 115,
             "tris": 1082938,
-            "geoms": 120
+            "geoms": 119
           },
           "contacts": [
             {
@@ -8208,9 +8208,9 @@
           "plate": "camp/after-khaybar-well-phone.jpg",
           "consoleErrors": [],
           "render": {
-            "calls": 112,
+            "calls": 111,
             "tris": 1076026,
-            "geoms": 119
+            "geoms": 118
           },
           "contacts": [
             {
@@ -8939,9 +8939,9 @@
           "plate": "camp/after-khaybar-clutter-phone.jpg",
           "consoleErrors": [],
           "render": {
-            "calls": 113,
+            "calls": 112,
             "tris": 1076026,
-            "geoms": 119
+            "geoms": 118
           },
           "contacts": [
             {
@@ -9670,9 +9670,9 @@
           "plate": "camp/after-khaybar-palm-phone.jpg",
           "consoleErrors": [],
           "render": {
-            "calls": 115,
+            "calls": 114,
             "tris": 1076218,
-            "geoms": 120
+            "geoms": 119
           },
           "contacts": [
             {
