@@ -1,0 +1,2180 @@
+[
+  {
+    "route": "khaybar",
+    "phaseIndex": 0,
+    "phaseId": "ground",
+    "phaseName": "the ground",
+    "phaseDuration": 10,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/khaybar-01-ground-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 0,
+      "t": 0.5
+    },
+    "globalFraction": 0.05813953488372093,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        -75,
+        51.5,
+        -149
+      ],
+      "l": [
+        7,
+        11,
+        52
+      ],
+      "mode": "orbit",
+      "tgt": [
+        7,
+        11,
+        52
+      ],
+      "r": 220.8,
+      "az": -1.96,
+      "pol": 1.39,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 118,
+      "tris": 1084130,
+      "geoms": 117
+    },
+    "sceneStats": {
+      "meshes": 155,
+      "instanced": 20,
+      "points": 7,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          139
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #4b4640",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #c4c7d2",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #5d5142",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #463a2c",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #5c5548",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #61594b",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #57503f",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #6a6151",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          139
+        ],
+        [
+          "PlaneGeometry",
+          7
+        ],
+        [
+          "BoxGeometry",
+          4
+        ],
+        [
+          "IcosahedronGeometry",
+          4
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 1.6833333329608042,
+    "labels": [
+      {
+        "text": "the wells",
+        "rect": [
+          1096.8,
+          615.7,
+          59.2,
+          22.2
+        ]
+      },
+      {
+        "text": "the palm groves",
+        "rect": [
+          26,
+          537.3,
+          98.1,
+          22.2
+        ]
+      },
+      {
+        "text": "Naʿīm",
+        "rect": [
+          1315.4,
+          374.8,
+          51.4,
+          24.9
+        ]
+      },
+      {
+        "text": "az-Zubair",
+        "rect": [
+          1021.1,
+          338.3,
+          70,
+          24.9
+        ]
+      },
+      {
+        "text": "ʿĀbi",
+        "rect": [
+          814.9,
+          308,
+          39.4,
+          24.9
+        ]
+      },
+      {
+        "text": "an-Nizār · ash-Shiqq",
+        "rect": [
+          561.6,
+          311.9,
+          130.3,
+          24.9
+        ]
+      },
+      {
+        "text": "al-Qamūṣ · the chief fort",
+        "rect": [
+          278,
+          345.4,
+          148.7,
+          24.9
+        ]
+      },
+      {
+        "text": "48:20 · “much booty … has hastened for you this [victory]”",
+        "rect": [
+          557.2,
+          444.3,
+          351.7,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "khaybar",
+    "phaseIndex": 1,
+    "phaseId": "march",
+    "phaseName": "the night march",
+    "phaseDuration": 13,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/khaybar-02-march-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 1,
+      "t": 0.5
+    },
+    "globalFraction": 0.19186046511627908,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        109,
+        28,
+        -44
+      ],
+      "l": [
+        -4,
+        2.5,
+        -43
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -4,
+        2.5,
+        -43
+      ],
+      "r": 115.9,
+      "az": -0.01,
+      "pol": 1.35,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 118,
+      "tris": 1081970,
+      "geoms": 118
+    },
+    "sceneStats": {
+      "meshes": 155,
+      "instanced": 20,
+      "points": 7,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          139
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #4b4640",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #979db0",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #5d5142",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #463a2c",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #5c5548",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #61594b",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #57503f",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #6a6151",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          139
+        ],
+        [
+          "PlaneGeometry",
+          7
+        ],
+        [
+          "BoxGeometry",
+          4
+        ],
+        [
+          "IcosahedronGeometry",
+          4
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 3.5499999995032945,
+    "labels": [
+      {
+        "text": "the Muslim camp",
+        "rect": [
+          1125.1,
+          396.7,
+          111.3,
+          24.9
+        ]
+      },
+      {
+        "text": "the wells",
+        "rect": [
+          957.5,
+          535.2,
+          59.2,
+          22.2
+        ]
+      },
+      {
+        "text": "the palm groves",
+        "rect": [
+          192.8,
+          553,
+          98.1,
+          22.2
+        ]
+      },
+      {
+        "text": "ʿĀmir (RA) chants the rajaz",
+        "rect": [
+          676.6,
+          482.5,
+          173.2,
+          24.9
+        ]
+      },
+      {
+        "text": "they reach Khaybar at night",
+        "rect": [
+          470,
+          388.3,
+          175.5,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "khaybar",
+    "phaseIndex": 2,
+    "phaseId": "forts",
+    "phaseName": "the first forts",
+    "phaseDuration": 17,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/khaybar-03-forts-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 2,
+      "t": 0.5
+    },
+    "globalFraction": 0.36627906976744184,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        -62.1,
+        71,
+        -20
+      ],
+      "l": [
+        -2.1,
+        22,
+        73
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -2.1,
+        22,
+        73
+      ],
+      "r": 121,
+      "az": -2.14,
+      "pol": 1.15,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 110,
+      "tris": 1077104,
+      "geoms": 125
+    },
+    "sceneStats": {
+      "meshes": 155,
+      "instanced": 20,
+      "points": 7,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          139
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #4b4640",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #5d5142",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #463a2c",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #5c5548",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #61594b",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #57503f",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #6a6151",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          139
+        ],
+        [
+          "PlaneGeometry",
+          7
+        ],
+        [
+          "BoxGeometry",
+          4
+        ],
+        [
+          "IcosahedronGeometry",
+          4
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 2.6333333334575095,
+    "labels": [
+      {
+        "text": "az-Zubair",
+        "rect": [
+          1230.9,
+          467.2,
+          70,
+          24.9
+        ]
+      },
+      {
+        "text": "ʿĀbi",
+        "rect": [
+          817.7,
+          306.7,
+          39.4,
+          24.9
+        ]
+      },
+      {
+        "text": "an-Nizār · ash-Shiqq",
+        "rect": [
+          406.9,
+          278.6,
+          130.3,
+          24.9
+        ]
+      },
+      {
+        "text": "al-Qamūṣ · the chief fort",
+        "rect": [
+          26.1,
+          315.6,
+          148.7,
+          24.9
+        ]
+      },
+      {
+        "text": "the water is cut",
+        "rect": [
+          1120,
+          572.6,
+          105.3,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "khaybar",
+    "phaseIndex": 3,
+    "phaseId": "qamus",
+    "phaseName": "al-Qamūṣ",
+    "phaseDuration": 14,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/khaybar-04-qamus-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 3,
+      "t": 0.5
+    },
+    "globalFraction": 0.5465116279069767,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        42,
+        16.5,
+        17
+      ],
+      "l": [
+        92,
+        13,
+        57
+      ],
+      "mode": "orbit",
+      "tgt": [
+        92,
+        13,
+        57
+      ],
+      "r": 64.1,
+      "az": -2.47,
+      "pol": 1.52,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 107,
+      "tris": 1075692,
+      "geoms": 133
+    },
+    "sceneStats": {
+      "meshes": 155,
+      "instanced": 20,
+      "points": 7,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          139
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #4b4640",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #5d5142",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #463a2c",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #5c5548",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #61594b",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #57503f",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #6a6151",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          139
+        ],
+        [
+          "PlaneGeometry",
+          7
+        ],
+        [
+          "BoxGeometry",
+          4
+        ],
+        [
+          "IcosahedronGeometry",
+          4
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 2.8833333334575095,
+    "labels": [
+      {
+        "text": "al-Qamūṣ · the chief fort",
+        "rect": [
+          186.1,
+          332.6,
+          148.7,
+          24.9
+        ]
+      },
+      {
+        "text": "the long siege holds",
+        "rect": [
+          820.7,
+          275.9,
+          134.5,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "khaybar",
+    "phaseIndex": 4,
+    "phaseId": "duel",
+    "phaseName": "the standard · the duel",
+    "phaseDuration": 18,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/khaybar-05-duel-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 4,
+      "t": 0.5
+    },
+    "globalFraction": 0.7325581395348837,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        60,
+        6.5,
+        22
+      ],
+      "l": [
+        72,
+        3,
+        34
+      ],
+      "mode": "orbit",
+      "tgt": [
+        72,
+        3,
+        34
+      ],
+      "r": 17.3,
+      "az": -2.36,
+      "pol": 1.37,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 129,
+      "tris": 1079564,
+      "geoms": 156
+    },
+    "sceneStats": {
+      "meshes": 155,
+      "instanced": 20,
+      "points": 7,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          139
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #4b4640",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #5d5142",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #463a2c",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #5c5548",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #61594b",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #57503f",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #6a6151",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          139
+        ],
+        [
+          "PlaneGeometry",
+          7
+        ],
+        [
+          "BoxGeometry",
+          4
+        ],
+        [
+          "IcosahedronGeometry",
+          4
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 2.5500000001241765,
+    "labels": [
+      {
+        "text": "al-Qamūṣ · the chief fort",
+        "rect": [
+          684.3,
+          225.1,
+          148.7,
+          24.9
+        ]
+      },
+      {
+        "text": "Marḥab · reported",
+        "rect": [
+          622.2,
+          78.7,
+          118.7,
+          24.9
+        ]
+      },
+      {
+        "text": "ʿAlī (RA) meets Marḥab · reported",
+        "rect": [
+          674.1,
+          296.8,
+          211.7,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "khaybar",
+    "phaseIndex": 5,
+    "phaseId": "reckoning",
+    "phaseName": "the reckoning",
+    "phaseDuration": 14,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/khaybar-06-reckoning-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 5,
+      "t": 0.5
+    },
+    "globalFraction": 0.9186046511627907,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        78,
+        48,
+        -8
+      ],
+      "l": [
+        36,
+        5,
+        -73
+      ],
+      "mode": "orbit",
+      "tgt": [
+        36,
+        5,
+        -73
+      ],
+      "r": 88.6,
+      "az": 1,
+      "pol": 1.06,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 119,
+      "tris": 1073658,
+      "geoms": 173
+    },
+    "sceneStats": {
+      "meshes": 155,
+      "instanced": 20,
+      "points": 7,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          139
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #4b4640",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #5d5142",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #463a2c",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #5c5548",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #61594b",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #57503f",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #6a6151",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          139
+        ],
+        [
+          "PlaneGeometry",
+          7
+        ],
+        [
+          "BoxGeometry",
+          4
+        ],
+        [
+          "IcosahedronGeometry",
+          4
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 2.7166666661699614,
+    "labels": [
+      {
+        "text": "the Muslim camp",
+        "rect": [
+          333.6,
+          261,
+          111.3,
+          24.9
+        ]
+      },
+      {
+        "text": "the palm groves",
+        "rect": [
+          692.5,
+          628.3,
+          98.1,
+          22.2
+        ]
+      },
+      {
+        "text": "Ṣafiyyah (RA) is freed · her manumission is her dowry",
+        "rect": [
+          710.9,
+          284.6,
+          322.9,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "khaybar",
+    "phaseIndex": 0,
+    "phaseId": "ground",
+    "phaseName": "the ground",
+    "phaseDuration": 10,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/khaybar-01-ground-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 0,
+      "t": 0.5
+    },
+    "globalFraction": 0.05813953488372093,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        -65,
+        98.5,
+        -225
+      ],
+      "l": [
+        2,
+        12,
+        53
+      ],
+      "mode": "orbit",
+      "tgt": [
+        2,
+        12,
+        53
+      ],
+      "r": 298.8,
+      "az": -1.81,
+      "pol": 1.28,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 118,
+      "tris": 1076498,
+      "geoms": 117
+    },
+    "sceneStats": {
+      "meshes": 155,
+      "instanced": 20,
+      "points": 7,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          139
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #4b4640",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #c4c7d2",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #5d5142",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #463a2c",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #5c5548",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #61594b",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #57503f",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #6a6151",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          139
+        ],
+        [
+          "PlaneGeometry",
+          7
+        ],
+        [
+          "BoxGeometry",
+          4
+        ],
+        [
+          "IcosahedronGeometry",
+          4
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 0.9500000004967054,
+    "labels": [
+      {
+        "text": "the Muslim camp",
+        "rect": [
+          26.1,
+          582,
+          100.8,
+          23.5
+        ]
+      },
+      {
+        "text": "the Prophet’s station (PBUH)",
+        "rect": [
+          25.9,
+          633.7,
+          164.2,
+          23.5
+        ]
+      },
+      {
+        "text": "the wells",
+        "rect": [
+          304.9,
+          501.8,
+          59.2,
+          22.2
+        ]
+      },
+      {
+        "text": "az-Zubair",
+        "rect": [
+          296.3,
+          346.7,
+          62.8,
+          23.5
+        ]
+      },
+      {
+        "text": "ʿĀbi",
+        "rect": [
+          201.5,
+          328,
+          34.6,
+          23.5
+        ]
+      },
+      {
+        "text": "an-Nizār · ash-Shiqq",
+        "rect": [
+          55.2,
+          331.1,
+          118.3,
+          23.5
+        ]
+      },
+      {
+        "text": "48:20 · “much booty … has hastened for you this [victory]”",
+        "rect": [
+          30.6,
+          410,
+          322.1,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "khaybar",
+    "phaseIndex": 1,
+    "phaseId": "march",
+    "phaseName": "the night march",
+    "phaseDuration": 13,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/khaybar-02-march-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 1,
+      "t": 0.5
+    },
+    "globalFraction": 0.19186046511627908,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        135,
+        62,
+        -78
+      ],
+      "l": [
+        -2,
+        3.5,
+        -41
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -2,
+        3.5,
+        -41
+      ],
+      "r": 153.5,
+      "az": -0.26,
+      "pol": 1.18,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 114,
+      "tris": 1074530,
+      "geoms": 117
+    },
+    "sceneStats": {
+      "meshes": 155,
+      "instanced": 20,
+      "points": 7,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          139
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #4b4640",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #979db0",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #5d5142",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #463a2c",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #5c5548",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #61594b",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #57503f",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #6a6151",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          139
+        ],
+        [
+          "PlaneGeometry",
+          7
+        ],
+        [
+          "BoxGeometry",
+          4
+        ],
+        [
+          "IcosahedronGeometry",
+          4
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 1.3833333334575098,
+    "labels": [
+      {
+        "text": "the wells",
+        "rect": [
+          302.5,
+          439.5,
+          59.2,
+          22.2
+        ]
+      },
+      {
+        "text": "the palm groves",
+        "rect": [
+          99.5,
+          520,
+          98.1,
+          22.2
+        ]
+      },
+      {
+        "text": "ʿĀmir (RA) chants the rajaz",
+        "rect": [
+          102.8,
+          452.2,
+          158,
+          23.5
+        ]
+      },
+      {
+        "text": "they reach Khaybar at night",
+        "rect": [
+          52.1,
+          377.4,
+          160,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "khaybar",
+    "phaseIndex": 2,
+    "phaseId": "forts",
+    "phaseName": "the first forts",
+    "phaseDuration": 17,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/khaybar-03-forts-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 2,
+      "t": 0.5
+    },
+    "globalFraction": 0.36627906976744184,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        -90.1,
+        125,
+        -90
+      ],
+      "l": [
+        -5.1,
+        20,
+        68
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -5.1,
+        20,
+        68
+      ],
+      "r": 207.9,
+      "az": -2.06,
+      "pol": 1.04,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 112,
+      "tris": 1070576,
+      "geoms": 124
+    },
+    "sceneStats": {
+      "meshes": 155,
+      "instanced": 20,
+      "points": 7,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          139
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #4b4640",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #5d5142",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #463a2c",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #5c5548",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #61594b",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #57503f",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #6a6151",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          139
+        ],
+        [
+          "PlaneGeometry",
+          7
+        ],
+        [
+          "BoxGeometry",
+          4
+        ],
+        [
+          "IcosahedronGeometry",
+          4
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 1.4666666661699612,
+    "labels": [
+      {
+        "text": "az-Zubair",
+        "rect": [
+          301.1,
+          384.1,
+          62.8,
+          23.5
+        ]
+      },
+      {
+        "text": "ʿĀbi",
+        "rect": [
+          214.1,
+          320.2,
+          34.6,
+          23.5
+        ]
+      },
+      {
+        "text": "an-Nizār · ash-Shiqq",
+        "rect": [
+          25.9,
+          308.4,
+          118.3,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "khaybar",
+    "phaseIndex": 3,
+    "phaseId": "qamus",
+    "phaseName": "al-Qamūṣ",
+    "phaseDuration": 14,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/khaybar-04-qamus-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 3,
+      "t": 0.5
+    },
+    "globalFraction": 0.5465116279069767,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        31,
+        37,
+        -14
+      ],
+      "l": [
+        92,
+        15.5,
+        58
+      ],
+      "mode": "orbit",
+      "tgt": [
+        92,
+        15.5,
+        58
+      ],
+      "r": 96.8,
+      "az": -2.27,
+      "pol": 1.35,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 107,
+      "tris": 1068972,
+      "geoms": 132
+    },
+    "sceneStats": {
+      "meshes": 155,
+      "instanced": 20,
+      "points": 7,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          139
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #4b4640",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #5d5142",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #463a2c",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #5c5548",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #61594b",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #57503f",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #6a6151",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          139
+        ],
+        [
+          "PlaneGeometry",
+          7
+        ],
+        [
+          "BoxGeometry",
+          4
+        ],
+        [
+          "IcosahedronGeometry",
+          4
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 1.0666666670391958,
+    "labels": [
+      {
+        "text": "al-Qamūṣ · the chief fort",
+        "rect": [
+          157.7,
+          382.2,
+          135.2,
+          23.5
+        ]
+      },
+      {
+        "text": "the long siege holds",
+        "rect": [
+          184.7,
+          336.6,
+          122.3,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "khaybar",
+    "phaseIndex": 4,
+    "phaseId": "duel",
+    "phaseName": "the standard · the duel",
+    "phaseDuration": 18,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/khaybar-05-duel-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 4,
+      "t": 0.5
+    },
+    "globalFraction": 0.7325581395348837,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        58,
+        12,
+        6
+      ],
+      "l": [
+        72,
+        4,
+        36
+      ],
+      "mode": "orbit",
+      "tgt": [
+        72,
+        4,
+        36
+      ],
+      "r": 34.1,
+      "az": -2.01,
+      "pol": 1.33,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 129,
+      "tris": 1072844,
+      "geoms": 155
+    },
+    "sceneStats": {
+      "meshes": 155,
+      "instanced": 20,
+      "points": 7,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          139
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #4b4640",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #5d5142",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #463a2c",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #5c5548",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #61594b",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #57503f",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #6a6151",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          139
+        ],
+        [
+          "PlaneGeometry",
+          7
+        ],
+        [
+          "BoxGeometry",
+          4
+        ],
+        [
+          "IcosahedronGeometry",
+          4
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 1.3000000001241763,
+    "labels": [
+      {
+        "text": "Marḥab · reported",
+        "rect": [
+          39.6,
+          284.3,
+          107.8,
+          23.5
+        ]
+      },
+      {
+        "text": "ʿAlī (RA) meets Marḥab · reported",
+        "rect": [
+          99.9,
+          389.8,
+          193.4,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "khaybar",
+    "phaseIndex": 5,
+    "phaseId": "reckoning",
+    "phaseName": "the reckoning",
+    "phaseDuration": 14,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/khaybar-06-reckoning-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 5,
+      "t": 0.5
+    },
+    "globalFraction": 0.9186046511627907,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        84,
+        83,
+        -37
+      ],
+      "l": [
+        34,
+        5.5,
+        -74
+      ],
+      "mode": "orbit",
+      "tgt": [
+        34,
+        5.5,
+        -74
+      ],
+      "r": 99.4,
+      "az": 0.64,
+      "pol": 0.68,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 119,
+      "tris": 1066938,
+      "geoms": 173
+    },
+    "sceneStats": {
+      "meshes": 155,
+      "instanced": 20,
+      "points": 7,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          139
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #4b4640",
+          2
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #5d5142",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #463a2c",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #5c5548",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #61594b",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #57503f",
+          1
+        ],
+        [
+          "MeshStandardMaterial · #6a6151",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          139
+        ],
+        [
+          "PlaneGeometry",
+          7
+        ],
+        [
+          "BoxGeometry",
+          4
+        ],
+        [
+          "IcosahedronGeometry",
+          4
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 0.9833333337058624,
+    "labels": [
+      {
+        "text": "the Muslim camp",
+        "rect": [
+          32.7,
+          217.5,
+          100.8,
+          23.5
+        ]
+      },
+      {
+        "text": "the palm groves",
+        "rect": [
+          50.8,
+          610.7,
+          98.1,
+          22.2
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  }
+]

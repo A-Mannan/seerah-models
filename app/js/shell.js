@@ -984,16 +984,45 @@
     var walkSpawn = { x: 0, z: 0 }, walkYaw = 0;
     var walker = null;
 
-    var walkDebugTimer = null;
+    var walkDebugTimer = null, walkDebugEl = null;
+    /* A debug panel, not the hint. The hint fades after four seconds by design,
+       which made a live readout impossible to read; this one stays exactly as
+       long as the walk does and never shares an element with the copy. */
+    function ensureWalkDebug() {
+      if (walkDebugEl) return walkDebugEl;
+      walkDebugEl = el('pre', 'walk-debug');
+      walkDebugEl.hidden = true;
+      walkDebugEl.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(walkDebugEl);
+      return walkDebugEl;
+    }
     function paintWalkDebug() {
-      if (!walkHintEl || !walker || !walker.isActive()) return;
+      var box = ensureWalkDebug();
+      if (!walker || !walker.isActive()) { box.hidden = true; return; }
       var i = walker.info();
       var st = walker.stats ? walker.stats() : {};
-      walkHintEl.textContent = 'ptr ' + (st.pointer || 0) +
-        ' · ' + (st.locked ? 'LOCKED' : 'free') +
-        ' · try ' + (st.tries || 0) + (st.err ? ' ' + st.err : '') +
-        ' · Δ ' + (st.dx || 0) + ' · yaw ' + i.yaw.toFixed(2) +
-        ' · keys ' + (st.keys || '-') + ' · ' + i.rev;
+      /* mm    = motion events the browser delivered
+         mmKey = those delivered while a movement key was down
+         If mm climbs and mmKey does not, the device and the page are fine and
+         the key state is not reaching us. If both climb and the view still
+         does not turn, the handler is dropping them. */
+      /* one plain sentence, so the numbers do not have to be interpreted */
+      var verdict;
+      if (!st.mm) verdict = 'waiting for any pointer motion';
+      else if (st.mmKey) verdict = 'look arrives WHILE walking';
+      else verdict = 'look does NOT arrive while a key is held';
+      box.textContent =
+        'rev      ' + i.rev + '\n' +
+        'VERDICT  ' + verdict + '\n' +
+        'keys     ' + (st.keysDown || '-') + '\n' +
+        'mm       ' + (st.mm || 0) + '  while key ' + (st.mmKey || 0) + '\n' +
+        'last dx  ' + (st.dx || 0) + '  dy ' + (st.dy || 0) + '\n' +
+        'lock     ' + (st.locked ? 'LOCKED' : 'free') +
+          '  dead ' + (st.dead ? 'yes' : 'no') + '  drag ' + (st.look ? 'yes' : 'no') + '\n' +
+        'yaw      ' + i.yaw.toFixed(2) + '  pitch ' + i.pitch.toFixed(2) + '\n' +
+        'pos      ' + i.p[0].toFixed(1) + ', ' + i.p[2].toFixed(1) + '\n' +
+        'blocked  ' + i.blocked + '  escapes ' + i.escapes + '  detraps ' + (i.detraps || 0);
+      box.hidden = false;
     }
     function walkCopy() {
       var t = T();
@@ -1047,7 +1076,7 @@
         walkHintEl.hidden = !on;
         /* a fresh entry gets the hint, and it lets go by itself: a game does
            not leave a control legend across the player's view */
-        if (on) hushWalkHint(4200); else if (walkQuietTimer) { clearTimeout(walkQuietTimer); walkQuietTimer = null; }
+        if (on) hushWalkHint(12000); else if (walkQuietTimer) { clearTimeout(walkQuietTimer); walkQuietTimer = null; }
         /* with ?debug=1 the hint carries a live readout: pointer events seen,
            current heading, and which movement keys are down. One glance tells
          us whether the mouse is reaching the page at all. */
@@ -1055,6 +1084,7 @@
           if (!walkDebugTimer) walkDebugTimer = setInterval(paintWalkDebug, 150);
         } else if (walkDebugTimer) {
           clearInterval(walkDebugTimer); walkDebugTimer = null;
+          if (walkDebugEl) walkDebugEl.hidden = true;
         }
       }
       if (walkPad) walkPad.hidden = !on;
@@ -1167,6 +1197,15 @@
       var walkDot = el('span', 'walk-dot');
       walkDot.setAttribute('aria-hidden', 'true');
       document.body.appendChild(walkDot);
+      /* the first real input retires the hint, the way a game's prompt goes
+         once you do the thing it asks for — not on a stopwatch */
+      function onFirstInput(e) {
+        if (!walker || !walker.isActive()) return;
+        if (e && e.type === 'keydown' && ['ShiftLeft','ShiftRight','Escape','Space'].indexOf(e.code) >= 0) return;
+        hushWalkHint(700);
+      }
+      document.addEventListener('keydown', onFirstInput, true);
+      document.addEventListener('mousemove', onFirstInput, true);
       var padPointer = null;
       var knobTravel = 30;
       /* a stick is a position, not a delta: the knob follows the thumb exactly

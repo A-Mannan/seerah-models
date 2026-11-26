@@ -1,0 +1,461 @@
+{
+  "sourceSha256": "07366de114af0a4f70d7a3d41dc7a4c601201e5230c49e491190f462186359b9",
+  "rows": [
+    {
+      "shot": "ne",
+      "viewport": {
+        "id": "desk",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "kaaba/before-ne-desk.jpg",
+      "consoleErrors": [],
+      "camera": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          22,
+          10,
+          26
+        ],
+        "l": [
+          0,
+          5.5,
+          0
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          5.5,
+          0
+        ],
+        "r": 34.4,
+        "az": 0.87,
+        "pol": 1.44,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "render": {
+        "calls": 140,
+        "tris": 1651476,
+        "geoms": 213
+      },
+      "kaaba": {
+        "meshes": 36,
+        "triangles": 460,
+        "vertices": 904,
+        "materials": 16,
+        "textures": 3,
+        "closedDoor": true
+      }
+    },
+    {
+      "shot": "nw",
+      "viewport": {
+        "id": "desk",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "kaaba/before-nw-desk.jpg",
+      "consoleErrors": [],
+      "camera": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          -22,
+          10,
+          26
+        ],
+        "l": [
+          0,
+          5.5,
+          0
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          5.5,
+          0
+        ],
+        "r": 34.4,
+        "az": 2.27,
+        "pol": 1.44,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "render": {
+        "calls": 139,
+        "tris": 1651810,
+        "geoms": 213
+      },
+      "kaaba": {
+        "meshes": 36,
+        "triangles": 460,
+        "vertices": 904,
+        "materials": 16,
+        "textures": 3,
+        "closedDoor": true
+      }
+    },
+    {
+      "shot": "se",
+      "viewport": {
+        "id": "desk",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "kaaba/before-se-desk.jpg",
+      "consoleErrors": [],
+      "camera": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          22,
+          10,
+          -26
+        ],
+        "l": [
+          0,
+          5.5,
+          0
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          5.5,
+          0
+        ],
+        "r": 34.4,
+        "az": -0.87,
+        "pol": 1.44,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "render": {
+        "calls": 191,
+        "tris": 1653734,
+        "geoms": 213
+      },
+      "kaaba": {
+        "meshes": 36,
+        "triangles": 460,
+        "vertices": 904,
+        "materials": 16,
+        "textures": 3,
+        "closedDoor": true
+      }
+    },
+    {
+      "shot": "sw",
+      "viewport": {
+        "id": "desk",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "kaaba/before-sw-desk.jpg",
+      "consoleErrors": [],
+      "camera": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          -22,
+          10,
+          -26
+        ],
+        "l": [
+          0,
+          5.5,
+          0
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          5.5,
+          0
+        ],
+        "r": 34.4,
+        "az": -2.27,
+        "pol": 1.44,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "render": {
+        "calls": 137,
+        "tris": 1651450,
+        "geoms": 213
+      },
+      "kaaba": {
+        "meshes": 36,
+        "triangles": 460,
+        "vertices": 904,
+        "materials": 16,
+        "textures": 3,
+        "closedDoor": true
+      }
+    },
+    {
+      "shot": "ne",
+      "viewport": {
+        "id": "phone",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "kaaba/before-ne-phone.jpg",
+      "consoleErrors": [],
+      "camera": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          22,
+          10,
+          26
+        ],
+        "l": [
+          0,
+          5.5,
+          0
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          5.5,
+          0
+        ],
+        "r": 34.4,
+        "az": 0.87,
+        "pol": 1.44,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "render": {
+        "calls": 139,
+        "tris": 1087038,
+        "geoms": 214
+      },
+      "kaaba": {
+        "meshes": 36,
+        "triangles": 460,
+        "vertices": 904,
+        "materials": 16,
+        "textures": 3,
+        "closedDoor": true
+      }
+    },
+    {
+      "shot": "nw",
+      "viewport": {
+        "id": "phone",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "kaaba/before-nw-phone.jpg",
+      "consoleErrors": [],
+      "camera": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          -22,
+          10,
+          26
+        ],
+        "l": [
+          0,
+          5.5,
+          0
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          5.5,
+          0
+        ],
+        "r": 34.4,
+        "az": 2.27,
+        "pol": 1.44,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "render": {
+        "calls": 135,
+        "tris": 1087766,
+        "geoms": 214
+      },
+      "kaaba": {
+        "meshes": 36,
+        "triangles": 460,
+        "vertices": 904,
+        "materials": 16,
+        "textures": 3,
+        "closedDoor": true
+      }
+    },
+    {
+      "shot": "se",
+      "viewport": {
+        "id": "phone",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "kaaba/before-se-phone.jpg",
+      "consoleErrors": [],
+      "camera": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          22,
+          10,
+          -26
+        ],
+        "l": [
+          0,
+          5.5,
+          0
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          5.5,
+          0
+        ],
+        "r": 34.4,
+        "az": -0.87,
+        "pol": 1.44,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "render": {
+        "calls": 154,
+        "tris": 1088158,
+        "geoms": 214
+      },
+      "kaaba": {
+        "meshes": 36,
+        "triangles": 460,
+        "vertices": 904,
+        "materials": 16,
+        "textures": 3,
+        "closedDoor": true
+      }
+    },
+    {
+      "shot": "sw",
+      "viewport": {
+        "id": "phone",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "kaaba/before-sw-phone.jpg",
+      "consoleErrors": [],
+      "camera": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          -22,
+          10,
+          -26
+        ],
+        "l": [
+          0,
+          5.5,
+          0
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          5.5,
+          0
+        ],
+        "r": 34.4,
+        "az": -2.27,
+        "pol": 1.44,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "render": {
+        "calls": 136,
+        "tris": 1087178,
+        "geoms": 214
+      },
+      "kaaba": {
+        "meshes": 36,
+        "triangles": 460,
+        "vertices": 904,
+        "materials": 16,
+        "textures": 3,
+        "closedDoor": true
+      }
+    }
+  ]
+}

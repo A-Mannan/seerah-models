@@ -12,10 +12,10 @@ Recorded 2026-11-25. Tasks 2.4 and the implementation/evidence portion of 2.5. R
 
 | Station | Existing and candidate count | World X/Z change | Maximum absolute Y correction | Maximum sole/terrain residual |
 | --- | --- | --- | --- | --- |
-| Below Thawr, HIJ-011 | 7 goats | 0 | 0 | 10.70 mm |
-| Noon flock, HIJ-016 | 5 sheep | 0 | 0 | 2.50 mm |
-| Umm Maʿbad, HIJ-019 | 3 goats | 0 | 17.2827 m | 1.33 mm |
-| **Total** | **10 goats + 5 sheep** | **0** | — | **10.70 mm** |
+| Below Thawr, HIJ-011 | 7 goats | 0 | 0 | 10.81 mm |
+| Noon flock, HIJ-016 | 5 sheep | 0 | 0 | 2.65 mm |
+| Umm Maʿbad, HIJ-019 | 3 goats | 0 | 17.2827 m | 1.17 mm |
+| **Total** | **10 goats + 5 sheep** | **0** | — | **10.81 mm** |
 
 The Umm Maʿbad Y correction exposes a real source-placement defect: the old helper evaluated `heightAt` in the parent's local coordinates and added that result to an already world-grounded parent. The old goats could therefore sit about 17.28 m above their intended station and out of the authored view. The private candidate preserves every X/Z coordinate and seats the animals at the actual world-space terrain height instead. This is a contact correction, not a new station or moved event.
 
@@ -24,7 +24,7 @@ The Umm Maʿbad Y correction exposes a real source-placement defect: the old hel
 - One indexed geometry per species: **2,000 triangles / 1,002 vertices**.
 - One instanced mesh and one material per species: **two additional scene draw calls and two geometries total**; no image textures.
 - Goat target height 0.75 m, sheep 0.85 m. Existing yaw is retained after converting the candidate's forward axis to the source helper's +X convention.
-- Natural vertex coats: tawny goat with lighter underside and darker face/legs/horns; warm sheep fleece with darker face/legs and subtle deterministic variation. This removes the uniform wooden/skeletal read without a photo texture or any additional draw call.
+- Natural vertex coats: tawny goat with lighter underside and darker face/legs; warm sheep fleece with darker face/legs and subtle deterministic variation. Raycast-measured eyes are near-black brown, and independent keratin masks preserve horn/curl and horn-tip colour without affecting the muzzle. This removes the uniform wooden/skeletal read without a photo texture or any additional draw call.
 - Noon matched probe, desktop: **26 calls / 544,000 triangles before → 28 / 569,080 after**. The net +25,080 triangles is the new 30,000 instanced animal triangles minus the removed primitive animals. No per-instance geometry/material is allocated.
 - Both instanced meshes carry `keep`; the merge also skips instanced meshes. No animated part exists, and no static merge of a dynamic object occurs.
 
@@ -47,5 +47,5 @@ Matched sheets: [`contact-stations-desk.jpg`](contact-stations-desk.jpg) and [`c
 ## Remaining limits and owner gate
 
 - Thawr remains a deliberately faint dusk echo; the animals are small and dark in the wide shot. The post grade was not changed to make them artificially prominent. Their close silhouette and four-foot contact pass.
-- The maximum 10.70 mm residual at Thawr comes from real terrain curvature between the four soles, not a hidden root offset. It is below the scale of a hoof at the authored distance and is recorded rather than claimed mathematically zero.
+- The maximum 10.81 mm residual at Thawr comes from real terrain curvature between the four soles, not a hidden root offset. It is below the scale of a hoof at the authored distance and is recorded rather than claimed mathematically zero.
 - Physical-phone performance, the full nine-route regression and explicit owner visual acceptance are still pending. **No live `goatAt` or noon-sheep replacement has been made.**

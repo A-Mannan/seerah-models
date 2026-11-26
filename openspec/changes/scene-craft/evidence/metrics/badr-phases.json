@@ -1,0 +1,2687 @@
+[
+  {
+    "route": "badr",
+    "phaseIndex": 0,
+    "phaseId": "ground",
+    "phaseName": "the ground",
+    "phaseDuration": 6,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/badr-01-ground-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 0,
+      "t": 0.5
+    },
+    "globalFraction": 0.039473684210526314,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        2,
+        28.5,
+        42
+      ],
+      "l": [
+        0,
+        1.4,
+        -0.5
+      ],
+      "mode": "orbit",
+      "tgt": [
+        0,
+        1.4,
+        -0.5
+      ],
+      "r": 50.4,
+      "az": 1.52,
+      "pol": 1,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 190,
+      "tris": 935106,
+      "geoms": 190
+    },
+    "sceneStats": {
+      "meshes": 365,
+      "instanced": 21,
+      "points": 7,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          193
+        ],
+        [
+          "MeshLambertMaterial · #d8c7a4",
+          28
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          21
+        ],
+        [
+          "MeshLambertMaterial · #9a7a5c",
+          20
+        ],
+        [
+          "MeshLambertMaterial · #5e2b22",
+          19
+        ],
+        [
+          "MeshLambertMaterial · #8a7a60",
+          18
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          11
+        ],
+        [
+          "MeshLambertMaterial · #241f19",
+          10
+        ],
+        [
+          "MeshStandardMaterial · #b0a184",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #b9b4a6",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #cfc6b2",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          6
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          193
+        ],
+        [
+          "CylinderGeometry",
+          77
+        ],
+        [
+          "BoxGeometry",
+          38
+        ],
+        [
+          "PlaneGeometry",
+          35
+        ],
+        [
+          "SphereGeometry",
+          13
+        ],
+        [
+          "IcosahedronGeometry",
+          6
+        ],
+        [
+          "TorusGeometry",
+          2
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 1.6666666666666667,
+    "labels": [
+      {
+        "text": "al-Quswa · the far bank",
+        "rect": [
+          246.4,
+          125.1,
+          143.5,
+          24.9
+        ]
+      },
+      {
+        "text": "wells of Badr",
+        "rect": [
+          944.5,
+          460,
+          90.5,
+          24.9
+        ]
+      },
+      {
+        "text": "Abū Jahl’s standard",
+        "rect": [
+          725.9,
+          209.7,
+          129,
+          24.9
+        ]
+      },
+      {
+        "text": "Ḥamzah (RA)",
+        "rect": [
+          545.5,
+          565.5,
+          96.4,
+          24.9
+        ]
+      },
+      {
+        "text": "ʻAlī (RA)",
+        "rect": [
+          671.7,
+          561.5,
+          68.2,
+          24.9
+        ]
+      },
+      {
+        "text": "ʻUbaydah (RA)",
+        "rect": [
+          765.3,
+          570.6,
+          104.4,
+          24.9
+        ]
+      },
+      {
+        "text": "Shaybah",
+        "rect": [
+          571.4,
+          203.5,
+          69.5,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "badr",
+    "phaseIndex": 1,
+    "phaseId": "duel",
+    "phaseName": "3 v 3",
+    "phaseDuration": 16,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/badr-02-duel-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 1,
+      "t": 0.5
+    },
+    "globalFraction": 0.18421052631578946,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        7.5,
+        2.6,
+        6.5
+      ],
+      "l": [
+        -1.5,
+        1.3,
+        -0.5
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -1.5,
+        1.3,
+        -0.5
+      ],
+      "r": 11.5,
+      "az": 0.66,
+      "pol": 1.46,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 182,
+      "tris": 934324,
+      "geoms": 207
+    },
+    "sceneStats": {
+      "meshes": 365,
+      "instanced": 21,
+      "points": 7,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          193
+        ],
+        [
+          "MeshLambertMaterial · #d8c7a4",
+          28
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          21
+        ],
+        [
+          "MeshLambertMaterial · #9a7a5c",
+          20
+        ],
+        [
+          "MeshLambertMaterial · #5e2b22",
+          19
+        ],
+        [
+          "MeshLambertMaterial · #8a7a60",
+          18
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          11
+        ],
+        [
+          "MeshLambertMaterial · #241f19",
+          10
+        ],
+        [
+          "MeshStandardMaterial · #b0a184",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #b9b4a6",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #cfc6b2",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          6
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          193
+        ],
+        [
+          "CylinderGeometry",
+          77
+        ],
+        [
+          "BoxGeometry",
+          38
+        ],
+        [
+          "PlaneGeometry",
+          35
+        ],
+        [
+          "SphereGeometry",
+          13
+        ],
+        [
+          "IcosahedronGeometry",
+          6
+        ],
+        [
+          "TorusGeometry",
+          2
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 3.4499999998758235,
+    "labels": [
+      {
+        "text": "al-Quswa · the far bank",
+        "rect": [
+          792.8,
+          275.3,
+          143.5,
+          24.9
+        ]
+      },
+      {
+        "text": "Shaybah",
+        "rect": [
+          972.7,
+          176.6,
+          69.5,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "badr",
+    "phaseIndex": 2,
+    "phaseId": "advance",
+    "phaseName": "the advance",
+    "phaseDuration": 12,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/badr-03-advance-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 2,
+      "t": 0.5
+    },
+    "globalFraction": 0.3684210526315789,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        29,
+        17.5,
+        15
+      ],
+      "l": [
+        -3,
+        1,
+        -1
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -3,
+        1,
+        -1
+      ],
+      "r": 39.4,
+      "az": 0.46,
+      "pol": 1.14,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 190,
+      "tris": 935058,
+      "geoms": 213
+    },
+    "sceneStats": {
+      "meshes": 365,
+      "instanced": 21,
+      "points": 7,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          193
+        ],
+        [
+          "MeshLambertMaterial · #d8c7a4",
+          28
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          21
+        ],
+        [
+          "MeshLambertMaterial · #9a7a5c",
+          20
+        ],
+        [
+          "MeshLambertMaterial · #5e2b22",
+          19
+        ],
+        [
+          "MeshLambertMaterial · #8a7a60",
+          18
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          11
+        ],
+        [
+          "MeshLambertMaterial · #241f19",
+          10
+        ],
+        [
+          "MeshStandardMaterial · #b0a184",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #b9b4a6",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #cfc6b2",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          6
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          193
+        ],
+        [
+          "CylinderGeometry",
+          77
+        ],
+        [
+          "BoxGeometry",
+          38
+        ],
+        [
+          "PlaneGeometry",
+          35
+        ],
+        [
+          "SphereGeometry",
+          13
+        ],
+        [
+          "IcosahedronGeometry",
+          6
+        ],
+        [
+          "TorusGeometry",
+          2
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 3.183333333581686,
+    "labels": [
+      {
+        "text": "al-Quswa · the far bank",
+        "rect": [
+          992.6,
+          192.9,
+          143.5,
+          24.9
+        ]
+      },
+      {
+        "text": "wells of Badr",
+        "rect": [
+          734.8,
+          624.6,
+          90.5,
+          24.9
+        ]
+      },
+      {
+        "text": "Abū Jahl’s standard",
+        "rect": [
+          1074.7,
+          307,
+          129,
+          24.9
+        ]
+      },
+      {
+        "text": "Musʻab’s white standard",
+        "rect": [
+          32.9,
+          478,
+          158.9,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "badr",
+    "phaseIndex": 3,
+    "phaseId": "clash",
+    "phaseName": "the wells",
+    "phaseDuration": 12,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/badr-04-clash-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 3,
+      "t": 0.5
+    },
+    "globalFraction": 0.5263157894736842,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        16,
+        4.5,
+        13
+      ],
+      "l": [
+        5,
+        1.4,
+        1
+      ],
+      "mode": "orbit",
+      "tgt": [
+        5,
+        1.4,
+        1
+      ],
+      "r": 16.6,
+      "az": 0.83,
+      "pol": 1.38,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 190,
+      "tris": 936468,
+      "geoms": 221
+    },
+    "sceneStats": {
+      "meshes": 365,
+      "instanced": 21,
+      "points": 7,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          193
+        ],
+        [
+          "MeshLambertMaterial · #d8c7a4",
+          28
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          21
+        ],
+        [
+          "MeshLambertMaterial · #9a7a5c",
+          20
+        ],
+        [
+          "MeshLambertMaterial · #5e2b22",
+          19
+        ],
+        [
+          "MeshLambertMaterial · #8a7a60",
+          18
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          11
+        ],
+        [
+          "MeshLambertMaterial · #241f19",
+          10
+        ],
+        [
+          "MeshStandardMaterial · #b0a184",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #b9b4a6",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #cfc6b2",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          6
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          193
+        ],
+        [
+          "CylinderGeometry",
+          77
+        ],
+        [
+          "BoxGeometry",
+          38
+        ],
+        [
+          "PlaneGeometry",
+          35
+        ],
+        [
+          "SphereGeometry",
+          13
+        ],
+        [
+          "IcosahedronGeometry",
+          6
+        ],
+        [
+          "TorusGeometry",
+          2
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 4.433333332960804,
+    "labels": [
+      {
+        "text": "al-Quswa · the far bank",
+        "rect": [
+          669.5,
+          250.5,
+          143.5,
+          24.9
+        ]
+      },
+      {
+        "text": "wells of Badr",
+        "rect": [
+          799.1,
+          443.5,
+          90.5,
+          24.9
+        ]
+      },
+      {
+        "text": "Abū Jahl’s standard",
+        "rect": [
+          530.2,
+          210.6,
+          129,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "badr",
+    "phaseIndex": 4,
+    "phaseId": "turn",
+    "phaseName": "the sand",
+    "phaseDuration": 8,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/badr-05-turn-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 4,
+      "t": 0.5
+    },
+    "globalFraction": 0.6578947368421053,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        18,
+        14.5,
+        22
+      ],
+      "l": [
+        -6,
+        1,
+        -6
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -6,
+        1,
+        -6
+      ],
+      "r": 39.3,
+      "az": 0.86,
+      "pol": 1.22,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 246,
+      "tris": 941126,
+      "geoms": 282
+    },
+    "sceneStats": {
+      "meshes": 365,
+      "instanced": 21,
+      "points": 7,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          193
+        ],
+        [
+          "MeshLambertMaterial · #d8c7a4",
+          28
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          21
+        ],
+        [
+          "MeshLambertMaterial · #9a7a5c",
+          20
+        ],
+        [
+          "MeshLambertMaterial · #5e2b22",
+          19
+        ],
+        [
+          "MeshLambertMaterial · #8a7a60",
+          18
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          11
+        ],
+        [
+          "MeshLambertMaterial · #241f19",
+          10
+        ],
+        [
+          "MeshStandardMaterial · #b0a184",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #b9b4a6",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #cfc6b2",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          6
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          193
+        ],
+        [
+          "CylinderGeometry",
+          77
+        ],
+        [
+          "BoxGeometry",
+          38
+        ],
+        [
+          "PlaneGeometry",
+          35
+        ],
+        [
+          "SphereGeometry",
+          13
+        ],
+        [
+          "IcosahedronGeometry",
+          6
+        ],
+        [
+          "TorusGeometry",
+          2
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 5.283333333830039,
+    "labels": [
+      {
+        "text": "al-Quswa · the far bank",
+        "rect": [
+          702.9,
+          221.2,
+          143.5,
+          24.9
+        ]
+      },
+      {
+        "text": "wells of Badr",
+        "rect": [
+          950.3,
+          622.3,
+          90.5,
+          24.9
+        ]
+      },
+      {
+        "text": "Abū Jahl’s standard",
+        "rect": [
+          516.8,
+          317.3,
+          129,
+          24.9
+        ]
+      },
+      {
+        "text": "Musʻab’s white standard",
+        "rect": [
+          188.7,
+          614.3,
+          158.9,
+          24.9
+        ]
+      },
+      {
+        "text": "ʿAbdur-Raḥmān ibn ʿAwf (RA)",
+        "rect": [
+          286.8,
+          357.8,
+          190.4,
+          24.9
+        ]
+      },
+      {
+        "text": "Muʿawwidh (RA)",
+        "rect": [
+          460.1,
+          396.6,
+          115,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "badr",
+    "phaseIndex": 5,
+    "phaseId": "rout",
+    "phaseName": "the rout",
+    "phaseDuration": 12,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/badr-06-rout-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 5,
+      "t": 0.5
+    },
+    "globalFraction": 0.7894736842105263,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        8,
+        21,
+        32
+      ],
+      "l": [
+        -16,
+        0,
+        -20
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -16,
+        0,
+        -20
+      ],
+      "r": 61,
+      "az": 1.14,
+      "pol": 1.22,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 264,
+      "tris": 972904,
+      "geoms": 296
+    },
+    "sceneStats": {
+      "meshes": 365,
+      "instanced": 21,
+      "points": 7,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          193
+        ],
+        [
+          "MeshLambertMaterial · #d8c7a4",
+          28
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          21
+        ],
+        [
+          "MeshLambertMaterial · #9a7a5c",
+          20
+        ],
+        [
+          "MeshLambertMaterial · #5e2b22",
+          19
+        ],
+        [
+          "MeshLambertMaterial · #8a7a60",
+          18
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          11
+        ],
+        [
+          "MeshLambertMaterial · #241f19",
+          10
+        ],
+        [
+          "MeshStandardMaterial · #b0a184",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #b9b4a6",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #cfc6b2",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          6
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          193
+        ],
+        [
+          "CylinderGeometry",
+          77
+        ],
+        [
+          "BoxGeometry",
+          38
+        ],
+        [
+          "PlaneGeometry",
+          35
+        ],
+        [
+          "SphereGeometry",
+          13
+        ],
+        [
+          "IcosahedronGeometry",
+          6
+        ],
+        [
+          "TorusGeometry",
+          2
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 3.1999999998758235,
+    "labels": [
+      {
+        "text": "al-Quswa · the far bank",
+        "rect": [
+          631.6,
+          294,
+          143.5,
+          24.9
+        ]
+      },
+      {
+        "text": "Abū Jahl’s standard",
+        "rect": [
+          677.5,
+          496.4,
+          129,
+          24.9
+        ]
+      },
+      {
+        "text": "Bilāl (RA)",
+        "rect": [
+          646.6,
+          395.2,
+          74.5,
+          24.9
+        ]
+      },
+      {
+        "text": "70 Quraysh killed",
+        "rect": [
+          577.2,
+          345.2,
+          115.5,
+          24.9
+        ]
+      },
+      {
+        "text": "ʿAbdur-Raḥmān ibn ʿAwf (RA)",
+        "rect": [
+          424.8,
+          514.1,
+          190.4,
+          24.9
+        ]
+      },
+      {
+        "text": "Muʿādh (RA)",
+        "rect": [
+          580.7,
+          570,
+          92.9,
+          24.9
+        ]
+      },
+      {
+        "text": "Muʿawwidh (RA)",
+        "rect": [
+          618.1,
+          629.7,
+          115,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "badr",
+    "phaseIndex": 6,
+    "phaseId": "quiet",
+    "phaseName": "the reckoning",
+    "phaseDuration": 10,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/badr-07-quiet-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 6,
+      "t": 0.5
+    },
+    "globalFraction": 0.9342105263157895,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        31,
+        13.5,
+        24.5
+      ],
+      "l": [
+        18,
+        0.9,
+        4
+      ],
+      "mode": "orbit",
+      "tgt": [
+        18,
+        0.9,
+        4
+      ],
+      "r": 27.4,
+      "az": 1.01,
+      "pol": 1.09,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 240,
+      "tris": 969392,
+      "geoms": 296
+    },
+    "sceneStats": {
+      "meshes": 365,
+      "instanced": 21,
+      "points": 7,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          193
+        ],
+        [
+          "MeshLambertMaterial · #d8c7a4",
+          28
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          21
+        ],
+        [
+          "MeshLambertMaterial · #9a7a5c",
+          20
+        ],
+        [
+          "MeshLambertMaterial · #5e2b22",
+          19
+        ],
+        [
+          "MeshLambertMaterial · #8a7a60",
+          18
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          11
+        ],
+        [
+          "MeshLambertMaterial · #241f19",
+          10
+        ],
+        [
+          "MeshStandardMaterial · #b0a184",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #b9b4a6",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #cfc6b2",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          6
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          193
+        ],
+        [
+          "CylinderGeometry",
+          77
+        ],
+        [
+          "BoxGeometry",
+          38
+        ],
+        [
+          "PlaneGeometry",
+          35
+        ],
+        [
+          "SphereGeometry",
+          13
+        ],
+        [
+          "IcosahedronGeometry",
+          6
+        ],
+        [
+          "TorusGeometry",
+          2
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 3.4499999998758235,
+    "labels": [
+      {
+        "text": "wells of Badr",
+        "rect": [
+          347.3,
+          249.5,
+          90.5,
+          24.9
+        ]
+      },
+      {
+        "text": "Abū Jahl’s standard",
+        "rect": [
+          237.1,
+          173.2,
+          129,
+          24.9
+        ]
+      },
+      {
+        "text": "Bilāl (RA)",
+        "rect": [
+          312.1,
+          80.7,
+          74.5,
+          24.9
+        ]
+      },
+      {
+        "text": "the spoils",
+        "rect": [
+          745.8,
+          594.3,
+          75.5,
+          24.9
+        ]
+      },
+      {
+        "text": "Muʿawwidh (RA)",
+        "rect": [
+          172.9,
+          268.3,
+          115,
+          24.9
+        ]
+      },
+      {
+        "text": "Abū Jahl",
+        "rect": [
+          89.4,
+          142.5,
+          68.8,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "badr",
+    "phaseIndex": 0,
+    "phaseId": "ground",
+    "phaseName": "the ground",
+    "phaseDuration": 6,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/badr-01-ground-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 0,
+      "t": 0.5
+    },
+    "globalFraction": 0.039473684210526314,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        2.5,
+        34.5,
+        40
+      ],
+      "l": [
+        0,
+        1.2,
+        -8.5
+      ],
+      "mode": "orbit",
+      "tgt": [
+        0,
+        1.2,
+        -8.5
+      ],
+      "r": 58.9,
+      "az": 1.52,
+      "pol": 0.97,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 177,
+      "tris": 932802,
+      "geoms": 188
+    },
+    "sceneStats": {
+      "meshes": 365,
+      "instanced": 21,
+      "points": 7,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          193
+        ],
+        [
+          "MeshLambertMaterial · #d8c7a4",
+          28
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          21
+        ],
+        [
+          "MeshLambertMaterial · #9a7a5c",
+          20
+        ],
+        [
+          "MeshLambertMaterial · #5e2b22",
+          19
+        ],
+        [
+          "MeshLambertMaterial · #8a7a60",
+          18
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          11
+        ],
+        [
+          "MeshLambertMaterial · #241f19",
+          10
+        ],
+        [
+          "MeshStandardMaterial · #b0a184",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #b9b4a6",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #cfc6b2",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          6
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          193
+        ],
+        [
+          "CylinderGeometry",
+          77
+        ],
+        [
+          "BoxGeometry",
+          38
+        ],
+        [
+          "PlaneGeometry",
+          35
+        ],
+        [
+          "SphereGeometry",
+          13
+        ],
+        [
+          "IcosahedronGeometry",
+          6
+        ],
+        [
+          "TorusGeometry",
+          2
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 0.8166666670391957,
+    "labels": [
+      {
+        "text": "wells of Badr",
+        "rect": [
+          282.1,
+          499.1,
+          81.8,
+          23.5
+        ]
+      },
+      {
+        "text": "Abū Jahl’s standard",
+        "rect": [
+          176.2,
+          321.7,
+          117.3,
+          23.5
+        ]
+      },
+      {
+        "text": "Ḥamzah (RA)",
+        "rect": [
+          64.9,
+          577.4,
+          87.3,
+          23.5
+        ]
+      },
+      {
+        "text": "ʻUbaydah (RA)",
+        "rect": [
+          194.5,
+          582.3,
+          94.6,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "badr",
+    "phaseIndex": 1,
+    "phaseId": "duel",
+    "phaseName": "3 v 3",
+    "phaseDuration": 16,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/badr-02-duel-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 1,
+      "t": 0.5
+    },
+    "globalFraction": 0.18421052631578946,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        4,
+        3.6,
+        17
+      ],
+      "l": [
+        0,
+        1.5,
+        1
+      ],
+      "mode": "orbit",
+      "tgt": [
+        0,
+        1.5,
+        1
+      ],
+      "r": 16.6,
+      "az": 1.33,
+      "pol": 1.44,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 182,
+      "tris": 933434,
+      "geoms": 204
+    },
+    "sceneStats": {
+      "meshes": 365,
+      "instanced": 21,
+      "points": 7,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          193
+        ],
+        [
+          "MeshLambertMaterial · #d8c7a4",
+          28
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          21
+        ],
+        [
+          "MeshLambertMaterial · #9a7a5c",
+          20
+        ],
+        [
+          "MeshLambertMaterial · #5e2b22",
+          19
+        ],
+        [
+          "MeshLambertMaterial · #8a7a60",
+          18
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          11
+        ],
+        [
+          "MeshLambertMaterial · #241f19",
+          10
+        ],
+        [
+          "MeshStandardMaterial · #b0a184",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #b9b4a6",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #cfc6b2",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          6
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          193
+        ],
+        [
+          "CylinderGeometry",
+          77
+        ],
+        [
+          "BoxGeometry",
+          38
+        ],
+        [
+          "PlaneGeometry",
+          35
+        ],
+        [
+          "SphereGeometry",
+          13
+        ],
+        [
+          "IcosahedronGeometry",
+          6
+        ],
+        [
+          "TorusGeometry",
+          2
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 0.8666666665424904,
+    "labels": [
+      {
+        "text": "ʻUbaydah (RA)",
+        "rect": [
+          252.5,
+          326.6,
+          94.6,
+          23.5
+        ]
+      },
+      {
+        "text": "Shaybah",
+        "rect": [
+          104.4,
+          271.2,
+          62.5,
+          23.5
+        ]
+      },
+      {
+        "text": "al-Walīd",
+        "rect": [
+          255.1,
+          270.4,
+          57.8,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "badr",
+    "phaseIndex": 2,
+    "phaseId": "advance",
+    "phaseName": "the advance",
+    "phaseDuration": 12,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/badr-03-advance-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 2,
+      "t": 0.5
+    },
+    "globalFraction": 0.3684210526315789,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        26.5,
+        8.2,
+        3.5
+      ],
+      "l": [
+        -6.5,
+        1.4,
+        -2.2
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -6.5,
+        1.4,
+        -2.2
+      ],
+      "r": 34.2,
+      "az": 0.17,
+      "pol": 1.37,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 171,
+      "tris": 931266,
+      "geoms": 210
+    },
+    "sceneStats": {
+      "meshes": 365,
+      "instanced": 21,
+      "points": 7,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          193
+        ],
+        [
+          "MeshLambertMaterial · #d8c7a4",
+          28
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          21
+        ],
+        [
+          "MeshLambertMaterial · #9a7a5c",
+          20
+        ],
+        [
+          "MeshLambertMaterial · #5e2b22",
+          19
+        ],
+        [
+          "MeshLambertMaterial · #8a7a60",
+          18
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          11
+        ],
+        [
+          "MeshLambertMaterial · #241f19",
+          10
+        ],
+        [
+          "MeshStandardMaterial · #b0a184",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #b9b4a6",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #cfc6b2",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          6
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          193
+        ],
+        [
+          "CylinderGeometry",
+          77
+        ],
+        [
+          "BoxGeometry",
+          38
+        ],
+        [
+          "PlaneGeometry",
+          35
+        ],
+        [
+          "SphereGeometry",
+          13
+        ],
+        [
+          "IcosahedronGeometry",
+          6
+        ],
+        [
+          "TorusGeometry",
+          2
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 2.75,
+    "labels": [
+      {
+        "text": "wells of Badr",
+        "rect": [
+          26.1,
+          494,
+          81.8,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "badr",
+    "phaseIndex": 3,
+    "phaseId": "clash",
+    "phaseName": "the wells",
+    "phaseDuration": 12,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/badr-04-clash-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 3,
+      "t": 0.5
+    },
+    "globalFraction": 0.5263157894736842,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        15,
+        4.4,
+        7
+      ],
+      "l": [
+        0,
+        1.3,
+        0
+      ],
+      "mode": "orbit",
+      "tgt": [
+        0,
+        1.3,
+        0
+      ],
+      "r": 16.8,
+      "az": 0.44,
+      "pol": 1.39,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 178,
+      "tris": 934738,
+      "geoms": 218
+    },
+    "sceneStats": {
+      "meshes": 365,
+      "instanced": 21,
+      "points": 7,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          193
+        ],
+        [
+          "MeshLambertMaterial · #d8c7a4",
+          28
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          21
+        ],
+        [
+          "MeshLambertMaterial · #9a7a5c",
+          20
+        ],
+        [
+          "MeshLambertMaterial · #5e2b22",
+          19
+        ],
+        [
+          "MeshLambertMaterial · #8a7a60",
+          18
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          11
+        ],
+        [
+          "MeshLambertMaterial · #241f19",
+          10
+        ],
+        [
+          "MeshStandardMaterial · #b0a184",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #b9b4a6",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #cfc6b2",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          6
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          193
+        ],
+        [
+          "CylinderGeometry",
+          77
+        ],
+        [
+          "BoxGeometry",
+          38
+        ],
+        [
+          "PlaneGeometry",
+          35
+        ],
+        [
+          "SphereGeometry",
+          13
+        ],
+        [
+          "IcosahedronGeometry",
+          6
+        ],
+        [
+          "TorusGeometry",
+          2
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 1.533333333209157,
+    "labels": [
+      {
+        "text": "wells of Badr",
+        "rect": [
+          159,
+          469.3,
+          81.8,
+          23.5
+        ]
+      },
+      {
+        "text": "Abū Jahl’s standard",
+        "rect": [
+          137.5,
+          244.2,
+          117.3,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "badr",
+    "phaseIndex": 4,
+    "phaseId": "turn",
+    "phaseName": "the sand",
+    "phaseDuration": 8,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/badr-05-turn-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 4,
+      "t": 0.5
+    },
+    "globalFraction": 0.6578947368421053,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        -4.5,
+        3.8,
+        7.5
+      ],
+      "l": [
+        -9.6,
+        1.3,
+        -0.3
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -9.6,
+        1.3,
+        -0.3
+      ],
+      "r": 9.7,
+      "az": 0.99,
+      "pol": 1.3,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 217,
+      "tris": 935686,
+      "geoms": 280
+    },
+    "sceneStats": {
+      "meshes": 365,
+      "instanced": 21,
+      "points": 7,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          193
+        ],
+        [
+          "MeshLambertMaterial · #d8c7a4",
+          28
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          21
+        ],
+        [
+          "MeshLambertMaterial · #9a7a5c",
+          20
+        ],
+        [
+          "MeshLambertMaterial · #5e2b22",
+          19
+        ],
+        [
+          "MeshLambertMaterial · #8a7a60",
+          18
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          11
+        ],
+        [
+          "MeshLambertMaterial · #241f19",
+          10
+        ],
+        [
+          "MeshStandardMaterial · #b0a184",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #b9b4a6",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #cfc6b2",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          6
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          193
+        ],
+        [
+          "CylinderGeometry",
+          77
+        ],
+        [
+          "BoxGeometry",
+          38
+        ],
+        [
+          "PlaneGeometry",
+          35
+        ],
+        [
+          "SphereGeometry",
+          13
+        ],
+        [
+          "IcosahedronGeometry",
+          6
+        ],
+        [
+          "TorusGeometry",
+          2
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 1.466666666790843,
+    "labels": [
+      {
+        "text": "Muʿādh (RA)",
+        "rect": [
+          133.4,
+          277.5,
+          84.1,
+          23.5
+        ]
+      },
+      {
+        "text": "Muʿawwidh (RA)",
+        "rect": [
+          246.9,
+          288.8,
+          104.4,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "badr",
+    "phaseIndex": 5,
+    "phaseId": "rout",
+    "phaseName": "the rout",
+    "phaseDuration": 12,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/badr-06-rout-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 5,
+      "t": 0.5
+    },
+    "globalFraction": 0.7894736842105263,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        -1,
+        7.5,
+        1
+      ],
+      "l": [
+        -16.5,
+        0.8,
+        -20.5
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -16.5,
+        0.8,
+        -20.5
+      ],
+      "r": 27.4,
+      "az": 0.95,
+      "pol": 1.32,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 175,
+      "tris": 965272,
+      "geoms": 294
+    },
+    "sceneStats": {
+      "meshes": 365,
+      "instanced": 21,
+      "points": 7,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          193
+        ],
+        [
+          "MeshLambertMaterial · #d8c7a4",
+          28
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          21
+        ],
+        [
+          "MeshLambertMaterial · #9a7a5c",
+          20
+        ],
+        [
+          "MeshLambertMaterial · #5e2b22",
+          19
+        ],
+        [
+          "MeshLambertMaterial · #8a7a60",
+          18
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          11
+        ],
+        [
+          "MeshLambertMaterial · #241f19",
+          10
+        ],
+        [
+          "MeshStandardMaterial · #b0a184",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #b9b4a6",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #cfc6b2",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          6
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          193
+        ],
+        [
+          "CylinderGeometry",
+          77
+        ],
+        [
+          "BoxGeometry",
+          38
+        ],
+        [
+          "PlaneGeometry",
+          35
+        ],
+        [
+          "SphereGeometry",
+          13
+        ],
+        [
+          "IcosahedronGeometry",
+          6
+        ],
+        [
+          "TorusGeometry",
+          2
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 2.9499999998758235,
+    "labels": [
+      {
+        "text": "Bilāl (RA)",
+        "rect": [
+          30.4,
+          346.1,
+          67.1,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "badr",
+    "phaseIndex": 6,
+    "phaseId": "quiet",
+    "phaseName": "the reckoning",
+    "phaseDuration": 10,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/badr-07-quiet-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 6,
+      "t": 0.5
+    },
+    "globalFraction": 0.9342105263157895,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        24,
+        8.5,
+        16.5
+      ],
+      "l": [
+        6,
+        1,
+        1
+      ],
+      "mode": "orbit",
+      "tgt": [
+        6,
+        1,
+        1
+      ],
+      "r": 24.9,
+      "az": 0.71,
+      "pol": 1.26,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 228,
+      "tris": 971250,
+      "geoms": 294
+    },
+    "sceneStats": {
+      "meshes": 365,
+      "instanced": 21,
+      "points": 7,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          193
+        ],
+        [
+          "MeshLambertMaterial · #d8c7a4",
+          28
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          21
+        ],
+        [
+          "MeshLambertMaterial · #9a7a5c",
+          20
+        ],
+        [
+          "MeshLambertMaterial · #5e2b22",
+          19
+        ],
+        [
+          "MeshLambertMaterial · #8a7a60",
+          18
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          11
+        ],
+        [
+          "MeshLambertMaterial · #241f19",
+          10
+        ],
+        [
+          "MeshStandardMaterial · #b0a184",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #b9b4a6",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #cfc6b2",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          6
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          193
+        ],
+        [
+          "CylinderGeometry",
+          77
+        ],
+        [
+          "BoxGeometry",
+          38
+        ],
+        [
+          "PlaneGeometry",
+          35
+        ],
+        [
+          "SphereGeometry",
+          13
+        ],
+        [
+          "IcosahedronGeometry",
+          6
+        ],
+        [
+          "TorusGeometry",
+          2
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 2.3999999997516475,
+    "labels": [
+      {
+        "text": "wells of Badr",
+        "rect": [
+          152.7,
+          381,
+          81.8,
+          23.5
+        ]
+      },
+      {
+        "text": "Bilāl (RA)",
+        "rect": [
+          86.5,
+          241.2,
+          67.1,
+          23.5
+        ]
+      },
+      {
+        "text": "70 Quraysh killed",
+        "rect": [
+          96.2,
+          193.4,
+          104.9,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  }
+]

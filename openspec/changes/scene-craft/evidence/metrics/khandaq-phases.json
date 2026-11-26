@@ -1,0 +1,2322 @@
+[
+  {
+    "route": "khandaq",
+    "phaseIndex": 0,
+    "phaseId": "ground",
+    "phaseName": "the ground",
+    "phaseDuration": 8,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/khandaq-01-ground-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 0,
+      "t": 0.5
+    },
+    "globalFraction": 0.05128205128205128,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        117,
+        41,
+        121
+      ],
+      "l": [
+        -11,
+        6,
+        23
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -11,
+        6,
+        23
+      ],
+      "r": 165,
+      "az": 0.65,
+      "pol": 1.36,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 165,
+      "tris": 6177854,
+      "geoms": 171
+    },
+    "sceneStats": {
+      "meshes": 208,
+      "instanced": 23,
+      "points": 5,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          138
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          16
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          8
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          7
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #16100b",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #4b4437",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #322c23",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #7a6a4e",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #6b5f4a",
+          3
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          146
+        ],
+        [
+          "CylinderGeometry",
+          36
+        ],
+        [
+          "PlaneGeometry",
+          15
+        ],
+        [
+          "BoxGeometry",
+          6
+        ],
+        [
+          "ConeGeometry",
+          3
+        ],
+        [
+          "SphereGeometry",
+          2
+        ]
+      ]
+    },
+    "benchMassMs": 11.23333333308498,
+    "labels": [
+      {
+        "text": "Sīlāʿ · the mountain at the Muslim rear",
+        "rect": [
+          1174.7,
+          231.4,
+          225.5,
+          24.9
+        ]
+      },
+      {
+        "text": "the northern approach",
+        "rect": [
+          345.7,
+          495.6,
+          139.4,
+          24.9
+        ]
+      },
+      {
+        "text": "Madinah · behind the line",
+        "rect": [
+          1259.1,
+          274.9,
+          154.8,
+          24.9
+        ]
+      },
+      {
+        "text": "the Confederate camps · al-Asyāl and Uḥud",
+        "rect": [
+          26.1,
+          547.7,
+          256.7,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "khandaq",
+    "phaseIndex": 1,
+    "phaseId": "trench",
+    "phaseName": "the trench",
+    "phaseDuration": 10,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/khandaq-02-trench-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 1,
+      "t": 0.5
+    },
+    "globalFraction": 0.16666666666666666,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        -38.7,
+        9.2,
+        15.1
+      ],
+      "l": [
+        -11.5,
+        1.6,
+        -4.1
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -11.5,
+        1.6,
+        -4.1
+      ],
+      "r": 34.1,
+      "az": 2.53,
+      "pol": 1.35,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 128,
+      "tris": 6173166,
+      "geoms": 177
+    },
+    "sceneStats": {
+      "meshes": 208,
+      "instanced": 23,
+      "points": 5,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          138
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          16
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          8
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          7
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #16100b",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #4b4437",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #322c23",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #7a6a4e",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #6b5f4a",
+          3
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          146
+        ],
+        [
+          "CylinderGeometry",
+          36
+        ],
+        [
+          "PlaneGeometry",
+          15
+        ],
+        [
+          "BoxGeometry",
+          6
+        ],
+        [
+          "ConeGeometry",
+          3
+        ],
+        [
+          "SphereGeometry",
+          2
+        ]
+      ]
+    },
+    "benchMassMs": 15.25,
+    "labels": [
+      {
+        "text": "forty yards to every ten",
+        "rect": [
+          622.6,
+          426.4,
+          149.8,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "khandaq",
+    "phaseIndex": 2,
+    "phaseId": "siege",
+    "phaseName": "the siege",
+    "phaseDuration": 13,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/khandaq-03-siege-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 2,
+      "t": 0.5
+    },
+    "globalFraction": 0.3141025641025641,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        -65.1,
+        8.7,
+        -27.7
+      ],
+      "l": [
+        -6.9,
+        3.2,
+        18.7
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -6.9,
+        3.2,
+        18.7
+      ],
+      "r": 74.6,
+      "az": -2.47,
+      "pol": 1.5,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 159,
+      "tris": 6178996,
+      "geoms": 191
+    },
+    "sceneStats": {
+      "meshes": 208,
+      "instanced": 23,
+      "points": 5,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          138
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          16
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          8
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          7
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #16100b",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #4b4437",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #322c23",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #7a6a4e",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #6b5f4a",
+          3
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          146
+        ],
+        [
+          "CylinderGeometry",
+          36
+        ],
+        [
+          "PlaneGeometry",
+          15
+        ],
+        [
+          "BoxGeometry",
+          6
+        ],
+        [
+          "ConeGeometry",
+          3
+        ],
+        [
+          "SphereGeometry",
+          2
+        ]
+      ]
+    },
+    "benchMassMs": 21.48333333370586,
+    "labels": [
+      {
+        "text": "the trench holds · no way across",
+        "rect": [
+          398.4,
+          436.9,
+          203.2,
+          24.9
+        ]
+      },
+      {
+        "text": "Quraysh · about 4,000 · Abū Sufyān",
+        "rect": [
+          871.8,
+          389.4,
+          216.9,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "khandaq",
+    "phaseIndex": 3,
+    "phaseId": "crossing",
+    "phaseName": "the crossing",
+    "phaseDuration": 11,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/khandaq-04-crossing-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 3,
+      "t": 0.5
+    },
+    "globalFraction": 0.46794871794871795,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        96,
+        14,
+        -30
+      ],
+      "l": [
+        57,
+        1.8,
+        0
+      ],
+      "mode": "orbit",
+      "tgt": [
+        57,
+        1.8,
+        0
+      ],
+      "r": 50.7,
+      "az": -0.66,
+      "pol": 1.33,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 171,
+      "tris": 6180090,
+      "geoms": 191
+    },
+    "sceneStats": {
+      "meshes": 208,
+      "instanced": 23,
+      "points": 5,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          138
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          16
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          8
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          7
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #16100b",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #4b4437",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #322c23",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #7a6a4e",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #6b5f4a",
+          3
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          146
+        ],
+        [
+          "CylinderGeometry",
+          36
+        ],
+        [
+          "PlaneGeometry",
+          15
+        ],
+        [
+          "BoxGeometry",
+          6
+        ],
+        [
+          "ConeGeometry",
+          3
+        ],
+        [
+          "SphereGeometry",
+          2
+        ]
+      ]
+    },
+    "benchMassMs": 20.483333333084982,
+    "labels": [
+      {
+        "text": "the trench",
+        "rect": [
+          1267.7,
+          223.4,
+          75.4,
+          24.9
+        ]
+      },
+      {
+        "text": "ʿAmr ibn ʿAbd Wudd challenges",
+        "rect": [
+          573.2,
+          319.1,
+          200.1,
+          24.9
+        ]
+      },
+      {
+        "text": "ʿAlī (RA)",
+        "rect": [
+          763.9,
+          354.5,
+          68.9,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "khandaq",
+    "phaseIndex": 4,
+    "phaseId": "covenant",
+    "phaseName": "the covenant",
+    "phaseDuration": 12,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/khandaq-05-covenant-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 4,
+      "t": 0.5
+    },
+    "globalFraction": 0.6153846153846154,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        79.6,
+        15.2,
+        -11.6
+      ],
+      "l": [
+        104,
+        7.8,
+        -32
+      ],
+      "mode": "orbit",
+      "tgt": [
+        104,
+        7.8,
+        -32
+      ],
+      "r": 32.6,
+      "az": 2.45,
+      "pol": 1.34,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 110,
+      "tris": 6162094,
+      "geoms": 191
+    },
+    "sceneStats": {
+      "meshes": 208,
+      "instanced": 23,
+      "points": 5,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          138
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          16
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          8
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          7
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #16100b",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #4b4437",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #322c23",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #7a6a4e",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #6b5f4a",
+          3
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          146
+        ],
+        [
+          "CylinderGeometry",
+          36
+        ],
+        [
+          "PlaneGeometry",
+          15
+        ],
+        [
+          "BoxGeometry",
+          6
+        ],
+        [
+          "ConeGeometry",
+          3
+        ],
+        [
+          "SphereGeometry",
+          2
+        ]
+      ]
+    },
+    "benchMassMs": 14.366666666542491,
+    "labels": [
+      {
+        "text": "the forts of Banū Qurayẓa",
+        "rect": [
+          455.4,
+          112.5,
+          160.1,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "khandaq",
+    "phaseIndex": 5,
+    "phaseId": "storm",
+    "phaseName": "the storm",
+    "phaseDuration": 13,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/khandaq-06-storm-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 5,
+      "t": 0.5
+    },
+    "globalFraction": 0.7756410256410257,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        -44,
+        6.5,
+        26
+      ],
+      "l": [
+        -18,
+        2.2,
+        -2
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -18,
+        2.2,
+        -2
+      ],
+      "r": 38.5,
+      "az": 2.32,
+      "pol": 1.46,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 121,
+      "tris": 6162612,
+      "geoms": 195
+    },
+    "sceneStats": {
+      "meshes": 208,
+      "instanced": 23,
+      "points": 5,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          138
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          16
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          8
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #16100b",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #4b4437",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #322c23",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #7a6a4e",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #6b5f4a",
+          3
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          146
+        ],
+        [
+          "CylinderGeometry",
+          36
+        ],
+        [
+          "PlaneGeometry",
+          15
+        ],
+        [
+          "BoxGeometry",
+          6
+        ],
+        [
+          "ConeGeometry",
+          3
+        ],
+        [
+          "SphereGeometry",
+          2
+        ]
+      ]
+    },
+    "benchMassMs": 15.51666666691502,
+    "labels": [
+      {
+        "text": "the trench",
+        "rect": [
+          733.3,
+          405.2,
+          75.4,
+          24.9
+        ]
+      },
+      {
+        "text": "the Prophet’s station (PBUH)",
+        "rect": [
+          26,
+          246.9,
+          180,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "khandaq",
+    "phaseIndex": 6,
+    "phaseId": "reckoning",
+    "phaseName": "the reckoning",
+    "phaseDuration": 11,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/khandaq-07-reckoning-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 6,
+      "t": 0.5
+    },
+    "globalFraction": 0.9294871794871795,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        -2.6,
+        13.5,
+        -72.7
+      ],
+      "l": [
+        -18,
+        4.4,
+        -55.4
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -18,
+        4.4,
+        -55.4
+      ],
+      "r": 24.8,
+      "az": -0.84,
+      "pol": 1.2,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 88,
+      "tris": 1491154,
+      "geoms": 195
+    },
+    "sceneStats": {
+      "meshes": 208,
+      "instanced": 23,
+      "points": 5,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          138
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          16
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          8
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          7
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #16100b",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #4b4437",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #322c23",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #7a6a4e",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #6b5f4a",
+          3
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          146
+        ],
+        [
+          "CylinderGeometry",
+          36
+        ],
+        [
+          "PlaneGeometry",
+          15
+        ],
+        [
+          "BoxGeometry",
+          6
+        ],
+        [
+          "ConeGeometry",
+          3
+        ],
+        [
+          "SphereGeometry",
+          2
+        ]
+      ]
+    },
+    "benchMassMs": 14.98333333308498,
+    "labels": [
+      {
+        "text": "the trench",
+        "rect": [
+          479.1,
+          320.9,
+          75.4,
+          24.9
+        ]
+      },
+      {
+        "text": "the Prophet’s station (PBUH)",
+        "rect": [
+          149.8,
+          240.2,
+          180,
+          24.9
+        ]
+      },
+      {
+        "text": "the trench held · the initiative passes to Madinah",
+        "rect": [
+          340.4,
+          242.2,
+          293.3,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "khandaq",
+    "phaseIndex": 0,
+    "phaseId": "ground",
+    "phaseName": "the ground",
+    "phaseDuration": 8,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/khandaq-01-ground-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 0,
+      "t": 0.5
+    },
+    "globalFraction": 0.05128205128205128,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        168.2,
+        60.9,
+        160.2
+      ],
+      "l": [
+        -11,
+        6,
+        23
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -11,
+        6,
+        23
+      ],
+      "r": 232.3,
+      "az": 0.65,
+      "pol": 1.33,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 128,
+      "tris": 6173814,
+      "geoms": 170
+    },
+    "sceneStats": {
+      "meshes": 208,
+      "instanced": 23,
+      "points": 5,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          138
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          16
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          8
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          7
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #16100b",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #4b4437",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #322c23",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #7a6a4e",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #6b5f4a",
+          3
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          146
+        ],
+        [
+          "CylinderGeometry",
+          36
+        ],
+        [
+          "PlaneGeometry",
+          15
+        ],
+        [
+          "BoxGeometry",
+          6
+        ],
+        [
+          "ConeGeometry",
+          3
+        ],
+        [
+          "SphereGeometry",
+          2
+        ]
+      ]
+    },
+    "benchMassMs": 8.683333333581686,
+    "labels": [],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "khandaq",
+    "phaseIndex": 1,
+    "phaseId": "trench",
+    "phaseName": "the trench",
+    "phaseDuration": 10,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/khandaq-02-trench-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 1,
+      "t": 0.5
+    },
+    "globalFraction": 0.16666666666666666,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        -49.6,
+        13.4,
+        22.7
+      ],
+      "l": [
+        -11.5,
+        1.6,
+        -4.1
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -11.5,
+        1.6,
+        -4.1
+      ],
+      "r": 48.1,
+      "az": 2.53,
+      "pol": 1.32,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 119,
+      "tris": 6172854,
+      "geoms": 170
+    },
+    "sceneStats": {
+      "meshes": 208,
+      "instanced": 23,
+      "points": 5,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          138
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          16
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          8
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          7
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #16100b",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #4b4437",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #322c23",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #7a6a4e",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #6b5f4a",
+          3
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          146
+        ],
+        [
+          "CylinderGeometry",
+          36
+        ],
+        [
+          "PlaneGeometry",
+          15
+        ],
+        [
+          "BoxGeometry",
+          6
+        ],
+        [
+          "ConeGeometry",
+          3
+        ],
+        [
+          "SphereGeometry",
+          2
+        ]
+      ]
+    },
+    "benchMassMs": 13.016666666294137,
+    "labels": [
+      {
+        "text": "forty yards to every ten",
+        "rect": [
+          117.6,
+          399.3,
+          136.4,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "khandaq",
+    "phaseIndex": 2,
+    "phaseId": "siege",
+    "phaseName": "the siege",
+    "phaseDuration": 13,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/khandaq-03-siege-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 2,
+      "t": 0.5
+    },
+    "globalFraction": 0.3141025641025641,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        -88.3,
+        11.9,
+        -46.2
+      ],
+      "l": [
+        -6.9,
+        3.2,
+        18.7
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -6.9,
+        3.2,
+        18.7
+      ],
+      "r": 104.5,
+      "az": -2.47,
+      "pol": 1.49,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 128,
+      "tris": 6175990,
+      "geoms": 184
+    },
+    "sceneStats": {
+      "meshes": 208,
+      "instanced": 23,
+      "points": 5,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          138
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          16
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          8
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          7
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #16100b",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #4b4437",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #322c23",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #7a6a4e",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #6b5f4a",
+          3
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          146
+        ],
+        [
+          "CylinderGeometry",
+          36
+        ],
+        [
+          "PlaneGeometry",
+          15
+        ],
+        [
+          "BoxGeometry",
+          6
+        ],
+        [
+          "ConeGeometry",
+          3
+        ],
+        [
+          "SphereGeometry",
+          2
+        ]
+      ]
+    },
+    "benchMassMs": 10.533333333209157,
+    "labels": [
+      {
+        "text": "the trench",
+        "rect": [
+          81.6,
+          413.7,
+          67.9,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "khandaq",
+    "phaseIndex": 3,
+    "phaseId": "crossing",
+    "phaseName": "the crossing",
+    "phaseDuration": 11,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/khandaq-04-crossing-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 3,
+      "t": 0.5
+    },
+    "globalFraction": 0.46794871794871795,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        38.5,
+        15.5,
+        -33
+      ],
+      "l": [
+        57.5,
+        1.9,
+        1.5
+      ],
+      "mode": "orbit",
+      "tgt": [
+        57.5,
+        1.9,
+        1.5
+      ],
+      "r": 41.7,
+      "az": -2.07,
+      "pol": 1.24,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 125,
+      "tris": 6175298,
+      "geoms": 184
+    },
+    "sceneStats": {
+      "meshes": 208,
+      "instanced": 23,
+      "points": 5,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          138
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          16
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          8
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          7
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #16100b",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #4b4437",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #322c23",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #7a6a4e",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #6b5f4a",
+          3
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          146
+        ],
+        [
+          "CylinderGeometry",
+          36
+        ],
+        [
+          "PlaneGeometry",
+          15
+        ],
+        [
+          "BoxGeometry",
+          6
+        ],
+        [
+          "ConeGeometry",
+          3
+        ],
+        [
+          "SphereGeometry",
+          2
+        ]
+      ]
+    },
+    "benchMassMs": 8.983333333705863,
+    "labels": [
+      {
+        "text": "ʿAmr ibn ʿAbd Wudd challenges",
+        "rect": [
+          146.4,
+          325.8,
+          182.7,
+          23.5
+        ]
+      },
+      {
+        "text": "ʿAlī (RA)",
+        "rect": [
+          160,
+          373.5,
+          62,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "khandaq",
+    "phaseIndex": 4,
+    "phaseId": "covenant",
+    "phaseName": "the covenant",
+    "phaseDuration": 12,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/khandaq-05-covenant-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 4,
+      "t": 0.5
+    },
+    "globalFraction": 0.6153846153846154,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        69.9,
+        19.4,
+        -3.5
+      ],
+      "l": [
+        104,
+        7.8,
+        -32
+      ],
+      "mode": "orbit",
+      "tgt": [
+        104,
+        7.8,
+        -32
+      ],
+      "r": 45.9,
+      "az": 2.45,
+      "pol": 1.32,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 110,
+      "tris": 6162094,
+      "geoms": 190
+    },
+    "sceneStats": {
+      "meshes": 208,
+      "instanced": 23,
+      "points": 5,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          138
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          16
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          8
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          7
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #16100b",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #4b4437",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #322c23",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #7a6a4e",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #6b5f4a",
+          3
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          146
+        ],
+        [
+          "CylinderGeometry",
+          36
+        ],
+        [
+          "PlaneGeometry",
+          15
+        ],
+        [
+          "BoxGeometry",
+          6
+        ],
+        [
+          "ConeGeometry",
+          3
+        ],
+        [
+          "SphereGeometry",
+          2
+        ]
+      ]
+    },
+    "benchMassMs": 8.166666666666666,
+    "labels": [
+      {
+        "text": "the forts of Banū Qurayẓa",
+        "rect": [
+          38.4,
+          252,
+          145.9,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "khandaq",
+    "phaseIndex": 5,
+    "phaseId": "storm",
+    "phaseName": "the storm",
+    "phaseDuration": 13,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/khandaq-06-storm-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 5,
+      "t": 0.5
+    },
+    "globalFraction": 0.7756410256410257,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        -54.4,
+        8.9,
+        37.2
+      ],
+      "l": [
+        -18,
+        2.2,
+        -2
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -18,
+        2.2,
+        -2
+      ],
+      "r": 53.9,
+      "az": 2.32,
+      "pol": 1.45,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 105,
+      "tris": 6162166,
+      "geoms": 194
+    },
+    "sceneStats": {
+      "meshes": 208,
+      "instanced": 23,
+      "points": 5,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          138
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          16
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          8
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #16100b",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #4b4437",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #322c23",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #7a6a4e",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #6b5f4a",
+          3
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          146
+        ],
+        [
+          "CylinderGeometry",
+          36
+        ],
+        [
+          "PlaneGeometry",
+          15
+        ],
+        [
+          "BoxGeometry",
+          6
+        ],
+        [
+          "ConeGeometry",
+          3
+        ],
+        [
+          "SphereGeometry",
+          2
+        ]
+      ]
+    },
+    "benchMassMs": 9.316666667039195,
+    "labels": [
+      {
+        "text": "the trench",
+        "rect": [
+          183.5,
+          386.2,
+          67.9,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "khandaq",
+    "phaseIndex": 6,
+    "phaseId": "reckoning",
+    "phaseName": "the reckoning",
+    "phaseDuration": 11,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/khandaq-07-reckoning-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 6,
+      "t": 0.5
+    },
+    "globalFraction": 0.9294871794871795,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        3.5,
+        18.6,
+        -79.6
+      ],
+      "l": [
+        -18,
+        4.4,
+        -55.4
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -18,
+        4.4,
+        -55.4
+      ],
+      "r": 35.4,
+      "az": -0.84,
+      "pol": 1.16,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 87,
+      "tris": 1490962,
+      "geoms": 195
+    },
+    "sceneStats": {
+      "meshes": 208,
+      "instanced": 23,
+      "points": 5,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          138
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          16
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          8
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          7
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #16100b",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #4b4437",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #322c23",
+          4
+        ],
+        [
+          "MeshLambertMaterial · #7a6a4e",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          3
+        ],
+        [
+          "MeshLambertMaterial · #6b5f4a",
+          3
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          146
+        ],
+        [
+          "CylinderGeometry",
+          36
+        ],
+        [
+          "PlaneGeometry",
+          15
+        ],
+        [
+          "BoxGeometry",
+          6
+        ],
+        [
+          "ConeGeometry",
+          3
+        ],
+        [
+          "SphereGeometry",
+          2
+        ]
+      ]
+    },
+    "benchMassMs": 5.300000000124176,
+    "labels": [
+      {
+        "text": "the Prophet’s station (PBUH)",
+        "rect": [
+          58.9,
+          303.8,
+          164.2,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  }
+]

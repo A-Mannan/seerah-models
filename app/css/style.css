@@ -776,6 +776,26 @@ body.is-walking .label-layer, body.is-walking .tags { opacity: 0.55; }
 .deck { transition: opacity 0.28s var(--ease), transform 0.28s var(--ease); }
 .bar { transition: opacity 0.28s var(--ease); }
 
+/* the live readout, only with ?debug=1. Fixed, opaque and never touched by the
+   hint's fade: a diagnostic you cannot read is not a diagnostic. */
+.walk-debug {
+  position: fixed; z-index: 40;
+  right: max(12px, env(safe-area-inset-right, 0px));
+  top: calc(var(--bar-h) + 12px + env(safe-area-inset-top, 0px));
+  margin: 0; padding: 9px 11px;
+  min-width: 208px;
+  background: rgba(12, 11, 7, 0.92);
+  color: #ece7d8;
+  border: 0; border-radius: 8px;
+  font-family: var(--sans); /* taste-skill-ignore: a diagnostic, not prose */
+  font-variant-numeric: tabular-nums;
+  font-size: 11px; line-height: 1.5;
+  letter-spacing: 0;
+  white-space: pre;
+  pointer-events: none;
+  -webkit-user-select: none; user-select: none;
+}
+
 /* the way out: a real control, top-left, where a game puts its pause */
 .walk-exit {
   position: fixed; z-index: 15;

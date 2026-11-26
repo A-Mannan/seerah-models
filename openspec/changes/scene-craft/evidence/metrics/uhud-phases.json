@@ -1,0 +1,1844 @@
+[
+  {
+    "route": "uhud",
+    "phaseIndex": 0,
+    "phaseId": "ground",
+    "phaseName": "the ground",
+    "phaseDuration": 8,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/uhud-01-ground-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 0,
+      "t": 0.5
+    },
+    "globalFraction": 0.05405405405405406,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        93,
+        71,
+        126
+      ],
+      "l": [
+        0,
+        10,
+        -11
+      ],
+      "mode": "orbit",
+      "tgt": [
+        0,
+        10,
+        -11
+      ],
+      "r": 176.5,
+      "az": 0.97,
+      "pol": 1.22,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 112,
+      "tris": 2353590,
+      "geoms": 108
+    },
+    "sceneStats": {
+      "meshes": 164,
+      "instanced": 50,
+      "points": 5,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          152
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          4
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          152
+        ],
+        [
+          "PlaneGeometry",
+          11
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 7.799999999503295,
+    "labels": [
+      {
+        "text": "Mount Uḥud",
+        "rect": [
+          775.4,
+          152.1,
+          85.3,
+          24.9
+        ]
+      },
+      {
+        "text": "the archers’ hill",
+        "rect": [
+          1081.6,
+          505.9,
+          103,
+          24.9
+        ]
+      },
+      {
+        "text": "the Quraysh camp",
+        "rect": [
+          33.5,
+          557.3,
+          118.4,
+          24.9
+        ]
+      },
+      {
+        "text": "the Muslim camp",
+        "rect": [
+          533.5,
+          374.4,
+          111.3,
+          24.9
+        ]
+      },
+      {
+        "text": "Bani ʻAbd ad-Dār standard",
+        "rect": [
+          422.3,
+          528.2,
+          165.8,
+          24.9
+        ]
+      },
+      {
+        "text": "the Muslim line · about 700",
+        "rect": [
+          707,
+          423,
+          171.8,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "uhud",
+    "phaseIndex": 1,
+    "phaseId": "archers",
+    "phaseName": "the archers’ hill",
+    "phaseDuration": 10,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/uhud-02-archers-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 1,
+      "t": 0.5
+    },
+    "globalFraction": 0.17567567567567569,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        48.8,
+        14.1,
+        8.3
+      ],
+      "l": [
+        56,
+        9.8,
+        -12
+      ],
+      "mode": "orbit",
+      "tgt": [
+        56,
+        9.8,
+        -12
+      ],
+      "r": 21.9,
+      "az": 1.91,
+      "pol": 1.38,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 100,
+      "tris": 2352054,
+      "geoms": 108
+    },
+    "sceneStats": {
+      "meshes": 164,
+      "instanced": 50,
+      "points": 5,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          152
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          4
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          152
+        ],
+        [
+          "PlaneGeometry",
+          11
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 6.800000000124176,
+    "labels": [
+      {
+        "text": "the archers’ hill",
+        "rect": [
+          700.3,
+          365.8,
+          103,
+          24.9
+        ]
+      },
+      {
+        "text": "the archers · 50 · ʻAbdullāh ibn Jubayr (RA)",
+        "rect": [
+          461.4,
+          257.5,
+          264.1,
+          24.9
+        ]
+      },
+      {
+        "text": "hold the hill, whatever happens",
+        "rect": [
+          496.5,
+          336.8,
+          196.8,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "uhud",
+    "phaseIndex": 2,
+    "phaseId": "charge",
+    "phaseName": "the charge",
+    "phaseDuration": 13,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/uhud-03-charge-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 2,
+      "t": 0.5
+    },
+    "globalFraction": 0.3310810810810811,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        0.3,
+        5.4,
+        -33.4
+      ],
+      "l": [
+        0,
+        1.9,
+        12.9
+      ],
+      "mode": "orbit",
+      "tgt": [
+        0,
+        1.9,
+        12.9
+      ],
+      "r": 46.4,
+      "az": -1.56,
+      "pol": 1.49,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 120,
+      "tris": 2354214,
+      "geoms": 122
+    },
+    "sceneStats": {
+      "meshes": 164,
+      "instanced": 50,
+      "points": 5,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          152
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          4
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          152
+        ],
+        [
+          "PlaneGeometry",
+          11
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 7.733333333705862,
+    "labels": [
+      {
+        "text": "Aws · Usaid ibn Ḥuḍair (RA)",
+        "rect": [
+          649.6,
+          408.7,
+          177.8,
+          24.9
+        ]
+      },
+      {
+        "text": "Quraysh · about 3,000 · Abū Sufyān’s centre",
+        "rect": [
+          591.9,
+          342.5,
+          263.3,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "uhud",
+    "phaseIndex": 3,
+    "phaseId": "spoils",
+    "phaseName": "the spoils",
+    "phaseDuration": 9,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/uhud-04-spoils-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 3,
+      "t": 0.5
+    },
+    "globalFraction": 0.4797297297297297,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        43.5,
+        22.4,
+        16.7
+      ],
+      "l": [
+        54,
+        5.1,
+        -9.6
+      ],
+      "mode": "orbit",
+      "tgt": [
+        54,
+        5.1,
+        -9.6
+      ],
+      "r": 33.2,
+      "az": 1.95,
+      "pol": 1.02,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 103,
+      "tris": 2352874,
+      "geoms": 124
+    },
+    "sceneStats": {
+      "meshes": 164,
+      "instanced": 50,
+      "points": 5,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          152
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          4
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          152
+        ],
+        [
+          "PlaneGeometry",
+          11
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 7.083333333333333,
+    "labels": [
+      {
+        "text": "the archers’ hill",
+        "rect": [
+          662.3,
+          151.2,
+          103,
+          24.9
+        ]
+      },
+      {
+        "text": "40 leave the hill · 9 stay",
+        "rect": [
+          606,
+          108.2,
+          150.7,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "uhud",
+    "phaseIndex": 4,
+    "phaseId": "flank",
+    "phaseName": "the flank",
+    "phaseDuration": 12,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/uhud-05-flank-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 4,
+      "t": 0.5
+    },
+    "globalFraction": 0.6216216216216216,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        34,
+        12,
+        -44
+      ],
+      "l": [
+        10,
+        2.2,
+        -24
+      ],
+      "mode": "orbit",
+      "tgt": [
+        10,
+        2.2,
+        -24
+      ],
+      "r": 32.7,
+      "az": -0.69,
+      "pol": 1.27,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 108,
+      "tris": 2353382,
+      "geoms": 124
+    },
+    "sceneStats": {
+      "meshes": 164,
+      "instanced": 50,
+      "points": 5,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          152
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          4
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          152
+        ],
+        [
+          "PlaneGeometry",
+          11
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 6.083333333333333,
+    "labels": [
+      {
+        "text": "Bani ʻAbd ad-Dār standard",
+        "rect": [
+          248.3,
+          169.8,
+          165.8,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "uhud",
+    "phaseIndex": 5,
+    "phaseId": "turn",
+    "phaseName": "the turn",
+    "phaseDuration": 11,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/uhud-06-turn-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 5,
+      "t": 0.49999999999999933
+    },
+    "globalFraction": 0.777027027027027,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        35.7,
+        7.9,
+        -46.8
+      ],
+      "l": [
+        18.9,
+        2.8,
+        -42.1
+      ],
+      "mode": "orbit",
+      "tgt": [
+        18.9,
+        2.8,
+        -42.1
+      ],
+      "r": 18.2,
+      "az": -0.27,
+      "pol": 1.28,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 111,
+      "tris": 2361810,
+      "geoms": 130
+    },
+    "sceneStats": {
+      "meshes": 164,
+      "instanced": 50,
+      "points": 5,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          152
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          4
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          152
+        ],
+        [
+          "PlaneGeometry",
+          11
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 5.850000000248353,
+    "labels": [
+      {
+        "text": "al-Mihras · the water at the defile",
+        "rect": [
+          731.6,
+          566.8,
+          186.2,
+          22.2
+        ]
+      },
+      {
+        "text": "Musʻab’s (RA) standard falls · the rumour begins",
+        "rect": [
+          653.8,
+          84.3,
+          294.1,
+          24.9
+        ]
+      },
+      {
+        "text": "the station holds (PBUH)",
+        "rect": [
+          641.2,
+          214.1,
+          161.6,
+          24.9
+        ]
+      },
+      {
+        "text": "Aws · Usaid ibn Ḥuḍair (RA)",
+        "rect": [
+          359.4,
+          138.2,
+          177.8,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "uhud",
+    "phaseIndex": 6,
+    "phaseId": "reckoning",
+    "phaseName": "the reckoning",
+    "phaseDuration": 11,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/uhud-07-reckoning-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 6,
+      "t": 0.5
+    },
+    "globalFraction": 0.9256756756756757,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        58.6,
+        5.8,
+        -23.4
+      ],
+      "l": [
+        30.9,
+        2.6,
+        -42.4
+      ],
+      "mode": "orbit",
+      "tgt": [
+        30.9,
+        2.6,
+        -42.4
+      ],
+      "r": 33.8,
+      "az": 0.6,
+      "pol": 1.48,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 112,
+      "tris": 2362782,
+      "geoms": 132
+    },
+    "sceneStats": {
+      "meshes": 164,
+      "instanced": 50,
+      "points": 5,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          152
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          4
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          152
+        ],
+        [
+          "PlaneGeometry",
+          11
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 5.11666666654249,
+    "labels": [
+      {
+        "text": "al-Mihras · the water at the defile",
+        "rect": [
+          536,
+          460.5,
+          186.2,
+          22.2
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "uhud",
+    "phaseIndex": 0,
+    "phaseId": "ground",
+    "phaseName": "the ground",
+    "phaseDuration": 8,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/uhud-01-ground-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 0,
+      "t": 0.5
+    },
+    "globalFraction": 0.05405405405405406,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        35,
+        52,
+        83
+      ],
+      "l": [
+        0,
+        3,
+        -31
+      ],
+      "mode": "orbit",
+      "tgt": [
+        0,
+        3,
+        -31
+      ],
+      "r": 128.9,
+      "az": 1.27,
+      "pol": 1.18,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 106,
+      "tris": 2353014,
+      "geoms": 105
+    },
+    "sceneStats": {
+      "meshes": 164,
+      "instanced": 50,
+      "points": 5,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          152
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          4
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          152
+        ],
+        [
+          "PlaneGeometry",
+          11
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 4.36666666654249,
+    "labels": [
+      {
+        "text": "the Muslim line · about 700",
+        "rect": [
+          111.5,
+          389.4,
+          156.7,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "uhud",
+    "phaseIndex": 1,
+    "phaseId": "archers",
+    "phaseName": "the archers’ hill",
+    "phaseDuration": 10,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/uhud-02-archers-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 1,
+      "t": 0.5
+    },
+    "globalFraction": 0.17567567567567569,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        46,
+        16.5,
+        16.4
+      ],
+      "l": [
+        56,
+        9.8,
+        -12
+      ],
+      "mode": "orbit",
+      "tgt": [
+        56,
+        9.8,
+        -12
+      ],
+      "r": 30.8,
+      "az": 1.91,
+      "pol": 1.35,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 100,
+      "tris": 2352054,
+      "geoms": 105
+    },
+    "sceneStats": {
+      "meshes": 164,
+      "instanced": 50,
+      "points": 5,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          152
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          4
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          152
+        ],
+        [
+          "PlaneGeometry",
+          11
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 2.4833333330849805,
+    "labels": [
+      {
+        "text": "hold the hill, whatever happens",
+        "rect": [
+          50.3,
+          356.5,
+          179.6,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "uhud",
+    "phaseIndex": 2,
+    "phaseId": "charge",
+    "phaseName": "the charge",
+    "phaseDuration": 13,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/uhud-03-charge-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 2,
+      "t": 0.5
+    },
+    "globalFraction": 0.3310810810810811,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        0.4,
+        7.5,
+        -51.9
+      ],
+      "l": [
+        0,
+        1.9,
+        12.9
+      ],
+      "mode": "orbit",
+      "tgt": [
+        0,
+        1.9,
+        12.9
+      ],
+      "r": 65,
+      "az": -1.56,
+      "pol": 1.48,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 119,
+      "tris": 2354022,
+      "geoms": 120
+    },
+    "sceneStats": {
+      "meshes": 164,
+      "instanced": 50,
+      "points": 5,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          152
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          4
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          152
+        ],
+        [
+          "PlaneGeometry",
+          11
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 5.316666667039196,
+    "labels": [
+      {
+        "text": "Aws · Usaid ibn Ḥuḍair (RA)",
+        "rect": [
+          119,
+          396.4,
+          162.1,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "uhud",
+    "phaseIndex": 3,
+    "phaseId": "spoils",
+    "phaseName": "the spoils",
+    "phaseDuration": 9,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/uhud-04-spoils-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 3,
+      "t": 0.5
+    },
+    "globalFraction": 0.4797297297297297,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        46.5,
+        15.4,
+        17.9
+      ],
+      "l": [
+        52,
+        2.1,
+        -7.6
+      ],
+      "mode": "orbit",
+      "tgt": [
+        52,
+        2.1,
+        -7.6
+      ],
+      "r": 29.3,
+      "az": 1.78,
+      "pol": 1.1,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 103,
+      "tris": 2352874,
+      "geoms": 122
+    },
+    "sceneStats": {
+      "meshes": 164,
+      "instanced": 50,
+      "points": 5,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          152
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          4
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          152
+        ],
+        [
+          "PlaneGeometry",
+          11
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 4.083333333333333,
+    "labels": [],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "uhud",
+    "phaseIndex": 4,
+    "phaseId": "flank",
+    "phaseName": "the flank",
+    "phaseDuration": 12,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/uhud-05-flank-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 4,
+      "t": 0.5
+    },
+    "globalFraction": 0.6216216216216216,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        43.6,
+        17.6,
+        -52
+      ],
+      "l": [
+        10,
+        2.2,
+        -24
+      ],
+      "mode": "orbit",
+      "tgt": [
+        10,
+        2.2,
+        -24
+      ],
+      "r": 46.4,
+      "az": -0.69,
+      "pol": 1.23,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 107,
+      "tris": 2353382,
+      "geoms": 123
+    },
+    "sceneStats": {
+      "meshes": 164,
+      "instanced": 50,
+      "points": 5,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          152
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          4
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          152
+        ],
+        [
+          "PlaneGeometry",
+          11
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 5.016666666915019,
+    "labels": [],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "uhud",
+    "phaseIndex": 5,
+    "phaseId": "turn",
+    "phaseName": "the turn",
+    "phaseDuration": 11,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/uhud-06-turn-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 5,
+      "t": 0.49999999999999933
+    },
+    "globalFraction": 0.777027027027027,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        42.4,
+        10.9,
+        -48.7
+      ],
+      "l": [
+        18.9,
+        2.8,
+        -42.1
+      ],
+      "mode": "orbit",
+      "tgt": [
+        18.9,
+        2.8,
+        -42.1
+      ],
+      "r": 25.7,
+      "az": -0.27,
+      "pol": 1.25,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 110,
+      "tris": 2361618,
+      "geoms": 130
+    },
+    "sceneStats": {
+      "meshes": 164,
+      "instanced": 50,
+      "points": 5,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          152
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          4
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          152
+        ],
+        [
+          "PlaneGeometry",
+          11
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 3.2999999995032945,
+    "labels": [
+      {
+        "text": "al-Mihras · the water at the defile",
+        "rect": [
+          146.9,
+          457.3,
+          186.2,
+          22.2
+        ]
+      },
+      {
+        "text": "the Muslim camp",
+        "rect": [
+          224.2,
+          197.8,
+          100.8,
+          23.5
+        ]
+      },
+      {
+        "text": "the station holds (PBUH)",
+        "rect": [
+          122.2,
+          306.4,
+          147.3,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "uhud",
+    "phaseIndex": 6,
+    "phaseId": "reckoning",
+    "phaseName": "the reckoning",
+    "phaseDuration": 11,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/uhud-07-reckoning-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 6,
+      "t": 0.5
+    },
+    "globalFraction": 0.9256756756756757,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        44.9,
+        9.7,
+        -23.1
+      ],
+      "l": [
+        32.9,
+        3.3,
+        -42.3
+      ],
+      "mode": "orbit",
+      "tgt": [
+        32.9,
+        3.3,
+        -42.3
+      ],
+      "r": 23.5,
+      "az": 1.01,
+      "pol": 1.3,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 108,
+      "tris": 2362014,
+      "geoms": 132
+    },
+    "sceneStats": {
+      "meshes": 164,
+      "instanced": 50,
+      "points": 5,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          152
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          4
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          152
+        ],
+        [
+          "PlaneGeometry",
+          11
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 2.966666666790843,
+    "labels": [
+      {
+        "text": "the graves of the martyrs · 70",
+        "rect": [
+          130.9,
+          445.6,
+          163.5,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  }
+]

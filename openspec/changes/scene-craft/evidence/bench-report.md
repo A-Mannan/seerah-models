@@ -14,8 +14,8 @@ Recorded 2026-11-25. Tasks 1.4, 2.1, 2.2 and 2.3.
 
 | Candidate | Captures | Views and states | Console errors | External requests |
 | --- | ---: | --- | ---: | ---: |
-| Goat | 21 | Neutral/dawn; three-quarter, side, front, rear and 20 m; flat/slope; 1440×900 and 390×844 | 0 | 0 |
-| Sheep | 21 | Same coverage | 0 | 0 |
+| Goat | 25 | Neutral/dawn; three-quarter, side, front, rear, head close and 20 m; flat/slope; 1440×900 and 390×844 | 0 | 0 |
+| Sheep | 25 | Same coverage | 0 | 0 |
 | Acacia | 10 | Neutral/dawn; three-quarter and 20 m; flat/slope; both viewports | 0 | 0 |
 | Date palm | 10 | Same coverage | 0 | 0 |
 
@@ -32,7 +32,7 @@ Renderer totals below include the two-triangle support plane and its single draw
 | Acacia | 1,644 / 3,687 accessor vertices / 1 | 1 | 2 / 1,646 |
 | Date palm | 2,049 / 2,048 accessor vertices / 4 | 12 | 5 / 2,051 |
 
-The animals use one welded, indexed geometry and one flat-shaded, vertex-coloured material each. Their natural coat treatment is deterministic: tawny goat hide with a lighter underside and darker face/lower legs/horns; warm ivory sheep fleece with subtle variation and darker face/legs. No image texture or per-animal material is allocated. Their STL coordinates are converted `(x,y,z) → (x,z,−y)` once in the candidate loader. The acacia normalizes from a measured world height of 10.2037 to 8; the palm from 7.33876 to 9. Their source-node transforms are included in that measurement; no per-instance scale guess is used.
+The animals use one welded, indexed geometry and one flat-shaded, vertex-coloured material each. Their natural coat treatment is deterministic: tawny goat hide with a lighter underside and darker face/lower legs; warm ivory sheep fleece with subtle variation and darker face/legs. Raycast-measured eye regions are near-black brown (`#17130e`), with no glow or cartoon white. Horn surfaces and tips use separate desaturated keratin colours (`#3f382f` goat, `#6a5c49` sheep), independent of the face mask. No image texture or per-animal material is allocated. Their STL coordinates are converted `(x,y,z) → (x,z,−y)` once in the candidate loader. The acacia normalizes from a measured world height of 10.2037 to 8; the palm from 7.33876 to 9. Their source-node transforms are included in that measurement; no per-instance scale guess is used.
 
 ## Four-foot and terrain contact
 

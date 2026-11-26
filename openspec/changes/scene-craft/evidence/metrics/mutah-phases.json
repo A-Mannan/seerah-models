@@ -1,0 +1,2072 @@
+[
+  {
+    "route": "mutah",
+    "phaseIndex": 0,
+    "phaseId": "ground",
+    "phaseName": "the ground",
+    "phaseDuration": 10,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/mutah-01-ground-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 0,
+      "t": 0.5
+    },
+    "globalFraction": 0.052083333333333336,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        0,
+        28,
+        -234
+      ],
+      "l": [
+        1,
+        4.5,
+        31
+      ],
+      "mode": "orbit",
+      "tgt": [
+        1,
+        4.5,
+        31
+      ],
+      "r": 266,
+      "az": -1.57,
+      "pol": 1.48,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 92,
+      "tris": 4307055,
+      "geoms": 92
+    },
+    "sceneStats": {
+      "meshes": 99,
+      "instanced": 36,
+      "points": 8,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          86
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          3
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #ece2cc",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          86
+        ],
+        [
+          "PlaneGeometry",
+          12
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 11.216666666790843,
+    "labels": [
+      {
+        "text": "Muʿtah · the village",
+        "rect": [
+          81.4,
+          373.5,
+          121.3,
+          24.9
+        ]
+      },
+      {
+        "text": "the dry wādī",
+        "rect": [
+          686.3,
+          436.7,
+          77.7,
+          22.2
+        ]
+      },
+      {
+        "text": "the Muslim camp",
+        "rect": [
+          710.4,
+          612.5,
+          111.3,
+          24.9
+        ]
+      },
+      {
+        "text": "the enemy camp",
+        "rect": [
+          1133.4,
+          393.7,
+          108.8,
+          24.9
+        ]
+      },
+      {
+        "text": "the olive groves",
+        "rect": [
+          1317.2,
+          420.8,
+          96.7,
+          22.2
+        ]
+      },
+      {
+        "text": "the Muslims · about 3,000",
+        "rect": [
+          670.3,
+          507,
+          166.4,
+          24.9
+        ]
+      },
+      {
+        "text": "the enemy host · reports say 100,000–200,000",
+        "rect": [
+          590.4,
+          400.3,
+          277.7,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "mutah",
+    "phaseIndex": 1,
+    "phaseId": "march",
+    "phaseName": "the march north",
+    "phaseDuration": 13,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/mutah-02-march-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 1,
+      "t": 0.5
+    },
+    "globalFraction": 0.171875,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        25,
+        30,
+        -172
+      ],
+      "l": [
+        -2,
+        3,
+        -98
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -2,
+        3,
+        -98
+      ],
+      "r": 83.3,
+      "az": -1.22,
+      "pol": 1.24,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 90,
+      "tris": 4307055,
+      "geoms": 92
+    },
+    "sceneStats": {
+      "meshes": 99,
+      "instanced": 36,
+      "points": 8,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          86
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          3
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #ece2cc",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          86
+        ],
+        [
+          "PlaneGeometry",
+          12
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 14.666666666666666,
+    "labels": [
+      {
+        "text": "the enemy camp",
+        "rect": [
+          1062.7,
+          295.4,
+          108.8,
+          24.9
+        ]
+      },
+      {
+        "text": "the olive groves",
+        "rect": [
+          1317.2,
+          330.8,
+          96.7,
+          22.2
+        ]
+      },
+      {
+        "text": "the Muslims · about 3,000",
+        "rect": [
+          646.7,
+          490.8,
+          166.4,
+          24.9
+        ]
+      },
+      {
+        "text": "the enemy host · reports say 100,000–200,000",
+        "rect": [
+          486.6,
+          313.1,
+          277.7,
+          24.9
+        ]
+      },
+      {
+        "text": "the three commanders are named in advance",
+        "rect": [
+          362.6,
+          161.5,
+          275.9,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "mutah",
+    "phaseIndex": 2,
+    "phaseId": "field",
+    "phaseName": "the field",
+    "phaseDuration": 12,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/mutah-03-field-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 2,
+      "t": 0.5
+    },
+    "globalFraction": 0.3020833333333333,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        19,
+        33,
+        -145
+      ],
+      "l": [
+        0,
+        3.5,
+        -20
+      ],
+      "mode": "orbit",
+      "tgt": [
+        0,
+        3.5,
+        -20
+      ],
+      "r": 129.8,
+      "az": -1.42,
+      "pol": 1.34,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 90,
+      "tris": 4307055,
+      "geoms": 92
+    },
+    "sceneStats": {
+      "meshes": 99,
+      "instanced": 36,
+      "points": 8,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          86
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          3
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #ece2cc",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          86
+        ],
+        [
+          "PlaneGeometry",
+          12
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 12.483333333705863,
+    "labels": [
+      {
+        "text": "the dry wādī",
+        "rect": [
+          648.5,
+          366,
+          77.7,
+          22.2
+        ]
+      },
+      {
+        "text": "the Muslims · about 3,000",
+        "rect": [
+          701.3,
+          491.8,
+          166.4,
+          24.9
+        ]
+      },
+      {
+        "text": "the enemy host · reports say 100,000–200,000",
+        "rect": [
+          372.3,
+          200.7,
+          277.7,
+          24.9
+        ]
+      },
+      {
+        "text": "the enemy numbers are reports, not a count",
+        "rect": [
+          527.1,
+          272.1,
+          267.6,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "mutah",
+    "phaseIndex": 3,
+    "phaseId": "standards",
+    "phaseName": "the three standards",
+    "phaseDuration": 18,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/mutah-04-standards-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 3,
+      "t": 0.5
+    },
+    "globalFraction": 0.4583333333333333,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        6.2,
+        11.3,
+        -39.1
+      ],
+      "l": [
+        0,
+        2.1,
+        -12.2
+      ],
+      "mode": "orbit",
+      "tgt": [
+        0,
+        2.1,
+        -12.2
+      ],
+      "r": 29.1,
+      "az": -1.34,
+      "pol": 1.25,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 91,
+      "tris": 4306671,
+      "geoms": 98
+    },
+    "sceneStats": {
+      "meshes": 99,
+      "instanced": 36,
+      "points": 8,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          86
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          3
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #ece2cc",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          86
+        ],
+        [
+          "PlaneGeometry",
+          12
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 14.850000000248352,
+    "labels": [
+      {
+        "text": "the enemy host · reports say 100,000–200,000",
+        "rect": [
+          460.2,
+          208.6,
+          277.7,
+          24.9
+        ]
+      },
+      {
+        "text": "Zayd (RA)",
+        "rect": [
+          1110.5,
+          199.4,
+          78.1,
+          24.9
+        ]
+      },
+      {
+        "text": "ʿAbdullāh ibn Rawāḥah (RA)",
+        "rect": [
+          154.8,
+          242.1,
+          181.9,
+          24.9
+        ]
+      },
+      {
+        "text": "the standard is cut from his hands · reported",
+        "rect": [
+          594.1,
+          339.8,
+          270,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "mutah",
+    "phaseIndex": 4,
+    "phaseId": "swords",
+    "phaseName": "the nine swords",
+    "phaseDuration": 14,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/mutah-05-swords-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 4,
+      "t": 0.5
+    },
+    "globalFraction": 0.625,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        20,
+        8,
+        -25
+      ],
+      "l": [
+        17,
+        1.8,
+        -8
+      ],
+      "mode": "orbit",
+      "tgt": [
+        17,
+        1.8,
+        -8
+      ],
+      "r": 18.3,
+      "az": -1.4,
+      "pol": 1.23,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 100,
+      "tris": 4307462,
+      "geoms": 111
+    },
+    "sceneStats": {
+      "meshes": 99,
+      "instanced": 36,
+      "points": 8,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          86
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          3
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #ece2cc",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          86
+        ],
+        [
+          "PlaneGeometry",
+          12
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 12.083333333333334,
+    "labels": [
+      {
+        "text": "the dry wādī",
+        "rect": [
+          793.8,
+          169.5,
+          77.7,
+          22.2
+        ]
+      },
+      {
+        "text": "Khālid (RA) · the banner",
+        "rect": [
+          562,
+          178.1,
+          156.3,
+          24.9
+        ]
+      },
+      {
+        "text": "only a Yemeni sword remains",
+        "rect": [
+          519.8,
+          287.9,
+          185.2,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "mutah",
+    "phaseIndex": 5,
+    "phaseId": "withdrawal",
+    "phaseName": "the withdrawal",
+    "phaseDuration": 15,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/mutah-06-withdrawal-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 5,
+      "t": 0.5
+    },
+    "globalFraction": 0.7760416666666666,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        0,
+        27,
+        -150
+      ],
+      "l": [
+        0,
+        4,
+        -66
+      ],
+      "mode": "orbit",
+      "tgt": [
+        0,
+        4,
+        -66
+      ],
+      "r": 87.1,
+      "az": -1.57,
+      "pol": 1.3,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 103,
+      "tris": 4308334,
+      "geoms": 111
+    },
+    "sceneStats": {
+      "meshes": 99,
+      "instanced": 36,
+      "points": 8,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          86
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          3
+        ],
+        [
+          "MeshBasicMaterial · #b0b5c3",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #ece2cc",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          86
+        ],
+        [
+          "PlaneGeometry",
+          12
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 13.350000000248352,
+    "labels": [
+      {
+        "text": "the dry wādī",
+        "rect": [
+          681.2,
+          253.8,
+          77.7,
+          22.2
+        ]
+      },
+      {
+        "text": "the Muslims · about 3,000",
+        "rect": [
+          636.8,
+          406.2,
+          166.4,
+          24.9
+        ]
+      },
+      {
+        "text": "the enemy host · reports say 100,000–200,000",
+        "rect": [
+          581.1,
+          202.9,
+          277.7,
+          24.9
+        ]
+      },
+      {
+        "text": "the army withdraws in order",
+        "rect": [
+          791.6,
+          318.2,
+          177.2,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "mutah",
+    "phaseIndex": 6,
+    "phaseId": "reckoning",
+    "phaseName": "the reckoning",
+    "phaseDuration": 14,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/mutah-07-reckoning-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 6,
+      "t": 0.5
+    },
+    "globalFraction": 0.9270833333333334,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        6,
+        16,
+        -66
+      ],
+      "l": [
+        0.5,
+        2.8,
+        -21
+      ],
+      "mode": "orbit",
+      "tgt": [
+        0.5,
+        2.8,
+        -21
+      ],
+      "r": 47.2,
+      "az": -1.45,
+      "pol": 1.29,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 94,
+      "tris": 4307130,
+      "geoms": 115
+    },
+    "sceneStats": {
+      "meshes": 99,
+      "instanced": 36,
+      "points": 8,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          86
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          3
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #ece2cc",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          86
+        ],
+        [
+          "PlaneGeometry",
+          12
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 20.183333333581686,
+    "labels": [
+      {
+        "text": "Khālid (RA) · the banner",
+        "rect": [
+          381.5,
+          269.2,
+          156.3,
+          24.9
+        ]
+      },
+      {
+        "text": "the Prophet (PBUH) names them before the news arrives",
+        "rect": [
+          608.2,
+          322.9,
+          341.6,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "mutah",
+    "phaseIndex": 0,
+    "phaseId": "ground",
+    "phaseName": "the ground",
+    "phaseDuration": 10,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/mutah-01-ground-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 0,
+      "t": 0.5
+    },
+    "globalFraction": 0.052083333333333336,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        0,
+        53.4,
+        -269.4
+      ],
+      "l": [
+        1,
+        5.5,
+        31
+      ],
+      "mode": "orbit",
+      "tgt": [
+        1,
+        5.5,
+        31
+      ],
+      "r": 300,
+      "az": -1.57,
+      "pol": 1.41,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 90,
+      "tris": 4299495,
+      "geoms": 90
+    },
+    "sceneStats": {
+      "meshes": 83,
+      "instanced": 36,
+      "points": 8,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          70
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          3
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #ece2cc",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          70
+        ],
+        [
+          "PlaneGeometry",
+          12
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 6.233333333705862,
+    "labels": [
+      {
+        "text": "the Muslim camp",
+        "rect": [
+          156.2,
+          574.5,
+          100.8,
+          23.5
+        ]
+      },
+      {
+        "text": "the Muslims · about 3,000",
+        "rect": [
+          128.4,
+          500.7,
+          151.7,
+          23.5
+        ]
+      },
+      {
+        "text": "the enemy host · reports say 100,000–200,000",
+        "rect": [
+          71.8,
+          380.8,
+          254.1,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "mutah",
+    "phaseIndex": 1,
+    "phaseId": "march",
+    "phaseName": "the march north",
+    "phaseDuration": 13,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/mutah-02-march-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 1,
+      "t": 0.5
+    },
+    "globalFraction": 0.171875,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        32,
+        62,
+        -203
+      ],
+      "l": [
+        -2,
+        4,
+        -98
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -2,
+        4,
+        -98
+      ],
+      "r": 124.7,
+      "az": -1.26,
+      "pol": 1.09,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 89,
+      "tris": 4299111,
+      "geoms": 91
+    },
+    "sceneStats": {
+      "meshes": 83,
+      "instanced": 36,
+      "points": 8,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          70
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          3
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #ece2cc",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          70
+        ],
+        [
+          "PlaneGeometry",
+          12
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 5.983333333705862,
+    "labels": [
+      {
+        "text": "the Muslim camp",
+        "rect": [
+          182.5,
+          590.5,
+          100.8,
+          23.5
+        ]
+      },
+      {
+        "text": "the Muslims · about 3,000",
+        "rect": [
+          122.3,
+          474.3,
+          151.7,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "mutah",
+    "phaseIndex": 2,
+    "phaseId": "field",
+    "phaseName": "the field",
+    "phaseDuration": 12,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/mutah-03-field-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 2,
+      "t": 0.5
+    },
+    "globalFraction": 0.3020833333333333,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        25,
+        60,
+        -175
+      ],
+      "l": [
+        0,
+        4.5,
+        -20
+      ],
+      "mode": "orbit",
+      "tgt": [
+        0,
+        4.5,
+        -20
+      ],
+      "r": 166.5,
+      "az": -1.41,
+      "pol": 1.23,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 87,
+      "tris": 4299111,
+      "geoms": 91
+    },
+    "sceneStats": {
+      "meshes": 83,
+      "instanced": 36,
+      "points": 8,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          70
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          3
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #ece2cc",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          70
+        ],
+        [
+          "PlaneGeometry",
+          12
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 7.683333333581686,
+    "labels": [
+      {
+        "text": "the dry wādī",
+        "rect": [
+          138.7,
+          358.3,
+          77.7,
+          22.2
+        ]
+      },
+      {
+        "text": "the Muslims · about 3,000",
+        "rect": [
+          145.1,
+          456.7,
+          151.7,
+          23.5
+        ]
+      },
+      {
+        "text": "the enemy host · reports say 100,000–200,000",
+        "rect": [
+          35.4,
+          313,
+          254.1,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "mutah",
+    "phaseIndex": 3,
+    "phaseId": "standards",
+    "phaseName": "the three standards",
+    "phaseDuration": 18,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/mutah-04-standards-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 3,
+      "t": 0.5
+    },
+    "globalFraction": 0.4583333333333333,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        -24.3,
+        6.8,
+        -1.9
+      ],
+      "l": [
+        -2.5,
+        3,
+        -13
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -2.5,
+        3,
+        -13
+      ],
+      "r": 24.7,
+      "az": 2.67,
+      "pol": 1.42,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 89,
+      "tris": 4298727,
+      "geoms": 97
+    },
+    "sceneStats": {
+      "meshes": 83,
+      "instanced": 36,
+      "points": 8,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          70
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          3
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #ece2cc",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          70
+        ],
+        [
+          "PlaneGeometry",
+          12
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 7.066666666418314,
+    "labels": [
+      {
+        "text": "Jaʿfar (RA)",
+        "rect": [
+          194.9,
+          270.9,
+          74.7,
+          23.5
+        ]
+      },
+      {
+        "text": "the standard is cut from his hands · reported",
+        "rect": [
+          108.2,
+          348.3,
+          247,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "mutah",
+    "phaseIndex": 4,
+    "phaseId": "swords",
+    "phaseName": "the nine swords",
+    "phaseDuration": 14,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/mutah-05-swords-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 4,
+      "t": 0.5
+    },
+    "globalFraction": 0.625,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        29.8,
+        7.2,
+        -21.5
+      ],
+      "l": [
+        18,
+        1.6,
+        -4.8
+      ],
+      "mode": "orbit",
+      "tgt": [
+        18,
+        1.6,
+        -4.8
+      ],
+      "r": 21.2,
+      "az": -0.96,
+      "pol": 1.3,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 100,
+      "tris": 4299902,
+      "geoms": 110
+    },
+    "sceneStats": {
+      "meshes": 83,
+      "instanced": 36,
+      "points": 8,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          70
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          3
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #ece2cc",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          70
+        ],
+        [
+          "PlaneGeometry",
+          12
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 7.75,
+    "labels": [
+      {
+        "text": "the enemy host · reports say 100,000–200,000",
+        "rect": [
+          89.3,
+          150.4,
+          254.1,
+          23.5
+        ]
+      },
+      {
+        "text": "Khālid (RA) · the banner",
+        "rect": [
+          213.6,
+          265,
+          142.4,
+          23.5
+        ]
+      },
+      {
+        "text": "only a Yemeni sword remains",
+        "rect": [
+          92,
+          345.7,
+          169,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "mutah",
+    "phaseIndex": 5,
+    "phaseId": "withdrawal",
+    "phaseName": "the withdrawal",
+    "phaseDuration": 15,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/mutah-06-withdrawal-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 5,
+      "t": 0.5
+    },
+    "globalFraction": 0.7760416666666666,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        0,
+        22,
+        -87
+      ],
+      "l": [
+        0,
+        3.3,
+        -45
+      ],
+      "mode": "orbit",
+      "tgt": [
+        0,
+        3.3,
+        -45
+      ],
+      "r": 46,
+      "az": -1.57,
+      "pol": 1.15,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 96,
+      "tris": 4299814,
+      "geoms": 110
+    },
+    "sceneStats": {
+      "meshes": 83,
+      "instanced": 36,
+      "points": 8,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          70
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          3
+        ],
+        [
+          "MeshBasicMaterial · #b0b5c3",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #ece2cc",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          70
+        ],
+        [
+          "PlaneGeometry",
+          12
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 7.299999999503295,
+    "labels": [
+      {
+        "text": "the dry wādī",
+        "rect": [
+          156.2,
+          194.5,
+          77.7,
+          22.2
+        ]
+      },
+      {
+        "text": "the enemy host · reports say 100,000–200,000",
+        "rect": [
+          82.9,
+          146.4,
+          254.1,
+          23.5
+        ]
+      },
+      {
+        "text": "Khālid (RA) · the banner",
+        "rect": [
+          127.6,
+          248.4,
+          142.4,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "mutah",
+    "phaseIndex": 6,
+    "phaseId": "reckoning",
+    "phaseName": "the reckoning",
+    "phaseDuration": 14,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/mutah-07-reckoning-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 6,
+      "t": 0.5
+    },
+    "globalFraction": 0.9270833333333334,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        6.5,
+        20,
+        -56
+      ],
+      "l": [
+        0.5,
+        2.1,
+        -23
+      ],
+      "mode": "orbit",
+      "tgt": [
+        0.5,
+        2.1,
+        -23
+      ],
+      "r": 38,
+      "az": -1.39,
+      "pol": 1.08,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 91,
+      "tris": 4299066,
+      "geoms": 114
+    },
+    "sceneStats": {
+      "meshes": 83,
+      "instanced": 36,
+      "points": 8,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          70
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #342c22",
+          3
+        ],
+        [
+          "MeshBasicMaterial · #ffffff",
+          1
+        ],
+        [
+          "MeshBasicMaterial · #2a251d",
+          1
+        ],
+        [
+          "MeshPhongMaterial · #ffffff · map",
+          1
+        ],
+        [
+          "MeshLambertMaterial · #ece2cc",
+          1
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          70
+        ],
+        [
+          "PlaneGeometry",
+          12
+        ],
+        [
+          "SphereGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 6.033333333209157,
+    "labels": [],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  }
+]

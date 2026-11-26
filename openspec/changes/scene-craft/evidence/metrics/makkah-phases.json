@@ -1,0 +1,3003 @@
+[
+  {
+    "route": "makkah",
+    "phaseIndex": 0,
+    "phaseId": "city",
+    "phaseName": "the city",
+    "phaseDuration": 12,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/makkah-01-city-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 0,
+      "t": 0.5
+    },
+    "globalFraction": 0.05357142857142857,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        169,
+        72,
+        -197
+      ],
+      "l": [
+        0,
+        20,
+        16
+      ],
+      "mode": "orbit",
+      "tgt": [
+        0,
+        20,
+        16
+      ],
+      "r": 276.9,
+      "az": -0.9,
+      "pol": 1.38,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 116,
+      "tris": 523131,
+      "geoms": 119
+    },
+    "sceneStats": {
+      "meshes": 204,
+      "instanced": 96,
+      "points": 9,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          61
+        ],
+        [
+          "MeshLambertMaterial · #b59a6d",
+          17
+        ],
+        [
+          "MeshStandardMaterial · #d0a94f",
+          15
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          13
+        ],
+        [
+          "MeshLambertMaterial · #7a6446",
+          11
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #241a0c",
+          7
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          7
+        ],
+        [
+          "MeshStandardMaterial · #ffffff",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #877c68",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          5
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          65
+        ],
+        [
+          "BoxGeometry",
+          56
+        ],
+        [
+          "CylinderGeometry",
+          37
+        ],
+        [
+          "PlaneGeometry",
+          19
+        ],
+        [
+          "SphereGeometry",
+          7
+        ],
+        [
+          "IcosahedronGeometry",
+          6
+        ],
+        [
+          "ConeGeometry",
+          6
+        ],
+        [
+          "TorusGeometry",
+          5
+        ],
+        [
+          "RingGeometry",
+          2
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 7.983333333084981,
+    "labels": [
+      {
+        "text": "Makkah · the valley",
+        "rect": [
+          618.1,
+          316.9,
+          122.2,
+          24.9
+        ]
+      },
+      {
+        "text": "the Kaʿbah",
+        "rect": [
+          736,
+          483.5,
+          77.1,
+          24.9
+        ]
+      },
+      {
+        "text": "al-Masjid al-Ḥarām · the open square",
+        "rect": [
+          702.3,
+          447.5,
+          211,
+          22.2
+        ]
+      },
+      {
+        "text": "Quʿayqiʿān",
+        "rect": [
+          1087.4,
+          231.6,
+          79.2,
+          24.9
+        ]
+      },
+      {
+        "text": "the upper pass",
+        "rect": [
+          447.2,
+          363.2,
+          98.4,
+          24.9
+        ]
+      },
+      {
+        "text": "Ṣafā",
+        "rect": [
+          701.2,
+          571.8,
+          42.6,
+          24.9
+        ]
+      },
+      {
+        "text": "al-Marwah",
+        "rect": [
+          479.7,
+          513.3,
+          75.1,
+          24.9
+        ]
+      },
+      {
+        "text": "the people of Makkah",
+        "rect": [
+          757.5,
+          579.2,
+          127.4,
+          22.2
+        ]
+      },
+      {
+        "text": "the truce of al-Ḥudaybiyyah · 6 AH",
+        "rect": [
+          543.6,
+          410.4,
+          213,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "makkah",
+    "phaseIndex": 1,
+    "phaseId": "truce",
+    "phaseName": "the broken truce",
+    "phaseDuration": 12,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/makkah-02-truce-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 1,
+      "t": 0.5
+    },
+    "globalFraction": 0.16071428571428573,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        -124.5,
+        5.5,
+        -167.5
+      ],
+      "l": [
+        -112,
+        4.1,
+        -152
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -112,
+        4.1,
+        -152
+      ],
+      "r": 20,
+      "az": -2.25,
+      "pol": 1.5,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 98,
+      "tris": 349963,
+      "geoms": 120
+    },
+    "sceneStats": {
+      "meshes": 204,
+      "instanced": 96,
+      "points": 9,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          61
+        ],
+        [
+          "MeshLambertMaterial · #b59a6d",
+          17
+        ],
+        [
+          "MeshStandardMaterial · #d0a94f",
+          15
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          13
+        ],
+        [
+          "MeshLambertMaterial · #7a6446",
+          11
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #241a0c",
+          7
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          7
+        ],
+        [
+          "MeshStandardMaterial · #ffffff",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #877c68",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          5
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          65
+        ],
+        [
+          "BoxGeometry",
+          56
+        ],
+        [
+          "CylinderGeometry",
+          37
+        ],
+        [
+          "PlaneGeometry",
+          19
+        ],
+        [
+          "SphereGeometry",
+          7
+        ],
+        [
+          "IcosahedronGeometry",
+          6
+        ],
+        [
+          "ConeGeometry",
+          6
+        ],
+        [
+          "TorusGeometry",
+          5
+        ],
+        [
+          "RingGeometry",
+          2
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 8.01666666691502,
+    "labels": [
+      {
+        "text": "al-Wateer · the truce broken",
+        "rect": [
+          635.8,
+          115.5,
+          167.9,
+          24.9
+        ]
+      },
+      {
+        "text": "Khuzaʿah · the aggrieved ally",
+        "rect": [
+          1073.6,
+          362,
+          184.5,
+          24.9
+        ]
+      },
+      {
+        "text": "Banū Bakr · the raid",
+        "rect": [
+          135.1,
+          359.6,
+          128.3,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "makkah",
+    "phaseIndex": 2,
+    "phaseId": "camp",
+    "phaseName": "the camp",
+    "phaseDuration": 15,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/makkah-03-camp-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 2,
+      "t": 0.5
+    },
+    "globalFraction": 0.28125,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        -152.2,
+        5.5,
+        170.5
+      ],
+      "l": [
+        -154.3,
+        3.3,
+        153.5
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -154.3,
+        3.3,
+        153.5
+      ],
+      "r": 17.3,
+      "az": 1.45,
+      "pol": 1.45,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 95,
+      "tris": 837631,
+      "geoms": 161
+    },
+    "sceneStats": {
+      "meshes": 204,
+      "instanced": 96,
+      "points": 9,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          61
+        ],
+        [
+          "MeshLambertMaterial · #b59a6d",
+          17
+        ],
+        [
+          "MeshStandardMaterial · #d0a94f",
+          15
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          13
+        ],
+        [
+          "MeshLambertMaterial · #7a6446",
+          11
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #241a0c",
+          7
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          7
+        ],
+        [
+          "MeshStandardMaterial · #ffffff",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #877c68",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          5
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          65
+        ],
+        [
+          "BoxGeometry",
+          56
+        ],
+        [
+          "CylinderGeometry",
+          37
+        ],
+        [
+          "PlaneGeometry",
+          19
+        ],
+        [
+          "SphereGeometry",
+          7
+        ],
+        [
+          "IcosahedronGeometry",
+          6
+        ],
+        [
+          "ConeGeometry",
+          6
+        ],
+        [
+          "TorusGeometry",
+          5
+        ],
+        [
+          "RingGeometry",
+          2
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 4.166666666666667,
+    "labels": [
+      {
+        "text": "Abū Sufyān comes to the camp · he accepts Islam",
+        "rect": [
+          414.9,
+          305.7,
+          302.5,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "makkah",
+    "phaseIndex": 3,
+    "phaseId": "entry",
+    "phaseName": "the entry",
+    "phaseDuration": 16,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/makkah-04-entry-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 3,
+      "t": 0.5
+    },
+    "globalFraction": 0.41964285714285715,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        -68.9,
+        20.6,
+        214.2
+      ],
+      "l": [
+        -30.4,
+        5.9,
+        143.5
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -30.4,
+        5.9,
+        143.5
+      ],
+      "r": 81.9,
+      "az": 2.07,
+      "pol": 1.39,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 191,
+      "tris": 1656790,
+      "geoms": 253
+    },
+    "sceneStats": {
+      "meshes": 204,
+      "instanced": 96,
+      "points": 9,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          61
+        ],
+        [
+          "MeshLambertMaterial · #b59a6d",
+          17
+        ],
+        [
+          "MeshStandardMaterial · #d0a94f",
+          15
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          13
+        ],
+        [
+          "MeshLambertMaterial · #7a6446",
+          11
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #241a0c",
+          7
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          7
+        ],
+        [
+          "MeshStandardMaterial · #ffffff",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #877c68",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          5
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          65
+        ],
+        [
+          "BoxGeometry",
+          56
+        ],
+        [
+          "CylinderGeometry",
+          37
+        ],
+        [
+          "PlaneGeometry",
+          19
+        ],
+        [
+          "SphereGeometry",
+          7
+        ],
+        [
+          "IcosahedronGeometry",
+          6
+        ],
+        [
+          "ConeGeometry",
+          6
+        ],
+        [
+          "TorusGeometry",
+          5
+        ],
+        [
+          "RingGeometry",
+          2
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 4.566666667039196,
+    "labels": [
+      {
+        "text": "the lower pass",
+        "rect": [
+          236.8,
+          182.3,
+          96.1,
+          24.9
+        ]
+      },
+      {
+        "text": "al-Ḥajūn · the station",
+        "rect": [
+          368.1,
+          253.4,
+          130.6,
+          24.9
+        ]
+      },
+      {
+        "text": "the main body · the Prophet’s (PBUH) banner",
+        "rect": [
+          665.1,
+          466.9,
+          275.4,
+          24.9
+        ]
+      },
+      {
+        "text": "the white banner · al-Zubayr (RA)",
+        "rect": [
+          331.9,
+          312,
+          207.5,
+          24.9
+        ]
+      },
+      {
+        "text": "Saʿd ibn ʿUbādah (RA) · “today the Kaʿbah is made lawful”",
+        "rect": [
+          567.8,
+          264.7,
+          349.3,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "makkah",
+    "phaseIndex": 4,
+    "phaseId": "khandama",
+    "phaseName": "al-Khandamah",
+    "phaseDuration": 12,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/makkah-05-khandama-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 4,
+      "t": 0.4999999999999994
+    },
+    "globalFraction": 0.5446428571428571,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        8,
+        13,
+        -115
+      ],
+      "l": [
+        14,
+        2.7,
+        -71
+      ],
+      "mode": "orbit",
+      "tgt": [
+        14,
+        2.7,
+        -71
+      ],
+      "r": 45.6,
+      "az": -1.71,
+      "pol": 1.34,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 199,
+      "tris": 1702558,
+      "geoms": 266
+    },
+    "sceneStats": {
+      "meshes": 204,
+      "instanced": 96,
+      "points": 9,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          61
+        ],
+        [
+          "MeshLambertMaterial · #b59a6d",
+          17
+        ],
+        [
+          "MeshStandardMaterial · #d0a94f",
+          15
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          13
+        ],
+        [
+          "MeshLambertMaterial · #7a6446",
+          11
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #241a0c",
+          7
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          7
+        ],
+        [
+          "MeshStandardMaterial · #ffffff",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #877c68",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          5
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          65
+        ],
+        [
+          "BoxGeometry",
+          56
+        ],
+        [
+          "CylinderGeometry",
+          37
+        ],
+        [
+          "PlaneGeometry",
+          19
+        ],
+        [
+          "SphereGeometry",
+          7
+        ],
+        [
+          "IcosahedronGeometry",
+          6
+        ],
+        [
+          "ConeGeometry",
+          6
+        ],
+        [
+          "TorusGeometry",
+          5
+        ],
+        [
+          "RingGeometry",
+          2
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 5,
+    "labels": [
+      {
+        "text": "al-Khandamah",
+        "rect": [
+          742.4,
+          128.8,
+          98.5,
+          24.9
+        ]
+      },
+      {
+        "text": "reports differ on the dead",
+        "rect": [
+          742.2,
+          295.1,
+          162.4,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "makkah",
+    "phaseIndex": 5,
+    "phaseId": "house",
+    "phaseName": "the House",
+    "phaseDuration": 17,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/makkah-06-house-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 5,
+      "t": 0.5
+    },
+    "globalFraction": 0.6741071428571429,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        4,
+        19,
+        44
+      ],
+      "l": [
+        0,
+        6.5,
+        0
+      ],
+      "mode": "orbit",
+      "tgt": [
+        0,
+        6.5,
+        0
+      ],
+      "r": 45.9,
+      "az": 1.48,
+      "pol": 1.3,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 141,
+      "tris": 1652146,
+      "geoms": 266
+    },
+    "sceneStats": {
+      "meshes": 204,
+      "instanced": 96,
+      "points": 9,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          61
+        ],
+        [
+          "MeshLambertMaterial · #b59a6d",
+          17
+        ],
+        [
+          "MeshStandardMaterial · #d0a94f",
+          15
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          13
+        ],
+        [
+          "MeshLambertMaterial · #7a6446",
+          11
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #241a0c",
+          7
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          7
+        ],
+        [
+          "MeshStandardMaterial · #ffffff",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #877c68",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          5
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          65
+        ],
+        [
+          "BoxGeometry",
+          56
+        ],
+        [
+          "CylinderGeometry",
+          37
+        ],
+        [
+          "PlaneGeometry",
+          19
+        ],
+        [
+          "SphereGeometry",
+          7
+        ],
+        [
+          "IcosahedronGeometry",
+          6
+        ],
+        [
+          "ConeGeometry",
+          6
+        ],
+        [
+          "TorusGeometry",
+          5
+        ],
+        [
+          "RingGeometry",
+          2
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 4.166666666666667,
+    "labels": [
+      {
+        "text": "17:81 · “truth has come”",
+        "rect": [
+          319,
+          302,
+          159.3,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "makkah",
+    "phaseIndex": 6,
+    "phaseId": "call",
+    "phaseName": "the call",
+    "phaseDuration": 15,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/makkah-07-call-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 6,
+      "t": 0.5
+    },
+    "globalFraction": 0.8169642857142857,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        11.8,
+        7.3,
+        16.1
+      ],
+      "l": [
+        6.4,
+        4.3,
+        6.5
+      ],
+      "mode": "orbit",
+      "tgt": [
+        6.4,
+        4.3,
+        6.5
+      ],
+      "r": 11.4,
+      "az": 1.05,
+      "pol": 1.3,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 150,
+      "tris": 1824546,
+      "geoms": 274
+    },
+    "sceneStats": {
+      "meshes": 204,
+      "instanced": 96,
+      "points": 9,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          61
+        ],
+        [
+          "MeshLambertMaterial · #b59a6d",
+          17
+        ],
+        [
+          "MeshStandardMaterial · #d0a94f",
+          15
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          13
+        ],
+        [
+          "MeshLambertMaterial · #7a6446",
+          11
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #241a0c",
+          7
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          7
+        ],
+        [
+          "MeshStandardMaterial · #ffffff",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #877c68",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          5
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          65
+        ],
+        [
+          "BoxGeometry",
+          56
+        ],
+        [
+          "CylinderGeometry",
+          37
+        ],
+        [
+          "PlaneGeometry",
+          19
+        ],
+        [
+          "SphereGeometry",
+          7
+        ],
+        [
+          "IcosahedronGeometry",
+          6
+        ],
+        [
+          "ConeGeometry",
+          6
+        ],
+        [
+          "TorusGeometry",
+          5
+        ],
+        [
+          "RingGeometry",
+          2
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 5.949999999875824,
+    "labels": [
+      {
+        "text": "no blame upon you this day · 12:92",
+        "rect": [
+          161.8,
+          354,
+          217.6,
+          24.9
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "makkah",
+    "phaseIndex": 7,
+    "phaseId": "road",
+    "phaseName": "the road",
+    "phaseDuration": 13,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "desk",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false
+    },
+    "plate": "plates/makkah-08-road-t50-desk.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 7,
+      "t": 0.5
+    },
+    "globalFraction": 0.9419642857142857,
+    "camera": {
+      "fov": 36,
+      "aspect": 1.6,
+      "p": [
+        126.9,
+        10.3,
+        25.7
+      ],
+      "l": [
+        150.6,
+        5,
+        40.3
+      ],
+      "mode": "orbit",
+      "tgt": [
+        150.6,
+        5,
+        40.3
+      ],
+      "r": 28.3,
+      "az": -2.59,
+      "pol": 1.38,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 130,
+      "tris": 1827222,
+      "geoms": 301
+    },
+    "sceneStats": {
+      "meshes": 204,
+      "instanced": 96,
+      "points": 9,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          61
+        ],
+        [
+          "MeshLambertMaterial · #b59a6d",
+          17
+        ],
+        [
+          "MeshStandardMaterial · #d0a94f",
+          15
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          13
+        ],
+        [
+          "MeshLambertMaterial · #7a6446",
+          11
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #241a0c",
+          7
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          7
+        ],
+        [
+          "MeshStandardMaterial · #ffffff",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #877c68",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          5
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          65
+        ],
+        [
+          "BoxGeometry",
+          56
+        ],
+        [
+          "CylinderGeometry",
+          37
+        ],
+        [
+          "PlaneGeometry",
+          19
+        ],
+        [
+          "SphereGeometry",
+          7
+        ],
+        [
+          "IcosahedronGeometry",
+          6
+        ],
+        [
+          "ConeGeometry",
+          6
+        ],
+        [
+          "TorusGeometry",
+          5
+        ],
+        [
+          "RingGeometry",
+          2
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 6.766666666915019,
+    "labels": [],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "makkah",
+    "phaseIndex": 0,
+    "phaseId": "city",
+    "phaseName": "the city",
+    "phaseDuration": 12,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/makkah-01-city-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 0,
+      "t": 0.5
+    },
+    "globalFraction": 0.05357142857142857,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        186.5,
+        118.2,
+        -209.1
+      ],
+      "l": [
+        0,
+        23,
+        16
+      ],
+      "mode": "orbit",
+      "tgt": [
+        0,
+        23,
+        16
+      ],
+      "r": 300,
+      "az": -0.88,
+      "pol": 1.26,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 115,
+      "tris": 447875,
+      "geoms": 119
+    },
+    "sceneStats": {
+      "meshes": 204,
+      "instanced": 96,
+      "points": 9,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          61
+        ],
+        [
+          "MeshLambertMaterial · #b59a6d",
+          17
+        ],
+        [
+          "MeshStandardMaterial · #d0a94f",
+          15
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          13
+        ],
+        [
+          "MeshLambertMaterial · #7a6446",
+          11
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #241a0c",
+          7
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          7
+        ],
+        [
+          "MeshStandardMaterial · #ffffff",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #877c68",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          5
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          65
+        ],
+        [
+          "BoxGeometry",
+          56
+        ],
+        [
+          "CylinderGeometry",
+          37
+        ],
+        [
+          "PlaneGeometry",
+          19
+        ],
+        [
+          "SphereGeometry",
+          7
+        ],
+        [
+          "IcosahedronGeometry",
+          6
+        ],
+        [
+          "ConeGeometry",
+          6
+        ],
+        [
+          "TorusGeometry",
+          5
+        ],
+        [
+          "RingGeometry",
+          2
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 3.633333332836628,
+    "labels": [
+      {
+        "text": "Makkah · the valley",
+        "rect": [
+          114.4,
+          334.6,
+          110.8,
+          23.5
+        ]
+      },
+      {
+        "text": "the Kaʿbah",
+        "rect": [
+          190.5,
+          436.9,
+          69.3,
+          23.5
+        ]
+      },
+      {
+        "text": "Ṣafā",
+        "rect": [
+          176.8,
+          506.1,
+          37.6,
+          23.5
+        ]
+      },
+      {
+        "text": "al-Marwah",
+        "rect": [
+          44.1,
+          455.8,
+          67.5,
+          23.5
+        ]
+      },
+      {
+        "text": "the truce of al-Ḥudaybiyyah · 6 AH",
+        "rect": [
+          57.7,
+          388.9,
+          194.6,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "makkah",
+    "phaseIndex": 1,
+    "phaseId": "truce",
+    "phaseName": "the broken truce",
+    "phaseDuration": 12,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/makkah-02-truce-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 1,
+      "t": 0.5
+    },
+    "globalFraction": 0.16071428571428573,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        -126,
+        9.2,
+        -171.5
+      ],
+      "l": [
+        -112,
+        4.6,
+        -152
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -112,
+        4.6,
+        -152
+      ],
+      "r": 24.5,
+      "az": -2.19,
+      "pol": 1.38,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 93,
+      "tris": 342787,
+      "geoms": 119
+    },
+    "sceneStats": {
+      "meshes": 204,
+      "instanced": 96,
+      "points": 9,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          61
+        ],
+        [
+          "MeshLambertMaterial · #b59a6d",
+          17
+        ],
+        [
+          "MeshStandardMaterial · #d0a94f",
+          15
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          13
+        ],
+        [
+          "MeshLambertMaterial · #7a6446",
+          11
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #241a0c",
+          7
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          7
+        ],
+        [
+          "MeshStandardMaterial · #ffffff",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #877c68",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          5
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          65
+        ],
+        [
+          "BoxGeometry",
+          56
+        ],
+        [
+          "CylinderGeometry",
+          37
+        ],
+        [
+          "PlaneGeometry",
+          19
+        ],
+        [
+          "SphereGeometry",
+          7
+        ],
+        [
+          "IcosahedronGeometry",
+          6
+        ],
+        [
+          "ConeGeometry",
+          6
+        ],
+        [
+          "TorusGeometry",
+          5
+        ],
+        [
+          "RingGeometry",
+          2
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 1.400000000372529,
+    "labels": [
+      {
+        "text": "al-Wateer · the truce broken",
+        "rect": [
+          118.5,
+          255.3,
+          152.8,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "makkah",
+    "phaseIndex": 2,
+    "phaseId": "camp",
+    "phaseName": "the camp",
+    "phaseDuration": 15,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/makkah-03-camp-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 2,
+      "t": 0.5
+    },
+    "globalFraction": 0.28125,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        -150.3,
+        8.2,
+        175.4
+      ],
+      "l": [
+        -154.3,
+        3.9,
+        153.5
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -154.3,
+        3.9,
+        153.5
+      ],
+      "r": 22.7,
+      "az": 1.39,
+      "pol": 1.38,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 91,
+      "tris": 667935,
+      "geoms": 160
+    },
+    "sceneStats": {
+      "meshes": 204,
+      "instanced": 96,
+      "points": 9,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          61
+        ],
+        [
+          "MeshLambertMaterial · #b59a6d",
+          17
+        ],
+        [
+          "MeshStandardMaterial · #d0a94f",
+          15
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          13
+        ],
+        [
+          "MeshLambertMaterial · #7a6446",
+          11
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #241a0c",
+          7
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          7
+        ],
+        [
+          "MeshStandardMaterial · #ffffff",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #877c68",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          5
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          65
+        ],
+        [
+          "BoxGeometry",
+          56
+        ],
+        [
+          "CylinderGeometry",
+          37
+        ],
+        [
+          "PlaneGeometry",
+          19
+        ],
+        [
+          "SphereGeometry",
+          7
+        ],
+        [
+          "IcosahedronGeometry",
+          6
+        ],
+        [
+          "ConeGeometry",
+          6
+        ],
+        [
+          "TorusGeometry",
+          5
+        ],
+        [
+          "RingGeometry",
+          2
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 1.9166666666666667,
+    "labels": [],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "makkah",
+    "phaseIndex": 3,
+    "phaseId": "entry",
+    "phaseName": "the entry",
+    "phaseDuration": 16,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/makkah-04-entry-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 3,
+      "t": 0.5
+    },
+    "globalFraction": 0.41964285714285715,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        -38.9,
+        31.9,
+        230
+      ],
+      "l": [
+        -32.2,
+        5.9,
+        152.2
+      ],
+      "mode": "orbit",
+      "tgt": [
+        -32.2,
+        5.9,
+        152.2
+      ],
+      "r": 82.3,
+      "az": 1.66,
+      "pol": 1.25,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 186,
+      "tris": 1091366,
+      "geoms": 252
+    },
+    "sceneStats": {
+      "meshes": 204,
+      "instanced": 96,
+      "points": 9,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          61
+        ],
+        [
+          "MeshLambertMaterial · #b59a6d",
+          17
+        ],
+        [
+          "MeshStandardMaterial · #d0a94f",
+          15
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          13
+        ],
+        [
+          "MeshLambertMaterial · #7a6446",
+          11
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #241a0c",
+          7
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          7
+        ],
+        [
+          "MeshStandardMaterial · #ffffff",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #877c68",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          5
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          65
+        ],
+        [
+          "BoxGeometry",
+          56
+        ],
+        [
+          "CylinderGeometry",
+          37
+        ],
+        [
+          "PlaneGeometry",
+          19
+        ],
+        [
+          "SphereGeometry",
+          7
+        ],
+        [
+          "IcosahedronGeometry",
+          6
+        ],
+        [
+          "ConeGeometry",
+          6
+        ],
+        [
+          "TorusGeometry",
+          5
+        ],
+        [
+          "RingGeometry",
+          2
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 1.6666666666666667,
+    "labels": [
+      {
+        "text": "the upper pass",
+        "rect": [
+          144.4,
+          330,
+          88.9,
+          23.5
+        ]
+      },
+      {
+        "text": "the lower pass",
+        "rect": [
+          179.6,
+          141.1,
+          86.8,
+          23.5
+        ]
+      },
+      {
+        "text": "the main body · the Prophet’s (PBUH) banner",
+        "rect": [
+          75.8,
+          407,
+          252,
+          23.5
+        ]
+      },
+      {
+        "text": "the white banner · al-Zubayr (RA)",
+        "rect": [
+          88.5,
+          258.8,
+          189.5,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "makkah",
+    "phaseIndex": 4,
+    "phaseId": "khandama",
+    "phaseName": "al-Khandamah",
+    "phaseDuration": 12,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/makkah-05-khandama-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 4,
+      "t": 0.4999999999999994
+    },
+    "globalFraction": 0.5446428571428571,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        9,
+        23,
+        -133
+      ],
+      "l": [
+        14.5,
+        3.5,
+        -70
+      ],
+      "mode": "orbit",
+      "tgt": [
+        14.5,
+        3.5,
+        -70
+      ],
+      "r": 66.2,
+      "az": -1.66,
+      "pol": 1.27,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 188,
+      "tris": 1137142,
+      "geoms": 265
+    },
+    "sceneStats": {
+      "meshes": 204,
+      "instanced": 96,
+      "points": 9,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          61
+        ],
+        [
+          "MeshLambertMaterial · #b59a6d",
+          17
+        ],
+        [
+          "MeshStandardMaterial · #d0a94f",
+          15
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          13
+        ],
+        [
+          "MeshLambertMaterial · #7a6446",
+          11
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #241a0c",
+          7
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          7
+        ],
+        [
+          "MeshStandardMaterial · #ffffff",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #877c68",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          5
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          65
+        ],
+        [
+          "BoxGeometry",
+          56
+        ],
+        [
+          "CylinderGeometry",
+          37
+        ],
+        [
+          "PlaneGeometry",
+          19
+        ],
+        [
+          "SphereGeometry",
+          7
+        ],
+        [
+          "IcosahedronGeometry",
+          6
+        ],
+        [
+          "ConeGeometry",
+          6
+        ],
+        [
+          "TorusGeometry",
+          5
+        ],
+        [
+          "RingGeometry",
+          2
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 2.1666666666666665,
+    "labels": [
+      {
+        "text": "al-Khandamah",
+        "rect": [
+          185.7,
+          277,
+          88.9,
+          23.5
+        ]
+      },
+      {
+        "text": "Khālid (RA) · the lower column",
+        "rect": [
+          111.6,
+          592.8,
+          175.7,
+          23.5
+        ]
+      },
+      {
+        "text": "reports differ on the dead",
+        "rect": [
+          177.2,
+          374.3,
+          148,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "makkah",
+    "phaseIndex": 5,
+    "phaseId": "house",
+    "phaseName": "the House",
+    "phaseDuration": 17,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/makkah-06-house-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 5,
+      "t": 0.5
+    },
+    "globalFraction": 0.6741071428571429,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        6,
+        31,
+        66
+      ],
+      "l": [
+        0,
+        7,
+        0
+      ],
+      "mode": "orbit",
+      "tgt": [
+        0,
+        7,
+        0
+      ],
+      "r": 70.5,
+      "az": 1.48,
+      "pol": 1.22,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 135,
+      "tris": 1086866,
+      "geoms": 265
+    },
+    "sceneStats": {
+      "meshes": 204,
+      "instanced": 96,
+      "points": 9,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          61
+        ],
+        [
+          "MeshLambertMaterial · #b59a6d",
+          17
+        ],
+        [
+          "MeshStandardMaterial · #d0a94f",
+          15
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          13
+        ],
+        [
+          "MeshLambertMaterial · #7a6446",
+          11
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #241a0c",
+          7
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          7
+        ],
+        [
+          "MeshStandardMaterial · #ffffff",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #877c68",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          5
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          65
+        ],
+        [
+          "BoxGeometry",
+          56
+        ],
+        [
+          "CylinderGeometry",
+          37
+        ],
+        [
+          "PlaneGeometry",
+          19
+        ],
+        [
+          "SphereGeometry",
+          7
+        ],
+        [
+          "IcosahedronGeometry",
+          6
+        ],
+        [
+          "ConeGeometry",
+          6
+        ],
+        [
+          "TorusGeometry",
+          5
+        ],
+        [
+          "RingGeometry",
+          2
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 1.8666666665424902,
+    "labels": [],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "makkah",
+    "phaseIndex": 6,
+    "phaseId": "call",
+    "phaseName": "the call",
+    "phaseDuration": 15,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/makkah-07-call-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 6,
+      "t": 0.5
+    },
+    "globalFraction": 0.8169642857142857,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        12.8,
+        11.1,
+        22.6
+      ],
+      "l": [
+        6.4,
+        4.8,
+        6.5
+      ],
+      "mode": "orbit",
+      "tgt": [
+        6.4,
+        4.8,
+        6.5
+      ],
+      "r": 18.4,
+      "az": 1.19,
+      "pol": 1.23,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 151,
+      "tris": 1191036,
+      "geoms": 273
+    },
+    "sceneStats": {
+      "meshes": 204,
+      "instanced": 96,
+      "points": 9,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          61
+        ],
+        [
+          "MeshLambertMaterial · #b59a6d",
+          17
+        ],
+        [
+          "MeshStandardMaterial · #d0a94f",
+          15
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          13
+        ],
+        [
+          "MeshLambertMaterial · #7a6446",
+          11
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #241a0c",
+          7
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          7
+        ],
+        [
+          "MeshStandardMaterial · #ffffff",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #877c68",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          5
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          65
+        ],
+        [
+          "BoxGeometry",
+          56
+        ],
+        [
+          "CylinderGeometry",
+          37
+        ],
+        [
+          "PlaneGeometry",
+          19
+        ],
+        [
+          "SphereGeometry",
+          7
+        ],
+        [
+          "IcosahedronGeometry",
+          6
+        ],
+        [
+          "ConeGeometry",
+          6
+        ],
+        [
+          "TorusGeometry",
+          5
+        ],
+        [
+          "RingGeometry",
+          2
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 1.650000000372529,
+    "labels": [],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  },
+  {
+    "route": "makkah",
+    "phaseIndex": 7,
+    "phaseId": "road",
+    "phaseName": "the road",
+    "phaseDuration": 13,
+    "phaseT": 0.5,
+    "viewport": {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": true
+    },
+    "plate": "plates/makkah-08-road-t50-phone.jpg",
+    "cameraKind": "authored",
+    "phaseInfo": {
+      "i": 7,
+      "t": 0.5
+    },
+    "globalFraction": 0.9419642857142857,
+    "camera": {
+      "fov": 52,
+      "aspect": 0.462,
+      "p": [
+        124.9,
+        18.3,
+        18.9
+      ],
+      "l": [
+        150.6,
+        6,
+        40.3
+      ],
+      "mode": "orbit",
+      "tgt": [
+        150.6,
+        6,
+        40.3
+      ],
+      "r": 35.7,
+      "az": -2.45,
+      "pol": 1.22,
+      "goal": null,
+      "playing": false,
+      "limits": {
+        "polMin": 0.04,
+        "polMax": 1.545,
+        "rMin": 4.5,
+        "rMax": 300,
+        "pan": 120,
+        "yClear": 0.8
+      }
+    },
+    "render": {
+      "calls": 130,
+      "tris": 1194246,
+      "geoms": 300
+    },
+    "sceneStats": {
+      "meshes": 204,
+      "instanced": 96,
+      "points": 9,
+      "topMats": [
+        [
+          "MeshLambertMaterial · #ffffff",
+          61
+        ],
+        [
+          "MeshLambertMaterial · #b59a6d",
+          17
+        ],
+        [
+          "MeshStandardMaterial · #d0a94f",
+          15
+        ],
+        [
+          "MeshLambertMaterial · #c39a33",
+          13
+        ],
+        [
+          "MeshLambertMaterial · #7a6446",
+          11
+        ],
+        [
+          "MeshLambertMaterial · #5c4f3a",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #f2ead8",
+          8
+        ],
+        [
+          "MeshLambertMaterial · #241a0c",
+          7
+        ],
+        [
+          "MeshLambertMaterial · #9a9382",
+          7
+        ],
+        [
+          "MeshStandardMaterial · #ffffff",
+          6
+        ],
+        [
+          "MeshLambertMaterial · #877c68",
+          5
+        ],
+        [
+          "MeshLambertMaterial · #8a7a5a",
+          5
+        ]
+      ],
+      "topGeos": [
+        [
+          "BufferGeometry",
+          65
+        ],
+        [
+          "BoxGeometry",
+          56
+        ],
+        [
+          "CylinderGeometry",
+          37
+        ],
+        [
+          "PlaneGeometry",
+          19
+        ],
+        [
+          "SphereGeometry",
+          7
+        ],
+        [
+          "IcosahedronGeometry",
+          6
+        ],
+        [
+          "ConeGeometry",
+          6
+        ],
+        [
+          "TorusGeometry",
+          5
+        ],
+        [
+          "RingGeometry",
+          2
+        ],
+        [
+          "CircleGeometry",
+          1
+        ]
+      ]
+    },
+    "benchMassMs": 1.966666666790843,
+    "labels": [
+      {
+        "text": "the road to Ḥunayn",
+        "rect": [
+          25.9,
+          79.7,
+          110.2,
+          23.5
+        ]
+      },
+      {
+        "text": "the road to Ḥunayn · Shawwāl 8 AH",
+        "rect": [
+          139.4,
+          138,
+          200,
+          23.5
+        ]
+      }
+    ],
+    "errorBanner": {
+      "hidden": true,
+      "display": "none",
+      "text": ""
+    },
+    "horizontalOverflow": false,
+    "consoleErrors": []
+  }
+]

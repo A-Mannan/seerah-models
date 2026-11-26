@@ -70,6 +70,8 @@
         "targetHeight": 0.75,
         "material": "One flat-shaded MeshLambertMaterial with deterministic anatomical vertex colours",
         "textures": 0,
+        "eyeColour": "#17130e",
+        "hornColour": "#3f382f",
         "attachmentNames": [
           "front-left",
           "rear-left",
@@ -102,7 +104,7 @@
         "stationEvidence": "stations/summary.json",
         "stationCount": 10,
         "maximumStationXZChange": 0,
-        "maximumStationContactError": 0.010701228092706572
+        "maximumStationContactError": 0.010805431143156241
       }
     },
     {
@@ -167,6 +169,8 @@
         "targetHeight": 0.85,
         "material": "One flat-shaded MeshLambertMaterial with deterministic anatomical vertex colours",
         "textures": 0,
+        "eyeColour": "#17130e",
+        "hornColour": "#6a5c49",
         "attachmentNames": [
           "front-left",
           "rear-left",
@@ -199,7 +203,7 @@
         "stationEvidence": "stations/summary.json",
         "stationCount": 5,
         "maximumStationXZChange": 0,
-        "maximumStationContactError": 0.010701228092706572
+        "maximumStationContactError": 0.010805431143156241
       }
     },
     {
@@ -422,8 +426,8 @@
     },
     "stationPayload": {
       "path": ".taste-skill/scene-craft-station-geometry.js",
-      "bytes": 288880,
-      "sha256": "71a02baf9f6e183c1c65f88a94a51d11a77ddd66809a230038ad4c1cd74dda60"
+      "bytes": 288608,
+      "sha256": "38fdaef68395de55dccf4e63c881c33b61b9b647bfaddd9bae3e3c18c1a3ca0b"
     }
   }
 }

@@ -2905,18 +2905,35 @@
       return true;
     }
     var pointerCount = 0, lockTries = 0, lockErr = '';
+    /* Delivered motion, and delivered motion while a movement key was down.
+       These two numbers separate "the browser never saw the touchpad" from
+       "the walker saw it and dropped it". */
+    var mmTotal = 0, mmWhileKey = 0, keyOpen = 0;
     var locked = false;
     var lastDX = 0, lastDY = 0;
     /* A capture that produces no motion in its first moments is a capture this
        device cannot drive: the touchpad reports absolute position, the locked
        cursor is frozen, and no delta ever arrives. Tracking it lets the walker
        hand the lock back instead of leaving the player unable to look. */
-    var lockStartedAt = 0, lockMoved = false, lockDead = false, lockWatch = null;
+    var lockStartedAt = 0, lockMoved = false, lockDead = false, lockZero = 0, lockWatch = null;
     /* Mouse look, exactly as Three.js PointerLockControls (r128, the version
        this project runs) does it: capture the pointer from a click, then read
        relative motion from mousemove with the vendor-prefixed fallbacks. No
        cursor position, no hover, no held button, and no media-query guess:
        the request is made and the browser's answer is handled. */
+    /* release a capture that is not working, and make sure the walker agrees
+       even when the browser never sends pointerlockchange */
+    function dropLock(why) {
+      lockDead = true;
+      lockErr = why;
+      locked = false;
+      look = null;
+      document.body.classList.remove('is-locked');
+      if (document.pointerLockElement === canvas) {
+        try { document.exitPointerLock(); } catch (err) {}
+      }
+      if (cfg.onLock) cfg.onLock(false);
+    }
     function lock() {
       if (!active || locked || lockDead || !canvas || !canvas.requestPointerLock) return;
       /* touch-only devices cannot capture a mouse; a touch laptop with a mouse
@@ -2966,6 +2983,12 @@
              crossing the bar or the deck must not swing the view */
           var tn = e.target;
           if (tn && tn.closest && tn.closest(CONTROL)) return;
+          /* A drag marker left armed by a pointerup the page never saw — a
+             click swallowed by the pointer-lock transition is the usual way —
+             used to disable hover look for the rest of the walk. A mouse that
+             is moving with no button held is not dragging, whatever the
+             marker says. */
+          if (look && !e.buttons) look = null;
           if (look) return;
         }
         var mx = e.movementX || e.mozMovementX || e.webkitMovementX || 0;
@@ -2976,7 +2999,11 @@
            back to the change in clientX costs nothing and is the difference
            between a trackpad that looks and one that does not. */
         if (!mx && !my) {
-          if (locked) return;
+          if (locked) {
+            /* a captured move with no delta at all: evidence, not noise */
+            if (++lockZero >= 4 && performance.now() - lockStartedAt > 250) dropLock('inert');
+            return;
+          }
           if (lastCX === null) { lastCX = e.clientX; lastCY = e.clientY; return; }
           mx = e.clientX - lastCX; my = e.clientY - lastCY;
           if (!mx && !my) { lastCX = e.clientX; lastCY = e.clientY; return; }
@@ -2984,6 +3011,10 @@
         lastCX = e.clientX; lastCY = e.clientY;
         pointerCount++;
         lastDX = mx; lastDY = my;
+        mmTotal++;
+        if (locked) lockZero = 0;
+        if (keys.KeyW || keys.KeyA || keys.KeyS || keys.KeyD ||
+            keys.ArrowUp || keys.ArrowDown || keys.ArrowLeft || keys.ArrowRight) mmWhileKey++;
         if (locked && (mx || my)) lockMoved = true;
         var k = locked ? 0.0022 : 0.0034;
         yaw -= mx * k;
@@ -3025,24 +3056,14 @@
           lockErr = '';
           lockStartedAt = performance.now();
           lockMoved = false;
-          /* A lock is only wrong if the player is trying to look and nothing
-             arrives. Clicking to capture and then pausing to think must not
-             lose the capture, so the watch waits for a movement key: someone
-             walking with no pointer motion at all is on a device whose lock
-             is inert, and we hand it back rather than freeze their view. */
-          if (lockWatch) clearInterval(lockWatch);
-          lockWatch = setInterval(function () {
-            if (!locked) { clearInterval(lockWatch); lockWatch = null; return; }
-            if (lockMoved) { clearInterval(lockWatch); lockWatch = null; return; }
-            var moving = keys.KeyW || keys.KeyA || keys.KeyS || keys.KeyD ||
-              keys.ArrowUp || keys.ArrowDown || keys.ArrowLeft || keys.ArrowRight ||
-              pad.x || pad.y;
-            if (!moving || performance.now() - lockStartedAt < 700) return;
-            clearInterval(lockWatch); lockWatch = null;
-            lockDead = true;
-            lockErr = 'no-motion';
-            try { document.exitPointerLock(); } catch (err) {}
-          }, 200);
+          lockZero = 0;
+          /* Deliberately no timer here. Deciding a lock is dead because no
+             motion arrived for a moment punished the ordinary case — capture,
+             then start walking, then reach for the touchpad — by tearing the
+             lock down before the first look. The evidence that a lock is inert
+             is a mousemove that arrives *while captured* carrying no delta:
+             the device is delivering events and the browser is discarding
+             their motion. That is counted in the move handler. */
         } else {
           if (lockWatch) { clearInterval(lockWatch); lockWatch = null; }
           if (was) lockStartedAt = 0;
@@ -3165,7 +3186,8 @@
       locked: function () { return locked; },
       stats: function () {
         return { pointer: pointerCount, locked: locked, tries: lockTries, err: lockErr,
-          dead: lockDead, moved: lockMoved,
+          dead: lockDead, moved: lockMoved, mm: mmTotal, mmKey: mmWhileKey,
+          look: !!look, keysDown: Object.keys(keys).filter(function (k) { return keys[k]; }).join('+') || '-',
           dx: lastDX, dy: lastDY,
           keys: Object.keys(keys).filter(function (k) { return keys[k]; }).join('+') || '-' };
       },
@@ -3174,7 +3196,7 @@
           ground:pos ? +(ground(pos.x, pos.z)).toFixed(3) : null, clearance:pos ? +(pos.y - ground(pos.x, pos.z)).toFixed(3) : null,
           yaw:+yaw.toFixed(4), pitch:+pitch.toFixed(4), steps:steps, radius:radius, eye:eye,
           vel:+Math.hypot(vel.x, vel.z).toFixed(3), blocked:blocked, escapes:escapes, detraps:detraps, stuck:stuck,
-          unstick:[unstickTries, unstickOks, unstickFails], rev:'wg',
+          unstick:[unstickTries, unstickOks, unstickFails], rev:'wj',
           bounds:bounds(), collisions:(vols() || []).length, cells:solid.size, buildMs:buildMs };
       }
     };

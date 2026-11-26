@@ -22,9 +22,9 @@ All tasks are implementation work for later execution. An unchecked item is not 
 
 ## 3. The Kaʿbah and the 8 AH Ḥaram
 
-- [ ] 3.1 Audit every existing Kaʿbah feature, texture and dimension against Makkah's ledger and period references. Produce a keep/refine/remove table for the base/shadharwān, cloth, ḥizām, door, sitara, corner frame, mīzāb and roof fittings; flag anything that belongs to a later appearance instead of silently beautifying it into 8 AH.
-- [ ] 3.2 Refine the approved Kaʿbah silhouette and covering: correct plan/orientation, seated base, corner transitions, subtle cloth drape and supported attachments. Verify a closed volume and no new interior or idol imagery, with any sacred text retained only after its source/period review.
-- [ ] 3.3 Compose the accepted Kaʿbah in the open Ḥaram and worn maṭāf at four directions, close and at field distance, desktop and portrait. Check black-cloth readability without lifting the grade, gold/cloth separation, no floating attachments and correct door/corner orientation.
+- [x] 3.1 Audit every existing Kaʿbah feature, texture and dimension against Makkah's ledger and period references. Produce a keep/refine/remove table for the base/shadharwān, cloth, ḥizām, door, sitara, corner frame, mīzāb and roof fittings; flag anything that belongs to a later appearance instead of silently beautifying it into 8 AH.
+- [x] 3.2 Refine the approved Kaʿbah silhouette and covering: correct plan/orientation, seated base, corner transitions, subtle cloth drape and supported attachments. Verify a closed volume and no new interior or idol imagery, with any sacred text retained only after its source/period review.
+- [x] 3.3 Compose the accepted Kaʿbah in the open Ḥaram and worn maṭāf at four directions, close and at field distance, desktop and portrait. Check black-cloth readability without lifting the grade, gold/cloth separation, no floating attachments and correct door/corner orientation.
 - [ ] 3.4 Compare the existing and replacement renders at 100%, name the three weakest points, run the historical/geometry review and obtain explicit owner acceptance before changing `makkah.js`. Keep the previous Kaʿbah fallback intact and preserve all phases, routes and labels.
 
 ## 4. Period architecture and settlements

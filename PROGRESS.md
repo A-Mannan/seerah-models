@@ -51,6 +51,16 @@ stalls — spots where the body stops moving even with the stick held.
 ### Fixed after the owner's first pass
 - **The arrows are WASD.** ArrowUp is W and ArrowLeft is A; the left and right arrows no longer
   turn. Two names for the same four directions, as a game binds them.
+- **A laptop touchpad looks now, five ways, and the readout is readable.** A click on the field
+  arms a drag marker; if the browser then swallowed the release (the usual outcome when a
+  pointer-lock request is refused), that marker stayed armed and silently disabled hover look for
+  the rest of the walk — each input worked alone and not together. A move with no button held now
+  clears it. A capture is dropped only on evidence (a captured move carrying no delta), never on a
+  timer, so capturing and *then* starting to walk no longer loses the lock before the first look.
+  `?debug=1` now opens a fixed panel that outlives the walk and prints a plain verdict —
+  `look arrives WHILE walking` or `look does NOT arrive while a key is held` — instead of writing
+  into the hint that fades after four seconds. The hint now retires on the first real input
+  rather than on a stopwatch.
 - **A laptop touchpad looks now, four ways.** The walk used to read look only while the pointer
   was captured, so a touchpad (which reports motion without a held button) felt dead. Moving the
   pointer over the field turns the head; when a driver reports `movementX` as 0 while the cursor
