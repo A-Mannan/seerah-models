@@ -4,7 +4,7 @@
   "ownerDirection": {
     "priority": "Scene composition, staging and readable actions.",
     "motion": "Static by default. No subtle leaf/wind motion or decorative fire animation.",
-    "shadows": "Real-time shadows are not an acceptance target.",
+    "shadows": "No foliage-shadow requirement and no shadow-focused work; staged trees do not cast alpha-foliage shadows.",
     "adoption": "Owner acceptance, phone testing and route regression are still required before live use."
   },
   "assets": [
@@ -276,7 +276,7 @@
         "attachmentNames": [
           "trunk-base"
         ],
-        "mergeTreatment": "Private only. If accepted, share GLB resources and instance compatible primitives with keep=true; no dynamicRoot. No vegetation instancing is claimed yet.",
+        "mergeTreatment": "Private field staging: one THREE.InstancedMesh for the shared primitive, keep=true, no dynamicRoot, no leaf animation and no foliage shadow casting. Eight staged acacias on the Hijrah use one draw.",
         "fieldEvidence": "landscape/review.md"
       }
     },
@@ -356,7 +356,7 @@
         "attachmentNames": [
           "trunk-base"
         ],
-        "mergeTreatment": "Private only. If accepted, share GLB resources and instance compatible primitives with keep=true; no dynamicRoot. No vegetation instancing is claimed yet.",
+        "mergeTreatment": "Private field staging: four THREE.InstancedMesh batches for the four shared materials, keep=true, no dynamicRoot, no leaf animation and no alpha-foliage shadow casting. Staged counts and renderer costs are in the field evidence.",
         "fieldEvidence": "landscape/review.md"
       }
     }

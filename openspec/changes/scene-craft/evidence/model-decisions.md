@@ -6,7 +6,7 @@ Recorded 2026-11-25. This is private planning evidence, not a live-asset release
 
 - The primary target is the scene: camera framing, spatial staging and readable actions.
 - Models are static by default. No subtle leaf/wind motion or decorative fire animation.
-- Real-time shadows are not an acceptance target.
+- Real-time shadows are not an acceptance target; staged trees do not cast alpha-foliage shadows and no shadow-focused work is added.
 - Every live substitution still waits for owner acceptance, phone measurement and route regression.
 
 ## Decision summary
@@ -61,7 +61,7 @@ Full hashes and machine-readable records are in [`model-manifest.json`](model-ma
 
 ![Acacia original and texture-optimized candidate](images/acacia-comparison.png)
 
-**Next:** owner acceptance, then one measured grove placement test. Keep the live procedural acacia until that passes.
+**Field staging:** eight acacias on the Hijrah now share one instanced draw with static matrices and no foliage shadow casting. **Next:** owner acceptance, physical-phone measurement and route regression before replacing any live procedural acacia.
 
 ## Date palm
 
@@ -83,7 +83,7 @@ A 2,484-triangle alternative retains more trunk relief for only 19,036 additiona
 
 ![Date palm original, previous cut, 2,484 and 2,049 candidates](images/date-palm-comparison.png)
 
-**Next:** owner acceptance, then an instanced grove test with shared geometry/materials and a real phone measurement before replacing any live palm.
+**Field staging:** Badr, the Hijrah and Khaybar now have matched private instanced-tree comparisons, including 220 palms in Khaybar's groves. Trees are static and do not cast alpha-foliage shadows. Draw calls fall on Badr/Khaybar, but Khaybar gains about 359k visible triangles; this is not mobile-performance acceptance. **Next:** owner acceptance, physical-phone measurement and full route regression before replacing any live palm.
 
 ## Fire
 
