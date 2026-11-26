@@ -242,7 +242,7 @@
       },
       "visualEvidence": "images/acacia-comparison.png",
       "visualVerdict": "Geometry was already light. The 2048 PNG atlas dominated file size; resizing to 1024 and converting to WebP preserved the canopy, trunk and contact read in neutral/dawn, field and portrait checks.",
-      "integration": "Not integrated. Three.js r128 GLTFLoader supports the required WebP extension.",
+      "integration": "Private field-staged on the Hijrah with shared instancing; no live route uses it.",
       "work": "third-party",
       "price": 0,
       "evaluated": {
@@ -277,7 +277,7 @@
           "trunk-base"
         ],
         "mergeTreatment": "Private only. If accepted, share GLB resources and instance compatible primitives with keep=true; no dynamicRoot. No vegetation instancing is claimed yet.",
-        "fieldEvidence": null
+        "fieldEvidence": "landscape/review.md"
       }
     },
     {
@@ -322,7 +322,7 @@
       },
       "visualEvidence": "images/date-palm-comparison.png",
       "visualVerdict": "Each of the 70 frond cards was rebuilt from a 5x11 grid to 3x6, with sampled positions, normals, tangents and UVs retained. Trunk and relief were simplified more aggressively. Crown silhouette and field/portrait read remain intact; the 2,484-triangle alternative retains more trunk relief for only 19,036 extra bytes.",
-      "integration": "Not integrated. Best for visible hero palms; distant groves should be measured with instancing before replacement.",
+      "integration": "Private field-staged on Badr, the Hijrah and Khaybar with shared instancing; live adoption awaits owner/phone/regression gates.",
       "work": "third-party",
       "price": 0,
       "evaluated": {
@@ -357,7 +357,7 @@
           "trunk-base"
         ],
         "mergeTreatment": "Private only. If accepted, share GLB resources and instance compatible primitives with keep=true; no dynamicRoot. No vegetation instancing is claimed yet.",
-        "fieldEvidence": null
+        "fieldEvidence": "landscape/review.md"
       }
     }
   ],

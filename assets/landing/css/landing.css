@@ -175,7 +175,11 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
 
 /* ------------------------------ the running head */
 
-.masthead { flex: none; }
+.masthead {
+  flex: none;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(22, 21, 15, 0.16);
+}
 
 .masthead-lockup {
   font-family: var(--serif);
@@ -222,6 +226,12 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
 .plate-card {
   position: relative;
   flex: none;
+  /* the preview swaps nine different titles through one block. The card holds
+     its height and the title takes the slack, so the action stays on the same
+     baseline for every field instead of stepping up under the short masjid
+     title. */
+  display: flex; flex-direction: column;
+  min-height: 210px;
   margin-top: 26px;
   padding-top: 9px;
 }
@@ -239,33 +249,35 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
 }
 
 .plate-year {
-  position: absolute;
-  top: 0;
-  right: 0;
+  position: static;
+  margin: 0 0 7px;
   color: var(--brass);
-  font-family: var(--serif);
-  font-size: 22px;
-  font-weight: 500;
-  line-height: 1.05;
-  letter-spacing: -0.015em;
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
   font-variant-numeric: tabular-nums;
 }
 
 /* one size for all nine: the longest name still sets on one line, so no field
    is demoted by the length of its name */
 .plate-name {
+  display: flex; align-items: center;
+  flex: 1 1 auto;
   margin-top: 0;
   font-family: var(--serif);
-  font-size: clamp(56px, 5.7vw, 84px);
+  font-size: clamp(52px, 5.2vw, 76px);
   font-weight: 500;
   line-height: 0.9;
-  letter-spacing: -0.038em;
+  letter-spacing: -0.036em;
   color: var(--ink);
   text-wrap: balance;
 }
 
-.plate-card[data-field="masjid"] .plate-name { font-size: clamp(36px, 2.9vw, 42px); letter-spacing: -0.03em; }
-.plate-card[data-field="masjid"] .plate-year { top: -6px; font-size: 16px; }
+.plate-card[data-field="masjid"] .plate-name { font-size: clamp(36px, 2.9vw, 44px); letter-spacing: -0.03em; }
+.plate-card[data-field="masjid"] .plate-year { font-size: 10px; letter-spacing: 0.12em; }
 
 /* the parallel title holds its own size: in this atlas Arabic is not a gloss.
    Both titles hang from the same left margin, so the caption reads as one
@@ -304,14 +316,15 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
   gap: 18px;
   width: 100%;
   max-width: 460px;
-  min-height: 52px;
-  margin-top: 20px;
-  padding: 0 16px 0 17px;
+  min-height: 48px;
+  margin-top: 18px;
+  padding: 0 15px 0 17px;
   background: var(--ink);
   color: var(--paper);
-  font-size: 15px;
+  font-size: 11.5px;
   font-weight: 600;
-  letter-spacing: 0.004em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   text-decoration: none;
   transition: background-color 0.2s var(--ease), color 0.2s var(--ease), transform 0.14s var(--ease-out);
 }
@@ -337,10 +350,12 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
 }
 
 .register-head {
-  font-size: 13px;
+  font-size: 9.5px;
+  font-weight: 600;
   line-height: 1.4;
-  letter-spacing: 0.006em;
-  color: var(--ink-3);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brass);
 }
 
 .doors {
@@ -357,13 +372,11 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
 .door {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas:
-    "name year"
-    "arabic year";
+  grid-template-columns: auto auto minmax(0, 1fr);
+  grid-template-areas: "name arabic year";
   align-items: baseline;
-  column-gap: 18px;
-  padding: 3px 0 3px 14px;
+  column-gap: 10px;
+  padding: 4px 0 4px 14px;
   color: var(--ink-2);
   text-decoration: none;
   transition: color 0.18s var(--ease), background-color 0.18s var(--ease);
@@ -413,6 +426,7 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
 .door-meta {
   grid-area: year;
   align-self: baseline;
+  justify-self: end;
   font-size: 13px;
   line-height: 1.5;
   letter-spacing: 0.02em;
@@ -427,8 +441,9 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
 
 .door-en {
   grid-area: name;
+  min-width: 0;
   font-family: var(--serif);
-  font-size: 22.5px;
+  font-size: 21px;
   font-weight: 400;
   line-height: 1.08;
   letter-spacing: -0.006em;
@@ -444,8 +459,8 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
 .door-ar {
   grid-area: arabic;
   font-family: var(--arabic);
-  margin-top: 2px;
-  font-size: 14.5px;
+  margin-top: 0;
+  font-size: 13.5px;
   line-height: 1.2;
   color: var(--ink-3);
   text-align: left;
@@ -457,6 +472,26 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
 
 .door:hover .door-ar { color: var(--ink-2); }
 .door[aria-current="true"] .door-ar { color: var(--ink-2); }
+
+/* the rail's foot: the project's one standing statement, set quietly */
+.gate-colophon {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid rgba(22, 21, 15, 0.1);
+  font-size: 11.5px;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+.gate-colophon .hon {
+  display: inline-block;
+  padding-inline: 0.08em;
+  font-family: var(--arabic);
+  font-size: 1.45em;
+  line-height: 1;
+  vertical-align: -0.08em;
+}
 
 /* ------------------------------ the survey door: a link in the running head */
 
@@ -611,7 +646,7 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
   .gate[data-battle="hunayn"] .stage-layer--hunayn img { object-position: 70% 43%; }
   .gate[data-battle="masjid"] .stage-layer--masjid img { object-position: 31% 58%; }
 
-  .plate-card { margin-top: 28px; padding-top: 8px; }
+  .plate-card { min-height: 198px; margin-top: 28px; padding-top: 8px; }
   .plate-name { font-size: clamp(58px, 8vw, 76px); }
   .plate-card[data-field="masjid"] .plate-name { font-size: clamp(40px, 5.4vw, 50px); }
   .register { margin-top: 30px; }

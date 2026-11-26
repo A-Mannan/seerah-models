@@ -13,16 +13,16 @@
       "plate": "hijrah-stations/before-thawr-bench-desk.jpg",
       "camera": {
         "p": [
-          138.8,
-          20.389150647229812,
-          370.3
+          125,
+          23.864775728062533,
+          366
         ],
         "l": [
           145.6,
-          30.8,
+          31.25,
           378.2
         ],
-        "ground": 18.28915064722981,
+        "ground": 22.114775728062533,
         "targetGround": 30
       },
       "render": {
@@ -41,6 +41,7 @@
         "dove": false,
         "note": "HIJ-014 UNKNOWN, not rendered"
       },
+      "contacts": [],
       "consoleErrors": []
     },
     {
@@ -82,6 +83,7 @@
         "dove": false,
         "note": "HIJ-014 UNKNOWN, not rendered"
       },
+      "contacts": [],
       "consoleErrors": []
     },
     {
@@ -123,6 +125,7 @@
         "dove": false,
         "note": "HIJ-014 UNKNOWN, not rendered"
       },
+      "contacts": [],
       "consoleErrors": []
     },
     {
@@ -164,6 +167,7 @@
         "dove": false,
         "note": "HIJ-014 UNKNOWN, not rendered"
       },
+      "contacts": [],
       "consoleErrors": []
     },
     {
@@ -205,6 +209,7 @@
         "dove": false,
         "note": "HIJ-014 UNKNOWN, not rendered"
       },
+      "contacts": [],
       "consoleErrors": []
     },
     {
@@ -246,6 +251,7 @@
         "dove": false,
         "note": "HIJ-014 UNKNOWN, not rendered"
       },
+      "contacts": [],
       "consoleErrors": []
     },
     {
@@ -287,6 +293,7 @@
         "dove": false,
         "note": "HIJ-014 UNKNOWN, not rendered"
       },
+      "contacts": [],
       "consoleErrors": []
     },
     {
@@ -300,16 +307,16 @@
       "plate": "hijrah-stations/before-thawr-bench-phone.jpg",
       "camera": {
         "p": [
-          138.8,
-          20.389150647229812,
-          370.3
+          125,
+          23.864775728062533,
+          366
         ],
         "l": [
           145.6,
-          30.8,
+          31.25,
           378.2
         ],
-        "ground": 18.28915064722981,
+        "ground": 22.114775728062533,
         "targetGround": 30
       },
       "render": {
@@ -328,6 +335,7 @@
         "dove": false,
         "note": "HIJ-014 UNKNOWN, not rendered"
       },
+      "contacts": [],
       "consoleErrors": []
     },
     {
@@ -369,6 +377,7 @@
         "dove": false,
         "note": "HIJ-014 UNKNOWN, not rendered"
       },
+      "contacts": [],
       "consoleErrors": []
     },
     {
@@ -410,6 +419,7 @@
         "dove": false,
         "note": "HIJ-014 UNKNOWN, not rendered"
       },
+      "contacts": [],
       "consoleErrors": []
     },
     {
@@ -451,6 +461,7 @@
         "dove": false,
         "note": "HIJ-014 UNKNOWN, not rendered"
       },
+      "contacts": [],
       "consoleErrors": []
     },
     {
@@ -492,6 +503,7 @@
         "dove": false,
         "note": "HIJ-014 UNKNOWN, not rendered"
       },
+      "contacts": [],
       "consoleErrors": []
     },
     {
@@ -533,6 +545,7 @@
         "dove": false,
         "note": "HIJ-014 UNKNOWN, not rendered"
       },
+      "contacts": [],
       "consoleErrors": []
     },
     {
@@ -574,6 +587,7 @@
         "dove": false,
         "note": "HIJ-014 UNKNOWN, not rendered"
       },
+      "contacts": [],
       "consoleErrors": []
     }
   ]

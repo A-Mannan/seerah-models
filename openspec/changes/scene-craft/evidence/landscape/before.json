@@ -1,0 +1,584 @@
+{
+  "mode": "before",
+  "routes": {
+    "badr": {
+      "sourceSha256": "c371fd97189204106af29c322d154a22d1be62b5c4fa36d9fb6be59da921b152",
+      "rows": [
+        {
+          "shot": "palms",
+          "viewport": {
+            "id": "desk",
+            "width": 1440,
+            "height": 900,
+            "mobile": false
+          },
+          "plate": "landscape/before-badr-palms-desk.jpg",
+          "camera": {
+            "p": [
+              -8,
+              4.53407845942945,
+              24
+            ],
+            "l": [
+              -16.4,
+              2.5716312707823463,
+              14.6
+            ]
+          },
+          "render": {
+            "calls": 160,
+            "tris": 930452,
+            "geoms": 191
+          },
+          "trees": null,
+          "stones": [],
+          "consoleErrors": []
+        },
+        {
+          "shot": "rocks",
+          "viewport": {
+            "id": "desk",
+            "width": 1440,
+            "height": 900,
+            "mobile": false
+          },
+          "plate": "landscape/before-badr-rocks-desk.jpg",
+          "camera": {
+            "p": [
+              -13,
+              2.5101624481163016,
+              28.5
+            ],
+            "l": [
+              -13,
+              1.1962776736291985,
+              23
+            ]
+          },
+          "render": {
+            "calls": 176,
+            "tris": 932228,
+            "geoms": 191
+          },
+          "trees": null,
+          "stones": [],
+          "consoleErrors": []
+        },
+        {
+          "shot": "field",
+          "viewport": {
+            "id": "desk",
+            "width": 1440,
+            "height": 900,
+            "mobile": false
+          },
+          "plate": "landscape/before-badr-field-desk.jpg",
+          "camera": {
+            "authored": true
+          },
+          "render": {
+            "calls": 190,
+            "tris": 935058,
+            "geoms": 197
+          },
+          "trees": null,
+          "stones": [],
+          "consoleErrors": []
+        },
+        {
+          "shot": "palms",
+          "viewport": {
+            "id": "phone",
+            "width": 390,
+            "height": 844,
+            "mobile": true
+          },
+          "plate": "landscape/before-badr-palms-phone.jpg",
+          "camera": {
+            "p": [
+              -8,
+              4.53407845942945,
+              24
+            ],
+            "l": [
+              -16.4,
+              2.5716312707823463,
+              14.6
+            ]
+          },
+          "render": {
+            "calls": 157,
+            "tris": 929710,
+            "geoms": 191
+          },
+          "trees": null,
+          "stones": [],
+          "consoleErrors": []
+        },
+        {
+          "shot": "rocks",
+          "viewport": {
+            "id": "phone",
+            "width": 390,
+            "height": 844,
+            "mobile": true
+          },
+          "plate": "landscape/before-badr-rocks-phone.jpg",
+          "camera": {
+            "p": [
+              -13,
+              2.5101624481163016,
+              28.5
+            ],
+            "l": [
+              -13,
+              1.1962776736291985,
+              23
+            ]
+          },
+          "render": {
+            "calls": 163,
+            "tris": 930306,
+            "geoms": 191
+          },
+          "trees": null,
+          "stones": [],
+          "consoleErrors": []
+        },
+        {
+          "shot": "field",
+          "viewport": {
+            "id": "phone",
+            "width": 390,
+            "height": 844,
+            "mobile": true
+          },
+          "plate": "landscape/before-badr-field-phone.jpg",
+          "camera": {
+            "authored": true
+          },
+          "render": {
+            "calls": 171,
+            "tris": 931266,
+            "geoms": 197
+          },
+          "trees": null,
+          "stones": [],
+          "consoleErrors": []
+        }
+      ]
+    },
+    "hijrah": {
+      "sourceSha256": "a95cef279561a53447e1fbae7279c6b1454bb464f2c593cd042a2186b4b3034c",
+      "rows": [
+        {
+          "shot": "palms",
+          "viewport": {
+            "id": "desk",
+            "width": 1440,
+            "height": 900,
+            "mobile": false
+          },
+          "plate": "landscape/before-hijrah-palms-desk.jpg",
+          "camera": {
+            "p": [
+              -260,
+              5.314041471920868,
+              65
+            ],
+            "l": [
+              -272.5,
+              8.2,
+              53.5
+            ]
+          },
+          "render": {
+            "calls": 29,
+            "tris": 556760,
+            "geoms": 38
+          },
+          "trees": null,
+          "stones": [],
+          "consoleErrors": []
+        },
+        {
+          "shot": "acacia",
+          "viewport": {
+            "id": "desk",
+            "width": 1440,
+            "height": 900,
+            "mobile": false
+          },
+          "plate": "landscape/before-hijrah-acacia-desk.jpg",
+          "camera": {
+            "p": [
+              -268,
+              4.02770380769424,
+              70
+            ],
+            "l": [
+              -278,
+              5.03432983049037,
+              60
+            ]
+          },
+          "render": {
+            "calls": 29,
+            "tris": 556760,
+            "geoms": 38
+          },
+          "trees": null,
+          "stones": [],
+          "consoleErrors": []
+        },
+        {
+          "shot": "thawr",
+          "viewport": {
+            "id": "desk",
+            "width": 1440,
+            "height": 900,
+            "mobile": false
+          },
+          "plate": "landscape/before-hijrah-thawr-desk.jpg",
+          "camera": {
+            "p": [
+              90,
+              31.17032884730525,
+              340
+            ],
+            "l": [
+              172,
+              118.97485460162414,
+              418
+            ]
+          },
+          "render": {
+            "calls": 22,
+            "tris": 537482,
+            "geoms": 38
+          },
+          "trees": null,
+          "stones": [],
+          "consoleErrors": []
+        },
+        {
+          "shot": "quba-grove",
+          "viewport": {
+            "id": "desk",
+            "width": 1440,
+            "height": 900,
+            "mobile": false
+          },
+          "plate": "landscape/before-hijrah-quba-grove-desk.jpg",
+          "camera": {
+            "p": [
+              42,
+              16.438947578535196,
+              -240
+            ],
+            "l": [
+              68,
+              16.36853955079313,
+              -268
+            ]
+          },
+          "render": {
+            "calls": 24,
+            "tris": 547694,
+            "geoms": 39
+          },
+          "trees": null,
+          "stones": [],
+          "consoleErrors": []
+        },
+        {
+          "shot": "palms",
+          "viewport": {
+            "id": "phone",
+            "width": 390,
+            "height": 844,
+            "mobile": true
+          },
+          "plate": "landscape/before-hijrah-palms-phone.jpg",
+          "camera": {
+            "p": [
+              -260,
+              5.314041471920868,
+              65
+            ],
+            "l": [
+              -272.5,
+              8.2,
+              53.5
+            ]
+          },
+          "render": {
+            "calls": 28,
+            "tris": 369068,
+            "geoms": 36
+          },
+          "trees": null,
+          "stones": [],
+          "consoleErrors": []
+        },
+        {
+          "shot": "acacia",
+          "viewport": {
+            "id": "phone",
+            "width": 390,
+            "height": 844,
+            "mobile": true
+          },
+          "plate": "landscape/before-hijrah-acacia-phone.jpg",
+          "camera": {
+            "p": [
+              -268,
+              4.02770380769424,
+              70
+            ],
+            "l": [
+              -278,
+              5.03432983049037,
+              60
+            ]
+          },
+          "render": {
+            "calls": 28,
+            "tris": 369068,
+            "geoms": 36
+          },
+          "trees": null,
+          "stones": [],
+          "consoleErrors": []
+        },
+        {
+          "shot": "thawr",
+          "viewport": {
+            "id": "phone",
+            "width": 390,
+            "height": 844,
+            "mobile": true
+          },
+          "plate": "landscape/before-hijrah-thawr-phone.jpg",
+          "camera": {
+            "p": [
+              90,
+              31.17032884730525,
+              340
+            ],
+            "l": [
+              172,
+              118.97485460162414,
+              418
+            ]
+          },
+          "render": {
+            "calls": 23,
+            "tris": 350484,
+            "geoms": 36
+          },
+          "trees": null,
+          "stones": [],
+          "consoleErrors": []
+        },
+        {
+          "shot": "quba-grove",
+          "viewport": {
+            "id": "phone",
+            "width": 390,
+            "height": 844,
+            "mobile": true
+          },
+          "plate": "landscape/before-hijrah-quba-grove-phone.jpg",
+          "camera": {
+            "p": [
+              42,
+              16.438947578535196,
+              -240
+            ],
+            "l": [
+              68,
+              16.36853955079313,
+              -268
+            ]
+          },
+          "render": {
+            "calls": 22,
+            "tris": 359976,
+            "geoms": 37
+          },
+          "trees": null,
+          "stones": [],
+          "consoleErrors": []
+        }
+      ]
+    },
+    "khaybar": {
+      "sourceSha256": "83a85b27ff53806acb830b2e6f3ed502c24592ce2b89467bea0c7d3377d98250",
+      "rows": [
+        {
+          "shot": "grove",
+          "viewport": {
+            "id": "desk",
+            "width": 1440,
+            "height": 900,
+            "mobile": false
+          },
+          "plate": "landscape/before-khaybar-grove-desk.jpg",
+          "camera": {
+            "p": [
+              76,
+              3.4957657589594606,
+              -24
+            ],
+            "l": [
+              52,
+              3.0001553996851946,
+              -50
+            ]
+          },
+          "render": {
+            "calls": 115,
+            "tris": 1081058,
+            "geoms": 118
+          },
+          "trees": null,
+          "stones": [],
+          "consoleErrors": []
+        },
+        {
+          "shot": "ridge",
+          "viewport": {
+            "id": "desk",
+            "width": 1440,
+            "height": 900,
+            "mobile": false
+          },
+          "plate": "landscape/before-khaybar-ridge-desk.jpg",
+          "camera": {
+            "p": [
+              80,
+              17.3886793914967,
+              80
+            ],
+            "l": [
+              70,
+              48.3146824705488,
+              200
+            ]
+          },
+          "render": {
+            "calls": 113,
+            "tris": 1082834,
+            "geoms": 118
+          },
+          "trees": null,
+          "stones": [],
+          "consoleErrors": []
+        },
+        {
+          "shot": "field",
+          "viewport": {
+            "id": "desk",
+            "width": 1440,
+            "height": 900,
+            "mobile": false
+          },
+          "plate": "landscape/before-khaybar-field-desk.jpg",
+          "camera": {
+            "authored": true
+          },
+          "render": {
+            "calls": 110,
+            "tris": 1077104,
+            "geoms": 125
+          },
+          "trees": null,
+          "stones": [],
+          "consoleErrors": []
+        },
+        {
+          "shot": "grove",
+          "viewport": {
+            "id": "phone",
+            "width": 390,
+            "height": 844,
+            "mobile": true
+          },
+          "plate": "landscape/before-khaybar-grove-phone.jpg",
+          "camera": {
+            "p": [
+              76,
+              3.4957657589594606,
+              -24
+            ],
+            "l": [
+              52,
+              3.0001553996851946,
+              -50
+            ]
+          },
+          "render": {
+            "calls": 113,
+            "tris": 1074146,
+            "geoms": 118
+          },
+          "trees": null,
+          "stones": [],
+          "consoleErrors": []
+        },
+        {
+          "shot": "ridge",
+          "viewport": {
+            "id": "phone",
+            "width": 390,
+            "height": 844,
+            "mobile": true
+          },
+          "plate": "landscape/before-khaybar-ridge-phone.jpg",
+          "camera": {
+            "p": [
+              80,
+              17.3886793914967,
+              80
+            ],
+            "l": [
+              70,
+              48.3146824705488,
+              200
+            ]
+          },
+          "render": {
+            "calls": 111,
+            "tris": 1074674,
+            "geoms": 118
+          },
+          "trees": null,
+          "stones": [],
+          "consoleErrors": []
+        },
+        {
+          "shot": "field",
+          "viewport": {
+            "id": "phone",
+            "width": 390,
+            "height": 844,
+            "mobile": true
+          },
+          "plate": "landscape/before-khaybar-field-phone.jpg",
+          "camera": {
+            "authored": true
+          },
+          "render": {
+            "calls": 112,
+            "tris": 1070576,
+            "geoms": 125
+          },
+          "trees": null,
+          "stones": [],
+          "consoleErrors": []
+        }
+      ]
+    }
+  }
+}

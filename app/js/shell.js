@@ -85,8 +85,7 @@
       sound: 'sound', lang: 'اردو', battles: 'battles',
       restart: 'restart', speed: 'playback speed',
       walk: 'walk', orbit: 'orbit', walkAria: 'walk through the field', orbitAria: 'return to the model view',
-      walkHint: 'WASD or arrows to walk · move the pointer or drag to look · Q/E turn · esc to return',
-      walkHintDead: 'WASD to walk · Q/E turn · R/F look up/down · drag to look',
+      walkHint: 'WASD or arrows to walk · mouse to look · esc releases the pointer',
       walkLock: 'click the field to capture the mouse',
       walkHintTouch: 'left thumb to walk · drag the field to look',
       walkExit: 'leave',
@@ -108,8 +107,8 @@
       mapHere: 'your field',
       mapRoute: 'the route',
       mapFoot: 'the Hijrah follows the sea-shore road the guide took (HIJ-015) · every ledger on this map awaits owner review',
-      ethic: 'Faceless figures throughout; the Prophet <span class="hon" lang="ar">ﷺ</span> is never depicted.',
-      keys: '<b>space</b> play · <b>← →</b> scrub · <b>b</b> battles · <b>m</b> map · <b>esc</b> close',
+      ethic: 'Faceless figures · the Prophet <span class="hon" lang="ar">ﷺ</span> is never depicted.',
+      keys: '<b>space</b> play · <b>b</b> index · <b>m</b> map · <b>esc</b> close',
       brand: 'badr <em>· the battle</em>',
       legendM: '<b>Muslims</b><span class="legend-detail"> · lightly equipped</span>',
       legendQ: '<b>Quraysh</b><span class="legend-detail"> · fully equipped</span>',
@@ -121,8 +120,7 @@
       sound: 'آواز', lang: 'EN', battles: 'معرکے',
       restart: 'دوبارہ شروع', speed: 'رفتار',
       walk: 'چلیں', orbit: 'گردش', walkAria: 'میدان میں چل کر دیکھیں', orbitAria: 'نمونے کے منظر پر واپس',
-      walkHint: 'چلنے کے لیے WASD یا تیر · دیکھنے کے لیے پوائنٹر یا گھسیٹیں · مڑنے کے لیے Q/E · واپسی کے لیے esc',
-      walkHintDead: 'چلنے کے لیے WASD · مڑنے کے لیے Q/E · اوپر نیچے دیکھنے کے لیے R/F · گھسیٹ کر دیکھیں',
+      walkHint: 'چلنے کے لیے WASD یا تیر · دیکھنے کے لیے ماؤس · پوائنٹر چھوڑنے کے لیے esc',
       walkLock: 'ماؤس پکڑنے کے لیے میدان پر کلک کریں',
       walkHintTouch: 'بائیں انگوٹھے سے چلیں · دیکھنے کے لیے گھسیٹیں',
       walkExit: 'واپس',
@@ -268,6 +266,8 @@
       row.setAttribute('data-battle', b.key);
 
       var year = el('span', 'atlas-year');
+      var body = el('span', 'atlas-body');
+      var place = el('span', 'atlas-place');
       var name = el('span', 'atlas-name');
       var nm = el('span', 'atlas-nm');
       var ar = el('span', 'atlas-ar');
@@ -276,7 +276,10 @@
       ar.textContent = b.ar;
       name.appendChild(nm);
       name.appendChild(ar);
-      var place = el('span', 'atlas-place');
+      /* place is the entry's kicker, name its title: two ranks of type in one
+         column, so a long field name never fights a long place for width */
+      body.appendChild(place);
+      body.appendChild(name);
       var flag = el('span', 'atlas-flag');
       if (row.tagName === 'DIV') {
         here = el('span', 'atlas-here');
@@ -286,8 +289,7 @@
       }
 
       row.appendChild(year);
-      row.appendChild(name);
-      row.appendChild(place);
+      row.appendChild(body);
       row.appendChild(flag);
       list.appendChild(row);
       b._els = { year: year, name: nm, place: place, here: here };
@@ -305,19 +307,29 @@
     atlas.appendChild(sheet);
     document.body.appendChild(atlas);
 
+    /* A contents card, not a takeover: shown non-modally so the field stays
+       visible and the reel keeps its place. The gate is where the full spread
+       belongs; here, switching field is a side task. */
     function openAtlas() {
       if (atlas.open) return;
       closeSpeed();
-      if (B.isPlaying()) { B.pause(); setPlayState(false); }
       if (battlesBtn) battlesBtn.setAttribute('aria-expanded', 'true');
-      if (typeof atlas.showModal === 'function') atlas.showModal();
+      document.body.classList.add('is-index-open');
+      if (typeof atlas.show === 'function') atlas.show();
       else atlas.setAttribute('open', '');
       sheet.focus({ preventScroll: true });
+      document.addEventListener('pointerdown', onAtlasOutside, true);
     }
     function closeAtlas() {
       if (!atlas.open) return;
       if (typeof atlas.close === 'function') atlas.close();
       else atlas.removeAttribute('open');
+    }
+    function onAtlasOutside(e) {
+      if (!atlas.open) return;
+      if (atlas.contains(e.target)) return;
+      if (battlesBtn && battlesBtn.contains(e.target)) return;
+      closeAtlas();
     }
     if (battlesBtn) {
       battlesBtn.addEventListener('click', function () {
@@ -327,13 +339,16 @@
     }
     closeBtn.addEventListener('click', closeAtlas);
     atlas.addEventListener('close', function () {
+      document.removeEventListener('pointerdown', onAtlasOutside, true);
+      document.body.classList.remove('is-index-open');
       if (battlesBtn) {
         battlesBtn.setAttribute('aria-expanded', 'false');
         battlesBtn.focus({ preventScroll: true });
       }
     });
-    atlas.addEventListener('click', function (e) {
-      if (e.target === atlas) closeAtlas();
+    atlas.addEventListener('cancel', function () {
+      /* escape closes the card without leaving the field */
+      closeAtlas();
     });
 
     /* ------------------------------ the survey map.
@@ -986,107 +1001,10 @@
     var walkSpawn = { x: 0, z: 0 }, walkYaw = 0;
     var walker = null;
 
-    var walkDebugTimer = null, walkDebugEl = null, debugThisWalk = false;
-    var debugPanelDismissed = false;
-    /* A debug panel, not the hint. The hint fades after four seconds by design,
-       which made a live readout impossible to read; this one stays exactly as
-       long as the walk does and never shares an element with the copy. */
-    function ensureWalkDebug() {
-      if (walkDebugEl) return walkDebugEl;
-      var wrap = el('div', 'walk-debug');
-      wrap.hidden = true;
-      var pre = el('pre', 'walk-debug-pre');
-      wrap.appendChild(pre);
-      var copy = el('button', 'walk-debug-copy', 'copy');
-      copy.type = 'button';
-      wrap.appendChild(copy);
-      function copyReport() {
-        var text = pre.textContent;
-        copy.textContent = 'copy';
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () {
-            copy.textContent = 'copied'; setTimeout(function () { copy.textContent = 'copy'; }, 1600);
-          }, function () { copy.textContent = 'select it'; });
-        } else { copy.textContent = 'select it'; }
-      }
-      copy.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); copyReport(); });
-      var close = el('button', 'walk-debug-copy', 'close');
-      close.type = 'button';
-      close.style.marginLeft = '6px';
-      close.addEventListener('click', function (e) {
-        e.preventDefault(); e.stopPropagation();
-        debugPanelDismissed = true;
-        walkDebugEl.hidden = true;
-      });
-      wrap.appendChild(close);
-      /* Ctrl+C / Cmd+C with the panel focused, and a plain C while walking:
-         a capture holds the pointer, so the button can be unreachable */
-      document.addEventListener('keydown', function (e) {
-        if (!walkDebugEl || walkDebugEl.hidden) return;
-        var isCopy = (e.ctrlKey || e.metaKey) && (e.key === 'c' || e.key === 'C');
-        if (isCopy || (!e.ctrlKey && !e.metaKey && (e.key === 'c' || e.key === 'C'))) {
-          copyReport();
-        }
-      }, true);
-      document.body.appendChild(wrap);
-      walkDebugEl = wrap;
-      return wrap;
-    }
-    function paintWalkDebug() {
-      var box = ensureWalkDebug();
-      if (!walker) { box.hidden = true; return; }
-      /* keep the last report on screen after the walk ends: it is the thing
-         the player is being asked to send, and it used to vanish the moment
-         they reached for the copy button */
-      if (!walker.isActive()) return;
-      var i = walker.info();
-      var st = walker.stats ? walker.stats() : {};
-      /* mm    = motion events the browser delivered
-         mmKey = those delivered while a movement key was down
-         If mm climbs and mmKey does not, the device and the page are fine and
-         the key state is not reaching us. If both climb and the view still
-         does not turn, the handler is dropping them. */
-      /* One plain sentence, about the last two seconds rather than the whole
-         walk. A verdict built from lifetime counters said "arrives" forever
-         after one lucky event, which is worse than no verdict. */
-      var rc = st.recent || { moves: 0, keyMoves: 0, blocked: 0, yaw: 0 };
-      var pt = st.ptr || {};
-      var kd = st.keysDown && st.keysDown !== '-' ? st.keysDown : '';
-      var verdict;
-      if (!rc.moves && !rc.blocked && kd && !st.locked) {
-        /* Keys held first, then no pointer at all, and no capture involved: the
-           desktop is withholding the touchpad. GNOME's "disable touchpad while
-           typing" does exactly this, and libinput exempts modifier keys, so it
-           looks like Shift magically cures it. */
-        verdict = 'OS withholds the touchpad while a key is held';
-      } else if (pt.edge) verdict = 'cursor is at the ' + pt.edge + ' edge';
-      else if (!rc.moves && !rc.blocked) verdict = 'no pointer motion in 2 s';
-      else if (rc.keyMoves) verdict = 'look arrives WHILE walking';
-      else if (rc.blocked) verdict = 'motion ignored (over a control)';
-      else verdict = 'look does NOT arrive while a key is held';
-      var pre = box.querySelector('.walk-debug-pre') || box;
-      pre.textContent =
-        'rev      ' + i.rev + '\n' +
-        'VERDICT  ' + verdict + '\n' +
-        'keys     ' + (st.keysDown || '-') + '\n' +
-        'last 2s  ' + rc.moves + ' moves, ' + rc.keyMoves + ' while key, ' +
-          rc.blocked + ' ignored, yaw ' + rc.yaw + '\n' +
-        'last dx  ' + (st.dx || 0) + '  dy ' + (st.dy || 0) + '\n' +
-        'lock     ' + (st.locked ? 'LOCKED' : 'free') +
-          '  dead ' + (st.dead ? 'yes' : 'no') + '  drag ' + (st.look ? 'yes' : 'no') +
-          '  cap ' + (st.cap === false ? 'OFF' : st.cap === true ? 'ok' : '?') + '\n' +
-        'pointer  ' + (pt.x === null || pt.x === undefined ? '-' : (pt.x + ',' + pt.y)) +
-          ' of ' + pt.w + 'x' + pt.h + (pt.edge ? '  AT EDGE' : '') + '\n' +
-        'yaw      ' + i.yaw.toFixed(2) + '  pitch ' + i.pitch.toFixed(2) + '\n' +
-        'pos      ' + i.p[0].toFixed(1) + ', ' + i.p[2].toFixed(1) + '\n' +
-        'blocked  ' + i.blocked + '  escapes ' + i.escapes + '  detraps ' + (i.detraps || 0);
-      box.hidden = false;
-    }
     function walkCopy() {
       var t = T();
       return { walk: t.walk, orbit: t.orbit, walkAria: t.walkAria,
         orbitAria: t.orbitAria, lock: t.walkLock, exit: t.walkExit, turn: t.walkTurn,
-        hintDead: t.walkHintDead,
         hint: (matchMedia('(pointer: coarse)').matches ? t.walkHintTouch : t.walkHint) };
     }
     var walkQuietTimer = null, walkTurnDismissed = false;
@@ -1125,36 +1043,12 @@
       walkBtn.setAttribute('aria-label', on ? c.orbitAria : c.walkAria);
       document.body.classList.toggle('is-walking', !!on);
       if (walkHintEl) {
-        /* a device whose capture produced no motion (a touchpad in a virtual
-           machine, an absolute-position device) cannot be told to click and
-           capture: the walk already fell back to pointer motion, so the hint
-           must stop asking for something that will not help */
-        var st = walker && walker.stats ? walker.stats() : {};
-        var deadLock = !!(st && st.dead);
-        var hint = c.hint;
-        if (deadLock && !touchOnly) hint = c.hintDead;
-        walkHintEl.textContent = on ? hint + (held || touchOnly || deadLock ? '' : ' · ' + c.lock) : '';
+        walkHintEl.textContent = on ? c.hint + (held || touchOnly ? '' : ' · ' + c.lock) : '';
         walkHintEl.hidden = !on;
         /* a fresh entry gets the hint, and it lets go by itself: a game does
            not leave a control legend across the player's view */
         if (on) hushWalkHint(12000); else if (walkQuietTimer) { clearTimeout(walkQuietTimer); walkQuietTimer = null; }
-        /* with ?debug=1 the hint carries a live readout: pointer events seen,
-           current heading, and which movement keys are down. One glance tells
-         us whether the mouse is reaching the page at all. */
-        /* The panel is on by default for the first walk of a visit: the owner
-           asked twice where it was, which means a diagnostic behind a URL
-           parameter is not a diagnostic. It can be turned off again with
-           ?debug=0, and it stops after the first walk so it never becomes
-           part of the experience. */
-        if (on && debugThisWalk) {
-          if (debugPanelDismissed && walkDebugEl) walkDebugEl.hidden = true;
-          else if (!walkDebugTimer) walkDebugTimer = setInterval(paintWalkDebug, 150);
-        } else if (walkDebugTimer) {
-          /* stop sampling, but leave the last report on screen: the player is
-             being asked to copy it, and it used to disappear the instant they
-             left the walk to reach the mouse */
-          clearInterval(walkDebugTimer); walkDebugTimer = null;
-        }
+
       }
       if (walkPad) walkPad.hidden = !on;
       var ex = document.querySelector('.walk-exit');
@@ -1170,10 +1064,6 @@
     }
     function enterWalk() {
       if (!walker) return;
-      /* decided once per walk: paintWalk runs again on every lock change, and
-         re-deciding there hid the panel the moment it first appeared. The panel
-         is a diagnostic now, not part of the experience: ?debug=1 opens it. */
-      debugThisWalk = /(\?|&)debug=1/.test(location.search);
       var cam = B.camInfo();
       var tgt = cam.tgt || [0, 0, 0];
       var p = cam.p || [0, 20, 30];

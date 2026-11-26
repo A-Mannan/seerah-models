@@ -138,6 +138,32 @@ stalls — spots where the body stops moving even with the stick held.
   panel names the exact case: `OS withholds the touchpad while a key is held`. The panel is a
   diagnostic again, not part of the walk.
 
+### UI pass — the instrument head, the deck, the field index and the gate
+- **The walk captures the pointer again, and only the walk.** Entering the mode requests pointer
+  lock; Escape frees the cursor first and only leaves the field when it is already free. Every
+  diagnostic hook built while chasing the touchpad fault is gone: no `?debug=1` panel, no counters,
+  no `place`/`trace`/`band` survey API, no Q/E/R/F fallback keys. The walker exposes only what the
+  shell needs (`info`, `locked`, `setPad`, `enter`, `exit`, `update`, `apply`).
+- **The head is letterpress, not pills.** Each tool is a small-caps rule with a hairline divider and
+  a brass underline that draws in on hover; the pressed walk state keeps the brass text. On the
+  phone the dividers step out and the glyphs get their own air.
+- **The field key is a printed key.** A hairline frame with a `KEY` folio, two rows, dotted rule
+  between; it steps aside while the index is open. Labels are annotation plates with a brass tick,
+  a hairline edge and small-caps place names, not chat bubbles.
+- **The deck reads as a scale.** Phase names are letterpress caps on the ruler with a brass current
+  phase; the play control is an uppercase instrument key with a brass glyph; deck buttons share one
+  10 px radius; the speed menu is a hinged card.
+- **`battles` is a contents card, not a takeover.** Inside a field it opens as an anchored index
+  under its trigger — non-modal, the model still live behind it — with the place as a small-caps
+  kicker over each name, the year as a folio, `you are here` on the current field, Esc or an outside
+  click to close. On a phone it rises as a bottom sheet. The full-screen spread stays at the gate,
+  where choosing a field is the page.
+- **The gate's rail is stabilised.** The masjid title is set smaller so it holds one line; the plate
+  now reserves its height and lets the title take the slack, so the action and the register stay on
+  the same baselines for all nine previews (measured: CTA y 327, register y 396 on desktop;
+  589 / 669 on the phone, every field). The register sets Arabic beside each name, all nine fit one
+  screen, the masthead has a rule, and a colophon carries the faceless-figures statement.
+
 ### Verified
 - **The phone walk, in a 390×844 emulation.** Entering walk hides the bar and deck (opacity 0,
   no pointer events), shows the stick and `leave`, fades the hint after 4.2 s, and holds the pad

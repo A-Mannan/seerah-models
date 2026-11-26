@@ -119,17 +119,33 @@ body.is-ur .brand-ar { display: none; }
 }
 .brand-link:hover em { color: var(--ink-2); }
 
-.bar-tools { display: flex; align-items: center; gap: 3px; flex: none; }
+.bar-tools { display: flex; align-items: stretch; gap: 0; flex: none; height: 100%; }
+/* Each tool is a rule on the bar, not a bubble: a hairline divider, a small
+   caps label, and a brass underline that draws in on hover. This is the gate's
+   printed contents-page language carried into the instrument head. */
 .tool {
+  position: relative;
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  height: 42px; padding: 0 12px;
-  border-radius: 999px;
-  font-size: 14px; line-height: 1; color: var(--ink-3);
+  padding: 0 13px;
+  border-radius: 0;
+  font-size: 11.5px; font-weight: 500; line-height: 1; color: var(--ink-3);
+  letter-spacing: 0.12em; text-transform: uppercase;
   white-space: nowrap;
-  transition: color 0.2s var(--ease), background 0.2s var(--ease);
+  transition: color 0.2s var(--ease);
 }
-.tool:hover { color: var(--ink); background: rgba(22, 21, 15, 0.055); }
-.tool[aria-expanded="true"] { color: var(--ink); background: rgba(22, 21, 15, 0.08); }
+.tool + .tool::before {
+  content: ''; position: absolute; inset-block: 12px; inset-inline-start: 0;
+  width: 1px; background: var(--rule-soft);
+}
+.tool::after {
+  content: ''; position: absolute; left: 13px; right: 13px; bottom: 10px;
+  height: 1.5px; background: var(--brass-ink);
+  transform: scaleX(0); transform-origin: 50% 50%;
+  transition: transform 0.24s var(--ease);
+}
+.tool:hover { color: var(--ink); }
+.tool:hover::after, .tool[aria-expanded="true"]::after, .tool[aria-pressed="true"]::after { transform: scaleX(1); }
+.tool[aria-expanded="true"], .tool[aria-pressed="true"] { color: var(--ink); }
 .tool-icon { width: 14px; height: 14px; flex: none; fill: currentColor; }
 .tool-battles .chev { width: 8px; height: 5px; flex: none; margin-left: 1px; color: var(--ink-3); transition: transform 0.25s var(--ease), color 0.2s var(--ease); }
 .tool-battles:hover .chev,
@@ -149,43 +165,72 @@ body.is-ur .brand-ar { display: none; }
 .tool-lang { min-width: 38px; font-size: 13px; }
 .tool-lang[aria-pressed="true"] { color: var(--ink); }
 
-/* ------------------------------ field key */
+/* ------------------------------ field key
+   A printed key on the survey sheet: a hairline frame, a small-caps title and
+   two rows. It used to be a floating tooltip with a heavy brass spine, which
+   read as an error toast rather than as part of the plate. */
 .legend {
   position: fixed;
-  top: calc(var(--bar-h) + env(safe-area-inset-top, 0px) + 14px);
+  top: calc(var(--bar-h) + env(safe-area-inset-top, 0px) + 16px);
   /* pinned physically: the key keeps its corner when the language flips */
   right: var(--edge); z-index: 9;
-  display: flex; flex-direction: column; gap: 7px;
-  max-width: 310px;
-  padding: 11px 14px 12px 12px;
-  background: var(--page);
-  border: 0;
-  border-left: 3px solid var(--brass-ink);
-  border-radius: 10px;
+  display: flex; flex-direction: column; gap: 0;
+  min-width: 176px; max-width: 300px;
+  padding: 0 0 2px;
+  background: rgb(217 216 209 / 0.94);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  overflow: hidden;
 }
-.legend-row { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.4; color: var(--ink-3); }
+.legend::before {
+  content: 'key';
+  display: block;
+  padding: 5px 11px 4px;
+  border-bottom: 1px solid var(--rule-soft);
+  font-family: var(--sans); font-size: 9.5px; font-weight: 600;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--brass-ink);
+}
+html[dir="rtl"] .legend::before { content: 'کلید'; letter-spacing: 0; font-family: var(--urdu); font-size: 11px; }
+.legend-row {
+  display: flex; align-items: center; gap: 9px;
+  margin: 0; padding: 6px 11px;
+  font-size: 12.5px; line-height: 1.3; color: var(--ink-3);
+}
+.legend-row + .legend-row { border-top: 1px dotted var(--rule-soft); }
 .legend-row b { color: var(--ink); font-weight: 500; }
 .legend-detail { color: var(--ink-3); }
-.legend-row .swatch { width: 9px; height: 9px; flex: none; border-radius: 2px; }
+.legend-row .swatch { width: 8px; height: 8px; flex: none; border-radius: 1px; }
+body.is-index-open .legend { opacity: 0; pointer-events: none; }
+.legend { transition: opacity 0.16s var(--ease); }
 .legend-m .swatch { background: var(--page); border: 1.5px solid var(--ink); }
 .legend-q .swatch { background: var(--ink); }
 
 /* ------------------------------ world labels */
 .labels { position: fixed; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; }
+/* Scene labels read as annotations pinned to the model: a paper plate with a
+   hairline edge and a brass tick on the leading side, not a chat bubble. */
 .hud-label {
   position: absolute; transform: translate(-50%, -130%);
-  font-size: 12.5px; line-height: 1.35; color: var(--ink); font-family: var(--sans);
+  font-size: 12px; line-height: 1.3; color: var(--ink); font-family: var(--sans);
+  letter-spacing: 0.005em;
   /* a hair of transparency so the ground reads through; the copy stays opaque */
-  background: rgb(217 216 209 / 0.92);
-  border: 0;
-  border-left: 3px solid var(--brass-ink);
-  padding: 4px 9px 4px 8px; border-radius: 4px 999px 999px 4px;
+  background: rgb(217 216 209 / 0.95);
+  border: 1px solid rgba(22, 21, 15, 0.16);
+  border-left: 2px solid var(--brass-ink);
+  padding: 4px 8px 4px 7px; border-radius: 5px;
   white-space: nowrap; will-change: left, top;
 }
-.hud-label.is-side { background: rgb(217 216 209 / 0.92); border-left-color: var(--brass-ink); color: var(--brass-ink); font-weight: 600; }
-.hud-label.is-event { border-left-color: var(--brass-ink); background: rgb(22 21 15 / 0.9); color: var(--page); }
-.hud-label.is-land { background: rgb(217 216 209 / 0.9); border: 0; color: var(--ink-2); padding: 3px 6px; font-size: 12px; letter-spacing: 0.01em; }
-.hud-label.is-land-name { background: rgb(217 216 209 / 0.9); border-left-width: 0; color: var(--ink-2); }
+.hud-label.is-side { color: var(--brass-ink); font-weight: 600; }
+.hud-label.is-event {
+  background: rgb(22 21 15 / 0.92); color: var(--page);
+  border-color: rgba(217, 216, 209, 0.22); border-left-color: var(--brass-soft);
+}
+.hud-label.is-land {
+  background: rgb(217 216 209 / 0.86); border-color: transparent; border-left-color: transparent;
+  color: var(--ink-2); padding: 2px 5px; font-size: 11.5px; letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.hud-label.is-land-name { border-left-color: transparent; color: var(--ink-2); }
 @media (max-width: 700px) {
   .hud-label.is-far { display: none; }
   .hud-label { font-size: 11.5px; padding: 4px 7px; }
@@ -219,23 +264,23 @@ body.is-ur .brand-ar { display: none; }
 #playBtn {
   display: inline-flex; align-items: center; justify-content: center; gap: 9px; flex: none;
   position: relative;
-  height: var(--deck-h); min-width: 94px; padding: 0 16px;
-  border: 0; border-radius: 999px;
+  height: var(--deck-h); min-width: 92px; padding: 0 18px;
+  border: 1px solid var(--ink); border-radius: 10px;
   background: var(--ink); color: var(--page);
-  font-size: 14px; font-weight: 500; letter-spacing: 0.005em;
+  font-size: 14px; font-weight: 500; letter-spacing: 0.015em;
   transition: background 0.2s var(--ease), color 0.2s var(--ease), transform 0.12s var(--ease);
 }
 #playBtn::after { display: none; }
 html[dir="rtl"] #playBtn { padding-bottom: 6px; }
 #playBtn .glyph { color: var(--brass-lt); }
 /* the label is set, not shouted: a tight lowercase beside the mark */
-#playBtn .txt { font-size: 13.5px; font-weight: 500; letter-spacing: 0.02em; line-height: 1; }
+#playBtn .txt { font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1; }
 /* Nastaliq needs the extra point or the bowl of the word closes up */
 html[dir="rtl"] #playBtn .txt { font-size: 15.5px; letter-spacing: 0; }
 #playBtn:hover { background: #2d2a20; }
 #playBtn:hover .glyph { color: var(--brass-lt); }
 #playBtn:active { transform: scale(0.975); }
-#playBtn[aria-pressed="true"] { color: var(--page); background: var(--brass-ink); }
+#playBtn[aria-pressed="true"] { color: var(--page); background: var(--brass-ink); border-color: var(--brass-ink); }
 #playBtn[aria-pressed="true"] .glyph { color: var(--page); }
 #playBtn:focus-visible { outline-color: var(--brass-ink); outline-offset: 3px; }
 .glyph { display: flex; align-items: center; justify-content: center; width: 13px; height: 15px; flex: none; }
@@ -266,8 +311,8 @@ html[dir="rtl"] .speed-menu button { direction: rtl; }
 
 .deck-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px; flex: none;
-  height: var(--deck-h); min-width: 46px; padding: 0 11px;
-  border-radius: 999px;
+  height: var(--deck-h); min-width: 44px; padding: 0 10px;
+  border-radius: 10px;
   font-size: 14px; color: var(--ink-3);
   white-space: nowrap; font-variant-numeric: tabular-nums;
   transition: color 0.2s var(--ease), background 0.2s var(--ease);
@@ -298,15 +343,17 @@ html[dir="rtl"] .speed-menu button { direction: rtl; }
 }
 .seg:first-child::before { display: none; }
 .seg .name {
-  position: absolute; inset: 3px 0 auto; display: block; text-align: center;
+  position: absolute; inset: 4px 0 auto; display: block; text-align: center;
   padding: 0 5px;
-  font-size: 12.5px; line-height: 1.1; color: var(--ink-3);
+  font-size: 9.5px; font-weight: 500; line-height: 1.1;
+  letter-spacing: 0.045em; text-transform: uppercase;
+  color: var(--ink-3);
   overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
   transition: color 0.25s var(--ease);
 }
 .seg.is-past::after { background: rgba(122, 90, 18, 0.5); }
 .seg.is-today::after { background: var(--brass-ink); height: 2px; }
-.seg.is-today .name { color: var(--ink); font-weight: 500; }
+.seg.is-today .name { color: var(--brass-ink); font-weight: 600; }
 .seg:hover .name { color: var(--ink-2); }
 .seg:hover::after { background: rgba(122, 90, 18, 0.6); }
 .scrub-head {
@@ -326,8 +373,8 @@ html[dir="rtl"] .speed-menu button { direction: rtl; }
   position: absolute; inset-inline-end: 0; bottom: calc(100% + 10px); z-index: 2;
   min-width: 96px; padding: 5px;
   background: var(--page);
-  border: 2px solid var(--ink);
-  border-radius: 10px;
+  border: 1px solid var(--ink);
+  border-radius: 12px;
 }
 .speed-menu button {
   display: flex; align-items: center; justify-content: space-between; gap: 14px;
@@ -366,134 +413,180 @@ html[dir="rtl"] .speed-menu button { direction: rtl; }
 .deck-time .t-total { color: var(--ink-3); }
 
 /* ------------------------------ atlas dialog */
+/* The field index: a contents card pinned under its trigger, not a
+   full-screen sheet. Choosing a sibling field is a side task while you are
+   standing in one; the gate keeps the full spread because there the choice is
+   the page. */
 dialog.atlas {
-  /* the battles sheet is the gate's contents page opened full screen: the
-     same paper, the same rules, the same brass thumb */
   --bg: #d9d8d1; --sheet: #d9d8d1;
-  --bone: #16150f; --bone-soft: #2b2922;
+  --bone: #16150f;
   --muted: rgba(22, 21, 15, 0.72); --faint: rgba(22, 21, 15, 0.52);
-  --brass: #7a5a12; --brass-soft: #6a4d0d;
+  --brass: #7a5a12;
   --brass-wash: rgba(122, 90, 18, 0.09);
-  --line: rgba(22, 21, 15, 0.26); --line-soft: rgba(22, 21, 15, 0.14);
-  position: fixed; inset: 0; z-index: 100;
-  width: 100%; height: 100%; max-width: none; max-height: none;
-  margin: 0; padding: 0; border: 0;
-  background: var(--bg); color: var(--bone);
+  --line: rgba(22, 21, 15, 0.26); --line-soft: rgba(22, 21, 15, 0.12);
+  position: fixed; z-index: 90;
+  top: calc(var(--bar-h) + env(safe-area-inset-top, 0px) + 10px);
+  right: max(var(--edge), env(safe-area-inset-right, 0px));
+  left: auto; bottom: auto;
+  width: min(392px, calc(100vw - 32px));
+  max-height: calc(100vh - var(--bar-h) - var(--deck-h) - 40px);
+  margin: 0; padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--page); color: var(--bone);
   overflow: hidden;
 }
-dialog.atlas::backdrop { background: rgba(22, 21, 15, 0.45); }
-/* the dialog is a container, not a control: its focus ring framed the whole
-   screen in brass when the modal took focus */
+dialog.atlas::backdrop { background: transparent; }
 dialog.atlas:focus-visible,
 .atlas-sheet:focus-visible { outline: none; }
 .atlas-sheet {
   display: flex; flex-direction: column;
-  height: 100%; max-width: 1120px; margin: 0 auto;
-  padding: clamp(20px, 2.4vw, 30px) var(--edge) calc(18px + env(safe-area-inset-bottom, 0px));
+  max-height: inherit;
   overflow-y: auto;
   overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(22, 21, 15, 0.2) transparent;
 }
-/* A quiet hairline rail on pointer-sized screens, in place of the chunky
-   platform scrollbar. Phones keep their own overlay bar: a reserved gutter
-   there would just eat the sheet's width. */
-@media (min-width: 701px) {
-  .atlas-sheet { scrollbar-gutter: stable; scroll-padding-block: 24px; }
-  .atlas-sheet::-webkit-scrollbar { width: 14px; }
-  .atlas-sheet::-webkit-scrollbar-track { background: transparent; }
-  .atlas-sheet::-webkit-scrollbar-button { display: none; }
-  .atlas-sheet::-webkit-scrollbar-thumb {
-    background-color: rgba(22, 21, 15, 0.18);
-    background-clip: padding-box;
-    border: 4px solid transparent;
-    border-radius: 999px;
-  }
-  .atlas-sheet::-webkit-scrollbar-thumb:hover { background-color: rgba(122, 90, 18, 0.7); }
-  .atlas-sheet::-webkit-scrollbar-thumb:active { background-color: var(--brass); }
-  .atlas-sheet::-webkit-scrollbar-corner { background: transparent; }
+.atlas-sheet::-webkit-scrollbar { width: 10px; }
+.atlas-sheet::-webkit-scrollbar-track { background: transparent; }
+.atlas-sheet::-webkit-scrollbar-thumb {
+  background-color: rgba(22, 21, 15, 0.18);
+  background-clip: padding-box; border: 3px solid transparent; border-radius: 999px;
 }
-/* Firefox: Chromium drops the ::-webkit rail the moment the standard
-   properties are set, so they are kept behind a support check */
-@supports not selector(::-webkit-scrollbar) {
-  @media (min-width: 701px) {
-    .atlas-sheet { scrollbar-width: thin; scrollbar-color: rgba(22, 21, 15, 0.18) transparent; }
-  }
+.atlas-sheet::-webkit-scrollbar-thumb:hover { background-color: rgba(122, 90, 18, 0.7); }
+
+.atlas-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding: 11px 8px 10px 14px;
+  border-bottom: 1px solid var(--line-soft);
 }
-.atlas-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+.atlas-heading { min-width: 0; }
 .atlas-title {
-  margin-top: 0;
-  font-family: var(--serif); font-size: clamp(56px, 5.6vw, 72px); font-weight: 400;
-  line-height: 0.92; letter-spacing: -0.038em; color: var(--bone);
+  margin: 0;
+  font-family: var(--sans); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--brass);
 }
-.atlas-note { margin-top: 8px; font-size: 13px; line-height: 1.4; color: var(--muted); }
+.atlas-note {
+  margin: 3px 0 0;
+  font-size: 11.5px; line-height: 1.3; color: var(--muted);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
 .atlas-close {
   flex: none; display: inline-flex; align-items: center; justify-content: center;
-  width: 46px; height: 46px;
-  border: 1px solid var(--line); border-radius: 12px;
+  width: 30px; height: 30px;
+  border: 1px solid var(--line-soft); border-radius: 8px;
   color: var(--muted);
   transition: color 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
 }
 .atlas-close:hover { color: var(--bone); border-color: var(--brass); background: var(--brass-wash); }
-.atlas-close svg { width: 13px; height: 13px; }
+.atlas-close svg { width: 11px; height: 11px; }
 
-.atlas-list { margin-top: clamp(15px, 2.2vh, 22px); }
+.atlas-list { margin: 0; }
 .atlas-row {
   position: relative;
   display: grid;
-  grid-template-columns: 74px minmax(0, 1fr) auto 56px;
-  grid-template-areas: "year name place flag";
-  align-items: center; gap: 18px;
-  padding: clamp(9px, 1.4vh, 15px) 6px;
+  grid-template-columns: 58px minmax(0, 1fr) auto;
+  grid-template-areas: "year body flag";
+  align-items: center; gap: 10px;
+  padding: 8px 12px 8px 14px;
   border-top: 1px solid var(--line-soft);
   color: var(--bone); text-decoration: none;
-  transition: background 0.22s var(--ease);
+  transition: background 0.16s var(--ease);
 }
-.atlas-row:last-child { border-bottom: 1px solid var(--line-soft); }
-a.atlas-row:hover { background: rgba(22, 21, 15, 0.045); }
+.atlas-list .atlas-row:first-child { border-top: 0; }
+a.atlas-row:hover { background: rgba(22, 21, 15, 0.04); }
 .atlas-row.is-here { background: var(--brass-wash); }
 .atlas-row.is-here::before {
-  content: ''; position: absolute; inset-block: 0; inset-inline-start: 0; width: 3px;
+  content: ''; position: absolute; inset-block: 0; inset-inline-start: 0; width: 2px;
   background: var(--brass);
 }
-.atlas-year { grid-area: year; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.atlas-name {
-  grid-area: name; display: flex; align-items: baseline; gap: 15px; min-width: 0;
-  font-family: var(--serif); font-size: clamp(36px, 3.8vw, 50px); font-weight: 400;
-  line-height: 0.98; letter-spacing: -0.03em;
+.atlas-year {
+  grid-area: year; font-size: 9.5px; font-weight: 500;
+  letter-spacing: 0.03em; color: var(--faint);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
 }
-.atlas-ar { font-family: var(--arabic); font-size: 20px; line-height: 1; letter-spacing: 0; color: var(--muted); }
-.atlas-place { grid-area: place; font-size: 13px; color: var(--muted); text-align: end; white-space: nowrap; }
+.atlas-body { grid-area: body; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.atlas-name {
+  display: flex; align-items: baseline; gap: 9px; min-width: 0;
+  font-family: var(--serif); font-size: 20px; font-weight: 500;
+  line-height: 1.1; letter-spacing: -0.012em;
+}
+.atlas-nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.atlas-ar {
+  flex: none;
+  font-family: var(--arabic); font-size: 13px; line-height: 1; letter-spacing: 0;
+  color: var(--muted);
+}
+.atlas-place {
+  font-size: 9px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase;
+  color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 .atlas-flag { grid-area: flag; display: flex; align-items: center; justify-content: flex-end; }
-.atlas-flag svg { width: 24px; height: 13px; color: var(--faint); transition: color 0.2s var(--ease), transform 0.35s var(--ease); }
-a.atlas-row:hover .atlas-flag svg { color: var(--brass); transform: translateX(4px); }
-[dir="rtl"] a.atlas-row:hover .atlas-flag svg { transform: translateX(-4px) scaleX(-1); }
+.atlas-flag svg {
+  width: 17px; height: 10px; color: var(--faint);
+  opacity: 0;
+  transition: opacity 0.16s var(--ease), color 0.16s var(--ease), transform 0.3s var(--ease);
+}
+a.atlas-row:hover .atlas-flag svg { opacity: 1; color: var(--brass); transform: translateX(2px); }
+[dir="rtl"] a.atlas-row:hover .atlas-flag svg { transform: translateX(-2px) scaleX(-1); }
 [dir="rtl"] .atlas-flag svg { transform: scaleX(-1); }
 .atlas-here {
-  font-size: 13px; line-height: 1.2; color: var(--brass);
-  padding: 4px 7px; border: 1px solid rgba(122, 90, 18, 0.45); white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 9px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--brass); white-space: nowrap;
 }
+.atlas-here::before {
+  content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--brass);
+}
+.atlas-row.is-here .atlas-name { color: var(--brass); }
+.atlas-row.is-here .atlas-ar { color: var(--brass); opacity: 0.75; }
+
 .atlas-foot {
-  display: flex; align-items: flex-start; justify-content: space-between; gap: 32px;
-  margin-top: auto; padding-top: clamp(14px, 2.2vh, 22px);
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding: 8px 14px 9px;
+  border-top: 1px solid var(--line-soft);
+  background: rgba(22, 21, 15, 0.02);
 }
-.atlas-ethic { max-width: 46ch; font-size: 12.5px; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
+.atlas-ethic { margin: 0; max-width: 30ch; font-size: 10.5px; line-height: 1.4; color: var(--faint); }
 .atlas-ethic .hon {
-  display: inline-block;
-  padding-inline: 0.08em;
-  font-family: var(--arabic);
-  font-size: 1.5em;
-  line-height: 1;
+  display: inline-block; padding-inline: 0.08em;
+  font-family: var(--arabic); font-size: 1.5em; line-height: 1;
   vertical-align: -0.08em;
 }
-.atlas-keys { font-size: 12px; line-height: 1.5; color: var(--faint); text-align: end; white-space: nowrap; }
+.atlas-keys { margin: 0; font-size: 10px; line-height: 1.4; color: var(--faint); text-align: end; white-space: nowrap; }
 .atlas-keys b { font-weight: 500; color: var(--muted); }
 
+/* the sheet is anchored to its trigger: a short drop, no page-wide fade */
 @media (prefers-reduced-motion: no-preference) {
-  dialog.atlas[open] .atlas-sheet { animation: atlas-in 0.45s var(--ease) both; }
+  dialog.atlas[open] { animation: atlas-drop 0.18s var(--ease) both; }
 }
-@keyframes atlas-in {
-  from { opacity: 0; transform: translateY(10px); }
+@keyframes atlas-drop {
+  from { opacity: 0; transform: translateY(-4px); }
   to { opacity: 1; transform: none; }
 }
+
+@media (max-width: 700px), (hover: none) and (pointer: coarse) {
+  /* a phone reaches from the bottom: the index becomes a sheet */
+  dialog.atlas {
+    top: auto; bottom: 0; left: 0; right: 0;
+    width: 100%;
+    max-height: 72svh;
+    border-radius: 14px 14px 0 0;
+    border-width: 1px 0 0;
+  }
+  .atlas-row { grid-template-columns: 62px minmax(0, 1fr) auto; padding: 10px 14px; }
+  .atlas-name { font-size: 21px; }
+  .atlas-close { width: 34px; height: 34px; }
+  .atlas-keys { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog.atlas[open] { animation: atlas-rise 0.22s var(--ease) both; }
+  }
+}
+@keyframes atlas-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
 
 /* ------------------------------ error, noscript, debug */
 .boot-fail {
@@ -534,7 +627,7 @@ a.atlas-row:hover .atlas-flag svg { color: var(--brass); transform: translateX(4
   /* below this width the model's own phase caption names the phase and the
      track stays a scrubber, so no segment label can clip */
   .seg .name { display: none; }
-  .atlas-row { grid-template-columns: 62px minmax(0, 1fr) auto 48px; gap: 14px; }
+  .atlas-row { grid-template-columns: 44px minmax(0, 1fr) auto 20px; gap: 11px; }
   /* the longest field name and seven tools cannot share a phone bar: the walk
      tool becomes its glyph there, like the battles one */
   .tool-walk span { display: none; }
@@ -557,19 +650,27 @@ a.atlas-row:hover .atlas-flag svg { color: var(--brass); transform: translateX(4
   .brand-ar { display: none; }
   /* six tools cannot spell themselves at 390 px: the glyph carries each one */
   .tool-battles > span, .tool-battles .chev { display: none; }
-  .bar-tools { gap: 1px; }
-  .tool { height: 44px; padding: 0 8px; font-size: 13px; }
-  .tool-icon-btn { width: 40px; padding: 0; }
+  .bar-tools { gap: 6px; }
+  .tool { height: 44px; padding: 0 6px; font-size: 13px; letter-spacing: 0; }
+  .tool + .tool::before { display: none; }
+  .tool::after { left: 6px; right: 6px; bottom: 7px; }
+  .tool-icon-btn { width: 38px; padding: 0; }
   .tool-lang { font-size: 13px; min-width: 40px; }
   .sound-label { display: none; }
 
   .legend {
-    top: calc(var(--bar-h) + env(safe-area-inset-top, 0px) + 10px);
+    top: calc(var(--bar-h) + env(safe-area-inset-top, 0px) + 9px);
     inset-inline-end: var(--edge);
-    max-width: 205px; padding: 8px 10px 9px; gap: 5px;
+    min-width: 0; max-width: 168px;
+    border-radius: 2px;
   }
-  .legend-row { font-size: 12px; line-height: 1.35; gap: 7px; }
+  .legend::before { padding: 3px 9px 3px; font-size: 9px; letter-spacing: 0.16em; }
+  .legend-row + .legend-row { border-top-style: solid; }
+  .legend-row { font-size: 11.5px; line-height: 1.25; gap: 6px; padding: 4px 9px; }
+  .legend-row .swatch { width: 7px; height: 7px; }
   .legend-detail { display: none; }
+  #playBtn { min-width: 84px; padding: 0 13px; }
+  #playBtn .txt { font-size: 12px; letter-spacing: 0.05em; }
 
   .deck { padding: 8px var(--edge) calc(9px + env(safe-area-inset-bottom, 0px)); }
   .deck-row { gap: 7px; }
@@ -610,25 +711,6 @@ a.atlas-row:hover .atlas-flag svg { color: var(--brass); transform: translateX(4
     font-size: 13px;
   }
 
-  .atlas-sheet { padding: 16px var(--edge) calc(16px + env(safe-area-inset-bottom, 0px)); }
-  .atlas-head { gap: 16px; }
-  .atlas-title { margin-top: 14px; font-size: clamp(38px, 10vw, 46px); }
-  .atlas-note { font-size: 12.5px; }
-  .atlas-close { width: 42px; height: 42px; }
-  .atlas-list { margin-top: 16px; }
-  .atlas-row {
-    grid-template-columns: minmax(0, 1fr) 40px;
-    grid-template-areas: "year flag" "name flag" "place flag";
-    gap: 2px 12px; padding: 11px 4px;
-  }
-  .atlas-year { font-size: 12.5px; }
-  .atlas-name { font-size: 31px; gap: 10px; }
-  .atlas-ar { font-size: 18px; }
-  .atlas-place { text-align: start; font-size: 12.5px; white-space: normal; }
-  .atlas-flag svg { width: 21px; }
-  .atlas-foot { flex-direction: column; gap: 14px; padding-top: 26px; }
-  .atlas-keys { display: none; }
-  .atlas-ethic { font-size: 12px; }
 }
 
 @media (max-width: 380px) {
@@ -711,9 +793,12 @@ body.is-ur .deck-phase.is-hint { font-size: 12px; line-height: 2.1; }
 body.is-ur .deck-time { font-size: 12px; line-height: 2; }
 body.is-ur .seg .name { font-size: 11.5px; line-height: 2.4; }
 body.is-ur .hud-label { font-family: var(--urdu); font-size: 12px; line-height: 1.85; padding: 4px 9px; }
-body.is-ur .atlas-title { font-size: 38px; line-height: 1.65; letter-spacing: 0; }
-body.is-ur .atlas-name { font-size: 26px; line-height: 1.75; letter-spacing: 0; }
-body.is-ur .atlas-row { padding-block: 10px; }
+body.is-ur .atlas-title { font-size: 12px; line-height: 1.5; letter-spacing: 0; font-family: var(--urdu); }
+body.is-ur .atlas-name { font-size: 20px; line-height: 1.6; letter-spacing: 0; }
+body.is-ur .atlas-note { font-size: 11.5px; }
+body.is-ur .atlas-row { padding-block: 8px; }
+body.is-ur .atlas-year, body.is-ur .atlas-place { font-size: 10.5px; }
+body.is-ur .atlas-here { font-size: 9px; }
 body.is-ur .atlas-ar { display: none; }
 body.is-ur .atlas-note,
 body.is-ur .atlas-year,
@@ -750,8 +835,7 @@ body.is-ur .atlas-keys b { unicode-bidi: isolate; direction: ltr; display: inlin
 .tool-walk[aria-pressed="true"] { color: var(--brass-ink); }
 body.is-walking .legend { opacity: 0; pointer-events: none; }
 /* the walk control reads as engaged, and a small brass dot marks the eye line */
-.tool-walk[aria-pressed="true"] { color: var(--page); background: var(--brass-ink); }
-.tool-walk[aria-pressed="true"]:hover { background: #7a5a12; }
+.tool-walk[aria-pressed="true"] { color: var(--brass-ink); }
 .walk-dot {
   position: fixed; left: 50%; top: 50%; z-index: 12;
   width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px;
@@ -775,38 +859,6 @@ body.is-walking .bar { opacity: 0; pointer-events: none; }
 body.is-walking .label-layer, body.is-walking .tags { opacity: 0.55; }
 .deck { transition: opacity 0.28s var(--ease), transform 0.28s var(--ease); }
 .bar { transition: opacity 0.28s var(--ease); }
-
-/* the live readout, only with ?debug=1. Fixed, opaque and never touched by the
-   hint's fade: a diagnostic you cannot read is not a diagnostic. */
-.walk-debug {
-  position: fixed; z-index: 40;
-  right: max(12px, env(safe-area-inset-right, 0px));
-  top: calc(var(--bar-h) + 12px + env(safe-area-inset-top, 0px));
-  margin: 0; padding: 9px 11px 7px;
-  min-width: 226px;
-  background: rgba(12, 11, 7, 0.92);
-  color: #ece7d8;
-  border: 0; border-radius: 8px;
-  font-size: 11px; line-height: 1.5;
-  letter-spacing: 0;
-  -webkit-user-select: text; user-select: text;
-}
-.walk-debug-pre {
-  margin: 0;
-  font-family: var(--sans); /* taste-skill-ignore: a diagnostic, not prose */
-  font-variant-numeric: tabular-nums;
-  font-size: 11px; line-height: 1.5;
-  white-space: pre;
-}
-.walk-debug-copy {
-  margin-top: 6px; padding: 4px 10px;
-  border: 1px solid rgba(236, 231, 216, 0.35); border-radius: 999px;
-  background: transparent; color: #ece7d8;
-  font-family: var(--sans); font-size: 10.5px; letter-spacing: 0.08em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-.walk-debug-copy:hover { background: rgba(236, 231, 216, 0.12); }
 
 /* the way out: a real control, top-left, where a game puts its pause */
 .walk-exit {
