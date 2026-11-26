@@ -2897,8 +2897,13 @@
          goes silent rather than reporting zero deltas). Give the lock back so
          the other look paths can work. Judged only while a key is held, so a
          click followed by a pause never loses a good capture. */
-      if (locked && !lockMoved && (f || r) && performance.now() - lockStartedAt > 900) {
-        dropLock('silent');
+      /* Judged on recent silence, not on whether motion ever arrived. A single
+         stray delta at capture time used to mark the lock as healthy for the
+         rest of the walk, which is exactly the owner's log: lock LOCKED, keys
+         held, and 0 moves in two seconds. */
+      if (locked && (f || r)) {
+        var quietSince = Math.max(lockStartedAt, lastMotionAt);
+        if (performance.now() - quietSince > 2200) dropLock('silent');
       }
       bobT += sp * dt * 2.9;
       var gait = Math.min(1, sp / walkSpeed);
@@ -2941,7 +2946,7 @@
     }
     var pointerCount = 0, lockTries = 0, lockErr = '';
     /* the last absolute pointer position, because hover look spends it */
-    var lastPX = null, lastPY = null;
+    var lastPX = null, lastPY = null, lastCX = null, lastCY = null;
     /* Delivered motion, and delivered motion while a movement key was down.
        These two numbers separate "the browser never saw the touchpad" from
        "the walker saw it and dropped it". */
@@ -2959,6 +2964,9 @@
        cursor is frozen, and no delta ever arrives. Tracking it lets the walker
        hand the lock back instead of leaving the player unable to look. */
     var lockStartedAt = 0, lockMoved = false, lockDead = false, lockZero = 0, lockWatch = null;
+    /* when motion last arrived, so silence can be judged as a state rather than
+       a lifetime flag: one lucky event used to mark the lock healthy forever */
+    var lastMotionAt = 0;
     /* Mouse look, exactly as Three.js PointerLockControls (r128, the version
        this project runs) does it: capture the pointer from a click, then read
        relative motion from mousemove with the vendor-prefixed fallbacks. No
@@ -2971,6 +2979,10 @@
       lockErr = why;
       locked = false;
       look = null;
+      /* the cursor reappears wherever the capture left it; without a fresh
+         anchor the first hover move would be read as one huge delta */
+      lastCX = null; lastCY = null;
+      lastPX = null; lastPY = null;
       document.body.classList.remove('is-locked');
       if (document.pointerLockElement === canvas) {
         try { document.exitPointerLock(); } catch (err) {}
@@ -3021,7 +3033,6 @@
          while captured looked dead to every trackpad user, while the mouse
          worked. Moving the pointer over the field turns the head; a held drag
          below stays as the deliberate, slower version. */
-      var lastCX = null, lastCY = null;
       document.addEventListener('mousemove', function (e) {
         if (!active) return;
         if (!locked) {
@@ -3065,7 +3076,7 @@
             keys.ArrowUp || keys.ArrowDown || keys.ArrowLeft || keys.ArrowRight) {
           mmWhileKey++; recKeyMoves++;
         }
-        if (locked && (mx || my)) lockMoved = true;
+        if (locked && (mx || my)) { lockMoved = true; lastMotionAt = performance.now(); }
         var k = locked ? 0.0022 : 0.0034;
         yaw -= mx * k;
         pitch = Math.max(-1.18, Math.min(1.05, pitch - my * k));
@@ -3186,6 +3197,7 @@
         vel.x = vel.z = 0; acc = 0; bobT = 0; bobY = 0; roll = 0;
         active = true; this._enters = (this._enters || 0) + 1;
         recReset(performance.now());
+        lastMotionAt = performance.now();
         ENGINE._walking = true;
         /* a second attempt now the walk is real; harmless if the first worked */
         lock();
@@ -3263,7 +3275,7 @@
           ground:pos ? +(ground(pos.x, pos.z)).toFixed(3) : null, clearance:pos ? +(pos.y - ground(pos.x, pos.z)).toFixed(3) : null,
           yaw:+yaw.toFixed(4), pitch:+pitch.toFixed(4), steps:steps, radius:radius, eye:eye,
           vel:+Math.hypot(vel.x, vel.z).toFixed(3), blocked:blocked, escapes:escapes, detraps:detraps, stuck:stuck,
-          unstick:[unstickTries, unstickOks, unstickFails], rev:'wu',
+          unstick:[unstickTries, unstickOks, unstickFails], rev:'ww',
           bounds:bounds(), collisions:(vols() || []).length, cells:solid.size, buildMs:buildMs };
       }
     };

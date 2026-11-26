@@ -56,6 +56,13 @@ stalls — spots where the body stops moving even with the stick held.
   click. It is now a control (clicks never capture), it keeps the last report on screen after the
   walk ends, it has a close button, and `C` copies without any pointer at all. Escape frees the
   captured cursor first and only leaves the walk when the cursor is already free.
+- **The owner's own readout found it: `lock LOCKED`, keys held, `0 moves` in two seconds.** Their
+  capture engages, but their touchpad delivers nothing at all while it is held — a touchpad that
+  reports absolute position goes silent under pointer lock rather than emitting zero deltas, so
+  there is no event to observe. The drop is now judged on *recent* silence (no motion for 2.2 s
+  while a movement key is held) instead of on a lifetime "has ever moved" flag, which one stray
+  delta at capture time had permanently satisfied. Verified against their exact signature: after
+  2.2 s the lock is released (`err: silent`) and the touchpad then turns the head, −0.918 rad.
 - **A silent capture is dropped while walking.** If the player is holding a movement key and the
   capture has never delivered a single motion after 0.9 s, the device cannot drive a locked
   pointer and the lock is handed back; the hint then reads `Q/E turn · R/F look up/down · drag to
