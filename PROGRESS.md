@@ -51,6 +51,16 @@ stalls — spots where the body stops moving even with the stick held.
 ### Fixed after the owner's first pass
 - **The arrows are WASD.** ArrowUp is W and ArrowLeft is A; the left and right arrows no longer
   turn. Two names for the same four directions, as a game binds them.
+- **The panel can now be read and copied, which it could not.** It vanished the moment the
+  player left the walk to reach the mouse, and clicking it started a pointer capture that ate the
+  click. It is now a control (clicks never capture), it keeps the last report on screen after the
+  walk ends, it has a close button, and `C` copies without any pointer at all. Escape frees the
+  captured cursor first and only leaves the walk when the cursor is already free.
+- **A silent capture is dropped while walking.** If the player is holding a movement key and the
+  capture has never delivered a single motion after 0.9 s, the device cannot drive a locked
+  pointer and the lock is handed back; the hint then reads `Q/E turn · R/F look up/down · drag to
+  look` instead of asking for a click that will not help. Judged only while a key is held, so a
+  click followed by a pause never loses a good capture.
 - **The root cause, found by measuring where the cursor was.** Hover look turns the view by
   moving the real pointer, and a pointer that has reached the screen edge cannot move further, so
   the view stops dead. A mouse cures that by being lifted and re-centred; a touchpad cannot. The

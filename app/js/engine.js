@@ -2892,6 +2892,14 @@
       /* the gait follows the real speed, so a body stopped by a wall stops
          bobbing too */
       if (performance.now() - recAt > 2000) recReset(performance.now());
+      /* Walking with a capture that has never delivered a single motion: the
+         device cannot drive the locked pointer (an absolute-position touchpad
+         goes silent rather than reporting zero deltas). Give the lock back so
+         the other look paths can work. Judged only while a key is held, so a
+         click followed by a pause never loses a good capture. */
+      if (locked && !lockMoved && (f || r) && performance.now() - lockStartedAt > 900) {
+        dropLock('silent');
+      }
       bobT += sp * dt * 2.9;
       var gait = Math.min(1, sp / walkSpeed);
       bobY = Math.sin(bobT) * 0.022 * gait;
@@ -2904,7 +2912,17 @@
         'KeyQ','KeyE','KeyR','KeyF','ShiftLeft','ShiftRight','Space','Escape'];
       if (stop.indexOf(e.code) < 0) return false;
       if (e.code === 'Escape') {
-        if (down) api.exit();
+        /* Escape frees the captured cursor first and only ends the walk when
+           the cursor is already free. Otherwise a player reaching for the
+           interface is thrown out of the field instead of getting their
+           pointer back. */
+        if (down) {
+          if (document.pointerLockElement === canvas) {
+            try { document.exitPointerLock(); } catch (err) {}
+          } else {
+            api.exit();
+          }
+        }
         return true;
       }
       /* the walker owns movement and space; the shell must not toggle play */
@@ -2959,8 +2977,8 @@
       }
       if (cfg.onLock) cfg.onLock(false);
     }
-    function lock() {
-      if (!active || locked || lockDead || !canvas || !canvas.requestPointerLock) return;
+    function lock(force) {
+      if ((!active && !force) || locked || lockDead || !canvas || !canvas.requestPointerLock) return;
       /* touch-only devices cannot capture a mouse; a touch laptop with a mouse
          attached can, so coarse alone is not a reason to refuse */
       var mm = window.matchMedia;
@@ -2981,7 +2999,7 @@
       if (!canvas) return;
       /* a click anywhere in the field captures the pointer, as a game does;
          controls keep their own clicks */
-      var CONTROL = '.bar, .deck, .walk-pad, .walk-hint, .atlas-sheet, .map-stage, dialog';
+      var CONTROL = '.bar, .deck, .walk-pad, .walk-hint, .walk-debug, .atlas-sheet, .map-stage, dialog';
       document.addEventListener('pointerdown', function (e) {
         if (!active) return;
         var t = e.target;
@@ -3089,11 +3107,11 @@
           lockStartedAt = performance.now();
           lockMoved = false;
           lockZero = 0;
-          /* No clock here, deliberately. A silent capture and a player who
-             has simply not reached for the pointer yet look identical, and
-             guessing wrong tears down a working lock the moment somebody
-             enters the walk and starts typing. Only evidence counts: a
-             captured move that carries no motion at all. */
+          /* A silent capture and a player who has not reached for the pointer
+             yet look identical, so there is no clock here. But a silent
+             capture *while the player is holding a movement key* is not
+             ambiguous: they are walking and cannot turn. That case is caught
+             below, in the step loop, where the key state lives. */
           if (lockWatch) { clearInterval(lockWatch); lockWatch = null; }
         } else {
           if (lockWatch) { clearInterval(lockWatch); lockWatch = null; }
@@ -3126,8 +3144,9 @@
         opts = opts || {};
         /* Ask for the pointer FIRST, before the collider scan blocks the main
            thread for up to a second. The request must land inside the click's
-           user activation, and a long synchronous scan can outlive it. */
-        lock();
+           user activation, and a long synchronous scan can outlive it. This is
+           the one call allowed before `active` is set. */
+        lock(true);
         /* scan a generous box round the arrival point first: the walkable
            bounds are read from what the scan finds, not assumed */
         var s0 = (cfg.spawn ? cfg.spawn() : null) || { x: 0, z: 0 };
@@ -3244,7 +3263,7 @@
           ground:pos ? +(ground(pos.x, pos.z)).toFixed(3) : null, clearance:pos ? +(pos.y - ground(pos.x, pos.z)).toFixed(3) : null,
           yaw:+yaw.toFixed(4), pitch:+pitch.toFixed(4), steps:steps, radius:radius, eye:eye,
           vel:+Math.hypot(vel.x, vel.z).toFixed(3), blocked:blocked, escapes:escapes, detraps:detraps, stuck:stuck,
-          unstick:[unstickTries, unstickOks, unstickFails], rev:'wr',
+          unstick:[unstickTries, unstickOks, unstickFails], rev:'wu',
           bounds:bounds(), collisions:(vols() || []).length, cells:solid.size, buildMs:buildMs };
       }
     };

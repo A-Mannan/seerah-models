@@ -86,6 +86,7 @@
       restart: 'restart', speed: 'playback speed',
       walk: 'walk', orbit: 'orbit', walkAria: 'walk through the field', orbitAria: 'return to the model view',
       walkHint: 'WASD or arrows to walk · mouse or trackpad to look · Q/E turn · esc to return',
+      walkHintDead: 'WASD to walk · Q/E turn · R/F look up/down · drag to look',
       walkLock: 'click the field to capture the mouse',
       walkHintTouch: 'left thumb to walk · drag the field to look',
       walkExit: 'leave',
@@ -121,6 +122,7 @@
       restart: 'دوبارہ شروع', speed: 'رفتار',
       walk: 'چلیں', orbit: 'گردش', walkAria: 'میدان میں چل کر دیکھیں', orbitAria: 'نمونے کے منظر پر واپس',
       walkHint: 'چلنے کے لیے WASD یا تیر · دیکھنے کے لیے ماؤس · مڑنے کے لیے Q/E · واپسی کے لیے esc',
+      walkHintDead: 'چلنے کے لیے WASD · مڑنے کے لیے Q/E · اوپر نیچے دیکھنے کے لیے R/F · گھسیٹ کر دیکھیں',
       walkLock: 'ماؤس پکڑنے کے لیے میدان پر کلک کریں',
       walkHintTouch: 'بائیں انگوٹھے سے چلیں · دیکھنے کے لیے گھسیٹیں',
       walkExit: 'واپس',
@@ -985,6 +987,7 @@
     var walker = null;
 
     var walkDebugTimer = null, walkDebugEl = null, panelSeen = false, debugThisWalk = false;
+    var debugPanelDismissed = false;
     /* A debug panel, not the hint. The hint fades after four seconds by design,
        which made a live readout impossible to read; this one stays exactly as
        long as the walk does and never shares an element with the copy. */
@@ -997,21 +1000,45 @@
       var copy = el('button', 'walk-debug-copy', 'copy');
       copy.type = 'button';
       wrap.appendChild(copy);
-      copy.addEventListener('click', function (e) {
-        e.preventDefault(); e.stopPropagation();
+      function copyReport() {
         var text = pre.textContent;
-        var done = function () { copy.textContent = 'copied'; setTimeout(function () { copy.textContent = 'copy'; }, 1200); };
+        copy.textContent = 'copy';
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done, function () { copy.textContent = 'select it'; });
+          navigator.clipboard.writeText(text).then(function () {
+            copy.textContent = 'copied'; setTimeout(function () { copy.textContent = 'copy'; }, 1600);
+          }, function () { copy.textContent = 'select it'; });
         } else { copy.textContent = 'select it'; }
+      }
+      copy.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); copyReport(); });
+      var close = el('button', 'walk-debug-copy', 'close');
+      close.type = 'button';
+      close.style.marginLeft = '6px';
+      close.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        debugPanelDismissed = true;
+        walkDebugEl.hidden = true;
       });
+      wrap.appendChild(close);
+      /* Ctrl+C / Cmd+C with the panel focused, and a plain C while walking:
+         a capture holds the pointer, so the button can be unreachable */
+      document.addEventListener('keydown', function (e) {
+        if (!walkDebugEl || walkDebugEl.hidden) return;
+        var isCopy = (e.ctrlKey || e.metaKey) && (e.key === 'c' || e.key === 'C');
+        if (isCopy || (!e.ctrlKey && !e.metaKey && (e.key === 'c' || e.key === 'C'))) {
+          copyReport();
+        }
+      }, true);
       document.body.appendChild(wrap);
       walkDebugEl = wrap;
       return wrap;
     }
     function paintWalkDebug() {
       var box = ensureWalkDebug();
-      if (!walker || !walker.isActive()) { box.hidden = true; return; }
+      if (!walker) { box.hidden = true; return; }
+      /* keep the last report on screen after the walk ends: it is the thing
+         the player is being asked to send, and it used to vanish the moment
+         they reached for the copy button */
+      if (!walker.isActive()) return;
       var i = walker.info();
       var st = walker.stats ? walker.stats() : {};
       /* mm    = motion events the browser delivered
@@ -1051,6 +1078,7 @@
       var t = T();
       return { walk: t.walk, orbit: t.orbit, walkAria: t.walkAria,
         orbitAria: t.orbitAria, lock: t.walkLock, exit: t.walkExit, turn: t.walkTurn,
+        hintDead: t.walkHintDead,
         hint: (matchMedia('(pointer: coarse)').matches ? t.walkHintTouch : t.walkHint) };
     }
     var walkQuietTimer = null, walkTurnDismissed = false;
@@ -1095,7 +1123,9 @@
            must stop asking for something that will not help */
         var st = walker && walker.stats ? walker.stats() : {};
         var deadLock = !!(st && st.dead);
-        walkHintEl.textContent = on ? c.hint + (held || touchOnly || deadLock ? '' : ' · ' + c.lock) : '';
+        var hint = c.hint;
+        if (deadLock && !touchOnly) hint = c.hintDead;
+        walkHintEl.textContent = on ? hint + (held || touchOnly || deadLock ? '' : ' · ' + c.lock) : '';
         walkHintEl.hidden = !on;
         /* a fresh entry gets the hint, and it lets go by itself: a game does
            not leave a control legend across the player's view */
@@ -1109,10 +1139,13 @@
            ?debug=0, and it stops after the first walk so it never becomes
            part of the experience. */
         if (on && debugThisWalk) {
-          if (!walkDebugTimer) walkDebugTimer = setInterval(paintWalkDebug, 150);
+          if (debugPanelDismissed && walkDebugEl) walkDebugEl.hidden = true;
+          else if (!walkDebugTimer) walkDebugTimer = setInterval(paintWalkDebug, 150);
         } else if (walkDebugTimer) {
+          /* stop sampling, but leave the last report on screen: the player is
+             being asked to copy it, and it used to disappear the instant they
+             left the walk to reach the mouse */
           clearInterval(walkDebugTimer); walkDebugTimer = null;
-          if (walkDebugEl) walkDebugEl.hidden = true;
         }
       }
       if (walkPad) walkPad.hidden = !on;
