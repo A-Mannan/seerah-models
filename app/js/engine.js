@@ -2897,13 +2897,15 @@
          goes silent rather than reporting zero deltas). Give the lock back so
          the other look paths can work. Judged only while a key is held, so a
          click followed by a pause never loses a good capture. */
-      /* Judged on recent silence, not on whether motion ever arrived. A single
-         stray delta at capture time used to mark the lock as healthy for the
-         rest of the walk, which is exactly the owner's log: lock LOCKED, keys
-         held, and 0 moves in two seconds. */
-      if (locked && (f || r)) {
-        var quietSince = Math.max(lockStartedAt, lastMotionAt);
-        if (performance.now() - quietSince > 2200) dropLock('silent');
+      /* A capture that has never delivered a single motion *since it was
+         taken*, while the player holds a movement key, is a capture this
+         device cannot drive: a touchpad that reports absolute position goes
+         silent under pointer lock rather than emitting zero deltas, so there
+         is no event to observe. A capture that has delivered motion is left
+         alone forever — a mouse player who captures and walks a while before
+         looking must not lose it. */
+      if (locked && !lockMoved && (f || r) && performance.now() - lockStartedAt > 2200) {
+        dropLock('silent');
       }
       bobT += sp * dt * 2.9;
       var gait = Math.min(1, sp / walkSpeed);
@@ -2938,10 +2940,7 @@
          all — which is what a player expects after choosing "walk", and what
          removes the "each input works alone" failure: hover look is spent at
          the screen edge, but a captured pointer is not. */
-      if (down && !locked && !lockDead &&
-          ['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].indexOf(e.code) >= 0) {
-        lock();
-      }
+
       return true;
     }
     var pointerCount = 0, lockTries = 0, lockErr = '';
@@ -2967,6 +2966,10 @@
     /* when motion last arrived, so silence can be judged as a state rather than
        a lifetime flag: one lucky event used to mark the lock healthy forever */
     var lastMotionAt = 0;
+    /* Three states: unknown (never tried), true (this device drives a captured
+       pointer), false (it does not — stop asking). A touchpad that cannot drive
+       the lock must never be captured again, or every walk starts frozen. */
+    var captureWorks = null;
     /* Mouse look, exactly as Three.js PointerLockControls (r128, the version
        this project runs) does it: capture the pointer from a click, then read
        relative motion from mousemove with the vendor-prefixed fallbacks. No
@@ -2977,6 +2980,7 @@
     function dropLock(why) {
       lockDead = true;
       lockErr = why;
+      if (why === 'silent' || why === 'inert') captureWorks = false;
       locked = false;
       look = null;
       /* the cursor reappears wherever the capture left it; without a fresh
@@ -3020,6 +3024,7 @@
         /* a deliberate click is the one place a refusal may be retried: the
            player is asking for the capture, not merely arriving in the walk */
         lockDead = false;
+        captureWorks = null;
         lock();
         /* a finger has no relative motion, so a touch drag is always the drag
            path: without this the field looks dead on a phone while the hint
@@ -3076,7 +3081,9 @@
             keys.ArrowUp || keys.ArrowDown || keys.ArrowLeft || keys.ArrowRight) {
           mmWhileKey++; recKeyMoves++;
         }
-        if (locked && (mx || my)) { lockMoved = true; lastMotionAt = performance.now(); }
+        if (locked && (mx || my)) {
+          lockMoved = true; lastMotionAt = performance.now(); captureWorks = true;
+        }
         var k = locked ? 0.0022 : 0.0034;
         yaw -= mx * k;
         pitch = Math.max(-1.18, Math.min(1.05, pitch - my * k));
@@ -3153,11 +3160,10 @@
       prepare: function (lim) { return { cells:buildColliders(lim || bounds()), ms:buildMs }; },
       enter: function (opts) {
         opts = opts || {};
-        /* Ask for the pointer FIRST, before the collider scan blocks the main
-           thread for up to a second. The request must land inside the click's
-           user activation, and a long synchronous scan can outlive it. This is
-           the one call allowed before `active` is set. */
-        lock(true);
+        /* No capture on entry. A touchpad that cannot drive a locked pointer
+           freezes the cursor the moment the walk starts, and the player has no
+           way to know why. The capture is available from a deliberate click on
+           the field and from nowhere else. */
         /* scan a generous box round the arrival point first: the walkable
            bounds are read from what the scan finds, not assumed */
         var s0 = (cfg.spawn ? cfg.spawn() : null) || { x: 0, z: 0 };
@@ -3199,8 +3205,7 @@
         recReset(performance.now());
         lastMotionAt = performance.now();
         ENGINE._walking = true;
-        /* a second attempt now the walk is real; harmless if the first worked */
-        lock();
+
         return { p: pos.toArray(), ground: +(pos.y - eye).toFixed(3) };
       },
       exit: function () {
@@ -3254,7 +3259,7 @@
       locked: function () { return locked; },
       stats: function () {
         return { pointer: pointerCount, locked: locked, tries: lockTries, err: lockErr,
-          dead: lockDead, moved: lockMoved, mm: mmTotal, mmKey: mmWhileKey, mmBlocked: mmBlocked,
+          dead: lockDead, moved: lockMoved, cap: captureWorks, mm: mmTotal, mmKey: mmWhileKey, mmBlocked: mmBlocked,
           recent: { ms: Math.round(performance.now() - recAt), moves: recMoves,
             keyMoves: recKeyMoves, blocked: recBlocked, yaw: +(yaw - recYaw0).toFixed(3) },
           ptr: { x: lastPX, y: lastPY,
@@ -3275,7 +3280,7 @@
           ground:pos ? +(ground(pos.x, pos.z)).toFixed(3) : null, clearance:pos ? +(pos.y - ground(pos.x, pos.z)).toFixed(3) : null,
           yaw:+yaw.toFixed(4), pitch:+pitch.toFixed(4), steps:steps, radius:radius, eye:eye,
           vel:+Math.hypot(vel.x, vel.z).toFixed(3), blocked:blocked, escapes:escapes, detraps:detraps, stuck:stuck,
-          unstick:[unstickTries, unstickOks, unstickFails], rev:'ww',
+          unstick:[unstickTries, unstickOks, unstickFails], rev:'wz',
           bounds:bounds(), collisions:(vols() || []).length, cells:solid.size, buildMs:buildMs };
       }
     };

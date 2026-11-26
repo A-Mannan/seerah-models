@@ -100,8 +100,8 @@
           "plate": "camp/before-badr-clutter-phone.jpg",
           "consoleErrors": [],
           "render": {
-            "calls": 156,
-            "tris": 929684,
+            "calls": 155,
+            "tris": 929682,
             "geoms": 190
           },
           "contacts": []

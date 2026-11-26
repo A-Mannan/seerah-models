@@ -85,7 +85,7 @@
       sound: 'sound', lang: 'اردو', battles: 'battles',
       restart: 'restart', speed: 'playback speed',
       walk: 'walk', orbit: 'orbit', walkAria: 'walk through the field', orbitAria: 'return to the model view',
-      walkHint: 'WASD or arrows to walk · mouse or trackpad to look · Q/E turn · esc to return',
+      walkHint: 'WASD or arrows to walk · move the pointer or drag to look · Q/E turn · esc to return',
       walkHintDead: 'WASD to walk · Q/E turn · R/F look up/down · drag to look',
       walkLock: 'click the field to capture the mouse',
       walkHintTouch: 'left thumb to walk · drag the field to look',
@@ -121,7 +121,7 @@
       sound: 'آواز', lang: 'EN', battles: 'معرکے',
       restart: 'دوبارہ شروع', speed: 'رفتار',
       walk: 'چلیں', orbit: 'گردش', walkAria: 'میدان میں چل کر دیکھیں', orbitAria: 'نمونے کے منظر پر واپس',
-      walkHint: 'چلنے کے لیے WASD یا تیر · دیکھنے کے لیے ماؤس · مڑنے کے لیے Q/E · واپسی کے لیے esc',
+      walkHint: 'چلنے کے لیے WASD یا تیر · دیکھنے کے لیے پوائنٹر یا گھسیٹیں · مڑنے کے لیے Q/E · واپسی کے لیے esc',
       walkHintDead: 'چلنے کے لیے WASD · مڑنے کے لیے Q/E · اوپر نیچے دیکھنے کے لیے R/F · گھسیٹ کر دیکھیں',
       walkLock: 'ماؤس پکڑنے کے لیے میدان پر کلک کریں',
       walkHintTouch: 'بائیں انگوٹھے سے چلیں · دیکھنے کے لیے گھسیٹیں',
@@ -1066,7 +1066,8 @@
           rc.blocked + ' ignored, yaw ' + rc.yaw + '\n' +
         'last dx  ' + (st.dx || 0) + '  dy ' + (st.dy || 0) + '\n' +
         'lock     ' + (st.locked ? 'LOCKED' : 'free') +
-          '  dead ' + (st.dead ? 'yes' : 'no') + '  drag ' + (st.look ? 'yes' : 'no') + '\n' +
+          '  dead ' + (st.dead ? 'yes' : 'no') + '  drag ' + (st.look ? 'yes' : 'no') +
+          '  cap ' + (st.cap === false ? 'OFF' : st.cap === true ? 'ok' : '?') + '\n' +
         'pointer  ' + (pt.x === null || pt.x === undefined ? '-' : (pt.x + ',' + pt.y)) +
           ' of ' + pt.w + 'x' + pt.h + (pt.edge ? '  AT EDGE' : '') + '\n' +
         'yaw      ' + i.yaw.toFixed(2) + '  pitch ' + i.pitch.toFixed(2) + '\n' +

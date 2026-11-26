@@ -15,9 +15,9 @@
           "plate": "camp/after-badr-tent-desk.jpg",
           "consoleErrors": [],
           "render": {
-            "calls": 157,
+            "calls": 158,
             "tris": 934652,
-            "geoms": 192
+            "geoms": 193
           },
           "contacts": [
             {
@@ -980,9 +980,9 @@
           "plate": "camp/after-badr-well-desk.jpg",
           "consoleErrors": [],
           "render": {
-            "calls": 173,
+            "calls": 174,
             "tris": 937530,
-            "geoms": 192
+            "geoms": 193
           },
           "contacts": [
             {
@@ -1945,9 +1945,9 @@
           "plate": "camp/after-badr-clutter-desk.jpg",
           "consoleErrors": [],
           "render": {
-            "calls": 156,
+            "calls": 157,
             "tris": 934650,
-            "geoms": 192
+            "geoms": 193
           },
           "contacts": [
             {
@@ -3875,7 +3875,7 @@
           "plate": "camp/after-badr-well-phone.jpg",
           "consoleErrors": [],
           "render": {
-            "calls": 169,
+            "calls": 170,
             "tris": 936044,
             "geoms": 191
           },
@@ -4841,8 +4841,8 @@
           "consoleErrors": [],
           "render": {
             "calls": 157,
-            "tris": 934652,
-            "geoms": 191
+            "tris": 934650,
+            "geoms": 192
           },
           "contacts": [
             {

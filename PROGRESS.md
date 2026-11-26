@@ -56,6 +56,12 @@ stalls — spots where the body stops moving even with the stick held.
   click. It is now a control (clicks never capture), it keeps the last report on screen after the
   walk ends, it has a close button, and `C` copies without any pointer at all. Escape frees the
   captured cursor first and only leaves the walk when the cursor is already free.
+- **Walk entry no longer captures the pointer at all.** That was the last thing freezing the
+  cursor: on a touchpad that cannot drive a locked pointer, every walk started with the cursor
+  gone and no way to get it back. Capture is now available only from a deliberate click on the
+  field, and such a capture is released after 2.2 s of walking with no motion ever received.
+  Verified: entering the walk leaves `locked: false` with no capture attempts, and W held while
+  the pointer moves turns the head −0.918 rad with no capture involved.
 - **The owner's own readout found it: `lock LOCKED`, keys held, `0 moves` in two seconds.** Their
   capture engages, but their touchpad delivers nothing at all while it is held — a touchpad that
   reports absolute position goes silent under pointer lock rather than emitting zero deltas, so
