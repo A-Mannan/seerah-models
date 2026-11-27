@@ -34,21 +34,48 @@ dialog.hmap:focus-visible,
 
 .hmap-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
 .hmap-heading { min-width: 0; }
+/* the running head: a small-caps folio, then a hairline out to the measure */
 .hmap-folio {
-  margin: 0 0 7px; font-family: var(--sans); font-size: 13px; font-weight: 400;
-  letter-spacing: 0.01em; color: var(--faint);
+  display: flex; align-items: center; gap: 9px;
+  margin: 0 0 9px;
+  font-family: var(--sans); font-size: 9.5px; font-weight: 600;
+  line-height: 1; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--brass);
 }
-.hmap-folio svg { width: 12px; height: 14px; vertical-align: -2px; margin-right: 8px; color: var(--brass, #c8a84b); }
+.hmap-folio svg { width: 11px; height: 13px; flex: none; color: var(--brass); }
+.hmap-folio::after { content: ''; flex: 1 1 auto; height: 1px; background: var(--line-soft); margin-inline-start: 6px; }
+/* the title has two voices: the place, then the kind of sheet it is */
 .hmap-title {
   margin: 0; font-family: var(--serif); font-size: clamp(26px, 3.4vw, 40px);
   font-weight: 400; line-height: 1.04; letter-spacing: 0.01em;
 }
-.hmap-note {
-  margin: 8px 0 0; font-family: var(--sans); font-size: 13px; line-height: 1.45; color: var(--muted);
+.hmap-title-kind {
+  margin-inline-start: 0.35em;
+  font-size: 0.58em; font-style: italic; font-weight: 400;
+  letter-spacing: 0; color: var(--brass); white-space: nowrap;
 }
-body.is-ur .hmap-note { font-family: var(--urdu); font-size: 12.5px; line-height: 1.9; }
-/* the field you stand on, said once in the head like a plate caption */
-.hmap-here { display: flex; align-items: baseline; gap: 12px; margin-top: 10px; min-width: 0; }
+/* the note is a caption strip, not a sentence: three clauses, brass rules */
+.hmap-note {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px;
+  margin: 9px 0 0;
+  font-family: var(--sans); font-size: 10px; font-weight: 600;
+  line-height: 1.4; letter-spacing: 0.09em; text-transform: uppercase;
+  color: var(--faint);
+}
+.hmap-note-item { white-space: nowrap; }
+.hmap-note-sep { width: 1px; height: 10px; flex: none; background: var(--brass); opacity: 0.55; }
+body.is-ur .hmap-note {
+  font-family: var(--urdu); font-size: 12px; line-height: 1.9;
+  letter-spacing: 0; text-transform: none;
+}
+body.is-ur .hmap-note-sep { height: 12px; }
+/* the field you stand on, set apart from the sheet's caption */
+.hmap-here {
+  display: flex; align-items: baseline; gap: 12px;
+  margin-top: 9px; padding-top: 9px;
+  border-top: 1px solid var(--line-soft);
+  min-width: 0;
+}
 .hmap-here-year {
   font-family: var(--sans); font-size: 13px; font-weight: 500; letter-spacing: 0.02em;
   color: var(--brass); white-space: nowrap;
@@ -59,30 +86,46 @@ body.is-ur .hmap-note { font-family: var(--urdu); font-size: 12.5px; line-height
 }
 .hmap-here-name .hmap-here-ar { font-family: var(--arabic); font-size: 17px; color: var(--muted); margin-left: 0.4em; }
 .hmap-here-place { font-family: var(--sans); font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-body.is-ur .hmap-here-name { font-family: var(--urdu); font-size: 19px; }
-body.is-ur .hmap-here-place { font-family: var(--urdu); }
+body.is-ur .hmap-title { font-family: var(--urdu); font-size: 24px; line-height: 1.7; letter-spacing: 0; }
+body.is-ur .hmap-here-name { font-family: var(--urdu); font-size: 19px; line-height: 1.8; }
+body.is-ur .hmap-here-place { font-family: var(--urdu); line-height: 1.8; }
+body.is-ur .hmap-mode { font-family: var(--urdu); font-size: 14px; line-height: 1.9; letter-spacing: 0; }
 
-/* the controls are printed marks: a rule at the margin, no outline, no radius */
+/* the head's action pair is one printed instrument: a bordered bar, a brass
+   spine, a hairline divider and a square close. The button names where it
+   will take the sheet; its glyph is the mark of that destination. */
+.hmap-head-actions {
+  display: flex; gap: 0; flex: 0 0 auto; align-items: stretch;
+  height: 44px;
+  border: 1px solid var(--line);
+  background: var(--sheet, #d9d8d1);
+}
+.hmap-head-actions > :first-child { border-inline-start: 2px solid var(--brass); }
 .hmap-mode {
-  flex: 0 0 auto; height: 38px; padding: 0 12px 0 10px;
-  border: 0; border-inline-start: 2px solid var(--brass);
-  background: transparent; color: var(--ink-3, #4f4b42);
-  font-family: var(--sans); font-size: 13px; cursor: pointer; white-space: nowrap;
+  flex: 0 0 auto; height: 44px; padding: 0 14px 0 12px;
+  border: 0; border-inline-start: 1px solid var(--line-soft);
+  background: transparent; color: var(--ink-2, #38362d);
+  font-family: var(--sans); font-size: 10.5px; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  display: inline-flex; align-items: center; gap: 9px;
+  cursor: pointer; white-space: nowrap;
   transition: background 180ms var(--ease), color 180ms var(--ease);
 }
-.hmap-mode:hover { color: var(--ink, #16150f); background: rgba(22, 21, 15, 0.055); }
+.hmap-mode:hover { color: var(--ink, #16150f); background: var(--brass-wash); }
+.hmap-mode-glyph { width: 18px; height: 14px; flex: none; display: inline-flex; color: var(--brass); }
+.hmap-mode-glyph svg { width: 18px; height: 14px; }
 .hmap-3d { color: var(--brass); }
-.hmap-3d:hover { background: var(--brass-wash); color: var(--bone); }
-.hmap-head-actions { display: flex; gap: 12px; flex: 0 0 auto; align-items: center; }
+.hmap-3d:hover { background: var(--brass-wash); color: var(--ink); }
 .hmap-close {
-  flex: 0 0 auto; width: 38px; height: 38px;
-  border: 0; border-inline-start: 2px solid var(--rule, rgba(22,21,15,0.22));
+  flex: 0 0 auto; width: 44px; height: 44px;
+  border: 0; border-inline-start: 1px solid var(--line-soft);
   background: transparent; color: var(--ink-3, #4f4b42);
   cursor: pointer; display: grid; place-items: center;
   transition: background 180ms var(--ease), color 180ms var(--ease);
 }
 .hmap-close:hover { background: var(--ink, #16150f); color: var(--page, #d9d8d1); }
 .hmap-close svg { width: 14px; height: 14px; }
+.hmap-mode:focus-visible, .hmap-close:focus-visible { outline: 2px solid var(--brass); outline-offset: -3px; }
 
 /* the sheet itself */
 .hmap-frame {
@@ -171,6 +214,9 @@ body.is-ur .hmap-foot p { font-family: var(--urdu); line-height: 1.9; }
 .hmap-svg .hmap-m.is-cropped .hmap-leader,
 .hmap-svg .hmap-city.is-cropped .hmap-leader { opacity: 0; }
 .hmap-hit { cursor: pointer; outline: none; }
+/* the clear pads are inert on a mouse: the name itself is already the link,
+   and a drag that begins beside a label must still pan the sheet */
+.hmap-hit .hmap-tap { fill: transparent; pointer-events: none; }
 .hmap-g {
   fill: #d9d8d1; stroke: var(--brass); stroke-width: 1.4;
   transition: fill 180ms var(--ease), stroke 180ms var(--ease);
@@ -179,15 +225,24 @@ body.is-ur .hmap-foot p { font-family: var(--urdu); line-height: 1.9; }
 .hmap-hit:hover .hmap-g,
 .hmap-hit:focus-visible .hmap-g { fill: var(--brass); stroke: var(--brass-soft); }
 .hmap-hit:focus-visible { outline: none; }
-.hmap-hit:focus-visible + .hmap-en { fill: var(--brass); }
+.hmap-hit:hover .hmap-en,
+.hmap-hit:hover .hmap-ar,
+.hmap-hit:focus-visible .hmap-en,
+.hmap-hit:focus-visible .hmap-ar { fill: var(--brass); }
 .hmap-field.is-here .hmap-g { fill: var(--brass); stroke: var(--brass-soft); }
 .hmap-field.is-here .hmap-en { fill: var(--brass); }
 .hmap-field.is-here .hmap-ar { fill: var(--brass); }
 
+/* a cropped camera hides a mark whose name had to be culled: an unlabeled
+   brass diamond is noise, not context. The current field and the road keep
+   their marks even when the label rail crosses the frame. */
+.hmap-svg.is-crop .hmap-city.is-cropped { opacity: 0; }
+.hmap-svg.is-crop .hmap-m.is-cropped:not(.is-here):not(.hmap-route) { opacity: 0; }
+
 /* focus: the sheet has travelled to the field you stand on — every other
    mark steps back, the field stays lit */
 .hmap-svg.has-focus .hmap-m:not(.is-here),
-.hmap-svg.has-focus .hmap-city { opacity: 0.34; }
+.hmap-svg.has-focus .hmap-city { opacity: 0.42; }
 .hmap-svg.has-focus .hmap-inset { opacity: 0.34; }
 .hmap-svg.has-focus .hmap-inset.is-here-host { opacity: 1; }
 .hmap-svg.has-focus .hmap-dunes { opacity: 0.5; }
@@ -214,37 +269,54 @@ body.is-ur .hmap-foot p { font-family: var(--urdu); line-height: 1.9; }
 .hmap-svg[lang="ur"] .hmap-tiny,
 .hmap-svg[lang="ur"] .hmap-sea-t { font-size: 13.5px; }
 
+/* the Levant door: a portrait sheet cannot hold the inset and the west in
+   one crop, so Muʿtah is carried in the foot instead of the drawing */
+.hmap-levant { display: none; }
+@media (max-width: 1199px) {
+  .hmap-levant {
+    display: inline-flex; align-items: center; gap: 8px;
+    align-self: flex-start;
+    min-height: 44px; margin-top: 4px;
+    border-top: 1px dotted var(--line-soft);
+    font-family: var(--sans); font-size: 10.5px; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--brass); text-decoration: none;
+  }
+  .hmap-levant svg { width: 18px; height: 10px; flex: none; }
+  html[dir="rtl"] .hmap-levant {
+    font-family: var(--urdu); font-size: 12px; font-weight: 400;
+    letter-spacing: 0; text-transform: none;
+  }
+  html[dir="rtl"] .hmap-levant svg { transform: scaleX(-1); }
+}
+
 /* the map tool in the bar matches the battles tool */
 .tool-map svg { width: 15px; height: 15px; }
 /* on a narrow bar the map goes icon-only, like the bar's other tools */
 @media (max-width: 480px) {
-  /* three controls in a 320px head: wrap rather than clip the first button */
-  .hmap-head-actions { flex-wrap: wrap; }
-  .hmap-mode { height: 34px; padding: 0 9px; font-size: 13px; }
-  .hmap-close { width: 34px; height: 34px; }
   .tool-map span { display: none; }
   .tool-map { padding: 0 9px; }
 }
 
-/* a touch tablet gets the same thumb targets as a phone */
 @media (hover: none) and (pointer: coarse) {
-  .hmap-mode { height: 44px; }
-  .hmap-close { width: 44px; height: 44px; }
+  .hmap-hit .hmap-tap { pointer-events: all; }
 }
-
 @media (max-width: 700px) {
   .hmap-sheet { padding: calc(12px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom)); }
+  /* the drawn key sits in the east empty quarter, outside the portrait crop */
+  .hmap-svg .hmap-key { display: none; }
   /* the head stacks on a phone: title first, the controls beneath it, so the
      actions never squeeze the plate into a column of single words */
   .hmap-head { flex-direction: column; align-items: stretch; gap: 9px; }
-  .hmap-head-actions { justify-content: flex-end; }
+  .hmap-head-actions { justify-content: flex-end; align-self: flex-end; }
   .hmap-folio { display: none; }
   .hmap-title { font-size: 22px; line-height: 1.08; }
+  body.is-ur .hmap-title { font-size: 20px; }
   .hmap-note { display: none; }
   .hmap-here { margin-top: 7px; gap: 8px; }
   .hmap-here-name { font-size: 18px; }
-  .hmap-mode { height: 44px; padding: 0 11px; font-size: 13px; }
-  .hmap-close { width: 44px; height: 44px; }
+  .hmap-3d .hmap-mode-label { display: none; }
+  .hmap-3d { width: 44px; padding: 0; justify-content: center; }
   /* the viewBox zoom carries the framing: the sheet fills the phone at every
      depth, so nothing pans and nothing needs a scroll rail */
   .hmap-frame { overflow: hidden; align-items: center; padding: 8px 0; }
@@ -252,6 +324,41 @@ body.is-ur .hmap-foot p { font-family: var(--urdu); line-height: 1.9; }
   .hmap-foot { flex-direction: column; gap: 2px; margin-top: auto; }
 }
 
+/* a landscape phone has width but no height: the running head moves to a
+   rail and the sheet takes the rest, instead of losing 132 px to a stack */
+@media (max-height: 560px) and (orientation: landscape) and (max-width: 1199px) {
+  .hmap-sheet {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "head frame" "foot frame";
+    gap: 0 18px;
+    padding: calc(12px + env(safe-area-inset-top)) 16px calc(12px + env(safe-area-inset-bottom));
+  }
+  .hmap-head {
+    grid-area: head;
+    flex-direction: column; align-items: stretch; gap: 6px;
+  }
+  .hmap-heading { min-width: 0; }
+  .hmap-folio { display: none; }
+  .hmap-title { font-size: 20px; line-height: 1.1; }
+  .hmap-note { display: none; }
+  .hmap-here { flex-wrap: wrap; gap: 6px 9px; margin-top: 1px; }
+  .hmap-here-name { font-size: 17px; }
+  .hmap-here-place { white-space: normal; }
+  .hmap-head-actions { justify-content: flex-start; align-self: flex-start; gap: 0; margin-top: 4px; }
+  .hmap-3d .hmap-mode-label { display: none; }
+  .hmap-3d { width: 44px; padding: 0; justify-content: center; }
+  .hmap-frame { grid-area: frame; padding: 0; min-height: 0; }
+  .hmap-foot {
+    grid-area: foot;
+    flex-direction: column; align-items: flex-start; justify-content: flex-end;
+    gap: 2px; border-top: 0; padding-top: 0; align-self: end;
+    font-size: 11px;
+  }
+  .hmap-foot p { max-width: 100%; }
+  .hmap-levant { margin-top: 2px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .hmap-m, .hmap-g { transition: none; }
 }

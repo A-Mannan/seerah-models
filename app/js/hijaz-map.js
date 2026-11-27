@@ -27,7 +27,7 @@
     { key: 'khaybar', x: 300, y: 150, lx: 314, ly: 154, en: 'Khaybar', ar: 'خيبر',   ur: 'خیبر' },
     { key: 'makkah',  x: 280, y: 492, lx: 292, ly: 530, lead: 'M282,496 L289,520', en: 'Makkah',  ar: 'مكة',    ur: 'مکہ',  square: true },
     { key: 'hunayn',  x: 312, y: 476, lx: 330, ly: 462, lead: 'M318,470 L326,464', en: 'Hunayn', ar: 'حنين', ur: 'حنین' },
-    { key: 'mutah',   x: 790, y: 120, lx: 804, ly: 116, en: 'Mutah',  ar: 'مؤتة',   ur: 'مؤتہ', inset: true }
+    { key: 'mutah',   x: 790, y: 120, lx: 804, ly: 116, en: 'Muʿtah', ar: 'مؤتة',   ur: 'مؤتہ', inset: true }
   ];
 
   /* where each field's sheet opens: centre and zoom of the viewBox move */
@@ -40,11 +40,6 @@
     makkah:  { cx: 292, cy: 486, s: 2.4 },
     hunayn:  { cx: 300, cy: 482, s: 2.8 },
     mutah:   { cx: 786, cy: 126, s: 2.7 }
-  };
-  /* a portrait crop for the one field that is a road: the sheet on a phone
-     has more height than width, and the migration runs north along the coast */
-  var FOCUS_PHONE = {
-    hijrah: [70, 142, 344, 492]
   };
 
   var T = {
@@ -74,13 +69,18 @@
     var glyph = f.square
       ? 'M' + (f.x - 4.5) + ',' + (f.y - 4.5) + 'h9v9h-9z'
       : 'M' + f.x + ',' + (f.y - 7.5) + 'L' + (f.x + 7) + ',' + f.y + 'L' + f.x + ',' + (f.y + 7.5) + 'L' + (f.x - 7) + ',' + f.y + 'Z';
+    /* the whole name is the door, not just the 14 px diamond: the two clear
+       pads are inert on a pointer device and take over on a phone */
     return '<g class="hmap-m hmap-field" data-key="' + f.key + '">' +
       '<a class="hmap-hit" href="' + link + '" tabindex="0" role="link" aria-label="' + f.en + ', ' + T.en.ariaFocus + '">' +
-      '<path class="hmap-g" d="' + glyph + '"/></a>' +
       (f.lead ? '<path class="hmap-leader" d="' + f.lead + '"/>' : '') +
+      '<circle class="hmap-tap" cx="' + f.x + '" cy="' + f.y + '" r="18"/>' +
+      '<path class="hmap-g" d="' + glyph + '"/>' +
+      '<rect class="hmap-tap" x="' + (lx - 4) + '" y="' + (ly - 16) + '" width="104" height="50" rx="2"/>' +
       text(lx, ly, 'hmap-en', f.en, f.ur, 'start') +
       '<text class="hmap-ar" x="' + lx + '" y="' + (ly + 15) + '"' +
       ' lang="ar" dir="rtl">' + f.ar + '</text>' +
+      '</a>' +
       '</g>';
   }
 
@@ -107,6 +107,10 @@
       '<path class="hmap-lining hmap-lining2" d="' + lining2 + '"/>' +
       /* the dunes: a quiet hatch where nothing else is drawn */
       '<g class="hmap-dunes">' +
+        /* the quarter east of Badr: the focus crop must not read as blank paper */
+        '<path d="M340,318 h12 M364,312 h9 M350,338 h10"/>' +
+        '<path d="M356,386 h11 M380,380 h9 M366,404 h10"/>' +
+        '<path d="M344,262 h10 M368,256 h12 M352,280 h9"/>' +
         '<path d="M420,300 h11 M444,296 h9 M470,304 h12"/>' +
         '<path d="M520,430 h12 M546,424 h9 M510,446 h10"/>' +
         '<path d="M600,250 h10 M624,244 h12 M608,266 h9"/>' +
@@ -131,7 +135,7 @@
       /* the road is itself a field: its label is the door and the focus mark */
       '<g class="hmap-m hmap-field hmap-route" data-key="hijrah">' +
         '<a class="hmap-hit" href="' + (links.hijrah || '#') + '" role="link" aria-label="the Hijrah, open the model">' +
-          '<rect class="hmap-route-hit" x="184" y="444" width="116" height="38"/>' +
+          '<rect class="hmap-route-hit" x="184" y="438" width="116" height="52"/>' +
         '</a>' +
         '<text class="hmap-hijrah-t" x="200" y="462" data-en="the Hijrah · 1 AH" data-ur="ہجرت · ۱ ہجری">the Hijrah · 1 AH</text>' +
         '<text class="hmap-hijrah-ar" x="200" y="476" lang="ar" dir="rtl">الهجرة</text>' +
@@ -224,11 +228,43 @@
       var y = Math.max(0, Math.min(H - h, box[1]));
       return [x, y, w, h];
     }
+    function frameAspect() {
+      var r = svgEl.getBoundingClientRect();
+      return (r.width > 0 && r.height > 0) ? r.width / r.height : W / H;
+    }
+    /* a phone holds a portrait sheet. The crop takes the frame's own aspect,
+       so the drawing fills it instead of floating as a letterboxed strip;
+       the viewBox is still a camera move, not a second drawing. */
+    function portraitCrop(cx, cy, width) {
+      var a = frameAspect();
+      if (a >= 1) return null;
+      var w = Math.max(70, Math.min(W, width));
+      var h = w / a;
+      if (h > H) { h = H; w = h * a; }
+      return clampBox([cx - w / 2, cy - h / 2, w, h]);
+    }
     function targetBox(key) {
-      if (window.innerWidth <= 700 && FOCUS_PHONE[key]) return clampBox(FOCUS_PHONE[key]);
       var f = FOCUS[key];
       if (!f) return [0, 0, W, H];
+      var a = frameAspect();
+      if (a < 1) {
+        /* a portrait frame takes a portrait crop: 300 units on a phone (large
+           names, one field), 408 on a tablet (the field and its neighbours) */
+        var crop = portraitCrop(f.cx, f.cy, window.innerWidth <= 700 ? 300 : 408);
+        if (crop) return crop;
+      }
       return clampBox([f.cx - W / f.s / 2, f.cy - H / f.s / 2, W / f.s, H / f.s]);
+    }
+    function surveyBox() {
+      var a = frameAspect();
+      if (a < 1) {
+        /* the west sheet: the shore road and every field except Muʿtah,
+           whose Levant door is printed in the foot. The crop fills the frame;
+           on a landscape screen the whole sheet still fits as an overview. */
+        var crop = portraitCrop(260, H / 2, Math.max(300, H * a));
+        if (crop) return crop;
+      }
+      return [0, 0, W, H];
     }
     function curBox() {
       var v = (svgEl.getAttribute('viewBox') || '0 0 ' + W + ' ' + H).split(/\s+/).map(Number);
@@ -256,7 +292,11 @@
       }
     }
     function setBox(box) {
-      svgEl.setAttribute('viewBox', clampBox(box).map(function (n) { return n.toFixed(2); }).join(' '));
+      var b = clampBox(box);
+      svgEl.setAttribute('viewBox', b.map(function (n) { return n.toFixed(2); }).join(' '));
+      /* a cropped view hides a mark whose name had to be culled, so the sheet
+         never shows an unlabeled brass diamond */
+      svgEl.classList.toggle('is-crop', b[2] < W - 1 || b[3] < H - 1);
       cullText();
     }
     function stop() { if (raf) { window.cancelAnimationFrame(raf); raf = null; } }
@@ -374,8 +414,8 @@
       mode = 'survey';
       root.classList.remove('is-focus');
       svgEl.classList.remove('has-focus');
-      if (instant) { stop(); setBox([0, 0, W, H]); }
-      else tweenBox([0, 0, W, H]);
+      if (instant) { stop(); setBox(surveyBox()); }
+      else tweenBox(surveyBox());
       if (opts.onMode) opts.onMode('survey');
     }
 
@@ -401,9 +441,20 @@
     }
 
     /* the sheet is measured when it becomes visible: a dialog that opens
-       after mount gets the same label cull as a resize */
-    if (window.ResizeObserver) new ResizeObserver(cullText).observe(svgEl);
-    else window.addEventListener('resize', cullText);
+       after mount gets the same label cull as a resize. If the frame's shape
+       changes (phone rotation), a structured view refits; a free pan is the
+       reader's and is left alone. */
+    var lastAspect = 0;
+    function handleResize() {
+      cullText();
+      var a = frameAspect();
+      if (Math.abs(a - lastAspect) < 0.06) return;
+      lastAspect = a;
+      if (mode === 'focus') { stop(); setBox(targetBox(currentKey)); }
+      else if (mode === 'survey') { stop(); setBox(surveyBox()); }
+    }
+    if (window.ResizeObserver) new ResizeObserver(handleResize).observe(svgEl);
+    else window.addEventListener('resize', handleResize);
 
     return {
       setCurrent: setCurrent,

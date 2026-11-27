@@ -2863,7 +2863,11 @@
     var d = LABELS[lang] || LABELS.en;
     LANDL.forEach(function (it) { it.el.textContent = d[it.k] || it.el.textContent; });
     ULABS.forEach(function (it) { it.el.textContent = d[it.u.k] || it.el.textContent; });
-    MAP_STOPS.forEach(function (st) { st.el.textContent = d['map_' + st.key] || st.el.textContent; });
+    MAP_STOPS.forEach(function (st) {
+      var n = st.el.querySelector('.map-stop-label');
+      if (n) n.textContent = d['map_' + st.key] || n.textContent;
+    });
+    if (MAP.measure) MAP.measure();
   }
   setLang('en');
 
@@ -3419,7 +3423,8 @@
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'map-stop';
-      b.textContent = LABELS.en['map_' + st.key] || st.key;
+      b.innerHTML = '<span class="map-stop-label"></span><span class="map-stop-pad" aria-hidden="true"></span>';
+      b.querySelector('.map-stop-label').textContent = LABELS.en['map_' + st.key] || st.key;
       b.addEventListener('click', function () { chooseStop(st); });
       if (labelBoxMap) labelBoxMap.appendChild(b);
       st.el = b;
@@ -3688,11 +3693,12 @@
       /* labels: project, avoid each other, mark the current station */
       var w = window.innerWidth, h = window.innerHeight;
       var rects = [];
-      var plate = document.querySelector('.map-plate');
-      if (plate) {
-        var pr = plate.getBoundingClientRect();
-        if (pr.width) rects.push([pr.left - 12, pr.top - 12, pr.right + 12, pr.bottom + 12]);
-      }
+      ['.map-plate', '.map-legend', '.map-actions'].forEach(function (sel) {
+        var n = document.querySelector(sel);
+        if (!n) return;
+        var rr = n.getBoundingClientRect();
+        if (rr.width) rects.push([rr.left - 12, rr.top - 12, rr.right + 12, rr.bottom + 12]);
+      });
       for (var i2 = 0; i2 < MAP_STOPS.length; i2++) {
         var st = MAP_STOPS[i2];
         _v.copy(st.anchor).project(camera);
@@ -3744,6 +3750,7 @@
       document.fonts.ready.then(function () { measureStops(); }).catch(function () {});
     }
     measureStops();
+    MAP.measure = measureStops;
 
     BATTLE.setMap = setMap;
     BATTLE.mapInfo = function () {
@@ -3751,7 +3758,7 @@
         on: MAP.on,
         s: +MAP.s.toFixed(3),
         stops: MAP_STOPS.map(function (st) {
-          return { key: st.key, ph: st.ph, s: +st.s.toFixed(3), at: [st.x, +st.gy.toFixed(1), st.z], label: st.el.textContent, vis: st.el.style.visibility !== 'hidden' };
+          return { key: st.key, ph: st.ph, s: +st.s.toFixed(3), at: [st.x, +st.gy.toFixed(1), st.z], label: (st.el.querySelector('.map-stop-label') || st.el).textContent, vis: st.el.style.visibility !== 'hidden' };
         })
       };
     };

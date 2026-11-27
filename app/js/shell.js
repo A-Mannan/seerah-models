@@ -102,11 +102,13 @@
       map3d: '3D survey',
       mapKicker: 'the seerah atlas',
       mapTitle: 'the Ḥijāz · a survey',
-      mapNote: 'bearings true to the country · distances compressed · Mutah continues on the Levant sheet',
+      mapNote: 'bearings true to the country · distances compressed · Muʿtah continues on the Levant sheet',
       mapWhole: 'the whole road',
       mapHere: 'your field',
       mapRoute: 'the route',
       mapFoot: 'the Hijrah follows the sea-shore road the guide took (HIJ-015) · every ledger on this map awaits owner review',
+      mapLevant: 'Muʿtah · the Levant sheet',
+      mapClose: 'close',
       ethic: 'Faceless figures · the Prophet <span class="hon" lang="ar">ﷺ</span> is never depicted.',
       keys: '<b>space</b> play · <b>b</b> index · <b>m</b> map · <b>esc</b> close',
       brand: 'badr <em>· the battle</em>',
@@ -142,6 +144,8 @@
       mapHere: 'آپ کا میدان',
       mapRoute: 'راہ',
       mapFoot: 'ہجرت اُسی ساحل کے راستے پر ہے جو رہنما نے اختیار کیا (HIJ-015) · رجسٹر جائزۂِ مالک کے منتظر ہیں',
+      mapLevant: 'مؤتہ · شام کا شیٹ',
+      mapClose: 'بند کریں',
       ethic: 'تمام شکلیں بے چہرہ ہیں؛ نبی <span class="hon" lang="ar">ﷺ</span> کو کبھی نہیں دکھایا گیا۔',
       keys: '<b>اسپیس</b> چلائیں · <b>← →</b> آگے پیچھے · <b>b</b> معرکے · <b>m</b> نقشہ · <b>esc</b> بند',
       brand: 'بدر <em>· معرکۂ بدر</em>',
@@ -362,6 +366,9 @@
     var paintMapHeadFn = null;
     var mapMode = 'focus';
     if (mapBtn && window.HIJAZ_MAP) {
+      var GLYPH_WHOLE = '<svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M2 6V2h4M12 2h4v4M16 12v4h-4M6 16H2v-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      var GLYPH_FIELD = '<svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M9 3.8l5.2 5.2L9 14.2 3.8 9z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="9" cy="9" r="1.3" fill="currentColor"/></svg>';
+      var GLYPH_3D = '<svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M9 2.2l6 3.5v6.6L9 15.8l-6-3.5V5.7z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M3 5.7L9 9.2l6-3.5M9 9.2v6.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>';
       var mapDialog = el('dialog', 'hmap');
       mapDialog.id = 'hmapDialog';
       mapDialog.setAttribute('aria-labelledby', 'hmapTitle');
@@ -393,11 +400,12 @@
       if ((page.key || 'badr') === 'hijrah' && window.BATTLE && BATTLE.setMap) {
         map3d = el('button', 'hmap-mode hmap-3d');
         map3d.type = 'button';
+        map3d.innerHTML = '<span class="hmap-mode-glyph">' + GLYPH_3D + '</span><span class="hmap-mode-label"></span>';
         mapActions.appendChild(map3d);
       }
       var mapModeBtn = el('button', 'hmap-mode');
       mapModeBtn.type = 'button';
-      mapModeBtn.setAttribute('aria-pressed', 'false');
+      mapModeBtn.innerHTML = '<span class="hmap-mode-glyph"></span><span class="hmap-mode-label"></span>';
       var mapClose = el('button', 'hmap-close');
       mapClose.type = 'button';
       mapClose.innerHTML = '<svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M1 1l12 12M13 1L1 13" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
@@ -408,7 +416,10 @@
       var mapFrame = el('div', 'hmap-frame');
       var mapFoot = el('div', 'hmap-foot');
       var mapFootP = el('p', 'hmap-foot-note');
+      var mapLevant = el('a', 'hmap-levant');
+      mapLevant.innerHTML = '<span></span><svg viewBox="0 0 26 14" aria-hidden="true" focusable="false"><path d="M0 7h23M17 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
       mapFoot.appendChild(mapFootP);
+      mapFoot.appendChild(mapLevant);
       mapSheet.appendChild(mapHead);
       mapSheet.appendChild(mapFrame);
       mapSheet.appendChild(mapFoot);
@@ -417,6 +428,10 @@
 
       var links = {};
       ATLAS.forEach(function (b) { links[b.key] = b.href; });
+      if (mapLevant) {
+        mapLevant.href = links.mutah || 'mutah/';
+        if ((page.key || 'badr') === 'mutah') mapLevant.hidden = true;
+      }
       mapApi = window.HIJAZ_MAP.mount(mapFrame, {
         links: links,
         current: page.key || 'badr',
@@ -430,25 +445,49 @@
       var hereMeta = null;
       ATLAS.forEach(function (b) { if (b.key === (page.key || 'badr')) hereMeta = b; });
 
+      /* the title keeps two voices and the note becomes a printed caption
+         strip: both are plain copy, split here rather than in nine pages */
+      function paintMapTitle(text) {
+        var parts = text.split(' · ');
+        if (parts.length > 1) {
+          mapTitleEl.innerHTML = parts[0] + ' <span class="hmap-title-kind">' + parts.slice(1).join(' · ') + '</span>';
+        } else {
+          mapTitleEl.textContent = text;
+        }
+      }
+      function paintMapNote(text) {
+        var parts = text.split(' · ');
+        var html = '';
+        for (var i = 0; i < parts.length; i++) {
+          if (i) html += '<i class="hmap-note-sep" aria-hidden="true"></i>';
+          html += '<span class="hmap-note-item">' + parts[i] + '</span>';
+        }
+        mapNote.innerHTML = html;
+      }
+
       function paintMapHead() {
         var t = T();
-        if (mapMode === 'focus' && hereMeta) {
-          mapTitleEl.textContent = t.mapTitle;
-          mapNote.textContent = t.mapNote;
+        var focused = mapMode === 'focus' && !!hereMeta;
+        paintMapTitle(t.mapTitle);
+        paintMapNote(t.mapNote);
+        if (focused) {
           hereYear.textContent = hereMeta.year[lang];
           hereName.textContent = hereMeta.name[lang];
           herePlace.textContent = '· ' + hereMeta.place[lang];
           mapHere.style.display = '';
-          mapModeBtn.textContent = t.mapWhole;
-          mapModeBtn.setAttribute('aria-pressed', 'false');
         } else {
-          mapTitleEl.textContent = t.mapTitle;
-          mapNote.textContent = t.mapNote;
           mapHere.style.display = 'none';
-          mapModeBtn.textContent = (page.key === 'hijrah') ? t.mapRoute : t.mapHere;
-          mapModeBtn.setAttribute('aria-pressed', 'true');
         }
+        /* the button names its destination: the road from a field, the field
+           from the road. The glyph echoes the map's own marks. */
+        var back = !focused;
+        var label = back ? ((page.key === 'hijrah') ? t.mapRoute : t.mapHere) : t.mapWhole;
+        mapModeBtn.querySelector('.hmap-mode-glyph').innerHTML = back ? GLYPH_FIELD : GLYPH_WHOLE;
+        mapModeBtn.querySelector('.hmap-mode-label').textContent = label;
+        mapModeBtn.setAttribute('aria-label', label);
         mapFootP.textContent = t.mapFoot;
+        if (mapLevant) mapLevant.querySelector('span').textContent = t.mapLevant;
+        mapClose.setAttribute('aria-label', t.mapClose);
       }
       function setMapMode(mode, instant) {
         mapMode = mode;
@@ -648,7 +687,10 @@
         var mk = document.querySelector('.hmap-folio-txt');
         if (mk) mk.textContent = t.mapKicker;
         if (mapClose) mapClose.setAttribute('aria-label', t.close);
-        if (map3d) map3d.textContent = t.map3d;
+        if (map3d) {
+          map3d.querySelector('.hmap-mode-label').textContent = t.map3d;
+          map3d.setAttribute('aria-label', t.map3d);
+        }
         mapApi.setLang(lang);
         if (paintMapHeadFn) paintMapHeadFn();
       }

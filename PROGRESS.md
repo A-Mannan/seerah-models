@@ -1,5 +1,41 @@
 # Progress
 
+## The survey sheet — both halves (local, not pushed)
+The 2D survey and the Hijrah's 3D survey were the last two surfaces still speaking an older
+dialect: a run-on note, a tab-like `the whole road` control, projected station labels under 44 px,
+and a landscape 3D plate that collided with the turn-upright card.
+
+### Shipped
+- **The 2D head is a printed running head now.** `the seerah atlas` is a brass small-caps folio
+  with a hairline rule out to the measure; the title has two voices — `the Ḥijāz` in ink and
+  *a survey* in italic brass; the bearings line is a caption strip of three clauses with brass
+  rules, not a sentence. The current field sits under its own hairline.
+- **The action is a real control.** `◈ YOUR FIELD` / `⤢ THE WHOLE ROAD` and the close share one
+  44 px bordered instrument with a brass spine and a hairline divider. The gate's map now opens on
+  the survey (its normal screen); a field is the zoom. The old vertical-rule text is gone.
+- **The sheet fits the frame.** A phone or portrait tablet takes a crop shaped like the frame:
+  the old letterboxed strip is gone, the focus keeps 300 units on a phone and 408 on a tablet, and
+  a survey fills any portrait frame. Cropped views hide a mark whose name had to be culled, so no
+  unlabeled brass diamonds. Field names carry 44 px clear pads; `Muʿtah` is spelled consistently.
+- **The 3D survey uses the same language.** Its plate has the folio rule, a 32 px route title and a
+  small-caps caption; a `KEY` legend replaces the plain block; `the drawn sheet` and `return to the
+  journey` are a 44 px bordered pair with map/play glyphs; station tags are 30 px paper plates with
+  46 px hit pads, and their collision pass now respects the plate, key and action pair.
+- **Landscape tells the truth.** On a landscape phone the 3D plate stands down so the turn-upright
+  prompt keeps its corner; the action pair, key and visible station tags remain.
+- **The 2D head copy keeps the project spelling**: `Muʿtah`, not `Mutah`, in the note, the inset
+  and the aria labels.
+
+### Verified
+- 2D map at 1440×900, 768×1024, 390×844 and 844×390; title/note/head measured (note 1 line at
+  1440, 2 at 768, hidden on phone), action pair 178–217 × 44, no horizontal overflow.
+- 3D survey at 1440×900, 390×844, 360×780 and 844×390, English and Urdu: plate 307/262/178 px,
+  action buttons 173/216 × 44, station tags 30 px (34 Urdu) with 46 px pads, no overflow; landscape
+  plate `display:none` and the turn card clear.
+- 27/27 route sweep clean on the final assets; lint 0 FAIL (the 7 model-grade WARN are the engine's
+  and hijrah.js's `shadowMap` matches plus the page's em-dash count); `node --check` clean.
+- Stamped every `?v=` to `20261129f`; regenerated the nine routes.
+
 ## Phone pass — the instrument at thumb scale (local, not pushed)
 The chrome was still desktop-first under 700 px: five bar tools at 26–40 px wide, a 103 × 67 key
 card over the field, a 36 px reset, 17–28 px timeline cells and a 38 px leave pill. The gate put

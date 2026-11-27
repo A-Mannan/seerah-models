@@ -10,9 +10,9 @@
 <link rel="icon" href="../assets/landing/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/landing/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/landing/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/landing/fonts/fonts.css?v=20261129d">
-<link rel="stylesheet" href="css/style.css?v=20261129d">
-<link rel="stylesheet" href="css/hijaz-map.css?v=20261129d">
+<link rel="stylesheet" href="../assets/landing/fonts/fonts.css?v=20261129f">
+<link rel="stylesheet" href="css/style.css?v=20261129f">
+<link rel="stylesheet" href="css/hijaz-map.css?v=20261129f">
 <style>
   /* the warm post grade is a daylight grade; under the stars it turns the blue
      night to sepia, so the scene drops it while the night key is up */
@@ -30,32 +30,47 @@
     .view-short { display: inline; }
   }
   /* the survey stage is printed on the same stone paper as the running head:
-     a plate caption, a key, a strip of station labels. No glass, no glow. */
+     a plate, a key, station tags. No glass, no glow. */
   .map-stage { position: fixed; inset: 0; z-index: 6; pointer-events: none; }
   .map-stage[hidden] { display: none; }
   .map-plate {
     position: absolute; left: var(--edge); top: calc(70px + env(safe-area-inset-top, 0px));
     max-width: 344px; padding: 13px 16px 14px 14px;
-    background: rgba(217, 216, 209, 0.95);
+    background: rgba(217, 216, 209, 0.97);
+    border: 1px solid var(--line);
     border-inline-start: 3px solid var(--brass-ink);
   }
   .map-folio {
-    margin: 0 0 5px; font-size: 12px; letter-spacing: 0.02em;
+    display: flex; align-items: center; gap: 8px;
+    margin: 0 0 8px;
+    font-family: var(--sans); font-size: 9.5px; font-weight: 600;
+    line-height: 1; letter-spacing: 0.18em; text-transform: uppercase;
     color: var(--brass-ink);
   }
+  .map-folio::after { content: ''; flex: 1 1 auto; height: 1px; background: var(--line-soft); margin-inline-start: 4px; }
   .map-title {
-    margin: 0; font-family: var(--display); font-weight: 400; font-size: 32px; line-height: 1.1;
+    margin: 0; font-family: var(--display); font-weight: 400; font-size: 32px; line-height: 1.06;
     color: var(--ink); letter-spacing: -0.01em;
   }
   .map-sub {
-    margin: 7px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--ink-3);
+    margin: 8px 0 0;
+    font-family: var(--sans); font-size: 10px; font-weight: 600;
+    line-height: 1.4; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ink-3);
   }
   .map-legend {
     position: absolute; left: var(--edge); bottom: calc(132px + env(safe-area-inset-bottom, 0px));
-    display: grid; gap: 7px; font-size: 12px; color: var(--ink-2);
-    padding: 10px 13px 11px;
-    background: rgba(217, 216, 209, 0.95);
+    display: grid; gap: 6px; font-size: 11px; color: var(--ink-2);
+    padding: 0 12px 10px;
+    background: rgba(217, 216, 209, 0.97);
+    border: 1px solid var(--line);
     border-inline-start: 2px solid var(--brass-ink);
+  }
+  .map-legend::before {
+    content: 'key'; display: block; margin: 0 -12px 6px; padding: 6px 12px 5px;
+    border-bottom: 1px solid var(--line-soft);
+    font-family: var(--sans); font-size: 9px; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--brass-ink);
   }
   .map-legend p { margin: 0; display: flex; align-items: center; gap: 9px; }
   .map-key-route { width: 18px; height: 2px; background: var(--brass-ink); }
@@ -63,33 +78,46 @@
   .map-key-token { width: 7px; height: 7px; transform: rotate(45deg); background: var(--brass-ink); }
   .map-actions {
     position: absolute; right: var(--edge); top: calc(70px + env(safe-area-inset-top, 0px));
-    display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
     pointer-events: auto; text-align: end;
   }
-  .map-actions-row { display: flex; gap: 8px; }
+  .map-hint {
+    margin: 0; font-family: var(--sans); font-size: 9.5px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3);
+    white-space: nowrap; padding: 7px 11px; background: rgba(217, 216, 209, 0.97);
+    border: 1px solid var(--line-soft);
+    border-inline-end: 2px solid var(--brass-ink);
+  }
+  .map-actions-row {
+    display: flex; gap: 0; height: 44px;
+    border: 1px solid var(--line);
+    background: rgba(217, 216, 209, 0.97);
+  }
+  .map-actions-row > :first-child { border-inline-start: 2px solid var(--brass-ink); }
   .map-btn {
-    appearance: none; border: 0; border-inline-start: 2px solid var(--brass-ink);
-    background: rgba(217, 216, 209, 0.95);
-    color: var(--ink); font: inherit; font-size: 12.5px; padding: 10px 14px 10px 12px;
-    cursor: pointer;
+    appearance: none; border: 0; border-inline-start: 1px solid var(--line-soft);
+    background: transparent; color: var(--ink);
+    font-family: var(--sans); font-size: 10.5px; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    height: 44px; padding: 0 14px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
     transition: background 0.15s var(--ease), color 0.15s var(--ease);
   }
   .map-btn:hover { background: var(--ink); color: var(--page); }
-  .map-hint {
-    margin: 0; font-size: 12px; color: var(--ink-3); white-space: nowrap;
-    padding: 7px 13px; background: rgba(217, 216, 209, 0.95);
-    border-inline-end: 2px solid var(--brass-ink);
-  }
+  .map-btn:focus-visible { outline: 2px solid var(--brass-ink); outline-offset: -3px; }
+  .map-btn-glyph { width: 15px; height: 15px; flex: none; color: var(--brass-ink); }
+  .map-btn:hover .map-btn-glyph { color: var(--page); }
   .map-labels { position: absolute; inset: 0; }
   .map-stop {
     position: absolute; transform: translate(-50%, -50%);
-    appearance: none; border: 0; border-inline-start: 2px solid var(--brass-ink);
-    background: rgba(217, 216, 209, 0.95);
-    padding: 4px 9px 4px 8px; margin: 0;
+    appearance: none; border: 1px solid var(--line-soft); border-inline-start: 2px solid var(--brass-ink);
+    background: rgba(217, 216, 209, 0.97);
+    padding: 6px 10px 6px 9px; margin: 0; min-height: 30px;
     color: var(--ink); font: inherit; font-size: 12px; font-weight: 500; letter-spacing: 0.005em;
     cursor: pointer; pointer-events: auto; white-space: nowrap;
     display: flex; align-items: center; gap: 7px;
   }
+  .map-stop-pad { position: absolute; inset: -8px -6px; }
   .map-stop::before {
     content: ""; width: 6px; height: 6px; flex: none; border-radius: 50%;
     border: 1.4px solid var(--brass-ink);
@@ -101,7 +129,6 @@
   .map-stop:hover::before, .map-stop:focus-visible::before { background: var(--page); transform: scale(1.2); }
   .map-stop.is-now { background: var(--brass-ink); color: #f2ecd8; }
   .map-stop.is-now::before { background: #f2ecd8; }
-  /* the travelling pip: one quiet brass echo, no glow */
   .map-stop.is-now::after {
     content: ""; position: absolute; left: 7px; top: 50%; width: 6px; height: 6px;
     margin-top: -3px; border-radius: 50%; border: 1px solid rgba(242, 236, 216, 0.8);
@@ -117,7 +144,7 @@
   @media (max-width: 700px) {
     .map-title { font-size: 24px; }
     .map-plate { top: calc(62px + env(safe-area-inset-top, 0px)); max-width: 262px; }
-    .map-sub { font-size: 11.5px; }
+    .map-sub { font-size: 9.5px; }
     .map-legend { display: none; }
     .map-actions {
       top: auto; right: auto; left: var(--edge);
@@ -125,12 +152,22 @@
       align-items: flex-start; text-align: start;
     }
     .map-hint { display: none; }
-    .map-stop { font-size: 11.5px; padding: 4px 8px 4px 7px; }
+    .map-actions-row { flex-direction: column; height: auto; }
+    .map-btn { width: 100%; }
+    .map-actions-row .map-btn + .map-btn { border-top: 1px solid var(--line-soft); }
+    .map-stop { font-size: 11.5px; padding: 6px 9px; }
   }
-  body.is-ur .map-folio { font-family: var(--urdu); font-size: 12.5px; line-height: 2; letter-spacing: 0; }
+  /* a landscape phone cannot carry the plate and the turn-upright card at
+     once: the sheet title stands down, the prompt keeps its corner */
+  @media (max-height: 560px) and (orientation: landscape) {
+    body.is-map .map-plate { display: none; }
+  }
+  body.is-ur .map-folio { font-family: var(--urdu); font-size: 12px; line-height: 2; letter-spacing: 0; text-transform: none; }
   body.is-ur .map-title { font-family: var(--urdu); font-size: 30px; line-height: 1.6; }
-  body.is-ur .map-sub { font-family: var(--urdu); font-size: 12.5px; line-height: 2; }
-  body.is-ur .map-btn { font-family: var(--urdu); font-size: 13px; line-height: 1.9; padding-block: 7px; }
+  body.is-ur .map-sub { font-family: var(--urdu); font-size: 12px; line-height: 2; letter-spacing: 0; text-transform: none; }
+  body.is-ur .map-legend::before { content: 'کلید'; font-family: var(--urdu); font-size: 11px; letter-spacing: 0; line-height: 1.6; }
+  body.is-ur .map-btn { font-family: var(--urdu); font-size: 13px; line-height: 1.9; letter-spacing: 0; text-transform: none; }
+  body.is-ur .map-hint { font-family: var(--urdu); font-size: 12px; letter-spacing: 0; text-transform: none; }
   body.is-ur .map-stop { font-family: var(--urdu); font-size: 13px; line-height: 1.55; }
   @media (max-width: 700px) { body.is-ur .map-title { font-size: 24px; } }
 </style>
@@ -202,8 +239,14 @@
   <div class="map-actions">
     <p class="map-hint" data-i18n="surveyHint">drag to turn the sheet · scroll to zoom · choose a station</p>
     <div class="map-actions-row">
-      <button id="mapSheet" class="map-btn" type="button" data-i18n="surveySheet">the drawn sheet</button>
-      <button id="mapFilm" class="map-btn" type="button" data-i18n="surveyFilm">return to the journey</button>
+      <button id="mapSheet" class="map-btn" type="button" data-i18n-aria="surveySheet">
+        <svg class="map-btn-glyph" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.5 3.8l4.3-1.9 4.4 1.9 4.3-1.9v10.3l-4.3 1.9-4.4-1.9-4.3 1.9zM5.8 1.9v10.3M10.2 3.8v10.3" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+        <span class="map-btn-label" data-i18n="surveySheet">the drawn sheet</span>
+      </button>
+      <button id="mapFilm" class="map-btn" type="button" data-i18n-aria="surveyFilm">
+        <svg class="map-btn-glyph" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 2.5l10 5.5-10 5.5z" fill="currentColor"/></svg>
+        <span class="map-btn-label" data-i18n="surveyFilm">return to the journey</span>
+      </button>
     </div>
   </div>
 </section>
@@ -251,12 +294,12 @@
   the Prophet ﷺ is never depicted. Every claim traces to data/ledger/hijrah.json.</p>
 </noscript>
 
-<script src="assets/three.min.js?v=20261129d"></script>
-<script src="js/audio.js?v=20261129d" defer></script>
-<script src="js/engine.js?v=20261129d" defer></script>
-<script src="js/hijrah.js?v=20261129d" defer></script>
-<script src="js/hijrah-page.js?v=20261129d" defer></script>
-<script src="js/hijaz-map.js?v=20261129d" defer></script>
-<script src="js/shell.js?v=20261129d" defer></script>
+<script src="assets/three.min.js?v=20261129f"></script>
+<script src="js/audio.js?v=20261129f" defer></script>
+<script src="js/engine.js?v=20261129f" defer></script>
+<script src="js/hijrah.js?v=20261129f" defer></script>
+<script src="js/hijrah-page.js?v=20261129f" defer></script>
+<script src="js/hijaz-map.js?v=20261129f" defer></script>
+<script src="js/shell.js?v=20261129f" defer></script>
 </body>
 </html>

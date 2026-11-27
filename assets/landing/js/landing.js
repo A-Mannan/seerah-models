@@ -144,6 +144,8 @@
      hrefs are the markers' targets, so the map can never drift from the doors
      it stands beside. One control gives the whole road back. */
   if (mapBtn && window.HIJAZ_MAP) {
+    var GLYPH_WHOLE = '<svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M2 6V2h4M12 2h4v4M16 12v4h-4M6 16H2v-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var GLYPH_FIELD = '<svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M9 3.8l5.2 5.2L9 14.2 3.8 9z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="9" cy="9" r="1.3" fill="currentColor"/></svg>';
     var links = {};
     Array.prototype.forEach.call(document.querySelectorAll('a[data-door]'), function (a) {
       links[a.getAttribute('data-door')] = a.getAttribute('href');
@@ -165,10 +167,10 @@
     var title = document.createElement('h2');
     title.className = 'hmap-title';
     title.id = 'hmapTitle';
-    title.textContent = 'the fields · a survey';
+    title.innerHTML = 'the fields <span class="hmap-title-kind">a survey</span>';
     var note = document.createElement('p');
     note.className = 'hmap-note';
-    note.textContent = 'bearings true to the country · distances compressed · Muʿtah continues on the Levant sheet';
+    note.innerHTML = '<span class="hmap-note-item">bearings true to the country</span><i class="hmap-note-sep" aria-hidden="true"></i><span class="hmap-note-item">distances compressed</span><i class="hmap-note-sep" aria-hidden="true"></i><span class="hmap-note-item">Muʿtah continues on the Levant sheet</span>';
     var here = document.createElement('p');
     here.className = 'hmap-here';
     var hereYear = document.createElement('span');
@@ -189,8 +191,7 @@
     var modeBtn = document.createElement('button');
     modeBtn.className = 'hmap-mode';
     modeBtn.type = 'button';
-    modeBtn.setAttribute('aria-pressed', 'false');
-    modeBtn.textContent = 'the whole road';
+    modeBtn.innerHTML = '<span class="hmap-mode-glyph"></span><span class="hmap-mode-label">the whole road</span>';
     var close = document.createElement('button');
     close.className = 'hmap-close';
     close.type = 'button';
@@ -207,6 +208,11 @@
     var footP = document.createElement('p');
     footP.textContent = 'the Hijrah follows the sea-shore road the guide took (HIJ-015) · every ledger on this map awaits owner review';
     foot.appendChild(footP);
+    var levant = document.createElement('a');
+    levant.className = 'hmap-levant';
+    levant.href = links.mutah || 'mutah/';
+    levant.innerHTML = '<span>Muʿtah · the Levant sheet</span><svg viewBox="0 0 26 14" aria-hidden="true" focusable="false"><path d="M0 7h23M17 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+    foot.appendChild(levant);
     sheet.appendChild(head);
     sheet.appendChild(frame);
     sheet.appendChild(foot);
@@ -229,13 +235,14 @@
         hereName.textContent = field.name;
         herePlace.textContent = '· ' + field.place;
         here.style.display = '';
-        modeBtn.textContent = 'the whole road';
-        modeBtn.setAttribute('aria-pressed', 'false');
       } else {
         here.style.display = 'none';
-        modeBtn.textContent = 'your field';
-        modeBtn.setAttribute('aria-pressed', 'true');
       }
+      var back = mapMode !== 'focus';
+      var label = back ? 'your field' : 'the whole road';
+      modeBtn.querySelector('.hmap-mode-glyph').innerHTML = back ? GLYPH_FIELD : GLYPH_WHOLE;
+      modeBtn.querySelector('.hmap-mode-label').textContent = label;
+      modeBtn.setAttribute('aria-label', label);
     }
     function setMode(mode, instant) {
       mapMode = mode;
@@ -244,9 +251,11 @@
       paintHead();
     }
     mapBtn.addEventListener('click', function () {
-      setMode('focus', true);
+      /* the survey is the gate's normal screen; a field is a zoom, not the
+         first thing the surveyor sees */
       if (typeof dialog.showModal === 'function') dialog.showModal();
       else dialog.setAttribute('open', '');
+      setMode('survey', true);
       mapBtn.setAttribute('aria-expanded', 'true');
       sheet.focus({ preventScroll: true });
     });
