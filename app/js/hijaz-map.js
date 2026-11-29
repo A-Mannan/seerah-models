@@ -1,10 +1,11 @@
 /* seerah-models · the Ḥijāz survey map.
-   One hand-drawn sheet shared by the gate and the seven model pages: the Red
-   Sea coast, the two holy cities, the caravan road north, and the fields of
-   the series as brass markers. The Hijrah is drawn along the sea-shore road
-   the guide took (HIJ-015, CERTAIN); bearings follow the country, distances
-   are compressed, and Muʿtah, a thousand kilometres north, continues on its
-   own Levant sheet, the way a survey carries what does not fit the frame.
+   One hand-drawn sheet shared by the gate and the eight model pages that carry
+   it: the Red Sea coast, the two holy cities, the caravan road north, and the
+   nine fields of the series as brass markers. The Hijrah is drawn along the
+   sea-shore road the guide took (HIJ-015, CERTAIN); bearings follow the
+   country, distances are compressed, and Muʿtah, a thousand kilometres north,
+   continues on its own Levant sheet, the way a survey carries what does not
+   fit the frame.
 
    The sheet opens where you stand: each model page focuses its own field
    (a viewBox move, so a phone gets the same close framing as a desk), the
@@ -21,11 +22,13 @@
      the open, never across a road). */
   var FIELDS = [
     { key: 'hijrah',  x: 200, y: 462, en: 'the Hijrah', ar: 'الهجرة', ur: 'ہجرت', route: true },
-    { key: 'badr',    x: 168, y: 326, lx: 184, ly: 352, en: 'Badr',    ar: 'بدر',    ur: 'بدر' },
-    { key: 'uhud',    x: 270, y: 218, lx: 286, ly: 210, en: 'Uhud',    ar: 'أُحد',   ur: 'اُحد' },
+    { key: 'badr',    x: 168, y: 326, lx: 184, ly: 352, lead: 'M172,332 L180,347', en: 'Badr',    ar: 'بدر',    ur: 'بدر' },
+    { key: 'uhud',    x: 270, y: 218, lx: 286, ly: 204, en: 'Uhud',    ar: 'أُحد',   ur: 'اُحد' },
     { key: 'khandaq', x: 244, y: 268, lx: 256, ly: 286, en: 'Khandaq', ar: 'الخندق', ur: 'خندق' },
     { key: 'khaybar', x: 300, y: 150, lx: 314, ly: 154, en: 'Khaybar', ar: 'خيبر',   ur: 'خیبر' },
-    { key: 'makkah',  x: 280, y: 492, lx: 292, ly: 530, lead: 'M282,496 L289,520', en: 'Makkah',  ar: 'مكة',    ur: 'مکہ',  square: true },
+    { key: 'masjid',  x: 262, y: 242, lx: 274, ly: 248, en: 'Masjid an-Nabawī', ar: 'المسجد النبوي', ur: 'مسجد نبوی',
+      city: { en: 'Madinah', ur: 'مدینہ', x: 246, y: 232, anchor: 'end' }, hitW: 142 },
+    { key: 'makkah',  x: 280, y: 492, lx: 292, ly: 530, lead: 'M282,496 L289,520', en: 'Makkah',  ar: 'مكة',    ur: 'مکہ' },
     { key: 'hunayn',  x: 312, y: 476, lx: 330, ly: 462, lead: 'M318,470 L326,464', en: 'Hunayn', ar: 'حنين', ur: 'حنین' },
     { key: 'mutah',   x: 790, y: 120, lx: 804, ly: 116, en: 'Muʿtah', ar: 'مؤتة',   ur: 'مؤتہ', inset: true }
   ];
@@ -37,6 +40,7 @@
     uhud:    { cx: 266, cy: 232, s: 2.5 },
     khandaq: { cx: 254, cy: 252, s: 2.6 },
     khaybar: { cx: 284, cy: 196, s: 2.2 },
+    masjid:  { cx: 268, cy: 242, s: 2.3 },
     makkah:  { cx: 292, cy: 486, s: 2.4 },
     hunayn:  { cx: 300, cy: 482, s: 2.8 },
     mutah:   { cx: 786, cy: 126, s: 2.7 }
@@ -47,13 +51,15 @@
       sea: 'the Red Sea', levant: 'to the Levant', road: 'the caravan road to the Levant',
       madinah: 'Madinah', taif: 'Taif', thawr: 'Thawr', levantSheet: 'the Levant sheet · distances compressed',
       keyRoute: 'the Hijrah · 1 AH', keyField: 'a field of the series', keyCity: 'a city', keyRoad: 'the caravan road',
-      sheet: 'the Ḥijāz · a survey', ariaFocus: 'open the model'
+      sheet: 'the Ḥijāz · a survey', ariaFocus: 'open the model',
+      mapAria: 'The Ḥijāz survey: the Red Sea coast, Madinah and Makkah, and the nine fields of the series'
     },
     ur: {
       sea: 'بحیرہ احمر', levant: 'شام کی طرف', road: 'شام کا قافلہ راستہ',
       madinah: 'مدینہ', taif: 'طائف', thawr: 'غارِ ثور', levantSheet: 'شام کا شیٹ · فاصلے مختصر',
       keyRoute: 'ہجرت · ۱ ہجری', keyField: 'سلسلے کا ایک میدان', keyCity: 'ایک شہر', keyRoad: 'قافلہ راستہ',
-      sheet: 'الحجاز · نقشہ', ariaFocus: 'نمونہ کھولیں'
+      sheet: 'الحجاز · نقشہ', ariaFocus: 'نمونہ کھولیں',
+      mapAria: 'الحجاز کا نقشہ: بحیرہ احمر کا ساحل، مدینہ اور مکہ، اور سلسلے کے نو میدان'
     }
   };
 
@@ -66,17 +72,21 @@
   function fieldMarker(f, link) {
     var lx = f.lx === undefined ? f.x + 13 : f.lx;
     var ly = f.ly === undefined ? f.y - 4 : f.ly;
-    var glyph = f.square
-      ? 'M' + (f.x - 4.5) + ',' + (f.y - 4.5) + 'h9v9h-9z'
-      : 'M' + f.x + ',' + (f.y - 7.5) + 'L' + (f.x + 7) + ',' + f.y + 'L' + f.x + ',' + (f.y + 7.5) + 'L' + (f.x - 7) + ',' + f.y + 'Z';
+    var glyph = 'M' + f.x + ',' + (f.y - 7.5) + 'L' + (f.x + 7) + ',' + f.y + 'L' + f.x + ',' + (f.y + 7.5) + 'L' + (f.x - 7) + ',' + f.y + 'Z';
+    var hitW = f.hitW || 104;
+    var hitTop = ly - 12;
+    var hitH = 50;
+    var spoken = (f.city ? f.city.en + ' · ' : '') + f.en;
     /* the whole name is the door, not just the 14 px diamond: the two clear
        pads are inert on a pointer device and take over on a phone */
     return '<g class="hmap-m hmap-field" data-key="' + f.key + '">' +
-      '<a class="hmap-hit" href="' + link + '" tabindex="0" role="link" aria-label="' + f.en + ', ' + T.en.ariaFocus + '">' +
+      '<a class="hmap-hit" href="' + link + '" tabindex="0" role="link" draggable="false" aria-label="' + spoken + ', ' + T.en.ariaFocus + '">' +
       (f.lead ? '<path class="hmap-leader" d="' + f.lead + '"/>' : '') +
       '<circle class="hmap-tap" cx="' + f.x + '" cy="' + f.y + '" r="18"/>' +
       '<path class="hmap-g" d="' + glyph + '"/>' +
-      '<rect class="hmap-tap" x="' + (lx - 4) + '" y="' + (ly - 16) + '" width="104" height="50" rx="2"/>' +
+      '<rect class="hmap-tap" x="' + (lx - 4) + '" y="' + (hitTop) + '" width="' + hitW + '" height="' + hitH + '" rx="2"/>' +
+      (f.city ? '<rect class="hmap-tap" x="' + (f.city.x - 62) + '" y="' + (f.city.y - 14) + '" width="66" height="28" rx="2"/>' +
+        text(f.city.x, f.city.y, 'hmap-tiny hmap-city-name', f.city.en, f.city.ur, f.city.anchor || 'start') : '') +
       text(lx, ly, 'hmap-en', f.en, f.ur, 'start') +
       '<text class="hmap-ar" x="' + lx + '" y="' + (ly + 15) + '"' +
       ' lang="ar" dir="rtl">' + f.ar + '</text>' +
@@ -97,7 +107,7 @@
     var lining = coast.replace(/L(\d+),/g, function (m, x) { return 'L' + (+x + 7) + ','; });
     var lining2 = coast.replace(/L(\d+),/g, function (m, x) { return 'L' + (+x + 16) + ','; });
     return (
-    '<svg class="hmap-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="The Ḥijāz: the Red Sea coast, Makkah and Madinah, and the fields of the series">' +
+    '<svg class="hmap-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" role="group" aria-label="' + T.en.mapAria + '">' +
       '<defs><path id="hmap-roadpath" d="' + ROAD + '" fill="none"/></defs>' +
       /* land, sea, the coast and its lining */
       '<rect class="hmap-land" x="0" y="0" width="' + W + '" height="' + H + '"/>' +
@@ -134,12 +144,12 @@
       '<path class="hmap-hijrah" d="M280,492 C284,502 288,509 290,514 C268,528 228,538 196,528 C174,520 162,506 166,494 C160,478 156,464 150,452 C146,438 148,426 150,414 C152,398 152,384 150,380 C152,368 156,356 168,338 C178,322 196,304 208,292 C218,280 228,268 242,254 C250,248 256,244 262,242"/>' +
       /* the road is itself a field: its label is the door and the focus mark */
       '<g class="hmap-m hmap-field hmap-route" data-key="hijrah">' +
-        '<a class="hmap-hit" href="' + (links.hijrah || '#') + '" role="link" aria-label="the Hijrah, open the model">' +
+        '<a class="hmap-hit" href="' + (links.hijrah || '#') + '" role="link" draggable="false" aria-label="the Hijrah, open the model">' +
           '<rect class="hmap-route-hit" x="184" y="438" width="116" height="52"/>' +
+          '<text class="hmap-hijrah-t" x="200" y="462" data-en="the Hijrah · 1 AH" data-ur="ہجرت · ۱ ہجری">the Hijrah · 1 AH</text>' +
+          '<text class="hmap-hijrah-ar" x="200" y="476" lang="ar" dir="rtl">الهجرة</text>' +
+          '<path class="hmap-leader" d="M198,458 C182,454 170,450 160,446"/>' +
         '</a>' +
-        '<text class="hmap-hijrah-t" x="200" y="462" data-en="the Hijrah · 1 AH" data-ur="ہجرت · ۱ ہجری">the Hijrah · 1 AH</text>' +
-        '<text class="hmap-hijrah-ar" x="200" y="476" lang="ar" dir="rtl">الهجرة</text>' +
-        '<path class="hmap-leader" d="M198,458 C182,454 170,450 160,446"/>' +
       '</g>' +
       '<g class="hmap-city">' +
       '<circle class="hmap-dot" cx="290" cy="514" r="2"/>' +
@@ -147,10 +157,7 @@
       text(260, 547, 'hmap-tiny', T.en.thawr, T.ur.thawr, 'end') +
       '</g>' +
       '<circle class="hmap-dot" cx="242" cy="254" r="1.8"/>' +
-      /* the cities */
-      '<g class="hmap-city"><circle cx="262" cy="242" r="5"/>' +
-      text(274, 246, 'hmap-en hmap-city-t', T.en.madinah, T.ur.madinah, 'start') +
-      '<text class="hmap-ar" x="274" y="261" lang="ar" dir="rtl">المدينة</text></g>' +
+      /* the city of Taif; Madinah is the mosque field above */
       '<g class="hmap-city"><circle cx="352" cy="490" r="3.2"/>' +
       '<path class="hmap-leader" d="M356,494 L382,536"/>' +
       text(386, 544, 'hmap-en hmap-city-t', T.en.taif, T.ur.taif, 'start') +
@@ -195,6 +202,12 @@
     var svgEl = root.querySelector('.hmap-svg');
     var inset = root.querySelector('.hmap-inset');
     root.setAttribute('lang', opts.lang || 'en');
+    svgEl.setAttribute('lang', opts.lang || 'en');
+    svgEl.setAttribute('aria-label', T[(opts.lang === 'ur') ? 'ur' : 'en'].mapAria);
+    /* the sheet is dragged, not read as running text: a press must never paint
+       a selection across every name on the plate */
+    svgEl.addEventListener('selectstart', function (e) { e.preventDefault(); });
+    svgEl.addEventListener('dragstart', function (e) { e.preventDefault(); });
     var mode = 'survey';
     var currentKey = opts.current || null;
     var raf = null;
@@ -336,6 +349,10 @@
     var drag = null;
     var pinch = null;
     svgEl.addEventListener('pointerdown', function (e) {
+      if (window.getSelection) {
+        var sel = window.getSelection();
+        if (sel && sel.rangeCount) sel.removeAllRanges();
+      }
       if (e.target.closest && e.target.closest('.hmap-hit')) return;
       if (!drag) drag = { pts: {}, last: null, moved: 0 };
       drag.pts[e.pointerId] = { x: e.clientX, y: e.clientY };
@@ -343,7 +360,18 @@
       if (Object.keys(drag.pts).length === 2) {
         var ids2 = Object.keys(drag.pts);
         var a = drag.pts[ids2[0]], b = drag.pts[ids2[1]];
-        pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), box: curBox() };
+        var rect0 = svgEl.getBoundingClientRect();
+        var box0 = curBox();
+        var rx0 = ((a.x + b.x) / 2 - rect0.left) / Math.max(1, rect0.width);
+        var ry0 = ((a.y + b.y) / 2 - rect0.top) / Math.max(1, rect0.height);
+        pinch = {
+          d: Math.hypot(a.x - b.x, a.y - b.y),
+          box: box0,
+          /* the sheet point under the fingers when the pinch starts: it stays
+             under them while they spread, so a phone zooms where it touches */
+          ax: box0[0] + rx0 * box0[2],
+          ay: box0[1] + ry0 * box0[3]
+        };
       }
       stop();
       svgEl.classList.add('is-grabbing');
@@ -358,7 +386,11 @@
         var d0 = Math.hypot(a.x - b.x, a.y - b.y);
         if (pinch.d > 0 && d0 > 0) {
           var s = pinch.d / d0;
-          setBox([pinch.box[0], pinch.box[1], pinch.box[2] * s, pinch.box[3] * s]);
+          var rect1 = svgEl.getBoundingClientRect();
+          var rx1 = ((a.x + b.x) / 2 - rect1.left) / Math.max(1, rect1.width);
+          var ry1 = ((a.y + b.y) / 2 - rect1.top) / Math.max(1, rect1.height);
+          var nw = pinch.box[2] * s, nh = pinch.box[3] * s;
+          setBox([pinch.ax - rx1 * nw, pinch.ay - ry1 * nh, nw, nh]);
           goFree();
         }
         return;
@@ -374,7 +406,16 @@
     });
     function endPointer(e) {
       if (drag && drag.pts) delete drag.pts[e.pointerId];
-      if (!drag || Object.keys(drag.pts).length === 0) {
+      if (!drag) return;
+      var left = Object.keys(drag.pts);
+      if (left.length === 1) {
+        /* one finger lifted: the other keeps the sheet, but from its own
+           current position, not from the lifted finger's last point */
+        drag.last = drag.pts[left[0]];
+        pinch = null;
+        return;
+      }
+      if (left.length === 0) {
         drag = null;
         pinch = null;
         svgEl.classList.remove('is-grabbing');
@@ -423,6 +464,7 @@
       root.setAttribute('lang', lang === 'ur' ? 'ur' : 'en');
       svgEl.setAttribute('lang', lang === 'ur' ? 'ur' : 'en');
       var dict = T[lang === 'ur' ? 'ur' : 'en'];
+      svgEl.setAttribute('aria-label', dict.mapAria);
       var texts = root.querySelectorAll('text[data-en]');
       for (var i = 0; i < texts.length; i++) {
         var t = texts[i];
@@ -435,7 +477,11 @@
         var a = g.querySelector('.hmap-hit');
         var f = null;
         for (var k = 0; k < FIELDS.length; k++) if (FIELDS[k].key === g.getAttribute('data-key')) f = FIELDS[k];
-        if (a && f) a.setAttribute('aria-label', (lang === 'ur' ? f.ur : f.en) + ', ' + dict.ariaFocus);
+        if (a && f) {
+          var nm = lang === 'ur' ? f.ur : f.en;
+          if (f.city) nm = (lang === 'ur' ? f.city.ur : f.city.en) + ' · ' + nm;
+          a.setAttribute('aria-label', nm + ', ' + dict.ariaFocus);
+        }
       });
       return dict;
     }

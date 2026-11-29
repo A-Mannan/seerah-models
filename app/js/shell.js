@@ -314,6 +314,17 @@
     /* A contents card, not a takeover: shown non-modally so the field stays
        visible and the reel keeps its place. The gate is where the full spread
        belongs; here, switching field is a side task. */
+    function fitAtlas() {
+      if (!atlas.open) return;
+      var sheetMode = window.matchMedia('(max-width: 700px), (hover: none) and (pointer: coarse)').matches;
+      if (sheetMode) { atlas.style.maxHeight = ''; return; }
+      var bar = document.querySelector('.bar');
+      var deck = document.querySelector('.deck');
+      if (!bar || !deck) return;
+      var top = bar.getBoundingClientRect().bottom + 10;
+      var avail = deck.getBoundingClientRect().top - top - 12;
+      atlas.style.maxHeight = Math.max(140, avail) + 'px';
+    }
     function openAtlas() {
       if (atlas.open) return;
       closeSpeed();
@@ -321,6 +332,7 @@
       document.body.classList.add('is-index-open');
       if (typeof atlas.show === 'function') atlas.show();
       else atlas.setAttribute('open', '');
+      fitAtlas();
       sheet.focus({ preventScroll: true });
       document.addEventListener('pointerdown', onAtlasOutside, true);
     }
@@ -347,7 +359,9 @@
       document.body.classList.remove('is-index-open');
       if (battlesBtn) {
         battlesBtn.setAttribute('aria-expanded', 'false');
-        battlesBtn.focus({ preventScroll: true });
+        /* the browser may restore focus to whatever held it before the card
+           opened; put it back on the trigger after that restore */
+        window.setTimeout(function () { battlesBtn.focus({ preventScroll: true }); }, 0);
       }
     });
     atlas.addEventListener('cancel', function () {
@@ -515,6 +529,13 @@
         if (!mapDialog.open) return;
         if (typeof mapDialog.close === 'function') mapDialog.close();
         else mapDialog.removeAttribute('open');
+        if (mapBtn) {
+          mapBtn.setAttribute('aria-expanded', 'false');
+          /* the native close restores focus to whatever opened the dialog; if
+             that was the index it can land on the wrong tool. Put it back on
+             the map door after the browser has finished its own restore. */
+          window.setTimeout(function () { mapBtn.focus({ preventScroll: true }); }, 0);
+        }
       }
       openMapFn = openMap;
       paintMapHeadFn = paintMapHead;
@@ -540,11 +561,12 @@
         });
       }
       mapClose.addEventListener('click', closeMap);
+      mapDialog.addEventListener('cancel', function (e) {
+        e.preventDefault();
+        closeMap();
+      });
       mapDialog.addEventListener('close', function () {
-        if (mapBtn) {
-          mapBtn.setAttribute('aria-expanded', 'false');
-          mapBtn.focus({ preventScroll: true });
-        }
+        if (mapBtn) mapBtn.setAttribute('aria-expanded', 'false');
       });
       mapDialog.addEventListener('click', function (e) {
         if (e.target === mapDialog) closeMap();
@@ -901,13 +923,17 @@
     /* ------------------------------ scrub */
     var scrubbing = false;
     function setScrub(frac) {
-      /* the track keeps one physical direction in both languages: the head
-         always runs left to right, so a language flip never reverses it */
-      if (scrubHead) scrubHead.style.left = (frac * 100).toFixed(2) + '%';
+      /* the head travels with the tape: left-to-right in English, right-to-left
+         in Urdu. The logical inset keeps the same formula in both directions. */
+      if (!scrubHead) return;
+      scrubHead.style.left = '';
+      scrubHead.style.insetInlineStart = (frac * 100).toFixed(2) + '%';
     }
     function fracFromEvent(e) {
       var r = timeline.getBoundingClientRect();
-      return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+      var raw = (e.clientX - r.left) / r.width;
+      var rtl = getComputedStyle(timeline).direction === 'rtl';
+      return Math.max(0, Math.min(1, rtl ? 1 - raw : raw));
     }
     if (timeline) {
       timeline.addEventListener('pointerdown', function (e) {
@@ -963,6 +989,11 @@
 
     /* ------------------------------ keyboard */
     document.addEventListener('keydown', function (e) {
+      if (atlas.open && e.key === 'Escape') {
+        e.preventDefault();
+        closeAtlas();
+        return;
+      }
       if (atlas.open) return;
       if (speedMenu && !speedMenu.hidden && e.key === 'Escape') {
         e.preventDefault();
@@ -974,8 +1005,11 @@
       if (e.code === 'Space') { e.preventDefault(); togglePlay(); return; }
       if (e.code === 'KeyB') { e.preventDefault(); openAtlas(); return; }
       if (e.code === 'KeyM' && openMapFn) { e.preventDefault(); openMapFn(); return; }
-      var back = 'ArrowLeft';
-      var fwd = 'ArrowRight';
+      /* the arrows follow the tape's reading direction: in Urdu the later
+         phase is to the left */
+      var rtlTape = lang === 'ur';
+      var back = rtlTape ? 'ArrowRight' : 'ArrowLeft';
+      var fwd = rtlTape ? 'ArrowLeft' : 'ArrowRight';
       if (e.code === fwd) B.seek(Math.min(1, B.frac() + 0.02));
       if (e.code === back) B.seek(Math.max(0, B.frac() - 0.02));
     });
@@ -1013,6 +1047,7 @@
     }
     window.addEventListener('resize', function () {
       syncReserved();
+      if (atlas.open) fitAtlas();
       requestAnimationFrame(fitSegNames);
       lastCaption = '';
       updateCaption(B.phaseInfo(B.frac()));

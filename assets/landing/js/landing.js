@@ -32,6 +32,7 @@
   };
 
   var active = 'badr';
+  var surveyMap = null;
   var frame = 2;
   var timer = null;
 
@@ -95,6 +96,7 @@
     if (!name || !FIELDS[name] || name === active) return;
     active = name;
     gate.setAttribute('data-battle', name);
+    if (surveyMap) surveyMap.setCurrent(name);
     /* the visible action follows the selection immediately, even when the
        caption is still settling */
     if (enterField) {
@@ -167,7 +169,7 @@
     var title = document.createElement('h2');
     title.className = 'hmap-title';
     title.id = 'hmapTitle';
-    title.innerHTML = 'the fields <span class="hmap-title-kind">a survey</span>';
+    title.innerHTML = 'the Ḥijāz <span class="hmap-title-kind">a survey</span>';
     var note = document.createElement('p');
     note.className = 'hmap-note';
     note.innerHTML = '<span class="hmap-note-item">bearings true to the country</span><i class="hmap-note-sep" aria-hidden="true"></i><span class="hmap-note-item">distances compressed</span><i class="hmap-note-sep" aria-hidden="true"></i><span class="hmap-note-item">Muʿtah continues on the Levant sheet</span>';
@@ -227,6 +229,7 @@
         paintHead();
       }
     });
+    surveyMap = map;
     var mapMode = 'focus';
     function paintHead() {
       var field = FIELDS[mapMode === 'focus' ? active : 'badr'];

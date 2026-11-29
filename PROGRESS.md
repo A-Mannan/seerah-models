@@ -1,5 +1,59 @@
 # Progress
 
+## Build at — the survey sheet holds still, the index fits, and the Urdu tape turns (local, not pushed)
+The 2D sheet painted a text selection across every name on the first drag; the atlas could sit
+under the deck in Urdu; the Masjid was missing from the map's nine fields; the Urdu timeline still
+ran left-to-right; the smallest chrome sat under the 11 px floor.
+
+### Shipped
+- **A drag is a drag, not a selection.** The sheet now carries `user-select: none`, guards
+  `selectstart`/`dragstart`, marks its links `draggable="false"` and clears a stale selection on
+  press. The grab state suppresses label hover, so sweeping the sheet no longer lights every name.
+- **The ninth field is on the map.** `Masjid an-Nabawī` now sits at Madinah (`FIELDS` + `FOCUS`),
+  with its own link, a small `Madinah` city line above the marker, a wider 44 px label pad and an
+  English/Urdu aria label. The gate map keeps its current field in step with the hovered or focused
+  door; all nine doors light their own field. Makkah's square mark is now the same field diamond as
+  the rest, so the key no longer carries an unexplained symbol.
+- **Urdu is placed, not mirrored.** The sheet keeps the drawing's left-to-right anchors while the
+  words read right-to-left (`direction: ltr` + `unicode-bidi: plaintext`), so labels no longer grow
+  back across their markers. The parallel Arabic line is hidden in Urdu (the Urdu name is already
+  in the same script). The timeline, scrub head, caption and arrow keys all run right-to-left;
+  a pinch keeps the sheet point under the fingers and the remaining finger no longer jumps when
+  one is lifted.
+- **The index fits above the deck.** The atlas measures the real deck and caps itself; the footer
+  is sticky, the Urdu footer stacks its ethic and shortcuts, Escape closes the card, and focus
+  returns to the battles tool. The 11 px floor now holds across the atlas, legend, timeline names
+  and map head; the smallest type in the desktop shell is 11 px.
+- **The map's own head** reads `the Ḥijāz` (not `the fields`), at 11 px for the folio, note and
+  action pair; the map foot's faint ink is darkened for legibility. The route label is clickable
+  with its leader, and the map close returns focus to the map door even when it was opened over
+  the index.
+- **The walk chrome steps back.** World labels fade to 55% while walking, and the leave pill sits
+  at the field's top-left instead of below the hidden bar.
+- **The gate** keeps its printed plate; the register head and year are raised to the same 11 px
+  floor.
+
+### Verified
+- 27/27 route sweep clean at 1440×900, 768×1024 and 390×844: every model boots, no error banner,
+  no horizontal overflow.
+- Map current field checked on all eight model pages that carry the map and all nine gate doors:
+  each lights its own field; the Hijrah opens on its survey as designed.
+- A real CDP drag across the sheet leaves `window.getSelection()` empty; the before frame carried
+  the old brass selection.
+- Atlas Escape closes the card and returns focus to `battles`; the card ends above the deck in
+  both languages; the Urdu footer fits.
+- `inspect`: Badr **0 FAIL / 0 WARN**; Khandaq and Masjid **0 FAIL / 1 WARN** (the intentional
+  three-typeface count); the gate **0 FAIL / 2 WARN** (the year overline micro-label and the same
+  typeface count).
+- `lint`: **0 FAIL / 8 standing WARN** (the engine's seven shadow matches and the page em-dash
+  count); `node --check` clean on every touched script.
+- Stamped every `?v=` to `20261129g`; descriptors at `build at`; regenerated the nine routes.
+
+### Known limits
+- The Masjid page still carries four bar tools (no map) at 390 px; the mosque is the ninth door on
+  the gate's sheet, and the bar keeps its one-row tool group.
+- The map's 8 px `MADINAH` city line is a drawn caption, not UI text; it scales with the sheet.
+
 ## The survey sheet — both halves (local, not pushed)
 The 2D survey and the Hijrah's 3D survey were the last two surfaces still speaking an older
 dialect: a run-on note, a tab-like `the whole road` control, projected station labels under 44 px,
