@@ -1,5 +1,60 @@
 # Progress
 
+## Build au — the six beats come close, and the Badr sand becomes a fight (local, not pushed)
+The audit's six broken action shots were still survey views: the Badr vignette was 37 m away or inside
+the Muslim rank, the 3v3 stood behind six cloth walls, the Masjid present camera was three metres into
+the north wall, and the Khaybar, Ḥunayn and Uhud beats were too wide to read. The Badr two Helpers
+were also adult-sized and their severed arm was the same limb offset at the shoulder.
+
+### Shipped
+- **Badr · the sand.** The `turn` camera now stands on the Quraysh side of the plinth, side-on at
+  6–9 m, with a portrait pulled back for the tall frame. The two Helpers start at the plinth edge,
+  run in with a gait, and fight at close range. The nearest Muslim and Quraysh blocks step back in
+  the sand phases so the plinth has a working ring. The plinth is raised, darker at the skirt, and
+  receives the figures' shadows.
+- **The two Helpers are visibly younger.** Muʿādh and Muʿawwidh are 1.01 and 0.95 against the
+  1.15 adult body, with lower labels — shorter and slighter than Abū Jahl and ʿAbdur-Raḥmān, and
+  different from each other. No age is asserted: `BADR-037` says "two young Helpers", not fourteen.
+- **The cut is real.** The struck right arm leaves the body; a separate arm lies on the sand, the
+  step leg plants on it, the stump is exposed, and the left sword comes up. The shield counter-rotates
+  to stay face-forward. Muʿawwidh and Abū Jahl fold and drop instead of falling as one plank.
+- **Badr · 3 v 3.** The six standards are now small pennants and step out of the duel, leaving the
+  fighters and the labels; the pairs are staggered in z; the second shot is side-on from the
+  Quraysh side at 9–12 m. The exchange adds a torso turn, a planted step, a recoil and a shield lift
+  on the defender, and a folded fall for the champions.
+- **Masjid · the present.** The camera no longer sits inside the north wall: the whole mosque leads,
+  then a green-dome close from outside and above the wall, with the courtyard umbrellas and the
+  minarets in frame.
+- **Khaybar · the duel.** The approach keeps al-Qamūṣ in the story; the duel is close and side-on;
+  the gate carry gets its own shot at 0.68–1.0 so the leaf, the champion and the wall read together.
+- **Ḥunayn · the ambush.** The camera stands in the valley on the Muslim side, facing the enemy
+  line across the narrows, with the spring and arrow labels in frame at both viewports, instead of
+  behind the Muslim rank.
+- **Uhud · the archers and the spoils.** The archers are shot from the enemy side, bows and crest in
+  frame; the spoils phase opens on the men leaving the hill, then drops to the shield, spears and
+  helm on the ground.
+- **The ledger note is reconciled.** `BADR-037`'s note now reads "approved faceless vignette; faces
+  are never shown", not "figures not shown".
+
+### Verified
+- Matched frames at 1440×900 and 390×844 for every changed beat: Badr turn (start, cut/step, fall),
+  Badr 3v3 (mid-exchange), Masjid present (aerial and dome), Khaybar duel and gate, Ḥunayn ambush,
+  Uhud archers and spoils, plus the unchanged phases.
+- **27/27 route sweep clean** at 1440×900, 768×1024 and 390×844: every model boots, no error banner,
+  no horizontal overflow.
+- `inspect`: Badr **0 FAIL / 0 WARN**; Masjid, Khaybar, Ḥunayn, Uhud and Khandaq **0 FAIL / 1 WARN**
+  (the intentional three-typeface count); the gate **0 FAIL / 2 WARN** (year overline and typeface count).
+- `lint`: **0 FAIL / 8 standing WARN**; `node --check` clean on every touched script.
+- Stamped every `?v=` to `20261130au`; descriptors at `build au`; routes regenerated.
+
+### Known limits
+- The focal-size/line-of-sight check is still a manual shot review; the engine does not reject a
+  hero shot by itself.
+- True coverage gaps remain: Badr's rain-night (BADR-018), first blood (BADR-027), ʿUmair's dates
+  (BADR-030), the Uhud Ḥamzah marker (UHUD-019) and the Masjid 2012 era (MAS-033).
+- The figure, armour, mount, palm and architecture vocabulary is unchanged; the close cameras expose
+  it, but the owner gates on the figure lab and mounts still stand.
+
 ## Build at — the survey sheet holds still, the index fits, and the Urdu tape turns (local, not pushed)
 The 2D sheet painted a text selection across every name on the first drag; the atlas could sit
 under the deck in Urdu; the Masjid was missing from the map's nine fields; the Urdu timeline still

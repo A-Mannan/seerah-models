@@ -748,33 +748,37 @@
       if (o.weapon === 'sword') { weaponR = vSword(armR); weaponR.position.set(0, -0.58, 0.06); }
       if (o.leftWeapon === 'spear') { weaponL = vSpear(armL); weaponL.position.set(0, -0.58, 0.06); }
       if (o.leftWeapon === 'sword') { weaponL = vSword(armL); weaponL.position.set(0, -0.58, 0.06); }
-      if (o.shield) vShield(armL);
+      var shield = o.shield ? vShield(armL) : null;
       var sc = o.scale || 1;
       g.scale.setScalar(sc);
       g.position.set(o.x, o.y || 0, o.z);
       g.rotation.y = o.ry || 0;
       scene.add(g);
-      return { group: g, armR: armR, armL: armL, weaponR: weaponR, weaponL: weaponL, stump: stump, stepLeg: stepLeg, scale: sc, baseY: o.y || 0 };
+      return { group: g, armR: armR, armL: armL, weaponR: weaponR, weaponL: weaponL, stump: stump, stepLeg: stepLeg, shield: shield, scale: sc, baseY: o.y || 0 };
     }
 
-    function banner(side, g, champion, rnd) {
+    function banner(side, g, champion, rnd, opts) {
+      opts = opts || {};
+      var pennant = !!(champion && opts.pennant);
       var ph = side ? poleQ : poleM;
       var iron = side ? ironQ : ironM;
       var clothMat = side ? clothQ : clothM;
-      var poleH = champion ? 4.15 : 3.45;
-      var pole = new THREE.Mesh(new THREE.CylinderGeometry(champion ? 0.13 : 0.08, champion ? 0.18 : 0.11, poleH, 7), ph);
+      var poleH = champion ? (pennant ? 2.95 : 4.15) : 3.45;
+      var pole = new THREE.Mesh(new THREE.CylinderGeometry(champion ? (pennant ? 0.085 : 0.13) : 0.08,
+        champion ? (pennant ? 0.12 : 0.18) : 0.11, poleH, 7), ph);
       pole.position.y = poleH / 2;
       g.add(pole);
-      var shoe = new THREE.Mesh(new THREE.CylinderGeometry(champion ? 0.18 : 0.12, champion ? 0.24 : 0.15, champion ? 0.18 : 0.1, 7), brassM);
-      shoe.position.y = champion ? 0.09 : 0.05;
+      var shoe = new THREE.Mesh(new THREE.CylinderGeometry(champion ? (pennant ? 0.14 : 0.18) : 0.12,
+        champion ? (pennant ? 0.18 : 0.24) : 0.15, champion ? (pennant ? 0.14 : 0.18) : 0.1, 7), brassM);
+      shoe.position.y = champion ? 0.07 : 0.05;
       g.add(shoe);
-      var fin = new THREE.Mesh(new THREE.SphereGeometry(champion ? 0.14 : 0.075, 8, 6), brassM);
+      var fin = new THREE.Mesh(new THREE.SphereGeometry(champion ? (pennant ? 0.1 : 0.14) : 0.075, 8, 6), brassM);
       fin.position.y = poleH + 0.05;
       g.add(fin);
-      var tip = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.22, 6), brassM);
-      tip.position.y = poleH + 0.2;
+      var tip = new THREE.Mesh(new THREE.ConeGeometry(pennant ? 0.035 : 0.045, pennant ? 0.16 : 0.22, 6), brassM);
+      tip.position.y = poleH + (pennant ? 0.15 : 0.2);
       g.add(tip);
-      var cw = champion ? 2.05 : 1.65, chh = champion ? 1.2 : 0.95;
+      var cw = champion ? (pennant ? 1.3 : 2.05) : 1.65, chh = champion ? (pennant ? 0.78 : 1.2) : 0.95;
       var barLen = cw * 0.62;
       var bar = new THREE.Mesh(new THREE.CylinderGeometry(champion ? 0.052 : 0.04, champion ? 0.052 : 0.04, barLen, 5), ph);
       bar.rotation.z = Math.PI / 2;
@@ -863,13 +867,18 @@
       scene.add(g);
       return { side: side, group: g, flag: g.children[4], phase: Math.random() * 6.28, home: [x, z], label: label || null, entry: entry || null, isChampion: false };
     }
-    function championUnit(side, x, z, label, entry) {
+    function championUnit(side, x, z, label, entry, opts) {
       var g = new THREE.Group();
-      banner(side, g, true, seedRand(Math.round((x + 200) * 311 + (z + 200) * 97)));
+      /* the standard walks behind the champion: a hero shot must not look
+         through a cloth wall at the man the standard names */
+      var std = new THREE.Group();
+      std.position.z = (opts && opts.standardZ !== undefined) ? opts.standardZ : -1.0;
+      g.add(std);
+      banner(side, std, true, seedRand(Math.round((x + 200) * 311 + (z + 200) * 97)), opts);
       g.position.set(x, 0, z);
       g.traverse(function (o) { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
       scene.add(g);
-      return { side: side, group: g, flag: g.children[4], phase: Math.random() * 6.28, home: [x, z], label: label || null, entry: entry || null, isChampion: true, hideAfterPhase: 1 };
+      return { side: side, group: g, standard: std, flag: std.children[4], phase: Math.random() * 6.28, home: [x, z], label: label || null, entry: entry || null, isChampion: true, hideAfterPhase: 1 };
     }
 
     /* a named act marked by a standard or a spear, never by a figure */

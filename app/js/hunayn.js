@@ -766,7 +766,7 @@
   rallyBand.label = 'about a hundred answer first · reported';
   var UNIT_DEFS = [
     { u: mCentre, side: 0, labelY: 6.8, priority: 6, ph: [0, 1, 2, 3], labelAlways: true },
-    { u: eCentre, side: 1, labelY: 7.6, priority: 6, ph: [2, 3, 4], labelAlways: true },
+    { u: eCentre, side: 1, labelY: 7.6, priority: 4, ph: [2, 3, 4], labelAlways: true },
     { u: whiteStd, side: 0, labelY: 6.6, priority: 5, event: true, ph: [2], tRange: [0.60, 1.001], labelAlways: true },
     { u: ansarStd, side: 0, labelY: 6.2, priority: 5, event: true, ph: [3], tRange: [0.80, 1.001], labelAlways: true },
     { u: malikStd, side: 1, labelY: 6.0, priority: 4, event: true, ph: [2], labelAlways: true },
@@ -792,7 +792,7 @@
     { key: 'title', label: 'Shawwāl 8 AH · the valley of Ḥunayn', e: 'HUN-005', x: 0, y: 12, z: -30, ph: [0], tRange: [0.02, 0.26], priority: 5 },
     { key: 'coalition', label: 'Hawāzin and Thaqīf gather · reported', e: 'HUN-001', x: 4, y: 11, z: 40, ph: [0], tRange: [0.24, 0.50], priority: 4 },
     { key: 'duraids', label: 'Duraid’s warning · reported', e: 'HUN-003', x: 16, y: 8, z: 34, ph: [0], tRange: [0.46, 0.72], priority: 4 },
-    { key: 'ambushWait', label: 'the enemy hides in the slopes · reported', e: 'HUN-004', x: 6, y: 12, z: 22, ph: [0], tRange: [0.70, 0.94], priority: 4 },
+    { key: 'ambushWait', label: 'the enemy hides in the slopes · reported', e: 'HUN-004', x: 2, y: 7.2, z: 22, ph: [0], tRange: [0.70, 0.94], priority: 4 },
     /* phase 1 — the night march (HUN-006 … HUN-011) */
     { key: 'march', label: 'the army marches from Makkah · reported', e: 'HUN-005', x: -26, y: 11, z: -112, ph: [1], tRange: [0.02, 0.20], priority: 4 },
     { key: 'armour', label: 'a hundred borrowed armours · reported', e: 'HUN-008', x: -26, y: 6, z: -148, ph: [1], tRange: [0.14, 0.30], priority: 4 },
@@ -800,10 +800,10 @@
     { key: 'dhatAnwat', label: 'Dhāt Anwāṭ · the hanging tree · reported', e: 'HUN-009', x: -44, y: 7, z: -94, ph: [1], tRange: [0.36, 0.56], priority: 4 },
     { key: 'askTree', label: 'some ask for a tree like it · reported', e: 'HUN-009', x: -44, y: 11, z: -90, ph: [1], tRange: [0.48, 0.62], priority: 4 },
     { key: 'night', label: 'the army descends before dawn · reported', e: 'HUN-011', x: -55, y: 7, z: -62, ph: [1], tRange: [0.56, 0.74], priority: 4 },
-    { key: 'hidden', label: 'the enemy lies hidden · reported', e: 'HUN-004', x: -55, y: 11, z: 16, ph: [1], tRange: [0.70, 0.90], priority: 4 },
+    { key: 'hidden', label: 'the enemy lies hidden · reported', e: 'HUN-004', x: 0, y: 7.2, z: 16, ph: [1], tRange: [0.70, 0.90], priority: 4 },
     /* phase 2 — the ambush and the stand (HUN-004, HUN-012, HUN-013) */
-    { key: 'spring', label: 'the enemy springs from the slopes', e: 'HUN-012', x: 11, y: 12, z: 18, ph: [2], tRange: [0.02, 0.18], priority: 5 },
-    { key: 'arrows', label: 'arrows shower on the Muslims · 9:25', e: 'HUN-012', x: 11, y: 7, z: 16, ph: [2], tRange: [0.14, 0.28], priority: 4 },
+    { key: 'spring', label: 'the enemy springs from the slopes', e: 'HUN-012', x: 1.35, y: 7.2, z: 18, ph: [2], tRange: [0.02, 0.18], priority: 7 },
+    { key: 'arrows', label: 'arrows shower on the Muslims · 9:25', e: 'HUN-012', x: 1.35, y: 5.8, z: 16, ph: [2], tRange: [0.14, 0.28], priority: 6 },
     { key: 'verse25b', label: '9:25 · “then you turned back in retreat”', e: 'HUN-012', x: 9, y: 11, z: -16, ph: [2], tRange: [0.24, 0.38], priority: 5 },
     { key: 'prophetNoFlee', label: 'the Prophet (PBUH) does not flee', e: 'HUN-013', x: 9, y: 8, z: -30, ph: [2], tRange: [0.34, 0.50], priority: 5 },
     { key: 'couplet', label: '“I am the Prophet, no lie”', e: 'HUN-013', x: 11, y: 11, z: -33, ph: [2], tRange: [0.46, 0.62], priority: 5 },
@@ -1030,8 +1030,11 @@
         portrait: { p0: [-20, 11, -160], p1: [-64, 8, -120], l0: [-20, 5, -104], l1: [-64, 4.6, -94] } }
     ],
     ambush: [
-      { t0: 0, t1: 1.001, p0: [30, 10, -72], p1: [18, 8, -56], l0: [6, 4, -10], l1: [6, 3, -2],
-        portrait: { p0: [11, 10, -72], p1: [11, 9, -60], l0: [11, 5, -28], l1: [11, 5, -22] } }
+      /* in the valley below the enemy, looking back up at the slopes: the
+         spring, the archers and the narrowing ground are the subject, not
+         the backs of the Muslim line */
+      { t0: 0, t1: 1.001, p0: [0, 4.5, -2], p1: [2, 4.2, 0], l0: [0, 3.5, 12], l1: [2, 3.5, 14],
+        portrait: { p0: [0, 5.2, 0], p1: [2, 4.8, 2], l0: [0, 3.5, 12], l1: [2, 3.5, 14] } }
     ],
     call: [
       { t0: 0, t1: 0.55, p0: [16, 10, -62], p1: [12, 8, -52], l0: [8, 4, -30], l1: [8, 3.6, -26],

@@ -819,7 +819,7 @@
     { key: 'duel', label: 'ʿAlī (RA) meets Marḥab · reported', e: 'KHY-011', x: 71, y: 4.6, z: 34, ph: [4], tRange: [0.44, 0.62], priority: 4 },
     { key: 'marhabFalls', label: 'Marḥab falls · reported', e: 'KHY-011', x: 73, y: 4.0, z: 33, ph: [4], tRange: [0.58, 0.72], priority: 4 },
     { key: 'qamusFall', label: 'al-Qamūṣ falls · force or terms, reports differ', e: 'KHY-013', x: 94, y: 15, z: 56, ph: [4], tRange: [0.72, 0.90], priority: 4 },
-    { key: 'gateCarry', label: 'ʿAlī (RA) carries the gate · reported', e: 'KHY-022', x: 84, y: 12.5, z: 46, ph: [4], tRange: [0.68, 0.98], priority: 5 },
+    { key: 'gateCarry', label: 'ʿAlī (RA) carries the gate · reported', e: 'KHY-022', x: 84, y: 6.5, z: 46, ph: [4], tRange: [0.68, 0.98], priority: 5 },
     { key: 'reward', label: 'ʿĀmir (RA) · a double reward', e: 'KHY-014', x: 72, y: 5.4, z: 40, ph: [4], tRange: [0.82, 0.96], priority: 4 },
     { key: 'remain', label: 'the people remain · half the produce', e: 'KHY-015', x: 58, y: 4.5, z: -79, ph: [5], tRange: [0.14, 0.30], priority: 4 },
     { key: 'pots', label: 'the pots are overturned', e: 'KHY-014', x: 18, y: 3.2, z: -72, ph: [5], tRange: [0.04, 0.18], priority: 4 },
@@ -993,11 +993,16 @@
         portrait: { p0: [14, 40, -36], p1: [48, 34, 8], l0: [90, 14, 54], l1: [94, 17, 62] } }
     ],
     duel: [
-      { t0: 0, t1: 0.5, p0: [46, 20, -12], p1: [52, 18, -6], l0: [68, 5, 32], l1: [72, 6, 38],
-        portrait: { p0: [40, 46, -46], p1: [48, 42, -38], l0: [68, 6, 34], l1: [72, 7, 40] } },
-      /* down over the champions, rising to keep the gate in the upper frame */
-      { t0: 0.5, t1: 1.001, p0: [60, 6.5, 22], p1: [55, 10, 12], l0: [72, 3, 34], l1: [79, 8, 45],
-        portrait: { p0: [58, 12, 6], p1: [52, 16, -2], l0: [72, 4, 36], l1: [79, 8, 46] } }
+      /* the approach: al-Qamus and the two standards from the south, wide
+         enough to keep the gate in the story but not so wide the men are specks */
+      { t0: 0, t1: 0.5, p0: [40, 12, 4], p1: [52, 8, 16], l0: [68, 4, 32], l1: [71, 3, 33],
+        portrait: { p0: [46, 10, 20], p1: [56, 7, 28], l0: [70, 3, 33], l1: [72, 3, 34] } },
+      /* the duel at close range, then a dedicated look at the gate carry:
+         one wide shot could not keep both the men and the leaf legible */
+      { t0: 0.5, t1: 0.68, p0: [64, 3.0, 36], p1: [66.5, 2.6, 37.5], l0: [72.5, 1.3, 32.5], l1: [75, 2.6, 36],
+        portrait: { p0: [64, 3.2, 36], p1: [67, 2.8, 38], l0: [73, 1.6, 33], l1: [76, 3, 37] } },
+      { t0: 0.68, t1: 1.001, p0: [64, 3.0, 30], p1: [63, 2.8, 32], l0: [77, 2.5, 39], l1: [78, 2.8, 40],
+        portrait: { p0: [62, 3.4, 28], p1: [61, 3.2, 30], l0: [77, 2.5, 39], l1: [78, 2.8, 40] } }
     ],
     reckoning: [
       { t0: 0, t1: 1.001, p0: [104, 74, 30], p1: [52, 22, -46], l0: [40, 6, -58], l1: [32, 4, -88],

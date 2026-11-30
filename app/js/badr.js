@@ -302,13 +302,24 @@
 
   /* champions: Ḥamzah/ʻAlī/ʻUbaydah vs Shaybah/al-Walīd/ʻUtbah (Bukhari 3965 pairing; both versions on the card) */
   var chH, chA, chU, chS, chW, chB;
-  chH = championUnit(0, -3.2, 11.5, 'Ḥamzah (RA)', 'BADR-028');
-  chA = championUnit(0, 0, 11.2, 'ʻAlī (RA)', 'BADR-029'); chA.labelY = 3.9;
-  chU = championUnit(0, 3.2, 11.5, 'ʻUbaydah (RA)', 'BADR-028');
-  chS = championUnit(1, -5.5, -13.8, 'Shaybah', 'BADR-028');
-  chW = championUnit(1, 0, -13.4, 'al-Walīd', 'BADR-029'); chW.labelY = 3.9;
-  chB = championUnit(1, 5.5, -13.8, 'ʻUtbah', 'BADR-028');
+  /* the six standards at the duel are smaller pennants: at three paces they
+     were six walls of cloth between the camera and the champions */
+  var DUEL_STD = { pennant: true };
+  chH = championUnit(0, -3.2, 11.5, 'Ḥamzah (RA)', 'BADR-028', DUEL_STD);
+  chA = championUnit(0, 0, 11.2, 'ʻAlī (RA)', 'BADR-029', DUEL_STD); chA.labelY = 3.4;
+  chU = championUnit(0, 3.2, 11.5, 'ʻUbaydah (RA)', 'BADR-028', DUEL_STD);
+  chS = championUnit(1, -5.5, -13.8, 'Shaybah', 'BADR-028', DUEL_STD);
+  chW = championUnit(1, 0, -13.4, 'al-Walīd', 'BADR-029', DUEL_STD); chW.labelY = 3.4;
+  chB = championUnit(1, 5.5, -13.8, 'ʻUtbah', 'BADR-028', DUEL_STD);
+  chH.labelY = 3.4; chU.labelY = 3.4; chS.labelY = 3.4; chB.labelY = 3.4;
   var champs = [chH, chA, chU, chS, chW, chB];
+  var champStandards = champs.map(function (u) { return u.standard; });
+  /* the champions' standards are the approach and the return; at sword range
+     they are six cloth walls between the camera and the men, so they step out
+     of the duel and come back for the walk home */
+  function setChampStandards(show) {
+    champStandards.forEach(function (std) { if (std) std.visible = show; });
+  }
 
   /* Division standards: mark the three front-rank bands at the division centres with a brass
      pennant seated on the pole top, rather than adding duplicate banners beside them. */
@@ -338,13 +349,15 @@
 
   /* champions walk to the middle ground and fight at sword range: each pair
      meets face to face, an exchange the ledger keys (BADR-028) */
-  chH.plan[1] = P(-3.2, 1.3); chA.plan[1] = P(0, 0.8); chU.plan[1] = P(3.2, 1.3);
-  chS.plan[1] = P(-3.2, 0.3, { fallAt: 0.74 }); chW.plan[1] = P(0, -0.1, { fallAt: 0.86 }); chB.plan[1] = P(3.2, 0.3, { fallAt: 0.93 });
+  /* staggered in z as well as x: a side-on camera can read all three pairs,
+     and the six pennants no longer stack on one line */
+  chH.plan[1] = P(-3.2, 2.8); chA.plan[1] = P(0, 1.2); chU.plan[1] = P(3.2, -0.4);
+  chS.plan[1] = P(-3.2, 1.8, { fallAt: 0.74 }); chW.plan[1] = P(0, 0.2, { fallAt: 0.86 }); chB.plan[1] = P(3.2, -1.4, { fallAt: 0.93 });
   chU._wound = { i: 1, at: 0.9, tilt: 0.5 };
   /* ʻUbaydah walks off wounded; the three killed champions lie where they fell through every later phase */
   chU.plan[2] = P(0.4, 5.4, { tilt: 0.5 });
   chH.plan[2] = P(-1.2, 6.0); chA.plan[2] = P(0.8, 6.0);
-  chS.plan[2] = P(-3.2, 0.0); chW.plan[2] = P(0, -0.4); chB.plan[2] = P(3.2, 0.0);
+  chS.plan[2] = P(-3.2, 1.8); chW.plan[2] = P(0, 0.2); chB.plan[2] = P(3.2, -1.4);
   chH.plan[6] = chH.plan[5] = chH.plan[4] = chH.plan[3] = chH.plan[2];
   chA.plan[6] = chA.plan[5] = chA.plan[4] = chA.plan[3] = chA.plan[2];
   chU.plan[6] = chU.plan[5] = chU.plan[4] = chU.plan[3] = chU.plan[2];
@@ -359,6 +372,10 @@
     u.plan[2] = P(r ? x * 1.04 : x, r ? 9.2 : 6.8);
     u.plan[3] = P(x * 0.9, r ? 7.0 : 4.8);
     u.plan[4] = P(x * 0.88, r ? 6.8 : 4.6);
+    /* clear the plinth for the sand beat: the two bands that stood on the
+       camera side step back, leaving a working ring round the five figures */
+    if (idx === 0) u.plan[4] = P(-5.4, 8.6);
+    if (idx === 4) u.plan[4] = P(-6.0, 10.8);
     u.plan[6] = u.plan[5] = u.plan[4];
     if (u === musab) { u.plan[2] = P(-0.2, 12.4); u.plan[3] = P(-0.2, 11.8); u.plan[4] = u.plan[5] = u.plan[6] = u.plan[3]; }
   });
@@ -373,6 +390,10 @@
     u.plan[2] = P(x, -4.5 - row * 2.4);
     u.plan[3] = P(x * 0.98, 1.2 - row * 2.2);
     u.plan[4] = P(x * 0.96, 1.0 - row * 2.2);
+    /* the left Quraysh division stands back from the plinth for the sand
+       beat; the working ring is clear at both viewports */
+    if (col <= 2) u.plan[4] = P(x * 0.96 - 3.0, 1.0 - row * 2.2);
+    if (col >= 3 && col <= 5) u.plan[4] = P(x * 0.96 + 3.0, 1.0 - row * 2.2);
     /* the rout: the divisions break toward the far north-west, staggered */
     u.plan[5] = P(-40 - row * 3.0 - col * 1.2, -28 - row * 2.6 - col * 0.8);
     u.plan[6] = u.plan[5];
@@ -475,20 +496,25 @@
   var woundM = cast.mats.woundM, sandalM = cast.mats.sandalM;
 
   /* the plinth: a shallow, trampled sand stage, wide enough for the five figures */
-  var STAGE = { x: -9.0, z: -0.3, y: 0.07, r: 3.5 };
+  var STAGE = { x: -9.0, z: -0.3, y: 0.22, r: 3.5 };
   var stageGroup = new THREE.Group();
   stageGroup.userData.keep = true;
   scene.add(stageGroup);
-  var stage = new THREE.Mesh(new THREE.CylinderGeometry(STAGE.r, STAGE.r + 0.25, STAGE.y, 30),
-    new THREE.MeshLambertMaterial({ color: 0xc7b184 }));
+  var stage = new THREE.Mesh(new THREE.CylinderGeometry(STAGE.r, STAGE.r + 0.33, STAGE.y, 30),
+    new THREE.MeshLambertMaterial({ color: 0xb49b70 }));
   stage.position.set(STAGE.x, STAGE.y / 2, STAGE.z);
-  stage.receiveShadow = false;
+  stage.receiveShadow = true;
   stageGroup.add(stage);
-  var stageRim = new THREE.Mesh(new THREE.TorusGeometry(STAGE.r + 0.05, 0.035, 5, 30),
-    new THREE.MeshLambertMaterial({ color: 0xa8916a }));
+  /* a darker skirt and a drawn rim give the plinth an edge against the sand */
+  var stageSkirt = new THREE.Mesh(new THREE.CylinderGeometry(STAGE.r + 0.33, STAGE.r + 0.41, 0.08, 30),
+    new THREE.MeshLambertMaterial({ color: 0x6f5a3a }));
+  stageSkirt.position.set(STAGE.x, 0.04, STAGE.z);
+  stageGroup.add(stageSkirt);
+  var stageRim = new THREE.Mesh(new THREE.TorusGeometry(STAGE.r + 0.08, 0.05, 5, 30),
+    new THREE.MeshLambertMaterial({ color: 0x5f4c2f }));
   stageRim.rotation.x = Math.PI / 2;
   stageRim.position.set(STAGE.x, STAGE.y + 0.005, STAGE.z);
-  stageRim.receiveShadow = false;
+  stageRim.receiveShadow = true;
   stageGroup.add(stageRim);
   /* dropped kit at the edge of the stage: a shield, two spears, a helmet */
   var dropShield = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.33, 0.04, 12), new THREE.MeshLambertMaterial({ color: 0x5a4f3c }));
@@ -509,22 +535,32 @@
   var vPart = cast.vPart, vSpear = cast.vSpear, vSword = cast.vSword, vShield = cast.vShield;
   var makeFighter = cast.makeFighter;
 
-  var SC = 1.15;
-  var abdur = makeFighter({ x: -10.8, y: STAGE.y, z: 1.8, ry: Math.PI, robe: 0xcfc6b2, robeDark: 0x8a7a60, weapon: 'none', scale: SC });
+  /* the adult body; the two Helpers are visibly younger, not a second adult
+     pair. BADR-037 calls them "two young Helpers" and gives no age. */
+  var SC = 1.15, SC_MUADH = 1.01, SC_MUAWWIDH = 0.95;
+  var abdur = makeFighter({ x: -8.4, y: STAGE.y, z: 3.0, ry: Math.PI, robe: 0xcfc6b2, robeDark: 0x8a7a60, weapon: 'none', scale: SC });
   /* BADR-037: the two Helpers struck with swords simultaneously — Muʿādh's
      right arm is cut, and he fights on with the left */
-  var muadh = makeFighter({ x: -10.2, y: STAGE.y, z: -0.8, ry: Math.PI, robe: 0xcfc6b2, robeDark: 0x8a7a60, weapon: 'sword', leftWeapon: 'sword', shield: true, scale: SC });
-  var muawwidh = makeFighter({ x: -8.6, y: STAGE.y, z: -0.8, ry: Math.PI, robe: 0xcfc6b2, robeDark: 0x8a7a60, weapon: 'sword', scale: SC });
+  var muadh = makeFighter({ x: -10.2, y: STAGE.y, z: -0.8, ry: Math.PI, robe: 0xcfc6b2, robeDark: 0x8a7a60, weapon: 'sword', leftWeapon: 'sword', shield: true, scale: SC_MUADH });
+  var muawwidh = makeFighter({ x: -8.6, y: STAGE.y, z: -0.8, ry: Math.PI, robe: 0xcfc6b2, robeDark: 0x8a7a60, weapon: 'sword', scale: SC_MUAWWIDH });
   var abujahl = makeFighter({ x: -8.8, y: STAGE.y, z: -2.2, ry: 0, robe: 0x3a332a, robeDark: 0x241f19, helmet: true, weapon: 'sword', scale: SC });
-  var ikrimah = makeFighter({ x: -11.2, y: STAGE.y, z: -1.6, ry: 0, robe: 0x3a332a, robeDark: 0x241f19, helmet: true, weapon: 'sword', scale: SC });
+  var ikrimah = makeFighter({ x: -7.4, y: STAGE.y, z: -2.8, ry: 0, robe: 0x3a332a, robeDark: 0x241f19, helmet: true, weapon: 'sword', scale: SC });
   muadh.weaponL.visible = false; /* the left sword is taken up after the cut */
+  /* the severed arm is a separate object on the sand: the step must land on
+     something, and the stump must not be the same limb moved at the shoulder */
+  var severedArm = muadh.armR.clone(true);
+  severedArm.scale.setScalar(SC_MUADH);
+  severedArm.position.set(STAGE.x - 1.00, STAGE.y + 0.10, STAGE.z - 0.85);
+  severedArm.rotation.set(-1.35, 0.2, 0.42);
+  severedArm.visible = false;
+  stageGroup.add(severedArm);
   var VIGNETTE = [abdur, muadh, muawwidh, abujahl, ikrimah];
   VIGNETTE.forEach(function (f) { f.group.userData.dynamicRoot = true; });
   EVENT_MARKS.push(
     { group: abdur.group, side: 0, label: 'ʿAbdur-Raḥmān ibn ʿAwf (RA)', k: 'abdur', labelY: 3.6, event: true, priority: 4, labelAlways: true, ph: [4, 5, 6] },
-    { group: muadh.group, side: 0, label: 'Muʿādh (RA)', k: 'muadhFig', labelY: 2.35, event: true, priority: 3, labelAlways: true, ph: [4, 5, 6] },
-    { group: muawwidh.group, side: 0, label: 'Muʿawwidh (RA)', k: 'muawwidhFig', labelY: 2.35, event: true, priority: 3, labelAlways: true, ph: [4, 5, 6] },
-    { group: abujahl.group, side: 1, label: 'Abū Jahl', k: 'abujahlFig', labelY: 2.35, event: true, priority: 3, labelAlways: true, ph: [4, 5, 6] },
+    { group: muadh.group, side: 0, label: 'Muʿādh (RA)', k: 'muadhFig', labelY: 2.12, event: true, priority: 3, labelAlways: true, ph: [4, 5, 6] },
+    { group: muawwidh.group, side: 0, label: 'Muʿawwidh (RA)', k: 'muawwidhFig', labelY: 2.08, event: true, priority: 3, labelAlways: true, ph: [4, 5, 6] },
+    { group: abujahl.group, side: 1, label: 'Abū Jahl', k: 'abujahlFig', labelY: 0.9, event: true, priority: 5, labelAlways: true, ph: [4, 5, 6] },
     { group: ikrimah.group, side: 1, label: 'Ikrimah ibn Abi Jahl', k: 'ikrimahFig', labelY: 2.35, event: true, priority: 3, labelAlways: true, ph: [4, 5, 6] }
   );
   var muawwidhMark = null, abujahlMark = null;
@@ -537,12 +573,13 @@
     if (!show) return;
     /* the two youths run from the near edge of the plinth into Abu Jahl's guard */
     var run = i < 4 ? 0 : (i === 4 ? easeIO(clamp01(t / 0.32)) : 1);
-    var mx = -9.7 - 0.5 * run, mz = 6.2 - 7.0 * run;
-    muadh.group.position.set(mx, muadh.baseY, mz);
-    muawwidh.group.position.set(mx + 1.6, muawwidh.baseY, mz);
+    var mx = -9.7 - 0.5 * run, mz = 3.0 - 3.8 * run;
+    var runGait = (i === 4 && run > 0 && run < 1) ? Math.sin(t * 42) * 0.045 : 0;
+    muadh.group.position.set(mx, muadh.baseY + runGait, mz);
+    muawwidh.group.position.set(mx + 1.6, muawwidh.baseY + Math.sin(t * 42 + 1.1) * 0.04, mz);
     /* ʿAbdur-Rahman points across the gap, then follows a step */
-    var abdurZ = i >= 4 ? 1.8 : 6.6;
-    abdur.group.position.set(-10.8, abdur.baseY, abdurZ);
+    var abdurZ = i >= 4 ? 3.0 : 6.6;
+    abdur.group.position.set(-8.4, abdur.baseY, abdurZ);
     abdur.group.rotation.y = Math.PI * 0.78;
     abdur.armR.rotation.set(-1.25, 0, -0.45);
     /* the strike: the two Helpers' swords fall together (BADR-037) */
@@ -556,13 +593,13 @@
     /* Ikrimah's cut: the right arm hangs, then drops; the stump is exposed and
        Muʿādh takes up the left sword */
     var cut = (i > 4 || (i === 4 && t > 0.60)) ? 1 : (i === 4 ? clamp01((t - 0.52) / 0.08) : 0);
-    if (cut > 0) {
-      muadh.stump.visible = true;
-      muadh.armR.position.set(0.2, 0.12 + (1 - cut) * 0.9, 0.22 - 0.06 * step);
-      muadh.armR.scale.setScalar(0.85 + 0.15 * (1 - cut));
-      muadh.armR.rotation.set(Math.PI / 2 * cut, 0, 0.3);
-    }
+    /* the struck right arm leaves the body; the separate limb on the sand
+       appears only when it has been cut free */
+    muadh.stump.visible = cut > 0;
+    muadh.armR.visible = cut < 0.45;
+    severedArm.visible = cut >= 0.45;
     if (muadh.weaponL) muadh.weaponL.visible = cut > 0.6;
+    if (muadh.shield) muadh.shield.rotation.x = -muadh.armL.rotation.x;
     muadh.stepLeg.visible = step > 0;
     muadh.stepLeg.rotation.x = -0.62 * step;
     /* the one-armed fight: the left sword keeps working */
@@ -570,15 +607,23 @@
       var swing2 = 0.5 + 0.5 * Math.sin(t * Math.PI * 4);
       muadh.armL.rotation.set(-0.6 - 0.5 * swing2, 0, 0);
     }
-    /* Muʿawwidh is struck down; Abu Jahl follows in the rout */
-    var mfall = (i > 4 || (i === 4 && t > 0.88)) ? 1 : (i === 4 ? clamp01((t - 0.78) / 0.10) : 0);
-    if (muawwidhMark) muawwidhMark.labelY = 2.35 - 1.55 * mfall;
-    muawwidh.group.rotation.x = -0.1 * strike - 1.45 * mfall;
-    muawwidh.group.position.y = muawwidh.baseY - 0.1 * mfall;
-    var jfall = (i > 5 || (i === 5 && t > 0.10)) ? 1 : (i === 5 ? clamp01((t - 0.10) / 0.08) : 0);
-    if (abujahlMark) abujahlMark.labelY = 2.35 - 1.55 * jfall;
-    abujahl.group.rotation.x = -0.12 * strike - 1.45 * jfall;
-    abujahl.group.position.y = abujahl.baseY - 0.1 * jfall;
+    /* Muʿawwidh is struck down; Abu Jahl follows in the rout. The body folds
+       at the middle and drops before it goes over, instead of falling as one
+       rigid plank from the feet. */
+    var mfall = easeIO((i > 4 || (i === 4 && t > 0.88)) ? 1 : (i === 4 ? clamp01((t - 0.78) / 0.10) : 0));
+    if (muawwidhMark) muawwidhMark.labelY = 2.08 - 1.18 * mfall;
+    muawwidh.group.rotation.x = -0.1 * strike - 0.82 * mfall;
+    muawwidh.group.rotation.z = 0.20 * mfall;
+    muawwidh.group.position.y = muawwidh.baseY - 0.26 * mfall;
+    muawwidh.stepLeg.visible = mfall > 0.04;
+    muawwidh.stepLeg.rotation.x = 0.9 * mfall;
+    var jfall = easeIO((i > 5 || (i === 5 && t > 0.10)) ? 1 : (i === 5 ? clamp01((t - 0.10) / 0.08) : 0));
+    if (abujahlMark) abujahlMark.labelY = 1.0 - 0.9 * jfall;
+    abujahl.group.rotation.x = -0.12 * strike - 0.92 * jfall;
+    abujahl.group.rotation.z = -0.16 * jfall;
+    abujahl.group.position.y = abujahl.baseY - 0.28 * jfall;
+    abujahl.stepLeg.visible = jfall > 0.04;
+    abujahl.stepLeg.rotation.x = 0.9 * jfall;
     /* the horse's rider leans into the cut */
     ikrimah.armR.rotation.set(-0.3 - cut * 0.95, 0, 0.2);
     ikrimah.group.position.y = ikrimah.baseY;
@@ -611,6 +656,7 @@
     });
     group.add(f.group);
     f.group.position.set(0, 0, 0.35);
+    f.baseRy = opts.ry || 0;
     f.stump.visible = false; f.stump.userData.keep = true;
     f.stepLeg.visible = false; f.stepLeg.userData.keep = true;
     return f;
@@ -635,19 +681,37 @@
     { u: chB, win: [[0.78, 0.88]] },
     { u: chU, win: [[0.84, 0.90]], wound: true }
   ];
+  var DUEL_OPP = { chH: 'chS', chS: 'chH', chA: 'chW', chW: 'chA', chU: 'chB', chB: 'chU' };
   function updateDuelArms(i, t) {
+    var swings = {}, recs = {};
     DUEL_BEATS.forEach(function (b) {
-      var f = b.u.figure;
-      if (!f) return;
-      var swing = 0;
+      var sw = 0;
       if (i === 1) {
         for (var k = 0; k < b.win.length; k++) {
           var w = b.win[k];
-          if (t >= w[0] && t <= w[1]) { swing = Math.sin(clamp01((t - w[0]) / (w[1] - w[0])) * Math.PI); break; }
+          if (t >= w[0] && t <= w[1]) { sw = Math.sin(clamp01((t - w[0]) / (w[1] - w[0])) * Math.PI); break; }
         }
       }
+      swings[b.u.k] = sw;
+      var opp = DUEL_OPP[b.u.k];
+      if (opp) recs[opp] = Math.max(recs[opp] || 0, sw);
+    });
+    DUEL_BEATS.forEach(function (b) {
+      var f = b.u.figure;
+      if (!f) return;
+      /* a fallen champion keeps the fold applyPose gave him */
+      if (b.u.group.rotation.x < -0.2) return;
+      var sw = swings[b.u.k] || 0, rec = recs[b.u.k] || 0;
+      /* contact: the attacker turns into the blow and plants a step; the
+         defender gives ground and lifts the shield, instead of standing while
+         the blade passes through the air */
+      f.group.rotation.y = f.baseRy + 0.14 * sw - 0.05 * rec;
+      f.group.rotation.x = -0.09 * rec;
+      f.group.position.z = 0.35 + 0.10 * sw - 0.07 * rec;
       var arm = b.wound ? f.armL : f.armR;
-      arm.rotation.x = -0.25 - swing * 1.35;
+      arm.rotation.x = -0.25 - sw * 1.35;
+      if (!b.wound) f.armL.rotation.x = -0.38 * rec;
+      if (f.shield) f.shield.rotation.x = -f.armL.rotation.x;
     });
   }
 
@@ -846,13 +910,14 @@
         portrait: { p0: [2, 36, 42], p1: [3, 33, 38], l0: [0, 1.2, -8], l1: [0, 1.2, -9] } }
     ],
     duel: [
-      { t0: 0, t1: 0.5, p0: [15, 6, 10], p1: [9, 3.4, 4.5], l0: [0, 1.2, 1.6], l1: [0, 1.3, 1.2],
-        /* portrait: down the lane, the two closing ranks stacked in depth */
+      { t0: 0, t1: 0.5, p0: [15, 5.2, 9], p1: [11.5, 3.6, 6.2], l0: [0, 1.2, 1.6], l1: [0, 1.3, 1.1],
+        /* portrait: the approach across the lane, the pairs separated in depth */
         portrait: { p0: [0, 13, 40], p1: [2, 12, 36], l0: [0, 0.8, -6], l1: [0, 0.9, -8] } },
-      /* the lane: down at sword height with the pairs as the film cuts in */
-      { t0: 0.5, t1: 1.001, p0: [7.5, 2.6, 6.5], p1: [3.5, 1.9, 3.0], l0: [-1.5, 1.3, -0.5], l1: [0.5, 1.1, -1.2],
-        /* portrait: the three pairs across the frame at sword height */
-        portrait: { p0: [4, 3.6, 17], p1: [3.4, 3.4, 15.4], l0: [0, 1.5, 1], l1: [0, 1.5, 1] } }
+      /* the lane: side-on from the east at sword height, the three pairs
+         staggered so none hides behind another */
+      { t0: 0.5, t1: 1.001, p0: [10.8, 2.8, -3.0], p1: [9.6, 2.2, -2.0], l0: [0, 1.25, 1.0], l1: [0.2, 1.15, 0.7],
+        /* portrait: the three pairs across the tall frame from the Quraysh side */
+        portrait: { p0: [11.6, 3.4, -4.6], p1: [10.4, 3.0, -3.2], l0: [0, 1.4, 1.0], l1: [0.2, 1.3, 0.7] } }
     ],
     advance: [
       { t0: 0, t1: 1.001, p0: [34, 20, 22], p1: [24, 15, 8], l0: [-2, 1, 0], l1: [-4, 1, -2],
@@ -869,9 +934,11 @@
         portrait: { p0: [15, 4.4, 7], p1: [13, 3.8, 6], l0: [0, 1.3, 0], l1: [0, 1.3, -0.4] } }
     ],
     turn: [
-      { t0: 0, t1: 1.001, p0: [24, 16, 26], p1: [12, 13, 18], l0: [-4, 1, -4], l1: [-8, 1, -8],
-        /* portrait: in on the vignette — the armour bundle and its claimers */
-        portrait: { p0: [-4, 4.0, 8], p1: [-5, 3.6, 7], l0: [-9.6, 1.3, 0], l1: [-9.6, 1.2, -0.6] } }
+      /* the sand: west of the plinth, side-on to the two Helpers and Abu Jahl,
+         outside the Muslim rank; the camera closes from the open ground */
+      { t0: 0, t1: 1.001, p0: [-13.6, 2.8, -5.8], p1: [-12.4, 2.4, -4.0], l0: [-9.2, 1.0, 0.3], l1: [-8.8, 0.9, -0.4],
+        /* portrait: the same far-side move, pulled back for the tall frame */
+        portrait: { p0: [-14.6, 3.1, -7.2], p1: [-13.4, 2.7, -5.2], l0: [-9.3, 1.0, -0.4], l1: [-9.0, 0.9, -0.9] } }
     ],
     rout: [
       { t0: 0, t1: 1.001, p0: [14, 22, 34], p1: [2, 20, 30], l0: [-14, 0, -18], l1: [-18, 0, -22],
@@ -958,6 +1025,7 @@
       }
     }
 
+    setChampStandards(i !== 1);
     updateDuelArms(i, t);
     updateVignette(i, t);
 
@@ -1042,6 +1110,12 @@
     if (!fr) {
       g.rotation.x = (u === chU ? 0.55 * p.tilt : (p.tilt || 0)) + leanDir * 0.05 * (walkK || 0);
       g.position.y = Math.abs(Math.sin(clock.frac * TOTAL * 7 + (k || 0) * 1.13)) * 0.045 * (walkK || 0);
+    } else if (u.figure) {
+      /* the standard goes over; the man folds at the middle rather than
+         standing on the same plank */
+      u.figure.group.rotation.x = 0.55 * fr;
+      u.figure.group.rotation.z = 0.18 * fr;
+      u.figure.group.position.y = -0.22 * fr;
     }
   }
 
