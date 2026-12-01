@@ -302,8 +302,8 @@
 
   /* champions: Ḥamzah/ʻAlī/ʻUbaydah vs Shaybah/al-Walīd/ʻUtbah (Bukhari 3965 pairing; both versions on the card) */
   var chH, chA, chU, chS, chW, chB;
-  /* the six standards at the duel are smaller pennants: at three paces they
-     were six walls of cloth between the camera and the champions */
+  /* the champions' standards at the duel are smaller pennants: the cloth sits
+     just above the men, and the exchange camera is low enough to keep it there */
   var DUEL_STD = { pennant: true };
   chH = championUnit(0, -3.2, 11.5, 'Ḥamzah (RA)', 'BADR-028', DUEL_STD);
   chA = championUnit(0, 0, 11.2, 'ʻAlī (RA)', 'BADR-029', DUEL_STD); chA.labelY = 3.4;
@@ -313,17 +313,8 @@
   chB = championUnit(1, 5.5, -13.8, 'ʻUtbah', 'BADR-028', DUEL_STD);
   chH.labelY = 3.4; chU.labelY = 3.4; chS.labelY = 3.4; chB.labelY = 3.4;
   var champs = [chH, chA, chU, chS, chW, chB];
-  var champStandards = champs.map(function (u) { return u.standard; });
-  /* the standards carry the champions out and stand over them after the
-     exchange; the close side-on shot begins at 0.5, where six poles at sword
-     range would stand between the lens and the men. They leave on the cut,
-     not in the middle of a shot. */
-  function setChampStandards(show) {
-    champStandards.forEach(function (std) { if (std) std.visible = show; });
-    /* with the cloth gone at sword range the names come down to the men,
-       instead of floating above where the pennant used to be */
-    champs.forEach(function (u) { u.labelY = show ? 3.4 : 2.25; });
-  }
+  /* the standards stay with the champions for the whole duel; the exchange
+     camera is aimed so the cloth reads beside the pairs, not across them */
 
   /* Division standards: mark the three front-rank bands at the division centres with a brass
      pennant seated on the pole top, rather than adding duplicate banners beside them. */
@@ -885,6 +876,14 @@
       merge.mergeMeshList(merge.collectMergeable(bg), bg, true);
       bg.userData.dynamicRoot = true;
     });
+    /* the rout's two standards are hidden through the duel and move when they
+       appear: baked into the world batch, their cloths hung over the field the
+       whole battle. Merge each one inside its own group instead. */
+    [bilalMark, umayyahMark].forEach(function (bg) {
+      bg.updateMatrixWorld(true);
+      merge.mergeMeshList(merge.collectMergeable(bg), bg, true);
+      bg.userData.dynamicRoot = true;
+    });
     /* palm crowns sway: merge each crown locally, leave its trunk to the world batch */
     props.palms.forEach(function (p) {
       p.crown.updateMatrixWorld(true);
@@ -924,14 +923,19 @@
         portrait: { p0: [2, 36, 42], p1: [3, 33, 38], l0: [0, 1.2, -8], l1: [0, 1.2, -9] } }
     ],
     duel: [
-      { t0: 0, t1: 0.5, p0: [15, 5.2, 9], p1: [11.5, 3.6, 6.2], l0: [0, 1.2, 1.6], l1: [0, 1.3, 1.1],
-        /* portrait: the approach across the lane, the pairs separated in depth */
+      /* the walk-out: a low south-east three-quarter that clears the wells and
+         the near band banner, so the three pairs and their pennants read against
+         the Quraysh line; the cloth is above the heads from the first step */
+      { t0: 0, t1: 0.5, p0: [16.0, 1.7, 11.0], p1: [14.5, 1.65, 9.5], l0: [0, 1.3, 5.5], l1: [0, 1.3, 5.5],
+        /* portrait: the wide establishing view down the lane — all three pairs,
+           their labels and the Quraysh front rank in one tall frame */
         portrait: { p0: [0, 13, 40], p1: [2, 12, 36], l0: [0, 0.8, -6], l1: [0, 0.9, -8] } },
-      /* the lane: side-on from the east at sword height, the three pairs
-         staggered so none hides behind another */
-      { t0: 0.5, t1: 1.001, p0: [10.8, 2.8, -3.0], p1: [9.6, 2.2, -2.0], l0: [0, 1.25, 1.0], l1: [0.2, 1.15, 0.7],
-        /* portrait: the three pairs across the tall frame from the Quraysh side */
-        portrait: { p0: [11.6, 3.4, -4.6], p1: [10.4, 3.0, -3.2], l0: [0, 1.4, 1.0], l1: [0.2, 1.3, 0.7] } }
+      /* the lane: a low south-east three-quarter, under the pennants. The
+         standards stay in the shot and the cloth rides above the men's heads;
+         the three pairs are staggered so none hides behind another. */
+      { t0: 0.5, t1: 1.001, p0: [10.0, 1.6, 9.5], p1: [9.2, 1.5, 8.6], l0: [0, 1.35, 0.5], l1: [0.2, 1.3, 0.4],
+        /* portrait: from the east, the pairs recede across the tall frame */
+        portrait: { p0: [14.5, 1.7, -0.5], p1: [13.5, 1.6, -0.5], l0: [0.5, 1.4, 0.8], l1: [0.6, 1.3, 0.7] } }
     ],
     advance: [
       { t0: 0, t1: 1.001, p0: [34, 20, 22], p1: [24, 15, 8], l0: [-2, 1, 0], l1: [-4, 1, -2],
@@ -1004,9 +1008,12 @@
       var u = UNITS[k];
       var start = i === 0 ? u.plan[0] : u.plan[i - 1];
       var end = u.plan[i] || u.plan[u.plan.length - 1];
-      var w0 = 0.12 + (u._stag || 0);
-      var mm = easeIO(clamp01((t - w0) / (0.84 - w0)));
-      var walkK = ENGINE.crowd.walkK(start, end, t, PHASES[i].dur, w0);
+      /* the duel's cut at 0.5 lands on contact: the walk fills the first half
+         and the exchange the second, so no blow is thrown from mid-stride */
+      var w0 = (i === 1 ? 0.04 : 0.12) + (u._stag || 0);
+      var moveEnd = i === 1 ? 0.5 : 0.84;
+      var mm = easeIO(clamp01((t - w0) / (moveEnd - w0)));
+      var walkK = ENGINE.crowd.walkK(start, end, t, PHASES[i].dur, w0, moveEnd);
       var p = {
         x: start.x + (end.x - start.x) * mm,
         z: start.z + (end.z - start.z) * mm,
@@ -1039,7 +1046,6 @@
       }
     }
 
-    setChampStandards(i !== 1 || t < 0.5);
     updateDuelArms(i, t);
     updateVignette(i, t);
 

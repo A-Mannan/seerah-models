@@ -3,7 +3,7 @@ window.BATTLE_PAGE = {
   key: 'hijrah',
   /* the pilot field: walking is bounded to the phase's safe station */
   walk: { enabled: true },
-  build: 'build av · the Hijrah on the shared engine',
+  build: 'build aw · the Hijrah on the shared engine',
   speeds: [0.5, 1, 1.5, 2],
   copy: {
     en: {

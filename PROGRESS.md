@@ -1,5 +1,34 @@
 # Progress
 
+## Build aw — the pennants stay, the camera goes low (local, not pushed)
+Build av hid the six champion standards on the 0.5 cut so the exchange would be clean. The owner
+kept the cloth instead: the standards belong to the 3v3 and should stay in the shot. The fix is the
+camera, not the flags.
+
+### Shipped
+- **The six pennants stay for the whole duel.** The hide, the cut-gating and the head-height label
+  drop are gone; each champion keeps his standard and the label sits just above the cloth (3.4).
+- **A low exchange camera, under the pennants.** Desktop: a low south-east three-quarter at 10 m,
+  the three pairs staggered so none hides behind another and the cloth riding above the heads.
+  Portrait: a low east long-lens at 13–14 m, the pairs receding across the tall frame with the
+  standards above them.
+- **The walk-out is low too.** A low south-east three-quarter that clears the wells and the near
+  band banner, so the champions and their pennants read against the Quraysh line from the first step.
+- **The cut lands on contact.** The duel walk now fills the first half of the 3v3 and the exchange
+  the second, so no blow is thrown from mid-stride. `ENGINE.crowd.walkK` takes an end parameter;
+  other phases keep 0.86.
+- **Two stray standards fixed.** Bilāl's and ʿUmayyah's rout standards were baked into the static
+  world batch, so their poles and cloths stood on the field from the ground beat. Each is now merged
+  inside its own group and hidden with it until the rout.
+- Build aw; `?v=20261130aw` everywhere; routes regenerated.
+
+### Verified
+- Matched 1440×900 and 390×844 frames at 0.12 / 0.2 / 0.34 / 0.46 (walk-out) and 0.55 / 0.75 / 0.9
+  (exchange): all six standards visible, cloth above the heads, fallen Quraysh still read, no clipping
+  at the frame edges.
+- `node --check` clean on `badr.js` and `engine.js`; lint 0 FAIL / 8 WARN; inspect 0 FAIL / 0 WARN;
+  route sweep 27/27 at 1440×900, 768×1024 and 390×844.
+
 ## Build av — the 3v3 standards walk out, then leave on the cut (local, not pushed)
 Build au hid the six champion standards for the whole duel. The intent was a clean sword-range
 frame, but the hide only removed the cloth: the static merge had flattened each standard's pole,

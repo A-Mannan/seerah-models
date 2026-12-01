@@ -2050,14 +2050,15 @@
     /* the walk-weight of a plan move at time t: 0 standing, 1 at full stride.
        Scenes feed it to a unit's lean and bob so banners carry weight instead
        of gliding. planA/planB take either shape (P object or [x, z] pair). */
-    walkK: function (planA, planB, t, dur, w0) {
+    walkK: function (planA, planB, t, dur, w0, end) {
       w0 = w0 === undefined ? 0.1 : w0;
       var ax = planA.x !== undefined ? planA.x : planA[0], az = planA.z !== undefined ? planA.z : planA[1];
       var bx = planB.x !== undefined ? planB.x : planB[0], bz = planB.z !== undefined ? planB.z : planB[1];
       var dist = Math.hypot(bx - ax, bz - az);
       if (dist < 0.01) return 0;
-      var tt = U.clamp01((t - w0) / (0.86 - w0));
-      return U.clamp01(dist * U.dEaseIO(tt) / ((0.86 - w0) * (dur || 10)) / 2.2);
+      var e = end === undefined ? 0.86 : end;
+      var tt = U.clamp01((t - w0) / (e - w0));
+      return U.clamp01(dist * U.dEaseIO(tt) / ((e - w0) * (dur || 10)) / 2.2);
     }
   };
 
