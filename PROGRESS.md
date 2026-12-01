@@ -1,5 +1,28 @@
 # Progress
 
+## Build av — the 3v3 standards walk out, then leave on the cut (local, not pushed)
+Build au hid the six champion standards for the whole duel. The intent was a clean sword-range
+frame, but the hide only removed the cloth: the static merge had flattened each standard's pole,
+bar and finial out of its wrapper and into the champion block, so the bare poles stayed in the
+shot and the flags never actually left.
+
+### Shipped
+- **The standard is one object again.** Each champion standard is merged inside its own wrapper
+  before the block merge, and the wrapper is kept out of it. `std.visible` now hides the pole, bar,
+  finial and cloth together.
+- **The flags have a beat.** The standards are visible through the walk-out (0–0.5 of the 3v3),
+  where they carry the champions out. They leave at the 0.5 cut, so the side-on exchange is clean,
+  and return for the advance and the rest of the film.
+- **Names follow the men at sword range.** While the standards are away the champion labels drop
+  from the pennant height (3.4) to just above the head (2.25), instead of floating over a pole
+  that is no longer there.
+- Build av; `?v=20261130av` everywhere; routes regenerated.
+
+### Verified
+- Matched 1440×900 and 390×844 frames of the walk-out and the contact: cloth and poles read at the
+  walk, the whole standard is gone at the exchange, and the labels sit on the fighters.
+- `node --check` clean on `badr.js`; lint and inspect on Badr pass with 0 FAIL.
+
 ## Build au — the six beats come close, and the Badr sand becomes a fight (local, not pushed)
 The audit's six broken action shots were still survey views: the Badr vignette was 37 m away or inside
 the Muslim rank, the 3v3 stood behind six cloth walls, the Masjid present camera was three metres into

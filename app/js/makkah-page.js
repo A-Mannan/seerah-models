@@ -1,7 +1,7 @@
 /* Makkah · the page descriptor. Copy, sound cues and the build tag for the shell. */
 window.BATTLE_PAGE = {
   key: 'makkah',
-  build: 'build au · Makkah on the shared engine',
+  build: 'build av · Makkah on the shared engine',
   speeds: [0.5, 1, 1.5, 2],
   copy: {
     en: {

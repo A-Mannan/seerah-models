@@ -314,11 +314,15 @@
   chH.labelY = 3.4; chU.labelY = 3.4; chS.labelY = 3.4; chB.labelY = 3.4;
   var champs = [chH, chA, chU, chS, chW, chB];
   var champStandards = champs.map(function (u) { return u.standard; });
-  /* the champions' standards are the approach and the return; at sword range
-     they are six cloth walls between the camera and the men, so they step out
-     of the duel and come back for the walk home */
+  /* the standards carry the champions out and stand over them after the
+     exchange; the close side-on shot begins at 0.5, where six poles at sword
+     range would stand between the lens and the men. They leave on the cut,
+     not in the middle of a shot. */
   function setChampStandards(show) {
     champStandards.forEach(function (std) { if (std) std.visible = show; });
+    /* with the cloth gone at sword range the names come down to the men,
+       instead of floating above where the pennant used to be */
+    champs.forEach(function (u) { u.labelY = show ? 3.4 : 2.25; });
   }
 
   /* Division standards: mark the three front-rank bands at the division centres with a brass
@@ -858,7 +862,17 @@
       f.group.userData.dynamicRoot = true;
     });
 
-    /* banners ride on moving unit blocks: merge each block's rigid parts locally */
+    /* banners ride on moving unit blocks: merge each block's rigid parts locally.
+       A champion's standard is one object that must switch off as a whole at
+       sword range: merge it inside its own wrapper first, then keep the wrapper
+       out of the block merge so its pole, bar and cloth hide together. */
+    champs.forEach(function (b) {
+      var std = b.standard;
+      if (!std) return;
+      std.updateMatrixWorld(true);
+      merge.mergeMeshList(merge.collectMergeable(std), std, true);
+      std.userData.keep = true;
+    });
     champs.concat(mBands, qBands).forEach(function (b) {
       var bg = b.group || b;
       bg.updateMatrixWorld(true);
@@ -1025,7 +1039,7 @@
       }
     }
 
-    setChampStandards(i !== 1);
+    setChampStandards(i !== 1 || t < 0.5);
     updateDuelArms(i, t);
     updateVignette(i, t);
 
