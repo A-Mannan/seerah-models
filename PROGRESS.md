@@ -1,5 +1,57 @@
 # Progress
 
+## Kaaba field refined (2026-12-16, local, not pushed)
+
+- **Tenth field, live at `/app/kaaba.html` and `/kaaba/`.** Seven eras now (the 8 AH cleansing beat was removed from the timeline: the House does not change between the Quraysh build and 64 AH): reported founding enclosure, Quraysh c. 605 CE, Ibn al-Zubayr 64 AH, al-Ḥajjāj 73–74 AH, Ottoman 1039–1040 AH, Saudi 1377 AH, present. One live House eases between states; the open peristyle and minarets swap per era. No people, no town, no clock tower, no shadows; one steady vantage per era (no turntable drift, paused on load).
+- **Ḥijr rebuilt to the real plan**: a crescent bowl fitted to the OpenStreetMap survey trace (way 315911894) and the published figures — inner face 8.46 m from the NW wall at its middle, gate tips 8.77 m apart, ~220° arc, 1.15 m thick, 1.33 m high, ends 2.2 m short of the wall inside the Shami and Iraqi corners (not joined to the Kaaba), each opening closed by a short wooden gate; bowl ~64 m² against the House's ~142 m². The full foundation is the present footprint plus the ~3.2 m strip: about 16.1 × 11.03 m.
+- **Three lenses** (`kiswah` · `inside` · `reveal`) replace the single reveal chip: kiswah lifts the covering to show the era's masonry; inside ghosts the shell to a schematic of the reported interior (three pillars, dado, floor, stair block; Quraysh's six pillars in two rows); reveal highlights only the missing ~6-cubit (~3.2 m) strip counted as the House — a gold volume over a dashed full-foundation outline, with the House veiled lightly so the strip reads through; on the full-foundation eras (Ibrahim, Ibn al-Zubayr) only the dashed outline is drawn. All ease; labels step aside while a lens is on.
+- **Eras sheet** rebuilt as a two-pane plate (years left, held era with summary, facts, changes and ledger chips right; on a phone a swipe strip of year chips over the sheet), English + Urdu.
+- **Ledger**: `data/ledger/kaaba.json` now 32 entries (KAA-032 adds the pillars; KAA-018/006/003/009/010/016/030 rewritten for the crescent plan, gates, two openings, no cleansing phase, and the inside lens); bundled into `app/assets/data.js`.
+- **Model polish, every era**: veined marble ḥijr bowl; damask kiswah with ḥizām cartouches and medallions, 512px roof cloth, sitara hung above the door; gilded door with architrave, sunk panels, studs and ring handles; maqām on a stepped base with ribbed dome and crescent (early octagon, rock and cage); 1024px masonry (alternating timber/stone courses, dressed ashlar, basalt with taklīl course); arcade piers with bases, capitals and engaged columns, dentil cornice, ridged roof and parapet; corner pavilions with blind niches and merlons; early court lamp posts and lean-to colonnade; maṭāf rings lifted above the court floor; warmer dawn key, sky and environment map.
+- **Verified**: `node --check` on touched scripts; desktop 1400×900 + phone 390×844 probes with zero console errors; label probes clean on desktop, phone and Urdu (35/35 each); lint 0 FAIL 6 WARN; inspect 0 FAIL 1 WARN (font-count); plate re-captured from the new present vantage; build `ay`, stamp `20261216m`.
+- **Known limits**: massing, bowl and interior are approximate and labelled so; minaret counts follow reported figures, not surveys; nothing inside is measured.
+
+## Reset reversed: previous Badr restored as the working scene (2026-12-15, local, not pushed)
+
+The from-scratch rebuild was abandoned at the owner's direction. The previous integrated Badr is
+back in `app/js/badr.js` and `app/js/engine.js`, byte-exact, and verified on `/badr/` (BATTLE true,
+zero exceptions, 273 calls / 3.73M tris, duel + advance frames checked). The eight other fields
+remain locked. `badr-next.js` is archived under `openspec/changes/scene-integration/rebuild-lane/`.
+
+## Reset — only Badr is live; it is being rebuilt from scratch (2026-12-14, local, not pushed)
+
+The owner rejected the integrated build. The eight other fields are **locked** and Badr is the
+only model that runs. The old Badr scene still serves the live page while the new one is built in a
+private lane; it has not been replaced.
+
+### Shipped
+- **Eight fields locked, not deleted.** `scripts/lock-pages.mjs` writes a quiet notice page for
+  the Hijrah, Uhud, Khandaq, Khaybar, Muʿtah, Makkah, Ḥunayn and Masjid an-Nabawī: no scene
+  scripts, no console risk, instant open. Originals kept in
+  `openspec/changes/scene-integration/locked-pages/` and in git; scene modules untouched.
+- **The lock is visible everywhere.** The BATTLES register on Badr shows a “rebuilding” chip and
+  the note “Badr is live · the other eight fields are being rebuilt”; the Atlas survey draws a
+  hollow dashed marker for a locked field; the gate doors are inert and marked “locked”. Urdu
+  parallels in the register.
+- **Routes rebuilt** from the lock pages; `/badr/` loads the live scene, `/uhud/` shows the notice.
+- **The plan is rewritten** in `openspec/changes/scene-integration/tasks.md`: eight stages from a
+  private world build to a verified swap, with hard budgets (≤900k tris, ≤120 calls, ≤6 s) and the
+  diagnosis of why the old build read cheap.
+- **Stage 1 scaffold exists** in `app/js/badr-next.js` + `app/dev-badr-next.html` (noindex, not
+  linked): a new valley (corridor + dune walls + pass + well bowl + ʿarīsh knoll + dry wadis),
+  zoned ground colour, three masonry wells with windlass and trough, two camps of framed tents,
+  imported horses/camels, palms/acacia/reeds, baked statics. 159k tris, 88 calls.
+
+### Verified
+- CDP against the live server: `/badr/` → `BATTLE`, 8 locked chips, zero exceptions; `/uhud/` →
+  lock notice at 1440 and 390, zero exceptions; gate → 8 locked doors.
+- Private lane boots at 159k tris / 88 calls (from 329 before the static bake).
+
+### Known, not accepted yet
+- The Stage 1 world is **not art-approved**: tents still read as folded cards, the field is bare
+  until the armies land, distant palms go black against haze, and the hero camera needs the battle
+  to compose. Photographed and recorded; Stage 2–3 rewrite the camps and armies next.
+
 ## Build aw — the pennants stay, the camera goes low (local, not pushed)
 Build av hid the six champion standards on the 0.5 cut so the exchange would be clean. The owner
 kept the cloth instead: the standards belong to the 3v3 and should stay in the shot. The fix is the

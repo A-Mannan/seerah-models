@@ -28,7 +28,8 @@
     mutah: { year: '8 AH', name: 'Muʿtah', place: 'the wādī', ar: 'مؤتة' },
     makkah: { year: '8 AH', name: 'Makkah', place: 'the opened city', ar: 'مكة' },
     hunayn: { year: '8 AH', name: 'Ḥunayn', place: 'the valley', ar: 'حنين' },
-    masjid: { year: '1 AH – today', name: 'Masjid an-Nabawī', place: 'fourteen centuries', ar: 'المسجد النبوي' }
+    masjid: { year: '1 AH – today', name: 'Masjid an-Nabawī', place: 'fourteen centuries', ar: 'المسجد النبوي' },
+    kaaba: { year: 'reported – today', name: 'The Kaaba', place: 'the House through time', ar: 'الكعبة' }
   };
 
   var active = 'badr';

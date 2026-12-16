@@ -1,6 +1,6 @@
 /* seerah-models · the battle shell.
    One instrument for every battle page: play, timeline, scrub, speed, restart,
-   language (English / Urdu, right-to-left), sound, the phase caption and the
+   language (English / Urdu, right-to-left), the phase caption and the
    four-field index. The page supplies window.BATTLE_PAGE; the battle module
    supplies window.BATTLE. Nothing here knows which battle it is on. */
 (function () {
@@ -18,9 +18,10 @@
   }
 
   var ARROW = '<svg viewBox="0 0 30 16" aria-hidden="true" focusable="false"><path d="M0 8h27M20 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+  var LOCK_ICON = '<svg viewBox="0 0 12 14" aria-hidden="true" focusable="false"><path d="M3.5 6V4.2a2.5 2.5 0 0 1 5 0V6" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="6" width="8" height="6.5" rx="1" fill="currentColor"/></svg>';
   var SIGIL = '<svg viewBox="0 0 20 22" aria-hidden="true" focusable="false"><rect x="8.6" y="1" width="1.8" height="20" fill="currentColor"/><rect x="10.4" y="3" width="8.6" height="6" fill="currentColor"/></svg>';
 
-  /* the seven live fields: the only shared content in the shell */
+  /* the fields of the series: the only shared content in the shell */
   var ATLAS = [
     {
       key: 'hijrah', href: '../hijrah/index.html', ar: 'الهجرة',
@@ -75,14 +76,25 @@
       year: { en: '1 AH – today', ur: '۱ ہجری – آج' },
       name: { en: 'Masjid an-Nabawī', ur: 'مسجد نبوی' },
       place: { en: 'fourteen centuries', ur: 'چودہ صدیاں' }
+    },
+    {
+      key: 'kaaba', href: '../kaaba/index.html', ar: 'الكعبة',
+      year: { en: 'reported – today', ur: 'منقول – آج' },
+      name: { en: 'The Kaaba', ur: 'کعبہ' },
+      place: { en: 'the House through time', ur: 'وقت کے ساتھ گھر' }
     }
   ];
+
+  /* Badr and the Kaaba are live. The other eight keep their pages and scene
+     modules, but every door says so instead of opening a field that is not
+     finished. */
+  var LOCKED_FIELDS = ['hijrah', 'uhud', 'khandaq', 'khaybar', 'mutah', 'makkah', 'hunayn', 'masjid'];
+  ATLAS.forEach(function (b) { b.locked = LOCKED_FIELDS.indexOf(b.key) >= 0; });
 
   var TEXT = {
     en: {
       play: 'play', pause: 'pause', replay: 'replay',
-      soundOn: 'sound on', soundOff: 'sound off',
-      sound: 'sound', lang: 'اردو', battles: 'battles',
+      lang: 'اردو', battles: 'battles',
       restart: 'restart', speed: 'playback speed',
       walk: 'walk', orbit: 'orbit', walkAria: 'walk through the field', orbitAria: 'return to the model view',
       walkHint: 'WASD or arrows to walk · mouse to look · esc releases the pointer',
@@ -91,13 +103,14 @@
       walkExit: 'leave',
       walkTurn: 'turn upright for the full field',
       close: 'close', here: 'here',
-      homeAria: 'The Seerah Atlas, all nine fields',
+      homeAria: 'The Seerah Atlas, all ten fields',
       fieldKey: 'field key', tools: 'experience tools',
       timeline: 'battle timeline: drag to scrub',
       hint: 'drag to look · pinch or scroll to zoom · twist to turn',
       atlasKicker: 'the seerah atlas',
-      atlasTitle: 'the nine fields',
-      atlasNote: '1 AH – today · nine models, one engine',
+      atlasTitle: 'the ten fields',
+      atlasNote: 'Badr and the Kaaba are live · the other eight fields are being rebuilt',
+      rebuilding: 'rebuilding',
       map: 'map',
       map3d: '3D survey',
       mapKicker: 'the seerah atlas',
@@ -118,8 +131,7 @@
     },
     ur: {
       play: 'چلائیں', pause: 'وقفہ', replay: 'دوبارہ',
-      soundOn: 'آواز چالو', soundOff: 'آواز بند',
-      sound: 'آواز', lang: 'EN', battles: 'معرکے',
+      lang: 'EN', battles: 'معرکے',
       restart: 'دوبارہ شروع', speed: 'رفتار',
       walk: 'چلیں', orbit: 'گردش', walkAria: 'میدان میں چل کر دیکھیں', orbitAria: 'نمونے کے منظر پر واپس',
       walkHint: 'چلنے کے لیے WASD یا تیر · دیکھنے کے لیے ماؤس · پوائنٹر چھوڑنے کے لیے esc',
@@ -128,13 +140,14 @@
       walkExit: 'واپس',
       walkTurn: 'پورا میدان: فون سیدھا رکھیں',
       close: 'بند کریں', here: 'یہاں',
-      homeAria: 'اطلسِ سیرت، نو میدان',
+      homeAria: 'اطلسِ سیرت، دس میدان',
       fieldKey: 'میدان کی علامات', tools: 'تجربے کے اختیارات',
       timeline: 'میدان کی ٹائم لائن: گھسیٹ کر آگے پیچھے کریں',
       hint: 'گھسیٹ کر دیکھیں · زوم کریں · موڑیں',
       atlasKicker: 'اطلسِ سیرت',
-      atlasTitle: 'نو میدان',
-      atlasNote: '۱ ہجری – آج · نو نمونے، ایک انجن',
+      atlasTitle: 'دس میدان',
+      atlasNote: 'بدر اور کعبہ کھلے ہیں · باقی آٹھ میدان دوبارہ بنائے جا رہے ہیں',
+      rebuilding: 'دوبارہ تعمیر',
       map: 'نقشہ',
       map3d: '3D نقشہ',
       mapKicker: 'اطلسِ سیرت',
@@ -180,7 +193,7 @@
       '<button class="boot-fail-retry" type="button">reload · دوبارہ کھولیں</button>';
     fail.querySelector('.boot-fail-retry').addEventListener('click', function () { location.reload(); });
     document.body.appendChild(fail);
-  }, 6000);
+  }, 20000); /* a cold first load (crowd bake + model preloads) can pass 6s on a slow machine */
 
   function run() {
     if (booted) return;
@@ -188,6 +201,12 @@
     if (!B) return;
     booted = true;
     clearTimeout(bootWatch);
+    /* a slow boot may have tripped the watchdog before BATTLE landed: the
+       scene is here now, so the failure deck must not linger over it */
+    var staleFail = document.querySelector('.boot-fail');
+    if (staleFail) staleFail.remove();
+    var staleBanner = document.getElementById('errBanner');
+    if (staleBanner) staleBanner.hidden = true;
 
     var copy = page.copy || {};
     var lang = 'en';
@@ -218,8 +237,6 @@
     var timeNow = deckTime ? deckTime.querySelector('.t-now') : null;
     var timeTotal = deckTime ? deckTime.querySelector('.t-total') : null;
     var langBtn = $('#langBtn');
-    var soundBtn = $('#soundBtn');
-    var soundLabel = soundBtn ? soundBtn.querySelector('.sound-label') : null;
     var battlesBtn = $('#battlesBtn');
     var canvasEl = document.getElementById('gl');
     var nameEls = [];
@@ -268,6 +285,10 @@
         row.href = b.href;
       }
       row.setAttribute('data-battle', b.key);
+      if (b.locked) {
+        row.classList.add('is-locked');
+        row.setAttribute('aria-description', 'this field is being rebuilt');
+      }
 
       var year = el('span', 'atlas-year');
       var body = el('span', 'atlas-body');
@@ -288,6 +309,12 @@
       if (row.tagName === 'DIV') {
         here = el('span', 'atlas-here');
         flag.appendChild(here);
+      } else if (b.locked) {
+        var lk = el('span', 'atlas-lock');
+        lk.innerHTML = LOCK_ICON;
+        lk.setAttribute('aria-label', 'locked');
+        flag.appendChild(lk);
+        b._lock = lk;
       } else {
         flag.innerHTML = ARROW;
       }
@@ -683,8 +710,6 @@
           else brandEn.appendChild(brandAr);
         }
       }
-      if (soundBtn) soundBtn.setAttribute('aria-label', soundOn ? t.soundOn : t.soundOff);
-      if (soundLabel) soundLabel.textContent = soundOn ? t.soundOn : t.soundOff;
       if (speedBtn) speedBtn.setAttribute('aria-label', t.speed);
       if (resetBtn) resetBtn.setAttribute('aria-label', t.restart);
       if (timeline) timeline.setAttribute('aria-label', t.timeline);
@@ -730,48 +755,6 @@
         lang = lang === 'en' ? 'ur' : 'en';
         try { window.localStorage.setItem(storeKey + '-lang', lang); } catch (e) { /* private mode */ }
         applyLang();
-      });
-    }
-
-    /* ------------------------------ sound */
-    var S = window.SOUND || {
-      start: function () { return false; }, setOn: function () {}, cue: function () {},
-      melee: function () {}, volley: function () {}, isOn: function () { return false; }
-    };
-    var soundOn = false, soundSet = false;
-    try {
-      /* the sound layer was rebuilt (build ab): a choice made under the old
-         synth does not describe what the visitor wants for real recordings.
-         Clear it once, so the first play press turns sound on. */
-      if (!window.localStorage.getItem(storeKey + '-sound-reset-ab')) {
-        window.localStorage.removeItem(storeKey + '-sound');
-        window.localStorage.setItem(storeKey + '-sound-reset-ab', '1');
-      }
-      var sv = window.localStorage.getItem(storeKey + '-sound');
-      soundSet = sv !== null;
-      soundOn = sv === '1';
-    } catch (e) { soundOn = false; }
-    /* the first play press is a real user gesture: if the visitor never chose,
-       sound comes on with it instead of the model playing mute */
-    function ensureSoundChosen() {
-      if (soundSet) return;
-      soundSet = true;
-      soundOn = true;
-      try { window.localStorage.setItem(storeKey + '-sound', '1'); } catch (e) { /* private mode */ }
-    }
-    function applySound() {
-      if (!soundBtn) return;
-      soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
-      soundBtn.setAttribute('aria-label', soundOn ? T().soundOn : T().soundOff);
-      if (soundLabel) soundLabel.textContent = soundOn ? T().soundOn : T().soundOff;
-      S.setOn(soundOn);
-    }
-    if (soundBtn) {
-      soundBtn.addEventListener('click', function () {
-        soundOn = !soundOn;
-        try { window.localStorage.setItem(storeKey + '-sound', soundOn ? '1' : '0'); } catch (e) { /* private mode */ }
-        if (soundOn) S.start();
-        applySound();
       });
     }
 
@@ -885,11 +868,8 @@
       if (window.MODEL_WALK && window.MODEL_WALK.isActive()) window.MODEL_WALK.exit();
       if (B.isPlaying()) { B.pause(); setPlayState(false); return; }
       if (B.frac() >= 1) B.seek(0);
-      ensureSoundChosen();
       B.play();
       setPlayState(true);
-      if (soundOn) S.start();
-      applySound();
     }
     /* touch fires pointerup then a synthesized click: dedupe so play never double-toggles */
     var lastPlayTap = 0;
@@ -911,12 +891,9 @@
     }
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
-        ensureSoundChosen();
         B.seek(0);
         B.play();
         setPlayState(true);
-        if (soundOn) S.start();
-        applySound();
       });
     }
 
@@ -1024,11 +1001,7 @@
         s.classList.toggle('is-today', k === info.i);
         s.classList.toggle('is-past', k < info.i);
       });
-      if (info.i !== lastPhase) {
-        lastPhase = info.i;
-        S.cue(info.i, page.cue);
-      }
-      if (page.audio && page.audio.tick && B.isPlaying() && !reduce) page.audio.tick({ B: B, info: info, S: S, reduce: reduce });
+      if (info.i !== lastPhase) lastPhase = info.i;
       if (!B.isPlaying() && playBtn && playBtn.getAttribute('aria-pressed') === 'true') setPlayState(false);
     });
 
@@ -1065,11 +1038,6 @@
       dbg.className = 'debug-build';
       dbg.textContent = page.build;
       document.body.appendChild(dbg);
-      /* the audio state, where the owner can see it: ?debug=1&sound=1 then play */
-      setTimeout(function () {
-        var d = (window.SOUND && window.SOUND.debug) ? window.SOUND.debug() : null;
-        if (d) dbg.textContent += ' · sound ' + (d.mode || '?') + (d.booted ? ' booted' : ' NOT booted') + ' beds ' + d.bedsStarted;
-      }, 6000);
     }
     /* ------------------------------ ground walking.
        A viewer state, not a character. The field keeps its phase and labels;
@@ -1166,7 +1134,7 @@
       walkBtn = el('button', 'tool tool-walk');
       walkBtn.type = 'button';
       walkBtn.setAttribute('aria-pressed', 'false');
-      var before = tools.querySelector('#soundBtn') || tools.querySelector('#langBtn');
+      var before = tools.querySelector('#langBtn');
       tools.insertBefore(walkBtn, before);
       walkBtn.addEventListener('click', function () {
         if (walker.isActive()) leaveWalk(); else enterWalk();
@@ -1309,7 +1277,6 @@
     setTime(B.frac());
     updateCaption(B.phaseInfo(B.frac()));
     if (segEls[0]) segEls[0].classList.add('is-today');
-    applySound();
     applyLang();
 
     /* deep link: a frame on the home page opens the model on that phase */

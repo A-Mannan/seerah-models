@@ -1,10 +1,10 @@
 # seerah-models
 
-**The Seerah Atlas.** Nine interactive, graded 3D models on the shared engine — the Hijrah
+**The Seerah Atlas.** Ten interactive, graded 3D models on the shared engine — the Hijrah
 (Rabīʿ al-Awwal 1 AH), the seven battle fields (Badr 17 Ramaḍān 2 AH, Uhud 3 AH, Khandaq 5 AH,
-Khaybar 7 AH, Muʿtah 8 AH, Makkah 8 AH, Ḥunayn Shawwāl 8 AH), and al-Masjid an-Nabawī, one
-building across fourteen centuries in eleven eras. Enter a field, orbit the ground, and follow the
-road, the day — or the building.
+Khaybar 7 AH, Muʿtah 8 AH, Makkah 8 AH, Ḥunayn Shawwāl 8 AH), al-Masjid an-Nabawī, one building
+across fourteen centuries in eleven eras, and the Kaaba, the House and its Ḥaram across seven
+eras. Enter a field, orbit the ground, and follow the road, the day — or the building.
 
 ## Run it
 
@@ -13,29 +13,29 @@ No build step. Serve the repo and open the gate:
 ```bash
 python3 -m http.server 8000
 # → http://localhost:8000/
-# direct: /hijrah/, /badr/, /uhud/, /khandaq/, /khaybar/, /mutah/, /makkah/, /hunayn/, /masjid/
+# direct: /hijrah/, /badr/, /uhud/, /khandaq/, /khaybar/, /mutah/, /makkah/, /hunayn/, /masjid/, /kaaba/
 ```
 
 Opening `index.html` from disk also works: the doors link to explicit `index.html` files.
 The source pages remain at `app/hijrah.html`, `app/index.html`, `app/uhud.html`,
 `app/khandaq.html`, `app/khaybar.html`, `app/mutah.html`, `app/makkah.html`,
-`app/hunayn.html` and `app/masjid.html`.
+`app/hunayn.html`, `app/masjid.html` and `app/kaaba.html`.
 
 ## What's inside
 
-- `index.html`, `assets/landing/` — the Atlas gate: one field, nine doors, each plate carrying a
+- `index.html`, `assets/landing/` — the Atlas gate: one field, ten doors, each plate carrying a
   window onto the ground it opens.
 - `app/` — the 3D experience (vanilla JS + Three.js r128, no build step)
   - `js/engine.js` — the shared engine: renderer, dawn sky, heightfield, wells, camps, palms,
     animals, instanced crowd, labels, camera director and orbit.
   - `js/hijrah.js`, `js/badr.js`, `js/uhud.js`, `js/khandaq.js`, `js/khaybar.js`, `js/mutah.js`,
-    `js/makkah.js`, `js/hunayn.js`, `js/masjid.js` — the scene modules: the Hijrah's continuous
-    road world, stations, eight phases and survey mode; each battle's formations and choreography;
-    the mosque's eleven eras, its growth from a palm-roofed enclosure to the present complex, and
-    the `BATTLE` API.
+    `js/makkah.js`, `js/hunayn.js`, `js/masjid.js`, `js/kaaba.js` — the scene modules: the Hijrah's
+    continuous road world, stations, eight phases and survey mode; each battle's formations and
+    choreography; the mosque's eleven eras, its growth from a palm-roofed enclosure to the present
+    complex; the Kaaba's seven eras, crescent ḥijr, three lenses and eras sheet; and the `BATTLE` API.
   - `js/shell.js`, `js/*-page.js` — page boot and UI shell: clock, timeline, speeds, language
     switching (English/اردو RTL), the drawn Ḥijāz sheet and the Hijrah's 3D survey.
-  - `js/audio.js` — real-recording sound (CC0 library under `app/assets/audio/`, credits beside it).
+  - Sound is removed from the models; the CC0 recordings under `app/assets/audio/` remain unused.
 - `data/ledger/` — the source of truth for each field: graded entries (CERTAIN / REPORTED /
   DISPUTED / UNKNOWN), Qur'an anchors, hadith verification log.
 - `models.json` — the index of live models and their routes.
@@ -51,7 +51,7 @@ The source pages remain at `app/hijrah.html`, `app/index.html`, `app/uhud.html`,
 
 ## Status
 
-- The Atlas gate: nine doors, each with a window onto its field, so every model is identifiable
+- The Atlas gate: ten doors, each with a window onto its field, so every model is identifiable
   on touch without hover. One screen at 1440×900, 768×1024, 390×844, 320×640 and landscape
   phones.
 - Hijrah: live model on the shared engine — one continuous Makkah-to-Madīnah road, the cave bench
@@ -76,4 +76,7 @@ The source pages remain at `app/hijrah.html`, `app/index.html`, `app/uhud.html`,
   present complex, the qiblah turning, ʿUmar's and ʿUthmān's growth, the Umayyad chambers' absorption,
   the ʿAbbāsid north hall, the dome, the Ottoman mosque and the two Saudi expansions; its ledger is
   `awaiting_owner_review`.
-- The Atlas gate and all nine routes are in the repo; nothing is deployed without owner approval.
+- Kaaba: live model on the shared engine — seven eras from the reported founding enclosure to the
+  present precinct, the crescent ḥijr bowl with its gates, and three lenses (kiswah, inside,
+  reveal); its ledger is `awaiting_owner_review`.
+- The Atlas gate and all ten routes are in the repo; nothing is deployed without owner approval.

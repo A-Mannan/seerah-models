@@ -9,6 +9,7 @@
    shows a face; nothing pushes to GitHub without the owner. */
 (function () {
   'use strict';
+  var __vegRandomState=123456789; window.SCENE_CRAFT_RANDOM=function(){__vegRandomState=(Math.imul(1664525,__vegRandomState)+1013904223)>>>0;return __vegRandomState/4294967296;};
   var ENGINE = window.ENGINE = {};
   if (!window.THREE) return;
 
@@ -60,7 +61,7 @@
     });
     var BASE_PR = Math.min(window.devicePixelRatio || 1, MOBILE ? 1.5 : 2);
     renderer.setPixelRatio(BASE_PR);
-    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.enabled = false; // no real-time shadows: grounding from geometry, grade from the dawn key
     renderer.shadowMap.type = THREE.PCFShadowMap;
     if (opts.grade !== false) {
       renderer.outputEncoding = THREE.sRGBEncoding;
@@ -117,8 +118,8 @@
     var starPos = new Float32Array(520 * 3);
     var r1, r2;
     for (var s = 0; s < 520; s++) {
-      r1 = Math.random() * Math.PI * 2;
-      r2 = Math.random() * Math.PI * 0.42 + 0.16;
+      r1 = SCENE_CRAFT_RANDOM() * Math.PI * 2;
+      r2 = SCENE_CRAFT_RANDOM() * Math.PI * 0.42 + 0.16;
       starPos[s * 3] = Math.cos(r1) * Math.sin(r2) * 560;
       starPos[s * 3 + 1] = Math.cos(r2) * 520 + 40;
       starPos[s * 3 + 2] = Math.sin(r1) * Math.sin(r2) * 560;
@@ -194,8 +195,8 @@
       var starGeo = new THREE.BufferGeometry();
       var starPos = new Float32Array(nStars * 3);
       for (var st = 0; st < nStars; st++) {
-        var r1 = Math.random() * Math.PI * 2;
-        var r2 = Math.random() * Math.PI * 0.42 + 0.16;
+        var r1 = SCENE_CRAFT_RANDOM() * Math.PI * 2;
+        var r2 = SCENE_CRAFT_RANDOM() * Math.PI * 0.42 + 0.16;
         starPos[st * 3] = Math.cos(r1) * Math.sin(r2) * (R - 60);
         starPos[st * 3 + 1] = Math.cos(r2) * (R - 100) + 40;
         starPos[st * 3 + 2] = Math.sin(r1) * Math.sin(r2) * (R - 60);
@@ -371,16 +372,16 @@
     var img = g.getImageData(0, 0, size, size), d = img.data;
     var grain = opts.grain === undefined ? 22 : opts.grain;
     for (var i = 0; i < d.length; i += 4) {
-      var n = (Math.random() - 0.5) * grain;
+      var n = (SCENE_CRAFT_RANDOM() - 0.5) * grain;
       d[i] += n; d[i + 1] += n; d[i + 2] += n;
     }
     g.putImageData(img, 0, 0);
     g.globalAlpha = opts.scoreAlpha === undefined ? 0.07 : opts.scoreAlpha;
     for (var k = 0; k < 160; k++) {
       g.strokeStyle = k % 2 ? (opts.light || '#fff8e8') : (opts.dark || '#6b5f4a');
-      g.lineWidth = 1 + Math.random() * 2.4;
+      g.lineWidth = 1 + SCENE_CRAFT_RANDOM() * 2.4;
       g.beginPath();
-      var yy = Math.random() * size;
+      var yy = SCENE_CRAFT_RANDOM() * size;
       g.moveTo(0, yy);
       for (var x = 0; x <= size; x += 32) {
         g.lineTo(x, yy + Math.sin(x * 0.018 + k) * 7 + Math.sin(x * 0.004 + k * 2.3) * 18);
@@ -422,29 +423,29 @@
     var img = g.getImageData(0, 0, size, size), d = img.data;
     var grain = opts.grain === undefined ? 30 : opts.grain;
     for (var i = 0; i < d.length; i += 4) {
-      var n = (Math.random() - 0.5) * grain;
+      var n = (SCENE_CRAFT_RANDOM() - 0.5) * grain;
       d[i] += n; d[i + 1] += n; d[i + 2] += n;
     }
     g.putImageData(img, 0, 0);
     /* felsic flecks: light mineral specks scattered over the dark flow */
     g.fillStyle = opts.fleck || 'rgba(168,160,148,0.16)';
     for (var f = 0; f < 1400; f++) {
-      var fx = Math.random() * size, fy = Math.random() * size, fr = 0.6 + Math.random() * 2.2;
+      var fx = SCENE_CRAFT_RANDOM() * size, fy = SCENE_CRAFT_RANDOM() * size, fr = 0.6 + SCENE_CRAFT_RANDOM() * 2.2;
       g.fillRect(fx, fy, fr, fr * 0.6);
     }
     /* contraction cracks: jagged angular polylines, darker than the base */
     g.strokeStyle = opts.crack || 'rgba(16,14,12,0.55)';
     g.lineCap = 'round';
     for (var k = 0; k < 90; k++) {
-      g.lineWidth = 1 + Math.random() * 2.0;
+      g.lineWidth = 1 + SCENE_CRAFT_RANDOM() * 2.0;
       g.beginPath();
-      var cx = Math.random() * size, cy = Math.random() * size;
-      var a = Math.random() * Math.PI * 2;
+      var cx = SCENE_CRAFT_RANDOM() * size, cy = SCENE_CRAFT_RANDOM() * size;
+      var a = SCENE_CRAFT_RANDOM() * Math.PI * 2;
       g.moveTo(cx, cy);
-      var legs = 3 + Math.floor(Math.random() * 5);
+      var legs = 3 + Math.floor(SCENE_CRAFT_RANDOM() * 5);
       for (var l = 0; l < legs; l++) {
-        a += (Math.random() - 0.5) * 1.5;
-        var len = 18 + Math.random() * 52;
+        a += (SCENE_CRAFT_RANDOM() - 0.5) * 1.5;
+        var len = 18 + SCENE_CRAFT_RANDOM() * 52;
         cx += Math.cos(a) * len; cy += Math.sin(a) * len;
         g.lineTo(cx, cy);
       }
@@ -630,9 +631,9 @@
     var poleQ = new THREE.MeshLambertMaterial({ color: 0x2c271f });
     var ironM = new THREE.MeshLambertMaterial({ color: 0x9a9382 });
     var ironQ = new THREE.MeshLambertMaterial({ color: 0x565043 });
-    var brassM = new THREE.MeshLambertMaterial({ color: 0xc39a33, emissive: 0x241804 });
-    var clothM = new THREE.MeshLambertMaterial({ color: 0xf2ead8, side: THREE.DoubleSide, emissive: 0x3d3529 });
-    var clothQ = new THREE.MeshLambertMaterial({ color: 0x342c22, side: THREE.DoubleSide, emissive: 0x0d0a07 });
+    var brassM = new THREE.MeshLambertMaterial({ color: 0x9a7f4a, emissive: 0x0a0803 });
+    var clothM = new THREE.MeshLambertMaterial({ color: 0xf2ead8, side: THREE.DoubleSide, emissive: 0x1c1710 });
+    var clothQ = new THREE.MeshLambertMaterial({ color: 0x4a3f30, side: THREE.DoubleSide, emissive: 0x070503 });
     var shieldM = new THREE.MeshLambertMaterial({ color: 0xb5a583, side: THREE.DoubleSide });
     var shieldQ = new THREE.MeshLambertMaterial({ color: 0x4a4132, side: THREE.DoubleSide });
     var skinM = new THREE.MeshLambertMaterial({ color: 0x9a7a5c });
@@ -764,21 +765,21 @@
       var iron = side ? ironQ : ironM;
       var clothMat = side ? clothQ : clothM;
       var poleH = champion ? (pennant ? 2.95 : 4.15) : 3.45;
-      var pole = new THREE.Mesh(new THREE.CylinderGeometry(champion ? (pennant ? 0.085 : 0.13) : 0.08,
-        champion ? (pennant ? 0.12 : 0.18) : 0.11, poleH, 7), ph);
+      var pole = new THREE.Mesh(new THREE.CylinderGeometry(champion ? (pennant ? 0.055 : 0.09) : 0.06,
+        champion ? (pennant ? 0.08 : 0.13) : 0.09, poleH, 7), ph);
       pole.position.y = poleH / 2;
       g.add(pole);
-      var shoe = new THREE.Mesh(new THREE.CylinderGeometry(champion ? (pennant ? 0.14 : 0.18) : 0.12,
-        champion ? (pennant ? 0.18 : 0.24) : 0.15, champion ? (pennant ? 0.14 : 0.18) : 0.1, 7), brassM);
+      var shoe = new THREE.Mesh(new THREE.CylinderGeometry(champion ? (pennant ? 0.09 : 0.11) : 0.08,
+        champion ? (pennant ? 0.12 : 0.15) : 0.11, champion ? (pennant ? 0.14 : 0.18) : 0.1, 7), brassM);
       shoe.position.y = champion ? 0.07 : 0.05;
       g.add(shoe);
-      var fin = new THREE.Mesh(new THREE.SphereGeometry(champion ? (pennant ? 0.1 : 0.14) : 0.075, 8, 6), brassM);
+      var fin = new THREE.Mesh(new THREE.SphereGeometry(champion ? (pennant ? 0.07 : 0.09) : 0.055, 8, 6), brassM);
       fin.position.y = poleH + 0.05;
       g.add(fin);
       var tip = new THREE.Mesh(new THREE.ConeGeometry(pennant ? 0.035 : 0.045, pennant ? 0.16 : 0.22, 6), brassM);
       tip.position.y = poleH + (pennant ? 0.15 : 0.2);
       g.add(tip);
-      var cw = champion ? (pennant ? 1.3 : 2.05) : 1.65, chh = champion ? (pennant ? 0.78 : 1.2) : 0.95;
+      var cw = champion ? (pennant ? 1.02 : 2.05) : 1.65, chh = champion ? (pennant ? 0.58 : 1.2) : 0.95;
       var barLen = cw * 0.62;
       var bar = new THREE.Mesh(new THREE.CylinderGeometry(champion ? 0.052 : 0.04, champion ? 0.052 : 0.04, barLen, 5), ph);
       bar.rotation.z = Math.PI / 2;
@@ -814,49 +815,8 @@
       g.add(rose);
       WAVERS.push({ mesh: cloth, base: geo.attributes.position.array.slice(0), w: cw, phase: rnd() * 6.28 });
       if (champion) return;
-      var nSp = side ? 7 : 3;
-      for (var k = 0; k < nSp; k++) {
-        var h = 1.9 + rnd() * 0.4;
-        var sp = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.045, h, 5), iron);
-        var a = rnd() * Math.PI * 2, rr = 0.15 + rnd() * 0.5;
-        sp.position.set(Math.cos(a) * rr, h / 2, Math.sin(a) * rr);
-        sp.rotation.set((rnd() - 0.5) * 0.08, 0, (rnd() - 0.5) * 0.08);
-        sp.castShadow = true;
-        g.add(sp);
-        var tipH = 0.2;
-        var blade = new THREE.Mesh(new THREE.BoxGeometry(0.06, tipH, 0.022), iron);
-        blade.position.set(sp.position.x, h + tipH / 2, sp.position.z);
-        g.add(blade);
-        var collar = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.03, 0.05, 5), brassM);
-        collar.position.set(sp.position.x, h - 0.03, sp.position.z);
-        g.add(collar);
-      }
-      var nSh = side ? 2 : 1;
-      for (var sh = 0; sh < nSh; sh++) {
-        var shm = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.05, 14), side ? shieldQ : shieldM);
-        shm.position.set(-0.55 + sh * 0.85, 0.5, 0.55 - sh * 0.18);
-        shm.rotation.x = Math.PI / 2 - 0.08;
-        shm.rotation.z = 0.04;
-        g.add(shm);
-        var boss = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 6), brassM);
-        boss.position.set(-0.55 + sh * 0.85, 0.5, 0.66 - sh * 0.18);
-        g.add(boss);
-      }
-      if (side) {
-        for (var hl = 0; hl < 2; hl++) {
-          var helm = new THREE.Mesh(new THREE.SphereGeometry(0.13, 8, 6), ironM);
-          helm.position.set(0.3 + hl * 0.3, 0.13, -0.5 - hl * 0.25);
-          g.add(helm);
-        }
-      } else {
-        var rest = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 6, 0, Math.PI * 2, 0, Math.PI / 2), ironM);
-        rest.position.set(0.75, 0.14, -0.45);
-        rest.rotation.y = 0.8;
-        g.add(rest);
-        var jar = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 0.34, 8), new THREE.MeshLambertMaterial({ color: 0x8a7a5a }));
-        jar.position.set(0.45, 0.17, 0.55);
-        g.add(jar);
-      }
+      /* the old primitive spear-stand and shields at the banner foot are gone:
+         the FIGURE crowd carries the weapons now, the banner is pole and cloth */
     }
 
     function band(side, x, z, label, entry) {
@@ -865,7 +825,7 @@
       g.position.set(x, 0, z);
       g.traverse(function (o) { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
       scene.add(g);
-      return { side: side, group: g, flag: g.children[4], phase: Math.random() * 6.28, home: [x, z], label: label || null, entry: entry || null, isChampion: false };
+      return { side: side, group: g, flag: g.children[4], phase: SCENE_CRAFT_RANDOM() * 6.28, home: [x, z], label: label || null, entry: entry || null, isChampion: false };
     }
     function championUnit(side, x, z, label, entry, opts) {
       var g = new THREE.Group();
@@ -878,7 +838,7 @@
       g.position.set(x, 0, z);
       g.traverse(function (o) { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
       scene.add(g);
-      return { side: side, group: g, standard: std, flag: std.children[4], phase: Math.random() * 6.28, home: [x, z], label: label || null, entry: entry || null, isChampion: true, hideAfterPhase: 1 };
+      return { side: side, group: g, standard: std, flag: std.children[4], phase: SCENE_CRAFT_RANDOM() * 6.28, home: [x, z], label: label || null, entry: entry || null, isChampion: true, hideAfterPhase: 1 };
     }
 
     /* a named act marked by a standard or a spear, never by a figure */
@@ -923,9 +883,11 @@
     var ropeM = new THREE.MeshLambertMaterial({ color: 0x8a7a5a });
     var H = U.hash2;
 
-    function well(wx, wz, big) {
+    function well(wx, wz, big, radius, opts) {
+      opts = opts || {};
       var g = new THREE.Group();
-      var R = big ? 1.12 : 0.94, WH = big ? 1.06 : 0.92;
+      var R = radius || (big ? 1.12 : 0.94), WH = opts.wallH || (big ? 1.06 : 0.92);
+      var waterY = opts.waterY !== undefined ? opts.waterY : (WH - 0.22);
       var per = big ? 16 : 13;
       var bw = (2 * Math.PI * R / per) * 1.02;
       var wall = new THREE.Mesh(new THREE.CylinderGeometry(R, R * 1.03, WH, 20, 1, true), stoneDark);
@@ -951,10 +913,15 @@
         cap.castShadow = true;
         g.add(cap);
       }
-      var mouth = new THREE.Mesh(new THREE.CircleGeometry(R - 0.15, 18), new THREE.MeshLambertMaterial({ color: 0x100c08 }));
-      mouth.rotation.x = -Math.PI / 2; mouth.position.y = WH - 0.03; g.add(mouth);
+      if (opts.inner) {
+        var innerM = new THREE.MeshLambertMaterial({ color: 0x1a1510, side: THREE.BackSide });
+        var inner = new THREE.Mesh(new THREE.CylinderGeometry(R - 0.08, R - 0.08, WH, 20, 1, true), innerM);
+        inner.position.y = WH / 2; g.add(inner);
+        var bottom = new THREE.Mesh(new THREE.CircleGeometry(R - 0.08, 20), new THREE.MeshLambertMaterial({ color: 0x140f0b }));
+        bottom.rotation.x = -Math.PI / 2; bottom.position.y = 0.04; g.add(bottom);
+      }
       var water = new THREE.Mesh(new THREE.CircleGeometry(R - 0.22, 16), waterM);
-      water.rotation.x = -Math.PI / 2; water.position.y = WH - 0.05; g.add(water);
+      water.rotation.x = -Math.PI / 2; water.position.y = waterY; g.add(water);
       for (var s2 = 0; s2 < 10; s2++) {
         var sa = s2 / 10 * Math.PI * 2 + 0.3;
         var st = new THREE.Mesh(new THREE.IcosahedronGeometry(0.15 + H(s2, 3) * 0.07, 0), stoneDark);
@@ -965,10 +932,11 @@
         g.add(st);
       }
       if (big) {
+        var wpx = R * 0.73;
         var p1 = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.07, 1.66, 7), woodM);
-        p1.position.set(-0.82, 0.83, 0); p1.rotation.z = 0.045; p1.castShadow = true; g.add(p1);
-        var p2 = p1.clone(); p2.position.x = 0.82; p2.rotation.z = -0.045; g.add(p2);
-        var beam = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.74, 6), woodM);
+        p1.position.set(-wpx, 0.83, 0); p1.rotation.z = 0.045; p1.castShadow = true; g.add(p1);
+        var p2 = p1.clone(); p2.position.x = wpx; p2.rotation.z = -0.045; g.add(p2);
+        var beam = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, wpx * 2 + 0.1, 6), woodM);
         beam.rotation.z = Math.PI / 2; beam.position.y = 1.6; beam.castShadow = true; g.add(beam);
         var rope = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.9, 4), ropeM);
         rope.position.set(0.1, 1.14, 0); g.add(rope);
@@ -1057,40 +1025,65 @@
 
     /* Lambert, not Phong: the static merge only folds Lambert parts, and with
        shininess 0 the faceted look is identical. */
-    var rockM = new THREE.MeshLambertMaterial({ color: 0x8f7f68, flatShading: true });
-    var rockDarkM = new THREE.MeshLambertMaterial({ color: 0x5d5342, flatShading: true });
+    var rockM = new THREE.MeshLambertMaterial({ color: 0x8f7f68, flatShading: true, side: THREE.DoubleSide });
+    var rockDarkM = new THREE.MeshLambertMaterial({ color: 0x5d5342, flatShading: true, side: THREE.DoubleSide });
     function rock(px, pz, s) {
       var g = new THREE.Group();
-      for (var l = 0; l < 3; l++) {
-        var geo = new THREE.IcosahedronGeometry(s * (0.72 - l * 0.13), 0);
+      function boulder(size, ox, oz, dark, seed) {
+        var geo = new THREE.IcosahedronGeometry(size, 2);
         var p = geo.attributes.position;
+        var sx = 0.94 + H(seed, 1) * 0.34;
+        var sz = 0.94 + H(seed, 2) * 0.34;
+        var sy = 0.64 + H(seed, 3) * 0.20;
         for (var vi = 0; vi < p.count; vi++) {
-          var f = 0.82 + H(vi, l + 2) * 0.36;
-          p.setXYZ(vi, p.getX(vi) * f * 1.35, p.getY(vi) * f * 0.55, p.getZ(vi) * f);
+          var x = p.getX(vi), y = p.getY(vi), z = p.getZ(vi);
+          /* gentle low-frequency displacement keyed only on position, so
+             duplicate corners stay welded and the boulder reads rounded,
+             not spiky */
+          var n1 = Math.sin(x * 2.1 / size + seed * 1.1) * Math.cos(z * 1.7 / size + seed * 0.7);
+          var n2 = Math.sin(y * 2.5 / size + seed * 0.5);
+          var f = 1.0 + n1 * 0.07 + n2 * 0.045;
+          var nx = x * f * sx, ny = y * f * sy, nz = z * f * sz;
+          if (ny < -size * 0.18) ny = -size * 0.18;
+          p.setXYZ(vi, nx, ny, nz);
         }
         geo.computeVertexNormals();
-        var m = new THREE.Mesh(geo, l === 2 ? rockDarkM : rockM);
-        m.position.y = 0.10 + l * s * 0.30;
-        m.rotation.y = H(l, 7) * 3;
+        geo.computeBoundingBox();
+        var bb = geo.boundingBox;
+        geo.translate(0, -bb.min.y - size * 0.06, 0);
+        var m = new THREE.Mesh(geo, dark ? rockDarkM : rockM);
+        m.position.set(ox, 0, oz);
+        m.rotation.set((H(seed, 8) - 0.5) * 0.25, H(seed, 7) * 3, (H(seed, 9) - 0.5) * 0.25);
         m.castShadow = true; m.receiveShadow = true;
         g.add(m);
       }
-      g.position.set(px, heightAt(px, pz), pz);
+      var seed = Math.round(Math.abs(px) * 13 + Math.abs(pz) * 7);
+      boulder(s, 0, 0, false, seed);
+      if (s > 0.9) boulder(s * 0.60, s * 0.72, -s * 0.34, true, seed + 5);
+      if (s > 1.3) boulder(s * 0.42, -s * 0.66, s * 0.44, true, seed + 11);
+      g.position.set(px, (ctx.groundAt || heightAt)(px, pz), pz);
       scene.add(g);
       return g;
     }
 
     function scrubField(n, seed) {
-      var geo = new THREE.ConeGeometry(0.13, 0.46, 4, 1);
-      var scrub = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ color: 0x6f6547 }), n);
+      var lumpCol = new THREE.Color(0x6f6547), lumpCol2 = new THREE.Color(0x5c553b);
+      var parts = [];
+      [[0, 0.12, 0, 0.21, 0.16, 0.21], [0.20, 0.09, 0.06, 0.15, 0.12, 0.15], [-0.17, 0.085, -0.07, 0.14, 0.11, 0.14]].forEach(function (p, pi) {
+        var lg = new THREE.IcosahedronGeometry(1, 0);
+        lg.scale(p[3], p[4], p[5]);
+        parts.push({ geo: lg, p: [p[0], p[1], p[2]], c: pi === 0 ? lumpCol : lumpCol2 });
+      });
+      var geo = mergeParts(parts);
+      var scrub = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }), n);
       var d = new THREE.Object3D();
       for (var i = 0; i < n; i++) {
         var a = H(i + (seed || 0), 1) * Math.PI * 2, r = 5 + Math.pow(H(i + (seed || 0), 2), 0.6) * 52;
         var x = Math.cos(a) * r, z = Math.sin(a) * r - 3;
-        d.position.set(x, heightAt(x, z) + 0.12, z);
-        d.rotation.set((H(i, 3) - 0.5) * 0.5, H(i, 4) * 3, (H(i, 5) - 0.5) * 0.5);
-        var sc = 0.5 + H(i, 6) * 1.1;
-        d.scale.set(sc, sc * (0.7 + H(i, 7) * 0.9), sc);
+        d.position.set(x, (ctx.groundAt || heightAt)(x, z) + 0.03, z);
+        d.rotation.set(0, H(i, 4) * 3, 0);
+        var sc = 0.55 + H(i, 6) * 1.0;
+        d.scale.set(sc, sc * (0.55 + H(i, 7) * 0.5), sc);
         d.updateMatrix();
         scrub.setMatrixAt(i, d.matrix);
       }
@@ -1103,11 +1096,11 @@
       var pebbles = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0), new THREE.MeshLambertMaterial({ color: 0x8b7658 }), n);
       var d = new THREE.Object3D();
       for (var i = 0; i < n; i++) {
-        var x = (x0 || -34) + Math.random() * (spanX || 68);
-        var z = (z0 || -26) + Math.random() * (spanZ || 56);
-        var s = 0.05 + Math.random() * 0.12;
+        var x = (x0 || -34) + SCENE_CRAFT_RANDOM() * (spanX || 68);
+        var z = (z0 || -26) + SCENE_CRAFT_RANDOM() * (spanZ || 56);
+        var s = 0.05 + SCENE_CRAFT_RANDOM() * 0.12;
         d.position.set(x, heightAt(x, z) + s * 0.4, z);
-        d.rotation.set(Math.random() * 3, Math.random() * 3, Math.random() * 3);
+        d.rotation.set(SCENE_CRAFT_RANDOM() * 3, SCENE_CRAFT_RANDOM() * 3, SCENE_CRAFT_RANDOM() * 3);
         d.scale.set(s, s * 0.6, s);
         d.updateMatrix();
         pebbles.setMatrixAt(i, d.matrix);
@@ -1143,7 +1136,7 @@
       var crown = new THREE.Group();
       crown.position.set(leanX, h, 0);
       g.add(crown);
-      PALMS.push({ crown: crown, phase: Math.random() * 6.28 });
+      PALMS.push({ crown: crown, phase: SCENE_CRAFT_RANDOM() * 6.28 });
       var frondMat = new THREE.MeshLambertMaterial({ color: 0x6b7d49 });
       var deadMat = new THREE.MeshLambertMaterial({ color: 0x6b5836 });
       var core = new THREE.Mesh(new THREE.SphereGeometry(0.24, 8, 6), new THREE.MeshLambertMaterial({ color: 0x5b6a3e }));
@@ -1200,10 +1193,10 @@
     function reeds(x, z, n) {
       for (var rd = 0; rd < (n || 26); rd++) {
         var ra = (rd / (n || 26)) * Math.PI * 2 + 0.2;
-        var rr = 2.0 + Math.random() * 0.5;
-        var reed = new THREE.Mesh(new THREE.ConeGeometry(0.02, 0.5 + Math.random() * 0.5, 4), new THREE.MeshLambertMaterial({ color: 0x6f7a4a }));
+        var rr = 2.0 + SCENE_CRAFT_RANDOM() * 0.5;
+        var reed = new THREE.Mesh(new THREE.ConeGeometry(0.02, 0.5 + SCENE_CRAFT_RANDOM() * 0.5, 4), new THREE.MeshLambertMaterial({ color: 0x6f7a4a }));
         reed.position.set(x + Math.cos(ra) * rr, 0.3, z + Math.sin(ra) * rr);
-        reed.rotation.z = (Math.random() - 0.5) * 0.3;
+        reed.rotation.z = (SCENE_CRAFT_RANDOM() - 0.5) * 0.3;
         scene.add(reed);
       }
     }
@@ -1212,7 +1205,6 @@
       var sackM = new THREE.MeshLambertMaterial({ color: 0x9a8462 });
       var sackM2 = new THREE.MeshLambertMaterial({ color: 0x7d6a4e });
       var jarM = new THREE.MeshLambertMaterial({ color: 0x8a7a5a });
-      var spearM = new THREE.MeshLambertMaterial({ color: 0x6b5f4a });
       var g = new THREE.Group();
       for (var k = 0; k < 4; k++) {
         var s = new THREE.Mesh(new THREE.SphereGeometry(0.22, 7, 5), k % 2 ? sackM : sackM2);
@@ -1222,12 +1214,8 @@
       }
       var jar = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 0.3, 8), jarM);
       jar.position.set(0.7, 0.15, 0.1); jar.castShadow = true; g.add(jar);
-      for (var sp = 0; sp < 3; sp++) {
-        var spe = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.03, 1.4, 4), spearM);
-        spe.position.set(-0.8 + sp * 0.12, 0.6, 0.2 - sp * 0.1);
-        spe.rotation.z = 0.35 + sp * 0.06;
-        spe.castShadow = true; g.add(spe);
-      }
+      /* the old primitive camp spears are gone: the FIGURE soldiers carry the
+         crafted weapons */
       var pit = new THREE.Mesh(new THREE.CircleGeometry(0.45, 10), new THREE.MeshLambertMaterial({ color: 0x2a241d }));
       pit.rotation.x = -Math.PI / 2; pit.position.set(0.1, 0.02, -0.7); g.add(pit);
       for (var st = 0; st < 7; st++) {
@@ -1247,6 +1235,33 @@
        merged rigid slide. */
     function horse(x, z, ry, dark, parent, opts) {
       opts = opts || {};
+      /* decided mount: the finalized imported horse + tack; procedural only
+         when the import has not loaded (fallback, never a silent swap) */
+      if (window.MOUNTS && MOUNTS.ready && MOUNTS.ready('horse') && !opts.noLegs) {
+        var gi = new THREE.Group();
+        var inst = MOUNTS.make('horse', { source: 'imported', rider: !!opts.rider });
+        inst.root.rotation.y = Math.PI / 2; /* procedural faces +x; imported faces +z */
+        gi.add(inst.root);
+        MOUNTS.pose(inst, { local: true, time: 0, distance: 0, speed: 0, clip: 'idle', heightAt: function () { return 0; } });
+        if (opts.coat !== undefined || dark) {
+          var coatC = new THREE.Color(opts.coat !== undefined ? opts.coat : 0x4a3a28);
+          var lumC = 0.299 * coatC.r + 0.587 * coatC.g + 0.114 * coatC.b;
+          inst.root.traverse(function (o) {
+            if (!o.isMesh) return;
+            if (lumC > 0.45) o.material = new THREE.MeshLambertMaterial({ color: coatC });
+            else { var mm = Array.isArray(o.material) ? o.material : [o.material]; o.material = mm.map(function (m2) { if (!m2 || !m2.color) return m2; var c2 = m2.clone(); c2.color.multiply(coatC); if (dark) c2.color.multiplyScalar(0.7); return c2; }); if (!Array.isArray(mats0(o))) o.material = o.material[0]; }
+            function mats0(oo) { return oo.material; }
+          });
+        }
+        gi.userData.importedMount = inst;
+        /* seat on the terrain at this XZ: camels/horses placed at y=0 sank
+           leg-deep where the ground rises (the ʿarīsh knoll, camp slopes) */
+        gi.position.set(x, heightAt(x, z), z);
+        gi.rotation.y = ry || 0;
+        if (opts.scale) gi.scale.setScalar(opts.scale);
+        (parent || scene).add(gi);
+        return gi;
+      }
       var g = new THREE.Group();
       var bm = new THREE.MeshLambertMaterial({ color: opts.coat !== undefined ? opts.coat : (dark ? 0x2a241d : 0x5b4630) });
       var darkM = new THREE.MeshLambertMaterial({ color: opts.coatDark !== undefined ? opts.coatDark : 0x201b15 });
@@ -1330,6 +1345,20 @@
 
     function camel(x, z, ry, parent, opts) {
       opts = opts || {};
+      if (window.MOUNTS && MOUNTS.ready && MOUNTS.ready('camel') && !opts.noLegs) {
+        var cg = new THREE.Group();
+        var cinst = MOUNTS.make('camel', { source: 'imported', rider: false });
+        cinst.root.rotation.y = Math.PI / 2;
+        cg.add(cinst.root);
+        MOUNTS.pose(cinst, { local: true, time: 0, distance: 0, speed: 0, clip: 'idle', heightAt: function () { return 0; } });
+        cg.userData.importedMount = cinst;
+        /* seat on the terrain at this XZ (see horse above) */
+        cg.position.set(x, heightAt(x, z), z);
+        cg.rotation.y = ry || 0;
+        if (opts.scale) cg.scale.setScalar(opts.scale);
+        (parent || scene).add(cg);
+        return cg;
+      }
       var g = new THREE.Group();
       var m = new THREE.MeshLambertMaterial({ color: 0xb59a6d });
       var darkM = new THREE.MeshLambertMaterial({ color: 0x7a6446 });
@@ -1389,13 +1418,13 @@
       var wood = new THREE.MeshLambertMaterial({ color: 0x8a744f });
       var iron = new THREE.MeshLambertMaterial({ color: 0xb9b4a6 });
       var fletch = new THREE.MeshLambertMaterial({ color: 0xe8e2d2 });
-      var shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.92, 4), wood);
+      var shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 1.25, 4), wood);
       shaft.rotation.x = Math.PI / 2; g.add(shaft);
-      var head = new THREE.Mesh(new THREE.ConeGeometry(0.032, 0.14, 4), iron);
-      head.rotation.x = Math.PI / 2; head.position.z = 0.52; g.add(head);
+      var head = new THREE.Mesh(new THREE.ConeGeometry(0.075, 0.28, 4), iron);
+      head.rotation.x = Math.PI / 2; head.position.z = 0.72; g.add(head);
       for (var f = 0; f < 3; f++) {
-        var fe = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.17, 0.16), fletch);
-        fe.position.z = -0.38;
+        var fe = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.26, 0.22), fletch);
+        fe.position.z = -0.52;
         fe.rotation.z = f * Math.PI / 3;
         g.add(fe);
       }
@@ -1620,8 +1649,8 @@
 
     return {
       mats: { stoneM: stoneM, stoneDark: stoneDark, waterM: waterM, woodM: woodM, ropeM: ropeM },
-      well: well, ridgeTent: ridgeTent, rock: rock, scrubField: scrubField, pebbleField: pebbleField,
-      palm: palm, palms: PALMS, reeds: reeds, campClutter: campClutter,
+      well: well, ridgeTent: ridgeTent, rock: rock, scrubField: function (n, seed) { return window.VEG2C_PLANTS.scrubField(ctx, heightAt, n, seed); }, pebbleField: pebbleField,
+      palm: palm, palms: PALMS, reeds: function (x, z, n) { return window.VEG2C_PLANTS.reeds(ctx, heightAt, x, z, n); }, campClutter: campClutter,
       horse: horse, camel: camel, makeArrow: makeArrow, ridge: ridge,
       fort: fort, palmGrove: palmGrove
     };
@@ -1642,14 +1671,242 @@
   }
   var LOD_FLIP = 0;
   var CROWD_DM = new THREE.Object3D();
+  /* The crowd IS the battle-figure-craft FIGURE: every soldier is the exact
+     FIGURE.make rig posed by FIGURE.pose and baked by FIGURE.bakeRig — the
+     same code and model as the 3v3 champions and the ʿarīsh guard. Frames are
+     baked once per kit and instanced (one InstancedMesh per frame). */
+  var FIG_FRAME_CACHE = {};
+  function figureFrames(kit) {
+    if (FIG_FRAME_CACHE[kit]) return FIG_FRAME_CACHE[kit];
+    if (!window.FIGURE || !FIGURE.make || !FIGURE.pose || !FIGURE.bakeRig) return null;
+    var fig = FIGURE.make({ kit: kit });
+    var flat = function () { return 0; };
+    function bake(action, time, distance) {
+      FIGURE.pose(fig, { action: action, time: time, distance: distance, reducedMotion: false, heightAt: flat });
+      var b = FIGURE.bakeRig(fig);
+      var g = b.geometry || b;
+      g.computeVertexNormals();
+      return g;
+    }
+    var N = 6, BOW_N = 8;
+    /* every frame carries the weapon: stand frames are the combat rest pose
+       (spear upright / sword low with shield / bow drawn with arrow), walk
+       frames are the same carry on the walk gait, and the fight frames are
+       the full swing/thrust/bow cycle */
+    var out = {
+      standSword: [bake('standSword', 0, 0)], standSpear: [bake('standSpear', 0, 0)], standBow: [bake('bow', 0, 0)],
+      walkSword: [], walkSpear: [], walkBow: [], sword: [], spear: [], bow: []
+    };
+    for (var i = 0; i < N; i++) {
+      var ph = i / N;
+      out.walkSword.push(bake('walkSword', 0, ph * 0.64));
+      out.walkSpear.push(bake('walkSpear', 0, ph * 0.64));
+      out.walkBow.push(bake('walkBow', 0, ph * 0.64));
+      out.sword.push(bake('sword', ph * 1.6, 0));
+      out.spear.push(bake('spear', ph * 1.6, 0));
+    }
+    for (var bi2 = 0; bi2 < BOW_N; bi2++) out.bow.push(bake('bow', (bi2 / BOW_N) * 2.4, 0));
+    out.N = N;
+    out.BOW_N = BOW_N;
+    FIG_FRAME_CACHE[kit] = out;
+    return out;
+  }
+  function updateFigureCrowd(M, env, anchorX, anchorZ, now, gaitPh, march, fight, disp, enemyFront) {
+    var B = M.figBatches, N = B.N, BOW_N = B.BOW_N || 8;
+    var acts = ['standSword', 'standSpear', 'standBow', 'walkSword', 'walkSpear', 'walkBow', 'sword', 'spear', 'bow'];
+    var a, k;
+    for (a = 0; a < acts.length; a++) {
+      var list = B[acts[a]];
+      for (k = 0; k < list.length; k++) list[k].userData._cur = 0;
+    }
+    var yawBase = M.side ? 0 : Math.PI;
+    var dm = CROWD_DM;
+    var sway = disp > 0.004;
+    var groundAt = M.heightAt;
+    /* walk phase is driven by the distance each band actually travels, not a
+       fixed clock: the stride is the FIGURE's 0.64 m, so planted feet stay
+       planted through the advance. The rout is capped so the 6-frame walk
+       does not strobe at flight speed. */
+    var phIdx = env.ph || 0;
+    var phT = env.phT || 0;
+    var maxHz = env.gaitMaxHz || 4.0;
+    var useTravelYaw = (march > 0.01 && fight < 0.5) || phIdx === 5;
+    for (var bi = 0; bi < M.blocks.length; bi++) {
+      var bu = M.blocks[bi];
+      if (!bu.plan) { bu._gaitPhase = 0; bu._gaitYaw = null; continue; }
+      var bStart = phIdx === 0 ? bu.plan[0] : bu.plan[phIdx - 1];
+      var bEnd = bu.plan[phIdx] || bu.plan[bu.plan.length - 1];
+      if (!bStart || !bEnd) { bu._gaitPhase = 0; bu._gaitYaw = null; continue; }
+      var bgp = bu.group.position;
+      var bAlong = Math.hypot(bgp.x - bStart.x, bgp.z - bStart.z);
+      var bdx = bEnd.x - bStart.x, bdz = bEnd.z - bStart.z;
+      bu._gaitPhase = Math.min(bAlong / 0.64, phT * maxHz);
+      bu._gaitYaw = (bdx * bdx + bdz * bdz > 0.01) ? Math.atan2(bdx, bdz) : null;
+    }
+    var sqYaw = M._sqYaw || (M._sqYaw = new Float32Array(M.sq.length));
+    var sqPhase = M._sqPhase || (M._sqPhase = new Float32Array(M.sq.length));
+    for (var sqi = 0; sqi < M.sq.length; sqi++) {
+      var squ = M.blocks[M.sq[sqi].block];
+      sqYaw[sqi] = (useTravelYaw && squ && squ._gaitYaw !== null && squ._gaitYaw !== undefined) ? squ._gaitYaw : yawBase;
+      sqPhase[sqi] = squ && squ._gaitPhase !== undefined ? squ._gaitPhase : 0;
+    }
+    var melee = env.melee || 0;
+    var dispersing = melee > 0.01 && melee < 0.999;
+    var fwd = M.side ? 1 : -1;
+    var avoid = env.avoid || null;
+    var avoidRects = env.avoidRects || null;
+    for (var i = 0; i < M.recs.length; i++) {
+      var rec = M.recs[i];
+      var basePx = anchorX[rec.s] + rec.ox * (1 + 0.45 * disp);
+      var baseZ = anchorZ[rec.s] + rec.oz;
+      /* melee dispersion: the formation breaks, the front rows push in and
+         the rear rows press forward and spread sideways; wings with no enemy
+         in front wheel inward toward the shorter line */
+      var scatX = (rec.mx || 0) * melee;
+      var scatZ = (rec.mz || 0) * melee * fwd;
+      if (rec.bow) { scatX *= 0.22; scatZ *= 0.12; }
+      var pullX = 0;
+      if (melee > 0 && enemyFront) {
+        if (basePx < enemyFront.xMin - 1.5) pullX = (enemyFront.xMin - basePx) * 0.70 * melee;
+        else if (basePx > enemyFront.xMax + 1.5) pullX = (enemyFront.xMax - basePx) * 0.70 * melee;
+      }
+      var px = basePx + scatX + pullX;
+      var pz = baseZ + scatZ;
+      if (fight > 0.012 && melee > 0.01 && !rec.bow) {
+        /* a slow swirl keeps the dispersed melee alive while the lines fight;
+           once the battle ends (rout/reckoning) the men stand still */
+        px += Math.sin(now * 0.45 + rec.fp * 1.9) * 0.75 * melee;
+        pz += Math.cos(now * 0.37 + rec.fp * 2.4) * 0.65 * melee;
+      }
+      if (sway) {
+        px += Math.sin(rec.fp * 2.7 + now * 0.35) * 0.1 * disp;
+        pz += Math.sin(rec.fp * 1.9 + now * 0.3) * 0.14 * disp;
+      }
+      if (avoid) {
+        var backZ = -fwd;
+        for (var pass2 = 0; pass2 < 2; pass2++) {
+          for (var av = 0; av < avoid.length; av++) {
+            var ao = avoid[av];
+            if (Math.hypot(px - ao.x, pz - ao.z) >= ao.r) continue;
+            if (Math.hypot(basePx - ao.x, baseZ - ao.z) >= ao.r) {
+              /* stop on the base side of the obstacle instead of piling up
+                 on its rim: no ring of soldiers around a well or basin */
+              var lo = 0, hi = 1;
+              for (var kk = 0; kk < 7; kk++) {
+                var mid = (lo + hi) * 0.5;
+                var mx = basePx + (px - basePx) * mid, mz = baseZ + (pz - baseZ) * mid;
+                if (Math.hypot(mx - ao.x, mz - ao.z) >= ao.r) lo = mid; else hi = mid;
+              }
+              px = basePx + (px - basePx) * lo;
+              pz = baseZ + (pz - baseZ) * lo;
+            } else {
+              /* the base formation itself overlaps the obstacle: step back
+                 into the ranks behind, away from the enemy */
+              var step = 0.18;
+              for (var ss = 0; ss < 40; ss++) {
+                px = basePx; pz = baseZ + backZ * step;
+                if (Math.hypot(px - ao.x, pz - ao.z) >= ao.r) break;
+                step += 0.18;
+              }
+            }
+          }
+        }
+        for (var av2 = 0; av2 < avoid.length; av2++) {
+          var ao2 = avoid[av2];
+          if (Math.hypot(px - ao2.x, pz - ao2.z) < ao2.r) {
+            var ang2 = Math.atan2(pz - ao2.z, px - ao2.x);
+            px = ao2.x + Math.cos(ang2) * ao2.r;
+            pz = ao2.z + Math.sin(ang2) * ao2.r;
+          }
+        }
+      }
+      if (avoidRects) {
+        for (var ari = 0; ari < avoidRects.length; ari++) {
+          var ar = avoidRects[ari];
+          if (px > ar.x0 && px < ar.x1 && pz > ar.z0 && pz < ar.z1) {
+            var dl = px - ar.x0, dr = ar.x1 - px, dn = pz - ar.z0, df = ar.z1 - pz;
+            var mn = Math.min(dl, dr, dn, df);
+            if (mn === dl) px = ar.x0 - 0.05;
+            else if (mn === dr) px = ar.x1 + 0.05;
+            else if (mn === dn) pz = ar.z0 - 0.05;
+            else pz = ar.z1 + 0.05;
+          }
+        }
+      }
+      var manX = px, manZ = pz;
+      var act, fi;
+      if (march > 0.01 && fight < 0.5) {
+        /* advancing / routing: the men walk with their weapons carried */
+        act = rec.bow ? 'walkBow' : (rec.sw ? 'walkSword' : 'walkSpear');
+        var wp = (sqPhase[rec.s] + rec.fp / (Math.PI * 2)) % 1;
+        if (wp < 0) wp += 1;
+        fi = Math.floor(wp * N) % N;
+      } else if (fight > 0.012) {
+        var gapToEnemy = enemyFront ? (M.side ? (enemyFront.zMin - manZ) : (manZ - enemyFront.zMax)) : 0;
+        var inMelee = gapToEnemy <= 4.0 && gapToEnemy >= -2.0 &&
+          (!enemyFront || (manX >= enemyFront.xMin - 1.5 && manX <= enemyFront.xMax + 1.5));
+        if (rec.bow) {
+          /* bows are ranged: archers shoot from the rear ranks */
+          act = 'bow';
+          var bp = (now * 0.55 + rec.fp * 0.13) % 1;
+          fi = Math.floor(bp * BOW_N) % BOW_N;
+        } else if (inMelee) {
+          act = rec.sw ? 'sword' : 'spear';
+          var ph = rec.sw ? ((now * 0.59 + rec.fp * 0.11) % 1) : ((now * 0.42 + rec.fp * 0.16) % 1);
+          fi = Math.floor(ph * N) % N;
+        } else if (dispersing) {
+          act = rec.sw ? 'walkSword' : 'walkSpear';
+          var dispDist = Math.hypot((rec.mz || 0) * melee, pullX);
+          var dp = (dispDist / 0.64 + rec.fp / (Math.PI * 2)) % 1;
+          if (dp < 0) dp += 1;
+          fi = Math.floor(dp * N) % N;
+        } else {
+          act = rec.sw ? 'standSword' : 'standSpear'; fi = 0;
+        }
+      } else {
+        act = rec.bow ? 'standBow' : (rec.sw ? 'standSword' : 'standSpear'); fi = 0;
+      }
+      var mesh = B[act][fi];
+      var idx = mesh.userData._cur++;
+      dm.position.set(px, groundAt ? groundAt(px, pz) : 0, pz);
+      dm.rotation.set(0, sqYaw[rec.s] + rec.ry, 0);
+      dm.scale.setScalar(rec.hs);
+      dm.updateMatrix();
+      mesh.setMatrixAt(idx, dm.matrix);
+    }
+    for (a = 0; a < acts.length; a++) {
+      var l2 = B[acts[a]];
+      for (k = 0; k < l2.length; k++) {
+        l2[k].count = l2[k].userData._cur;
+        l2[k].instanceMatrix.needsUpdate = true;
+      }
+    }
+  }
   ENGINE.crowd = {
     all: function () { return MASS; },
+    /* current bowmen positions, for the arrow volley particles */
+    archers: function () {
+      var out = [];
+      for (var m = 0; m < MASS.length; m++) {
+        var M = MASS[m];
+        if (!M.figBatches || !M._anchorX || !M._anchorZ) continue;
+        for (var i = 0; i < M.recs.length; i++) {
+          var r = M.recs[i];
+          if (!r.bow) continue;
+          var x = M._anchorX[r.s] + r.ox, z = M._anchorZ[r.s] + r.oz;
+          out.push({ side: M.side, x: x, y: M.heightAt ? M.heightAt(x, z) : 0, z: z });
+        }
+      }
+      return out;
+    },
     /* how fast a battle's bands are actually moving right now, 0..1: the gait
        scales with this, so a holding line plants its feet instead of marching
        in place, and a column's stride settles as it arrives. Handles both plan
        shapes (P objects and [x, z] arrays). */
-    marchK: function (bands, i, t, dur) {
+    marchK: function (bands, i, t, dur, wBase, moveEnd) {
       var s = 0;
+      var w0 = wBase === undefined ? 0.1 : wBase;
+      var mEnd = moveEnd === undefined ? 0.86 : moveEnd;
       for (var k = 0; k < bands.length; k++) {
         var u = bands[k];
         var a = i === 0 ? u.plan[0] : u.plan[i - 1];
@@ -1659,9 +1916,9 @@
         var bx = b.x !== undefined ? b.x : b[0], bz = b.z !== undefined ? b.z : b[1];
         var dist = Math.hypot(bx - ax, bz - az);
         if (dist < 0.01) continue;
-        var w = 0.1 + (u._stag || 0);
-        var tt = U.clamp01((t - w) / (0.86 - w));
-        var sp = dist * U.dEaseIO(tt) / ((0.86 - w) * (dur || 10));
+        var w = w0 + (u._stag || 0);
+        var tt = U.clamp01((t - w) / (mEnd - w));
+        var sp = dist * U.dEaseIO(tt) / ((mEnd - w) * (dur || 10));
         if (sp > s) s = sp;
       }
       return U.clamp01(s / 0.9);
@@ -1706,7 +1963,7 @@
          march has a gait and the fight has swings.
          figLite drops the close-up dress (yoke, turban tail, two-segment arms)
          for the mega crowds — at their viewing distance only the gait reads */
-      var lite = !!opts.figLite;
+      var lite = !!opts.figLite || (ENGINE.mobile && count > 400);
       var armSoloGeo = lite ? new THREE.CylinderGeometry(0.045, 0.05, 0.5, 5) : null;
       var manParts = [
         { geo: bodyGeo, p: [0, 0.88, 0], c: bodyC },
@@ -1724,17 +1981,20 @@
         lite ? { geo: armSoloGeo, p: [-0.185, 0.9, 0.02], r: [0, 0, 0.22], c: bodyC } : null
       ];
       var manGeo = mergeParts(manParts.filter(Boolean));
+      var FIGC = null;
+      try { FIGC = window.FIGURE_CROWD ? FIGURE_CROWD.parts(side ? 'mailed' : 'none', lite) : null; } catch (e) { FIGC = null; }
+      if (FIGC) manGeo = FIGC.man;
       var men = new THREE.InstancedMesh(manGeo, new THREE.MeshLambertMaterial({ vertexColors: true }), count);
       men.castShadow = castCrowd;
-      /* each leg pivots at the hip (y 0.56): thigh, knee-bent shin and foot in
-         one rigid piece — the knee reads even at crowd distance */
-      var hipY = 0.56;
-      var legLGeo = mergeParts([
+      /* each leg pivots at the hip: the maquette keeps y 0.56; the decided
+         figure reports its own hip height from the baked leg */
+      var hipY = FIGC ? FIGC.hipY : 0.56;
+      var legLGeo = FIGC ? FIGC.legL : mergeParts([
         { geo: thighGeo, p: [-0.08, -0.16, 0], r: [0, 0, 0.04], c: legC },
         { geo: shinGeo, p: [-0.08, -0.44, 0.03], r: [-0.14, 0, 0.04], c: legC },
         { geo: footGeo, p: [-0.08, -0.53, 0.05], c: legC }
       ]);
-      var legRGeo = mergeParts([
+      var legRGeo = FIGC ? FIGC.legR : mergeParts([
         { geo: thighGeo, p: [0.08, -0.16, 0], r: [0, 0, -0.04], c: legC },
         { geo: shinGeo, p: [0.08, -0.44, 0.03], r: [-0.14, 0, -0.04], c: legC },
         { geo: footGeo, p: [0.08, -0.53, 0.05], c: legC }
@@ -1752,15 +2012,13 @@
       spears.castShadow = castCrowd;
       /* the weapon arm, one instance per man (pivot at the shoulder): it swings
          with the march and carries the fight — the chop, the thrust, the guard */
-      var armGeo = lite
+      var armGeo = FIGC ? FIGC.arm : (lite
         ? mergeParts([{ geo: armSoloGeo, p: [0, -0.25, 0.02], r: [-0.18, 0, 0], c: bodyC }])
         : mergeParts([
             { geo: armUpGeo, p: [0, -0.13, 0], c: bodyC },
             { geo: armLoGeo, p: [0, -0.39, 0.045], r: [-0.3, 0, 0], c: bodyC },
             { geo: handGeo, p: [0, -0.54, 0.07], c: bodyC }
-          ]);
-      /* a lite crowd keeps its off arm baked into the body: only the weapon
-         arm is instanced, so a 3,000-man field pays for 3,000, not 6,000 */
+          ]));
       var armCount = lite ? count : count * 2;
       var arms = new THREE.InstancedMesh(armGeo, new THREE.MeshLambertMaterial({ vertexColors: true }), armCount);
       arms.castShadow = castCrowd;
@@ -1790,6 +2048,7 @@
       var helms = new THREE.InstancedMesh(new THREE.SphereGeometry(0.145, 8, 6, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshLambertMaterial({ color: side ? 0x565043 : 0x9a9382 }), squads);
       shields.castShadow = castCrowd;
       var sq = [], recs = [], idx = 0, swIdx = 0;
+      var maxRow = Math.floor((squads - 1) / cols);
       for (var s = 0; s < squads; s++) {
         var rk = Math.floor(s / cols), cl = s % cols;
         var hsh = Math.abs(Math.sin(s * 12.9898) * 43758.5453) % 1;
@@ -1828,21 +2087,37 @@
         sq.push({ lx: cx - an.x + ragX, lz: cz - an.z + ragZ, block: best, hsh: hsh });
         for (var m = 0; m < squadSize && idx < count; m++, idx++) {
           var recRy = (Math.abs(Math.sin(idx * 1.7) * 537) % 1) * 0.3 - 0.15;
+          var recOz = (Math.floor(m / 4) - 0.5) * 0.5;
+          /* the front rank is the row nearest the enemy, front half of each
+             squad; used for the enemy front-line bounds */
+          var recFront = side ? (rk === maxRow && recOz > 0) : (rk === 0 && recOz < 0);
+          var hb = Math.abs(Math.sin(idx * 11.3 + 2.1) * 2713) % 1;
+          var isBow = hb < 0.05 ? 1 : 0;
+          var hs2 = Math.abs(Math.sin(idx * 9.37) * 4517) % 1;
+          var isSword = (!isBow && hs2 < 0.30) ? 1 : 0;
+          var depth = side ? (maxRow - rk) : rk;
+          var mh1 = Math.abs(Math.sin(idx * 4.13 + 1.7) * 3571) % 1;
+          var mh2 = Math.abs(Math.sin(idx * 6.71 + 3.1) * 1933) % 1;
+          var mx = (mh1 - 0.5) * 12.0;
+          var mz = isBow ? (depth * 0.4 + mh2 * 0.8) : (depth * 1.0 + mh2 * 5.0);
           recs.push({
             s: s,
             row: rk,
             ox: (m % 4 - 1.5) * 0.42 + (Math.abs(Math.sin(idx * 7.31) * 9123) % 1 - 0.5) * 0.1,
-            oz: (Math.floor(m / 4) - 0.5) * 0.5,
-            hs: 0.94 + (Math.abs(Math.sin(idx * 3.7) * 917) % 1) * 0.12,
+            oz: recOz,
+            front: recFront,
+            depth: depth,
+            mx: mx,
+            mz: mz,
+            hs: 1.0,
             ry: recRy,
             cy: Math.cos(recRy),
             sy: Math.sin(recRy),
             tilt: (Math.abs(Math.sin(idx * 2.3) * 719) % 1 - 0.5) * 0.05,
-            fp: (Math.abs(Math.sin(idx * 5.17) * 1931) % 1) * 6.283,
-            /* the mêlée mix: roughly three spears to every drawn sword, per man,
-               so the fight reads as men fighting, not one weapon per squad.
-               A lite crowd allocates sword slots only for the men who draw. */
-            sw: (Math.abs(Math.sin(idx * 9.37) * 4517) % 1) < 0.3 ? 1 : 0,
+            fp: (Math.abs(Math.sin(idx * 5.28) * 1931) % 1) * 6.283,
+            /* the mêlée mix: ~15% bows, ~25% swords, ~60% spears per man */
+            sw: isSword,
+            bow: isBow,
             si: -1
           });
           if (recs[recs.length - 1].sw) recs[recs.length - 1].si = swIdx++;
@@ -1851,7 +2126,29 @@
       /* the sword slots: exactly the men who draw one — nothing more */
       var swords = new THREE.InstancedMesh(swordGeo, new THREE.MeshLambertMaterial({ vertexColors: true }), swIdx);
       swords.castShadow = castCrowd;
-      scene.add(men); scene.add(legsL); scene.add(legsR); scene.add(spears); scene.add(arms); scene.add(swords); scene.add(shields); scene.add(rims); scene.add(helms);
+      var figBatches = null;
+      try { figBatches = window.FIGURE ? figureFrames(side ? 'mailed' : 'none') : null; } catch (e) { figBatches = null; }
+      if (figBatches) {
+        var figMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.96, metalness: 0, flatShading: true, side: THREE.DoubleSide });
+        var batches = { standSword: [], standSpear: [], standBow: [], walkSword: [], walkSpear: [], walkBow: [], sword: [], spear: [], bow: [], N: figBatches.N, BOW_N: figBatches.BOW_N };
+        ['standSword', 'standSpear', 'standBow', 'walkSword', 'walkSpear', 'walkBow', 'sword', 'spear', 'bow'].forEach(function (act) {
+          figBatches[act].forEach(function (geo, fi) {
+            var im = new THREE.InstancedMesh(geo, figMat, count);
+            im.frustumCulled = false;
+            im.castShadow = castCrowd;
+            im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+            im.count = 0;
+            im.userData._cur = 0;
+            im.userData.figureCrowd = true;
+            im.userData.figAct = act;
+            im.userData.figFrame = fi;
+            scene.add(im);
+            batches[act].push(im);
+          });
+        });
+      } else {
+        scene.add(men); scene.add(legsL); scene.add(legsR); scene.add(spears); scene.add(arms); scene.add(swords); scene.add(shields); scene.add(rims); scene.add(helms);
+      }
       /* these matrices are rewritten every frame: tell the driver to expect it */
       [men, legsL, legsR, spears, arms, swords, shields, rims, helms].forEach(function (mesh) {
         if (mesh.instanceMatrix && mesh.instanceMatrix.setUsage) mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -1859,7 +2156,9 @@
       /* flipFront: the kit offsets (front shields, helm rack, sword) were
          authored on Badr's axis, enemy at -z. A scene whose enemy stands on
          +z flips the front so the shield wall faces its actual enemy. */
-      var M = { men: men, legsL: legsL, legsR: legsR, spears: spears, arms: arms, swords: swords, shields: shields, rims: rims, helms: helms, shieldsPer: shieldsPer, sq: sq, recs: recs, blocks: blocks, h: h, side: side, lite: lite, flipFront: !!opts.flipFront, full: false, /* sheathe on the first calm pass: fresh instances sit at identity */ swordsDrawn: true };
+      var M = { men: men, legsL: legsL, legsR: legsR, spears: spears, arms: arms, swords: swords, shields: shields, rims: rims, helms: helms, shieldsPer: shieldsPer, sq: sq, recs: recs, blocks: blocks, h: h, side: side, lite: lite, flipFront: !!opts.flipFront, full: false, /* sheathe on the first calm pass: fresh instances sit at identity */ swordsDrawn: true, figBatches: batches, heightAt: opts.heightAt || null,
+        hipY: FIGC ? FIGC.hipY : 0.56, shY: FIGC ? FIGC.shY : 1.16, legX: FIGC ? FIGC.legX : 0.08, armX: FIGC ? FIGC.armX : 0.185, figCrowd: !!FIGC };
+      if (FIGC) helms.visible = false; /* helm rack balls read as eggs at the front rank */
       MASS.push(M);
       return M;
     },
@@ -1877,18 +2176,45 @@
       var now = performance.now() / 1000;
       var gaitPh = env.frac * env.total * env.gaitHz * 6.283;
       var gaitAmp = env.gaitAmp * march;
+      /* pre-pass: anchors and front-rank bounds for every mass, so each side
+         knows the enemy's actual front line before deciding who can fight */
+      for (var pm = 0; pm < MASS.length; pm++) {
+        var PM = MASS[pm];
+        var pAX = PM._anchorX || (PM._anchorX = new Float32Array(PM.sq.length));
+        var pAZ = PM._anchorZ || (PM._anchorZ = new Float32Array(PM.sq.length));
+        for (var ps = 0; ps < PM.sq.length; ps++) {
+          var PS = PM.sq[ps], pu = PM.blocks[PS.block];
+          pAX[ps] = pu.group.position.x + PS.lx + (PS.hsh - 0.5) * 1.0 * disp;
+          pAZ[ps] = pu.group.position.z + PS.lz + (PS.hsh - 0.5) * 0.6 * disp;
+        }
+        var fxMin = Infinity, fxMax = -Infinity, fzMin = Infinity, fzMax = -Infinity;
+        for (var pr = 0; pr < PM.recs.length; pr++) {
+          var prec = PM.recs[pr];
+          if (!prec.front) continue;
+          var ppx = pAX[prec.s] + prec.ox * (1 + 0.45 * disp);
+          var ppz = pAZ[prec.s] + prec.oz;
+          if (ppx < fxMin) fxMin = ppx;
+          if (ppx > fxMax) fxMax = ppx;
+          if (ppz < fzMin) fzMin = ppz;
+          if (ppz > fzMax) fzMax = ppz;
+        }
+        PM._frontBounds = { xMin: fxMin, xMax: fxMax, zMin: fzMin, zMax: fzMax };
+      }
       for (var m = 0; m < MASS.length; m++) {
         var M = MASS[m];
         var front = M.flipFront ? -1 : 1;
         var dir = (M.side ? 1 : -1) * front;
         /* two flat anchor buffers, reused every frame: the old array-of-pairs
            allocated one small array per squad per frame and fed the GC */
-        var anchorX = M._anchorX || (M._anchorX = new Float32Array(M.sq.length));
-        var anchorZ = M._anchorZ || (M._anchorZ = new Float32Array(M.sq.length));
-        for (var s = 0; s < M.sq.length; s++) {
-          var S = M.sq[s], u = M.blocks[S.block];
-          anchorX[s] = u.group.position.x + S.lx + (S.hsh - 0.5) * 1.0 * disp;
-          anchorZ[s] = u.group.position.z + S.lz + (S.hsh - 0.5) * 0.6 * disp;
+        var anchorX = M._anchorX, anchorZ = M._anchorZ;
+        if (M.figBatches) {
+          var enemyFront = null;
+          for (var em = 0; em < MASS.length; em++) {
+            if (MASS[em] !== M && MASS[em].side !== M.side) { enemyFront = MASS[em]._frontBounds; break; }
+          }
+          var massMarch = M.side ? (env.marchK1 !== undefined ? env.marchK1 : march) : (env.marchK0 !== undefined ? env.marchK0 : march);
+          updateFigureCrowd(M, env, anchorX, anchorZ, now, gaitPh, massMarch, fight, disp, enemyFront);
+          continue;
         }
         var menArr = M.men.instanceMatrix.array;
         var legLArr = M.legsL.instanceMatrix.array;
@@ -1938,7 +2264,7 @@
             + fight * Math.abs(Math.sin(now * 6 + rec.fp)) * 0.045;
           var cy = rec.cy, sy = rec.sy;
           var o = i * 16;
-          var hipY = 0.56 * rec.hs;
+          var hipY = M.hipY * rec.hs;
           var swL = gait * gaitAmp;
           /* one man, three angles: the body's lean, the stride, the arm — the
              legs are lean ± stride, so their trig is two multiplies, not four */
@@ -1947,11 +2273,11 @@
           writeTRxRySsc(menArr, o, px, bob, pz + lunge, sl, cl, cy, sy, rec.hs);
           var saL2 = sl * cw + cl * sw, caL2 = cl * cw - sl * sw;
           var saR2 = sl * cw - cl * sw, caR2 = cl * cw + sl * sw;
-          writeTRxRySsc(legLArr, o, px - 0.08 * cy, bob + hipY, pz + lunge + 0.08 * sy, saL2, caL2, cy, sy, rec.hs);
-          writeTRxRySsc(legRArr, o, px + 0.08 * cy, bob + hipY, pz + lunge - 0.08 * sy, saR2, caR2, cy, sy, rec.hs);
+          writeTRxRySsc(legLArr, o, px - M.legX * cy, bob + hipY, pz + lunge + M.legX * sy, saL2, caL2, cy, sy, rec.hs);
+          writeTRxRySsc(legRArr, o, px + M.legX * cy, bob + hipY, pz + lunge - M.legX * sy, saR2, caR2, cy, sy, rec.hs);
           /* the arms: the off arm swings against the legs; the weapon arm either
              thrusts the spear on the man's own beat or chops the sword */
-          var shY = bob + 1.16 * rec.hs;
+          var shY = bob + M.shY * rec.hs;
           var aR = 0.55 * swL, aS = 0.55 * sw, aC = 1 - 0.151 * swL * swL;
           var aLs = -aS, aLc = aC;
           var spS2 = spS, spC2 = spC;
@@ -1975,11 +2301,11 @@
           }
           if (M.lite) {
             /* a lite crowd instances only the weapon arm: the off arm is baked */
-            writeTRxRySsc(armArr, i * 16, px + 0.185 * cy, shY, pz + lunge - 0.185 * sy, aS, aC, cy, sy, rec.hs);
+            writeTRxRySsc(armArr, i * 16, px + M.armX * cy, shY, pz + lunge - M.armX * sy, aS, aC, cy, sy, rec.hs);
           } else {
             var ol = i * 32, orr = ol + 16;
-            writeTRxRySsc(armArr, ol, px - 0.185 * cy, shY, pz + lunge + 0.185 * sy, aLs, aLc, cy, sy, rec.hs);
-            writeTRxRySsc(armArr, orr, px + 0.185 * cy, shY, pz + lunge - 0.185 * sy, aS, aC, cy, sy, rec.hs);
+            writeTRxRySsc(armArr, ol, px - M.armX * cy, shY, pz + lunge + M.armX * sy, aLs, aLc, cy, sy, rec.hs);
+            writeTRxRySsc(armArr, orr, px + M.armX * cy, shY, pz + lunge - M.armX * sy, aS, aC, cy, sy, rec.hs);
           }
           writeTRxRySsc(spArr, o,
             px + 0.22 * cy + 0.06 * sy, bob + 1.0 * rec.hs, pz + lunge - 0.22 * sy + 0.06 * cy + spSlide,
@@ -2074,6 +2400,36 @@
   ENGINE.cavalry = {
     all: function () { return CAVALRY; },
     build: function (props, cast, opts) {
+      if (window.MOUNTS && MOUNTS.ready && MOUNTS.ready('horse')) {
+        var n0 = opts.n, cols0 = opts.cols || Math.ceil(Math.sqrt(n0));
+        var dx0 = opts.dx || 2.0, dz0 = opts.dz || 2.8;
+        var g0 = new THREE.Group();
+        var mounts0 = [];
+        var k0 = 0;
+        for (var r0 = 0; r0 < Math.ceil(n0 / cols0); r0++) {
+          for (var c0 = 0; c0 < cols0 && k0 < n0; c0++, k0++) {
+            var jr0 = (Math.abs(Math.sin(k0 * 5.3) * 911) % 1 - 0.5) * 0.2;
+            var hs0 = 0.92 + (Math.abs(Math.sin(k0 * 5.7) * 917) % 1) * 0.14;
+            var hx0 = (c0 - (cols0 - 1) / 2) * dx0 + (Math.abs(Math.sin(k0 * 7.7)) % 1 - 0.5) * 0.5;
+            var hz0 = r0 * dz0 + (c0 % 2) * 0.5 + (Math.abs(Math.sin(k0 * 3.1)) % 1 - 0.5) * 0.5;
+            var inst0 = MOUNTS.make('horse', { source: 'imported', rider: false });
+            if (MOUNTS.rider) MOUNTS.rider(inst0, {});
+            inst0.root.position.set(hx0, 0, hz0);
+            inst0.root.rotation.y = jr0 + Math.PI / 2;
+            inst0.root.scale.setScalar(hs0);
+            g0.add(inst0.root);
+            mounts0.push({ inst: inst0, hx: hx0, hz: hz0, yaw: jr0, s: hs0, fp: (k0 * 0.618) % 1 });
+          }
+        }
+        var legs0 = new THREE.InstancedMesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial(), 1);
+        legs0.visible = false;
+        g0.add(legs0);
+        g0.userData.dynamicRoot = true;
+        opts.scene.add(g0);
+        var rec0 = { group: g0, legs: legs0, mounts: mounts0, _mounts: true };
+        CAVALRY.push(rec0);
+        return rec0;
+      }
       var n = opts.n, cols = opts.cols || Math.ceil(Math.sqrt(n));
       var dx = opts.dx || 2.0, dz = opts.dz || 2.8, dark = !!opts.dark;
       var g = new THREE.Group();
@@ -2142,6 +2498,27 @@
        fore-left, fore-right inside one stride, with the bob and the pitch rock
        locked to the same cycle and the whole gait scaling with speed. */
     update: function (rec, x, z, heading, speed, phase, heightAt, dt) {
+      if (rec._mounts && window.MOUNTS) {
+        var sp0 = Math.max(0, Math.min(1, speed || 0));
+        if (rec._yaw === undefined) rec._yaw = heading;
+        if (dt) {
+          var dA0 = Math.atan2(Math.sin(heading - rec._yaw), Math.cos(heading - rec._yaw));
+          rec._yaw += dA0 * Math.min(1, dt * 4.5);
+          if (Math.abs(dA0) < 0.004) rec._yaw = heading;
+        } else rec._yaw = heading;
+        var cyc0 = phase * 2;
+        var bob0 = Math.abs(Math.cos(cyc0 + 0.5)) * (0.012 + 0.075 * sp0);
+        rec.group.position.set(x, heightAt(x, z) + bob0, z);
+        rec.group.rotation.set(Math.sin(cyc0 + 2.4) * (0.012 + 0.042 * sp0), rec._yaw, Math.sin(cyc0) * 0.016 * sp0);
+        for (var mi0 = 0; mi0 < rec.mounts.length; mi0++) {
+          var mm0 = rec.mounts[mi0];
+          MOUNTS.pose(mm0.inst, { local: true, time: phase / 7, distance: phase * sp0 * 0.55, speed: sp0 > 0.5 ? 2.4 : (sp0 > 0.05 ? 1.25 : 0), heightAt: heightAt });
+          /* poseImported resets the root to the origin: restore formation offset */
+          mm0.inst.root.position.set(mm0.hx || 0, 0, mm0.hz || 0);
+          mm0.inst.root.rotation.set(0, (mm0.yaw || 0) + Math.PI / 2, 0);
+        }
+        return;
+      }
       var g = rec.group;
       var sp = Math.max(0, Math.min(1, speed || 0));
       if (rec._yaw === undefined) rec._yaw = heading;
@@ -2213,7 +2590,7 @@
         if (isUnit && it.u.ph && it.u.ph.indexOf(env.phaseIdx) < 0) { it.el.style.visibility = 'hidden'; it.visState = false; it.sx = undefined; continue; }
         if (isUnit && it.u.tRange && (env.phaseT < it.u.tRange[0] || env.phaseT > it.u.tRange[1])) { it.el.style.visibility = 'hidden'; it.visState = false; it.sx = undefined; continue; }
         if (!isUnit && it.ph && it.ph.indexOf(env.phaseIdx) < 0) { it.el.style.visibility = 'hidden'; it.visState = false; it.sx = undefined; continue; }
-        if (!isUnit && it.tRange && (env.phaseT < it.tRange[0] || env.phaseT > it.tRange[1])) { it.el.style.visibility = 'hidden'; it.visState = false; it.sx = undefined; continue; }
+        if (!isUnit && it.tRange && !env.holdAll && (env.phaseT < it.tRange[0] || env.phaseT > it.tRange[1])) { it.el.style.visibility = 'hidden'; it.visState = false; it.sx = undefined; continue; }
         var txt = it.el.textContent;
         if (it.lw === undefined || it.lwV !== measV || it.lwTxt !== txt) {
           it.lw = it.el.offsetWidth || 60;
@@ -2230,6 +2607,7 @@
         /* smoothed screen positions keep the labels from vibrating; a label
            coming back from hidden snaps to its anchor instead of gliding in */
         if (it.sx === undefined || it.visState === false) { it.sx = sx; it.sy = sy; }
+        else if (Math.abs(sx - it.sx) > 180 || Math.abs(sy - it.sy) > 180) { it.sx = sx; it.sy = sy; }
         else {
           it.sx += (sx - it.sx) * 0.3;
           it.sy += (sy - it.sy) * 0.3;
@@ -2552,9 +2930,21 @@
         for (var i = 0; i < list.length; i++) {
           var b = expanded(list[i], radius);
           if (v.y < b.y0 || v.y > b.y1) continue;
-          if (ENGINE.built.pushOut(v, b, 0)) moved = true;
+          if (ENGINE.built.pushOut(v, b, 0.02)) moved = true;
         }
         if (!moved) break;
+      }
+      /* Dense instanced-house clusters can push a body from one neighbour into
+         another. Fall back to the nearest clear ground point on expanding rings. */
+      if (inVolume(v.x, v.z, v.y - eye)) {
+        for (var r = 0.3; r <= 12; r += 0.3) {
+          for (var a = 0; a < 16; a++) {
+            var an = a / 16 * Math.PI * 2;
+            var px = v.x + Math.cos(an) * r, pz = v.z + Math.sin(an) * r;
+            var py = ground(px, pz) + eye;
+            if (!inVolume(px, pz, py - eye)) { v.x = px; v.z = pz; v.y = py; return v; }
+          }
+        }
       }
       return v;
     }
@@ -3120,7 +3510,30 @@
           yaw:+yaw.toFixed(4), pitch:+pitch.toFixed(4), steps:steps, radius:radius, eye:eye,
           vel:+Math.hypot(vel.x, vel.z).toFixed(3), blocked:blocked,
           bounds:bounds(), collisions:(vols() || []).length, cells:solid.size, buildMs:buildMs };
-      }
+      },
+      probeVolume: function (x, y, z) { return inVolume(x, z, y); },
+      debugPlace: function (x, z) {
+        pos.set(x, ground(x, z) + eye, z);
+        depenetrate(pos);
+        prev.copy(pos);
+        return pos.toArray();
+      },
+      /* private probe helpers: place a known start and face it, without
+         changing movement, collision or camera behaviour */
+      debugPose: function (x, z, yw) {
+        spawnAt = { x: x, z: z };
+        boundCache = null;
+        buildColliders({ x0: x - 60, x1: x + 60, z0: z - 60, z1: z + 60 });
+        pos.set(x, ground(x, z) + eye, z);
+        depenetrate(pos);
+        prev.copy(pos);
+        yaw = yw || 0;
+        pitch = -0.04;
+        vel.x = vel.z = 0; acc = 0; bobT = 0; bobY = 0; roll = 0;
+        keys = {}; pad.x = pad.y = 0;
+        return { p: pos.toArray(), ground: +(ground(pos.x, pos.z)).toFixed(3), yaw: +yaw.toFixed(4) };
+      },
+      setYaw: function (yw) { yaw = yw || 0; }
     };
     return api;
   };
@@ -3431,7 +3844,7 @@
         tapT = performance.now(); tapX = e.clientX; tapY = e.clientY; tapMoved = 0;
       }
       lastInteract = performance.now();
-      canvas.setPointerCapture(e.pointerId);
+      try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* inactive pointer: drag still tracks via window listeners */ }
     });
     canvas.addEventListener('pointermove', function (e) {
       if (ENGINE._walking) return;
@@ -3721,12 +4134,12 @@
       placedRects.length = 0;
       var res = ENGINE.labels.reserved;
       for (var ri = 0; ri < res.length; ri++) placedRects.push(res[ri]);
-      var env = { camera: camera, phaseIdx: curPhaseIdx, phaseT: curPhaseT, w: w, h: h, MOBILE: MOBILE, reduce: reduce };
+      var env = { camera: camera, phaseIdx: curPhaseIdx, phaseT: curPhaseT, w: w, h: h, MOBILE: MOBILE, reduce: reduce, holdAll: !!(o.labels && o.labels.allWhenPaused && !clock.playing) };
       var units = o.labels.units ? o.labels.units.slice().sort(function (a, b) {
         return (b.u.priority || 0) - (a.u.priority || 0);
       }) : [];
-      ENGINE.labels.place(units, true, env, placedRects);
       if (o.labels.landmarks) ENGINE.labels.place(o.labels.landmarks, false, env, placedRects);
+      ENGINE.labels.place(units, true, env, placedRects);
     }
     function extras(now) {
       if (o.frame) o.frame({ dt: clock.dt || 0.016, now: now, playing: clock.playing });
@@ -3844,10 +4257,13 @@
       phaseInfo: director.phaseInfo,
       frac: function () { return clock.frac; },
       seek: function (f) {
+        var resumeDt = clock.dt;
+        clock.dt = 0;
         clock.frac = U.clamp01(f);
         apply(clock.frac);
         if (o.updateMass) o.updateMass();
         fireTick();
+        clock.dt = resumeDt;
       },
       play: function () {
         clock.playing = true;
@@ -3885,7 +4301,9 @@
         /* the camera's keep-out volumes are inflated by up to 1.8 m and run
            straight across door openings. They are not walk collision: the
            mesh grid is the visible truth, openings included. */
-        cfg.volumes = function () { return []; };
+        cfg.volumes = typeof o.walkVolumes === 'function'
+          ? function () { return o.walkVolumes() || []; }
+          : function () { return []; };
         cfg.exit = function () {
           director.setMode('phase');
           director.applyCamera(curPhaseIdx, curPhaseT, true);
@@ -3945,15 +4363,15 @@
     var dustGeo = new THREE.BufferGeometry();
     var dustP = new Float32Array(DN * 3), dustS = new Float32Array(DN), dustB = new Float32Array(DN * 3);
     function resetDust(i, bounds) {
-      dustP[i * 3] = bounds.x0 + Math.random() * bounds.xs;
-      dustP[i * 3 + 1] = 0.15 + Math.random() * 2.6;
-      dustP[i * 3 + 2] = bounds.z0 + Math.random() * bounds.zs;
+      dustP[i * 3] = bounds.x0 + SCENE_CRAFT_RANDOM() * bounds.xs;
+      dustP[i * 3 + 1] = 0.15 + SCENE_CRAFT_RANDOM() * 2.6;
+      dustP[i * 3 + 2] = bounds.z0 + SCENE_CRAFT_RANDOM() * bounds.zs;
       dustB[i * 3] = dustP[i * 3];
       dustB[i * 3 + 1] = dustP[i * 3 + 1];
       dustB[i * 3 + 2] = dustP[i * 3 + 2];
     }
     var dustBounds = opts.dustBounds || { x0: -6, xs: 18, z0: -9, zs: 12 };
-    for (var di = 0; di < DN; di++) { dustS[di] = Math.random(); resetDust(di, dustBounds); }
+    for (var di = 0; di < DN; di++) { dustS[di] = SCENE_CRAFT_RANDOM(); resetDust(di, dustBounds); }
     dustGeo.setAttribute('position', new THREE.BufferAttribute(dustP, 3));
     var dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: opts.dustColor || 0xd0bd99, size: opts.dustSize || 2.6, map: dot, transparent: true, opacity: 0, depthWrite: false }));
     scene.add(dust);
@@ -3979,10 +4397,10 @@
     var angelGeo = new THREE.BufferGeometry();
     var angelP = new Float32Array(AN * 3), angelS = new Float32Array(AN);
     for (var ag = 0; ag < AN; ag++) {
-      angelP[ag * 3] = -10 + Math.random() * 20;
-      angelP[ag * 3 + 1] = 2.2 + Math.random() * 5.0;
-      angelP[ag * 3 + 2] = -3 + Math.random() * 9;
-      angelS[ag] = Math.random();
+      angelP[ag * 3] = -10 + SCENE_CRAFT_RANDOM() * 20;
+      angelP[ag * 3 + 1] = 2.2 + SCENE_CRAFT_RANDOM() * 5.0;
+      angelP[ag * 3 + 2] = -3 + SCENE_CRAFT_RANDOM() * 9;
+      angelS[ag] = SCENE_CRAFT_RANDOM();
     }
     angelGeo.setAttribute('position', new THREE.BufferAttribute(angelP, 3));
     var angels = new THREE.Points(angelGeo, new THREE.PointsMaterial({
@@ -4012,9 +4430,9 @@
       var geo = new THREE.BufferGeometry();
       var pos = new Float32Array(n * 3);
       for (var i = 0; i < n; i++) {
-        pos[i * 3] = x + (Math.random() - 0.5) * 0.5;
-        pos[i * 3 + 1] = 0.3 + Math.random() * 2.2;
-        pos[i * 3 + 2] = z + (Math.random() - 0.5) * 0.5;
+        pos[i * 3] = x + (SCENE_CRAFT_RANDOM() - 0.5) * 0.5;
+        pos[i * 3 + 1] = 0.3 + SCENE_CRAFT_RANDOM() * 2.2;
+        pos[i * 3 + 2] = z + (SCENE_CRAFT_RANDOM() - 0.5) * 0.5;
       }
       geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
       var mat = new THREE.PointsMaterial({ color: 0xcbbca6, size: 0.8, map: dot, transparent: true, opacity: 0.13, depthWrite: false });
@@ -4028,7 +4446,7 @@
         var sp2 = sm.pts.geometry.attributes.position;
         for (var si2 = 0; si2 < sp2.count; si2++) {
           var ny = sp2.getY(si2) + dt * 0.18;
-          if (ny > 3.6) { ny = 0.3; sp2.setX(si2, sm.x + (Math.random() - 0.5) * 0.5); sp2.setZ(si2, sm.z + (Math.random() - 0.5) * 0.5); }
+          if (ny > 3.6) { ny = 0.3; sp2.setX(si2, sm.x + (SCENE_CRAFT_RANDOM() - 0.5) * 0.5); sp2.setZ(si2, sm.z + (SCENE_CRAFT_RANDOM() - 0.5) * 0.5); }
           sp2.setY(si2, ny);
           sp2.setX(si2, sp2.getX(si2) + Math.sin(now / 1800 + si2) * 0.002);
         }
@@ -4050,8 +4468,8 @@
         arrows.push({ m: am, live: false, t: 0, from: new THREE.Vector3(), to: new THREE.Vector3(), dir: new THREE.Vector3(), len: 0 });
       }
     }
-    function spawnArrows(dt, speed, makeFrom) {
-      acc.arr += dt * (speed || 1) * 14;
+    function spawnArrows(dt, speed, makeFrom, rate) {
+      acc.arr += dt * (speed || 1) * (rate || 14);
       while (acc.arr > 1) {
         acc.arr -= 1;
         var ar = arrows.find(function (a) { return !a.live; });

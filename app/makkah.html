@@ -6,110 +6,74 @@
 <meta name="theme-color" content="#d9d8d1">
 <meta name="color-scheme" content="light">
 <title>Makkah · The Seerah Atlas</title>
-<meta name="description" content="Fatḥ Makkah as an interactive 3D city model: the valley of Makkah and the Kaʿbah in the open Ḥaram, the broken truce, the camp at Marr al-Ẓahrān and its fires, the columns at dawn, al-Khandamah, the House cleared of its idols, and the call from the roof. Faceless figures; the Prophet ﷺ is never depicted.">
+<meta name="robots" content="noindex">
+<meta name="description" content="Makkah is not open yet. The field reopens after Badr is finished and verified.">
 <link rel="icon" href="../assets/landing/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/landing/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/landing/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/landing/fonts/fonts.css?v=20261130aw">
-<link rel="stylesheet" href="css/style.css?v=20261130aw">
-<link rel="stylesheet" href="css/hijaz-map.css?v=20261130aw">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="../assets/landing/fonts/fonts.css">
+<link rel="stylesheet" href="css/style.css?v=20261216m">
+<style>
+  .lock-body { overflow: auto; background: var(--page); }
+  .lock-body .bar { position: relative; }
+  .lock-main {
+    min-height: calc(100vh - var(--bar-h)); min-height: calc(100dvh - var(--bar-h));
+    display: grid; place-content: center; justify-items: center;
+    padding: 48px var(--edge) 72px; text-align: center;
+  }
+  .lock-year {
+    font: 500 12px/1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--brass-ink);
+  }
+  .lock-name {
+    font: 500 clamp(56px, 11vw, 104px)/0.94 var(--serif); letter-spacing: -0.02em;
+    margin: 10px 0 4px; color: var(--ink);
+  }
+  .lock-ar {
+    font: 400 clamp(20px, 3vw, 26px)/1.4 var(--arabic); color: var(--ink-3);
+  }
+  .lock-rule { width: min(420px, 74vw); height: 1px; background: var(--rule); margin: 26px 0 22px; }
+  .lock-icon { width: 34px; height: 40px; color: var(--ink-3); margin: 2px 0 6px; }
+  .lock-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-top: 26px; padding: 13px 22px;
+    border: 1px solid var(--ink); color: var(--ink);
+    font: 500 12px/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase;
+    text-decoration: none; background: transparent;
+    transition: background 160ms var(--ease), color 160ms var(--ease);
+  }
+  .lock-cta:hover, .lock-cta:focus-visible { background: var(--ink); color: var(--page); }
+  .lock-cta svg { width: 22px; height: 12px; }
+  @media (max-width: 520px) {
+    .lock-main { padding-top: 34px; }
+  }
+</style>
 </head>
-<body>
-
-<div id="errBanner" class="err-banner" hidden></div>
-<script>
-  window.addEventListener('error', function (e) {
-    var b = document.getElementById('errBanner');
-    if (!b) return;
-    b.hidden = false;
-    b.textContent = 'Script error: ' + (e.message || 'unknown') + (e.filename ? ' \u2014 ' + e.filename.split('/').pop() + ':' + e.lineno : '');
-  });
-</script>
-
-<canvas id="gl" aria-label="Interactive 3D model of Fatḥ Makkah: the valley city, the Kaʿbah in the open Ḥaram, the camp at Marr al-Ẓahrān with its fires, the columns entering at the upper and lower passes, the lane of al-Khandamah, the idols brought down and the key of the House returned. Faceless stylized figures; the Prophet ﷺ is never depicted."></canvas>
-
-<div class="grade grade-warm"></div>
-<div class="grade grade-grain"></div>
-<div class="grade grade-vignette"></div>
+<body class="lock-body" data-locked="makkah">
 
 <header class="bar">
   <h1 class="brand">
-    <a class="brand-link" href="../index.html" aria-label="The Seerah Atlas, all nine fields" data-i18n-aria="homeAria">
+    <a class="brand-link" href="../index.html" aria-label="The Seerah Atlas, all fields">
       <svg class="mark" viewBox="0 0 20 22" aria-hidden="true" focusable="false"><rect x="8.6" y="1" width="1.8" height="20" fill="currentColor"/><rect x="10.4" y="3" width="8.6" height="6" fill="currentColor"/></svg>
-      <span class="brand-name" data-i18n="brand">makkah <em>· the opening</em></span>
+      <span class="brand-name">Makkah <em>· the opening</em></span>
     </a>
   </h1>
-  <nav class="bar-tools" aria-label="Experience tools" data-i18n-aria="tools">
-    <button id="battlesBtn" class="tool tool-battles" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="atlasDialog">
-      <svg class="tool-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.5 1.5h5v5h-5zM9.5 1.5h5v5h-5zM1.5 9.5h5v5h-5zM9.5 9.5h5v5h-5z"/></svg>
-      <span data-i18n="battles">battles</span>
-      <svg class="chev" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
-    </button>
-    <button id="mapBtn" class="tool tool-map" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="hmapDialog">
-      <svg class="tool-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.5 3.8l4.3-1.9 4.4 1.9 4.3-1.9v10.3l-4.3 1.9-4.4-1.9-4.3 1.9zM5.8 1.9v10.3M10.2 3.8v10.3" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
-      <span data-i18n="map">map</span>
-    </button>
-    <button id="soundBtn" class="tool tool-icon-btn" type="button" aria-pressed="false" aria-label="sound off">
-      <svg class="sound-on" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 7.5h3L10 4v12l-4-3.5H3z" fill="currentColor"/><path d="M13 7.5c1.4 1.4 1.4 3.6 0 5M15.6 5c2.7 2.7 2.7 7.3 0 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-      <svg class="sound-off" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 7.5h3L10 4v12l-4-3.5H3z" fill="currentColor"/><path d="M12.5 7.5l5 5M17.5 7.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-      <span class="sound-label">sound off</span>
-    </button>
-    <button id="langBtn" class="tool tool-lang" type="button" aria-pressed="false" lang="ur">اردو</button>
+  <nav class="bar-tools" aria-label="Fields">
+    <a class="tool" href="../badr/index.html">Badr · open</a>
   </nav>
 </header>
 
-<div class="labels" id="labels"></div>
+<main class="lock-main">
+  <p class="lock-year">8 AH</p>
+  <h2 class="lock-name">Makkah</h2>
+  <p class="lock-ar" lang="ar" dir="rtl">مكة</p>
+  <div class="lock-rule" role="presentation"></div>
+  <svg class="lock-icon" viewBox="0 0 24 28" aria-hidden="true" focusable="false"><path d="M7 12V8.5a5 5 0 0 1 10 0V12" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="12" width="16" height="13" rx="2" fill="currentColor"/></svg>
+  <a class="lock-cta" href="../badr/index.html">
+    <span>open Badr</span>
+    <svg viewBox="0 0 26 14" aria-hidden="true" focusable="false"><path d="M0 7h23M17 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+  </a>
+</main>
 
-<div class="legend" role="group" aria-label="field key" data-i18n-aria="fieldKey">
-    <p class="legend-row legend-m"><span class="swatch"></span><span data-i18n="legendM"><b>the Muslims</b> · about 10,000</span></p>
-    <p class="legend-row legend-q"><span class="swatch"></span><span data-i18n="legendQ"><b>Makkah</b> · the city and the Ḥaram</span></p>
-</div>
-
-<footer class="deck" id="deck">
-  <div class="deck-row">
-    <button id="playBtn" class="play" type="button" aria-pressed="false">
-      <span class="glyph" aria-hidden="true">
-        <svg class="i-play" viewBox="0 0 12 14" focusable="false"><path d="M1 1l10 6-10 6z"/></svg>
-        <svg class="i-pause" viewBox="0 0 12 14" focusable="false"><path d="M2 1h3v12H2zM7 1h3v12H7z"/></svg>
-      </span>
-      <span class="txt">play</span>
-    </button>
-    <div class="timeline" id="timeline" aria-label="battle timeline: drag to scrub" data-i18n-aria="timeline">
-      <div class="segs" id="segs"></div>
-      <div class="scrub-head" id="scrubHead"></div>
-    </div>
-    <div class="speed">
-      <button id="speedBtn" class="deck-btn speed-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="speedMenu" aria-label="playback speed" data-i18n-aria="speed">
-        <span class="speed-val">1×</span>
-        <svg class="chev" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
-      </button>
-      <div class="speed-menu" id="speedMenu" role="menu" aria-label="playback speed" data-i18n-aria="speed" hidden></div>
-    </div>
-    <button id="resetBtn" class="deck-btn icon-btn" type="button" aria-label="restart" data-i18n-aria="restart">
-      <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M14.8 8.2a6.2 6.2 0 1 1-1.9-3.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 2.6v4.4h-4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-  </div>
-  <div class="deck-caption">
-    <p class="deck-phase is-hint" id="deckPhase" aria-live="polite">drag to look · scroll or pinch to zoom</p>
-    <span class="deck-time" id="deckTime" dir="ltr" aria-hidden="true"><span class="t-now">0:00</span> / <span class="t-total">0:00</span></span>
-  </div>
-</footer>
-
-<noscript>
-  <p class="noscript-note">The 3D city needs JavaScript and WebGL. The model replays Fatḥ Makkah in eight phases: the
-  valley and the Kaʿbah; the broken truce at al-Wateer; the camp at Marr al-Ẓahrān and its fires; the columns at
-  the upper and lower passes; the brief skirmish at al-Khandamah; the House cleared of its idols; the call from the
-  roof, the key returned and the pledge at Ṣafā; the city after and the road to Ḥunayn. Figures are faceless; the
-  Prophet ﷺ is never depicted. Every claim traces to data/ledger/makkah.json.</p>
-</noscript>
-
-<script src="assets/three.min.js?v=20261130aw"></script>
-<script src="js/audio.js?v=20261130aw" defer></script>
-<script src="js/engine.js?v=20261130aw" defer></script>
-<script src="js/makkah.js?v=20261130aw" defer></script>
-<script src="js/makkah-page.js?v=20261130aw" defer></script>
-<script src="js/hijaz-map.js?v=20261130aw" defer></script>
-<script src="js/shell.js?v=20261130aw" defer></script>
 </body>
 </html>

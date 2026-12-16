@@ -1,7 +1,7 @@
 /* Masjid an-Nabawī · the page descriptor. Copy, sound cues and build tag. */
 window.BATTLE_PAGE = {
   key: 'masjid',
-  build: 'build aw · Masjid an-Nabawī on the shared engine',
+  build: 'build ay · Masjid an-Nabawī on the shared engine',
   speeds: [0.5, 1, 1.5, 2],
   copy: {
     en: {
@@ -33,21 +33,4 @@ window.BATTLE_PAGE = {
         'اموی', 'عباسی', 'گنبد', 'عثمانی', 'پہلی سعودی', 'آج']
     }
   },
-  /* a building, not a battle: wind on the plain and the low murmur of a city
-     that grows around the mosque. No clash, no invented impact. */
-  cue: [
-    { rumble: 0.00, time: 1.8, bed: { wind: 0.20 } },
-    { rumble: 0.04, time: 1.4, bed: { wind: 0.17 } },
-    { rumble: 0.07, time: 1.4, bed: { wind: 0.16 } },
-    { rumble: 0.09, time: 1.4, bed: { wind: 0.15 } },
-    { rumble: 0.11, time: 1.5, bed: { wind: 0.14 } },
-    { rumble: 0.14, time: 1.6, bed: { wind: 0.13 } },
-    { rumble: 0.12, time: 1.6, bed: { wind: 0.15 } },
-    { rumble: 0.18, time: 1.7, bed: { wind: 0.14 } },
-    { rumble: 0.24, time: 1.6, bed: { wind: 0.12 } },
-    { rumble: 0.26, time: 2.0, bed: { wind: 0.11 } }
-  ],
-  audio: {
-    tick: function () { /* no event sounds in a survey of built fabric */ }
-  }
 };

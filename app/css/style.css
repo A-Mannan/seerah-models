@@ -154,14 +154,6 @@ body.is-ur .brand-ar { display: none; }
 [dir="rtl"] .tool-battles .chev { transform: scaleX(-1); }
 [dir="rtl"] .tool-battles[aria-expanded="true"] .chev { transform: scaleX(-1) rotate(180deg); }
 
-.tool-icon-btn { padding: 0 9px; gap: 7px; }
-.tool-icon-btn svg { width: 16px; height: 16px; }
-#soundBtn .sound-on { display: none; }
-#soundBtn[aria-pressed="true"] { color: var(--brass-ink); }
-#soundBtn[aria-pressed="true"] .sound-on { display: block; }
-#soundBtn[aria-pressed="true"] .sound-off { display: none; }
-.sound-label { display: inline; }
-
 .tool-lang { min-width: 38px; font-size: 13px; }
 .tool-lang[aria-pressed="true"] { color: var(--ink); }
 
@@ -543,6 +535,16 @@ a.atlas-row:hover .atlas-flag svg { opacity: 1; color: var(--brass); transform: 
   font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
   color: var(--brass); white-space: nowrap;
 }
+/* a field under rebuild: visible in the register, plainly not open */
+.atlas-row.is-locked { color: var(--ink-3); }
+.atlas-row.is-locked .atlas-name { color: var(--ink-3); }
+.atlas-row.is-locked .atlas-ar { color: var(--ink-3); }
+a.atlas-row.is-locked:hover { background: transparent; }
+.atlas-lock {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 16px; height: 16px; color: var(--ink-3);
+}
+.atlas-lock svg { width: 12px; height: 14px; display: block; }
 .atlas-here::before {
   content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--brass);
 }
@@ -666,11 +668,9 @@ a.atlas-row:hover .atlas-flag svg { opacity: 1; color: var(--brass); transform: 
   .tool { height: 44px; min-width: 44px; padding: 0; font-size: 13px; letter-spacing: 0; }
   .tool + .tool::before { display: none; }
   .tool::after { left: 10px; right: 10px; bottom: 6px; }
-  .tool-icon-btn { width: 44px; padding: 0; }
   .tool-walk { width: 44px; padding: 0; }
   .tool-walk svg { width: 17px; height: 17px; }
   .tool-lang { font-size: 13px; min-width: 44px; width: 44px; }
-  .sound-label { display: none; }
 
   /* the key is one line on a phone: a folio, then the two swatches. The
      stacked card ate a 103 × 67 square of a 390 px field for two words. */
@@ -1024,4 +1024,195 @@ body.is-walking.is-portrait #gl { }
   .bar { height: auto; min-height: calc(var(--bar-h) + env(safe-area-inset-top, 0px)); flex-wrap: wrap; row-gap: 2px; padding-bottom: 6px; }
   .brand { flex: 0 0 100%; }
   .bar-tools { flex: 0 0 100%; justify-content: flex-end; }
+}
+
+/* ------------------------------ Kaaba: the lenses strip.
+   A small instrument plate under the running head: three latches — kiswah,
+   inside, reveal — each a dot and a word. On, the dot burns brass and the
+   word goes to ink; off, quiet on paper. On a phone the strip sits centred
+   below the bar (the legend is hidden there so the field stays open). */
+.lenses {
+  position: fixed; z-index: 10;
+  top: calc(var(--bar-h) + env(safe-area-inset-top, 0px) + 14px);
+  left: var(--edge);
+  display: inline-flex; align-items: stretch;
+  background: rgb(217 216 209 / 0.94);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.lens {
+  display: inline-flex; align-items: center; gap: 7px;
+  height: 34px; padding: 0 12px;
+  font-size: 11px; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase;
+  color: var(--ink-3);
+  transition: color 0.18s var(--ease), background 0.18s var(--ease);
+}
+.lens + .lens { border-inline-start: 1px solid var(--rule-soft); }
+.lens:hover { color: var(--ink); background: rgba(22, 21, 15, 0.045); }
+.lens .lens-dot {
+  width: 7px; height: 7px; border-radius: 50%; flex: none;
+  border: 1.5px solid var(--ink-3); background: transparent;
+  transition: background 0.18s var(--ease), border-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
+}
+.lens[aria-pressed="true"] { color: var(--ink); }
+.lens[aria-pressed="true"] .lens-dot {
+  background: var(--brass-ink); border-color: var(--brass-ink);
+  box-shadow: 0 0 0 3px rgba(122, 90, 18, 0.14);
+}
+.lens[data-lens="reveal"][aria-pressed="true"] .lens-dot { background: var(--brass); border-color: var(--brass-ink); }
+.lens.is-moot { opacity: 0.38; cursor: default; }
+.lens.is-moot:hover { background: transparent; color: var(--ink-3); }
+html[dir="rtl"] .lens { letter-spacing: 0; font-family: var(--urdu); font-size: 12.5px; text-transform: none; height: 38px; }
+html[dir="rtl"] .lens + .lens { border-inline-start: 1px solid var(--rule-soft); }
+
+/* the key steps down on the Kaaba field so it never meets the lens strip */
+body:has(#lenses) .legend { top: calc(var(--bar-h) + env(safe-area-inset-top, 0px) + 58px); }
+
+/* ------------------------------ Kaaba: the reveal notes and the inside note */
+.hud-label.is-reveal {
+  border-left-color: #c8a84b;
+  background: rgb(22 21 15 / 0.9); color: #f3ead2;
+  border-color: rgba(243, 234, 210, 0.2);
+  font-size: 11.5px; letter-spacing: 0.01em;
+}
+.hud-label.is-reveal-gold { border-left-color: #f0c85a; color: #f7e2a4; }
+.hud-label.is-inside { border-left-color: #8fb6cc; color: #e2eef5; }
+
+/* ------------------------------ Kaaba: the eras sheet.
+   A two-pane plate on a wide screen (years left, the held era right), and
+   on a phone a swipe strip of year chips over the detail. Not the atlas:
+   the atlas is a contents list of fields; this is one House's own ages. */
+dialog.eras-sheet {
+  width: min(700px, calc(100vw - 36px));
+  max-height: calc(100vh - var(--bar-h) - var(--deck-h) - 44px);
+}
+dialog.eras-sheet .atlas-sheet.eras-grid {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas: "head head" "list detail" "foot foot";
+  max-height: inherit;
+}
+dialog.eras-sheet .atlas-head { grid-area: head; }
+dialog.eras-sheet .eras-list {
+  grid-area: list;
+  overflow-y: auto; overscroll-behavior: contain;
+  border-inline-end: 1px solid var(--line-soft);
+  padding: 6px 0;
+}
+dialog.eras-sheet .eras-detail {
+  grid-area: detail;
+  overflow-y: auto; overscroll-behavior: contain;
+  padding: 16px 18px 18px;
+}
+dialog.eras-sheet .atlas-foot { grid-area: foot; }
+button.era-row {
+  width: 100%; border: 0; background: transparent; text-align: left; cursor: pointer;
+  font-family: var(--sans);
+  grid-template-columns: 86px minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 9px 12px 9px 12px;
+  border-top: 0 !important;
+}
+html[dir="rtl"] button.era-row { text-align: right; }
+body.is-ur button.era-row .atlas-name { font-family: var(--urdu); font-size: 17px; line-height: 1.7; }
+body.is-ur button.era-row .atlas-year, body.is-ur button.era-row .atlas-place { font-family: var(--urdu); line-height: 1.7; }
+button.era-row:hover { background: rgba(22, 21, 15, 0.045); }
+button.era-row .atlas-name { font-size: 16.5px; }
+button.era-row .atlas-year { font-size: 10px; letter-spacing: 0.01em; white-space: normal; line-height: 1.25; }
+button.era-row .atlas-place { font-size: 10px; letter-spacing: 0.05em; white-space: normal; line-height: 1.3; }
+button.era-row .atlas-place { letter-spacing: 0.07em; }
+button.era-row .era-here {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--brass); opacity: 0; transition: opacity 0.15s var(--ease);
+}
+button.era-row.is-current { background: var(--brass-wash); }
+button.era-row.is-current::before {
+  content: ''; position: absolute; inset-block: 0; inset-inline-start: 0; width: 2px; background: var(--brass);
+}
+button.era-row.is-current .era-here { opacity: 1; }
+button.era-row.is-current .atlas-year { color: var(--brass); }
+.ed-year { margin: 0 0 3px; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brass); }
+.ed-title { margin: 0 0 9px; font-family: var(--serif); font-size: 27px; font-weight: 600; line-height: 1.04; letter-spacing: -0.012em; color: var(--ink); }
+.ed-sum { margin: 0 0 11px; font-size: 12.5px; line-height: 1.58; color: var(--ink-2); }
+.ed-facts {
+  display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0 0 11px;
+  padding: 9px 0; border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft);
+  font-size: 11.5px; line-height: 1.42;
+}
+.ed-facts dt { margin: 0; color: var(--ink-3); font-variant: small-caps; letter-spacing: 0.04em; }
+.ed-facts dd { margin: 0; color: var(--ink); font-weight: 500; }
+.ed-changes { margin: 0 0 12px; padding: 0 0 0 15px; font-size: 11.5px; line-height: 1.52; color: var(--ink-2); }
+html[dir="rtl"] .ed-changes { padding: 0 15px 0 0; }
+.ed-changes li { margin-bottom: 4px; }
+.ed-claims {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 5px; margin: 0;
+  font-size: 10px; line-height: 1.5; color: var(--ink-3);
+}
+.ed-claims span { margin-inline-end: 3px; letter-spacing: 0.1em; text-transform: uppercase; font-size: 9.5px; }
+.ed-claims b {
+  font-weight: 500; color: var(--ink-2); padding: 1px 5px;
+  border: 1px solid var(--line-soft); border-radius: 4px; font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+body.is-ur .eras-detail, body.is-ur dialog.eras-sheet .atlas-name { font-family: var(--urdu); }
+body.is-ur .ed-title { font-family: var(--urdu); font-size: 22px; line-height: 1.6; }
+body.is-ur .ed-sum, body.is-ur .ed-changes { font-family: var(--urdu); line-height: 2.05; font-size: 12px; }
+body.is-ur .ed-year, body.is-ur .ed-facts { font-family: var(--urdu); line-height: 1.95; }
+body.is-ur .ed-claims { font-family: var(--sans); }
+body.is-ur .ed-claims span { font-family: var(--urdu); text-transform: none; letter-spacing: 0; font-size: 11px; }
+
+/* phone / narrow: the sheet becomes a bottom card; the year list turns into
+   a horizontal strip of chips across the top of the card */
+@media (max-width: 700px), (pointer: coarse) and (max-width: 900px) {
+  dialog.eras-sheet {
+    top: auto; bottom: 0; left: 0; right: 0;
+    width: 100%; max-width: none;
+    max-height: 80svh;
+    border-radius: 14px 14px 0 0;
+    border-width: 1px 0 0;
+  }
+  dialog.eras-sheet .atlas-sheet.eras-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    grid-template-areas: "head" "list" "detail" "foot";
+  }
+  dialog.eras-sheet .eras-list {
+    display: flex; gap: 6px; overflow-x: auto; overflow-y: hidden;
+    padding: 9px 12px 10px;
+    border-inline-end: 0; border-bottom: 1px solid var(--line-soft);
+    scrollbar-width: none;
+  }
+  dialog.eras-sheet .eras-list::-webkit-scrollbar { display: none; }
+  button.era-row {
+    flex: 0 0 auto; width: auto; position: relative;
+    display: flex; flex-direction: column; gap: 1px;
+    padding: 7px 12px 8px;
+    border: 1px solid var(--line-soft) !important; border-radius: 9px;
+    background: transparent;
+  }
+  button.era-row .atlas-body { display: block; }
+  button.era-row .atlas-year { font-size: 10px; letter-spacing: 0.02em; }
+  button.era-row .atlas-name { font-size: 16px; line-height: 1.15; }
+  button.era-row .atlas-nm { white-space: nowrap; }
+  button.era-row .atlas-place, button.era-row .era-here { display: none; }
+  button.era-row.is-current { background: var(--brass-wash); border-color: var(--brass) !important; }
+  button.era-row.is-current::before { display: none; }
+  button.era-row.is-current .atlas-year { color: var(--brass); }
+  dialog.eras-sheet .eras-detail { padding: 13px 16px 16px; }
+  .ed-title { font-size: 24px; }
+  dialog.eras-sheet .atlas-keys { display: none; }
+}
+
+/* phone: lens strip moves below the bar on the left, legend hidden to keep
+   the field open; the strip takes 44 px touch targets */
+@media (max-width: 700px) {
+  .lenses {
+    top: calc(var(--bar-h) + env(safe-area-inset-top, 0px) + 8px);
+    left: var(--edge);
+  }
+  .lens { height: 38px; padding: 0 9px; font-size: 11px; letter-spacing: 0.03em; gap: 5px; }
+  body:has(#lenses) .legend { display: none; }
+  html[dir="rtl"] .lens { font-size: 12px; height: 40px; padding: 0 9px; }
 }
