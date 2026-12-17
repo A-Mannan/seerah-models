@@ -357,14 +357,14 @@
       "grade": "REPORTED",
       "variants": [
         {
-          "note": "The cubit basis is unstated; the reported side lengths (32, 22, 31, 20 cubits) are not used. The footprint shown is the conventional full foundation (about 16.1 x 11.03 m, KAA-016, KAA-013). Two opposite ground-level openings are shown as reported. Figures are REPORTED, not measured.",
+          "note": "The cubit basis is unstated; the reported side lengths (32, 22, 31, 20 cubits) are not used. The footprint shown is the original foundation as a rectangle extending 5.5 m beyond the Quraysh north-western wall: about 18.4 x 11.03 m (approximate, KAA-016, KAA-006). Two opposite ground-level openings are shown as reported. Figures are REPORTED, not measured.",
           "sources": [
             "HajjUmrahPlanner, 'The Kaaba' (2026); 'Hijr Ismail' (2026)"
           ]
         }
       ],
       "render_as": "hidden",
-      "notes": "Rendered in the first phase only, explicitly labelled as reported (al-Azraqī). The model shows a roofless wall about 4.4 m high (nine cubits at ~0.485 m) on the full foundation (about 16.1 x 11.03 m) with the Hijr strip inside, two opposite ground-level openings (north-east and south-west, the reported east and west doors), an earth floor, no covering and no mizab. The reported side lengths are not used; the cubit basis is unstated. The cubical plan follows in the Quraysh phase."
+      "notes": "Rendered in the first phase only, explicitly labelled as reported (al-Azraqī). The model shows a roofless wall about 4.4 m high (nine cubits at ~0.485 m) on the full foundation rectangle (about 18.4 x 11.03 m) with the Hijr inside, two opposite ground-level openings (north-east and south-west, the reported east and west doors), an earth floor, no covering and no mizab. The reported side lengths are not used; the cubit basis is unstated. The cubical plan follows in the Quraysh phase."
     },
     {
       "id": "KAA-004",
@@ -425,9 +425,16 @@
         }
       ],
       "grade": "CERTAIN",
-      "variants": [],
+      "variants": [
+  {
+   "note": "The extent of the original foundation inside the ḥijr is disputed: the common view treats the whole enclosed ḥijr as part of the House (the Prophet's saying that the ḥijr is part of the House), while a stricter reading limits it to about 3 m (seven cubits) adjacent to the Kaaba wall (al-Muhibb al-Tabari, cited in Wikipedia, 'Hijr Ismail'). The model's reveal lens renders the original foundation as a rectangle extending 5.5 m beyond the Quraysh wall (~three quarters of the ḥijr, approximate); the strict ~3.2 m reading and the common whole-enclosure view are both recorded here.",
+   "sources": [
+    "Jami al-Tirmidhi 876; al-Muhibb al-Tabari, cited in English Wikipedia, 'Hijr Ismail'"
+   ]
+  }
+ ],
       "render_as": "solid",
-      "notes": "The model shows the Hijr outside the wall in every phase except Ibn al-Zubayr's, when the strip is brought inside. The Hijr is a crescent bowl, not a half-circle: fitted to the OpenStreetMap survey trace and the published figures, its inner face reaches 8.46 m from the north-western wall at the middle, the inner arc sweeps about 210°, its inner tips stand 8.97 m apart about 2.5 m off the wall near the Shami and Iraqi corners, its outer tips reach the corner line, and each corner opening is closed by a short wooden gate (2.39 m) from the outer wall tip to the Kaaba corner (Saudipedia). The wall is 1.15 m thick, 1.33 m high; the bowl is about 74 m² against the House's about 142 m², of which the strip within about 3.2 m of the wall is about 34 m² and the remaining about 40 m² is not the House. Inside, the 'reveal' lens marks only the strip counted as the House: about six cubits (~3.2 m) deep against the north-western wall, full width between the corners, as a translucent golden volume over a dashed full-foundation outline, with the House veiled lightly so the strip reads through; the rest of the bowl is not highlighted. Where the House stands on the full foundation (Ibrahim, Ibn al-Zubayr) nothing is missing and only the dashed outline is drawn."
+      "notes": "The model shows the Hijr outside the wall in every phase except Ibn al-Zubayr's, when the strip is brought inside. The Hijr is a crescent bowl, not a half-circle: fitted to the OpenStreetMap survey trace and the published figures, its inner face reaches 8.46 m from the north-western wall at the middle, the inner arc sweeps about 210°, its inner tips stand 8.97 m apart about 2.5 m off the wall near the Shami and Iraqi corners, its outer tips reach the corner line, and each corner opening is closed by a short wooden gate (2.39 m) from the outer wall tip to the Kaaba corner (Saudipedia). The wall is 1.15 m thick, 1.33 m high; the bowl is about 74 m² against the House's about 142 m². Inside, the 'reveal' lens shows the original foundation as a rectangle extending 5.5 m beyond the present north-western wall, full width and full height (about 11.03 x 5.5 = 61 m²), covering roughly three quarters of the ḥijr interior; the rectangle is highlighted in gold over a dashed outline of the whole original footprint (about 18.4 x 11.03 m), with the House veiled lightly so the volume reads through. The far crescent beyond the rectangle is not highlighted. The reports differ on the extent of the strip left outside: about six or seven cubits (~3.2 m) is named in the hadith (Sahih Muslim 1333; Jami al-Tirmidhi 876), and a stricter reading limits the original foundation to that inner band; the common view treats the enclosure as part of the House. The model's rectangle is an approximation following the owner's direction that the original foundation was a rectangle covering the major part of the ḥijr. Where the House stands on the full foundation (Ibn al-Zubayr) nothing is missing and only the dashed footprint and note are shown; on Ibrāhīm the reveal lens is disabled."
     },
     {
       "id": "KAA-007",
@@ -573,7 +580,7 @@
         }
       ],
       "render_as": "approx",
-      "notes": "The phase is the only one in which the Hijr strip is inside the House. The full foundation shown is the present footprint plus the strip (~3.2 m): about 16.1 x 11.03 m, with the height at about 13.1 m (27 cubits). The two ground-level doors are the phase's signature."
+      "notes": "The phase is the only one in which the Hijr is inside the House. The full foundation shown is the original rectangle: the present footprint plus a 5.5 m extension on the north-west side, about 18.4 x 11.03 m, with the height at about 13.1 m (27 cubits). The two ground-level doors are the phase's signature."
     },
     {
       "id": "KAA-014",
@@ -643,7 +650,7 @@
         }
       ],
       "render_as": "range",
-      "notes": "The door wall is the longer side in both the conventional and the official figures; the model follows that. The full foundation (about 16.1 x 11.03 m) is drawn in the 'reveal' lens as a dashed ground outline with the missing ~3.2 m strip highlighted in gold (on the full-foundation eras, Ibrahim and Ibn al-Zubayr, only the dashed outline is drawn); it is a diagram built from the reported strip, not a surveyed measurement. The earlier note calling the survey trace a phase-1 diagram is superseded: the trace is now the reveal lens of every era."
+      "notes": "The door wall is the longer side in both the conventional and the official figures; the model follows that. The full foundation is drawn in the 'reveal' lens as a dashed ground outline of the original rectangle (about 18.4 x 11.03 m) with the missing 5.5 m rectangle highlighted in gold on the shortened eras; it is a diagram, not a surveyed measurement. The earlier note calling the survey trace a phase-1 diagram is superseded: the trace is now the reveal lens of every era."
     },
     {
       "id": "KAA-017",
@@ -697,14 +704,14 @@
       "grade": "DISPUTED",
       "variants": [
         {
-          "note": "The published figures differ on width (about 8.46-8.5 m, 9 m, 10 m, or 21 m for the arc). The model fits its crescent plan jointly to the 8.46 m inner depth (Saudipedia), the 1.33 m height, the 2.3 m openings at each end and the OpenStreetMap trace: a ~210 degree arc whose inner face reaches 8.46 m from the wall, inner tips 8.97 m apart and 2.5 m off the wall near the corners, outer tips at the corner line, wall 1.15 m thick, bowl about 74 m² against the House's about 142 m² (the strip within ~3.2 m of the wall is ~34 m², the rest ~40 m²), each corner gate a short wooden barrier of two board leaves spanning the 2.39 m gap from the outer wall tip to the Kaaba corner. The shape is labelled approximate. Earlier builds drew a half-circle joined to the corners; that is superseded.",
+          "note": "The published figures differ on width (about 8.46-8.5 m, 9 m, 10 m, or 21 m for the arc). The model fits its crescent plan jointly to the 8.46 m inner depth (Saudipedia), the 1.33 m height, the 2.3 m openings at each end and the OpenStreetMap trace: a ~210 degree arc whose inner face reaches 8.46 m from the wall, inner tips 8.97 m apart and 2.5 m off the wall near the corners, outer tips at the corner line, wall 1.15 m thick, bowl about 74 m² against the House's about 142 m², each corner gate a short wooden barrier of two board leaves spanning the 2.39 m gap from the outer wall tip to the Kaaba corner. The reveal lens renders the original foundation as a rectangle extending 5.5 m beyond the Quraysh wall (~three quarters of the interior, ~55 m² of the ~74 m² bowl, approximate). The shape is labelled approximate. Earlier builds drew a half-circle joined to the corners; that is superseded.",
           "sources": [
             "Saudipedia, 'Hijr Ismail'; OpenStreetMap way 315911894; Umrah Guide, 'Hijr Isma'il (al-Hatim)' (2026)"
           ]
         }
       ],
       "render_as": "range",
-      "notes": "The wall stands in front of the north-western wall between the Shami and Iraqi corners and is NOT joined to the Kaaba: each end leaves a gap closed by a short wooden gate (shown closed). No grave is marked. The 'reveal' lens marks the strip counted as the House (KAA-006)."
+      "notes": "The wall stands in front of the north-western wall between the Shami and Iraqi corners and is NOT joined to the Kaaba: each end leaves a gap closed by a short wooden gate (shown closed). No grave is marked. The 'reveal' lens shows the original foundation rectangle extending into the ḥijr (KAA-006)."
     },
     {
       "id": "KAA-019",

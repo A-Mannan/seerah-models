@@ -8,7 +8,7 @@
 ## 2. Scene module
 
 - [x] 2.1 `app/js/kaaba.js` on the shared engine: seven eras, one live House easing between states, per-era peristyle and minarets.
-- [x] 2.2 Ḥijr rebuilt as the crescent bowl with wooden gates; full foundation = present footprint + ~3.2 m strip.
+- [x] 2.2 Ḥijr rebuilt as the crescent bowl with corner gates; original foundation = present footprint + 5.5 m rectangle (about 18.4 × 11.03 m, covering ~three quarters of the ḥijr).
 - [x] 2.3 Three lenses (kiswah, inside, reveal) with eased transitions and label gating; reveal highlights only the missing strip.
 - [x] 2.4 Eras sheet two-pane plate with phone swipe strip, English + Urdu.
 - [x] 2.5 Polish every era: marble, kiswah, sitara over the door with its pointed lower split, door, Black Stone, ḥijr gates, maqām, masonry, arcade, pavilions, early court, maṭāf, lighting.
@@ -22,5 +22,5 @@
 ## 4. Gates, build, docs
 
 - [x] 4.1 `node --check`; design-taste lint 0 FAIL; inspect 0 FAIL; desktop/phone/Urdu probes zero console errors; labels 35/35 clean.
-- [x] 4.2 Re-capture gate plate; bump build letter `bb` and stamps `20261217b`; rebuild routes and `data.js`.
+- [x] 4.2 Re-capture gate plate; bump build letter `bc` and stamps `20261217c`; rebuild routes and `data.js`.
 - [x] 4.3 PROGRESS.md entry; README/AGENTS ten-field status; commit locally (never push).

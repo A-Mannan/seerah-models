@@ -15,11 +15,11 @@ figures: inner face 8.46 m from the NW wall at its middle, inner tips 8.97 m apa
 1.15 m thick, 1.33 m high, inner tips 2.5 m off the wall near the Shami and Iraqi corners, outer
 tips at the corner line (not joined to the Kaaba). Each corner opening is closed by a short
 wooden gate (2.39 m) — two leaves of vertical boards, rails and a ring latch — spanning from the
-outer wall tip to the Kaaba corner, so the whole strip is enclosed. Bowl ~74 m² against the
-House's ~142 m², of which the strip within ~3.2 m of the wall is ~34 m² and the rest (~40 m²) is
-not the House. (The non-Kaaba ground is legitimately the larger part because the published ḥijr
-depth, 8.46 m, is about 2.6 times the ~3.2 m strip the hadith names.) The full foundation is the present footprint plus
-the ~3.2 m strip: about 16.1 × 11.03 m.
+outer wall tip to the Kaaba corner, so the whole original rectangle is enclosed. Bowl ~74 m²
+against the House's ~142 m². The original foundation is rendered as a rectangle extending 5.5 m
+beyond the Quraysh north-western wall (full width): about 18.4 × 11.03 m, covering roughly three
+quarters of the ḥijr interior; the ledger records the stricter ~3.2 m (six cubits and a span)
+reading and the common whole-enclosure view, and the rectangle is labelled approximate.
 
 ## Heights and covering
 
@@ -36,9 +36,14 @@ below the sill, with the pointed lower split that shows the gold door behind it.
 `LENS = { kiswah: true, inside: false, reveal: false }`, eased. Kiswah lifts the covering to show
 the era's masonry (disabled on Ibrāhīm). Inside ghosts the shell to 14% and shows a schematic of
 the reported interior (floor, dado, three pillars in one row, beams, stair block at the Shami
-corner; Quraysh's six pillars in two rows). Reveal highlights only the missing ~3.2 m strip as a
-gold volume over a dashed full-foundation outline, veiling the House lightly so the strip reads
-through; on the full-foundation eras (Ibrāhīm, Ibn al-Zubayr) only the dashed outline is drawn.
+corner; Quraysh's six pillars in two rows). Reveal shows the original foundation as a rectangle
+extending 5.5 m beyond the Quraysh north-western wall — a gold volume covering about three
+quarters of the ḥijr interior, over a dashed outline of the whole original footprint (present
+house + rectangle), veiling the House lightly so the volume reads through. On Ibn al-Zubayr
+(full foundation) only the dashed footprint and note are shown; on Ibrāhīm all three lenses are
+disabled (no covering, interior not reported, nothing missing). The lenses sit in a printed view
+bar above the transport (line icon, serif name, short hint, brass top rule on active cells; a
+full-width row of three cells above the deck on a phone).
 Ordinary era notes step aside while a lens is on; date plates stay.
 
 ## Cameras
@@ -55,6 +60,12 @@ maqām on a stepped base with ribbed dome and crescent, 1024px masonry, arcade p
 bases/capitals/engaged columns, dentil cornice, ridged roof and parapet, corner pavilions with
 blind niches and merlons, early court lamp posts and lean-to colonnade, maṭāf rings above the
 floor, warmer dawn key, sky and environment map. Low draw calls via merged geometry.
+
+## Orbit
+
+The slow turntable runs while the reel is paused (drift enabled) and a header **orbit** tool
+toggles it on or off; there is no walk in this field. Dragging takes the camera 1:1 with inertia
+and pauses the drift; choosing another era glides the turntable onto that era's shot.
 
 ## Labels
 

@@ -154,6 +154,7 @@ body.is-ur .brand-ar { display: none; }
 [dir="rtl"] .tool-battles .chev { transform: scaleX(-1); }
 [dir="rtl"] .tool-battles[aria-expanded="true"] .chev { transform: scaleX(-1) rotate(180deg); }
 
+.tool-orbit svg { width: 15px; height: 15px; flex: none; }
 .tool-lang { min-width: 38px; font-size: 13px; }
 .tool-lang[aria-pressed="true"] { color: var(--ink); }
 
@@ -643,9 +644,9 @@ a.atlas-row.is-locked:hover { background: transparent; }
   .atlas-row { grid-template-columns: 44px minmax(0, 1fr) auto 20px; gap: 11px; }
   /* the longest field name and seven tools cannot share a phone bar: the walk
      tool becomes its glyph there, like the battles one */
-  .tool-walk span { display: none; }
-  .tool-walk { padding: 0 9px; }
-  .tool-walk svg { width: 17px; height: 17px; }
+  .tool-walk span, .tool-orbit span { display: none; }
+  .tool-walk, .tool-orbit { padding: 0 9px; }
+  .tool-walk svg, .tool-orbit svg { width: 17px; height: 17px; }
 }
 
 /* ------------------------------ phone */
@@ -668,8 +669,8 @@ a.atlas-row.is-locked:hover { background: transparent; }
   .tool { height: 44px; min-width: 44px; padding: 0; font-size: 13px; letter-spacing: 0; }
   .tool + .tool::before { display: none; }
   .tool::after { left: 10px; right: 10px; bottom: 6px; }
-  .tool-walk { width: 44px; padding: 0; }
-  .tool-walk svg { width: 17px; height: 17px; }
+  .tool-walk, .tool-orbit { width: 44px; padding: 0; }
+  .tool-walk svg, .tool-orbit svg { width: 17px; height: 17px; }
   .tool-lang { font-size: 13px; min-width: 44px; width: 44px; }
 
   /* the key is one line on a phone: a folio, then the two swatches. The

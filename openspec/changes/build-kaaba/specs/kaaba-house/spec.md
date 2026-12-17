@@ -23,7 +23,7 @@ The timeline SHALL have seven eras (Ibrāhīm, Quraysh, Ibn al-Zubayr, al-Ḥajj
 - **AND** the camera holds one steady vantage with no drift
 
 ### Requirement: Crescent ḥijr
-The ḥijr SHALL be a crescent bowl, not joined to the Kaaba: inner face 8.46 m from the NW wall at its middle, inner tips 8.97 m apart and ~2.5 m off the wall near the corners, outer tips at the corner line, each corner opening closed by a short wooden gate (2.39 m) spanning from the outer wall tip to the Kaaba corner so the whole original strip is enclosed.
+The ḥijr SHALL be a crescent bowl, not joined to the Kaaba: inner face 8.46 m from the NW wall at its middle, inner tips 8.97 m apart and ~2.5 m off the wall near the corners, outer tips at the corner line, each corner opening closed by a short wooden gate (2.39 m) spanning from the outer wall tip to the Kaaba corner so the whole original foundation rectangle is enclosed.
 
 #### Scenario: Viewing the ḥijr
 - **WHEN** the ḥijr is in view
@@ -47,12 +47,25 @@ Feature labels SHALL be short hotspot pins in the site's own visual language (a 
 - **AND** closing it returns to the model with the legend restored
 
 ### Requirement: Three lenses
-The lenses SHALL be kiswah (show bare masonry), inside (ghosted cutaway with the reported interior) and reveal (highlight only the missing ~3.2 m strip of the full foundation as a gold volume over a dashed outline; on full-foundation eras only the dashed outline).
+The lenses SHALL be kiswah (show bare masonry), inside (ghosted cutaway with the reported interior) and reveal (show the original foundation as a gold rectangle extending 5.5 m beyond the Quraysh north-western wall, covering about three quarters of the ḥijr interior, over a dashed outline of the whole original footprint; the ledger records the stricter ~3.2 m reading). On Ibn al-Zubayr (full foundation) reveal shows only the dashed footprint and note; on Ibrāhīm all three lenses are disabled (no covering, interior not reported, nothing missing). The lenses SHALL sit in a printed view bar above the transport with an icon, a serif name and a short hint per lens, a brass rule on each active cell, and a full-width row of three cells above the deck on a phone.
 
 #### Scenario: Reveal on a shortened House
 - **WHEN** reveal is on in the Quraysh era
-- **THEN** only the missing strip is highlighted
-- **AND** the rest of the House and bowl are not highlighted
+- **THEN** the original foundation is highlighted as a gold rectangle extending into the ḥijr
+- **AND** the standing House is veiled lightly so the volume reads through, and the far crescent of the ḥijr is not highlighted
+
+### Requirement: Orbit
+The slow turntable SHALL run while the reel is paused, and a header orbit tool SHALL toggle it on or off; there SHALL be no walk control on this field.
+
+#### Scenario: Static orbit
+- **WHEN** the page is paused
+- **THEN** the camera drifts slowly around the House
+- **AND** the orbit tool toggles the drift off and on
+
+#### Scenario: No lenses on the founding enclosure
+- **WHEN** the Ibrāhīm era is selected
+- **THEN** all three lens cells are disabled and read "no covering", "not reported" and "nothing missing"
+- **AND** any active inside or reveal lens is turned off
 
 ### Requirement: Depiction and labels
 The Prophet ﷺ SHALL never be depicted and no figure SHALL have facial features. Labels SHALL carry honorifics and render in full English and Urdu (Nastaliq, RTL, Urdu numerals), with no clipped or overlapping labels at desktop or 390×844.

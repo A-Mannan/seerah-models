@@ -1,7 +1,7 @@
 /* The Kaaba · the House at the centre — the page descriptor. Copy and build tag. */
 window.BATTLE_PAGE = {
   key: 'kaaba',
-  build: 'build bb · The Kaaba on the shared engine',
+  build: 'build bc · The Kaaba on the shared engine',
   speeds: [0.5, 1, 1.5, 2],
   /* a model first, not a walk: the orbit and the phase cameras carry the
      story, so the field's walk control is left out */
@@ -11,6 +11,7 @@ window.BATTLE_PAGE = {
       play: 'play', pause: 'pause', replay: 'replay',
       lang: 'اردو',
       battles: 'fields', homeAria: 'The Seerah Atlas, all ten fields',
+      orbit: 'orbit', orbitAria: 'turn the slow turntable on or off',
       brand: 'the kaaba <em>· the house through time</em>',
       legendM: '<b>the House</b><span class="legend-detail"> · nominal massing, approximate</span>',
       legendQ: '<b>the precinct</b><span class="legend-detail"> · grows era by era</span>',
@@ -36,6 +37,7 @@ window.BATTLE_PAGE = {
       play: 'چلائیں', pause: 'وقفہ', replay: 'دوبارہ',
       lang: 'EN',
       battles: 'میدان', homeAria: 'اطلسِ سیرت، دس میدان',
+      orbit: 'گردش', orbitAria: 'دھیمی گردش کو آن یا آف کریں',
       brand: 'کعبہ <em>· وقت کے ساتھ گھر</em>',
       legendM: '<b>گھر</b><span class="legend-detail"> · اندازہ، ناپ تقریباً</span>',
       legendQ: '<b>حرم</b><span class="legend-detail"> · دور بہ دور بڑھتا ہے</span>',

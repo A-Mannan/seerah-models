@@ -19,8 +19,9 @@ reference HTML or turning the model into a video.
   easing between states, the open peristyle and minarets swapping per era, the crescent ḥijr bowl
   with its wooden gates, the maṭāf, the maqām, and the carved-maquette polish across every era.
 - **Three lenses**: `kiswah` (lifts the covering to show the era's masonry), `inside` (ghosts the
-  shell to a schematic of the reported interior), `reveal` (highlights only the missing ~3.2 m
-  strip of the full foundation as a gold volume over a dashed outline).
+  shell to a schematic of the reported interior), `reveal` (shows the original foundation as a
+  gold rectangle extending 5.5 m beyond the Quraysh north-western wall, over a dashed outline of
+  the whole original footprint).
 - **Eras sheet**: a two-pane plate (years left, held era right) with a phone swipe strip, English
   and Urdu.
 - **Gate and routes**: the Atlas gate card, `kaaba/` route, plate images, build stamps.

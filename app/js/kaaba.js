@@ -15,19 +15,21 @@
    the Ḥijr side (local −x) faces north-west. Local x spans the 12.86 m door
    wall, local z the 11.03 m Ḥijr wall; height 4.4 m Ibrāhīm (reported),
    8.7 m Quraysh (18 cubits), 13.1 m Ibn al-Zubayr onward (27 cubits, the
-   present height). The full reported foundation is the present wall plus the
-   strip left outside (six cubits and a span, ~3.2 m): about 16.06 × 11.03 m
-   (KAA-006, KAA-013). The Ḥijr is a crescent bowl, not joined to the House:
+   present height). The original foundation is a rectangle extending 5.5 m
+   beyond the present north-western wall: about 18.4 × 11.03 m, covering
+   about three quarters of the ḥijr interior (KAA-006, KAA-013; approximate).
+   The Ḥijr is a crescent bowl, not joined to the House:
    inner face 8.46 m from the wall at its middle, inner tips 8.97 m apart,
    ~210° arc, 1.15 m thick, 1.33 m high; a short wooden gate (2.39 m) closes
    each corner opening from the outer wall tip to the Kaaba corner, enclosing
-   the whole strip (KAA-018).
+   the whole original foundation rectangle (KAA-018).
 
    Three view lenses sit in the field's control plate:
      · kiswah — hide the covering to show the era's bare masonry (KAA-021)
      · inside — a ghosted cutaway showing the reported interior (KAA-030)
-     · reveal — only the missing strip of the full foundation is highlighted
-       in gold over a dashed outline (KAA-006, KAA-013, KAA-018).
+     · reveal — the original foundation is highlighted in gold as a rectangle
+       extending into the ḥijr (the part left outside the Quraysh walls),
+       over its dashed full-footprint outline (KAA-006, KAA-013, KAA-018).
 
    All dimensions on screen are approximate; the disputes sit in
    data/ledger/kaaba.json (KAA-001 … KAA-032). The Prophet ﷺ is never depicted. */
@@ -572,7 +574,7 @@
 
   /* the House's nominal massing (KAA-016; all approximate) */
   var HOUSE = {
-    xE: 6.43, xW: -6.43, xWz: -9.63, zN: 5.515, zS: -5.515,   /* the full foundation adds the ~3.2 m strip left outside (KAA-006, KAA-013) */
+    xE: 6.43, xW: -6.43, xWz: -11.93, zN: 5.515, zS: -5.515,  /* the original foundation is a rectangle extending 5.5 m beyond the Quraysh NW wall (KAA-006, KAA-013) */
     t: 0.95, doorX: 3.3, doorW: 1.9, doorH: 3.1, doorBottom: 2.13,
     hijrH: 1.33,   /* the bowl: see HIJR below (survey-derived crescent, KAA-018) */
     shadH: 0.54, shadW: 0.72
@@ -617,8 +619,9 @@
      whole original strip lies inside the enclosure (Saudipedia: "short
      wooden doors on both the eastern and western sides that connect it to
      al-Kaaba when closed"). The bowl area is ~74 m² against the House's
-     ~142 m²; the strip counted as the House (within ~3.2 m of the wall) is
-     ~34 m² of that, and the remaining ~40 m² is not the House. Coordinates
+     ~142 m²; the original foundation is a rectangle extending 5.5 m beyond
+     the wall (about 11.03 × 5.5 = 61 m²), covering roughly three quarters of
+     the enclosure (the far crescent beyond it is not the House). Coordinates
      below are in the ḥijr group's frame: x = 0 at the north-western wall,
      outward toward −x; z along the wall. */
   var HIJR = {
@@ -626,8 +629,7 @@
        face at the middle, cx + rIn) and the OpenStreetMap trace (~211° arc,
        ends near the corners ~2.5 m off the wall). The corner gate spans from
        the Kaaba corner (0, ±5.515) to the outer wall tip (−2.39, ±5.64):
-       2.39 m each. Ring 1.15 m thick, 1.33 m high; bowl area ~74 m², of
-       which the strip within 3.2 m of the wall is ~34 m². */
+       2.39 m each. Ring 1.15 m thick, 1.33 m high; bowl area ~74 m². */
     cx: 3.794, rIn: 4.666, rOut: 5.816, sweepOut: 104, sweepIn: 106,
     tipX: -2.508, tipZ: 4.485,
     h: 1.33
@@ -669,18 +671,19 @@
     floor: extrudeXZ(bowlShape(HIJR.rIn - 0.03, HIJR.sweepIn - 0.5, HOUSE.zN + 0.08), 0.06)
   };
 
-  /* the reveal shape: the missing strip of the full foundation (KAA-006) —
-     the band counted as the House, about six cubits (~3.2 m) deep from the
-     north-western wall, full width between the Shami and Iraqi corners.
-     Only this is highlighted; the rest of the bowl and the standing House
-     are left alone. */
-  var HIJR_HOUSE_DEPTH = 3.2;
+  /* the reveal shape: the original foundation as a rectangle (KAA-006) —
+     the part of the House left outside the Quraysh walls, extending 5.5 m
+     beyond the present north-western wall, full width and full height. It
+     covers about three quarters of the ḥijr interior; the far crescent
+     beyond it is not the House. The dashed outline marks the whole original
+     footprint (present house + the rectangle). */
+  var FOUND_DEPTH = HOUSE.xW - HOUSE.xWz;           /* 5.5 m */
   function stripBandShape(D, wallZ) {
     var sh = new THREE.Shape();
     sh.moveTo(-D, -wallZ); sh.lineTo(-D, wallZ); sh.lineTo(0, wallZ); sh.lineTo(0, -wallZ); sh.closePath();
     return sh;
   }
-  var hijrStripGeo = extrudeXZ(stripBandShape(HIJR_HOUSE_DEPTH, HOUSE.zN - 0.02), 1);   /* unit height; scaled in y */
+  var foundStripGeo = extrudeXZ(stripBandShape(FOUND_DEPTH, HOUSE.zN - 0.02), 1);   /* unit height; scaled in y */
   function edgeGeo(geo) { return new THREE.EdgesGeometry(geo, 25); }
   var REVEAL_GOLD_BASE = 0.5, REVEAL_GOLDLINE_BASE = 1;
   var REVEAL_GOLD = new THREE.MeshStandardMaterial({
@@ -694,7 +697,7 @@
   })();
   var REVEAL_GROUND_GEO = (function () {
     /* a unit square on the ground, centred on the origin; scaled/placed to
-       the missing strip's footprint by applyLive */
+       the original foundation footprint by applyLive */
     var pts = [
       new THREE.Vector3(-0.5, 0, -0.5), new THREE.Vector3(0.5, 0, -0.5),
       new THREE.Vector3(0.5, 0, -0.5), new THREE.Vector3(0.5, 0, 0.5),
@@ -1143,7 +1146,7 @@
       patron: 'Ibrāhīm and Ismāʿīl (PBUH)', precName: null,
       summary: 'A reported tradition places the first enclosure here: a roofless wall about nine cubits high on the full foundation — the strip later left outside as the Ḥijr was inside it. The Quran names the site; no measured dimensions survive, so the model shows the reported low, roofless wall and labels it as reported.',
       facts: [['tradition', 'a roofless wall, about nine cubits (~4.4 m)'], ['footprint', 'the full foundation, Ḥijr inside'], ['openings', 'two, ground level, opposite (reported)'], ['covering', 'none — stacked stone, open sky'], ['note', 'reported through al-Azraqī; not measured']],
-      changes: ['The site the Quran names, with the full foundation — about 16.1 × 11.03 m (KAA-001, KAA-002, KAA-016).', 'The reported roofless wall about 9 cubits high with two ground-level openings (KAA-003): shown as reported tradition.', 'The Ḥijr strip lies inside the walls (KAA-006).'],
+      changes: ['The site the Quran names, with the full foundation rectangle — about 18.4 × 11.03 m (KAA-001, KAA-002, KAA-016).', 'The reported roofless wall about 9 cubits high with two ground-level openings (KAA-003): shown as reported tradition.', 'The Ḥijr strip lies inside the walls (KAA-006).'],
       claims: ['KAA-001', 'KAA-002', 'KAA-003', 'KAA-006', 'KAA-008', 'KAA-016', 'KAA-031'],
       state: st({ xW: HOUSE.xWz, h: 4.4, doorY: 0, west: 0, hatim: 0, shad: 0, cover: 'pale', door: 'none', mizab: 'none', late: 0, wall: 'alternating', maqam: 1, prec: null, mataf: 'early', matafR: 16, open: 1 }) },
 
@@ -1161,7 +1164,7 @@
       patron: 'ʿAbdullāh ibn al-Zubayr (RA)', precName: 'early',
       summary: 'After the siege and fire of 64 AH, ʿAbdullāh ibn al-Zubayr (RA) rebuilt the House on the full foundation: the Ḥijr strip was brought inside the walls, the height rose to about twenty-seven cubits, and two ground-level doors faced one another. ʿUmar’s low lamp-wall and ʿUthmān’s low colonnade are shown as reported.',
       facts: [['height', 'about 27 cubits (~13.1 m)'], ['footprint', 'full foundation, Ḥijr inside'], ['covering', 'black cloth (colours varied historically)'], ['doors', 'two, at ground level'], ['precinct', 'low lamp-wall; one colonnade']],
-      changes: ['The Ḥijr strip brought inside the House (KAA-013).', 'Walls raised to about 13.1 m (KAA-013, KAA-014).', 'Two ground-level doors facing one another (KAA-013, KAA-017).', 'ʿUmar’s low lamp-wall and ʿUthmān’s colonnade shown as reported (KAA-011, KAA-012).'],
+      changes: ['The Ḥijr brought inside the House on the full foundation (KAA-013).', 'Walls raised to about 13.1 m (KAA-013, KAA-014).', 'Two ground-level doors facing one another (KAA-013, KAA-017).', 'ʿUmar’s low lamp-wall and ʿUthmān’s colonnade shown as reported (KAA-011, KAA-012).'],
       claims: ['KAA-006', 'KAA-011', 'KAA-012', 'KAA-013', 'KAA-014', 'KAA-016', 'KAA-017', 'KAA-018', 'KAA-019', 'KAA-021', 'KAA-029', 'KAA-031', 'KAA-032'],
       state: st({ xW: HOUSE.xWz, h: 13.1, doorY: 0, west: 1, hatim: 0, cover: 'black', door: 'wood', mizab: 'wood', late: 0, wall: 'dressed', maqam: 1, prec: 'early', mataf: 'early', matafR: 16 }) },
 
@@ -1437,16 +1440,18 @@
   L.intStair = meshOf(BOX, L.intMatDado); L.intStairDoor = meshOf(BOX, L.intMatWood);
   L.intG.add(L.intStair, L.intStairDoor);
   /* the reveal hologram: shown only when the viewer toggles reveal on.
-     It marks ONLY the missing part — the strip of the full foundation that
-     Quraysh left outside the walls, counted as the House (KAA-006). A gold
-     volume fills the strip; a thin dashed rectangle marks its footprint; a
-     slim gold wire traces just that slab's edges. Nothing on the standing
-     House is highlighted. Where the House stands on the full foundation
-     (Ibrahim, Zubayr) there is nothing missing, so nothing is drawn. */
+     It marks the original foundation as a rectangle — the part of the House
+     that Quraysh left outside the walls, extending 5.5 m into the ḥijr and
+     covering about three quarters of the enclosure (KAA-006). A gold volume
+     fills the rectangle; a thin dashed rectangle marks the whole original
+     footprint (present house plus the rectangle); a slim gold wire traces
+     the slab's edges. Nothing on the standing House is highlighted. Where
+     the House stands on the full foundation (Ibn al-Zubayr) there is nothing
+     missing, so only the dashed footprint and note show. */
   L.reveal = new THREE.Group(); liveFrame.add(L.reveal);
-  L.hijrMark = meshOf(hijrStripGeo, REVEAL_GOLD);
+  L.hijrMark = meshOf(foundStripGeo, REVEAL_GOLD);
   L.hijrMark.castShadow = false; L.hijrMark.receiveShadow = false; L.hijrMark.renderOrder = 6;
-  L.hijrMarkLines = new THREE.LineSegments(edgeGeo(hijrStripGeo), REVEAL_GOLD_LINE);
+  L.hijrMarkLines = new THREE.LineSegments(edgeGeo(foundStripGeo), REVEAL_GOLD_LINE);
   L.hijrMarkLines.renderOrder = 7;
   L.reveal.add(L.hijrMark, L.hijrMarkLines);
   L.reveal.visible = false;
@@ -1678,7 +1683,8 @@
        gold missing strip behind the north-western wall reads through it; the
        strip is the only thing highlighted */
     var rvG = Math.max(0, Math.min(1, S.revealV || 0));
-    var ghost = Math.max(0.86 * ins, 0.58 * rvG);
+    var rvMiss = (xW - HOUSE.xWz) > 0.5 ? 1 : 0;   /* only veil the House when a gold volume stands behind it */
+    var ghost = Math.max(0.86 * ins, 0.58 * rvG * rvMiss);
     var cop = 1 - ghost;
     if (open) {
       /* the founding enclosure has no cloth to lift; its walls ghost too */
@@ -1786,27 +1792,31 @@
       L.hijrCapMat.color.setHex(0xa89c84).lerp(new THREE.Color(0xd8d0be), S.late);
       L.hijrFloorMat.color.setHex(0xcfc4a9).lerp(new THREE.Color(0xe2d8c1), S.late);
     }
-    /* the reveal hologram: ONLY the missing strip (KAA-006). It exists where
-       the House is smaller than the full foundation (Quraysh onward, the
-       Hijr era); in Ibrahim and Ibn al-Zubayr the House stands on the full
-       foundation, so nothing is missing and nothing is drawn. */
+    /* the reveal hologram: the original foundation as a rectangle (KAA-006).
+       Where the House is smaller than the full foundation (Quraysh onward,
+       the ḥijr eras) the missing rectangle is highlighted in gold; the dashed
+       outline shows the whole original footprint. In Ibn al-Zubayr the House
+       stands on the full foundation, so the gold volume is hidden and only
+       the outline and note show. */
     var rv = S.revealV || 0;
-    var missing = (xW - HOUSE.xWz) > 0.5 ? 1 : 0;        /* 1 when the strip stands outside the walls */
-    var rvShow = rv * missing;
-    L.reveal.visible = rvShow > 0.01;
-    if (rvShow > 0.01) {
+    var missing = (xW - HOUSE.xWz) > 0.5 ? 1 : 0;        /* 1 when the rectangle stands outside the walls */
+    L.reveal.visible = rv > 0.01;
+    if (L.reveal.visible) {
       L.reveal.position.set(xW, 0, 0);
-      var stripH = Math.max(0.4, H);
-      L.hijrMark.scale.y = stripH; L.hijrMark.position.y = 0.03;
-      L.hijrMarkLines.scale.y = stripH; L.hijrMarkLines.position.y = 0.03;
-      L.hijrMark.material.opacity = REVEAL_GOLD_BASE * rvShow;
-      L.hijrMarkLines.material.opacity = REVEAL_GOLDLINE_BASE * rvShow;
-      /* the footprint of the missing slab on the ground */
-      var swD = HOUSE.xW - HOUSE.xWz;                     /* ~3.2 m */
+      var showMark = missing ? rv : 0;
+      L.hijrMark.visible = showMark > 0.01;
+      L.hijrMarkLines.visible = showMark > 0.01;
+      if (showMark > 0.01) {
+        var stripH = Math.max(0.4, H);
+        L.hijrMark.scale.y = stripH; L.hijrMark.position.y = 0.03;
+        L.hijrMarkLines.scale.y = stripH; L.hijrMarkLines.position.y = 0.03;
+        L.hijrMark.material.opacity = REVEAL_GOLD_BASE * showMark;
+        L.hijrMarkLines.material.opacity = REVEAL_GOLDLINE_BASE * showMark;
+      }
       L.foundGround.visible = true;
-      L.foundGround.position.set(-swD / 2, 0.15, 0);
-      L.foundGround.scale.set(swD, 1, HOUSE.zN - HOUSE.zS + 0.02);
-      L.foundGround.material.opacity = REVEAL_GOLD_BASE * 1.4 * rvShow;
+      L.foundGround.scale.set(HOUSE.xE - HOUSE.xWz, 1, zN - zS + 0.02);
+      L.foundGround.position.set((HOUSE.xWz + HOUSE.xE) / 2 - xW, 0.15, 0);
+      L.foundGround.material.opacity = REVEAL_GOLD_BASE * 1.4 * rv;
     } else {
       L.foundGround.visible = false;
     }
@@ -2187,30 +2197,24 @@
       descUr: 'مقامِ ابراہیم علیہ السلام، جہاں آپ دیواریں اٹھاتے وقت کھڑے تھے؛ سنہری احاطہ بعد کی شکل ہے (KAA-008)۔' });
   });
 
-  /* the reveal set: with the hologram on, the gold volume marks ONLY the
-     missing strip — the part of the full foundation Quraysh left outside the
-     walls, counted as the House (KAA-006). Shown where the Hijr stands
-     outside (Quraysh, Ḥajjāj, Ottoman, Saudi, present). */
+  /* the reveal set: with the hologram on, the gold volume marks the part of
+     the House left outside the Quraysh walls — the whole ḥijr enclosure
+     interior, following the common view that the enclosure is part of the
+     House (KAA-006). Shown where the Hijr stands outside (Quraysh, Ḥajjāj,
+     Ottoman, Saudi, present). */
   [1, 3, 4, 5, 6].forEach(function (ei) {
-    LABELS.push(
-      { k: 'revealFound_' + ei, at: [-7.0, 9.2, 8.6], ph: [ei], cls: 'is-reveal', tr: null,
-        en: 'the missing strip · about 6 cubits (~3.2 m) deep — the part of the full foundation left outside the walls and counted as the House',
-        ur: 'غائب پٹی · تقریباً ۶ ہاتھ (۳٫۲ میٹر) گہری — پوری بنیاد کا وہ حصہ جو دیواروں سے باہر رہ گیا اور گھر میں شمار ہوتا ہے',
-        when: function () { return LENS.reveal === true; } },
-      { k: 'revealRest_' + ei, at: [-11.2, 2.2, -3.8], ph: [ei], cls: 'is-reveal', tr: null,
-        en: 'the rest of the Ḥijr · not the House, within the enclosure',
-        ur: 'باقی حجر · گھر نہیں، مگر احاطے کے اندر',
-        when: function () { return LENS.reveal === true; } }
-    );
-  });
-  /* where the House stands on the full foundation (Ibrāhīm, Ibn al-Zubayr)
-     nothing is missing: one note says so. */
-  [0, 2].forEach(function (ei) {
-    LABELS.push({ k: 'revealWhole_' + ei, at: [-7.0, 10.4, 8.6], ph: [ei], cls: 'is-reveal', tr: null,
-      en: 'full foundation · nothing is missing here: the House stands on the whole rectangle',
-      ur: 'پوری بنیاد · یہاں کچھ غائب نہیں: گھر پورے مستطیل پر کھڑا ہے',
+    var E = ERAS[ei];
+    LABELS.push({ k: 'revealFound_' + ei, at: lpw(E.state.xW - 2.75, E.state.h + 0.6, 0), ph: [ei], cls: 'is-reveal', tr: null,
+      en: 'the original foundation · a rectangle extending into the ḥijr, left outside the Quraysh walls and counted as the House (about three quarters of the ḥijr)',
+      ur: 'اصل بنیاد · مستطیل جو حجر میں آگے بڑھتا ہے، قریش کی دیواروں سے باہر رہ گیا اور گھر میں شمار ہوتا ہے (حجر کا تقریباً تین چوتھائی)',
       when: function () { return LENS.reveal === true; } });
   });
+  /* where the House stands on the full foundation (Ibn al-Zubayr) nothing is
+     missing: one note says so. (Ibrāhīm has reveal disabled.) */
+  LABELS.push({ k: 'revealWhole_2', at: [-4.5, 11.4, 4.5], ph: [2], cls: 'is-reveal', tr: null,
+    en: 'full foundation · nothing is missing here: the House stands on the whole rectangle',
+    ur: 'پوری بنیاد · یہاں کچھ غائب نہیں: گھر پورے مستطیل پر کھڑا ہے',
+    when: function () { return LENS.reveal === true; } });
   /* the inside cutaway adds one note naming the three pillars */
   [3, 4, 5, 6].forEach(function (ei) {
     LABELS.push({ k: 'insideNote_' + ei, at: [0.0, 5.2, 0.6], ph: [ei], cls: 'is-reveal is-inside', tr: null,
@@ -2386,7 +2390,20 @@
   };
 
   var director = ENGINE.director(ctx);
-  director.setDrift(false);
+  /* orbit: the slow turntable runs while the reel is paused; the header
+     button turns it on or off (no walk in this field) */
+  var ORBIT_ON = true;
+  director.setDrift(ORBIT_ON);
+  var orbitBtn = document.getElementById('orbitBtn');
+  if (orbitBtn) {
+    orbitBtn.addEventListener('click', function () { setOrbit(!ORBIT_ON); });
+  }
+  function setOrbit(on) {
+    ORBIT_ON = !!on;
+    director.setDrift(ORBIT_ON);
+    if (orbitBtn) orbitBtn.setAttribute('aria-pressed', ORBIT_ON ? 'true' : 'false');
+    return ORBIT_ON;
+  }
   var clock = director.clock;
   var DURS = [15, 20, 20, 18, 20, 16, 25];
   var PHASES = ERAS.map(function (E, i) { return { id: E.id, name: E.en, ur: E.ur, span: E.span, patron: E.patron, dur: DURS[i] }; });
@@ -2445,6 +2462,7 @@
       select: function (i) { selectEra(i, true); return ERAS[i].id; },
       highlight: function (v) { if (v === undefined) return LENS.reveal === true; setLens('reveal', !!v); return LENS.reveal === true; },
       lens: function (k, v) { if (v === undefined) return !!LENS[k]; setLens(k, !!v); return !!LENS[k]; },
+      orbit: function (v) { if (v === undefined) return ORBIT_ON; return setOrbit(!!v); },
       erasSheet: function (v) { if (v === undefined) return !!(erasDlg && erasDlg.open); if (v) openEras(); else if (erasDlg) erasDlg.close(); return !!(erasDlg && erasDlg.open); },
       state: function () {
         var E = ERAS[selEra];
