@@ -13,22 +13,24 @@
 
    Local frame: rotated +45°, so the door wall (local +z) faces north-east and
    the Ḥijr side (local −x) faces north-west. Local x spans the 12.86 m door
-   wall, local z the 11.03 m Ḥijr wall; height 9 m Quraysh, 13.5 m Ibn
-   al-Zubayr, 13.1 m from al-Ḥajjāj onward. The full reported foundation is
-   the present wall plus the strip left outside (six cubits and a span,
-   ~3.2 m): about 16.06 × 11.03 m (KAA-006, KAA-013). The Ḥijr wall springs
-   from the Shāmī and Irāqī corners of the north-western wall, its outer face
-   on the 11.03 m line, 0.9 m thick inward, 1.33 m high (KAA-018).
+   wall, local z the 11.03 m Ḥijr wall; height 4.4 m Ibrāhīm (reported),
+   8.7 m Quraysh (18 cubits), 13.1 m Ibn al-Zubayr onward (27 cubits, the
+   present height). The full reported foundation is the present wall plus the
+   strip left outside (six cubits and a span, ~3.2 m): about 16.06 × 11.03 m
+   (KAA-006, KAA-013). The Ḥijr is a crescent bowl, not joined to the House:
+   inner face 8.46 m from the wall at its middle, inner tips 8.97 m apart,
+   ~210° arc, 1.15 m thick, 1.33 m high; a short wooden gate (2.39 m) closes
+   each corner opening from the outer wall tip to the Kaaba corner, enclosing
+   the whole strip (KAA-018).
 
    Three view lenses sit in the field's control plate:
      · kiswah — hide the covering to show the era's bare masonry (KAA-021)
      · inside — a ghosted cutaway showing the reported interior (KAA-030)
-     · reveal — the full-foundation hologram: the gold volume is the strip
-       counted as the House, the cool glass is the rest of the Ḥijr, and the
-       gold wireframe is the rectangular foundation (KAA-006, KAA-013, KAA-018).
+     · reveal — only the missing strip of the full foundation is highlighted
+       in gold over a dashed outline (KAA-006, KAA-013, KAA-018).
 
    All dimensions on screen are approximate; the disputes sit in
-   data/ledger/kaaba.json (KAA-001 … KAA-031). The Prophet ﷺ is never depicted. */
+   data/ledger/kaaba.json (KAA-001 … KAA-032). The Prophet ﷺ is never depicted. */
 (function () {
   'use strict';
   var U = ENGINE.util;
@@ -233,12 +235,10 @@
      lozenges, roundels, cartouches — drawn with care so the cloth reads as
      heavy woven silk, not flat colour. */
   function makeKiswah(style) {
-    var pal = style === 'red' ? { base: '#5a2520', hi: '#6e3128', lo: '#3f1815', thread: 'rgba(255,206,186,0.05)' }
-      : style === 'green' ? { base: '#1f3d31', hi: '#294c3d', lo: '#152c23', thread: 'rgba(206,240,220,0.05)' }
-      : style === 'black' ? { base: '#101216', hi: '#1a1d23', lo: '#07080a', thread: 'rgba(214,202,170,0.045)' }
+    var pal = style === 'black' ? { base: '#101216', hi: '#1a1d23', lo: '#07080a', thread: 'rgba(214,202,170,0.045)' }
       : { base: '#cfc09f', hi: '#d9ccae', lo: '#b3a482', thread: 'rgba(255,248,230,0.09)' };
     var rich = style === 'black';
-    var trim = rich ? '#d4a93c' : (style === 'red' || style === 'green') ? '#9c7c34' : '#93753c';
+    var trim = rich ? '#d4a93c' : '#93753c';
     var trimHi = rich ? '#f3d47c' : trim;
     var map = makeTex(1024, 1024, function (g, w, h) {
       g.fillStyle = pal.base; g.fillRect(0, 0, w, h);
@@ -264,7 +264,7 @@
       g.fillRect(0, h - 30, w, 30);
       g.fillStyle = trim; g.fillRect(0, h - 38, w, 5);
       if (!rich) {
-        /* undyed / dyed early covers: woven stripes near the top, a plain border */
+        /* undyed early cover: woven stripes near the top, a plain border */
         for (var sy2 = 46; sy2 < 152; sy2 += 12) {
           g.fillStyle = (sy2 % 24 === 0) ? trim : 'rgba(80,62,34,0.30)';
           g.fillRect(0, sy2, w, 3);
@@ -276,7 +276,7 @@
       }
       /* the ḥizām: a broad gold belt, two-thirds up the cloth, with a row of
          dark cartouches framed in gold and lozenge roundels inside them */
-      var by = 190, bh = 86;
+      var by = 300, bh = 86;
       var gg = g.createLinearGradient(0, by, 0, by + bh);
       gg.addColorStop(0, '#8a6414'); gg.addColorStop(0.14, trimHi); gg.addColorStop(0.5, '#cfa63e'); gg.addColorStop(0.86, trimHi); gg.addColorStop(1, '#8a6414');
       g.fillStyle = gg; g.fillRect(0, by, w, bh);
@@ -299,13 +299,13 @@
       /* medallions below the belt: rings with a gold centre */
       for (var mx = 64; mx < w; mx += 128) {
         g.strokeStyle = trim; g.lineWidth = 3.2;
-        g.beginPath(); g.ellipse(mx, 372, 34, 24, 0, 0, Math.PI * 2); g.stroke();
+        g.beginPath(); g.ellipse(mx, 470, 34, 24, 0, 0, Math.PI * 2); g.stroke();
         g.fillStyle = 'rgba(227,189,88,0.22)';
-        g.beginPath(); g.ellipse(mx, 372, 24, 15, 0, 0, Math.PI * 2); g.fill();
+        g.beginPath(); g.ellipse(mx, 470, 24, 15, 0, 0, Math.PI * 2); g.fill();
         g.strokeStyle = trimHi; g.lineWidth = 1.6;
-        g.beginPath(); g.ellipse(mx, 372, 29, 19, 0, 0, Math.PI * 2); g.stroke();
+        g.beginPath(); g.ellipse(mx, 470, 29, 19, 0, 0, Math.PI * 2); g.stroke();
         g.fillStyle = trimHi;
-        g.beginPath(); g.ellipse(mx, 372, 9, 6, 0, 0, Math.PI * 2); g.fill();
+        g.beginPath(); g.ellipse(mx, 470, 9, 6, 0, 0, Math.PI * 2); g.fill();
       }
       /* the top rim */
       g.fillStyle = trim; g.fillRect(0, 0, w, 9);
@@ -314,16 +314,16 @@
     var bump = makeTex(512, 512, function (g, w, h) {
       g.fillStyle = '#3c3c3c'; g.fillRect(0, 0, w, h);
       if (rich) {
-        g.fillStyle = '#f2f2f2'; g.fillRect(0, 95, w, 43);
+        g.fillStyle = '#f2f2f2'; g.fillRect(0, 150, w, 43);
         g.fillStyle = '#b8b8b8';
-        for (var mx = 32; mx < w; mx += 64) { g.beginPath(); g.ellipse(mx, 186, 16, 11, 0, 0, Math.PI * 2); g.fill(); }
+        for (var mx = 32; mx < w; mx += 64) { g.beginPath(); g.ellipse(mx, 235, 16, 11, 0, 0, Math.PI * 2); g.fill(); }
       } else {
         g.fillStyle = '#bdbdbd'; g.fillRect(0, 143, w, 5);
       }
     }, 1, 1, true);
     return { map: map, bump: bump, base: pal.base };
   }
-  var KISWAH = { pale: makeKiswah('pale'), red: makeKiswah('red'), green: makeKiswah('green'), black: makeKiswah('black') };
+  var KISWAH = { pale: makeKiswah('pale'), black: makeKiswah('black') };
 
   function makeTopTex(base, line, fold, hem) {
     return makeTex(512, 512, function (g, w, h) {
@@ -345,53 +345,68 @@
   }
   var TOP_TEX = {
     pale: makeTopTex('#c9ba9a', 'rgba(120,98,58,0.36)', 'rgba(95,78,45,0.2)', 'rgba(146,120,66,0.55)'),
-    red: makeTopTex('#4f1f1b', 'rgba(30,10,8,0.5)', 'rgba(20,6,5,0.32)', 'rgba(154,126,62,0.6)'),
-    green: makeTopTex('#1b3328', 'rgba(10,22,16,0.55)', 'rgba(8,16,12,0.32)', 'rgba(154,126,62,0.55)'),
     black: makeTopTex('#15171b', 'rgba(0,0,0,0.6)', 'rgba(0,0,0,0.42)', 'rgba(200,164,70,0.5)')
   };
 
   var SITARA_TEX = makeTex(384, 768, function (g, w, h) {
-    /* the sitara: black silk curtain with a gold border, an embroidered
-       pointed-arch panel, rosettes and a hanging border — geometric ornament
-       only, no invented script */
-    g.fillStyle = '#0c0d10'; g.fillRect(0, 0, w, h);
+    /* the sitara: the black silk curtain hung over the door, the most
+       decorated part of the kiswah — a gold border, a pointed-arch panel
+       with a rosette, bands of cartouches, a hanging border with tassels,
+       and a central seam where the two halves meet (KAA-021). Geometric
+       ornament only: no invented script. */
+    g.fillStyle = '#0b0c10'; g.fillRect(0, 0, w, h);
     /* silk folds */
     for (var fx = 0; fx < w; fx += 64) {
       var fg = g.createLinearGradient(fx, 0, fx + 64, 0);
-      fg.addColorStop(0, 'rgba(0,0,0,0)'); fg.addColorStop(0.5, 'rgba(255,255,255,0.05)'); fg.addColorStop(1, 'rgba(0,0,0,0)');
+      fg.addColorStop(0, 'rgba(0,0,0,0)'); fg.addColorStop(0.5, 'rgba(255,255,255,0.055)'); fg.addColorStop(1, 'rgba(0,0,0,0)');
       g.fillStyle = fg; g.fillRect(fx, 0, 64, h);
     }
+    /* outer gold border and inner rule */
     g.strokeStyle = '#e3bd58'; g.lineWidth = 12; g.strokeRect(12, 12, w - 24, h - 24);
     g.strokeStyle = 'rgba(243,214,140,0.6)'; g.lineWidth = 3; g.strokeRect(30, 30, w - 60, h - 60);
+    /* the central seam: the curtain is split down the middle, ending in the
+       pointed lower split (a triangular cut-out) that once concealed the
+       doorway (Al Thani Collection; V&A) */
+    g.fillStyle = '#040507'; g.fillRect(w / 2 - 3, 30, 6, h - 170);
+    g.fillStyle = '#c9a24a'; g.fillRect(w / 2 - 6, 30, 2, h - 170); g.fillRect(w / 2 + 4, 30, 2, h - 170);
     /* pointed arch framing the upper panel */
     g.strokeStyle = '#e3bd58'; g.lineWidth = 7;
-    g.beginPath(); g.moveTo(66, 240); g.lineTo(66, 150); g.quadraticCurveTo(66, 78, w / 2, 62); g.quadraticCurveTo(w - 66, 78, w - 66, 150); g.lineTo(w - 66, 240); g.closePath(); g.stroke();
+    g.beginPath(); g.moveTo(66, 250); g.lineTo(66, 150); g.quadraticCurveTo(66, 78, w / 2, 62); g.quadraticCurveTo(w - 66, 78, w - 66, 150); g.lineTo(w - 66, 250); g.closePath(); g.stroke();
     g.strokeStyle = 'rgba(243,214,140,0.5)'; g.lineWidth = 2.5;
-    g.beginPath(); g.moveTo(80, 228); g.lineTo(80, 154); g.quadraticCurveTo(80, 92, w / 2, 78); g.quadraticCurveTo(w - 80, 92, w - 80, 154); g.lineTo(w - 80, 228); g.closePath(); g.stroke();
+    g.beginPath(); g.moveTo(80, 238); g.lineTo(80, 154); g.quadraticCurveTo(80, 92, w / 2, 78); g.quadraticCurveTo(w - 80, 92, w - 80, 154); g.lineTo(w - 80, 238); g.closePath(); g.stroke();
     /* rosette in the arch head */
-    g.fillStyle = '#d9b24d'; g.beginPath(); g.arc(w / 2, 132, 20, 0, Math.PI * 2); g.fill();
-    g.fillStyle = '#0c0d10'; g.beginPath(); g.arc(w / 2, 132, 10, 0, Math.PI * 2); g.fill();
-    g.strokeStyle = '#f0d27a'; g.lineWidth = 2; g.beginPath(); g.arc(w / 2, 132, 15, 0, Math.PI * 2); g.stroke();
-    [1, 2, 3, 4, 5, 6].forEach(function (i) {
-      var a = i / 6 * Math.PI * 2;
-      g.fillStyle = '#cfa63e'; g.beginPath(); g.arc(w / 2 + Math.cos(a) * 30, 132 + Math.sin(a) * 30, 4.5, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#d9b24d'; g.beginPath(); g.arc(w / 2, 138, 22, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#0b0c10'; g.beginPath(); g.arc(w / 2, 138, 11, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = '#f0d27a'; g.lineWidth = 2; g.beginPath(); g.arc(w / 2, 138, 16, 0, Math.PI * 2); g.stroke();
+    [1, 2, 3, 4, 5, 6, 7, 8].forEach(function (i) {
+      var a = i / 8 * Math.PI * 2;
+      g.fillStyle = '#cfa63e'; g.beginPath(); g.arc(w / 2 + Math.cos(a) * 32, 138 + Math.sin(a) * 32, 4.5, 0, Math.PI * 2); g.fill();
     });
     /* rows of cartouches down the body: small lozenges and bars, no letters */
-    for (var y = 280; y < h - 130; y += 74) {
+    for (var y = 286; y < h - 130; y += 74) {
       g.strokeStyle = '#e3bd58'; g.lineWidth = 3; g.strokeRect(64, y, w - 128, 44);
       g.fillStyle = '#f0d27a';
       g.fillRect(w / 2 - 5, y + 10, 10, 24); g.fillRect(w / 2 - 26, y + 19, 52, 6);
       g.fillStyle = '#cfa63e';
       g.fillRect(80, y + 19, 34, 6); g.fillRect(w - 114, y + 19, 34, 6);
     }
-    /* the hanging border */
+    /* the hanging border with tassels */
     g.fillStyle = '#e3bd58'; g.fillRect(12, h - 80, w - 24, 10);
     for (var x = 34; x < w - 20; x += 34) {
       g.beginPath(); g.arc(x, h - 48, 9, 0, Math.PI * 2); g.fill();
-      g.fillStyle = '#0c0d10'; g.beginPath(); g.arc(x, h - 48, 4, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#0b0c10'; g.beginPath(); g.arc(x, h - 48, 4, 0, Math.PI * 2); g.fill();
       g.fillStyle = '#e3bd58';
     }
-    g.beginPath(); g.arc(w / 2, h - 22, 12, 0, Math.PI * 2); g.fill();
+    /* the pointed lower split: cut the triangle out of the cloth and edge it
+       in gold */
+    g.save();
+    g.globalCompositeOperation = 'destination-out';
+    g.beginPath(); g.moveTo(w / 2 - 56, h); g.lineTo(w / 2, h - 142); g.lineTo(w / 2 + 56, h); g.closePath(); g.fill();
+    g.restore();
+    g.strokeStyle = '#e3bd58'; g.lineWidth = 8; g.lineJoin = 'miter';
+    g.beginPath(); g.moveTo(w / 2 - 56, h); g.lineTo(w / 2, h - 142); g.lineTo(w / 2 + 56, h); g.stroke();
+    g.strokeStyle = 'rgba(243,214,140,0.55)'; g.lineWidth = 2.5;
+    g.beginPath(); g.moveTo(w / 2 - 44, h); g.lineTo(w / 2, h - 128); g.lineTo(w / 2 + 44, h); g.stroke();
   });
 
   /* the modern maṭāf: white marble, circuit rings and radial joints; the early
@@ -482,7 +497,8 @@
   MAT.wood = new THREE.MeshStandardMaterial({ color: 0x5d3c1e, roughness: 0.78, metalness: 0.02, envMapIntensity: 0.08 });
   MAT.woodDark = new THREE.MeshStandardMaterial({ color: 0x3a2715, roughness: 0.82, metalness: 0.02, envMapIntensity: 0.06 });
   MAT.recess = new THREE.MeshStandardMaterial({ color: 0x17120c, roughness: 0.92, metalness: 0.01, envMapIntensity: 0 });
-  MAT.blackStone = new THREE.MeshStandardMaterial({ color: 0x15151a, roughness: 0.32, metalness: 0.24, envMapIntensity: 0.7 });
+  MAT.blackStone = new THREE.MeshStandardMaterial({ color: 0x0b0909, roughness: 0.62, metalness: 0.04, envMapIntensity: 0.22 });
+  MAT.silverMatte = new THREE.MeshStandardMaterial({ color: 0xe6e7e8, roughness: 0.36, metalness: 0.55, envMapIntensity: 0.7 });
   MAT.glass = new THREE.MeshStandardMaterial({ color: 0xdff0ff, roughness: 0.12, metalness: 0.1, transparent: true, opacity: 0.4, envMapIntensity: 0.8 });
   MAT.sitara = new THREE.MeshStandardMaterial({ map: SITARA_TEX, roughness: 0.62, metalness: 0.16, envMapIntensity: 0.3 });
   MAT.earth = new THREE.MeshStandardMaterial({ map: EARTH_TEX, color: 0x8f7a5e, roughness: 0.95, metalness: 0, envMapIntensity: 0.03 });
@@ -491,8 +507,6 @@
   var CLOTH_DEF = {
     stone: { map: STONE.alternating.color, bump: STONE.alternating.bump, bumpScale: 0.12, rough: 0.94, metal: 0.01, env: 0.04, topC: 0x8f7c5d },
     pale: { map: KISWAH.pale.map, bump: KISWAH.pale.bump, bumpScale: 0.03, rough: 0.74, metal: 0.02, env: 0.1, topC: 0xb9ab8c },
-    red: { map: KISWAH.red.map, bump: KISWAH.red.bump, bumpScale: 0.03, rough: 0.74, metal: 0.03, env: 0.12, topC: 0x4d1f1b },
-    green: { map: KISWAH.green.map, bump: KISWAH.green.bump, bumpScale: 0.03, rough: 0.74, metal: 0.03, env: 0.12, topC: 0x1b3328 },
     black: { map: KISWAH.black.map, bump: KISWAH.black.bump, bumpScale: 0.035, rough: 0.72, metal: 0.10, env: 0.28, topC: 0x181a1e }
   };
   var COVER_SIDE = new THREE.MeshStandardMaterial({ roughness: 0.74, metalness: 0.03, envMapIntensity: 0.12, transparent: true, opacity: 1 });
@@ -591,26 +605,31 @@
 
   /* ------------------------------ the Ḥijr.
      The real plan is a crescent bowl, not a half-circle: an arc of about
-     220° fitted to the two published survey figures — 8.46 m from the wall
-     face to the inner face at its middle, and 8.77 m between the two gate
-     tips. Inner radius 4.67 m, outer 5.82 m (ring 1.15 m thick, 1.33 m
-     high), centre 3.79 m out from the north-western wall. Its two rounded
-     ends stop 2.2 m short of the wall inside the Shami and Iraqi corners:
-     they are NOT joined to the Kaaba. Each opening is closed by a short
-     wooden gate (Saudipedia: "short wooden doors on both the eastern and
-     western sides that connect it to al-Kaaba when closed"). The bowl area
-     is ~64 m² against the House's ~142 m². Coordinates below are in the
-     ḥijr group's frame: x = 0 at the north-western wall, outward toward
-     −x; z along the wall. */
+     210° fitted to the published survey figures (8.46 m from the wall face
+     to the inner face at its middle) and the OpenStreetMap trace (inner
+     radius 4.63, centre 4.23 m out, sweep ~211°; outer radius 5.88).
+     Inner radius 4.67 m, outer 5.82 m (ring 1.15 m thick, 1.33 m high),
+     centre 3.79 m out from the north-western wall. Its inner tips stop
+     2.5 m short of the wall near the Shami and Iraqi corners (8.97 m
+     apart); its outer tips sit at the corner line (z = ±5.64). It is NOT
+     joined to the Kaaba: each corner opening is closed by a short wooden
+     gate (2.39 m) from the Kaaba corner to the outer wall tip, so the
+     whole original strip lies inside the enclosure (Saudipedia: "short
+     wooden doors on both the eastern and western sides that connect it to
+     al-Kaaba when closed"). The bowl area is ~74 m² against the House's
+     ~142 m²; the strip counted as the House (within ~3.2 m of the wall) is
+     ~34 m² of that, and the remaining ~40 m² is not the House. Coordinates
+     below are in the ḥijr group's frame: x = 0 at the north-western wall,
+     outward toward −x; z along the wall. */
   var HIJR = {
-    /* fitted exactly to the two published survey figures: 8.46 m from the
-       wall face to the inner face at the middle (cx + rIn), and 8.77 m
-       between the two gate tips (z = ±4.385). The gate spans the gap from
-       the Kaaba corner (0, ±5.515) to the wall tip (−2.2, ±4.385): about
-       2.5 m each. Ring 1.15 m thick, 1.33 m high; bowl area ~64 m² against
-       the House's ~142 m². */
-    cx: 3.794, rIn: 4.666, rOut: 5.816, sweepOut: 108, sweepIn: 110,
-    tipX: -2.2, tipZ: 4.385,
+    /* fitted to the published depth (8.46 m from the wall face to the inner
+       face at the middle, cx + rIn) and the OpenStreetMap trace (~211° arc,
+       ends near the corners ~2.5 m off the wall). The corner gate spans from
+       the Kaaba corner (0, ±5.515) to the outer wall tip (−2.39, ±5.64):
+       2.39 m each. Ring 1.15 m thick, 1.33 m high; bowl area ~74 m², of
+       which the strip within 3.2 m of the wall is ~34 m². */
+    cx: 3.794, rIn: 4.666, rOut: 5.816, sweepOut: 104, sweepIn: 106,
+    tipX: -2.508, tipZ: 4.485,
     h: 1.33
   };
   function hijrPt(r, phiDeg) {
@@ -647,7 +666,7 @@
     wall: extrudeXZ(ringShape(HIJR.rOut, HIJR.rIn, HIJR.sweepOut, HIJR.sweepIn), HIJR.h),
     cap: extrudeXZ(ringShape(HIJR.rOut + 0.06, HIJR.rIn - 0.06, HIJR.sweepOut, HIJR.sweepIn), 0.16),
     plinth: extrudeXZ(ringShape(HIJR.rOut + 0.08, HIJR.rIn - 0.08, HIJR.sweepOut, HIJR.sweepIn), 0.20),
-    floor: extrudeXZ(bowlShape(HIJR.rIn - 0.03, HIJR.sweepIn - 0.5, HOUSE.zN - 0.06), 0.06)
+    floor: extrudeXZ(bowlShape(HIJR.rIn - 0.03, HIJR.sweepIn - 0.5, HOUSE.zN + 0.08), 0.06)
   };
 
   /* the reveal shape: the missing strip of the full foundation (KAA-006) —
@@ -1110,7 +1129,7 @@
   function st(o) {
     return Object.assign({
       open: 0,
-      xW: HOUSE.xW, h: 13.1, doorY: 2.13, west: 0, hatim: 1, shad: 0,
+      xW: HOUSE.xW, h: 13.1, doorY: 2.13, west: 0, sealed: 0, hatim: 1, shad: 0,
       cover: 'black', door: 'gold', mizab: 'gold', late: 1, wall: 'basalt',
       maqam: 2, prec: null, mataf: 'late', matafR: 28.5,
       /* lenses: reveal is live state, not per era; kiswah is on unless the
@@ -1123,37 +1142,37 @@
       en: 'the founding enclosure (reported)', ur: 'بنیاد کا احاطہ (منقول)',
       patron: 'Ibrāhīm and Ismāʿīl (PBUH)', precName: null,
       summary: 'A reported tradition places the first enclosure here: a roofless wall about nine cubits high on the full foundation — the strip later left outside as the Ḥijr was inside it. The Quran names the site; no measured dimensions survive, so the model shows the reported low, roofless wall and labels it as reported.',
-      facts: [['tradition', 'a roofless wall, about nine cubits (~4.5 m)'], ['footprint', 'the full foundation, Ḥijr inside'], ['openings', 'two, ground level, opposite (reported)'], ['covering', 'none — stacked stone, open sky'], ['note', 'reported through al-Azraqī; not measured']],
+      facts: [['tradition', 'a roofless wall, about nine cubits (~4.4 m)'], ['footprint', 'the full foundation, Ḥijr inside'], ['openings', 'two, ground level, opposite (reported)'], ['covering', 'none — stacked stone, open sky'], ['note', 'reported through al-Azraqī; not measured']],
       changes: ['The site the Quran names, with the full foundation — about 16.1 × 11.03 m (KAA-001, KAA-002, KAA-016).', 'The reported roofless wall about 9 cubits high with two ground-level openings (KAA-003): shown as reported tradition.', 'The Ḥijr strip lies inside the walls (KAA-006).'],
       claims: ['KAA-001', 'KAA-002', 'KAA-003', 'KAA-006', 'KAA-008', 'KAA-016', 'KAA-031'],
-      state: st({ xW: HOUSE.xWz, h: 4.5, doorY: 0, west: 0, hatim: 0, shad: 0, cover: 'pale', door: 'none', mizab: 'none', late: 0, wall: 'alternating', maqam: 1, prec: null, mataf: 'early', matafR: 16, open: 1 }) },
+      state: st({ xW: HOUSE.xWz, h: 4.4, doorY: 0, west: 0, hatim: 0, shad: 0, cover: 'pale', door: 'none', mizab: 'none', late: 0, wall: 'alternating', maqam: 1, prec: null, mataf: 'early', matafR: 16, open: 1 }) },
 
     { i: 1, id: 'quraysh', span: 'c. 605 CE', year: 'c. 605 CE', short: 'Quraysh', title: 'the Quraysh rebuild',
       en: 'the Quraysh rebuild', ur: 'قریش کی تعمیر',
       patron: 'Quraysh', precName: null,
       summary: 'After floodwater and fire weakened the old walls, Quraysh rebuilt the House. Funds fell short of the full foundation, so the northern side was left outside as a semi-circular enclosure — the Ḥijr. The walls rose to about eighteen cubits, with a flat roof on pillars and one raised door.',
-      facts: [['height', 'about 18 cubits (~9 m)'], ['covering', 'pale woven cloth'], ['door', 'one raised above ground'], ['Ḥijr', 'outside, semicircular wall'], ['masonry', 'alternating stone and timber']],
-      changes: ['Rebuilt after fire and flood weakened the walls (KAA-004).', 'Walls raised to about 9 m (KAA-005).', 'Northern strip left outside the walls as the Ḥijr (KAA-006).', 'The Black Stone is set in the eastern corner (KAA-007), the maqām stands beside the House (KAA-008).'],
+      facts: [['height', 'about 18 cubits (~8.7 m)'], ['covering', 'black cloth (colours varied historically)'], ['door', 'one raised above ground'], ['Ḥijr', 'outside, semicircular wall'], ['masonry', 'alternating stone and timber']],
+      changes: ['Rebuilt after fire and flood weakened the walls (KAA-004).', 'Walls raised to about 8.7 m (KAA-005).', 'Northern strip left outside the walls as the Ḥijr (KAA-006).', 'The Black Stone is set in the eastern corner (KAA-007), the maqām stands beside the House (KAA-008).'],
       claims: ['KAA-004', 'KAA-005', 'KAA-006', 'KAA-007', 'KAA-008', 'KAA-016', 'KAA-017', 'KAA-018', 'KAA-019', 'KAA-021', 'KAA-029', 'KAA-031', 'KAA-032'],
-      state: st({ h: 9.0, cover: 'pale', door: 'wood', mizab: 'wood', late: 0, wall: 'alternating', maqam: 1, prec: null, mataf: 'early', matafR: 16 }) },
+      state: st({ h: 8.7, cover: 'black', door: 'wood', mizab: 'wood', late: 0, wall: 'alternating', maqam: 1, prec: null, mataf: 'early', matafR: 16 }) },
 
     { i: 2, id: 'zubayr', span: '64 AH / 683 CE', year: '64 AH / 683 CE', short: 'Ibn al-Zubayr', title: 'Ibn al-Zubayr’s rebuild',
       en: 'Ibn al-Zubayr’s rebuild', ur: 'ابن زبیر کی تعمیر',
       patron: 'ʿAbdullāh ibn al-Zubayr (RA)', precName: 'early',
       summary: 'After the siege and fire of 64 AH, ʿAbdullāh ibn al-Zubayr (RA) rebuilt the House on the full foundation: the Ḥijr strip was brought inside the walls, the height rose to about twenty-seven cubits, and two ground-level doors faced one another. ʿUmar’s low lamp-wall and ʿUthmān’s low colonnade are shown as reported.',
-      facts: [['height', 'about 27 cubits (~13.5 m)'], ['footprint', 'full foundation, Ḥijr inside'], ['covering', 'dyed red cloth'], ['doors', 'two, at ground level'], ['precinct', 'low lamp-wall; one colonnade']],
-      changes: ['The Ḥijr strip brought inside the House (KAA-013).', 'Walls raised to about 13.5 m (KAA-013, KAA-014).', 'Two ground-level doors facing one another (KAA-013, KAA-017).', 'ʿUmar’s low lamp-wall and ʿUthmān’s colonnade shown as reported (KAA-011, KAA-012).'],
+      facts: [['height', 'about 27 cubits (~13.1 m)'], ['footprint', 'full foundation, Ḥijr inside'], ['covering', 'black cloth (colours varied historically)'], ['doors', 'two, at ground level'], ['precinct', 'low lamp-wall; one colonnade']],
+      changes: ['The Ḥijr strip brought inside the House (KAA-013).', 'Walls raised to about 13.1 m (KAA-013, KAA-014).', 'Two ground-level doors facing one another (KAA-013, KAA-017).', 'ʿUmar’s low lamp-wall and ʿUthmān’s colonnade shown as reported (KAA-011, KAA-012).'],
       claims: ['KAA-006', 'KAA-011', 'KAA-012', 'KAA-013', 'KAA-014', 'KAA-016', 'KAA-017', 'KAA-018', 'KAA-019', 'KAA-021', 'KAA-029', 'KAA-031', 'KAA-032'],
-      state: st({ xW: HOUSE.xWz, h: 13.5, doorY: 0, west: 1, hatim: 0, cover: 'red', door: 'wood', mizab: 'wood', late: 0, wall: 'dressed', maqam: 1, prec: 'early', mataf: 'early', matafR: 16 }) },
+      state: st({ xW: HOUSE.xWz, h: 13.1, doorY: 0, west: 1, hatim: 0, cover: 'black', door: 'wood', mizab: 'wood', late: 0, wall: 'dressed', maqam: 1, prec: 'early', mataf: 'early', matafR: 16 }) },
 
     { i: 3, id: 'hajjaj', span: '73–74 AH / 692–694', year: '73–74 AH / 692–694', short: 'al-Ḥajjāj', title: 'al-Ḥajjāj’s reversion',
       en: 'al-Ḥajjāj’s reversion', ur: 'حجاج کا پلٹانا',
       patron: 'al-Ḥajjāj ibn Yūsuf', precName: 'early',
       summary: 'Al-Ḥajjāj ibn Yūsuf restored the Quraysh line: the north-western wall was moved back so the Ḥijr lay outside again, the western door was closed, and the eastern door was raised. The height of Ibn al-Zubayr’s build was kept. The cubical plan of this work has persisted since.',
-      facts: [['height', 'about 27 cubits (~13.1 m) kept'], ['footprint', 'the Quraysh line restored'], ['covering', 'deep green cloth'], ['doors', 'one raised; west door closed'], ['precinct', 'low lamp-wall; one colonnade']],
+      facts: [['height', 'about 27 cubits (~13.1 m) kept'], ['footprint', 'the Quraysh line restored'], ['covering', 'black cloth (colours varied historically)'], ['doors', 'one raised; west door closed'], ['precinct', 'low lamp-wall; one colonnade']],
       changes: ['Ḥijr outside again; the western wall moved back (KAA-015).', 'Western door closed; eastern door raised (KAA-015, KAA-017).', 'Height kept at about 13.1 m (KAA-015, KAA-016).'],
       claims: ['KAA-006', 'KAA-011', 'KAA-012', 'KAA-015', 'KAA-016', 'KAA-017', 'KAA-018', 'KAA-019', 'KAA-021', 'KAA-029', 'KAA-031'],
-      state: st({ h: 13.1, doorY: 2.13, west: 0, hatim: 1, cover: 'green', door: 'wood', mizab: 'wood', late: 0, wall: 'dressed', maqam: 1, prec: 'early', mataf: 'early', matafR: 16 }) },
+      state: st({ h: 13.1, doorY: 2.13, west: 0, sealed: 1, hatim: 1, cover: 'black', door: 'wood', mizab: 'wood', late: 0, wall: 'dressed', maqam: 1, prec: 'early', mataf: 'early', matafR: 16 }) },
 
     { i: 4, id: 'ottoman', span: '1039–1040 AH / 1629–1631', year: '1039–1040 AH', short: 'Ottoman', title: 'the Ottoman rebuild',
       en: 'the Ottoman rebuild', ur: 'عثمانی تعمیر',
@@ -1162,7 +1181,7 @@
       facts: [['height', 'about 13.1 m — present massing'], ['covering', 'black cloth with gold belt'], ['mīzāb', 'gilded, draining to the Ḥijr'], ['base', 'sloping marble shadharwān'], ['precinct', 'stone arcade; seven minarets reported']],
       changes: ['Rebuilt after the flood in the present massing (KAA-023).', 'Gilded mīzāb and marble base (KAA-019, KAA-020).', 'Stone arcade and seven minarets reported (KAA-024).', 'Gold belt and curtain on the black covering (KAA-021).'],
       claims: ['KAA-008', 'KAA-016', 'KAA-017', 'KAA-018', 'KAA-019', 'KAA-020', 'KAA-021', 'KAA-023', 'KAA-024', 'KAA-029', 'KAA-030', 'KAA-031', 'KAA-032'],
-      state: st({ h: 13.1, hatim: 1, shad: 1, cover: 'black', door: 'wood', mizab: 'gold', late: 1, wall: 'basalt', maqam: 2, prec: 'ottoman', mataf: 'late', matafR: 20.5 }) },
+      state: st({ h: 13.1, sealed: 1, hatim: 1, shad: 1, cover: 'black', door: 'wood', mizab: 'gold', late: 1, wall: 'basalt', maqam: 2, prec: 'ottoman', mataf: 'late', matafR: 20.5 }) },
 
     { i: 5, id: 'saudi', span: '1377 AH / 1957', year: '1377 AH / 1957', short: 'Saudi', title: 'the Saudi restoration',
       en: 'the Saudi restoration', ur: 'سعودی مرمت',
@@ -1171,7 +1190,7 @@
       facts: [['work', 'roof and marble restored'], ['door', 'renewed in the 20th century — gold'], ['covering', 'black cloth with gold belt'], ['precinct', 'enlarged; eleven minarets reported'], ['dimensions', 'unchanged, about 13.1 m']],
       changes: ['Roof restoration; massing unchanged (KAA-026).', 'Door renewed in the 20th century; the reports differ (KAA-025).', 'Precinct enlarged; eleven minarets reported (KAA-027).'],
       claims: ['KAA-016', 'KAA-017', 'KAA-018', 'KAA-020', 'KAA-021', 'KAA-025', 'KAA-026', 'KAA-027', 'KAA-030', 'KAA-031', 'KAA-032'],
-      state: st({ h: 13.1, hatim: 1, shad: 1, cover: 'black', door: 'gold', mizab: 'gold', late: 1, wall: 'basalt', maqam: 2, prec: 'saudi', mataf: 'late', matafR: 24.5 }) },
+      state: st({ h: 13.1, sealed: 1, hatim: 1, shad: 1, cover: 'black', door: 'gold', mizab: 'gold', late: 1, wall: 'basalt', maqam: 2, prec: 'saudi', mataf: 'late', matafR: 24.5 }) },
 
     { i: 6, id: 'present', span: 'today', year: 'today', short: 'Present', title: 'the present',
       en: 'the present', ur: 'آج',
@@ -1180,7 +1199,7 @@
       facts: [['height', 'about 13.1 m'], ['covering', 'black cloth with gold belt'], ['door', 'gold; 2.13 m above ground'], ['mīzāb', 'gilded, draining to the Ḥijr'], ['precinct', 'marble; thirteen minarets reported']],
       changes: ['The largest marble precinct (KAA-027).', 'Thirteen minarets reported; heights vary (KAA-027).', 'All dimensions are approximate and recorded as disputed (KAA-016).'],
       claims: ['KAA-016', 'KAA-017', 'KAA-018', 'KAA-020', 'KAA-021', 'KAA-025', 'KAA-027', 'KAA-029', 'KAA-030', 'KAA-031', 'KAA-032'],
-      state: st({ h: 13.1, hatim: 1, shad: 1, cover: 'black', door: 'gold', mizab: 'gold', late: 1, wall: 'basalt', maqam: 2, prec: 'present', mataf: 'late', matafR: 28.5 }) }
+      state: st({ h: 13.1, sealed: 1, hatim: 1, shad: 1, cover: 'black', door: 'gold', mizab: 'gold', late: 1, wall: 'basalt', maqam: 2, prec: 'present', mataf: 'late', matafR: 28.5 }) }
   ];
   /* Urdu strings for the eras sheet (date, name, title, summary) */
   var ERA_UR = {
@@ -1199,8 +1218,8 @@
     present:  { yearUr: 'آج', shortUr: 'حال', titleUr: 'آج', spanUr: 'آج',
       summaryUr: 'گھر عثمانی تعمیر کے حجم میں کھڑا ہے: سیاہ غلاف اور سنہری حزام، سونے کا دروازہ، سنہری میزاب اور سنگ مرمر کی ڈھلوان بنیاد۔ چاروں طرف سب سے بڑا سنگ مرمر کا صحن ہے، تیرہ مینار منقول ہیں۔' }
   };
-  var ERA_FACTS_UR = {"ibrahim": [["روایت", "بے چھت دیوار، تقریباً نو ہاتھ (۴٫۵ میٹر)"], ["بنیاد", "پوری بنیاد، حجر اندر"], ["راستے", "دو، زمین کی سطح پر، آمنے سامنے (منقول)"], ["غلاف", "کوئی نہیں — پتھر کی دیوار، کھلا آسمان"], ["نوٹ", "ازرقی سے منقول؛ ناپا ہوا نہیں"]], "quraysh": [["بلندی", "تقریباً ۱۸ ہاتھ (۹ میٹر)"], ["غلاف", "ہلکا بُنا کپڑا"], ["دروازہ", "ایک، زمین سے اونچا"], ["حجر", "باہر، نیم دائرہ دیوار"], ["چنائی", "پتھر اور لکڑی کے بدلتے ردیف"]], "zubayr": [["بلندی", "تقریباً ۲۷ ہاتھ (۱۳٫۵ میٹر)"], ["بنیاد", "پوری بنیاد، حجر اندر"], ["غلاف", "سرخ رنگ کا کپڑا"], ["دروازے", "دو، زمین کی سطح پر"], ["حرم", "کم چراغ والی دیوار؛ ایک رواق"]], "hajjaj": [["بلندی", "تقریباً ۲۷ ہاتھ (۱۳٫۱ میٹر) برقرار"], ["بنیاد", "قریش والی لکیر بحال"], ["غلاف", "گہرا سبز کپڑا"], ["دروازے", "ایک اونچا؛ مغربی بند"], ["حرم", "کم چراغ والی دیوار؛ ایک رواق"]], "ottoman": [["بلندی", "تقریباً ۱۳٫۱ میٹر — موجودہ حجم"], ["غلاف", "سیاہ کپڑا، سنہری حزام"], ["میزاب", "سنہری، حجر کی طرف"], ["بنیاد", "سنگ مرمر کی ڈھلوان (شاذروان)"], ["حرم", "پتھر کا رواق؛ سات مینار منقول"]], "saudi": [["کام", "چھت اور سنگ مرمر کی مرمت"], ["دروازہ", "بیسویں صدی میں نیا — سونا"], ["غلاف", "سیاہ کپڑا، سنہری حزام"], ["حرم", "وسیع؛ گیارہ مینار منقول"], ["ناپ", "وہی، تقریباً ۱۳٫۱ میٹر"]], "present": [["بلندی", "تقریباً ۱۳٫۱ میٹر"], ["غلاف", "سیاہ کپڑا، سنہری حزام"], ["دروازہ", "سونا؛ زمین سے ۲٫۱۳ میٹر اوپر"], ["میزاب", "سنہری، حجر کی طرف"], ["حرم", "سنگ مرمر؛ تیرہ مینار منقول"]]};
-  var ERA_CHANGES_UR = {"ibrahim": ["قرآن کا نام لیے گئے مقام کے ساتھ پوری بنیاد (KAA-001، KAA-002)۔", "تقریباً ۹ ہاتھ بلند بے چھت دیوار (KAA-003): منقول روایت کے طور پر دکھائی گئی۔", "حجر کی پٹی دیواروں کے اندر (KAA-006)۔"], "quraysh": ["آگ اور سیلاب سے دیواریں کمزور ہونے کے بعد دوبارہ تعمیر (KAA-004)۔", "دیواریں تقریباً ۹ میٹر بلند ہوئیں (KAA-005)۔", "شمالی پٹی حجر کے طور پر باہر رہی (KAA-006)۔", "حجرِ اسود مشرقی کونے میں (KAA-007)، مقامِ ابراہیم گھر کے پاس (KAA-008)۔"], "zubayr": ["حجر کی پٹی گھر میں شامل کی گئی (KAA-013)۔", "دیواریں تقریباً ۱۳٫۵ میٹر بلند (KAA-013، KAA-014)۔", "زمین پر آمنے سامنے دو دروازے (KAA-013، KAA-017)۔", "عمر اور عثمان رضی اللہ عنہما کی کم چراغ والی دیوار اور رواق منقول (KAA-011، KAA-012)۔"], "hajjaj": ["حجر پھر باہر؛ مغربی دیوار پیچھے ہٹی (KAA-015)۔", "مغربی دروازہ بند؛ مشرقی دروازہ اونچا (KAA-015، KAA-017)۔", "بلندی تقریباً ۱۳٫۱ میٹر برقرار (KAA-015، KAA-016)۔"], "ottoman": ["سیلاب کے بعد موجودہ حجم میں تعمیر (KAA-023)۔", "سنہری میزاب اور سنگ مرمر کی بنیاد (KAA-019، KAA-020)۔", "پتھر کا رواق اور سات مینار منقول (KAA-024)۔", "سیاہ غلاف پر سنہری حزام اور پردہ (KAA-021)۔"], "saudi": ["چھت کی مرمت؛ حجم وہی (KAA-026)۔", "دروازہ بیسویں صدی میں نیا؛ روایتیں مختلف (KAA-025)۔", "حرم وسیع؛ گیارہ مینار منقول (KAA-027)۔"], "present": ["سب سے بڑا سنگ مرمر کا صحن (KAA-027)۔", "تیرہ مینار منقول؛ بلندیاں مختلف (KAA-027)۔", "تمام ناپ تقریباً اور متنازع درج ہیں (KAA-016)۔"]};
+  var ERA_FACTS_UR = {"ibrahim": [["روایت", "بے چھت دیوار، تقریباً نو ہاتھ (۴٫۴ میٹر)"], ["بنیاد", "پوری بنیاد، حجر اندر"], ["راستے", "دو، زمین کی سطح پر، آمنے سامنے (منقول)"], ["غلاف", "کوئی نہیں — پتھر کی دیوار، کھلا آسمان"], ["نوٹ", "ازرقی سے منقول؛ ناپا ہوا نہیں"]], "quraysh": [["بلندی", "تقریباً ۱۸ ہاتھ (۸٫۷ میٹر)"], ["غلاف", "سیاہ کپڑا (پہلے رنگ بدلتے رہے)"], ["دروازہ", "ایک، زمین سے اونچا"], ["حجر", "باہر، نیم دائرہ دیوار"], ["چنائی", "پتھر اور لکڑی کے بدلتے ردیف"]], "zubayr": [["بلندی", "تقریباً ۲۷ ہاتھ (۱۳٫۱ میٹر)"], ["بنیاد", "پوری بنیاد، حجر اندر"], ["غلاف", "سیاہ کپڑا (پہلے رنگ بدلتے رہے)"], ["دروازے", "دو، زمین کی سطح پر"], ["حرم", "کم چراغ والی دیوار؛ ایک رواق"]], "hajjaj": [["بلندی", "تقریباً ۲۷ ہاتھ (۱۳٫۱ میٹر) برقرار"], ["بنیاد", "قریش والی لکیر بحال"], ["غلاف", "سیاہ کپڑا (پہلے رنگ بدلتے رہے)"], ["دروازے", "ایک اونچا؛ مغربی بند"], ["حرم", "کم چراغ والی دیوار؛ ایک رواق"]], "ottoman": [["بلندی", "تقریباً ۱۳٫۱ میٹر — موجودہ حجم"], ["غلاف", "سیاہ کپڑا، سنہری حزام"], ["میزاب", "سنہری، حجر کی طرف"], ["بنیاد", "سنگ مرمر کی ڈھلوان (شاذروان)"], ["حرم", "پتھر کا رواق؛ سات مینار منقول"]], "saudi": [["کام", "چھت اور سنگ مرمر کی مرمت"], ["دروازہ", "بیسویں صدی میں نیا — سونا"], ["غلاف", "سیاہ کپڑا، سنہری حزام"], ["حرم", "وسیع؛ گیارہ مینار منقول"], ["ناپ", "وہی، تقریباً ۱۳٫۱ میٹر"]], "present": [["بلندی", "تقریباً ۱۳٫۱ میٹر"], ["غلاف", "سیاہ کپڑا، سنہری حزام"], ["دروازہ", "سونا؛ زمین سے ۲٫۱۳ میٹر اوپر"], ["میزاب", "سنہری، حجر کی طرف"], ["حرم", "سنگ مرمر؛ تیرہ مینار منقول"]]};
+  var ERA_CHANGES_UR = {"ibrahim": ["قرآن کا نام لیے گئے مقام کے ساتھ پوری بنیاد (KAA-001، KAA-002)۔", "تقریباً ۹ ہاتھ بلند بے چھت دیوار (KAA-003): منقول روایت کے طور پر دکھائی گئی۔", "حجر کی پٹی دیواروں کے اندر (KAA-006)۔"], "quraysh": ["آگ اور سیلاب سے دیواریں کمزور ہونے کے بعد دوبارہ تعمیر (KAA-004)۔", "دیواریں تقریباً ۸٫۷ میٹر بلند ہوئیں (KAA-005)۔", "شمالی پٹی حجر کے طور پر باہر رہی (KAA-006)۔", "حجرِ اسود مشرقی کونے میں (KAA-007)، مقامِ ابراہیم گھر کے پاس (KAA-008)۔"], "zubayr": ["حجر کی پٹی گھر میں شامل کی گئی (KAA-013)۔", "دیواریں تقریباً ۱۳٫۱ میٹر بلند (KAA-013، KAA-014)۔", "زمین پر آمنے سامنے دو دروازے (KAA-013، KAA-017)۔", "عمر اور عثمان رضی اللہ عنہما کی کم چراغ والی دیوار اور رواق منقول (KAA-011، KAA-012)۔"], "hajjaj": ["حجر پھر باہر؛ مغربی دیوار پیچھے ہٹی (KAA-015)۔", "مغربی دروازہ بند؛ مشرقی دروازہ اونچا (KAA-015، KAA-017)۔", "بلندی تقریباً ۱۳٫۱ میٹر برقرار (KAA-015، KAA-016)۔"], "ottoman": ["سیلاب کے بعد موجودہ حجم میں تعمیر (KAA-023)۔", "سنہری میزاب اور سنگ مرمر کی بنیاد (KAA-019، KAA-020)۔", "پتھر کا رواق اور سات مینار منقول (KAA-024)۔", "سیاہ غلاف پر سنہری حزام اور پردہ (KAA-021)۔"], "saudi": ["چھت کی مرمت؛ حجم وہی (KAA-026)۔", "دروازہ بیسویں صدی میں نیا؛ روایتیں مختلف (KAA-025)۔", "حرم وسیع؛ گیارہ مینار منقول (KAA-027)۔"], "present": ["سب سے بڑا سنگ مرمر کا صحن (KAA-027)۔", "تیرہ مینار منقول؛ بلندیاں مختلف (KAA-027)۔", "تمام ناپ تقریباً اور متنازع درج ہیں (KAA-016)۔"]};
   ERAS.forEach(function (E) {
     var u = ERA_UR[E.id] || {};
     E.yearUr = u.yearUr; E.shortUr = u.shortUr; E.titleUr = u.titleUr; E.spanUr = u.spanUr; E.summaryUr = u.summaryUr;
@@ -1212,10 +1231,10 @@
   /* ------------------------------ the live House and its state.
      `LIVE` holds the eased values; `TARGET` is the selected era's state. */
   function cloneState(S, id) {
-    return { open: S.open ? 1 : 0, xW: S.xW, h: S.h, doorY: S.doorY, west: S.west, hatim: S.hatim, shad: S.shad,
+    return { open: S.open ? 1 : 0, xW: S.xW, h: S.h, doorY: S.doorY, west: S.west, sealed: S.sealed || 0, hatim: S.hatim, shad: S.shad,
       late: S.late, prec: S.prec, mataf: S.mataf, matafR: S.matafR,
       wallMode: S.wall === 'alternating' ? 0 : S.wall === 'dressed' ? 1 : 2,
-      cover: { stone: 0, pale: 0, red: 0, green: 0, black: 0 },
+      cover: { stone: 0, pale: 0, black: 0 },
       doorGold: S.door === 'gold' ? 1 : 0, mizabGold: S.mizab === 'gold' ? 1 : 0,
       wallAlt: S.wall === 'alternating' ? 1 : 0, wallDressed: S.wall === 'dressed' ? 1 : 0, wallBasalt: S.wall === 'basalt' ? 1 : 0,
       maqamLate: S.maqam === 2 ? 1 : 0,
@@ -1270,8 +1289,19 @@
   /* single door group (main, NE wall) + west door group (hidden unless west > 0) */
   L.door = buildDoorGroup('wood', 0, 0, false); liveFrame.add(L.door);
   L.west = buildDoorGroup('wood', 0, 0, true); liveFrame.add(L.west);
+  /* the western doorway walled up by al-Hajjaj (KAA-015): a shallow darker
+     panel with a stone frame, shown from al-Hajjaj onward */
+  L.sealMat = new THREE.MeshStandardMaterial({ color: 0x5c5142, roughness: 0.88, metalness: 0.02, envMapIntensity: 0.08 });
+  L.sealFrameMat = new THREE.MeshStandardMaterial({ color: 0x8b7e65, roughness: 0.86, metalness: 0.02, envMapIntensity: 0.1 });
+  L.westSeal = new THREE.Group(); liveFrame.add(L.westSeal);
+  var sealPanel = meshOf(BOX, L.sealMat); sealPanel.scale.set(1.9, 3.1, 0.06); sealPanel.position.set(0, 1.55, 0); L.westSeal.add(sealPanel);
+  var sealTop = meshOf(BOX, L.sealFrameMat); sealTop.scale.set(2.14, 0.18, 0.10); sealTop.position.set(0, 3.19, 0); L.westSeal.add(sealTop);
+  [-1, 1].forEach(function (sg) {
+    var jamb = meshOf(BOX, L.sealFrameMat); jamb.scale.set(0.12, 3.2, 0.10); jamb.position.set(sg * 1.01, 1.6, 0); L.westSeal.add(jamb);
+  });
+  L.westSeal.visible = false;
   /* sitara */
-  var liveSitaraM = new THREE.MeshStandardMaterial({ map: SITARA_TEX, roughness: 0.62, metalness: 0.16, envMapIntensity: 0.3 });
+  var liveSitaraM = new THREE.MeshStandardMaterial({ map: SITARA_TEX, roughness: 0.62, metalness: 0.16, envMapIntensity: 0.3, transparent: true, opacity: 1, alphaTest: 0.5 });
   L.sitara = meshOf(BOX, liveSitaraM); liveFrame.add(L.sitara);
   var sitaraEdgeM = new THREE.MeshStandardMaterial({ color: 0x8f6918, roughness: 0.4, metalness: 0.6, envMapIntensity: 0.5 });
   L.sitaraEdge = meshOf(BOX, sitaraEdgeM); liveFrame.add(L.sitaraEdge);
@@ -1289,12 +1319,18 @@
     var rgN = new THREE.Mesh(L.ringGeo, L.ringMat); rgN.position.set(xrn, HOUSE.shadH * 0.62, HOUSE.zN + 0.02); L.goldRings.add(rgN);
     var rgS = new THREE.Mesh(L.ringGeo, L.ringMat); rgS.position.set(xrn, HOUSE.shadH * 0.62, -HOUSE.zN - 0.02); L.goldRings.add(rgS);
   }
-  /* Black Stone at the NE corner */
+  /* Black Stone at the eastern corner (KAA-007): a dark oval stone set in a
+     silver oval bezel that wraps the corner, about 1.5 m above the ground.
+     The group faces the corner diagonal (+x, +z). */
   L.stoneG = new THREE.Group(); liveFrame.add(L.stoneG);
-  L.bezel = meshOf(new THREE.CylinderGeometry(0.38, 0.44, 0.24, 24), MAT.silver); L.bezel.rotation.x = Math.PI / 2;
-  L.core = meshOf(new THREE.SphereGeometry(0.22, 18, 12), MAT.blackStone); L.core.scale.set(1.0, 1.18, 0.52); L.core.position.set(0, 0, 0.12);
-  L.lip = meshOf(new THREE.TorusGeometry(0.40, 0.055, 8, 24), MAT.silver); L.lip.position.set(0, 0, 0.115);
-  L.stoneG.add(L.bezel, L.lip, L.core);
+  L.stoneG.rotation.y = Math.PI / 4;
+  L.stoneBack = meshOf(new THREE.CylinderGeometry(0.31, 0.31, 0.12, 28), MAT.silverMatte);
+  L.stoneBack.rotation.x = Math.PI / 2; L.stoneBack.scale.set(0.82, 1, 1.12); L.stoneBack.position.z = 0.02;
+  L.stoneRim = meshOf(new THREE.TorusGeometry(0.31, 0.032, 10, 32), MAT.silverMatte);
+  L.stoneRim.scale.set(0.82, 1.12, 1); L.stoneRim.position.z = 0.082;
+  L.stoneCore = meshOf(new THREE.IcosahedronGeometry(0.19, 1), MAT.blackStone);
+  L.stoneCore.scale.set(0.78, 1.15, 0.55); L.stoneCore.rotation.z = 0.14; L.stoneCore.position.z = 0.10;
+  L.stoneG.add(L.stoneBack, L.stoneRim, L.stoneCore);
   /* mīzāb: wood and gold variants share geometry, different materials */
   L.mizabWoodG = mizabGroup(MAT.wood); L.mizabGoldG = mizabGroup(MAT.gold);
   L.mizabWoodG.rotation.z = 0.17; L.mizabGoldG.rotation.z = 0.17;
@@ -1302,7 +1338,7 @@
   /* Ḥijr: early-stone and late-marble materials on the same geometry; floor too */
   L.hijrMatEarly = new THREE.MeshStandardMaterial({ color: 0xbcb096, roughness: 0.78, metalness: 0.02, envMapIntensity: 0.1 });
   L.hijrMatLate = new THREE.MeshStandardMaterial({ color: 0xebe6da, roughness: 0.38, metalness: 0.03, envMapIntensity: 0.4 });
-  L.hijrFloorMat = new THREE.MeshStandardMaterial({ color: 0xd9d2c2, roughness: 0.6, metalness: 0.02, envMapIntensity: 0.2 });
+  L.hijrFloorMat = new THREE.MeshStandardMaterial({ color: 0xcfc4a9, roughness: 0.62, metalness: 0.02, envMapIntensity: 0.2 });
   /* veined white marble for the bowl wall (Thassos-like veining, warmed) */
   var MARBLE_TEX = makeTex(512, 512, function (g, w, h) {
     g.fillStyle = '#f0ece2'; g.fillRect(0, 0, w, h);
@@ -1325,32 +1361,51 @@
   L.hijrPlinth = meshOf(HIJR_GEO.plinth, L.hijrCapMat);
   L.hijrFloor = meshOf(HIJR_GEO.floor, L.hijrFloorMat); L.hijrFloor.position.y = 0.075; L.hijrFloor.castShadow = false; L.hijrFloor.receiveShadow = true;
   L.hijrGroup.add(L.hijrWall, L.hijrCap, L.hijrPlinth, L.hijrFloor);
-  /* the two wooden gates that close the gaps between the wall ends and the
-     Kaaba corners (KAA-018): short slatted panels, shown closed */
+  /* the two short wooden gates that close the corner openings between the
+     ḥijr wall and the Kaaba (KAA-018): each spans from the Kaaba corner to
+     the outer wall tip (~2.4 m), about 1.28 m high — two leaves of vertical
+     boards with rails, a centre seam and a ring latch, simple barriers, not
+     grand doors (Saudipedia; Umrah Guide). */
   L.hijrGateMat = new THREE.MeshStandardMaterial({ color: 0x4a3119, roughness: 0.78, metalness: 0.02, envMapIntensity: 0.1 });
   L.hijrGateMatD = new THREE.MeshStandardMaterial({ color: 0x2c1d0e, roughness: 0.85, metalness: 0.02, envMapIntensity: 0.06 });
   L.hijrGates = [];
+  /* the outer tip of the crescent wall (phi = sweepOut): the gate spans the
+     opening from the Kaaba corner to this tip, so the whole original strip is
+     enclosed inside the ḥijr (the earlier build put it at the inner tip and
+     left the corner of the Kaaba area outside) */
+  var gateTip = hijrPt(HIJR.rOut, HIJR.sweepOut);
   [-1, 1].forEach(function (sg) {
-    /* gap between the Kaaba corner (0, sg*zN) and the wall's inner tip */
-    var gx0 = 0, gz0 = sg * HOUSE.zN, gx1 = HIJR.tipX, gz1 = sg * HIJR.tipZ;
-    var glen = Math.hypot(gx1 - gx0, gz1 - gz0);
-    var gmx = (gx0 + gx1) / 2, gmz = (gz0 + gz1) / 2;
+    var gx0 = 0, gz0 = sg * HOUSE.zN, gx1 = gateTip[0], gz1 = sg * gateTip[1];
+    var glen = Math.hypot(gx1 - gx0, gz1 - gz0);  /* ~2.0 m, corner to wall tip */
     var grot = -Math.atan2(gz1 - gz0, gx1 - gx0);
     var gg = new THREE.Group();
-    gg.position.set(gmx, 0, gmz); gg.rotation.y = grot;
-    var fr = new THREE.Mesh(BOX, L.hijrGateMat); fr.scale.set(glen, 0.1, 0.09); fr.position.y = 1.22; gg.add(fr);
-    var fr2 = new THREE.Mesh(BOX, L.hijrGateMat); fr2.scale.set(glen, 1.2, 0.05); fr2.position.y = 0.62; fr2.visible = false;
-    var nP = 7;
-    for (var gi = 0; gi < nP; gi++) {
-      var px = -glen / 2 + 0.1 + (glen - 0.2) * gi / (nP - 1);
-      var st = new THREE.Mesh(BOX, L.hijrGateMat); st.scale.set(0.05, 1.14, 0.04); st.position.set(px, 0.64, 0); gg.add(st);
-      var fv = new THREE.Mesh(BOX, L.hijrGateMatD); fv.scale.set(0.03, 1.08, 0.02); fv.position.set(px + 0.075, 0.62, 0.035); gg.add(fv);
-      var fv2 = fv.clone(); fv2.position.z = -0.035; gg.add(fv2);
-    }
-    [0.35, 0.95].forEach(function (yy) {
-      var rl = new THREE.Mesh(BOX, L.hijrGateMat); rl.scale.set(glen, 0.07, 0.045); rl.position.set(0, yy, 0.025); gg.add(rl);
+    gg.position.set((gx0 + gx1) / 2, 0, (gz0 + gz1) / 2); gg.rotation.y = grot;
+    /* two leaves, each ~1.07 m wide, meeting at the centre */
+    [-1, 1].forEach(function (leafSg) {
+      var lw = glen / 2 - 0.03;
+      var lx = leafSg * (glen / 4);
+      var leaf = new THREE.Mesh(BOX, L.hijrGateMat);
+      leaf.scale.set(lw, 1.22, 0.06); leaf.position.set(lx, 0.67, 0); gg.add(leaf);
+      /* vertical board seams */
+      for (var b = 1; b < 4; b++) {
+        var bx = lx - lw / 2 + (lw * b) / 4;
+        var seam = new THREE.Mesh(BOX, L.hijrGateMatD);
+        seam.scale.set(0.025, 1.18, 0.07); seam.position.set(bx, 0.67, 0); gg.add(seam);
+      }
+      /* horizontal battens: top, middle and bottom */
+      [0.14, 0.67, 1.20].forEach(function (yy) {
+        var bat = new THREE.Mesh(BOX, L.hijrGateMatD);
+        bat.scale.set(lw, 0.075, 0.085); bat.position.set(lx, yy, 0); gg.add(bat);
+      });
+      /* outer stile and a small ring latch near the centre seam */
+      var stile = new THREE.Mesh(BOX, L.hijrGateMat);
+      stile.scale.set(0.07, 1.24, 0.075); stile.position.set(lx + leafSg * (lw / 2 - 0.035), 0.67, 0); gg.add(stile);
+      var ring = new THREE.Mesh(new THREE.TorusGeometry(0.055, 0.016, 6, 14), MAT.goldSoft);
+      ring.position.set(lx - leafSg * (lw / 2 - 0.14), 0.72, 0.055); gg.add(ring);
     });
-    gg.add(fr2);
+    /* a low marble sill under the gate */
+    var sill = new THREE.Mesh(BOX, MAT.marble);
+    sill.scale.set(glen + 0.10, 0.08, 0.22); sill.position.set(0, 0.04, 0); gg.add(sill);
     L.hijrGroup.add(gg); L.hijrGates.push(gg);
   });
 
@@ -1431,7 +1486,7 @@
     mbox(g, 2.50, 3.56, 0.24, 0, 1.62, 0.02, recM);
     mbox(g, 2.30, 0.30, 0.10, 0, 3.30, 0.10, frameM);            /* head band */
     mbox(g, 2.14, 0.11, 0.035, 0, 3.30, 0.158, ringM);            /* gold rule in the head band */
-    mbox(g, 2.72, 0.22, 0.56, 0, -0.10, 0.10, sillM);            /* threshold */
+    mbox(g, 2.72, 0.22, 0.26, 0, -0.10, -0.02, sillM);           /* threshold */
     /* the two leaves, each with three sunk panels (coupé outline) */
     [-0.462, 0.462].forEach(function (lx) {
       mbox(g, 0.90, 3.02, 0.10, lx, 1.56, 0.115, leafM);
@@ -1554,8 +1609,8 @@
   /* apply the live state to the meshes */
   var MIX_SIG = '', MU = 512;
   function mixCloth() {
-    var w = { pale: LIVE.cover.pale || 0, red: LIVE.cover.red || 0, green: LIVE.cover.green || 0, black: LIVE.cover.black || 0 };
-    var order = ['pale', 'red', 'green', 'black'];
+    var w = { pale: LIVE.cover.pale || 0, black: LIVE.cover.black || 0 };
+    var order = ['pale', 'black'];
     var first = 'black', second = null, w1 = 0, w2 = 0;
     order.forEach(function (k) { var v = w[k] || 0; if (v >= w1) { second = first; w2 = w1; first = k; w1 = v; } else if (v > w2) { second = k; w2 = v; } });
     var sig = first + '|' + (second || '') + '|' + w2.toFixed(2);
@@ -1652,11 +1707,18 @@
     /* doors: main at NE; west door (Zubayr) at SW */
     var doorY = S.doorY;
     L.door.visible = !open;
-    L.door.position.set(HOUSE.doorX, doorY, zN + 0.2);
+    L.door.position.set(HOUSE.doorX, doorY, zN + 0.06);
     var wd = S.west;
     L.west.visible = !open && wd > 0.03;
-    L.west.position.set(HOUSE.doorX, doorY, zS - 0.2);
+    L.west.position.set(HOUSE.doorX, doorY, zS - 0.06);
     L.west.scale.set(1, Math.max(0.03, wd), 1);
+    /* the walled-up western doorway (al-Hajjaj onward) */
+    var seal = Math.max(0, Math.min(1, S.sealed || 0));
+    L.westSeal.visible = !open && seal > 0.02;
+    if (L.westSeal.visible) {
+      L.westSeal.position.set(HOUSE.doorX, 0, zS - 0.02);
+      L.westSeal.scale.set(1, Math.max(0.01, seal), 1);
+    }
     /* metal: wood -> gold */
     var gk = Math.max(0, Math.min(1, S.doorGold));
     [L.door, L.west].forEach(function (d) {
@@ -1666,15 +1728,19 @@
       lm.color.setHex(WOODC.leaf).lerp(new THREE.Color(GOLDC.leaf), gk);
       lm.roughness = 0.78 - 0.42 * gk; lm.metalness = 0.02 + 0.74 * gk; lm.envMapIntensity = 0.08 + 0.55 * gk;
     });
-    /* sitara: the embroidered curtain hung ABOVE the door (not over it) —
-       from the door head up to the hizam — from the Ottoman late phase, on
-       the cloth only */
+    /* sitara: the embroidered curtain hung OVER the door — from just under
+       the hizam (two-thirds up the cloth) down past the sill, about 3.5 m
+       wide — from the Ottoman late phase, on the cloth only (KAA-021). It
+       covers the door; the kiswah lens lifts it with the cloth. */
     L.sitara.visible = S.late > 0.04 && kv > 0.5;
-    var siW = 2.9;
-    var siBot = S.doorY + HOUSE.doorH + 0.35, siTop = Math.min(H - 0.9, 9.4);
+    var siW = 3.5;
+    var siTop = H * (1 - 392 / 1024);            /* just under the hizam */
+    var siBot = Math.max(1.85, S.doorY - 0.28);  /* just below the door frame */
     var siH = Math.max(0.05, (siTop - siBot) * S.late);
     L.sitara.scale.set(siW, siH, 0.04);
-    L.sitara.position.set(HOUSE.doorX, siBot + siH / 2, zN + 0.065 + HOUSE.t * 0.06);
+    L.sitara.position.set(HOUSE.doorX, siTop - siH / 2, zN + 0.27);
+    liveSitaraM.opacity = Math.max(0, Math.min(1, kv * cop));
+    liveSitaraM.depthWrite = ghost < 0.02;
     L.sitaraEdge.visible = false;
     /* gold rings on the cloth along the top of the shadharwan: the ropes
        that lash the kiswah (KAA-020) */
@@ -1683,8 +1749,8 @@
       L.goldRings.position.y = 0.9;
       L.goldRings.scale.set(1, S.shad, 1);
     }
-    /* Black Stone at NE corner */
-    L.stoneG.position.set(xE - 0.06, 1.5, zN + 0.03);
+    /* Black Stone at the eastern corner */
+    L.stoneG.position.set(xE, 1.5, zN);
     /* mīzāb: pick the dominant metal */
     L.mizabWoodG.visible = !open && S.mizabGold < 0.5;
     L.mizabGoldG.visible = !open && S.mizabGold >= 0.5;
@@ -1718,7 +1784,7 @@
       L.hijrMat.color.setHex(0xcfc6b3).lerp(new THREE.Color(0xffffff), S.late);
       L.hijrMat.roughness = 0.78 - 0.40 * S.late; L.hijrMat.envMapIntensity = 0.1 + 0.4 * S.late;
       L.hijrCapMat.color.setHex(0xa89c84).lerp(new THREE.Color(0xd8d0be), S.late);
-      L.hijrFloorMat.color.setHex(0xd2c9b4).lerp(new THREE.Color(0xeee8da), S.late);
+      L.hijrFloorMat.color.setHex(0xcfc4a9).lerp(new THREE.Color(0xe2d8c1), S.late);
     }
     /* the reveal hologram: ONLY the missing strip (KAA-006). It exists where
        the House is smaller than the full foundation (Quraysh onward, the
@@ -1827,6 +1893,7 @@
     LIVE.xW = easeVal(LIVE.xW, T.xW, k);
     LIVE.h = easeVal(LIVE.h, T.h, k);
     LIVE.doorY = easeVal(LIVE.doorY, T.doorY, k);
+    LIVE.sealed = easeVal(LIVE.sealed || 0, T.sealed || 0, k);
     LIVE.west = easeVal(LIVE.west, T.west, k);
     LIVE.hatim = easeVal(LIVE.hatim, T.hatim, k);
     LIVE.shad = easeVal(LIVE.shad, T.shad, k);
@@ -1841,7 +1908,7 @@
     LIVE.mataf = T.mataf;
     LIVE.matafK = T.mataf === 'late' ? Math.min(1, (LIVE.matafK || 0) + (1 - (LIVE.matafK || 0)) * k * 1.4) : 0;
     LIVE.p6 = easeVal(LIVE.p6 || 0, T.p6 || 0, k);
-    ['stone', 'pale', 'red', 'green', 'black'].forEach(function (c) {
+    ['stone', 'pale', 'black'].forEach(function (c) {
       LIVE.cover[c] = easeVal(LIVE.cover[c] || 0, T.cover[c] || 0, k);
     });
     /* the three lenses are viewer state, shared across eras */
@@ -1999,8 +2066,10 @@
       director.setLimits(LIMITS[idx]);
       director.setKeepOut(houseKeepOuts(ERAS[idx]));
       if (ERAS[idx].state.prec) setPrec(ERAS[idx].state.prec, false); else if (precLive.cur) showOnlyPrec(null);
+      if (ERAS[idx].id === 'ibrahim') { LENS.inside = false; LENS.reveal = false; window.__kaabaHighlight = false; }
       paintErasDialog();
       paintLenses();
+      closeHsCard();
     }
     if (fromUser) jumpToEra(idx);
   }
@@ -2029,60 +2098,94 @@
     var S = E.state;
     var half = Math.max(Math.abs(S.xW), HOUSE.xE) * 0.76 + HOUSE.zN * 0.72 + 0.7;
     var out = [{ x0: -half, x1: half, z0: -half, z1: half, y0: -1, y1: S.h + 1.2 }];
-    if (S.hatim > 0.5) out.push({ x0: -15.6, x1: -5.2, z0: -8.2, z1: 8.2, y0: -1, y1: 2.4 });
+    if (S.hatim > 0.5) out.push({ x0: -16.4, x1: -5.2, z0: -8.4, z1: 8.4, y0: -1, y1: 2.4 });
     return out;
   }
 
   /* ------------------------------ labels
-     Short plates pinned to the model: a paper note with a brass tick. Era
-     indices: 0 Ibrāhīm · 1 Quraysh · 2 Ibn al-Zubayr · 3 al-Ḥajjāj ·
-     4 Ottoman · 5 Saudi · 6 present. Each era carries its date plate plus a
-     few short notes; the reveal hologram adds its own three. */
+     Hotspot pins like the reference plate: a gold dot on the feature and a
+     compact dark pill carrying its name; clicking one opens a card with the
+     Arabic name and a short graded note. The era date plate stays at the
+     top; the reveal and inside lenses add their own notes. Era indices:
+     0 Ibrāhīm · 1 Quraysh · 2 Ibn al-Zubayr · 3 al-Ḥajjāj · 4 Ottoman ·
+     5 Saudi · 6 present. */
+  function lpw(x, y, z) { var p = lp(x, z); return [p[0], y, p[1]]; }
   var LABELS = [
-    /* 0 · Ibrāhīm (reported) */
+    /* era date plates */
     { k: 'ibEra', at: [0, 7.2, 0], ph: [0], cls: 'is-event', tr: [0.02, 0.9],
-      en: 'reported tradition (al-Azraqī) · a roofless wall about nine cubits (~4.5 m)', ur: 'روایت (ازرقی) · بے چھت دیوار تقریباً نو ہاتھ (۴٫۵ میٹر)' },
-    { k: 'ibNote', at: [-6.3, 4.6, 6.3], ph: [0], cls: '', tr: [0.14, 0.56],
-      en: 'the full foundation · the Ḥijr strip stands inside the walls', ur: 'پوری بنیاد · حجر کا حصہ دیواروں کے اندر' },
-    { k: 'ibOpen', at: [6.2, 2.6, 1.6], ph: [0], cls: '', tr: [0.42, 0.88],
-      en: 'two ground-level openings · no roof, no covering, no mīzāb', ur: 'زمین پر دو کھلے راستے · نہ چھت، نہ غلاف، نہ میزاب' },
-
-    /* 1 · Quraysh */
+      en: 'reported tradition (al-Azraqī) · a roofless wall about nine cubits (~4.4 m)', ur: 'روایت (ازرقی) · بے چھت دیوار تقریباً نو ہاتھ (۴٫۴ میٹر)' },
     { k: 'qzEra', at: [0, 11.6, 0], ph: [1], cls: 'is-event', tr: [0.02, 0.96], en: 'c. 605 CE · Quraysh rebuild the House', ur: 'تقریباً ۶۰۵ء · قریش نے گھر دوبارہ بنایا' },
-    { k: 'qzHeight', at: [5.6, 6.4, -4.4], ph: [1], cls: '', tr: [0.08, 0.42], en: '18 cubits · about 9 m · approximate', ur: '۱۸ ہاتھ · تقریباً ۹ میٹر · اندازہ' },
-    { k: 'qzHijr', at: [-9.8, 2.0, 9.8], ph: [1], cls: '', tr: [0.3, 0.62], en: 'the Ḥijr · the crescent bowl outside the walls, closed by a gate at each end', ur: 'حجر · دیواروں سے باہر ہلالی احاطہ، دونوں سرے پر پھاٹک' },
-    { k: 'qzDoor', at: [6.2, 5.2, 1.6], ph: [1], cls: '', tr: [0.56, 0.82], en: 'the door raised above the ground', ur: 'دروازہ زمین سے اونچا' },
-    { k: 'qzStone', at: [8.44, 2.0, -0.65], ph: [1], cls: '', tr: [0.7, 0.96], en: 'the Black Stone · eastern corner', ur: 'حجرِ اسود · مشرقی کونہ' },
-
-    /* 2 · Ibn al-Zubayr */
     { k: 'zuEra', at: [0, 15.6, 0], ph: [2], cls: 'is-event', tr: [0.03, 0.96], en: '64 AH / 683 CE · Ibn al-Zubayr (RA) builds on the full foundation', ur: '۶۴ ہجری / ۶۸۳ء · ابن زبیر رضی اللہ عنہ نے پوری بنیاد پر تعمیر کی' },
-    { k: 'zuStrip', at: [-6.3, 9.6, 6.3], ph: [2], cls: '', tr: [0.12, 0.42], en: 'the Ḥijr strip brought inside · about 27 cubits high', ur: 'حجر کا حصہ گھر میں شامل · تقریباً ۲۷ ہاتھ بلند' },
-    { k: 'zuDoors', at: [6.2, 2.4, 1.6], ph: [2], cls: '', tr: [0.52, 0.82], en: 'two doors at ground level, facing one another', ur: 'زمین پر دو دروازے، آمنے سامنے' },
-    { k: 'zuWall', at: [-15.5, 3.6, 13.5], ph: [2], cls: '', tr: [0.22, 0.56], en: 'a low lamp-wall · one low colonnade (reported from ʿUmar and ʿUthmān, RA)', ur: 'کم چراغ والی دیوار · ایک نیچا رواق (عمر اور عثمان رضی اللہ عنہما سے منقول)' },
-
-    /* 3 · al-Ḥajjāj */
     { k: 'hjEra', at: [0, 15.6, 0], ph: [3], cls: 'is-event', tr: [0.03, 0.96], en: '73–74 AH / 692–694 · al-Ḥajjāj restores the Quraysh line', ur: '۷۳–۷۴ ہجری / ۶۹۲–۶۹۴ · حجاج نے قریش والی بنیاد پر لوٹایا' },
-    { k: 'hjDoor', at: [6.2, 5.6, 1.6], ph: [3], cls: '', tr: [0.14, 0.46], en: 'one raised door · the western door closed', ur: 'ایک دروازہ اونچا · مغربی دروازہ بند' },
-    { k: 'hjStrip', at: [-9.8, 2.0, 9.8], ph: [3], cls: '', tr: [0.54, 0.88], en: 'the Ḥijr outside again · a crescent bowl with a gate at each end', ur: 'حجر پھر باہر · ہلالی احاطہ، دونوں سرے پر پھاٹک' },
-
-    /* 4 · Ottoman */
     { k: 'otEra', at: [0, 15.6, 0], ph: [4], cls: 'is-event', tr: [0.03, 0.96], en: '1039–1040 AH / 1629–1631 · Sultan Murād IV rebuilds after the flood', ur: '۱۰۳۹–۱۰۴۰ ہجری / ۱۶۲۹–۱۶۳۱ · سیلاب کے بعد سلطان مراد چہارم کی تعمیر' },
-    { k: 'otMizab', at: [-5.0, 14.4, 4.2], ph: [4], cls: '', tr: [0.08, 0.4], en: 'gold mīzāb over the Ḥijr · marble base (shadharwān)', ur: 'حجر کی طرف سنہری میزاب · سنگ مرمر کی بنیاد' },
-    { k: 'otArc', at: [-21, 8.0, -18], ph: [4], cls: '', tr: [0.26, 0.58], en: 'stone arcade · seven minarets reported', ur: 'پتھر کا رواق · سات مینار منقول' },
-    { k: 'otDoor', at: [6.2, 5.8, 1.6], ph: [4], cls: '', tr: [0.62, 0.92], en: 'the door · renewed in later centuries', ur: 'دروازہ · بعد کی صدیوں میں نیا' },
-
-    /* 5 · Saudi */
     { k: 'saEra', at: [0, 15.6, 0], ph: [5], cls: 'is-event', tr: [0.03, 0.96], en: '1377 AH / 1957 · King Saʿūd restores the roof and the marble', ur: '۱۳۷۷ ہجری / ۱۹۵۷ · شاہ سعود نے چھت اور سنگ مرمر کی مرمت کی' },
-    { k: 'saDoor', at: [6.2, 6.2, 1.6], ph: [5], cls: '', tr: [0.12, 0.42], en: 'the door renewed in the 20th century · gold', ur: 'بیسویں صدی میں نیا دروازہ · سونے کا' },
-    { k: 'saMina', at: [-27, 30, -13], ph: [5], cls: '', tr: [0.4, 0.72], en: 'the precinct enlarged · eleven minarets reported', ur: 'حرم وسیع ہوا · گیارہ مینار منقول' },
-    { k: 'saKiswa', at: [5.4, 10.4, -3.8], ph: [5], cls: '', tr: [0.66, 0.94], en: 'the black covering · the colour varied in earlier ages', ur: 'سیاہ غلاف · پہلے رنگ بدلتا رہا' },
-
-    /* 6 · present */
-    { k: 'prEra', at: [0, 15.8, 0], ph: [6], cls: 'is-event', tr: [0.03, 0.84], en: 'today · the largest precinct · thirteen minarets reported', ur: 'آج · سب سے بڑا حرم · تیرہ مینار منقول' },
-    { k: 'prMataf', at: [12.5, 1.6, -13.5], ph: [6], cls: '', tr: [0.2, 0.48], en: 'the maṭāf · white marble · the circuit rings', ur: 'مطاف · سفید سنگ مرمر · طواف کے دائرے' },
-    { k: 'prHijr', at: [-9.8, 2.0, 9.8], ph: [6], cls: '', tr: [0.52, 0.76], en: 'the Ḥijr · a crescent bowl reaching 8.46 m from the wall · 1.33 m high · a gate at each end', ur: 'حجر · ہلالی احاطہ جو دیوار سے ۸٫۴۶ میٹر دور تک جاتا ہے · ۱٫۳۳ میٹر بلند · دونوں سرے پر پھاٹک' },
-    { k: 'prDoor', at: [6.2, 6.8, 1.6], ph: [6], cls: '', tr: [0.76, 0.97], en: 'the door 2.13 m above the ground · all dimensions approximate', ur: 'دروازہ زمین سے ۲٫۱۳ میٹر اوپر · تمام ناپ تقریباً' }
+    { k: 'prEra', at: [0, 15.8, 0], ph: [6], cls: 'is-event', tr: [0.03, 0.84], en: 'today · the largest precinct · thirteen minarets reported', ur: 'آج · سب سے بڑا حرم · تیرہ مینار منقول' }
   ];
+
+  /* a hotspot on a wall face shows only when the camera is on that side of
+     the House (the doorway and the Black Stone do not float through the
+     back wall) */
+  function facing(at, nx, nz) {
+    return function (env) {
+      if (LENS.reveal || LENS.inside) return false;
+      var c = env.camera.position;
+      return (c.x - at[0]) * nx + (c.z - at[2]) * nz > 0;
+    };
+  }
+  var DIAG = Math.SQRT1_2;
+
+  /* hotspot pins: one set per era, anchored to the era's own massing */
+  ERAS.forEach(function (E, ei) {
+    var S = E.state, H = S.h, xW = S.xW, xE = HOUSE.xE, zN = HOUSE.zN, zS = HOUSE.zS;
+    var dY = S.doorY;
+    /* Black Stone — always */
+    var atStone = lpw(xE + 0.12, 1.95, zN + 0.12);
+    LABELS.push({ k: 'hsStone_' + ei, ph: [ei], anchor: 'dot', at: atStone, when: facing(atStone, 1, 0),
+      en: 'Hajar al-Aswad (Black Stone)', ur: 'حجرِ اسود', ar: 'الحجر الأسود',
+      descEn: 'Set into the eastern corner about 1.5 m above the ground in an oval silver frame; tawaf begins and ends level with it (KAA-007).',
+      descUr: 'مشرقی کونے میں زمین سے تقریباً ۱٫۵ میٹر بلندی پر بیضوی چاندی کے حلقے میں جڑا ہوا؛ طواف یہیں سے شروع اور یہیں ختم ہوتا ہے (KAA-007)۔' });
+    /* Main door — always; the note changes with the era */
+    var dEn, dUr;
+    if (ei === 0) { dEn = 'The reported enclosure had two ground-level openings, opposite one another; the eastern one is shown here (KAA-003).'; dUr = 'منقول احاطے میں زمین کی سطح پر آمنے سامنے دو کھلے راستے تھے؛ یہاں مشرقی راستہ دکھایا گیا ہے (KAA-003)۔'; }
+    else if (ei === 1) { dEn = 'The single door on the north-eastern wall, raised about 2.1 m above the ground — four cubits and a span (reported) (KAA-005, KAA-017).'; dUr = 'شمال مشرقی دیوار پر ایک دروازہ، زمین سے تقریباً ۲٫۱ میٹر اونچا — چار ہاتھ اور بالشت (منقول) (KAA-005، KAA-017)۔'; }
+    else if (ei === 2) { dEn = 'Two doors at ground level, facing one another — the eastern entrance and the western exit (KAA-013, KAA-017).'; dUr = 'زمین کی سطح پر آمنے سامنے دو دروازے — مشرقی داخلہ اور مغربی راستہ (KAA-013، KAA-017)۔'; }
+    else if (ei === 3) { dEn = 'The eastern door raised again; the western door walled up (KAA-015, KAA-017).'; dUr = 'مشرقی دروازہ پھر اونچا کیا گیا؛ مغربی دروازہ بند کر دیا گیا (KAA-015، KAA-017)۔'; }
+    else if (ei === 4) { dEn = 'The door on the north-eastern wall, raised about 2.1 m above the ground; renewed in later centuries (KAA-017, KAA-025).'; dUr = 'شمال مشرقی دیوار پر دروازہ، زمین سے تقریباً ۲٫۱ میٹر اونچا؛ بعد کی صدیوں میں نیا ہوا (KAA-017، KAA-025)۔'; }
+    else if (ei === 5) { dEn = 'The door renewed in the 20th century; accounts differ on the year and the metal (KAA-025).'; dUr = 'بیسویں صدی میں دروازہ نیا ہوا؛ سال اور دھات کے بارے میں روایتیں مختلف ہیں (KAA-025)۔'; }
+    else { dEn = 'The gold door, about 3.1 m high and 1.9 m wide, set 2.13 m above the ground; the sitara hangs over it (KAA-017, KAA-021).'; dUr = 'سونے کا دروازہ، تقریباً ۳٫۱ میٹر بلند اور ۱٫۹ میٹر چوڑا، زمین سے ۲٫۱۳ میٹر اوپر؛ اس پر ستارہ لٹکا ہے (KAA-017، KAA-021)۔'; }
+    var atDoor = lpw(HOUSE.doorX, dY + 2.9, zN + 0.35);
+    LABELS.push({ k: 'hsDoor_' + ei, ph: [ei], anchor: 'dot', at: atDoor, when: facing(atDoor, DIAG, DIAG),
+      en: 'Bab ar-Rahmah (Main Door)', ur: 'باب الرحمہ (بڑا دروازہ)', ar: 'باب الرحمة', descEn: dEn, descUr: dUr });
+    /* Hijr — when it stands outside */
+    if (S.hatim > 0.5) {
+      LABELS.push({ k: 'hsHijr_' + ei, ph: [ei], anchor: 'dot', at: lpw(xW - 9.6, 1.8, 0),
+        en: 'Hijr Ismail (Al-Hatim)', ur: 'حجرِ اسماعیل (حطیم)', ar: 'حجر إسماعيل',
+        descEn: 'The crescent wall on the north-west side, about 1.33 m high, marking the part of Ibrahim’s foundation left outside the walls; 8.46 m from the wall at its middle, with a short wooden gate at each end (KAA-006, KAA-018).',
+        descUr: 'شمال مغربی طرف ہلالی دیوار، تقریباً ۱٫۳۳ میٹر بلند، جو ابراہیم علیہ السلام کی بنیاد کے اس حصے کی نشاندہی کرتی ہے جو دیواروں سے باہر رہ گیا؛ درمیان میں دیوار سے ۸٫۴۶ میٹر دور، دونوں سرے پر چھوٹا لکڑی کا پھاٹک (KAA-006، KAA-018)۔' });
+    }
+    /* Mizab — when present */
+    if (S.mizab !== 'none') {
+      var gold = S.mizab === 'gold';
+      LABELS.push({ k: 'hsMizab_' + ei, ph: [ei], anchor: 'dot', at: lpw(xW - 0.4, H + 0.7, 0),
+        en: 'Meezab-e-Rahmah', ur: 'میزابِ رحمت', ar: 'ميزاب الرحمة',
+        descEn: gold ? 'The gilded roof spout draining rainwater toward the Ḥijr; the present gilded form belongs to the later rebuilding (KAA-019).' : 'The roof spout draining rainwater toward the Ḥijr, first added when Quraysh roofed the House (KAA-019).',
+        descUr: gold ? 'سنہری میزاب جو چھت کا پانی حجر کی طرف بہاتا ہے؛ موجودہ سنہری شکل بعد کی تعمیر سے ہے (KAA-019)۔' : 'چھت کا میزاب جو پانی حجر کی طرف بہاتا ہے، قریش نے پہلی بار چھت بناتے وقت لگایا (KAA-019)۔' });
+    }
+    /* Western doorway — open in Zubayr, walled up from al-Hajjaj onward */
+    if (S.west > 0.5 || S.sealed > 0.5) {
+      var openW = S.west > 0.5;
+      var atWest = lpw(HOUSE.doorX, dY + 2.9, zS - 0.35);
+      LABELS.push({ k: 'hsWest_' + ei, ph: [ei], anchor: 'dot', at: atWest, when: facing(atWest, -DIAG, -DIAG),
+        en: 'Western Doorway', ur: 'مغربی دروازہ', ar: 'الباب الغربي',
+        descEn: openW ? 'The western door at ground level, facing the eastern door (KAA-013).' : 'The western door, walled up by al-Ḥajjāj; its outline remains in the wall (KAA-015).',
+        descUr: openW ? 'زمین کی سطح پر مغربی دروازہ، مشرقی دروازے کے سامنے (KAA-013)۔' : 'مغربی دروازہ، جسے حجاج نے بند کر دیا؛ اس کا نشان دیوار میں باقی ہے (KAA-015)۔' });
+    }
+    /* Maqam — always */
+    LABELS.push({ k: 'hsMaqam_' + ei, ph: [ei], anchor: 'dot', at: [MAQAM[0], 2.8, MAQAM[1]],
+      en: 'Maqam Ibrahim', ur: 'مقامِ ابراہیم', ar: 'مقام إبراهيم',
+      descEn: 'The station of Ibrahim (PBUH), where he stood while raising the walls; the gilded enclosure is a later form (KAA-008).',
+      descUr: 'مقامِ ابراہیم علیہ السلام، جہاں آپ دیواریں اٹھاتے وقت کھڑے تھے؛ سنہری احاطہ بعد کی شکل ہے (KAA-008)۔' });
+  });
 
   /* the reveal set: with the hologram on, the gold volume marks ONLY the
      missing strip — the part of the full foundation Quraysh left outside the
@@ -2115,19 +2218,72 @@
       ur: 'اندر · تین لکڑی کے ستون چھت کو سہارا دیتے ہیں؛ شامی کونے کی سیڑھی چھت تک جاتی ہے',
       when: function () { return LENS.inside === true; } });
   });
+
+  /* the hotspot card: opened by clicking a dot-and-pill label */
+  var activeHs = null;
+  var hsCard = document.createElement('div');
+  hsCard.id = 'hsCard'; hsCard.className = 'hs-card'; hsCard.hidden = true;
+  hsCard.innerHTML = '<button class="hs-close" type="button" aria-label="close">×</button><div class="hs-ar"></div><div class="hs-title"></div><div class="hs-desc"></div>';
+  document.body.appendChild(hsCard);
+  function isUr() { return document.body.classList.contains('is-ur') || document.documentElement.dir === 'rtl'; }
+  function paintHsCard(l) {
+    var ur = isUr();
+    hsCard.querySelector('.hs-ar').textContent = l.ar || '';
+    hsCard.querySelector('.hs-title').textContent = ur ? l.ur : l.en;
+    hsCard.querySelector('.hs-desc').textContent = ur ? l.descUr : l.descEn;
+    hsCard.querySelector('.hs-close').setAttribute('aria-label', ur ? 'بند کریں' : 'close');
+  }
+  /* on a phone the deck is taller than its token; park the card just above
+     the real deck rather than under it */
+  function placeHsCard() {
+    if (!hsCard || hsCard.hidden) return;
+    if (window.innerWidth <= 700) {
+      var deck = document.getElementById('deck');
+      var lensEl = document.getElementById('lenses');
+      var top = deck ? deck.getBoundingClientRect().top : window.innerHeight;
+      if (lensEl) top = Math.min(top, lensEl.getBoundingClientRect().top);
+      hsCard.style.bottom = Math.max(12, window.innerHeight - top + 10) + 'px';
+    } else {
+      hsCard.style.bottom = '';
+    }
+  }
+  /* the real deck height (row + caption) for the plates that sit above it */
+  function syncDeckH() {
+    var deck = document.getElementById('deck');
+    if (!deck) return;
+    document.documentElement.style.setProperty('--deck-real', Math.round(deck.getBoundingClientRect().height) + 'px');
+  }
+  syncDeckH(); window.addEventListener('resize', syncDeckH);
+  function openHsCard(l) { activeHs = l; paintHsCard(l); hsCard.hidden = false; document.body.classList.add('hs-open'); placeHsCard(); }
+  function closeHsCard() { activeHs = null; hsCard.hidden = true; document.body.classList.remove('hs-open'); }
+  window.addEventListener('resize', placeHsCard);
+  hsCard.querySelector('.hs-close').addEventListener('click', function (e) { e.stopPropagation(); closeHsCard(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && activeHs) closeHsCard(); });
+
   function mkLabel(txt, cls) { return ENGINE.labels.mkLabel(labelBox, txt, cls); }
+  function mkHotspot(l) {
+    var d = mkLabel(l.en, 'is-hotspot');
+    d.setAttribute('role', 'button');
+    d.setAttribute('tabindex', '0');
+    d.addEventListener('click', function (e) { e.stopPropagation(); openHsCard(l); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openHsCard(l); } });
+    return d;
+  }
   var LANDL = LABELS.map(function (l) {
-    var node = mkLabel(l.en, l.cls);
+    var node = l.anchor === 'dot' ? mkHotspot(l) : mkLabel(l.en, l.cls);
     /* an era note steps aside while a lens is on: the lens carries its own
        notes, and the date plate stays. A lens note is shown only with its
        lens on (checked live in its own when). */
     var when = l.when || function () {
       if (!(LENS.reveal || LENS.inside)) return true;
-      return l.cls.indexOf('is-event') >= 0;
+      return (l.cls || '').indexOf('is-event') >= 0;
     };
-    return { el: node, v: new THREE.Vector3(l.at[0], l.at[1], l.at[2]), k: l.k, ph: l.ph, tRange: l.tr, def: l, when: when };
+    return { el: node, v: new THREE.Vector3(l.at[0], l.at[1], l.at[2]), k: l.k, ph: l.ph, tRange: l.tr, def: l, anchor: l.anchor, when: when };
   });
-  function setLang(lang) { LANDL.forEach(function (it) { it.el.textContent = lang === 'ur' ? it.def.ur : it.def.en; }); }
+  function setLang(lang) {
+    LANDL.forEach(function (it) { it.el.textContent = lang === 'ur' ? it.def.ur : it.def.en; });
+    if (activeHs) paintHsCard(activeHs);
+  }
 
   /* the three lenses: kiswah (cloth on/off), inside (cutaway), reveal
      (foundation hologram). Each is a latch on the field's control plate; the
@@ -2139,30 +2295,44 @@
     var pg = window.BATTLE_PAGE || {};
     var t = (pg.copy && (ur ? pg.copy.ur : pg.copy.en)) || {};
     var noCloth = ERAS[selEra] && ERAS[selEra].state.open === 1;
+    var keyName = { kiswah: 'lensKiswah', inside: 'lensInside', reveal: 'lensReveal' };
+    var keyHint = { kiswah: 'lensKiswahHint', inside: 'lensInsideHint', reveal: 'lensRevealHint' };
+    var keyAria = { kiswah: 'lensKiswahAria', inside: 'lensInsideAria', reveal: 'lensRevealAria' };
+    var fallback = {
+      en: { lensKiswah: 'kiswah', lensInside: 'inside', lensReveal: 'reveal', lensKiswahHint: 'the cloth covering', lensInsideHint: 'the interior cutaway', lensRevealHint: 'the missing strip',
+        lensKiswahAria: 'show or hide the cloth covering', lensInsideAria: 'ghost the walls to show the reported interior', lensRevealAria: 'highlight the missing strip of the full foundation counted as the House' },
+      ur: { lensKiswah: 'غلاف', lensInside: 'اندر', lensReveal: 'بنیاد', lensKiswahHint: 'کپڑے کا غلاف', lensInsideHint: 'اندر کا نقشہ', lensRevealHint: 'گمشدہ پٹی',
+        lensKiswahAria: 'غلاف دکھائیں یا چھپائیں', lensInsideAria: 'دیواروں کو شفاف کر کے اندر کی جھلک دکھائیں', lensRevealAria: 'پوری بنیاد کی گمشدہ پٹی دکھائیں جو گھر میں شمار ہوتی ہے' }
+    };
+    var fb = fallback[ur ? 'ur' : 'en'];
     pl.querySelectorAll('[data-lens]').forEach(function (b) {
       var k = b.getAttribute('data-lens');
       var on = LENS[k];
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      var label = k === 'kiswah' ? (ur ? 'غلاف' : 'kiswah') : k === 'inside' ? (ur ? 'اندر' : 'inside') : (ur ? 'بنیاد' : 'reveal');
-      var lbl = b.querySelector('span:not(.lens-dot)');
+      var lbl = b.querySelector('.lens-name');
+      var label = t[keyName[k]] || fb[keyName[k]];
       if (lbl && lbl.textContent !== label) lbl.textContent = label;
-      var aria = k === 'kiswah' ? (ur ? 'غلاف دکھائیں یا چھپائیں' : 'show or hide the cloth covering')
-        : k === 'inside' ? (ur ? 'دیواروں کو شفاف کر کے اندر کی جھلک دکھائیں' : 'ghost the walls to show the reported interior')
-        : (ur ? 'پوری مستطیل بنیاد اور حجر میں گھر کا حصہ دکھائیں' : 'show the full rectangular foundation and the House strip');
-      b.setAttribute('aria-label', aria);
-      if (k === 'kiswah') {
-        b.classList.toggle('is-moot', !!noCloth);
-        b.setAttribute('aria-disabled', noCloth ? 'true' : 'false');
-      }
+      var hintEl = b.querySelector('.lens-hint');
+      var isIb = ERAS[selEra] && ERAS[selEra].id === 'ibrahim';
+      var moot = (k === 'kiswah' && noCloth) || (isIb && k !== 'kiswah');
+      var hintTxt = (k === 'kiswah' && noCloth) ? (ur ? 'کوئی غلاف نہیں' : 'no covering')
+        : (isIb && k === 'inside') ? (ur ? 'منقول نہیں' : 'not reported')
+        : (isIb && k === 'reveal') ? (ur ? 'کچھ غائب نہیں' : 'nothing missing')
+        : (t[keyHint[k]] || fb[keyHint[k]]);
+      if (hintEl && hintEl.textContent !== hintTxt) hintEl.textContent = hintTxt;
+      b.setAttribute('aria-label', t[keyAria[k]] || fb[keyAria[k]]);
+      b.classList.toggle('is-moot', !!moot);
+      b.setAttribute('aria-disabled', moot ? 'true' : 'false');
     });
   }
   function setLens(k, on) {
+    var isIb = ERAS[selEra] && ERAS[selEra].id === 'ibrahim';
     if (k === 'kiswah') {
       if (ERAS[selEra] && ERAS[selEra].state.open === 1) return;
       LENS.kiswah = !!on;
     }
-    else if (k === 'inside') LENS.inside = !!on;
-    else if (k === 'reveal') LENS.reveal = !!on;
+    else if (k === 'inside') { if (isIb) return; LENS.inside = !!on; }       /* not reported for the founding enclosure */
+    else if (k === 'reveal') { if (isIb) return; LENS.reveal = !!on; }       /* the House stands on the full foundation */
     window.__kaabaHighlight = LENS.reveal === true;
     paintLenses();
   }
@@ -2234,7 +2404,7 @@
     TARGET = ERAS[0]._s;
     LIVE = {};
     Object.keys(TARGET).forEach(function (k) {
-      if (k === 'cover') { LIVE.cover = { stone: 0, pale: 0, red: 0, green: 0, black: 0 }; Object.keys(TARGET.cover).forEach(function (c) { LIVE.cover[c] = TARGET.cover[c]; }); }
+      if (k === 'cover') { LIVE.cover = { stone: 0, pale: 0, black: 0 }; Object.keys(TARGET.cover).forEach(function (c) { LIVE.cover[c] = TARGET.cover[c]; }); }
       else if (k === 'prec' || k === 'mataf') LIVE[k] = TARGET[k];
       else LIVE[k] = TARGET[k];
     });
@@ -2280,10 +2450,10 @@
         var E = ERAS[selEra];
         return {
           era: E.id, selected: selEra, precinct: E.precName,
-          live: { open: +LIVE.open.toFixed(3), xW: +LIVE.xW.toFixed(3), h: +LIVE.h.toFixed(3), doorY: +LIVE.doorY.toFixed(3), west: +LIVE.west.toFixed(3),
+          live: { open: +LIVE.open.toFixed(3), xW: +LIVE.xW.toFixed(3), h: +LIVE.h.toFixed(3), doorY: +LIVE.doorY.toFixed(3), west: +LIVE.west.toFixed(3), sealed: +(LIVE.sealed || 0).toFixed(3),
             hatim: +LIVE.hatim.toFixed(3), shad: +LIVE.shad.toFixed(3), late: +LIVE.late.toFixed(3), doorGold: +LIVE.doorGold.toFixed(3),
             mizabGold: +LIVE.mizabGold.toFixed(3), maqamLate: +LIVE.maqamLate.toFixed(3), matafR: +LIVE.matafR.toFixed(2) },
-          cover: (function () { var b = 'stone', mv = 0; ['stone', 'pale', 'red', 'green', 'black'].forEach(function (c) { if ((LIVE.cover[c] || 0) > mv) { mv = LIVE.cover[c]; b = c; } }); return b; })(),
+          cover: (function () { var b = 'stone', mv = 0; ['stone', 'pale', 'black'].forEach(function (c) { if ((LIVE.cover[c] || 0) > mv) { mv = LIVE.cover[c]; b = c; } }); return b; })(),
           highlight: LENS.reveal === true,
           highlightVisible: !!(L.hijrMark && L.hijrMark.visible),
           lenses: { kiswah: LENS.kiswah, inside: LENS.inside, reveal: LENS.reveal },

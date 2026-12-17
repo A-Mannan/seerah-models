@@ -1721,7 +1721,6 @@
     }
     var yawBase = M.side ? 0 : Math.PI;
     var dm = CROWD_DM;
-    var sway = disp > 0.004;
     var groundAt = M.heightAt;
     /* walk phase is driven by the distance each band actually travels, not a
        fixed clock: the stride is the FIGURE's 0.64 m, so planted feet stay
@@ -1772,16 +1771,9 @@
       }
       var px = basePx + scatX + pullX;
       var pz = baseZ + scatZ;
-      if (fight > 0.012 && melee > 0.01 && !rec.bow) {
-        /* a slow swirl keeps the dispersed melee alive while the lines fight;
-           once the battle ends (rout/reckoning) the men stand still */
-        px += Math.sin(now * 0.45 + rec.fp * 1.9) * 0.75 * melee;
-        pz += Math.cos(now * 0.37 + rec.fp * 2.4) * 0.65 * melee;
-      }
-      if (sway) {
-        px += Math.sin(rec.fp * 2.7 + now * 0.35) * 0.1 * disp;
-        pz += Math.sin(rec.fp * 1.9 + now * 0.3) * 0.14 * disp;
-      }
+      /* no positional drift or swirl: a man's place is a function of the
+         story clock (formation + deterministic melee scatter) only, so a
+         paused seek is exact and the rout/reckoning stand still */
       if (avoid) {
         var backZ = -fwd;
         for (var pass2 = 0; pass2 < 2; pass2++) {
@@ -2236,16 +2228,11 @@
         var spBS = Math.sin(dir * 0.12), spBC = Math.cos(dir * 0.12);
         var gL = -dir * 0.32, gLS = Math.sin(gL), gLC = Math.cos(gL);
         var C03 = Math.cos(0.3), S03 = Math.sin(0.3);
-        var sway = disp > 0.004;
         for (var i = 0; i < M.recs.length; i++) {
           if (lod && !full && (i & 1) !== parity) continue;
           var rec = M.recs[i];
           var px = anchorX[rec.s] + rec.ox * (1 + 0.45 * disp);
           var pz = anchorZ[rec.s] + rec.oz;
-          if (sway) {
-            px += Math.sin(rec.fp * 2.7 + now * 0.35) * 0.1 * disp;
-            pz += Math.sin(rec.fp * 1.9 + now * 0.3) * 0.14 * disp;
-          }
           /* the thrust is a shaped pulse, not a vibration: draw the spear back,
              lunge through, hold the reach, withdraw — each man on his own beat */
           var tk = 0;
@@ -2617,9 +2604,19 @@
            their anchor is actually in view: a fort wholly off-frame must not
            leave its name clamped to the gutter over bare sand */
         var inX = v.x > -1.12 && v.x < 1.12;
+        /* a dot-anchored label (the Kaaba's hotspot pins) puts its gold dot on
+           the anchor and its pill to the right (left in RTL); other labels
+           stay centred above their anchor */
+        var dotA = !isUnit && it.anchor === 'dot';
+        var rtlA = dotA && (document.body.classList.contains('is-ur') || document.documentElement.dir === 'rtl');
         if (!isUnit) {
           var lw0 = it.lw;
-          sx = Math.max(lw0 / 2 + 26, Math.min(w - lw0 / 2 - 26, sx));
+          if (dotA) {
+            if (rtlA) sx = Math.max(lw0 + 4.5, Math.min(w - 23.5, sx));
+            else sx = Math.max(23.5, Math.min(w - lw0 - 4.5, sx));
+          } else {
+            sx = Math.max(lw0 / 2 + 26, Math.min(w - lw0 / 2 - 26, sx));
+          }
         }
         /* far camera: unit labels fade out, landmarks stay */
         var vis = v.z > -1 && v.z < 1 && sy > 56 && sy < h - 170 && (isUnit || inX);
@@ -2631,8 +2628,15 @@
         it.el.style.opacity = op === 1 ? '' : op.toFixed(2);
         if (vis) {
           var lw = it.lw, lh = it.lh;
-          var l = sx - lw / 2 - 3, r = sx + lw / 2 + 3, t = sy - lh - 8, b = sy + 2;
-          if (l < 20 || r > w - 20) vis = false;
+          var l, r, t, b;
+          if (dotA) {
+            if (rtlA) { l = sx - lw + 9.5; r = sx + 9.5; } else { l = sx - 9.5; r = sx + lw - 9.5; }
+            t = sy - lh / 2 - 2; b = sy + lh / 2 + 2;
+            if (l < 4 || r > w - 4) vis = false;
+          } else {
+            l = sx - lw / 2 - 3; r = sx + lw / 2 + 3; t = sy - lh - 8; b = sy + 2;
+            if (l < 20 || r > w - 20) vis = false;
+          }
           for (var pj = 0; vis && pj < placedRects.length; pj++) {
             var pr = placedRects[pj];
             if (l < pr[2] && r > pr[0] && t < pr[3] && b > pr[1]) { vis = false; break; }

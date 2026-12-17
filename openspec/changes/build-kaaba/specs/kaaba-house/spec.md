@@ -23,12 +23,28 @@ The timeline SHALL have seven eras (Ibrāhīm, Quraysh, Ibn al-Zubayr, al-Ḥajj
 - **AND** the camera holds one steady vantage with no drift
 
 ### Requirement: Crescent ḥijr
-The ḥijr SHALL be a crescent bowl, not joined to the Kaaba: inner face 8.46 m from the NW wall at its middle, gate tips 8.77 m apart, ends ~2.2 m short of the wall inside the Shami and Iraqi corners, each opening closed by a short wooden gate.
+The ḥijr SHALL be a crescent bowl, not joined to the Kaaba: inner face 8.46 m from the NW wall at its middle, inner tips 8.97 m apart and ~2.5 m off the wall near the corners, outer tips at the corner line, each corner opening closed by a short wooden gate (2.39 m) spanning from the outer wall tip to the Kaaba corner so the whole original strip is enclosed.
 
 #### Scenario: Viewing the ḥijr
 - **WHEN** the ḥijr is in view
-- **THEN** the bowl reads as a crescent with two gates, separate from the Kaaba wall
+- **THEN** the bowl reads as a crescent with two short wooden gates, separate from the Kaaba wall
 - **AND** no blue glass volume or wire tube is drawn
+
+### Requirement: Heights and covering
+Heights SHALL follow one cubit basis (~0.485 m): Ibrāhīm 4.4 m (9 cubits, reported), Quraysh 8.7 m (18 cubits), Ibn al-Zubayr onward 13.1 m (27 cubits). The black kiswah SHALL cover every covered era, with the ḥizām two-thirds up and the sitara hanging over the door with its pointed lower split; the ledger SHALL note that the colour varied historically.
+
+#### Scenario: Present house
+- **WHEN** the present era is shown
+- **THEN** the sitara hangs over the door with a triangular cut-out showing the gold door behind it
+- **AND** the ḥizām sits two-thirds up the wall
+
+### Requirement: Hotspot labels
+Feature labels SHALL be short hotspot pins in the site's own visual language (a brass pin and a paper plate), pinned to the Black Stone, main door, ḥijr, mīzāb, western doorway and maqām, opening a paper note card on click; the era date plate stays, far-side labels hide when facing away, and no label is clipped or overlaps at desktop or 390×844.
+
+#### Scenario: Clicking a hotspot
+- **WHEN** the Black Stone hotspot is clicked
+- **THEN** a paper note card opens with the Arabic name, the label and a graded note
+- **AND** closing it returns to the model with the legend restored
 
 ### Requirement: Three lenses
 The lenses SHALL be kiswah (show bare masonry), inside (ghosted cutaway with the reported interior) and reveal (highlight only the missing ~3.2 m strip of the full foundation as a gold volume over a dashed outline; on full-foundation eras only the dashed outline).

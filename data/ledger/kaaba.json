@@ -364,7 +364,7 @@
         }
       ],
       "render_as": "hidden",
-      "notes": "Rendered in the first phase only, explicitly labelled as reported (al-Azraqī). The model shows a roofless wall about 4.5 m high (nine cubits at ~0.5 m) on the full foundation (about 16.1 x 11.03 m) with the Hijr strip inside, two opposite ground-level openings (north-east and south-west, the reported east and west doors), an earth floor, no covering and no mizab. The reported side lengths are not used; the cubit basis is unstated. The cubical plan follows in the Quraysh phase."
+      "notes": "Rendered in the first phase only, explicitly labelled as reported (al-Azraqī). The model shows a roofless wall about 4.4 m high (nine cubits at ~0.485 m) on the full foundation (about 16.1 x 11.03 m) with the Hijr strip inside, two opposite ground-level openings (north-east and south-west, the reported east and west doors), an earth floor, no covering and no mizab. The reported side lengths are not used; the cubit basis is unstated. The cubical plan follows in the Quraysh phase."
     },
     {
       "id": "KAA-004",
@@ -405,7 +405,7 @@
       "grade": "REPORTED",
       "variants": [],
       "render_as": "approx",
-      "notes": "Eighteen cubits is rendered as about 9 m. The door height is rendered at the current 2.13 m, within the reported four cubits and a span; the label calls it approximate."
+      "notes": "Eighteen cubits is rendered as about 8.7 m (at ~0.485 m per cubit, the basis on which 27 cubits is about the present 13.1 m). The door height is rendered at the current 2.13 m, within the reported four cubits and a span; the label calls it approximate."
     },
     {
       "id": "KAA-006",
@@ -427,7 +427,7 @@
       "grade": "CERTAIN",
       "variants": [],
       "render_as": "solid",
-      "notes": "The model shows the Hijr outside the wall in every phase except Ibn al-Zubayr's, when the strip is brought inside. The Hijr is a crescent bowl, not a half-circle: fitted to the OpenStreetMap survey trace and the published figures, its inner face reaches 8.46 m from the north-western wall at the middle, the two gate tips stand 8.77 m apart, its two rounded ends stop about 2.2 m short of the wall inside the Shami and Iraqi corners, and each opening is closed by a short wooden gate (Saudipedia). The wall is 1.15 m thick, 1.33 m high; the bowl is about 64 m² against the House's about 142 m². Inside, the 'reveal' lens marks only the strip counted as the House: about six cubits (~3.2 m) deep against the north-western wall, full width between the corners, as a translucent golden volume over a dashed full-foundation outline, with the House veiled lightly so the strip reads through; the rest of the bowl is not highlighted. Where the House stands on the full foundation (Ibrahim, Ibn al-Zubayr) nothing is missing and only the dashed outline is drawn."
+      "notes": "The model shows the Hijr outside the wall in every phase except Ibn al-Zubayr's, when the strip is brought inside. The Hijr is a crescent bowl, not a half-circle: fitted to the OpenStreetMap survey trace and the published figures, its inner face reaches 8.46 m from the north-western wall at the middle, the inner arc sweeps about 210°, its inner tips stand 8.97 m apart about 2.5 m off the wall near the Shami and Iraqi corners, its outer tips reach the corner line, and each corner opening is closed by a short wooden gate (2.39 m) from the outer wall tip to the Kaaba corner (Saudipedia). The wall is 1.15 m thick, 1.33 m high; the bowl is about 74 m² against the House's about 142 m², of which the strip within about 3.2 m of the wall is about 34 m² and the remaining about 40 m² is not the House. Inside, the 'reveal' lens marks only the strip counted as the House: about six cubits (~3.2 m) deep against the north-western wall, full width between the corners, as a translucent golden volume over a dashed full-foundation outline, with the House veiled lightly so the strip reads through; the rest of the bowl is not highlighted. Where the House stands on the full foundation (Ibrahim, Ibn al-Zubayr) nothing is missing and only the dashed outline is drawn."
     },
     {
       "id": "KAA-007",
@@ -449,7 +449,7 @@
       "grade": "CERTAIN",
       "variants": [],
       "render_as": "solid",
-      "notes": "The model marks the corner with a dark stone in a silver ring. It does not reconstruct the Stone's fragmentary appearance."
+      "notes": "The model marks the corner with a dark oval stone in an oval silver frame about 1.5 m above the ground; the height is approximate, and the Stone's fragmentary appearance is not reconstructed."
     },
     {
       "id": "KAA-008",
@@ -573,13 +573,13 @@
         }
       ],
       "render_as": "approx",
-      "notes": "The phase is the only one in which the Hijr strip is inside the House. The full foundation shown is the present footprint plus the strip (~3.2 m): about 16.1 x 11.03 m, with the height at about 13.5 m. The two ground-level doors are the phase's signature."
+      "notes": "The phase is the only one in which the Hijr strip is inside the House. The full foundation shown is the present footprint plus the strip (~3.2 m): about 16.1 x 11.03 m, with the height at about 13.1 m (27 cubits). The two ground-level doors are the phase's signature."
     },
     {
       "id": "KAA-014",
       "section": "zubayr",
       "tag": "ARCHITECTURE",
-      "claim": "The Zubayr building was about 27 cubits high and its walls about 2 cubits thick; the doors stood about 11 cubits high. The model renders the height as about 13.5 m and the doors at ground level.",
+      "claim": "The Zubayr building was about 27 cubits high and its walls about 2 cubits thick; the doors stood about 11 cubits high. The model renders the height as about 13.1 m and the doors at ground level.",
       "sources": [
         {
           "work": "HajjUmrahPlanner, 'The Kaaba' (2026), citing al-Azraqi",
@@ -590,7 +590,7 @@
       "grade": "REPORTED",
       "variants": [],
       "render_as": "approx",
-      "notes": "The cubit basis is unstated. 27 cubits x ~0.5 m is about 13.5 m; the current conventional height is 13.1 m. The model uses 13.5 m for this phase and 13.1 m from al-Hajjaj onward, so the change is visible but small."
+      "notes": "The cubit basis is unstated. At ~0.485 m per cubit, 27 cubits is about 13.1 m, the current conventional height; 18 cubits is about 8.7 m and 9 cubits about 4.4 m. The model therefore keeps 13.1 m from Ibn al-Zubayr onward (the height al-Hajjaj retained), so the only height change is Quraysh's rise from the reported 4.4 m to 13.1 m."
     },
     {
       "id": "KAA-015",
@@ -697,7 +697,7 @@
       "grade": "DISPUTED",
       "variants": [
         {
-          "note": "The published figures differ on width (about 8.46-8.5 m, 9 m, 10 m, or 21 m for the arc). The model fits its crescent plan jointly to the 8.46 m inner depth (Saudipedia), the 1.33 m height, the 2.3 m openings at each end and the OpenStreetMap trace: a ~220 degree arc whose inner face reaches 8.46 m from the wall, gate tips 8.77 m apart, wall 1.15 m thick, ends 2.2 m short of the wall, bowl about 64 m² against the House's about 142 m², each gate a short slatted wooden panel. The shape is labelled approximate. Earlier builds drew a half-circle joined to the corners; that is superseded.",
+          "note": "The published figures differ on width (about 8.46-8.5 m, 9 m, 10 m, or 21 m for the arc). The model fits its crescent plan jointly to the 8.46 m inner depth (Saudipedia), the 1.33 m height, the 2.3 m openings at each end and the OpenStreetMap trace: a ~210 degree arc whose inner face reaches 8.46 m from the wall, inner tips 8.97 m apart and 2.5 m off the wall near the corners, outer tips at the corner line, wall 1.15 m thick, bowl about 74 m² against the House's about 142 m² (the strip within ~3.2 m of the wall is ~34 m², the rest ~40 m²), each corner gate a short wooden barrier of two board leaves spanning the 2.39 m gap from the outer wall tip to the Kaaba corner. The shape is labelled approximate. Earlier builds drew a half-circle joined to the corners; that is superseded.",
           "sources": [
             "Saudipedia, 'Hijr Ismail'; OpenStreetMap way 315911894; Umrah Guide, 'Hijr Isma'il (al-Hatim)' (2026)"
           ]
@@ -772,14 +772,14 @@
       "grade": "REPORTED",
       "variants": [
         {
-          "note": "The date '1224' is given by several guides without a CE/AH label. The model does not print a single dated colour change; it varies the covering by phase (pale, red, green, black) and labels the black as the standard from the later era, not as a dated event.",
+          "note": "The date '1224' is given by several guides without a CE/AH label. The model does not print a single dated colour change; it renders the black covering throughout and leaves the historical colour changes to this note.",
           "sources": [
             "IslamicLandmarks.com, 'Kiswah'; OnePath Network, 'Changing of the Kiswah'"
           ]
         }
       ],
       "render_as": "approx",
-      "notes": "The early cover is rendered pale; the Zubayr phase red; the Hajjaj phase green; the Ottoman, Saudi and present phases black. The gold band and door curtain appear from the Ottoman phase; earlier covers carry a simple border."
+      "notes": "The model renders the black covering in every covered era (Quraysh onward), with the gold belt (hizam) and the door curtain (sitara) hanging over the door from the Ottoman phase; earlier covers carry a simple border. The sources report that the colour varied historically (white, red and green are named) and that black became standard under al-Nasir, but they do not fix a colour for each of the model's early eras, so the model does not assign one."
     },
     {
       "id": "KAA-022",

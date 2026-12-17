@@ -1026,48 +1026,61 @@ body.is-walking.is-portrait #gl { }
   .bar-tools { flex: 0 0 100%; justify-content: flex-end; }
 }
 
-/* ------------------------------ Kaaba: the lenses strip.
-   A small instrument plate under the running head: three latches — kiswah,
-   inside, reveal — each a dot and a word. On, the dot burns brass and the
-   word goes to ink; off, quiet on paper. On a phone the strip sits centred
-   below the bar (the legend is hidden there so the field stays open). */
+/* ------------------------------ lenses
+   The view instrument: a printed plate centred above the transport, three
+   lenses — kiswah, inside, reveal — each with a line icon, a serif name and a
+   short hint. On, a brass rule runs along the cell's top edge, the icon burns
+   brass and the plate warms; off, quiet on paper. On a phone the plate spans
+   the width above the deck and starts below the bar (hints hidden, 52 px
+   targets). */
 .lenses {
   position: fixed; z-index: 10;
-  top: calc(var(--bar-h) + env(safe-area-inset-top, 0px) + 14px);
-  left: var(--edge);
-  display: inline-flex; align-items: stretch;
-  background: rgb(217 216 209 / 0.94);
+  left: 50%; transform: translateX(-50%);
+  bottom: calc(var(--deck-real, 84px) + 14px);
+  display: flex; align-items: stretch;
+  max-width: calc(100vw - 2 * var(--edge));
+  background: rgb(217 216 209 / 0.96);
   border: 1px solid var(--rule);
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
 }
+.lenses-cap {
+  display: flex; align-items: center; padding: 0 15px 0 14px;
+  font-family: var(--serif); font-size: 17px; font-style: italic; font-weight: 600;
+  color: var(--brass-ink); letter-spacing: 0;
+  background: rgba(22, 21, 15, 0.035);
+  border-right: 1px solid var(--rule-soft);
+}
 .lens {
-  display: inline-flex; align-items: center; gap: 7px;
-  height: 34px; padding: 0 12px;
-  font-size: 11px; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase;
+  position: relative;
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 16px 9px 13px;
   color: var(--ink-3);
-  transition: color 0.18s var(--ease), background 0.18s var(--ease);
+  transition: background 0.16s var(--ease), color 0.16s var(--ease);
 }
-.lens + .lens { border-inline-start: 1px solid var(--rule-soft); }
-.lens:hover { color: var(--ink); background: rgba(22, 21, 15, 0.045); }
-.lens .lens-dot {
-  width: 7px; height: 7px; border-radius: 50%; flex: none;
-  border: 1.5px solid var(--ink-3); background: transparent;
-  transition: background 0.18s var(--ease), border-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
+.lens + .lens { border-left: 1px solid var(--rule-soft); }
+.lens:hover { background: var(--brass-wash); color: var(--ink); }
+.lens-icon { width: 26px; height: 26px; flex: none; display: grid; place-items: center; color: var(--ink-3); transition: color 0.16s var(--ease); }
+.lens-icon svg { width: 24px; height: 24px; display: block; }
+.lens-copy { display: flex; flex-direction: column; gap: 1px; text-align: left; }
+.lens-name {
+  font-family: var(--serif); font-size: 18px; font-weight: 600; line-height: 1.05;
+  letter-spacing: -0.005em; color: inherit;
 }
-.lens[aria-pressed="true"] { color: var(--ink); }
-.lens[aria-pressed="true"] .lens-dot {
-  background: var(--brass-ink); border-color: var(--brass-ink);
-  box-shadow: 0 0 0 3px rgba(122, 90, 18, 0.14);
+.lens-hint { font-size: 10.5px; line-height: 1.25; color: var(--ink-3); letter-spacing: 0.005em; }
+.lens[aria-pressed="true"] { color: var(--ink); background: var(--brass-wash); }
+.lens[aria-pressed="true"]::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+  background: var(--brass-ink);
 }
-.lens[data-lens="reveal"][aria-pressed="true"] .lens-dot { background: var(--brass); border-color: var(--brass-ink); }
-.lens.is-moot { opacity: 0.38; cursor: default; }
+.lens[aria-pressed="true"] .lens-icon { color: var(--brass-ink); }
+.lens[aria-pressed="true"] .lens-hint { color: var(--ink-2); }
+.lens.is-moot { opacity: 0.42; cursor: default; }
 .lens.is-moot:hover { background: transparent; color: var(--ink-3); }
-html[dir="rtl"] .lens { letter-spacing: 0; font-family: var(--urdu); font-size: 12.5px; text-transform: none; height: 38px; }
-html[dir="rtl"] .lens + .lens { border-inline-start: 1px solid var(--rule-soft); }
-
-/* the key steps down on the Kaaba field so it never meets the lens strip */
-body:has(#lenses) .legend { top: calc(var(--bar-h) + env(safe-area-inset-top, 0px) + 58px); }
+html[dir="rtl"] .lenses-cap { font-family: var(--urdu); font-size: 14px; font-style: normal; padding: 0 13px; }
+html[dir="rtl"] .lens-copy { text-align: right; }
+html[dir="rtl"] .lens-name { font-family: var(--urdu); font-size: 15px; line-height: 1.5; letter-spacing: 0; }
+html[dir="rtl"] .lens-hint { font-family: var(--urdu); font-size: 10px; line-height: 1.9; }
 
 /* ------------------------------ Kaaba: the reveal notes and the inside note */
 .hud-label.is-reveal {
@@ -1078,6 +1091,78 @@ body:has(#lenses) .legend { top: calc(var(--bar-h) + env(safe-area-inset-top, 0p
 }
 .hud-label.is-reveal-gold { border-left-color: #f0c85a; color: #f7e2a4; }
 .hud-label.is-inside { border-left-color: #8fb6cc; color: #e2eef5; }
+
+/* ------------------------------ Kaaba: hotspot labels and their card.
+   The concept is the reference's: a short name pinned to the feature, click
+   for a note. The look is our printed plate — paper, ink, a brass tick — not
+   the reference's dark pill, and no dot inside the name. */
+.hud-label.is-hotspot {
+  transform: translate(-9.5px, -50%);
+  background: rgb(217 216 209 / 0.95); color: var(--ink);
+  border: 1px solid rgba(22, 21, 15, 0.16);
+  border-left: 2px solid var(--brass-ink);
+  padding: 3px 8px 3px 7px; border-radius: 5px;
+  font-size: 11.5px; line-height: 1.3; letter-spacing: 0.005em;
+  white-space: nowrap; pointer-events: auto; cursor: pointer;
+  transition: background 0.16s var(--ease), border-color 0.16s var(--ease);
+}
+.hud-label.is-hotspot:hover, .hud-label.is-hotspot:focus-visible {
+  background: var(--page); border-color: var(--brass-ink);
+  outline: none;
+}
+html[dir="rtl"] .hud-label.is-hotspot {
+  transform: translate(calc(-100% + 9.5px), -50%);
+  border: 1px solid rgba(22, 21, 15, 0.16);
+  border-right: 2px solid var(--brass-ink);
+  padding: 3px 7px 3px 8px;
+  font-family: var(--urdu); font-size: 12px; line-height: 1.8;
+}
+@media (max-width: 700px) {
+  .hud-label.is-hotspot { font-size: 10.5px; padding: 2px 6px 2px 5px; }
+  html[dir="rtl"] .hud-label.is-hotspot { font-size: 11.5px; padding: 2px 5px 2px 6px; }
+}
+
+.hs-card {
+  position: fixed; z-index: 40;
+  top: calc(var(--bar-h) + env(safe-area-inset-top, 0px) + 10px);
+  right: max(var(--edge), env(safe-area-inset-right, 0px));
+  width: min(330px, calc(100vw - 32px));
+  background: var(--page); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 12px;
+  padding: 13px 15px 14px;
+  box-shadow: 0 14px 36px rgba(22, 21, 15, 0.18); /* taste-skill-ignore: a real overlay card */
+}
+.hs-card[hidden] { display: none; }
+body.hs-open .legend { opacity: 0; pointer-events: none; }
+.hs-card .hs-ar {
+  font-family: var(--arabic); font-size: 19px; line-height: 1.45;
+  color: var(--brass-ink); margin-bottom: 1px; direction: rtl; text-align: right;
+}
+.hs-card .hs-title {
+  font-family: var(--serif); font-size: 21px; font-weight: 600; line-height: 1.08;
+  letter-spacing: -0.01em; color: var(--ink); margin-bottom: 6px; padding-right: 26px;
+}
+.hs-card .hs-desc {
+  font-size: 12px; line-height: 1.55; color: var(--ink-2);
+  padding-top: 7px; border-top: 1px solid var(--line-soft);
+}
+.hs-card .hs-close {
+  position: absolute; top: 8px; right: 9px; width: 26px; height: 26px;
+  border: 1px solid var(--line-soft); border-radius: 7px;
+  color: var(--muted); font-size: 16px; line-height: 1; display: grid; place-items: center;
+}
+.hs-card .hs-close:hover { color: var(--ink); border-color: var(--brass-ink); background: var(--brass-wash); }
+html[dir="rtl"] .hs-card { right: auto; left: max(var(--edge), env(safe-area-inset-left, 0px)); }
+html[dir="rtl"] .hs-card .hs-title { padding-right: 0; padding-left: 26px; font-family: var(--urdu); font-size: 19px; line-height: 1.7; }
+html[dir="rtl"] .hs-card .hs-desc { font-family: var(--urdu); font-size: 12.5px; line-height: 2; }
+html[dir="rtl"] .hs-card .hs-close { right: auto; left: 9px; }
+@media (max-width: 700px) {
+  .hs-card {
+    top: auto; bottom: calc(var(--deck-h) + env(safe-area-inset-bottom, 0px) + 12px);
+    left: 10px; right: 10px; width: auto; max-height: 38vh; overflow-y: auto;
+  }
+  html[dir="rtl"] .hs-card { left: 10px; right: 10px; }
+}
 
 /* ------------------------------ Kaaba: the eras sheet.
    A two-pane plate on a wide screen (years left, the held era right), and
@@ -1205,14 +1290,21 @@ body.is-ur .ed-claims span { font-family: var(--urdu); text-transform: none; let
   dialog.eras-sheet .atlas-keys { display: none; }
 }
 
-/* phone: lens strip moves below the bar on the left, legend hidden to keep
-   the field open; the strip takes 44 px touch targets */
+/* phone: the view instrument spans the width above the deck; hints hidden,
+   52 px targets; the key stays at the top */
 @media (max-width: 700px) {
   .lenses {
-    top: calc(var(--bar-h) + env(safe-area-inset-top, 0px) + 8px);
-    left: var(--edge);
+    left: 10px; right: 10px; transform: none;
+    bottom: calc(var(--deck-real, 92px) + 10px);
+    max-width: none;
   }
-  .lens { height: 38px; padding: 0 9px; font-size: 11px; letter-spacing: 0.03em; gap: 5px; }
-  body:has(#lenses) .legend { display: none; }
-  html[dir="rtl"] .lens { font-size: 12px; height: 40px; padding: 0 9px; }
+  .lenses-cap { display: none; }
+  .lens { flex: 1 1 0; justify-content: center; gap: 8px; padding: 0 6px; height: 52px; }
+  .lens + .lens { border-left: 1px solid var(--rule-soft); }
+  html[dir="rtl"] .lens + .lens { border-left: 0; border-right: 1px solid var(--rule-soft); }
+  .lens-icon { width: 22px; height: 22px; }
+  .lens-icon svg { width: 21px; height: 21px; }
+  .lens-name { font-size: 16px; }
+  .lens-hint { display: none; }
+  html[dir="rtl"] .lens-name { font-size: 14px; line-height: 1.4; }
 }

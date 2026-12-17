@@ -1010,7 +1010,7 @@
     function syncReserved() {
       if (!window.ENGINE || !window.ENGINE.labels) return;
       var rects = [];
-      ['.bar', '.legend', '.deck'].forEach(function (sel) {
+      ['.bar', '.lenses', '.legend', '.deck'].forEach(function (sel) {
         var n = document.querySelector(sel);
         if (!n) return;
         var b = n.getBoundingClientRect();

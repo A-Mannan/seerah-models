@@ -11,7 +11,8 @@
 - [x] 2.2 Ḥijr rebuilt as the crescent bowl with wooden gates; full foundation = present footprint + ~3.2 m strip.
 - [x] 2.3 Three lenses (kiswah, inside, reveal) with eased transitions and label gating; reveal highlights only the missing strip.
 - [x] 2.4 Eras sheet two-pane plate with phone swipe strip, English + Urdu.
-- [x] 2.5 Polish every era: marble, kiswah, sitara, door, maqām, masonry, arcade, pavilions, early court, maṭāf, lighting.
+- [x] 2.5 Polish every era: marble, kiswah, sitara over the door with its pointed lower split, door, Black Stone, ḥijr gates, maqām, masonry, arcade, pavilions, early court, maṭāf, lighting.
+- [x] 2.6 Hotspot labels (brass pin + paper plate) with click card; heights aligned to one cubit basis (4.4 / 8.7 / 13.1 m); black covering in every covered era.
 
 ## 3. Cameras and labels
 
@@ -21,5 +22,5 @@
 ## 4. Gates, build, docs
 
 - [x] 4.1 `node --check`; design-taste lint 0 FAIL; inspect 0 FAIL; desktop/phone/Urdu probes zero console errors; labels 35/35 clean.
-- [x] 4.2 Re-capture gate plate; bump build letter `ay` and stamps `20261216m`; rebuild routes and `data.js`.
+- [x] 4.2 Re-capture gate plate; bump build letter `bb` and stamps `20261217b`; rebuild routes and `data.js`.
 - [x] 4.3 PROGRESS.md entry; README/AGENTS ten-field status; commit locally (never push).
