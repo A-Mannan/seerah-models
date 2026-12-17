@@ -22,5 +22,5 @@
 ## 4. Gates, build, docs
 
 - [x] 4.1 `node --check`; design-taste lint 0 FAIL; inspect 0 FAIL; desktop/phone/Urdu probes zero console errors; labels 35/35 clean.
-- [x] 4.2 Re-capture gate plate; bump build letter `bc` and stamps `20261217c`; rebuild routes and `data.js`.
+- [x] 4.2 Re-capture gate plate; bump build letter `bd` and stamps `20261217d`; rebuild routes and `data.js`.
 - [x] 4.3 PROGRESS.md entry; README/AGENTS ten-field status; commit locally (never push).

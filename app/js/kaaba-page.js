@@ -1,7 +1,7 @@
 /* The Kaaba · the House at the centre — the page descriptor. Copy and build tag. */
 window.BATTLE_PAGE = {
   key: 'kaaba',
-  build: 'build bc · The Kaaba on the shared engine',
+  build: 'build bd · The Kaaba on the shared engine',
   speeds: [0.5, 1, 1.5, 2],
   /* a model first, not a walk: the orbit and the phase cameras carry the
      story, so the field's walk control is left out */

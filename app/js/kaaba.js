@@ -499,8 +499,8 @@
   MAT.wood = new THREE.MeshStandardMaterial({ color: 0x5d3c1e, roughness: 0.78, metalness: 0.02, envMapIntensity: 0.08 });
   MAT.woodDark = new THREE.MeshStandardMaterial({ color: 0x3a2715, roughness: 0.82, metalness: 0.02, envMapIntensity: 0.06 });
   MAT.recess = new THREE.MeshStandardMaterial({ color: 0x17120c, roughness: 0.92, metalness: 0.01, envMapIntensity: 0 });
-  MAT.blackStone = new THREE.MeshStandardMaterial({ color: 0x0b0909, roughness: 0.62, metalness: 0.04, envMapIntensity: 0.22 });
-  MAT.silverMatte = new THREE.MeshStandardMaterial({ color: 0xe6e7e8, roughness: 0.36, metalness: 0.55, envMapIntensity: 0.7 });
+  MAT.blackStone = new THREE.MeshStandardMaterial({ color: 0x0b0909, roughness: 0.62, metalness: 0.04, envMapIntensity: 0.22, flatShading: true });
+  MAT.silverMatte = new THREE.MeshStandardMaterial({ color: 0xe6e7e8, roughness: 0.36, metalness: 0.55, envMapIntensity: 0.7, flatShading: true });
   MAT.glass = new THREE.MeshStandardMaterial({ color: 0xdff0ff, roughness: 0.12, metalness: 0.1, transparent: true, opacity: 0.4, envMapIntensity: 0.8 });
   MAT.sitara = new THREE.MeshStandardMaterial({ map: SITARA_TEX, roughness: 0.62, metalness: 0.16, envMapIntensity: 0.3 });
   MAT.earth = new THREE.MeshStandardMaterial({ map: EARTH_TEX, color: 0x8f7a5e, roughness: 0.95, metalness: 0, envMapIntensity: 0.03 });
@@ -1327,11 +1327,12 @@
      The group faces the corner diagonal (+x, +z). */
   L.stoneG = new THREE.Group(); liveFrame.add(L.stoneG);
   L.stoneG.rotation.y = Math.PI / 4;
-  L.stoneBack = meshOf(new THREE.CylinderGeometry(0.31, 0.31, 0.12, 28), MAT.silverMatte);
+  /* low-poly: a 10-sided oval bezel, a 12 x 5 faceted rim and a 20-face stone */
+  L.stoneBack = meshOf(new THREE.CylinderGeometry(0.31, 0.31, 0.12, 10), MAT.silverMatte);
   L.stoneBack.rotation.x = Math.PI / 2; L.stoneBack.scale.set(0.82, 1, 1.12); L.stoneBack.position.z = 0.02;
-  L.stoneRim = meshOf(new THREE.TorusGeometry(0.31, 0.032, 10, 32), MAT.silverMatte);
+  L.stoneRim = meshOf(new THREE.TorusGeometry(0.31, 0.032, 5, 12), MAT.silverMatte);
   L.stoneRim.scale.set(0.82, 1.12, 1); L.stoneRim.position.z = 0.082;
-  L.stoneCore = meshOf(new THREE.IcosahedronGeometry(0.19, 1), MAT.blackStone);
+  L.stoneCore = meshOf(new THREE.IcosahedronGeometry(0.19, 0), MAT.blackStone);
   L.stoneCore.scale.set(0.78, 1.15, 0.55); L.stoneCore.rotation.z = 0.14; L.stoneCore.position.z = 0.10;
   L.stoneG.add(L.stoneBack, L.stoneRim, L.stoneCore);
   /* mīzāb: wood and gold variants share geometry, different materials */
