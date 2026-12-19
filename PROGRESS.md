@@ -1,5 +1,15 @@
 # Progress
 
+## Kaaba finish and speed pass (2026-12-19, local, not pushed)
+
+- **Founding enclosure (reported)**: the long-brick wall was replaced with nominal coursed fieldstone, dressed corner quoins and a rough stone coping. Both reported ground-level openings are now real cut-outs with dressed jambs, two-course lintels and thresholds on both faces. The era facts mark the masonry nominal (KAA-003 records no bond), and the shorter date plate now fits a phone.
+- **Kiswah, no sacred text**: the ḥizām is abstract gold geometry only — rules, rosettes, quatrefoil cartouches and scroll borders — with no Qur'anic text, Arabic letterforms or imported calligraphy band. A photographed reference band trialled during the pass was removed before the build; this also removes the canvas-taint error and black belt seen when the page was opened directly from disk. No āyah is simulated.
+- **Western door**: al-Ḥajjāj's walled-up western doorway is no longer drawn, outlined, sealed or labelled from his rebuild onward. Only Ibn al-Zubayr's era shows the open western door (KAA-015).
+- **Speed**: the maqām went from 104 mesh nodes to 13 (gold and timber merged per phase); Black Stone studs were merged; each door and each Ḥijr gate is one mesh per material; the cloth cover is grouped to two material faces and the gold skin to one. The present view draws 81 calls / ~162.6k triangles (from ~254 calls in this pass), with the shadow pass off.
+- **Cameras and labels**: the present portrait now lifts to keep the whole House, the Ḥijr and its label, the maqām and the date plate in frame; the Ibrāhīm date plate was shortened. Labels are clean on 35/35 samples at desktop and phone, in English and Urdu (0 clipped, 0 overlapping).
+- **Verified**: `node --check` on touched scripts; lint 0 FAIL 8 WARN; inspect 0 FAIL 1 WARN (font-count); the three lenses settle and render with zero console errors; all seven eras settle at 1400×875 and 390×844 with zero console errors; both `/app/kaaba.html` and `/kaaba/` boot clean over HTTP and from disk (no banner, no console error; golden belt visible). Build `bf`, stamp `20261219f`.
+- **Known limits**: the fieldstone bond, quoin pattern and corner-pavilion roof massing are nominal, not surveyed; the interior and minaret counts are reported approximations; and no Qur'anic calligraphy is simulated on the cloth by design.
+
 ## Kaaba field refined (2026-12-17, local, not pushed)
 
 - **Tenth field, live at `/app/kaaba.html` and `/kaaba/`.** Seven eras now (the 8 AH cleansing beat was removed from the timeline: the House does not change between the Quraysh build and 64 AH): reported founding enclosure, Quraysh c. 605 CE, Ibn al-Zubayr 64 AH, al-Ḥajjāj 73–74 AH, Ottoman 1039–1040 AH, Saudi 1377 AH, present. One live House eases between states; the open peristyle and minarets swap per era. No people, no town, no clock tower, no shadows; one steady vantage per era (no turntable drift, paused on load).

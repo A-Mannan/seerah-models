@@ -24,3 +24,13 @@
 - [x] 4.1 `node --check`; design-taste lint 0 FAIL; inspect 0 FAIL; desktop/phone/Urdu probes zero console errors; labels 35/35 clean.
 - [x] 4.2 Re-capture gate plate; bump build letter `bd` and stamps `20261217d`; rebuild routes and `data.js`.
 - [x] 4.3 PROGRESS.md entry; README/AGENTS ten-field status; commit locally (never push).
+
+## 5. House finish and speed pass (build `bf`)
+
+- [x] 5.1 Ibrāhīm enclosure: real cut-out ground-level openings with dressed stone surrounds on both faces; nominal fieldstone courses, dressed corner quoins and stone coping; masonry marked nominal in the era facts (KAA-003 records no bond).
+- [x] 5.2 Cloth: geometric-only gold ḥizām; no Qur'anic text, Arabic letterforms or imported calligraphy band; the belt is the model's own abstract ornament.
+- [x] 5.3 Al-Ḥajjāj: walled-up western doorway no longer drawn, sealed panel removed and hotspot only shown in Ibn al-Zubayr's open-door era (KAA-015).
+- [x] 5.4 Performance: merged maqām gold/timber, Black Stone studs, doors and Ḥijr gates by material, and grouped cover faces; present view ~81 draw calls / 162.6k tris, shadow pass off.
+- [x] 5.5 Cameras and labels: present portrait re-framed to keep the Ḥijr and full House in view; Ibrāhīm date plate shortened; label probes clean at desktop/phone and EN/Urdu.
+- [x] 5.6 Verification: node check, lint, inspect, three lens probes, settled desktop and phone era probes, direct-file and HTTP boot checks; build `bf` / stamp `20261219f`; routes regenerated.
+- [x] 5.7 Commit locally; never push.

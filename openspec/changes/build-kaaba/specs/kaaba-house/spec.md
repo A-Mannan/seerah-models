@@ -13,6 +13,7 @@ Every claim the model renders SHALL trace to a graded entry in `data/ledger/kaab
 - **WHEN** the Ibrāhīm era is shown
 - **THEN** it is labelled as reported through al-Azraqī
 - **AND** no covering, mizāb or roof is drawn
+- **AND** its fieldstone bond is labelled nominal, not recorded
 
 ### Requirement: Seven eras, one House
 The timeline SHALL have seven eras (Ibrāhīm, Quraysh, Ibn al-Zubayr, al-Ḥajjāj, Ottoman, Saudi, present), with the 8 AH cleansing kept as history rather than a separate era. One live House SHALL ease between states; the peristyle and minarets SHALL swap per era.
@@ -38,8 +39,16 @@ Heights SHALL follow one cubit basis (~0.485 m): Ibrāhīm 4.4 m (9 cubits, repo
 - **THEN** the sitara hangs over the door with a triangular cut-out showing the gold door behind it
 - **AND** the ḥizām sits two-thirds up the wall
 
+### Requirement: No simulated sacred text
+The Kaaba's cloth SHALL NOT carry simulated Qur'anic text, Arabic letterforms, or a calligraphic approximation. The gold ḥizām and the sitara SHALL use abstract geometric ornament only, and no texture derived from a photographed, modelled or calligraphic source SHALL be applied to the cloth.
+
+#### Scenario: Any cloth view
+- **WHEN** the cloth is shown in any era or lens
+- **THEN** the ḥizām and sitara contain no letterforms
+- **AND** no image-derived calligraphy is loaded or drawn
+
 ### Requirement: Hotspot labels
-Feature labels SHALL be short hotspot pins in the site's own visual language (a brass pin and a paper plate), pinned to the Black Stone, main door, ḥijr, mīzāb, western doorway and maqām, opening a paper note card on click; the era date plate stays, far-side labels hide when facing away, and no label is clipped or overlaps at desktop or 390×844.
+Feature labels SHALL be short hotspot pins in the site's own visual language (a brass pin and a paper plate), pinned to the Black Stone, main door, ḥijr, mīzāb, the western doorway while it stood open (Ibn al-Zubayr's era only) and maqām, opening a paper note card on click; the era date plate stays, far-side labels hide when facing away, and no label is clipped or overlaps at desktop or 390×844.
 
 #### Scenario: Clicking a hotspot
 - **WHEN** the Black Stone hotspot is clicked

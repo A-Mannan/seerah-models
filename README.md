@@ -48,6 +48,8 @@ The source pages remain at `app/hijrah.html`, `app/index.html`, `app/uhud.html`,
   stylized faceless figures where explicitly approved (the Badr vignette); elsewhere standards
   and weapon-masses mark the event.
 - English and Urdu (Noto Nastaliq, full RTL) throughout.
+- No Qur'anic text or Arabic lettering is simulated on the Kaaba's cloth. The gold ḥizām is
+  geometric ornament only, so no sacred text can be rendered incorrectly.
 
 ## Status
 

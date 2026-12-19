@@ -46,24 +46,20 @@
   var renderer = ctx.renderer, scene = ctx.scene, camera = ctx.camera;
   var merge = ENGINE.merge;
 
-  /* the House and its court read by form and light alone — no real-time
-     shadow pass (it was the source of the flicker on assembly frames) */
+  /* No shadow pass: the House, its fittings and the precinct read by material,
+     light and baked grounding, never by a flickering real-time shadow map. */
   renderer.shadowMap.enabled = false;
 
   /* ------------------------------ the valley and its one dawn. */
   var sky = ENGINE.sky(ctx, {
-    zenith: 0x1b3350, horizon: 0xdfa971, skyCurve: 0.36,
+    zenith: 0x203a5c, horizon: 0xe7b47b, skyCurve: 0.42,
     stars: 0, moon: false,
-    hemiSky: 0xb9c6d6, hemiGround: 0x4a3d2e, hemi: 0.34,
-    sunColor: 0xffd2a0, sun: 1.58, sunPos: [166, 58, 96],
-    shadowBounds: 50, shadowFar: 300,
-    fillColor: 0x8496ae, fill: 0.22, fillPos: [-130, 60, 100],
-    rimColor: 0xffdcb2, rim: 0.24, rimPos: [24, 30, 150]
+    hemiSky: 0xa9bdd8, hemiGround: 0x3b2d22, hemi: 0.27,
+    sunColor: 0xffdcb4, sun: 1.46, sunPos: [150, 55, -35],
+    shadows: false, shadowBounds: 58, shadowFar: 300,
+    fillColor: 0x7d92b1, fill: 0.18, fillPos: [-110, 55, 95],
+    rimColor: 0xffd9b4, rim: 0.17, rimPos: [20, 35, -150]
   });
-  if (sky.sun && sky.sun.shadow) {
-    sky.sun.shadow.bias = -0.0005;
-    sky.sun.shadow.normalBias = 0.6;
-  }
 
   /* the maṭāf is dead level; the granite walls of the valley rise only far
      beyond the city, low and soft, so the House owns the frame */
@@ -73,10 +69,10 @@
     var h = (fbm(x * 0.05 + 1.3, z * 0.05 + 4.7, 2) - 0.5) * 0.42;
     var valley = smoothN(edge, 0.58, 1.06);
     var hills = fbm(x * 0.013 + 3.3, z * 0.013 + 1.7, 3);
-    h += valley * (8 + 50 * hills * hills);
-    h += smoothN(Math.hypot(x - 282, z + 14), 70, 190) * 44;
-    h += smoothN(Math.hypot(x + 290, z - 30), 70, 204) * 34;
-    h += smoothN(Math.abs(z) * 0.72 + Math.abs(x) * 0.42, 215, 360) * (10 + 18 * fbm(x * 0.016 + 5.1, z * 0.016 + 0.9, 2));
+    h += valley * (2.5 + 12 * hills * hills);
+    h += smoothN(Math.hypot(x - 282, z + 14), 90, 230) * 12;
+    h += smoothN(Math.hypot(x + 290, z - 30), 90, 244) * 9;
+    h += smoothN(Math.abs(z) * 0.72 + Math.abs(x) * 0.42, 250, 460) * (4 + 8 * fbm(x * 0.016 + 5.1, z * 0.016 + 0.9, 2));
     return h * (1 - flat);
   }
   var ROCK_LO = new THREE.Color(0x5f584b);
@@ -118,440 +114,1109 @@
     var t = new THREE.CanvasTexture(c);
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
     if (rx || ry) t.repeat.set(rx || 1, ry || 1);
-    t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 4);
+    t.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 4);
     if (!isBump) t.encoding = THREE.sRGBEncoding;
     t.__canvas = c;
     return t;
   }
+  var TEXBIG = MOBILE ? 1024 : 2048;
+  var TEXMID = MOBILE ? 512 : 1024;
+  function seeded(seed) {
+    var s = (seed >>> 0) || 1;
+    return function () {
+      s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+      return s / 4294967296;
+    };
+  }
+  function addGrain(g, w, h, count, seed, light, dark) {
+    var rnd = seeded(seed);
+    for (var i = 0; i < count; i++) {
+      g.globalAlpha = 0.08 + rnd() * 0.18;
+      g.fillStyle = rnd() > 0.52 ? light : dark;
+      var s = 0.8 + rnd() * 2.4;
+      g.fillRect(rnd() * w, rnd() * h, s, s);
+    }
+    g.globalAlpha = 1;
+  }
+  /* A colour map gives a matching roughness / metalness / bump set. Gold
+     embroidery is detected by its warm saturation: it becomes polished metal
+     and slightly raised; the silk stays matte and dark. */
+  function deriveSurfaceMaps(src, w, h, style) {
+    var tmp = document.createElement('canvas'); tmp.width = w; tmp.height = h;
+    var tg = tmp.getContext('2d');
+    tg.drawImage(src, 0, 0, w, h);
+    var img = tg.getImageData(0, 0, w, h).data;
+    var bumpC = document.createElement('canvas'); bumpC.width = w; bumpC.height = h;
+    var roughC = document.createElement('canvas'); roughC.width = w; roughC.height = h;
+    var metalC = document.createElement('canvas'); metalC.width = w; metalC.height = h;
+    var bg = bumpC.getContext('2d'), rg = roughC.getContext('2d'), mg = metalC.getContext('2d');
+    var bimg = bg.createImageData(w, h), rimg = rg.createImageData(w, h), mimg = mg.createImageData(w, h);
+    var bd = bimg.data, rd = rimg.data, md = mimg.data, rnd = seeded(7331);
+    for (var i = 0, j = 0; i < img.length; i += 4, j += 4) {
+      var r = img[i], gg = img[i + 1], b = img[i + 2], a = img[i + 3];
+      var lum = 0.299 * r + 0.587 * gg + 0.114 * b;
+      var gold = style === 'black' && a > 40 && r > 72 && r > b * 1.34 && gg > b * 1.06 && (r - b) > 28;
+      var n = rnd() * 255;
+      var roughV, metalV, bumpV;
+      if (gold) {
+        roughV = 54 + n * 0.055; metalV = 232 + n * 0.07; bumpV = 145 + lum * 0.42 + n * 0.03;
+      } else if (style === 'black') {
+        roughV = 212 - lum * 0.28 + n * 0.035; metalV = 0; bumpV = 30 + lum * 0.55 + n * 0.16;
+      } else {
+        roughV = 224 + n * 0.04; metalV = 0; bumpV = 48 + lum * 0.42 + n * 0.14;
+      }
+      bumpV = Math.max(0, Math.min(255, bumpV));
+      roughV = Math.max(0, Math.min(255, roughV));
+      metalV = Math.max(0, Math.min(255, metalV));
+      bd[j] = bd[j + 1] = bd[j + 2] = bumpV; bd[j + 3] = 255;
+      rd[j] = rd[j + 1] = rd[j + 2] = roughV; rd[j + 3] = 255;
+      md[j] = md[j + 1] = md[j + 2] = metalV; md[j + 3] = 255;
+    }
+    bg.putImageData(bimg, 0, 0); rg.putImageData(rimg, 0, 0); mg.putImageData(mimg, 0, 0);
+    function mapOf(canvas) {
+      var t = new THREE.CanvasTexture(canvas);
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      t.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 4);
+      t.__canvas = canvas;
+      return t;
+    }
+    return { bump: mapOf(bumpC), rough: mapOf(roughC), metal: mapOf(metalC) };
+  }
 
+  function roundedStone(g, x, y, w, h, rad, rnd) {
+    var r = Math.max(0, rad);
+    var c = [
+      r * (0.6 + rnd() * 0.8), r * (0.6 + rnd() * 0.8),
+      r * (0.6 + rnd() * 0.8), r * (0.6 + rnd() * 0.8)
+    ];
+    g.beginPath();
+    g.moveTo(x + c[0], y);
+    g.lineTo(x + w - c[1], y);
+    g.quadraticCurveTo(x + w, y, x + w, y + c[1]);
+    g.lineTo(x + w, y + h - c[2]);
+    g.quadraticCurveTo(x + w, y + h, x + w - c[2], y + h);
+    g.lineTo(x + c[3], y + h);
+    g.quadraticCurveTo(x, y + h, x, y + h - c[3]);
+    g.lineTo(x, y + c[0]);
+    g.quadraticCurveTo(x, y, x + c[0], y);
+    g.closePath();
+  }
   function makeStone(style) {
-    var rows = style === 'alternating' ? 20 : style === 'dressed' ? 16 : 18;
-    var seed = style === 'alternating' ? 7 : style === 'dressed' ? 13 : 29;
-    function rnd(i) { var v = Math.sin(i * 12.9898 + seed * 78.233) * 43758.5453; return v - Math.floor(v); }
-    var color = makeTex(1024, 1024, function (g, w, h) {
+    var size = TEXMID;
+    var rows = style === 'alternating' ? 20 : style === 'dressed' ? 16 : style === 'field' ? 12 : 18;
+    var seed = style === 'alternating' ? 7 : style === 'dressed' ? 13 : style === 'field' ? 41 : 29;
+    var color = makeTex(size, size, function (g, w, h) {
+      var rnd = seeded(seed);
       var rh = h / rows;
+      var i, r, x, y;
       if (style === 'alternating') {
         /* Quraysh: alternating courses of stone and timber (KAA-005) */
-        g.fillStyle = '#4d4033'; g.fillRect(0, 0, w, h);
-        for (var r = 0; r < rows; r++) {
+        g.fillStyle = '#514536'; g.fillRect(0, 0, w, h);
+        for (r = 0; r < rows; r++) {
+          y = r * rh;
           if (r % 2 === 1) {
-            /* timber course: three boards across the width, warm dark wood */
-            g.fillStyle = '#4a2f1a'; g.fillRect(0, r * rh, w, rh);
-            g.fillStyle = 'rgba(20,12,6,0.45)'; g.fillRect(0, r * rh, w, 3); g.fillRect(0, r * rh + rh - 3, w, 3);
-            for (var bx = 0; bx < 4; bx++) {
-              var bxp = (bx * w / 4 + (r % 3) * 43) % w;
-              g.fillStyle = 'rgba(20,12,6,0.35)'; g.fillRect(bxp, r * rh, 3, rh);
-            }
-            for (var k = 0; k < 22; k++) {
-              g.fillStyle = 'rgba(120,84,48,' + (0.05 + rnd(r * 31 + k) * 0.08) + ')';
-              g.fillRect(rnd(r * 17 + k) * w, r * rh + 3 + rnd(k) * (rh - 6), 60 + rnd(k * 3) * 120, 1.4);
-            }
-          } else {
-            /* stone course: varied block widths, chiselled light edge, stains */
-            var x = -rnd(r) * 40;
-            var bi = 0;
-            while (x < w) {
-              var bw = 64 + rnd(r * 11 + bi) * 46;
-              var v = 128 + rnd(r * 13 + bi * 3) * 34;
-              g.fillStyle = 'rgb(' + Math.round(v + 18) + ',' + Math.round(v + 8) + ',' + Math.round(v - 10) + ')';
-              g.fillRect(x + 2, r * rh + 2, bw - 4, rh - 4);
-              /* top light, bottom shade (a chiselled stone face) */
-              g.fillStyle = 'rgba(255,238,210,0.16)'; g.fillRect(x + 3, r * rh + 3, bw - 6, 2.5);
-              g.fillStyle = 'rgba(30,20,10,0.22)'; g.fillRect(x + 3, r * rh + rh - 5, bw - 6, 2.5);
-              if (rnd(r * 7 + bi * 5) > 0.6) {
-                g.fillStyle = 'rgba(60,42,24,0.12)';
-                g.beginPath(); g.ellipse(x + bw * 0.5, r * rh + rh * 0.55, bw * 0.25, rh * 0.22, 0, 0, Math.PI * 2); g.fill();
+            /* a timber course: long seasoned beams, grain and pegs */
+            var tg = g.createLinearGradient(0, y, 0, y + rh);
+            tg.addColorStop(0, '#70502d'); tg.addColorStop(0.45, '#5b3f23'); tg.addColorStop(1, '#392614');
+            g.fillStyle = tg; g.fillRect(0, y + 2, w, rh - 4);
+            var bx = -60 + rnd() * 80;
+            while (bx < w) {
+              var bl = 150 + rnd() * 110;
+              g.strokeStyle = 'rgba(24,14,6,0.55)'; g.lineWidth = 3;
+              g.beginPath(); g.moveTo(bx + bl, y + 3); g.lineTo(bx + bl, y + rh - 3); g.stroke();
+              g.strokeStyle = 'rgba(255,220,168,0.14)'; g.lineWidth = 1;
+              g.beginPath(); g.moveTo(bx + bl + 2, y + 4); g.lineTo(bx + bl + 2, y + rh - 4); g.stroke();
+              for (var gr = 0; gr < 5; gr++) {
+                var gy = y + 7 + rnd() * (rh - 14);
+                g.strokeStyle = 'rgba(' + (rnd() > 0.5 ? '26,15,7' : '150,111,63') + ',' + (0.10 + rnd() * 0.16) + ')';
+                g.lineWidth = 0.8 + rnd() * 1.4;
+                g.beginPath(); g.moveTo(bx + 5, gy);
+                g.bezierCurveTo(bx + bl * 0.3, gy + (rnd() - 0.5) * 6, bx + bl * 0.7, gy + (rnd() - 0.5) * 6, bx + bl - 5, gy + (rnd() - 0.5) * 4);
+                g.stroke();
               }
-              x += bw; bi++;
+              if (rnd() > 0.72) {
+                g.fillStyle = 'rgba(28,16,7,0.5)';
+                g.beginPath(); g.ellipse(bx + bl * (0.3 + rnd() * 0.4), y + rh * (0.35 + rnd() * 0.3), 5 + rnd() * 5, 2.5 + rnd() * 2, rnd() * 1.5, 0, Math.PI * 2); g.fill();
+              }
+              bx += bl;
+            }
+            g.fillStyle = 'rgba(18,11,6,0.45)'; g.fillRect(0, y, w, 3); g.fillRect(0, y + rh - 3, w, 3);
+            g.fillStyle = 'rgba(255,225,175,0.08)'; g.fillRect(0, y + 4, w, 2);
+          } else {
+            /* a stone course: varied blocks, chiselled light edge, pitting */
+            x = -rnd() * 30 - 50;
+            while (x < w) {
+              var bw = 72 + rnd() * 78;
+              var v = 112 + rnd() * 42;
+              var warm = 18 + rnd() * 14;
+              g.fillStyle = 'rgb(' + Math.round(v + warm) + ',' + Math.round(v + warm * 0.55) + ',' + Math.round(v - 6) + ')';
+              roundedStone(g, x + 2, y + 2, bw - 4, rh - 4, 3, rnd); g.fill();
+              g.fillStyle = 'rgba(255,236,203,0.14)'; g.fillRect(x + 4, y + 3, bw - 8, 2.2);
+              g.fillStyle = 'rgba(35,25,14,0.22)'; g.fillRect(x + 4, y + rh - 5, bw - 8, 2.5);
+              for (var p = 0; p < 5; p++) {
+                g.fillStyle = 'rgba(' + (rnd() > 0.5 ? '54,40,22' : '205,183,146') + ',' + (0.04 + rnd() * 0.06) + ')';
+                g.beginPath(); g.ellipse(x + 8 + rnd() * (bw - 16), y + 8 + rnd() * (rh - 16), 4 + rnd() * 14, 2 + rnd() * 5, rnd() * 3, 0, Math.PI * 2); g.fill();
+              }
+              if (rnd() > 0.54) {
+                g.strokeStyle = 'rgba(28,21,13,0.30)'; g.lineWidth = 1;
+                g.beginPath(); g.moveTo(x + bw * (0.25 + rnd() * 0.5), y + rh * 0.12);
+                g.lineTo(x + bw * (0.2 + rnd() * 0.6), y + rh * (0.55 + rnd() * 0.3)); g.stroke();
+              }
+              x += bw;
             }
           }
+        }
+      } else if (style === 'field') {
+        /* The reported founding wall. The sources give its height and its
+           roofless form; they do not record a brick bond or a stone size.
+           So this is deliberately nominal masonry — small, irregular
+           fieldstones in rough courses, dressed corner quoins and a larger
+           plinth course — not a measured reconstruction. */
+        var frows = 20, frh = h / frows;
+        g.fillStyle = '#4d4436'; g.fillRect(0, 0, w, h);
+        for (var fr = 0; fr < frows; fr++) {
+          var fy = fr * frh;
+          var fx = -rnd() * frh;
+          while (fx < w) {
+            var fw = frh * (0.55 + rnd() * 0.85);
+            if (rnd() > 0.90) fw *= 1.25;
+            var fh = frh - 1.6 - rnd() * 2.2;
+            var fy0 = fy + 0.7 + rnd() * 1.3;
+            var fv = 108 + rnd() * 58;
+            var fwarm = rnd();
+            var frr = Math.round(fv + 12 + (fwarm > 0.82 ? 18 : 0));
+            var fgg = Math.round(fv + 6 + (fwarm > 0.82 ? 7 : 0));
+            var fbb = Math.round(fv - 16 - (fwarm > 0.82 ? 8 : 0));
+            g.fillStyle = 'rgb(' + frr + ',' + fgg + ',' + fbb + ')';
+            var fL = fx + 0.7 + rnd() * 1.4, fR = fx + fw - 0.7 - rnd() * 1.4;
+            var jg = frh * 0.10;
+            g.beginPath();
+            g.moveTo(fL + jg * (0.7 + rnd()), fy0 + 0.5 + rnd() * 0.8);
+            g.lineTo(fx + fw * (0.38 + rnd() * 0.16), fy0 + rnd() * 1.2);
+            g.lineTo(fR - jg * (0.5 + rnd()), fy0 + 0.4 + rnd() * 1.0);
+            g.lineTo(fR, fy0 + fh * (0.20 + rnd() * 0.12));
+            g.lineTo(fR - rnd() * 1.6, fy0 + fh * (0.64 + rnd() * 0.1));
+            g.lineTo(fL + jg * (0.5 + rnd()), fy0 + fh * 0.97 - rnd() * 1.1);
+            g.lineTo(fx + fw * (0.38 + rnd() * 0.16), fy0 + fh);
+            g.lineTo(fL + 1.0, fy0 + fh * (0.80 + rnd() * 0.08));
+            g.lineTo(fL - 0.5, fy0 + fh * (0.32 + rnd() * 0.08));
+            g.closePath(); g.fill();
+            /* a chiselled top edge, shadowed foot and pitted face */
+            g.strokeStyle = 'rgba(255,242,211,0.15)'; g.lineWidth = 1;
+            g.beginPath(); g.moveTo(fL + jg, fy0 + 2); g.lineTo(fR - jg, fy0 + 2); g.stroke();
+            g.strokeStyle = 'rgba(26,18,10,0.26)'; g.beginPath(); g.moveTo(fL + 1.5, fy0 + fh - 2.2); g.lineTo(fR - 1.5, fy0 + fh - 2.2); g.stroke();
+            for (var fp = 0; fp < 5; fp++) {
+              g.fillStyle = 'rgba(' + (rnd() > 0.52 ? '44,32,18' : '212,192,154') + ',' + (0.035 + rnd() * 0.065) + ')';
+              g.beginPath(); g.ellipse(fx + 4 + rnd() * (fw - 8), fy0 + 4 + rnd() * (fh - 8), 2 + rnd() * 8, 1 + rnd() * 3.5, rnd() * 3, 0, Math.PI * 2); g.fill();
+            }
+            if (rnd() > 0.74) {
+              g.strokeStyle = 'rgba(32,23,13,0.28)'; g.lineWidth = 0.9;
+              g.beginPath(); g.moveTo(fx + fw * (0.3 + rnd() * 0.35), fy0 + fh * 0.14);
+              g.lineTo(fx + fw * (0.22 + rnd() * 0.5), fy0 + fh * (0.46 + rnd() * 0.3)); g.stroke();
+            }
+            /* a small chinking pebble in some of the joints */
+            if (fw > frh * 1.2 && rnd() > 0.55) {
+              g.fillStyle = 'rgba(' + Math.round(fv + 28) + ',' + Math.round(fv + 20) + ',' + Math.round(fv - 4) + ',0.85)';
+              g.beginPath(); g.ellipse(fx - 2.5, fy0 + fh * (0.3 + rnd() * 0.4), 2.4 + rnd() * 2.2, 1.8 + rnd() * 1.5, rnd() * 3, 0, Math.PI * 2); g.fill();
+            }
+            fx += fw + 1.5 + rnd() * 2.2;
+          }
+        }
+        /* a base course of larger, squared foothold stones */
+        var plinthH = h * 0.075, pgy = h - plinthH;
+        g.fillStyle = 'rgba(53,44,32,0.9)'; g.fillRect(0, pgy - 2, w, plinthH + 2);
+        var pCourses = 2, pch = plinthH / pCourses;
+        for (var pr = 0; pr < pCourses; pr++) {
+          var px0 = -(pr % 2) * w * 0.065 - rnd() * w * 0.02;
+          while (px0 < w) {
+            var pwid = w * (0.058 + rnd() * 0.07);
+            var pv = 104 + rnd() * 42;
+            g.fillStyle = 'rgb(' + Math.round(pv + 16) + ',' + Math.round(pv + 8) + ',' + Math.round(pv - 12) + ')';
+            g.fillRect(px0 + 1.5, pgy + pr * pch + 1.5, pwid - 3, pch - 3);
+            g.fillStyle = 'rgba(255,243,214,0.14)'; g.fillRect(px0 + 3, pgy + pr * pch + 2.5, pwid - 6, 2);
+            g.fillStyle = 'rgba(27,19,11,0.28)'; g.fillRect(px0 + 3, pgy + (pr + 1) * pch - 4.5, pwid - 6, 2.2);
+            for (var pp = 0; pp < 3; pp++) {
+              g.fillStyle = 'rgba(' + (rnd() > 0.5 ? '50,38,22' : '206,187,150') + ',' + (0.04 + rnd() * 0.05) + ')';
+              g.beginPath(); g.ellipse(px0 + 6 + rnd() * (pwid - 12), pgy + pr * pch + 7 + rnd() * (pch - 14), 5 + rnd() * 15, 2 + rnd() * 4, rnd() * 3, 0, Math.PI * 2); g.fill();
+            }
+            px0 += pwid;
+          }
+        }
+        g.fillStyle = 'rgba(255,243,214,0.16)'; g.fillRect(0, pgy, w, 2);
+        /* dressed corner quoins: alternating long and split stones, every
+           two rubble courses, on both ends of the face */
+        var qw = w * 0.060, qh = frh * 2;
+        for (var qs = 0; qs < 2; qs++) {
+          var qx = qs === 0 ? 0 : w - qw;
+          for (var qr = 0; qr * qh < h; qr++) {
+            var qy0 = qr * qh, qhh = Math.min(qh, h - qy0);
+            var qv = 138 + rnd() * 34;
+            g.fillStyle = 'rgb(' + Math.round(qv + 15) + ',' + Math.round(qv + 9) + ',' + Math.round(qv - 9) + ')';
+            g.fillRect(qx + 1.5, qy0 + 1.2, qw - 3, qhh - 2.4);
+            if (qr % 2 === 1) {
+              g.fillStyle = 'rgba(43,34,23,0.65)';
+              g.fillRect(qx + qw * 0.44, qy0 + 1.2, 1.8, qhh - 2.4);
+            }
+            g.fillStyle = 'rgba(255,248,227,0.20)';
+            g.fillRect(qx + 3, qy0 + 2.4, qw - 6, 2.4);
+            g.fillStyle = 'rgba(30,22,13,0.30)';
+            g.fillRect(qx + 3, qy0 + qhh - 4.2, qw - 6, 2.4);
+            g.strokeStyle = 'rgba(45,36,24,0.36)'; g.lineWidth = 1.5;
+            g.strokeRect(qx + 0.8, qy0 + 0.5, qw - 1.6, qhh - 1);
+            for (var qp = 0; qp < 2; qp++) {
+              g.fillStyle = 'rgba(48,37,22,0.065)';
+              g.beginPath(); g.ellipse(qx + qw * (0.2 + rnd() * 0.6), qy0 + qhh * (0.25 + rnd() * 0.5), 4 + rnd() * 8, 1.5 + rnd() * 3, rnd() * 3, 0, Math.PI * 2); g.fill();
+            }
+          }
+        }
+        /* soot and rain-mark runs down the face */
+        for (var fs = 0; fs < 26; fs++) {
+          var fsx = rnd() * w, fsy = rnd() * h * 0.45, fsl = h * (0.14 + rnd() * 0.36);
+          var fg2 = g.createLinearGradient(0, fsy, 0, fsy + fsl);
+          fg2.addColorStop(0, 'rgba(30,22,12,' + (0.08 + rnd() * 0.11) + ')');
+          fg2.addColorStop(1, 'rgba(30,22,12,0)');
+          g.fillStyle = fg2; g.fillRect(fsx, fsy, 3 + rnd() * 14, fsl);
         }
       } else if (style === 'dressed') {
         /* Ibn al-Zubayr / al-Hajjaj: dressed ashlar, larger blocks */
-        g.fillStyle = '#453d34'; g.fillRect(0, 0, w, h);
-        for (var r2 = 0; r2 < rows; r2++) {
-          var off = (r2 % 2) * 58;
-          var bi2 = 0;
-          for (var x2 = -off; x2 < w; x2 += 116) {
-            var v2 = 126 + rnd(r2 * 23 + bi2 * 7) * 30;
-            g.fillStyle = 'rgb(' + Math.round(v2 + 14) + ',' + Math.round(v2 + 8) + ',' + Math.round(v2 - 6) + ')';
-            g.fillRect(x2 + 2, r2 * rh + 2, 112, rh - 4);
-            g.fillStyle = 'rgba(255,242,218,0.13)'; g.fillRect(x2 + 3, r2 * rh + 3, 110, 2.5);
-            g.fillStyle = 'rgba(28,20,12,0.22)'; g.fillRect(x2 + 3, r2 * rh + rh - 5, 110, 2.5);
-            if (rnd(r2 * 5 + bi2 * 11) > 0.52) {
-              g.fillStyle = 'rgba(54,40,24,0.10)';
-              g.beginPath(); g.ellipse(x2 + 58, r2 * rh + rh * 0.55, 36, rh * 0.2, 0, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#3e362d'; g.fillRect(0, 0, w, h);
+        for (r = 0; r < rows; r++) {
+          var off = (r % 2) * 62 + rnd() * 12;
+          var x2 = -off;
+          while (x2 < w) {
+            var bw2 = 104 + rnd() * 62;
+            var v2 = 116 + rnd() * 36;
+            g.fillStyle = 'rgb(' + Math.round(v2 + 20) + ',' + Math.round(v2 + 10) + ',' + Math.round(v2 - 8) + ')';
+            roundedStone(g, x2 + 1.5, r * rh + 1.5, bw2 - 3, rh - 3, 2, rnd); g.fill();
+            g.fillStyle = 'rgba(255,240,213,0.13)'; g.fillRect(x2 + 4, r * rh + 2.5, bw2 - 8, 2.4);
+            g.fillStyle = 'rgba(30,21,12,0.25)'; g.fillRect(x2 + 4, r * rh + rh - 4, bw2 - 8, 2.4);
+            /* chisel marks, crossing the face in short diagonal strokes */
+            g.strokeStyle = 'rgba(' + (rnd() > 0.5 ? '230,212,180' : '50,38,22') + ',0.08)';
+            g.lineWidth = 1;
+            for (var cm = 0; cm < 3; cm++) {
+              var cxx = x2 + 14 + rnd() * (bw2 - 32), cyy = r * rh + 10 + rnd() * (rh - 22);
+              g.beginPath(); g.moveTo(cxx, cyy); g.lineTo(cxx + 12 + rnd() * 14, cyy - 5 - rnd() * 5); g.stroke();
             }
-            bi2++;
+            for (var p2 = 0; p2 < 4; p2++) {
+              g.fillStyle = 'rgba(' + (rnd() > 0.5 ? '48,35,20' : '204,186,152') + ',' + (0.04 + rnd() * 0.05) + ')';
+              g.beginPath(); g.ellipse(x2 + 10 + rnd() * (bw2 - 20), r * rh + 8 + rnd() * (rh - 16), 5 + rnd() * 15, 2 + rnd() * 5, rnd() * 3, 0, Math.PI * 2); g.fill();
+            }
+            x2 += bw2;
           }
         }
       } else {
-        /* al-Hajjaj onward: dark basalt with the Kaaba's signature gold-joined
-           coursing (the exposed masonry shows a thin brass joint line) */
-        g.fillStyle = '#211e1b'; g.fillRect(0, 0, w, h);
-        for (var r3 = 3; r3 < rows; r3++) {
-          var off3 = (r3 % 2) * 54;
-          var bi3 = 0;
-          for (var x3 = -off3; x3 < w; x3 += 108) {
-            var v3 = 54 + rnd(r3 * 29 + bi3 * 5) * 26;
-            g.fillStyle = 'rgb(' + Math.round(v3 + 8) + ',' + Math.round(v3 + 5) + ',' + Math.round(v3 + 1) + ')';
-            g.fillRect(x3 + 1.5, r3 * rh + 1.5, 105, rh - 3);
-            g.fillStyle = 'rgba(200,190,170,0.07)'; g.fillRect(x3 + 2.5, r3 * rh + 2.5, 103, 2);
-            g.fillStyle = 'rgba(0,0,0,0.3)'; g.fillRect(x3 + 2.5, r3 * rh + rh - 4, 103, 2);
-            if (rnd(r3 * 3 + bi3 * 13) > 0.55) {
-              g.fillStyle = 'rgba(118,98,62,0.12)';
-              g.beginPath(); g.ellipse(x3 + 54, r3 * rh + rh * 0.5, 32, rh * 0.22, 0, 0, Math.PI * 2); g.fill();
+        /* al-Hajjaj onward: dark basalt with the Kaaba's signature coursing */
+        g.fillStyle = '#14120f'; g.fillRect(0, 0, w, h);
+        for (r = 0; r < rows; r++) {
+          var off3 = (r % 2) * 54 + rnd() * 8;
+          var x3 = -off3;
+          while (x3 < w) {
+            var bw3 = 88 + rnd() * 46;
+            var v3 = 43 + rnd() * 29;
+            g.fillStyle = 'rgb(' + Math.round(v3 + 9) + ',' + Math.round(v3 + 5) + ',' + Math.round(v3) + ')';
+            roundedStone(g, x3 + 1.2, r * rh + 1.2, bw3 - 2.4, rh - 2.4, 1.6, rnd); g.fill();
+            g.fillStyle = 'rgba(206,193,166,0.075)'; g.fillRect(x3 + 3, r * rh + 2.2, bw3 - 6, 1.8);
+            g.fillStyle = 'rgba(0,0,0,0.34)'; g.fillRect(x3 + 3, r * rh + rh - 3.8, bw3 - 6, 2.2);
+            if (rnd() > 0.48) {
+              g.strokeStyle = 'rgba(' + (rnd() > 0.5 ? '196,178,143' : '10,9,8') + ',0.11)';
+              g.lineWidth = 0.9 + rnd() * 1.2;
+              g.beginPath(); g.moveTo(x3 + 6, r * rh + rh * (0.25 + rnd() * 0.5));
+              g.bezierCurveTo(x3 + bw3 * 0.3, r * rh + rh * rnd(), x3 + bw3 * 0.7, r * rh + rh * rnd(), x3 + bw3 - 3, r * rh + rh * (0.2 + rnd() * 0.55)); g.stroke();
             }
-            bi3++;
+            for (var p3 = 0; p3 < 5; p3++) {
+              g.fillStyle = 'rgba(' + (rnd() > 0.5 ? '104,88,64' : '12,11,9') + ',' + (0.10 + rnd() * 0.12) + ')';
+              g.beginPath(); g.ellipse(x3 + 6 + rnd() * (bw3 - 12), r * rh + 5 + rnd() * (rh - 10), 2 + rnd() * 10, 1 + rnd() * 4, rnd() * 3, 0, Math.PI * 2); g.fill();
+            }
+            x3 += bw3;
           }
         }
-        g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(0, 2 * rh, w, rh * 2);
-        /* the taklīl course near the top: narrow bright stones like a crown */
-        for (var tc = 0; tc < w; tc += 36) {
-          g.fillStyle = 'rgba(160,140,104,0.20)'; g.fillRect(tc + 2, rh * 1.05, 32, rh * 0.55);
+        /* the taklil crown course: a narrow, slightly lighter band near the top */
+        for (var tc = 0; tc < w; tc += 38) {
+          g.fillStyle = 'rgba(154,132,94,' + (0.10 + rnd() * 0.14) + ')';
+          g.fillRect(tc + 3, rh * 1.06, 34, rh * 0.48);
         }
+        g.fillStyle = 'rgba(0,0,0,0.22)'; g.fillRect(0, rh * 0.04, w, rh * 0.8);
       }
+      /* shared weathering: rain streaks, dust at the foot, soft larger stains */
+      for (i = 0; i < 22; i++) {
+        var sx = rnd() * w, sy = rnd() * h * 0.6, sh = h * (0.12 + rnd() * 0.4);
+        var lg = g.createLinearGradient(0, sy, 0, sy + sh);
+        lg.addColorStop(0, 'rgba(30,22,12,' + (0.10 + rnd() * 0.12) + ')');
+        lg.addColorStop(1, 'rgba(30,22,12,0)');
+        g.fillStyle = lg; g.fillRect(sx, sy, 4 + rnd() * 22, sh);
+      }
+      var dust = g.createLinearGradient(0, h - 110, 0, h);
+      dust.addColorStop(0, 'rgba(64,47,27,0)'); dust.addColorStop(1, 'rgba(64,47,27,0.30)');
+      g.fillStyle = dust; g.fillRect(0, h - 110, w, 110);
+      addGrain(g, w, h, 3600, seed + 101, '239,229,210', '20,15,9');
     });
-    var bump = makeTex(512, 512, function (g, w, h) {
-      g.fillStyle = '#1c1c1c'; g.fillRect(0, 0, w, h);
-      var rh = h / rows;
+    var maps = deriveSurfaceMaps(color.__canvas, Math.min(512, size), Math.min(512, size), 'pale');
+    return { color: color, bump: maps.bump };
+  }
+  var STONE = { alternating: makeStone('alternating'), dressed: makeStone('dressed'), basalt: makeStone('basalt'), field: makeStone('field') };
+
+  /* near-white ashlar detail laid over the vertex-coloured precinct stone:
+     a world-projected map (see bakeStone) that gives the arcades real joints,
+     mottling and a shallow carved grain. */
+  var STONE_DETAIL = (function () {
+    var map = makeTex(TEXMID, TEXMID, function (g, w, h) {
+      var rnd = seeded(5150), rows = 4, rh = h / rows, cols = 2, cw = w / cols;
+      g.fillStyle = '#e8e1d3'; g.fillRect(0, 0, w, h);
       for (var r = 0; r < rows; r++) {
-        if (style === 'alternating' && r % 2 === 1) {
-          g.fillStyle = '#8c8c8c'; g.fillRect(0, r * rh + 1, w, rh - 2);
-        } else {
-          var step = style === 'dressed' ? 58 : 54;
-          var off = (r % 2) * (step / 2);
-          for (var x = -off; x < w; x += step) {
-            g.fillStyle = '#e8e8e8'; g.fillRect(x + 2.5, r * rh + 2.5, step - 5, rh - 6);
+        var odd = r % 2, off = odd ? cw * 0.5 : 0;
+        for (var c = -1; c <= cols; c++) {
+          var bx = c * cw + off, by = r * rh;
+          var tone = 233 + rnd() * 14;
+          g.fillStyle = 'rgb(' + Math.round(tone + 4) + ',' + Math.round(tone) + ',' + Math.round(tone - 10) + ')';
+          g.fillRect(bx + 1.5, by + 1.5, cw - 3, rh - 3);
+          for (var k = 0; k < 3; k++) {
+            g.fillStyle = 'rgba(' + (rnd() > 0.5 ? '255,250,235' : '112,99,78') + ',' + (0.02 + rnd() * 0.05) + ')';
+            g.beginPath(); g.ellipse(bx + 8 + rnd() * (cw - 16), by + 5 + rnd() * (rh - 10), 8 + rnd() * 20, 2 + rnd() * 5, rnd() * 3, 0, Math.PI * 2); g.fill();
           }
+          g.strokeStyle = 'rgba(255,251,241,0.18)'; g.lineWidth = 1.2;
+          g.beginPath(); g.moveTo(bx + 3, by + 2.5); g.lineTo(bx + cw - 3, by + 2.5); g.stroke();
+          g.strokeStyle = 'rgba(90,76,57,0.14)'; g.lineWidth = 1.5;
+          g.beginPath(); g.moveTo(bx + 3, by + rh - 2.5); g.lineTo(bx + cw - 3, by + rh - 2.5); g.stroke();
+          g.strokeStyle = 'rgba(96,82,62,0.24)'; g.lineWidth = 1.6;
+          g.strokeRect(bx + 0.2, by + 0.2, cw - 0.4, rh - 0.4);
         }
       }
-    }, 1, 1, true);
-    return { color: color, bump: bump };
-  }
-  var STONE = { alternating: makeStone('alternating'), dressed: makeStone('dressed'), basalt: makeStone('basalt') };
+      /* mottled soot and rain-stain clouds */
+      for (var m = 0; m < 30; m++) {
+        var mx = rnd() * w, my = rnd() * h, mr = w * (0.03 + rnd() * 0.12);
+        var mg = g.createRadialGradient(mx, my, 0, mx, my, mr);
+        mg.addColorStop(0, rnd() > 0.52 ? 'rgba(250,244,228,0.17)' : 'rgba(110,96,74,0.07)');
+        mg.addColorStop(1, 'rgba(255,255,255,0)');
+        g.fillStyle = mg; g.fillRect(mx - mr, my - mr, mr * 2, mr * 2);
+      }
+      addGrain(g, w, h, 5600, 883, '247,241,228', '77,66,51');
+    });
+    var maps = deriveSurfaceMaps(map.__canvas, Math.min(512, TEXMID), Math.min(512, TEXMID), 'cloth');
+    return { map: map, bump: maps.bump };
+  })();
 
   /* the covering: undyed woven linen, dyed crimson, deep green, and the
      black silk with its gold belt (ḥizām), medallions and a hanging door
      curtain (sitara). No script is invented: the ornament is geometry —
      lozenges, roundels, cartouches — drawn with care so the cloth reads as
      heavy woven silk, not flat colour. */
+  /* ---- gold embroidery vocabulary. Geometry only: no letter or verse is
+     invented or imitated. The motifs are rosettes, eight-point stars and
+     cut-corner cartouches, drawn to read as dense metal thread on black silk. */
+  function ornRosette(g, cx, cy, r, gold, hi) {
+    g.save(); g.translate(cx, cy);
+    g.strokeStyle = gold; g.lineWidth = Math.max(1, r * 0.08);
+    g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.stroke();
+    g.strokeStyle = hi; g.lineWidth = Math.max(0.7, r * 0.035);
+    g.beginPath(); g.arc(0, 0, r * 0.83, 0, Math.PI * 2); g.stroke();
+    for (var k = 0; k < 8; k++) {
+      g.save(); g.rotate(k * Math.PI / 4);
+      g.fillStyle = 'rgba(196,151,60,0.20)';
+      g.beginPath(); g.ellipse(r * 0.55, 0, r * 0.34, r * 0.14, 0, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = gold; g.lineWidth = Math.max(0.9, r * 0.055);
+      g.beginPath(); g.ellipse(r * 0.55, 0, r * 0.34, r * 0.14, 0, 0, Math.PI * 2); g.stroke();
+      g.restore();
+    }
+    g.fillStyle = hi; g.beginPath(); g.arc(0, 0, r * 0.22, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#7c5b1c'; g.beginPath(); g.arc(0, 0, r * 0.09, 0, Math.PI * 2); g.fill();
+    g.restore();
+  }
+  function ornStar(g, cx, cy, r, gold, hi) {
+    g.save(); g.translate(cx, cy);
+    for (var k = 0; k < 2; k++) {
+      g.save(); g.rotate(k * Math.PI / 4);
+      g.strokeStyle = gold; g.lineWidth = Math.max(1.1, r * 0.065);
+      g.strokeRect(-r, -r, r * 2, r * 2);
+      g.strokeStyle = hi; g.lineWidth = Math.max(0.6, r * 0.025);
+      g.strokeRect(-r * 0.84, -r * 0.84, r * 1.68, r * 1.68);
+      g.restore();
+    }
+    g.fillStyle = 'rgba(4,5,7,0.7)'; g.beginPath(); g.arc(0, 0, r * 0.42, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = hi; g.lineWidth = Math.max(0.9, r * 0.05); g.beginPath(); g.arc(0, 0, r * 0.42, 0, Math.PI * 2); g.stroke();
+    g.fillStyle = gold; g.beginPath(); g.arc(0, 0, r * 0.15, 0, Math.PI * 2); g.fill();
+    g.restore();
+  }
+  function ornCartouche(g, cx, cy, cw, ch, kind, gold, hi) {
+    var x = cx - cw / 2, y = cy - ch / 2, k = ch * 0.24;
+    function outline() {
+      g.beginPath();
+      g.moveTo(x + k, y); g.lineTo(x + cw - k, y); g.lineTo(x + cw, y + k);
+      g.lineTo(x + cw, y + ch - k); g.lineTo(x + cw - k, y + ch); g.lineTo(x + k, y + ch);
+      g.lineTo(x, y + ch - k); g.lineTo(x, y + k); g.closePath();
+    }
+    outline();
+    g.save(); g.clip();
+    var fg = g.createLinearGradient(0, y, 0, y + ch);
+    fg.addColorStop(0, '#6a4d18'); fg.addColorStop(0.16, '#b68d37'); fg.addColorStop(0.48, '#e7c66e');
+    fg.addColorStop(0.76, '#c1973b'); fg.addColorStop(1, '#6a4c17');
+    g.fillStyle = fg; g.fillRect(x, y, cw, ch);
+    /* fine dark mesh behind the medallion, as chased metal */
+    g.strokeStyle = 'rgba(42,28,8,0.26)'; g.lineWidth = Math.max(0.7, ch * 0.015);
+    for (var mx = x - ch; mx < x + cw + ch; mx += ch * 0.20) {
+      g.beginPath(); g.moveTo(mx, y + ch); g.lineTo(mx + ch, y); g.stroke();
+      g.beginPath(); g.moveTo(mx + ch, y + ch); g.lineTo(mx, y); g.stroke();
+    }
+    g.restore();
+    outline();
+    g.strokeStyle = '#3f2c0e'; g.lineWidth = Math.max(2.4, ch * 0.085); g.stroke();
+    g.strokeStyle = gold; g.lineWidth = Math.max(1.7, ch * 0.055); g.stroke();
+    g.strokeStyle = hi; g.lineWidth = Math.max(0.7, ch * 0.02); g.stroke();
+    /* dark centre field carrying the rosette or star */
+    var r = Math.min(ch * 0.31, cw * 0.17);
+    g.fillStyle = 'rgba(4,5,7,0.88)'; g.beginPath(); g.arc(cx, cy, r * 1.36, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = hi; g.lineWidth = Math.max(1, ch * 0.028); g.beginPath(); g.arc(cx, cy, r * 1.36, 0, Math.PI * 2); g.stroke();
+    g.strokeStyle = gold; g.lineWidth = Math.max(1.6, ch * 0.045); g.beginPath(); g.arc(cx, cy, r * 1.52, 0, Math.PI * 2); g.stroke();
+    if (kind % 2 === 0) ornRosette(g, cx, cy, r, gold, hi); else ornStar(g, cx, cy, r * 1.10, gold, hi);
+    g.strokeStyle = 'rgba(63,44,14,0.7)'; g.lineWidth = Math.max(0.9, ch * 0.024);
+    for (var s = -1; s <= 1; s += 2) {
+      g.beginPath();
+      g.moveTo(cx + s * cw * 0.28, cy);
+      g.quadraticCurveTo(cx + s * cw * 0.34, cy - ch * 0.14, cx + s * cw * 0.40, cy);
+      g.quadraticCurveTo(cx + s * cw * 0.34, cy + ch * 0.14, cx + s * cw * 0.28, cy);
+      g.stroke();
+      g.fillStyle = '#3d2b0d'; g.beginPath(); g.arc(cx + s * cw * 0.305, cy, Math.max(1.4, ch * 0.03), 0, Math.PI * 2); g.fill();
+    }
+  }
+  function ornMedallion(g, cx, cy, r, gold, hi) {
+    g.save(); g.translate(cx, cy);
+    /* dark rim, then a gold field with a dark interlaced rosette */
+    g.fillStyle = 'rgba(30,20,6,0.9)'; g.beginPath(); g.arc(0, 0, r * 1.10, 0, Math.PI * 2); g.fill();
+    var gr = g.createRadialGradient(-r * 0.32, -r * 0.36, r * 0.08, 0, 0, r * 1.02);
+    gr.addColorStop(0, '#f4dc93'); gr.addColorStop(0.35, '#d4ab4c'); gr.addColorStop(0.74, '#a67e2d'); gr.addColorStop(1, '#654814');
+    g.fillStyle = gr; g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = 'rgba(38,26,9,0.8)'; g.lineWidth = Math.max(1.6, r * 0.10); g.beginPath(); g.arc(0, 0, r * 0.93, 0, Math.PI * 2); g.stroke();
+    g.strokeStyle = 'rgba(246,220,147,0.6)'; g.lineWidth = Math.max(0.7, r * 0.035); g.beginPath(); g.arc(0, 0, r * 0.82, 0, Math.PI * 2); g.stroke();
+    /* eight dark interlaces cut into the gold */
+    for (var k = 0; k < 8; k++) {
+      g.save(); g.rotate(k * Math.PI / 4 + Math.PI / 8);
+      g.fillStyle = 'rgba(28,19,7,0.78)';
+      g.beginPath(); g.ellipse(r * 0.50, 0, r * 0.29, r * 0.105, 0, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = 'rgba(255,232,170,0.62)'; g.lineWidth = Math.max(0.7, r * 0.03);
+      g.beginPath(); g.ellipse(r * 0.50, 0, r * 0.29, r * 0.105, 0, 0, Math.PI * 2); g.stroke();
+      g.restore();
+    }
+    g.fillStyle = 'rgba(25,17,6,0.9)'; g.beginPath(); g.arc(0, 0, r * 0.31, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = hi; g.lineWidth = Math.max(1, r * 0.055); g.beginPath(); g.arc(0, 0, r * 0.31, 0, Math.PI * 2); g.stroke();
+    g.fillStyle = hi; g.beginPath(); g.arc(0, 0, r * 0.11, 0, Math.PI * 2); g.fill();
+    g.restore();
+  }
+  function drawHizam(g, w, h, top, bh) {
+    var gold = '#bb9137', hi = '#e9c975', lo = '#74551a';
+    var cells = 8, cw = w / cells;
+    /* Intentional alt to the real calligraphy: geometry only. No letter,
+       no Arabic glyph and no Qur'anic text is drawn or approximated here. */
+    /* the heavy belt: gold rules on a black silk field */
+    g.fillStyle = '#030406'; g.fillRect(0, top, w, bh);
+    var band = bh * 0.078;
+    g.fillStyle = lo; g.fillRect(0, top, w, band);
+    g.fillStyle = gold; g.fillRect(0, top + band * 0.22, w, band * 0.58);
+    g.fillStyle = hi; g.fillRect(0, top + band * 0.38, w, band * 0.16);
+    g.fillStyle = lo; g.fillRect(0, top + bh - band, w, band);
+    g.fillStyle = gold; g.fillRect(0, top + bh - band * 0.80, w, band * 0.58);
+    g.fillStyle = hi; g.fillRect(0, top + bh - band * 0.54, w, band * 0.16);
+    /* fine highlight and shadow rules just inside the borders */
+    g.fillStyle = 'rgba(233,201,117,0.45)'; g.fillRect(0, top + band + 3, w, Math.max(1, bh * 0.008));
+    g.fillStyle = 'rgba(233,201,117,0.30)'; g.fillRect(0, top + bh - band - 4 - bh * 0.008, w, Math.max(1, bh * 0.008));
+    /* a running scroll under the top rule and above the bottom rule */
+    g.strokeStyle = 'rgba(187,145,55,0.58)'; g.lineWidth = Math.max(1.1, bh * 0.014);
+    for (var s = 0; s < cells * 2; s++) {
+      var sx = s * (w / (cells * 2)) + w / (cells * 4);
+      g.beginPath(); g.moveTo(sx - cw * 0.16, top + band + bh * 0.07);
+      g.quadraticCurveTo(sx - cw * 0.06, top + band + bh * 0.025, sx + cw * 0.04, top + band + bh * 0.07);
+      g.quadraticCurveTo(sx + cw * 0.12, top + band + bh * 0.115, sx + cw * 0.20, top + band + bh * 0.07);
+      g.stroke();
+      g.beginPath(); g.moveTo(sx - cw * 0.16, top + bh - band - bh * 0.07);
+      g.quadraticCurveTo(sx - cw * 0.06, top + bh - band - bh * 0.025, sx + cw * 0.04, top + bh - band - bh * 0.07);
+      g.quadraticCurveTo(sx + cw * 0.12, top + bh - band - bh * 0.115, sx + cw * 0.20, top + bh - band - bh * 0.07);
+      g.stroke();
+    }
+    for (var i = 0; i < cells; i++) {
+      var cx = (i + 0.5) * cw;
+      ornCartouche(g, cx, top + bh * 0.5, cw * 0.82, bh * 0.68, i, gold, hi);
+      /* a slim divided column at the cell boundary */
+      var dx = i * cw;
+      g.strokeStyle = 'rgba(187,145,55,0.6)'; g.lineWidth = Math.max(1, bh * 0.018);
+      g.beginPath(); g.moveTo(dx, top + band + bh * 0.035); g.lineTo(dx, top + bh - band - bh * 0.035); g.stroke();
+      g.fillStyle = hi;
+      g.beginPath(); g.moveTo(dx, top + bh * 0.30); g.lineTo(dx + cw * 0.045, top + bh * 0.5); g.lineTo(dx, top + bh * 0.70); g.lineTo(dx - cw * 0.045, top + bh * 0.5); g.closePath(); g.fill();
+      g.fillStyle = '#050608';
+      g.beginPath(); g.moveTo(dx, top + bh * 0.40); g.lineTo(dx + cw * 0.020, top + bh * 0.5); g.lineTo(dx, top + bh * 0.60); g.lineTo(dx - cw * 0.020, top + bh * 0.5); g.closePath(); g.fill();
+    }
+  }
+  function drawMedallions(g, w, h, y, r) {
+    var gold = '#b78d36', hi = '#e8c873', cells = 8, cw = w / cells;
+    for (var i = 0; i < cells; i++) {
+      ornMedallion(g, (i + 0.5) * cw, y, r, gold, hi);
+      /* small gold flankers */
+      g.fillStyle = 'rgba(187,145,55,0.75)';
+      for (var s = -1; s <= 1; s += 2) {
+        var fx = (i + 0.5) * cw + s * cw * 0.42;
+        g.beginPath(); g.moveTo(fx, y - r * 0.15); g.lineTo(fx + r * 0.14, y); g.lineTo(fx, y + r * 0.15); g.lineTo(fx - r * 0.14, y); g.closePath(); g.fill();
+      }
+    }
+  }
   function makeKiswah(style) {
-    var pal = style === 'black' ? { base: '#101216', hi: '#1a1d23', lo: '#07080a', thread: 'rgba(214,202,170,0.045)' }
-      : { base: '#cfc09f', hi: '#d9ccae', lo: '#b3a482', thread: 'rgba(255,248,230,0.09)' };
-    var rich = style === 'black';
-    var trim = rich ? '#d4a93c' : '#93753c';
-    var trimHi = rich ? '#f3d47c' : trim;
-    var map = makeTex(1024, 1024, function (g, w, h) {
+    var black = style === 'black';
+    var pal = black
+      ? { base: '#040506', hi: '#0a0c0f', lo: '#010102', thread: 'rgba(186,196,214,0.020)' }
+      : { base: '#b4a789', hi: '#c0b497', lo: '#8e8166', thread: 'rgba(255,248,230,0.06)' };
+    var size = black ? TEXBIG : TEXMID;
+    var map = makeTex(size, size, function (g, w, h) {
+      var rnd = seeded(black ? 811 : 823);
       g.fillStyle = pal.base; g.fillRect(0, 0, w, h);
-      /* silk sheen: a soft vertical gradient plus long fold bands */
+      /* black silk: a long soft sheen down the panel and broad tension folds */
       var gr = g.createLinearGradient(0, 0, 0, h);
-      gr.addColorStop(0, pal.hi); gr.addColorStop(0.35, pal.base); gr.addColorStop(0.75, pal.base); gr.addColorStop(1, pal.lo);
+      gr.addColorStop(0, pal.hi); gr.addColorStop(0.24, pal.base); gr.addColorStop(0.72, pal.base); gr.addColorStop(1, pal.lo);
       g.fillStyle = gr; g.fillRect(0, 0, w, h);
-      /* woven damask: fine diamond lattice in thread colour */
-      g.strokeStyle = pal.thread; g.lineWidth = 1.2;
-      for (var y = 0; y < h; y += 18) {
-        for (var x = 0; x < w; x += 26) {
-          g.beginPath(); g.moveTo(x, y + 9); g.lineTo(x + 13, y); g.lineTo(x + 26, y + 9); g.lineTo(x + 13, y + 18); g.closePath(); g.stroke();
+      for (var fx = 0; fx < w; fx += w / 16) {
+        var fold = g.createLinearGradient(fx, 0, fx + w / 16, 0);
+        fold.addColorStop(0, 'rgba(0,0,0,0.035)');
+        fold.addColorStop(0.34, 'rgba(255,255,255,0.020)');
+        fold.addColorStop(0.56, 'rgba(255,255,255,0.005)');
+        fold.addColorStop(0.82, 'rgba(0,0,0,0.035)');
+        fold.addColorStop(1, 'rgba(0,0,0,0.055)');
+        g.fillStyle = fold; g.fillRect(fx, 0, w / 16, h);
+      }
+      /* panel seams: twelve lengths of cloth hand-stitched together, subtle */
+      var panels = 9;
+      for (var p = 0; p <= panels; p++) {
+        var px = p * w / panels;
+        g.fillStyle = 'rgba(0,0,0,0.11)'; g.fillRect(px - 0.8, 0, 1.6, h);
+        g.fillStyle = 'rgba(255,255,255,0.014)'; g.fillRect(px + 1.2, 0, 0.8, h);
+        for (var st = 0; st < 24; st++) {
+          var sy = (st + 0.5) * h / 24;
+          g.fillStyle = 'rgba(235,226,206,0.065)';
+          g.fillRect(px - 3, sy - 1, 2.2, 1.6);
         }
       }
-      /* the cloth hangs flat from the belt: only a faint broad shading, no
-         corrugation (the panels are taut) */
-      for (var fx = 0; fx < w; fx += 256) {
-        var fg = g.createLinearGradient(fx, 0, fx + 256, 0);
-        fg.addColorStop(0, 'rgba(0,0,0,0)'); fg.addColorStop(0.5, 'rgba(0,0,0,0.05)'); fg.addColorStop(1, 'rgba(0,0,0,0)');
-        g.fillStyle = fg; g.fillRect(fx, 0, 256, h);
+      /* woven damask: a faint diagonal twill, never a printed pattern */
+      g.lineWidth = 1;
+      for (var y = -h; y < h; y += 8) {
+        g.strokeStyle = pal.thread;
+        g.beginPath(); g.moveTo(0, y); g.lineTo(w, y + w * 0.5); g.stroke();
+        g.beginPath(); g.moveTo(0, y + 4); g.lineTo(w, y + 4 + w * 0.5); g.stroke();
       }
-      g.fillStyle = rich ? 'rgba(0,0,0,0.5)' : 'rgba(0,0,0,0.16)';
-      g.fillRect(0, h - 30, w, 30);
-      g.fillStyle = trim; g.fillRect(0, h - 38, w, 5);
-      if (!rich) {
-        /* undyed early cover: woven stripes near the top, a plain border */
-        for (var sy2 = 46; sy2 < 152; sy2 += 12) {
-          g.fillStyle = (sy2 % 24 === 0) ? trim : 'rgba(80,62,34,0.30)';
-          g.fillRect(0, sy2, w, 3);
-        }
-        g.fillStyle = trim; g.fillRect(0, 286, w, 10);
-        g.fillStyle = 'rgba(0,0,0,0.22)'; g.fillRect(0, 296, w, 4);
-        g.fillStyle = trimHi; g.fillRect(0, 276, w, 3);
+      for (var tx = 0; tx < w; tx += 5) {
+        g.strokeStyle = black ? 'rgba(0,0,0,0.10)' : 'rgba(90,72,44,0.08)';
+        g.beginPath(); g.moveTo(tx, 0); g.lineTo(tx, h); g.stroke();
+      }
+      /* soft cross-folds: a few broad diagonal creases near the lower cloth */
+      for (var c = 0; c < 5; c++) {
+        var cx0 = rnd() * w, cy0 = h * (0.52 + rnd() * 0.34), cwv = w * (0.18 + rnd() * 0.3), chv = h * 0.02;
+        g.save(); g.translate(cx0, cy0); g.rotate((rnd() - 0.5) * 0.16);
+        var cg = g.createLinearGradient(0, -chv, 0, chv);
+        cg.addColorStop(0, 'rgba(0,0,0,0)'); cg.addColorStop(0.5, 'rgba(0,0,0,0.16)'); cg.addColorStop(1, 'rgba(0,0,0,0)');
+        g.fillStyle = cg; g.fillRect(-cwv / 2, -chv, cwv, chv * 2); g.restore();
+      }
+      if (!black) {
+        /* the undyed early cover: woven bands and a plain border */
+        g.fillStyle = 'rgba(94,74,43,0.30)';
+        for (var sy2 = h * 0.07; sy2 < h * 0.16; sy2 += h * 0.017) g.fillRect(0, sy2, w, h * 0.004);
+        g.fillStyle = '#8f7547'; g.fillRect(0, h * 0.275, w, h * 0.012);
+        g.fillStyle = 'rgba(0,0,0,0.22)'; g.fillRect(0, h * 0.288, w, h * 0.004);
+        g.fillStyle = '#d1ba7e'; g.fillRect(0, h * 0.266, w, h * 0.004);
+        g.fillStyle = '#8f7547'; g.fillRect(0, h - h * 0.042, w, h * 0.012);
+        g.fillStyle = 'rgba(0,0,0,0.24)'; g.fillRect(0, h - h * 0.030, w, h * 0.005);
         return;
       }
-      /* the ḥizām: a broad gold belt, two-thirds up the cloth, with a row of
-         dark cartouches framed in gold and lozenge roundels inside them */
-      var by = 300, bh = 86;
-      var gg = g.createLinearGradient(0, by, 0, by + bh);
-      gg.addColorStop(0, '#8a6414'); gg.addColorStop(0.14, trimHi); gg.addColorStop(0.5, '#cfa63e'); gg.addColorStop(0.86, trimHi); gg.addColorStop(1, '#8a6414');
-      g.fillStyle = gg; g.fillRect(0, by, w, bh);
-      g.fillStyle = '#0b0d10'; g.fillRect(0, by + 12, w, bh - 24);
-      g.strokeStyle = trim; g.lineWidth = 3; g.strokeRect(0, by + 12, w, bh - 24);
-      for (var bx = 0; bx < w; bx += 128) {
-        g.strokeStyle = trimHi; g.lineWidth = 2.5;
-        g.strokeRect(bx + 9, by + 18, 110, bh - 36);
-        /* cartouche: a lozenge ring with a small cross of strokes, not letters */
-        g.strokeStyle = trimHi; g.lineWidth = 2;
-        g.beginPath(); g.moveTo(bx + 64, by + 22); g.lineTo(bx + 100, by + 43); g.lineTo(bx + 64, by + 64); g.lineTo(bx + 28, by + 43); g.closePath(); g.stroke();
-        g.fillStyle = trimHi;
-        g.fillRect(bx + 60, by + 30, 8, 26); g.fillRect(bx + 51, by + 39, 26, 6);
-        g.fillStyle = trim; g.fillRect(bx + 16, by + 25, 6, 36); g.fillRect(bx + 106, by + 25, 6, 36);
-        /* small dots between the cartouches */
-        g.beginPath(); g.arc(bx + 124, by + 43, 3.2, 0, Math.PI * 2); g.fill();
+      /* the hizam (gold belt) and its roundels */
+      var beltTop = h * 0.286, beltH = h * 0.090;
+      drawHizam(g, w, h, beltTop, beltH);
+      drawMedallions(g, w, h, h * 0.433, w * 0.023);
+      /* small embroidered single rosettes below the main roundels */
+      for (var rr = 0; rr < 8; rr++) {
+        var rx = (rr + 0.5) * w / 8 + w * 0.004;
+        g.fillStyle = 'rgba(187,145,55,0.62)';
+        g.beginPath(); g.arc(rx, h * 0.486, w * 0.0075, 0, Math.PI * 2); g.fill();
       }
-      /* upper and lower gold rules */
-      g.fillStyle = trimHi; g.fillRect(0, by - 5, w, 3); g.fillRect(0, by + bh + 2, w, 3);
-      /* medallions below the belt: rings with a gold centre */
-      for (var mx = 64; mx < w; mx += 128) {
-        g.strokeStyle = trim; g.lineWidth = 3.2;
-        g.beginPath(); g.ellipse(mx, 470, 34, 24, 0, 0, Math.PI * 2); g.stroke();
-        g.fillStyle = 'rgba(227,189,88,0.22)';
-        g.beginPath(); g.ellipse(mx, 470, 24, 15, 0, 0, Math.PI * 2); g.fill();
-        g.strokeStyle = trimHi; g.lineWidth = 1.6;
-        g.beginPath(); g.ellipse(mx, 470, 29, 19, 0, 0, Math.PI * 2); g.stroke();
-        g.fillStyle = trimHi;
-        g.beginPath(); g.ellipse(mx, 470, 9, 6, 0, 0, Math.PI * 2); g.fill();
-      }
-      /* the top rim */
-      g.fillStyle = trim; g.fillRect(0, 0, w, 9);
-      g.fillStyle = 'rgba(0,0,0,0.32)'; g.fillRect(0, 9, w, 3);
+      /* subtle bottom hem and gold edge */
+      g.fillStyle = 'rgba(0,0,0,0.34)'; g.fillRect(0, h - h * 0.020, w, h * 0.020);
+      g.fillStyle = 'rgba(187,145,55,0.86)'; g.fillRect(0, h - h * 0.014, w, h * 0.0022);
+      g.fillStyle = 'rgba(233,201,117,0.35)'; g.fillRect(0, h - h * 0.0132, w, h * 0.0008);
+      addGrain(g, w, h, black ? 5200 : 3000, 97, '235,226,210', '8,9,11');
     });
-    var bump = makeTex(512, 512, function (g, w, h) {
-      g.fillStyle = '#3c3c3c'; g.fillRect(0, 0, w, h);
-      if (rich) {
-        g.fillStyle = '#f2f2f2'; g.fillRect(0, 150, w, 43);
-        g.fillStyle = '#b8b8b8';
-        for (var mx = 32; mx < w; mx += 64) { g.beginPath(); g.ellipse(mx, 235, 16, 11, 0, 0, Math.PI * 2); g.fill(); }
-      } else {
-        g.fillStyle = '#bdbdbd'; g.fillRect(0, 143, w, 5);
-      }
-    }, 1, 1, true);
-    return { map: map, bump: bump, base: pal.base };
+    var maps = deriveSurfaceMaps(map.__canvas, TEXMID, TEXMID, black ? 'black' : 'pale');
+    return { map: map, bump: maps.bump, rough: maps.rough, metal: maps.metal, base: pal.base };
   }
   var KISWAH = { pale: makeKiswah('pale'), black: makeKiswah('black') };
 
   function makeTopTex(base, line, fold, hem) {
-    return makeTex(512, 512, function (g, w, h) {
+    var map = makeTex(TEXMID, TEXMID, function (g, w, h) {
+      var rnd = seeded(551);
       g.fillStyle = base; g.fillRect(0, 0, w, h);
       var gr = g.createLinearGradient(0, 0, w, h);
-      gr.addColorStop(0, 'rgba(255,255,255,0.10)'); gr.addColorStop(0.5, 'rgba(0,0,0,0.04)'); gr.addColorStop(1, 'rgba(0,0,0,0.20)');
+      gr.addColorStop(0, 'rgba(255,255,255,0.08)'); gr.addColorStop(0.5, 'rgba(0,0,0,0.05)'); gr.addColorStop(1, 'rgba(0,0,0,0.22)');
       g.fillStyle = gr; g.fillRect(0, 0, w, h);
-      /* the roof cloth is laid in panels: fine ribs and a few deeper seams */
-      g.strokeStyle = line; g.lineWidth = 1.4;
-      for (var i = 0; i < 17; i++) { g.beginPath(); g.moveTo(0, i * 32 + 16); g.lineTo(w, i * 32 + 16); g.stroke(); }
-      g.strokeStyle = fold; g.lineWidth = 1.1;
-      for (var x = 0; x < w; x += 24) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
-      g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 3;
-      for (var p = 0; p < w; p += 128) { g.beginPath(); g.moveTo(p, 0); g.lineTo(p, h); g.stroke(); }
-      /* a hem border, inset like a blanket-stitch */
-      g.strokeStyle = hem || line; g.lineWidth = 7; g.strokeRect(8, 8, w - 16, h - 16);
-      g.strokeStyle = 'rgba(0,0,0,0.28)'; g.lineWidth = 2; g.strokeRect(17, 17, w - 34, h - 34);
+      /* broad tension folds across the roof cloth */
+      for (var f = 0; f < 8; f++) {
+        var fy = f * h / 8;
+        var fg = g.createLinearGradient(0, fy, 0, fy + h / 8);
+        fg.addColorStop(0, 'rgba(0,0,0,0.13)'); fg.addColorStop(0.35, 'rgba(255,255,255,0.035)');
+        fg.addColorStop(0.75, 'rgba(0,0,0,0.10)'); fg.addColorStop(1, 'rgba(0,0,0,0.19)');
+        g.fillStyle = fg; g.fillRect(0, fy, w, h / 8);
+      }
+      /* the roof is laid in long stitched panels */
+      g.strokeStyle = line; g.lineWidth = 2.2;
+      for (var i = 0; i < 17; i++) { g.beginPath(); g.moveTo(0, i * h / 16 + h / 32); g.lineTo(w, i * h / 16 + h / 32); g.stroke(); }
+      g.strokeStyle = fold; g.lineWidth = 1.8;
+      for (var x = 0; x < w; x += w / 18) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
+      g.strokeStyle = 'rgba(0,0,0,0.36)'; g.lineWidth = 4.5;
+      for (var p = 0; p < w; p += w / 6) { g.beginPath(); g.moveTo(p, 0); g.lineTo(p, h); g.stroke(); }
+      g.strokeStyle = hem; g.lineWidth = 9; g.strokeRect(12, 12, w - 24, h - 24);
+      g.strokeStyle = 'rgba(0,0,0,0.32)'; g.lineWidth = 3; g.strokeRect(25, 25, w - 50, h - 50);
+      addGrain(g, w, h, 2600, 43, '236,228,211', '7,8,10');
     });
+    var maps = deriveSurfaceMaps(map.__canvas, 512, 512, 'cloth');
+    return { map: map, bump: maps.bump, rough: maps.rough };
   }
   var TOP_TEX = {
-    pale: makeTopTex('#c9ba9a', 'rgba(120,98,58,0.36)', 'rgba(95,78,45,0.2)', 'rgba(146,120,66,0.55)'),
-    black: makeTopTex('#15171b', 'rgba(0,0,0,0.6)', 'rgba(0,0,0,0.42)', 'rgba(200,164,70,0.5)')
+    pale: makeTopTex('#a79878', 'rgba(70,55,31,0.35)', 'rgba(70,55,31,0.22)', 'rgba(124,98,50,0.45)'),
+    black: makeTopTex('#040506', 'rgba(0,0,0,0.66)', 'rgba(0,0,0,0.5)', 'rgba(0,0,0,0.55)')
   };
 
-  var SITARA_TEX = makeTex(384, 768, function (g, w, h) {
-    /* the sitara: the black silk curtain hung over the door, the most
-       decorated part of the kiswah — a gold border, a pointed-arch panel
-       with a rosette, bands of cartouches, a hanging border with tassels,
-       and a central seam where the two halves meet (KAA-021). Geometric
-       ornament only: no invented script. */
-    g.fillStyle = '#0b0c10'; g.fillRect(0, 0, w, h);
-    /* silk folds */
-    for (var fx = 0; fx < w; fx += 64) {
-      var fg = g.createLinearGradient(fx, 0, fx + 64, 0);
-      fg.addColorStop(0, 'rgba(0,0,0,0)'); fg.addColorStop(0.5, 'rgba(255,255,255,0.055)'); fg.addColorStop(1, 'rgba(0,0,0,0)');
-      g.fillStyle = fg; g.fillRect(fx, 0, 64, h);
-    }
-    /* outer gold border and inner rule */
-    g.strokeStyle = '#e3bd58'; g.lineWidth = 12; g.strokeRect(12, 12, w - 24, h - 24);
-    g.strokeStyle = 'rgba(243,214,140,0.6)'; g.lineWidth = 3; g.strokeRect(30, 30, w - 60, h - 60);
-    /* the central seam: the curtain is split down the middle, ending in the
-       pointed lower split (a triangular cut-out) that once concealed the
-       doorway (Al Thani Collection; V&A) */
-    g.fillStyle = '#040507'; g.fillRect(w / 2 - 3, 30, 6, h - 170);
-    g.fillStyle = '#c9a24a'; g.fillRect(w / 2 - 6, 30, 2, h - 170); g.fillRect(w / 2 + 4, 30, 2, h - 170);
-    /* pointed arch framing the upper panel */
-    g.strokeStyle = '#e3bd58'; g.lineWidth = 7;
-    g.beginPath(); g.moveTo(66, 250); g.lineTo(66, 150); g.quadraticCurveTo(66, 78, w / 2, 62); g.quadraticCurveTo(w - 66, 78, w - 66, 150); g.lineTo(w - 66, 250); g.closePath(); g.stroke();
-    g.strokeStyle = 'rgba(243,214,140,0.5)'; g.lineWidth = 2.5;
-    g.beginPath(); g.moveTo(80, 238); g.lineTo(80, 154); g.quadraticCurveTo(80, 92, w / 2, 78); g.quadraticCurveTo(w - 80, 92, w - 80, 154); g.lineTo(w - 80, 238); g.closePath(); g.stroke();
-    /* rosette in the arch head */
-    g.fillStyle = '#d9b24d'; g.beginPath(); g.arc(w / 2, 138, 22, 0, Math.PI * 2); g.fill();
-    g.fillStyle = '#0b0c10'; g.beginPath(); g.arc(w / 2, 138, 11, 0, Math.PI * 2); g.fill();
-    g.strokeStyle = '#f0d27a'; g.lineWidth = 2; g.beginPath(); g.arc(w / 2, 138, 16, 0, Math.PI * 2); g.stroke();
-    [1, 2, 3, 4, 5, 6, 7, 8].forEach(function (i) {
-      var a = i / 8 * Math.PI * 2;
-      g.fillStyle = '#cfa63e'; g.beginPath(); g.arc(w / 2 + Math.cos(a) * 32, 138 + Math.sin(a) * 32, 4.5, 0, Math.PI * 2); g.fill();
+  /* the sitara: a gold-embroidered black silk curtain hung over the door.
+     Its lower edge is split into the pointed opening that shows the door. */
+  var SITARA = (function () {
+    var w = MOBILE ? 512 : 1024, h = w * 2;
+    var gold = '#b9913a', hi = '#ebce78', lo = '#765619';
+    var map = makeTex(w, h, function (g, w, h) {
+      var rnd = seeded(651);
+      g.fillStyle = '#050608'; g.fillRect(0, 0, w, h);
+      var baseGr = g.createLinearGradient(0, 0, 0, h);
+      baseGr.addColorStop(0, '#0d0f13'); baseGr.addColorStop(0.35, '#07080a'); baseGr.addColorStop(1, '#030304');
+      g.fillStyle = baseGr; g.fillRect(0, 0, w, h);
+      for (var fx = 0; fx < w; fx += w / 9) {
+        var fg = g.createLinearGradient(fx, 0, fx + w / 9, 0);
+        fg.addColorStop(0, 'rgba(0,0,0,0.16)'); fg.addColorStop(0.38, 'rgba(255,255,255,0.055)');
+        fg.addColorStop(0.65, 'rgba(0,0,0,0.06)'); fg.addColorStop(1, 'rgba(0,0,0,0.17)');
+        g.fillStyle = fg; g.fillRect(fx, 0, w / 9, h);
+      }
+      /* outer and inner gold borders */
+      g.strokeStyle = lo; g.lineWidth = w * 0.036; g.strokeRect(w * 0.036, w * 0.036, w - w * 0.072, h - w * 0.072);
+      g.strokeStyle = gold; g.lineWidth = w * 0.021; g.strokeRect(w * 0.036, w * 0.036, w - w * 0.072, h - w * 0.072);
+      g.strokeStyle = hi; g.lineWidth = Math.max(1.5, w * 0.007); g.strokeRect(w * 0.036, w * 0.036, w - w * 0.072, h - w * 0.072);
+      g.strokeStyle = 'rgba(185,145,58,0.6)'; g.lineWidth = Math.max(1.2, w * 0.006); g.strokeRect(w * 0.092, w * 0.092, w - w * 0.184, h - w * 0.184);
+      /* the pointed arch header */
+      var ax0 = w * 0.20, ax1 = w * 0.80, ay0 = h * 0.060, ay1 = h * 0.265;
+      g.save();
+      g.beginPath();
+      g.moveTo(ax0, ay1); g.lineTo(ax0, h * 0.145);
+      g.quadraticCurveTo(ax0, h * 0.085, w * 0.5, ay0);
+      g.quadraticCurveTo(ax1, h * 0.085, ax1, h * 0.145);
+      g.lineTo(ax1, ay1); g.closePath();
+      g.fillStyle = 'rgba(3,4,6,0.65)'; g.fill();
+      g.strokeStyle = gold; g.lineWidth = w * 0.014; g.stroke();
+      g.strokeStyle = hi; g.lineWidth = Math.max(1.2, w * 0.005); g.stroke();
+      g.restore();
+      ornRosette(g, w * 0.5, h * 0.145, w * 0.105, gold, hi);
+      /* small flanking leaves inside the arch */
+      for (var s = -1; s <= 1; s += 2) {
+        g.strokeStyle = 'rgba(185,145,58,0.72)'; g.lineWidth = w * 0.007;
+        g.beginPath(); g.moveTo(w * 0.5 + s * w * 0.17, h * 0.168);
+        g.quadraticCurveTo(w * 0.5 + s * w * 0.23, h * 0.12, w * 0.5 + s * w * 0.28, h * 0.16);
+        g.stroke();
+        g.fillStyle = hi; g.beginPath(); g.arc(w * 0.5 + s * w * 0.215, h * 0.153, w * 0.015, 0, Math.PI * 2); g.fill();
+      }
+      /* vertical side bands with repeated diamonds */
+      for (var side = 0; side < 2; side++) {
+        var sx = side ? w * 0.885 : w * 0.115;
+        g.strokeStyle = 'rgba(185,145,58,0.45)'; g.lineWidth = Math.max(1, w * 0.005);
+        g.beginPath(); g.moveTo(sx, h * 0.30); g.lineTo(sx, h * 0.76); g.stroke();
+        for (var y2 = h * 0.32; y2 < h * 0.75; y2 += h * 0.032) {
+          g.fillStyle = 'rgba(185,145,58,0.7)';
+          g.beginPath(); g.moveTo(sx, y2 - w * 0.012); g.lineTo(sx + w * 0.012, y2); g.lineTo(sx, y2 + w * 0.012); g.lineTo(sx - w * 0.012, y2); g.closePath(); g.fill();
+          g.fillStyle = '#050608'; g.beginPath(); g.arc(sx, y2, w * 0.0035, 0, Math.PI * 2); g.fill();
+        }
+      }
+      /* cartouches down the body, alternating rosette and star */
+      for (var i = 0; i < 6; i++) {
+        var cy = h * 0.335 + i * h * 0.072;
+        ornCartouche(g, w * 0.5, cy, w * 0.61, h * 0.049, i, gold, hi);
+        g.fillStyle = 'rgba(185,145,58,0.7)';
+        var by = cy + h * 0.038;
+        g.beginPath(); g.moveTo(w * 0.5, by - w * 0.009); g.lineTo(w * 0.5 + w * 0.009, by); g.lineTo(w * 0.5, by + w * 0.009); g.lineTo(w * 0.5 - w * 0.009, by); g.closePath(); g.fill();
+      }
+      /* the hanging border: a gold band, then a row of tassel rings */
+      var hb = h * 0.800;
+      g.fillStyle = lo; g.fillRect(w * 0.10, hb, w * 0.80, h * 0.010);
+      g.fillStyle = gold; g.fillRect(w * 0.10, hb + h * 0.002, w * 0.80, h * 0.005);
+      for (var tx = w * 0.13; tx < w * 0.88; tx += w * 0.060) {
+        g.fillStyle = gold; g.beginPath(); g.arc(tx, hb + h * 0.028, w * 0.015, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#050608'; g.beginPath(); g.arc(tx, hb + h * 0.028, w * 0.007, 0, Math.PI * 2); g.fill();
+        g.fillStyle = hi; g.fillRect(tx - w * 0.003, hb + h * 0.040, w * 0.006, h * 0.020);
+      }
+      g.strokeStyle = 'rgba(0,0,0,0.5)'; g.lineWidth = 1.5;
+      for (var yy = 0; yy < h; yy += 26) { g.beginPath(); g.moveTo(0, yy); g.lineTo(w, yy); g.stroke(); }
+      /* the pointed split at the bottom centre: the cloth parts over the door */
+      g.save();
+      g.globalCompositeOperation = 'destination-out';
+      g.beginPath(); g.moveTo(w * 0.5 - w * 0.20, h); g.lineTo(w * 0.5, h * 0.845); g.lineTo(w * 0.5 + w * 0.20, h); g.closePath(); g.fill();
+      g.restore();
+      g.strokeStyle = gold; g.lineWidth = w * 0.020; g.lineJoin = 'miter';
+      g.beginPath(); g.moveTo(w * 0.5 - w * 0.20, h); g.lineTo(w * 0.5, h * 0.845); g.lineTo(w * 0.5 + w * 0.20, h); g.stroke();
+      g.strokeStyle = hi; g.lineWidth = Math.max(1.2, w * 0.006);
+      g.beginPath(); g.moveTo(w * 0.5 - w * 0.18, h); g.lineTo(w * 0.5, h * 0.862); g.lineTo(w * 0.5 + w * 0.18, h); g.stroke();
+      addGrain(g, w, h, 4600, 113, '235,226,210', '8,9,11');
     });
-    /* rows of cartouches down the body: small lozenges and bars, no letters */
-    for (var y = 286; y < h - 130; y += 74) {
-      g.strokeStyle = '#e3bd58'; g.lineWidth = 3; g.strokeRect(64, y, w - 128, 44);
-      g.fillStyle = '#f0d27a';
-      g.fillRect(w / 2 - 5, y + 10, 10, 24); g.fillRect(w / 2 - 26, y + 19, 52, 6);
-      g.fillStyle = '#cfa63e';
-      g.fillRect(80, y + 19, 34, 6); g.fillRect(w - 114, y + 19, 34, 6);
-    }
-    /* the hanging border with tassels */
-    g.fillStyle = '#e3bd58'; g.fillRect(12, h - 80, w - 24, 10);
-    for (var x = 34; x < w - 20; x += 34) {
-      g.beginPath(); g.arc(x, h - 48, 9, 0, Math.PI * 2); g.fill();
-      g.fillStyle = '#0b0c10'; g.beginPath(); g.arc(x, h - 48, 4, 0, Math.PI * 2); g.fill();
-      g.fillStyle = '#e3bd58';
-    }
-    /* the pointed lower split: cut the triangle out of the cloth and edge it
-       in gold */
-    g.save();
-    g.globalCompositeOperation = 'destination-out';
-    g.beginPath(); g.moveTo(w / 2 - 56, h); g.lineTo(w / 2, h - 142); g.lineTo(w / 2 + 56, h); g.closePath(); g.fill();
-    g.restore();
-    g.strokeStyle = '#e3bd58'; g.lineWidth = 8; g.lineJoin = 'miter';
-    g.beginPath(); g.moveTo(w / 2 - 56, h); g.lineTo(w / 2, h - 142); g.lineTo(w / 2 + 56, h); g.stroke();
-    g.strokeStyle = 'rgba(243,214,140,0.55)'; g.lineWidth = 2.5;
-    g.beginPath(); g.moveTo(w / 2 - 44, h); g.lineTo(w / 2, h - 128); g.lineTo(w / 2 + 44, h); g.stroke();
-  });
+    var maps = deriveSurfaceMaps(map.__canvas, 512, 1024, 'black');
+    return { map: map, bump: maps.bump, rough: maps.rough, metal: maps.metal };
+  })();
 
-  /* the modern maṭāf: white marble, circuit rings and radial joints; the early
-     maṭāf: worn packed ground with faint circumambulation rings */
-  var MATAF_LATE = makeTex(1024, 1024, function (g, w, h) {
-    g.fillStyle = '#e8e3d8'; g.fillRect(0, 0, w, h);
-    for (var i = 0; i < 60; i++) {
-      g.fillStyle = (i % 2) ? 'rgba(255,255,255,0.10)' : 'rgba(150,138,120,0.06)';
-      g.fillRect(0, i * 18, w, 9);
+  /* the modern mataf: polished white marble, concentric tawaf rings and
+     radial joints. Painted rather than fetched: veins, clouds and slabs. */
+  var MATAF_LATE = makeTex(TEXBIG, TEXBIG, function (g, w, h) {
+    var rnd = seeded(672), cx = w / 2, cy = h / 2, i;
+    g.fillStyle = '#c0b5a1'; g.fillRect(0, 0, w, h);
+    var gl = g.createRadialGradient(cx, cy, 0, cx, cy, w * 0.5);
+    gl.addColorStop(0, '#cbc0ac'); gl.addColorStop(0.55, '#c0b5a1'); gl.addColorStop(1, '#ada18c');
+    g.fillStyle = gl; g.fillRect(0, 0, w, h);
+    /* soft clouds in the stone */
+    for (i = 0; i < 70; i++) {
+      var px = rnd() * w, py = rnd() * h, pr = w * (0.03 + rnd() * 0.14);
+      var cg = g.createRadialGradient(px, py, 0, px, py, pr);
+      var warm = rnd() > 0.5;
+      cg.addColorStop(0, warm ? 'rgba(238,231,218,0.22)' : 'rgba(154,146,131,0.13)');
+      cg.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = cg; g.fillRect(px - pr, py - pr, pr * 2, pr * 2);
     }
-    var cx = w / 2, cy = h / 2;
-    g.strokeStyle = 'rgba(148,134,112,0.44)'; g.lineWidth = 2.2;
-    for (var r = 66; r < w * 0.5; r += 38) { g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke(); }
-    g.strokeStyle = 'rgba(148,134,112,0.22)'; g.lineWidth = 1.5;
-    for (var a = 0; a < Math.PI * 2; a += Math.PI / 36) {
-      g.beginPath(); g.moveTo(cx + Math.cos(a) * 66, cy + Math.sin(a) * 66);
+    /* veins: long and branching, thin and low-contrast */
+    for (i = 0; i < 90; i++) {
+      var vx = rnd() * w, vy = rnd() * h, len = w * (0.15 + rnd() * 0.5), ang = rnd() * Math.PI * 2;
+      g.strokeStyle = 'rgba(' + (112 + rnd() * 28) + ',' + (106 + rnd() * 24) + ',' + (94 + rnd() * 22) + ',' + (0.035 + rnd() * 0.08) + ')';
+      g.lineWidth = 0.7 + rnd() * 2.6;
+      g.beginPath(); g.moveTo(vx, vy);
+      g.bezierCurveTo(vx + Math.cos(ang) * len * 0.35 + (rnd() - 0.5) * 70, vy + Math.sin(ang) * len * 0.35 + (rnd() - 0.5) * 70,
+        vx + Math.cos(ang + 0.3) * len * 0.62, vy + Math.sin(ang + 0.3) * len * 0.62,
+        vx + Math.cos(ang + (rnd() - 0.5) * 0.7) * len, vy + Math.sin(ang + (rnd() - 0.5) * 0.7) * len);
+      g.stroke();
+    }
+    /* concentric tawaf rings: thin inlays, a heavier pair every few metres */
+    var ringStep = w * 0.031;
+    for (var r = ringStep * 1.55; r < w * 0.5; r += ringStep) {
+      var idx = Math.round(r / ringStep);
+      var heavy = idx % 5 === 0;
+      g.strokeStyle = heavy ? 'rgba(88,78,62,0.60)' : 'rgba(99,89,72,0.34)';
+      g.lineWidth = heavy ? Math.max(2.2, w * 0.0022) : Math.max(1.1, w * 0.0012);
+      g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke();
+      if (heavy) {
+        g.strokeStyle = 'rgba(239,232,219,0.40)'; g.lineWidth = Math.max(1, w * 0.001);
+        g.beginPath(); g.arc(cx, cy, r + w * 0.003, 0, Math.PI * 2); g.stroke();
+      }
+    }
+    /* radial joints: fine, slightly irregular, never crossing the inner disc */
+    for (var a = 0; a < Math.PI * 2; a += Math.PI / 72) {
+      var jj = (Math.sin(a * 37.1) + 1) * 0.5;
+      if (jj < 0.16) continue;
+      g.strokeStyle = 'rgba(135,125,108,' + (0.07 + jj * 0.10) + ')';
+      g.lineWidth = Math.max(1, w * 0.0009);
+      g.beginPath(); g.moveTo(cx + Math.cos(a) * ringStep * 2.2, cy + Math.sin(a) * ringStep * 2.2);
       g.lineTo(cx + Math.cos(a) * w * 0.5, cy + Math.sin(a) * w * 0.5); g.stroke();
     }
-    for (var k = 0; k < 4200; k++) {
-      var v = 214 + ((k * 37) % 26);
-      g.fillStyle = 'rgba(' + v + ',' + (v - 4) + ',' + (v - 14) + ',0.35)';
-      g.fillRect((k * 89) % w, (k * 151) % h, 2, 2);
-    }
+    /* delicate inner mosaic border */
+    g.strokeStyle = 'rgba(128,117,98,0.30)'; g.lineWidth = w * 0.003;
+    g.beginPath(); g.arc(cx, cy, ringStep * 1.15, 0, Math.PI * 2); g.stroke();
+    g.strokeStyle = 'rgba(238,232,219,0.4)'; g.lineWidth = w * 0.0012;
+    g.beginPath(); g.arc(cx, cy, ringStep * 1.23, 0, Math.PI * 2); g.stroke();
+    addGrain(g, w, h, 13000, 311, '244,239,229', '106,94,75');
   });
-  var MATAF_EARLY = makeTex(1024, 1024, function (g, w, h) {
-    g.fillStyle = '#c9b591'; g.fillRect(0, 0, w, h);
-    for (var i = 0; i < 5200; i++) {
-      var v = 160 + ((i * 53) % 54);
-      g.fillStyle = 'rgba(' + (v + 24) + ',' + (v + 12) + ',' + (v - 10) + ',' + (0.10 + ((i * 7) % 10) * 0.02) + ')';
-      g.fillRect((i * 97) % w, (i * 59) % h, 2 + (i % 2), 2);
+  var MATAF_EARLY = makeTex(TEXMID, TEXMID, function (g, w, h) {
+    var rnd = seeded(681), cx = w / 2, cy = h / 2, i;
+    g.fillStyle = '#b69f79'; g.fillRect(0, 0, w, h);
+    for (i = 0; i < 60; i++) {
+      var sx = rnd() * w, sy = rnd() * h, sr = w * (0.03 + rnd() * 0.1);
+      var sg = g.createRadialGradient(sx, sy, 0, sx, sy, sr);
+      sg.addColorStop(0, 'rgba(' + (rnd() > 0.5 ? '208,187,151' : '120,102,74') + ',0.14)'); sg.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = sg; g.fillRect(sx - sr, sy - sr, sr * 2, sr * 2);
     }
-    var cx = w / 2, cy = h / 2;
-    g.strokeStyle = 'rgba(110,92,66,0.30)'; g.lineWidth = 3;
-    for (var r = 90; r < w * 0.5; r += 58) {
-      g.beginPath(); g.setLineDash([26, 14]); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke();
+    for (i = 0; i < 9000; i++) {
+      var v = 120 + ((i * 53) % 80);
+      g.fillStyle = 'rgba(' + (v + 26) + ',' + (v + 12) + ',' + (v - 12) + ',' + (0.08 + ((i * 7) % 10) * 0.015) + ')';
+      var ps = 1 + (i % 2);
+      g.fillRect((i * 97) % w, (i * 59) % h, ps, ps);
+    }
+    g.strokeStyle = 'rgba(96,78,53,0.26)'; g.lineWidth = 2.2;
+    for (var r = w * 0.07; r < w * 0.49; r += w * 0.052) {
+      g.setLineDash([w * 0.018, w * 0.018]);
+      g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke();
     }
     g.setLineDash([]);
   });
   var EARTH_TEX = makeTex(512, 512, function (g, w, h) {
-    g.fillStyle = '#98835f'; g.fillRect(0, 0, w, h);
-    for (var i = 0; i < 5200; i++) {
-      var v = 120 + ((i * 41) % 62);
-      g.fillStyle = 'rgba(' + (v + 20) + ',' + (v + 8) + ',' + (v - 12) + ',0.30)';
-      g.fillRect((i * 67) % w, (i * 113) % h, 2, 2);
+    var rnd = seeded(693);
+    g.fillStyle = '#8d7959'; g.fillRect(0, 0, w, h);
+    for (var i = 0; i < 7000; i++) {
+      g.fillStyle = 'rgba(' + (112 + rnd() * 60) + ',' + (92 + rnd() * 42) + ',' + (64 + rnd() * 30) + ',' + (0.10 + rnd() * 0.16) + ')';
+      g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 2.2, 1 + rnd() * 2.2);
+    }
+    g.strokeStyle = 'rgba(185,159,119,0.16)'; g.lineWidth = 2;
+    for (var k = 0; k < 8; k++) {
+      g.beginPath(); g.moveTo(0, k * h / 8 + 20); g.bezierCurveTo(w * 0.3, k * h / 8 + 48, w * 0.7, k * h / 8 - 10, w, k * h / 8 + 28); g.stroke();
     }
   }, 18, 18);
 
-  /* the court paving: dressed stone slabs, then pale marble */
+  /* dressed paving: slabs with grained faces, chisel edges and marble veins */
   function makePaving(base, joint, alt, veins) {
-    return makeTex(512, 512, function (g, w, h) {
-      g.fillStyle = base; g.fillRect(0, 0, w, h);
+    return makeTex(TEXMID, TEXMID, function (g, w, h) {
+      var rnd = seeded(base.charCodeAt(1) * 17 + alt.charCodeAt(2) * 31);
+      var tile = w / 3;
+      g.fillStyle = '#524a3e'; g.fillRect(0, 0, w, h);
       for (var r = 0; r < 3; r++) for (var q = 0; q < 3; q++) {
-        g.fillStyle = ((r + q) % 2) ? base : alt;
-        g.fillRect(q * 171 + 2, r * 171 + 2, 167, 167);
-      }
-      for (var k = 0; k < 3000; k++) {
-        var v = 200 + ((k * 37) % 34);
-        g.fillStyle = 'rgba(' + v + ',' + (v - 4) + ',' + (v - 16) + ',0.30)';
-        g.fillRect((k * 83) % w, (k * 149) % h, 2, 2);
-      }
-      if (veins) {
-        g.strokeStyle = veins; g.lineWidth = 1.4;
-        for (var i = 0; i < 7; i++) {
-          g.beginPath(); g.moveTo((i * 79 + 30) % w, 0); g.lineTo((i * 47 + 230) % w, h); g.stroke();
+        var x = q * tile, y = r * tile;
+        var useBase = (r + q) % 2 === 0 ? base : alt;
+        g.fillStyle = useBase; g.fillRect(x + 2, y + 2, tile - 4, tile - 4);
+        var lg = g.createLinearGradient(x, y, x + tile, y + tile);
+        lg.addColorStop(0, 'rgba(255,255,255,0.25)'); lg.addColorStop(0.45, 'rgba(255,255,255,0.04)'); lg.addColorStop(1, 'rgba(0,0,0,0.10)');
+        g.fillStyle = lg; g.fillRect(x + 2, y + 2, tile - 4, tile - 4);
+        /* clouding and the veins of a dressed stone */
+        for (var k = 0; k < 6; k++) {
+          var px = x + rnd() * tile, py = y + rnd() * tile, pr = tile * (0.1 + rnd() * 0.28);
+          var cg = g.createRadialGradient(px, py, 0, px, py, pr);
+          cg.addColorStop(0, rnd() > 0.5 ? 'rgba(255,248,233,0.10)' : 'rgba(110,96,76,0.10)');
+          cg.addColorStop(1, 'rgba(255,255,255,0)');
+          g.fillStyle = cg; g.fillRect(px - pr, py - pr, pr * 2, pr * 2);
         }
+        if (veins) {
+          for (var v = 0; v < 7; v++) {
+            g.strokeStyle = veins; g.lineWidth = 0.6 + rnd() * 1.4;
+            g.beginPath();
+            var vx = x + 5 + rnd() * (tile - 10), vy = y + 3;
+            g.moveTo(vx, vy);
+            g.bezierCurveTo(vx + (rnd() - 0.5) * 60, y + tile * 0.35, vx + (rnd() - 0.5) * 80, y + tile * 0.65, vx + (rnd() - 0.5) * 70, y + tile - 3);
+            g.stroke();
+          }
+        }
+        /* chipped edge and a faint polish scratch */
+        g.strokeStyle = 'rgba(255,250,238,0.14)'; g.lineWidth = 2; g.strokeRect(x + 3, y + 3, tile - 6, tile - 6);
+        g.strokeStyle = 'rgba(38,30,21,0.24)'; g.lineWidth = 3; g.strokeRect(x + 0.5, y + 0.5, tile - 1, tile - 1);
       }
-      g.strokeStyle = joint; g.lineWidth = 2.4;
+      g.strokeStyle = joint; g.lineWidth = 3;
       for (var j = 0; j <= 3; j++) {
-        g.beginPath(); g.moveTo(j * 171, 0); g.lineTo(j * 171, h); g.stroke();
-        g.beginPath(); g.moveTo(0, j * 171); g.lineTo(w, j * 171); g.stroke();
+        g.beginPath(); g.moveTo(j * tile, 0); g.lineTo(j * tile, h); g.stroke();
+        g.beginPath(); g.moveTo(0, j * tile); g.lineTo(w, j * tile); g.stroke();
       }
+      addGrain(g, w, h, 6000, 777, '246,241,231', '69,59,45');
     });
   }
-  var PAVING_STONE = makePaving('#cabb9d', 'rgba(104,92,72,0.42)', '#c3b394', null);
-  var PAVING_MARBLE = makePaving('#ede8dc', 'rgba(146,136,118,0.42)', '#e5e0d4', 'rgba(168,158,140,0.18)');
-  var PAVING_EARLY = makePaving('#c8b48f', 'rgba(108,94,70,0.30)', '#c1ad88', null);
+  var PAVING_STONE = makePaving('#9e8f73', 'rgba(70,59,45,0.57)', '#96866b', null);
+  var PAVING_MARBLE = makePaving('#bdb19c', 'rgba(76,68,56,0.55)', '#b5a993', 'rgba(104,96,83,0.20)');
+  var PAVING_EARLY = makePaving('#ac9978', 'rgba(84,70,51,0.36)', '#a59170', null);
 
+  /* white Carrara-like marble for the Hijr and the shadharwan */
+  function makeMarbleTex(size, seed, base, light, vein) {
+    var map = makeTex(size, size, function (g, w, h) {
+      var rnd = seeded(seed), i;
+      g.fillStyle = base; g.fillRect(0, 0, w, h);
+      for (i = 0; i < 42; i++) {
+        var px = rnd() * w, py = rnd() * h, pr = w * (0.04 + rnd() * 0.2);
+        var cg = g.createRadialGradient(px, py, 0, px, py, pr);
+        cg.addColorStop(0, rnd() > 0.5 ? light : 'rgba(154,146,131,0.12)');
+        cg.addColorStop(1, 'rgba(255,255,255,0)');
+        g.fillStyle = cg; g.fillRect(px - pr, py - pr, pr * 2, pr * 2);
+      }
+      for (i = 0; i < 72; i++) {
+        var vx = rnd() * w, vy = rnd() * h, len = w * (0.18 + rnd() * 0.5), a = rnd() * Math.PI * 2;
+        g.strokeStyle = vein; g.lineWidth = 0.6 + rnd() * 2.4;
+        g.beginPath(); g.moveTo(vx, vy);
+        g.bezierCurveTo(vx + Math.cos(a) * len * 0.35 + (rnd() - 0.5) * 70, vy + Math.sin(a) * len * 0.35 + (rnd() - 0.5) * 70,
+          vx + Math.cos(a + 0.4) * len * 0.65, vy + Math.sin(a + 0.4) * len * 0.65,
+          vx + Math.cos(a + (rnd() - 0.5) * 0.6) * len, vy + Math.sin(a + (rnd() - 0.5) * 0.6) * len);
+        g.stroke();
+      }
+      addGrain(g, w, h, 5000, seed + 7, '250,246,236', '137,130,117');
+    });
+    var maps = deriveSurfaceMaps(map.__canvas, Math.min(512, size), Math.min(512, size), 'pale');
+    return { map: map, bump: maps.bump, rough: maps.rough };
+  }
+  var MARBLE = makeMarbleTex(TEXMID, 713, '#cbc4b5', 'rgba(238,233,223,0.30)', 'rgba(96,90,80,0.24)');
+  /* the Ḥijr's outer cladding: fourteen marble panels in two courses, with
+     fine dark joints and the marble's own veining running through them */
+  var HIJR_CLAD = (function () {
+    var cols = 14, rows = 2, size = TEXMID;
+    var map = makeTex(size, size, function (g, w, h) {
+      var rnd = seeded(317);
+      g.drawImage(MARBLE.map.__canvas, 0, 0, w, h);
+      var cw = w / cols, rh = h / rows;
+      for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) {
+        var a = rnd() - 0.5;
+        g.fillStyle = a > 0 ? 'rgba(255,250,238,' + (a * 0.20) + ')' : 'rgba(44,35,24,' + (-a * 0.20) + ')';
+        g.fillRect(c * cw, r * rh, cw, rh);
+        var lg = g.createLinearGradient(c * cw, r * rh, c * cw + cw, r * rh + rh);
+        lg.addColorStop(0, 'rgba(255,252,244,0.22)'); lg.addColorStop(0.35, 'rgba(255,255,255,0)'); lg.addColorStop(1, 'rgba(38,29,19,0.15)');
+        g.fillStyle = lg; g.fillRect(c * cw, r * rh, cw, rh);
+      }
+      /* joints: a dark cut and a bright worn edge */
+      for (var x = 0; x <= cols; x++) {
+        var jx = Math.min(w - 2, Math.max(2, x * cw));
+        g.fillStyle = 'rgba(46,38,28,0.52)'; g.fillRect(jx - 1.2, 0, 2.4, h);
+        g.fillStyle = 'rgba(255,250,238,0.20)'; g.fillRect(jx + 1.6, 0, 1.0, h);
+      }
+      for (var y = 0; y <= rows; y++) {
+        var jy = Math.min(h - 2, Math.max(2, y * rh));
+        g.fillStyle = 'rgba(46,38,28,0.46)'; g.fillRect(0, jy - 1.0, w, 2.0);
+        g.fillStyle = 'rgba(255,250,238,0.24)'; g.fillRect(0, jy + 1.4, w, 1.0);
+      }
+      g.fillStyle = 'rgba(36,28,19,0.28)'; g.fillRect(0, 0, w, h * 0.018);
+    });
+    var maps = deriveSurfaceMaps(map.__canvas, Math.min(512, size), Math.min(512, size), 'pale');
+    return { map: map, bump: maps.bump, rough: maps.rough };
+  })();
   /* ------------------------------ materials. */
+  function srgb(hex) { return new THREE.Color(hex).convertSRGBToLinear(); }
+  var WOOD_TEX = makeTex(512, 512, function (g, w, h) {
+    var rnd = seeded(919);
+    g.fillStyle = '#57391d'; g.fillRect(0, 0, w, h);
+    for (var i = 0; i < 260; i++) {
+      var y = rnd() * h;
+      g.strokeStyle = 'rgba(' + (rnd() > 0.45 ? '128,88,46' : '36,22,10') + ',' + (0.10 + rnd() * 0.22) + ')';
+      g.lineWidth = 0.7 + rnd() * 2.2;
+      g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(w * 0.3, y + (rnd() - 0.5) * 24, w * 0.7, y + (rnd() - 0.5) * 24, w, y + (rnd() - 0.5) * 12); g.stroke();
+    }
+    for (var k = 0; k < 7; k++) {
+      var kx = rnd() * w, ky = rnd() * h;
+      for (var rr = 18; rr > 2; rr -= 3) {
+        g.strokeStyle = 'rgba(30,18,8,' + (0.10 + rnd() * 0.12) + ')'; g.lineWidth = 1.3;
+        g.beginPath(); g.ellipse(kx, ky, rr * 1.7, rr, 0, 0, Math.PI * 2); g.stroke();
+      }
+    }
+    addGrain(g, w, h, 2200, 23, '218,178,122', '22,13,6');
+  }, 1, 1);
+  var BLACK_STONE_INFO = (function () {
+    var map = makeTex(256, 256, function (g, w, h) {
+      var rnd = seeded(1013);
+      g.fillStyle = '#171313'; g.fillRect(0, 0, w, h);
+      for (var i = 0; i < 34; i++) {
+        var x = rnd() * w, y = rnd() * h, r = 10 + rnd() * 50;
+        var cg = g.createRadialGradient(x, y, 0, x, y, r);
+        cg.addColorStop(0, rnd() > 0.48 ? 'rgba(92,35,22,0.26)' : 'rgba(9,8,8,0.5)');
+        cg.addColorStop(1, 'rgba(0,0,0,0)');
+        g.fillStyle = cg; g.fillRect(x - r, y - r, r * 2, r * 2);
+      }
+      for (var k = 0; k < 16; k++) {
+        g.strokeStyle = 'rgba(112,76,42,' + (0.08 + rnd() * 0.1) + ')'; g.lineWidth = 0.7 + rnd() * 1.6;
+        g.beginPath(); g.moveTo(rnd() * w, rnd() * h);
+        g.bezierCurveTo(rnd() * w, rnd() * h, rnd() * w, rnd() * h, rnd() * w, rnd() * h); g.stroke();
+      }
+      for (var f = 0; f < 420; f++) {
+        g.fillStyle = 'rgba(' + (rnd() > 0.5 ? '176,149,104' : '6,6,6') + ',' + (0.10 + rnd() * 0.25) + ')';
+        g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 2, 1 + rnd() * 1.5);
+      }
+      addGrain(g, w, h, 1600, 201, '166,143,108', '4,4,4');
+    });
+    var maps = deriveSurfaceMaps(map.__canvas, 256, 256, 'pale');
+    return { map: map, bump: maps.bump };
+  })();
   var MAT = {};
-  MAT.marble = new THREE.MeshStandardMaterial({ color: 0xeee8da, roughness: 0.36, metalness: 0.04, envMapIntensity: 0.5 });
-  MAT.marbleCap = new THREE.MeshStandardMaterial({ color: 0xd8d0be, roughness: 0.5, metalness: 0.02, envMapIntensity: 0.35 });
-  MAT.stone = new THREE.MeshStandardMaterial({ color: 0xb3a486, roughness: 0.86, metalness: 0.02, envMapIntensity: 0.12 });
-  MAT.stoneDark = new THREE.MeshStandardMaterial({ color: 0x8b7e65, roughness: 0.9, metalness: 0.02, envMapIntensity: 0.1 });
-  MAT.gold = new THREE.MeshStandardMaterial({ color: 0xb98d2e, roughness: 0.42, metalness: 0.72, envMapIntensity: 0.55, emissive: 0x120b02 });
-  MAT.goldDark = new THREE.MeshStandardMaterial({ color: 0x6e531c, roughness: 0.5, metalness: 0.6, envMapIntensity: 0.5, emissive: 0x0d0801 });
-  MAT.goldSoft = new THREE.MeshStandardMaterial({ color: 0xcaa54a, roughness: 0.36, metalness: 0.72, envMapIntensity: 0.75, emissive: 0x160e03 });
-  MAT.silver = new THREE.MeshStandardMaterial({ color: 0xdde1e6, roughness: 0.26, metalness: 0.86, envMapIntensity: 0.9 });
-  MAT.wood = new THREE.MeshStandardMaterial({ color: 0x5d3c1e, roughness: 0.78, metalness: 0.02, envMapIntensity: 0.08 });
-  MAT.woodDark = new THREE.MeshStandardMaterial({ color: 0x3a2715, roughness: 0.82, metalness: 0.02, envMapIntensity: 0.06 });
-  MAT.recess = new THREE.MeshStandardMaterial({ color: 0x17120c, roughness: 0.92, metalness: 0.01, envMapIntensity: 0 });
-  MAT.blackStone = new THREE.MeshStandardMaterial({ color: 0x0b0909, roughness: 0.62, metalness: 0.04, envMapIntensity: 0.22, flatShading: true });
-  MAT.silverMatte = new THREE.MeshStandardMaterial({ color: 0xe6e7e8, roughness: 0.36, metalness: 0.55, envMapIntensity: 0.7, flatShading: true });
-  MAT.glass = new THREE.MeshStandardMaterial({ color: 0xdff0ff, roughness: 0.12, metalness: 0.1, transparent: true, opacity: 0.4, envMapIntensity: 0.8 });
-  MAT.sitara = new THREE.MeshStandardMaterial({ map: SITARA_TEX, roughness: 0.62, metalness: 0.16, envMapIntensity: 0.3 });
-  MAT.earth = new THREE.MeshStandardMaterial({ map: EARTH_TEX, color: 0x8f7a5e, roughness: 0.95, metalness: 0, envMapIntensity: 0.03 });
+  MAT.marble = new THREE.MeshPhysicalMaterial({ map: MARBLE.map, bumpMap: MARBLE.bump, bumpScale: 0.012, roughness: 0.28, metalness: 0.0, clearcoat: 0.45, clearcoatRoughness: 0.2, envMapIntensity: 0.55 });
+  MAT.marbleCap = new THREE.MeshPhysicalMaterial({ map: MARBLE.map, bumpMap: MARBLE.bump, bumpScale: 0.01, roughness: 0.36, metalness: 0.0, clearcoat: 0.3, clearcoatRoughness: 0.28, envMapIntensity: 0.45 });
+  MAT.stone = new THREE.MeshStandardMaterial({ color: srgb(0xa99e88), roughness: 0.88, metalness: 0.0, envMapIntensity: 0.12 });
+  MAT.stoneDark = new THREE.MeshStandardMaterial({ color: srgb(0x6a6050), roughness: 0.9, metalness: 0.0, envMapIntensity: 0.1 });
+  MAT.gold = new THREE.MeshStandardMaterial({ color: srgb(0xd2a441), roughness: 0.27, metalness: 0.94, envMapIntensity: 1.35 });
+  MAT.goldDark = new THREE.MeshStandardMaterial({ color: srgb(0x8f671f), roughness: 0.34, metalness: 0.92, envMapIntensity: 1.15 });
+  MAT.goldSoft = new THREE.MeshStandardMaterial({ color: srgb(0xd7b158), roughness: 0.3, metalness: 0.9, envMapIntensity: 1.4 });
+  MAT.silver = new THREE.MeshStandardMaterial({ color: srgb(0xd7dadc), roughness: 0.2, metalness: 0.96, envMapIntensity: 1.45 });
+  MAT.wood = new THREE.MeshStandardMaterial({ map: WOOD_TEX, color: 0xffffff, roughness: 0.84, metalness: 0.0, envMapIntensity: 0.1 });
+  MAT.woodDark = new THREE.MeshStandardMaterial({ map: WOOD_TEX, color: srgb(0x8d7a65), roughness: 0.86, metalness: 0.0, envMapIntensity: 0.08 });
+  MAT.recess = new THREE.MeshStandardMaterial({ color: srgb(0x0f0b07), roughness: 0.95, metalness: 0.0, envMapIntensity: 0 });
+  MAT.blackStone = new THREE.MeshPhysicalMaterial({ map: BLACK_STONE_INFO.map, bumpMap: BLACK_STONE_INFO.bump, bumpScale: 0.01, roughness: 0.30, metalness: 0.04, clearcoat: 0.5, clearcoatRoughness: 0.28, envMapIntensity: 0.8 });
+  MAT.maqamWood = new THREE.MeshStandardMaterial({ color: srgb(0x5c3f22), roughness: 0.84, metalness: 0.0, envMapIntensity: 0.08 });
+  MAT.silverMatte = new THREE.MeshStandardMaterial({ color: srgb(0xdfe1e2), roughness: 0.34, metalness: 0.8, envMapIntensity: 1.0 });
+  MAT.glass = new THREE.MeshPhysicalMaterial({ color: srgb(0xdbe7ed), roughness: 0.05, metalness: 0.0, transparent: true, opacity: 0.18, envMapIntensity: 1.5, depthWrite: false, side: THREE.DoubleSide });
+  MAT.earth = new THREE.MeshStandardMaterial({ map: EARTH_TEX, color: 0xffffff, roughness: 0.96, metalness: 0, envMapIntensity: 0.03 });
 
-  /* the cloth definitions: map + bump + reflectance */
+  /* the cloth definitions: map + bump + roughness/metalness */
   var CLOTH_DEF = {
-    stone: { map: STONE.alternating.color, bump: STONE.alternating.bump, bumpScale: 0.12, rough: 0.94, metal: 0.01, env: 0.04, topC: 0x8f7c5d },
-    pale: { map: KISWAH.pale.map, bump: KISWAH.pale.bump, bumpScale: 0.03, rough: 0.74, metal: 0.02, env: 0.1, topC: 0xb9ab8c },
-    black: { map: KISWAH.black.map, bump: KISWAH.black.bump, bumpScale: 0.035, rough: 0.72, metal: 0.10, env: 0.28, topC: 0x181a1e }
+    pale: { map: KISWAH.pale.map, bump: KISWAH.pale.bump, rough: KISWAH.pale.rough, metal: KISWAH.pale.metal, bumpScale: 0.016, env: 0.22, topC: 0xa79878 },
+    black: { map: KISWAH.black.map, bump: KISWAH.black.bump, rough: KISWAH.black.rough, metal: KISWAH.black.metal, bumpScale: 0.018, env: 0.32, topC: 0x07080a }
   };
-  var COVER_SIDE = new THREE.MeshStandardMaterial({ roughness: 0.74, metalness: 0.03, envMapIntensity: 0.12, transparent: true, opacity: 1 });
-  var COVER_TOP = new THREE.MeshStandardMaterial({ roughness: 0.9, metalness: 0.02, envMapIntensity: 0.06, transparent: true, opacity: 1, depthWrite: true });
-  var COVER_ALL = [COVER_SIDE, COVER_SIDE, COVER_TOP, COVER_TOP, COVER_SIDE, COVER_SIDE];
-  /* blend canvas for the cloth morphs */
-  var MIX_CANVAS = document.createElement('canvas'); MIX_CANVAS.width = MIX_CANVAS.height = 512;
+  var COVER_SIDE = new THREE.MeshStandardMaterial({ color: srgb(0x9b9b9b), roughness: 1.0, metalness: 0.0, envMapIntensity: 0.26, transparent: true, opacity: 1 });
+  /* the gold embroidery is a separate, genuinely metallic skin over the
+     silk: its alpha comes from the gold mask derived beside the colour map,
+     so the belt and roundels catch the dawn without lifting the black cloth. */
+  var COVER_GOLD_SIDE = new THREE.MeshStandardMaterial({
+    metalness: 1.0, roughness: 0.30, envMapIntensity: 1.05, color: 0xffffff,
+    transparent: false, alphaTest: 0.42, depthWrite: true
+  });
+  /* blend canvas for the rare two-cover morph; the settled cloth uses its full
+     resolution map directly */
+  var MIX_CANVAS = document.createElement('canvas'); MIX_CANVAS.width = MIX_CANVAS.height = TEXMID;
   var MIX_CTX = MIX_CANVAS.getContext('2d');
   var MIX_TEX = new THREE.CanvasTexture(MIX_CANVAS);
   MIX_TEX.wrapS = MIX_TEX.wrapT = THREE.RepeatWrapping;
   MIX_TEX.encoding = THREE.sRGBEncoding;
-  MIX_TEX.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 1);
+  MIX_TEX.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 1);
   var MIX_SIG = '';
 
   /* the exposed masonry shell under the cloth */
-  var WALL_MAT = {
-    alternating: new THREE.MeshStandardMaterial({ map: STONE.alternating.color, bumpMap: STONE.alternating.bump, bumpScale: 0.1, roughness: 0.9, envMapIntensity: 0.06 }),
-    dressed: new THREE.MeshStandardMaterial({ map: STONE.dressed.color, bumpMap: STONE.dressed.bump, bumpScale: 0.09, roughness: 0.82, envMapIntensity: 0.1 }),
-    basalt: new THREE.MeshStandardMaterial({ map: STONE.basalt.color, bumpMap: STONE.basalt.bump, bumpScale: 0.09, roughness: 0.7, envMapIntensity: 0.22 })
-  };
+  function stoneMat(k) {
+    return new THREE.MeshStandardMaterial({
+      map: STONE[k].color, bumpMap: STONE[k].bump, bumpScale: k === 'basalt' ? 0.055 : 0.07,
+      roughness: k === 'basalt' ? 0.62 : k === 'field' ? 0.88 : 0.82,
+      metalness: 0.02, envMapIntensity: k === 'basalt' ? 0.28 : 0.08
+    });
+  }
+  var WALL_MAT = { alternating: stoneMat('alternating'), dressed: stoneMat('dressed'), basalt: stoneMat('basalt'), field: stoneMat('field') };
 
   /* ------------------------------ the morning air (PMREM) */
   var ENV = (function () {
-    var c = document.createElement('canvas'); c.width = 128; c.height = 256;
+    var c = document.createElement('canvas'); c.width = 512; c.height = 256;
     var g = c.getContext('2d');
     var gr = g.createLinearGradient(0, 0, 0, 256);
-    gr.addColorStop(0, '#6f95b8'); gr.addColorStop(0.44, '#e9d7b1');
-    gr.addColorStop(0.5, '#f5c78d'); gr.addColorStop(0.56, '#c9975f'); gr.addColorStop(1, '#5b4936');
-    g.fillStyle = gr; g.fillRect(0, 0, 128, 256);
-    var sunG = g.createRadialGradient(96, 60, 3, 96, 60, 40);
-    sunG.addColorStop(0, 'rgba(255,244,218,1)'); sunG.addColorStop(1, 'rgba(255,244,218,0)');
-    g.fillStyle = sunG; g.fillRect(0, 0, 128, 256);
-    var cg = g.createLinearGradient(0, 70, 0, 110);
-    cg.addColorStop(0, 'rgba(255,255,255,0)'); cg.addColorStop(0.5, 'rgba(255,250,240,0.18)'); cg.addColorStop(1, 'rgba(255,255,255,0)');
-    g.fillStyle = cg; g.fillRect(0, 70, 128, 40);
+    gr.addColorStop(0, '#254468'); gr.addColorStop(0.30, '#5c7c9f'); gr.addColorStop(0.44, '#b8c9d4');
+    gr.addColorStop(0.50, '#f1c995'); gr.addColorStop(0.53, '#c59661'); gr.addColorStop(0.70, '#6f573b'); gr.addColorStop(1, '#2b2218');
+    g.fillStyle = gr; g.fillRect(0, 0, 512, 256);
+    /* bright low sun and its warm reflection lane */
+    var sunG = g.createRadialGradient(352, 118, 2, 352, 118, 68);
+    sunG.addColorStop(0, 'rgba(255,249,229,1)'); sunG.addColorStop(0.18, 'rgba(255,232,187,0.88)');
+    sunG.addColorStop(0.55, 'rgba(255,207,148,0.24)'); sunG.addColorStop(1, 'rgba(255,207,148,0)');
+    g.fillStyle = sunG; g.fillRect(260, 20, 200, 200);
+    var lane = g.createLinearGradient(0, 138, 0, 256);
+    lane.addColorStop(0, 'rgba(255,210,150,0.34)'); lane.addColorStop(1, 'rgba(255,210,150,0)');
+    g.fillStyle = lane; g.fillRect(296, 138, 112, 118);
+    /* clouds are soft warm/hazy bands near the horizon */
+    for (var i = 0; i < 7; i++) {
+      var cx = 20 + i * 78, cy = 106 + (i % 3) * 7, cw = 90 + (i * 37) % 60;
+      var cg = g.createRadialGradient(cx, cy, 2, cx, cy, cw);
+      cg.addColorStop(0, 'rgba(255,231,200,0.16)'); cg.addColorStop(1, 'rgba(255,231,200,0)');
+      g.fillStyle = cg; g.fillRect(cx - cw, cy - cw * 0.4, cw * 2, cw * 0.8);
+    }
+    /* the dark band of the courtyard and distant hills */
+    var hb = g.createLinearGradient(0, 122, 0, 148);
+    hb.addColorStop(0, 'rgba(95,80,62,0)'); hb.addColorStop(0.55, 'rgba(85,70,54,0.68)'); hb.addColorStop(1, 'rgba(85,70,54,0)');
+    g.fillStyle = hb; g.fillRect(0, 122, 512, 26);
     var tex = new THREE.CanvasTexture(c);
     tex.mapping = THREE.EquirectangularReflectionMapping;
+    tex.encoding = THREE.sRGBEncoding;
     var pm = new THREE.PMREMGenerator(renderer);
     var rt = pm.fromEquirectangular(tex);
     pm.dispose(); tex.dispose();
     return rt.texture;
   })();
   scene.environment = ENV;
+
+  /* soft contact grounding, baked into a small unlit gradient instead of a
+     shadow pass: it sits under the House, the Ḥijr and the maqām */
+  var AO_TEX = (function () {
+    var c = document.createElement('canvas'); c.width = c.height = 256;
+    var g = c.getContext('2d'), rnd = seeded(291);
+    var gr = g.createRadialGradient(128, 128, 16, 128, 128, 128);
+    gr.addColorStop(0, 'rgba(0,0,0,0.86)'); gr.addColorStop(0.42, 'rgba(0,0,0,0.58)');
+    gr.addColorStop(0.74, 'rgba(0,0,0,0.20)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+    for (var i = 0; i < 90; i++) {
+      g.fillStyle = 'rgba(0,0,0,' + (rnd() * 0.03) + ')';
+      g.beginPath(); g.ellipse(rnd() * 256, rnd() * 256, 6 + rnd() * 30, 4 + rnd() * 16, rnd() * 3, 0, Math.PI * 2); g.fill();
+    }
+    var t = new THREE.CanvasTexture(c);
+    t.anisotropy = 4;
+    return t;
+  })();
+  function aoPlane(opacity) {
+    var m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({
+      map: AO_TEX, transparent: true, opacity: opacity, depthWrite: false, side: THREE.DoubleSide
+    }));
+    m.rotation.x = -Math.PI / 2; m.renderOrder = 1;
+    return m;
+  }
 
   /* ------------------------------ geometry helpers */
   var ROT = Math.PI / 4;
@@ -570,6 +1235,71 @@
     m.scale.set(w, h, d); m.position.set(x, y, z);
     if (ry) m.rotation.y = ry;
     parent.add(m); return m;
+  }
+  /* The kiswah is a taut stitched cloth, not a flat box: shallow tension
+     folds grow toward the hem, pinned at the roof line. The box's face groups
+     stay intact so the cloth keeps its six-material assignment. */
+  var COVER_GEO = (function () {
+    var geo = new THREE.BoxGeometry(1, 1, 1, 36, 28, 36);
+    var pos = geo.attributes.position, nor = geo.attributes.normal, uv = geo.attributes.uv;
+    for (var i = 0; i < pos.count; i++) {
+      var ny = nor.getY(i);
+      if (Math.abs(ny) > 0.5) continue;
+      var x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+      var ux = uv.getX(i);
+      var phase = 0.5 + (nor.getX(i) > 0.5 ? 0.7 : nor.getX(i) < -0.5 ? 1.9 : nor.getZ(i) > 0.5 ? 2.8 : 3.7);
+      var pin = smoothN(0.5 - y, 0.0, 0.22);
+      var fold = 0.0011 * (Math.sin(ux * Math.PI * 8 + phase) + 0.42 * Math.sin(ux * Math.PI * 19 + y * 5 + phase * 2)) * pin;
+      var sag = 0.0006 * Math.sin(y * Math.PI * 3 + ux * 7 + phase) * (0.35 + 0.65 * pin);
+      var amount = fold + sag;
+      pos.setX(i, x + nor.getX(i) * amount);
+      pos.setZ(i, z + nor.getZ(i) * amount);
+    }
+    geo.computeVertexNormals();
+    geo.computeBoundingSphere();
+    return geo;
+  })();
+  /* Re-group the six box faces: four cloth sides share one material and the
+     roof/bottom share another (two draw calls, not six); the gold skin keeps
+     only the four sides (one draw call, not six). */
+  function coverFaceGroups(geo, sideOnly) {
+    var idx = geo.index.array, side = [], top = [];
+    geo.groups.forEach(function (gr) {
+      var tgt = (gr.materialIndex === 2 || gr.materialIndex === 3) ? top : side;
+      for (var i = gr.start; i < gr.start + gr.count; i++) tgt.push(idx[i]);
+    });
+    var g = geo.clone();
+    g.setIndex(sideOnly ? side : side.concat(top));
+    g.clearGroups();
+    g.addGroup(0, side.length, 0);
+    if (!sideOnly) g.addGroup(side.length, top.length, 1);
+    g.computeBoundingSphere();
+    return g;
+  }
+  var COVER_GEO_FULL = coverFaceGroups(COVER_GEO, false);
+  var COVER_GEO_SIDES = coverFaceGroups(COVER_GEO, true);
+  function part(parent, geo, mat, x, y, z, rx, ry, rz) {
+    var m = new THREE.Mesh(geo, mat);
+    m.position.set(x, y, z);
+    if (rx) m.rotation.x = rx;
+    if (ry) m.rotation.y = ry;
+    if (rz) m.rotation.z = rz;
+    parent.add(m);
+    return m;
+  }
+  /* an irregular river-stone / boulder shape, used for the maqām rock and the
+     Black Stone; no flat primitive face survives the displacement */
+  function rockGeo(r, seed, sx, sy, sz) {
+    var g = new THREE.SphereGeometry(r, 22, 16);
+    var p = g.attributes.position, v = new THREE.Vector3();
+    for (var i = 0; i < p.count; i++) {
+      v.fromBufferAttribute(p, i);
+      var nx = v.x / r, ny = v.y / r, nz = v.z / r;
+      var k = 1 + 0.13 * Math.sin(nx * 6.1 + seed) * Math.cos(nz * 4.7 + ny * 3.1) + 0.07 * Math.sin(ny * 9.7 + seed * 1.7);
+      p.setXYZ(i, v.x * k * (sx || 1), v.y * k * (sy || 1), v.z * k * (sz || 1));
+    }
+    g.computeVertexNormals();
+    return g;
   }
 
   /* the House's nominal massing (KAA-016; all approximate) */
@@ -599,6 +1329,11 @@
   function shadGeoFor(len) {
     var g = new THREE.ExtrudeGeometry(shadProfile, { depth: len, bevelEnabled: false });
     g.translate(0, 0, -len / 2);
+    var p = g.attributes.position, uv = g.attributes.uv;
+    for (var i = 0; i < p.count; i++) {
+      uv.setXY(i, p.getZ(i) * 0.46, p.getX(i) * 0.9 + p.getY(i) * 1.5);
+    }
+    uv.needsUpdate = true;
     return g;
   }
   var SHAD_MAT = new THREE.MeshStandardMaterial({ color: 0xdcd6c8, roughness: 0.42, metalness: 0.03, envMapIntensity: 0.4 });
@@ -670,6 +1405,24 @@
     plinth: extrudeXZ(ringShape(HIJR.rOut + 0.08, HIJR.rIn - 0.08, HIJR.sweepOut, HIJR.sweepIn), 0.20),
     floor: extrudeXZ(bowlShape(HIJR.rIn - 0.03, HIJR.sweepIn - 0.5, HOUSE.zN + 0.08), 0.06)
   };
+  (function () {
+    /* arc-length UVs round the crescent, so the marble panel joints follow
+       the wall; the horizontal surfaces use a plan projection */
+    var lim = HIJR.sweepIn * Math.PI / 180;
+    var pos = HIJR_GEO.wall.attributes.position, uv = HIJR_GEO.wall.attributes.uv;
+    for (var i = 0; i < pos.count; i++) {
+      var x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+      var ang = Math.atan2(z, -(x + HIJR.cx));
+      uv.setXY(i, Math.max(0, Math.min(1, 0.5 + ang / (2 * lim))), y / HIJR.h);
+    }
+    uv.needsUpdate = true;
+    function planUV(geo) {
+      var p = geo.attributes.position, u = geo.attributes.uv;
+      for (var j = 0; j < p.count; j++) u.setXY(j, p.getX(j) * 0.42, p.getZ(j) * 0.42);
+      u.needsUpdate = true;
+    }
+    planUV(HIJR_GEO.cap); planUV(HIJR_GEO.plinth); planUV(HIJR_GEO.floor);
+  })();
 
   /* the reveal shape: the original foundation as a rectangle (KAA-006) —
      the part of the House left outside the Quraysh walls, extending 5.5 m
@@ -767,6 +1520,58 @@
   function pCrescent(g, x, y, z, r) {
     var m = new THREE.Mesh(new THREE.TorusGeometry(r, r * 0.22, 5, 12, Math.PI * 1.35), lam(0xd8b054));
     m.position.set(x, y, z); m.rotation.z = Math.PI * 0.82; g.add(m); return m;
+  }
+  function pDome(g, x, y, z, r, col, squash) {
+    var m = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), lam(col));
+    m.position.set(x, y, z); m.scale.y = squash || 0.88; g.add(m); return m;
+  }
+  /* Bake a precinct group into one stone mesh with world-projected masonry
+     UVs and a baked ground-darkening in the vertex colours. */
+  function bakeStone(root, rough, env) {
+    root.updateMatrixWorld(true);
+    var inv = new THREE.Matrix4().copy(root.matrixWorld).invert();
+    var mat4 = new THREE.Matrix4(), v = new THREE.Vector3(), nv = new THREE.Vector3();
+    var pos = [], nor = [], col = [], uv = [], idx = [], off = 0;
+    var grey = new THREE.Color(0x8a8a8a);
+    root.traverse(function (o) {
+      if (!o.isMesh || !o.geometry || !o.geometry.attributes.position) return;
+      mat4.multiplyMatrices(inv, o.matrixWorld);
+      var g = o.geometry, p = g.attributes.position;
+      if (!g.attributes.normal) g.computeVertexNormals();
+      var n = g.attributes.normal;
+      var c = (o.material && o.material.color) || grey;
+      for (var i = 0; i < p.count; i++) {
+        v.fromBufferAttribute(p, i).applyMatrix4(mat4);
+        nv.fromBufferAttribute(n, i).transformDirection(mat4).normalize();
+        var ao = 0.62 + 0.38 * smoothN(v.y, 0.04, 3.6);
+        pos.push(v.x, v.y, v.z);
+        nor.push(nv.x, nv.y, nv.z);
+        col.push(c.r * ao, c.g * ao, c.b * ao);
+        var ax = Math.abs(nv.x), ay = Math.abs(nv.y), az = Math.abs(nv.z);
+        var U, V;
+        if (ay > 0.62) { U = v.x / 3.1; V = v.z / 3.1; }
+        else if (ax > az) { U = v.z / 3.1; V = v.y / 3.1; }
+        else { U = v.x / 3.1; V = v.y / 3.1; }
+        uv.push(U, V);
+      }
+      if (g.index) { for (var k = 0; k < g.index.count; k++) idx.push(g.index.array[k] + off); }
+      else { for (var k2 = 0; k2 < p.count; k2++) idx.push(k2 + off); }
+      off += p.count;
+    });
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    geo.setIndex(idx);
+    var material = new THREE.MeshStandardMaterial({
+      vertexColors: true, map: STONE_DETAIL.map, bumpMap: STONE_DETAIL.bump, bumpScale: 0.05,
+      roughness: rough || 0.88, metalness: 0, envMapIntensity: env || 0.12
+    });
+    var mesh = new THREE.Mesh(geo, material);
+    mesh.castShadow = false; mesh.receiveShadow = false;
+    root.add(mesh);
+    return mesh;
   }
 
   /* a slim round minaret. style: 'ottoman' (one balcony, conical lead cap),
@@ -900,8 +1705,7 @@
     pBox(g, hw * 2 - 6.0, 0.18, 0.34, 0, colH + 0.33, zc, C.dark);
     pBox(g, hw * 2 - 6.0, 0.20, 3.0, 0, colH + 0.52, zc + 0.2, C.roof);
     pBox(g, hw * 2 - 5.6, 0.10, 0.26, 0, colH + 0.67, zc + 1.65, C.dark);
-    var baked = merge.bakeToMesh(g, 0.92, 0.06);
-    baked.castShadow = true; baked.receiveShadow = true;
+    var baked = bakeStone(g, 0.92, 0.05);
     root.add(baked);
     root.userData.sink = 6;
     scene.add(root);
@@ -922,9 +1726,11 @@
     var hw = spec.halfW, hd = spec.halfD, H = spec.H, T = spec.T, C = spec.C, bay = spec.bay, depth = spec.depth;
     /* paved court floor */
     var ftx = spec.paving.clone(); ftx.wrapS = ftx.wrapT = THREE.RepeatWrapping; ftx.repeat.set((hw * 2) / spec.tile, (hd * 2) / spec.tile); ftx.needsUpdate = true;
-    var floor = new THREE.Mesh(new THREE.PlaneGeometry(hw * 2, hd * 2),
-      new THREE.MeshStandardMaterial({ map: ftx, roughness: spec.floorRough, metalness: 0.03, envMapIntensity: spec.floorEnv }));
-    floor.rotation.x = -Math.PI / 2; floor.position.y = 0.045; floor.receiveShadow = true;
+    var fmat = spec.paving === PAVING_MARBLE
+      ? new THREE.MeshPhysicalMaterial({ map: ftx, roughness: spec.floorRough, metalness: 0.0, clearcoat: 0.34, clearcoatRoughness: 0.22, envMapIntensity: spec.floorEnv })
+      : new THREE.MeshStandardMaterial({ map: ftx, roughness: spec.floorRough, metalness: 0.0, envMapIntensity: spec.floorEnv });
+    var floor = new THREE.Mesh(new THREE.PlaneGeometry(hw * 2, hd * 2), fmat);
+    floor.rotation.x = -Math.PI / 2; floor.position.y = 0.045;
     root.add(floor);
     var g = new THREE.Group();
     /* stepped plinth under the whole arcade line (outer edge), 0.55 m */
@@ -1031,6 +1837,23 @@
         pBox(g, 0.22, 0.36, L - 0.6, inner - sign * 0.8, 0.42 + ch + 1.19, 0, C.arch);
         pBox(g, 0.30, 0.07, L - 0.6, inner - sign * 0.8, 0.42 + ch + 1.41, 0, C.dark);
       }
+      /* the shaded gallery wall behind the arcade: closes the bright
+         exterior and gives every opening a measured depth. It is coloured
+         as a dark interior and graded by the bake's ground occlusion. */
+      var bw = outer + sign * (T * 0.5 + 0.58);
+      var bh2 = ch + 1.05;
+      if (axis === 'x') {
+        pBox(g, L + 0.7, bh2, 0.26, 0, 0.42 + bh2 / 2, bw, C.inner || C.dark);
+        pBox(g, L + 0.7, 0.10, 0.94, 0, 0.42 + 0.10, (outer + bw) / 2, C.dark);
+        pBox(g, L + 0.7, 0.12, 0.94, 0, 0.42 + ch + 0.98, (outer + bw) / 2, C.roof);
+        /* a slim rail of dark timber screens across the openings */
+        pBox(g, L - 0.4, 0.12, 0.12, 0, 0.42 + 2.02, outer + sign * 0.18, C.dark);
+      } else {
+        pBox(g, 0.26, bh2, L + 0.7, bw, 0.42 + bh2 / 2, 0, C.inner || C.dark);
+        pBox(g, 0.94, 0.10, L + 0.7, (outer + bw) / 2, 0.42 + 0.10, 0, C.dark);
+        pBox(g, 0.94, 0.12, L + 0.7, (outer + bw) / 2, 0.42 + ch + 0.98, 0, C.roof);
+        pBox(g, 0.12, 0.12, L - 0.4, outer + sign * 0.18, 0.42 + 2.02, 0, C.dark);
+      }
     }
     /* the little inner columns are shorter than the piers; parapet/beam sit just above them */
     function hch() { return H; }
@@ -1049,16 +1872,21 @@
       pBox(g, 3.5, 0.30, 3.5, px, 0.64 + H + 1.62, pz, C.dark);
       pBox(g, 2.9, 0.50, 2.9, px, 0.64 + H + 2.0, pz, C.arch);
       pBox(g, 2.3, 0.40, 2.3, px, 0.64 + H + 2.44, pz, C.dark);
-      /* a small crown of merlons round the pavilion top */
-      [[-1.35, -1.35], [0, -1.35], [1.35, -1.35], [-1.35, 0], [1.35, 0], [-1.35, 1.35], [0, 1.35], [1.35, 1.35]].forEach(function (q) {
-        pBox(g, 0.42, 0.42, 0.42, px + q[0], 0.64 + H + 2.86, pz + q[1], C.wall);
-      });
+      /* the pavilion is crowned by a shallow lead-stone dome and a gold
+         finial: nominal roof massing, not a new claim about any era */
+      var dBase = 0.64 + H + 2.70;
+      pBox(g, 2.75, 0.14, 2.75, px, dBase, pz, C.dome || C.arch);
+      pBox(g, 2.45, 0.10, 2.45, px, dBase + 0.10, pz, C.dark);
+      pDome(g, px, dBase + 0.13, pz, 1.30, C.dome || C.arch, 0.86);
+      var dTop = dBase + 0.13 + 1.30 * 0.86;
+      pCyl(g, 0.10, 0.16, 0.24, px, dTop + 0.10, pz, 0xc9a54a, 10);
+      pCyl(g, 0.035, 0.06, 0.46, px, dTop + 0.24 + 0.23, pz, 0xc9a54a, 8);
+      pCrescent(g, px, dTop + 0.72, pz, 0.13);
     });
     (spec.minarets || []).forEach(function (m) {
       minaretInto(g, m[0], m[1], m[2], spec.minStyle || 'ottoman', spec.minBody || C.wall, spec.minCap || 0x50635c);
     });
-    var baked = merge.bakeToMesh(g, spec.rough, spec.env);
-    baked.castShadow = true; baked.receiveShadow = true;
+    var baked = bakeStone(g, spec.rough, spec.env);
     root.add(baked);
     scene.add(root);
     return root;
@@ -1067,9 +1895,9 @@
   var PREC_SPECS = {
     ottoman: {
       halfW: 26, halfD: 22, H: 4.4, T: 0.85, depth: 3.6, bay: 4.6,
-      paving: PAVING_STONE, tile: 7, floorRough: 0.74, floorEnv: 0.12, rough: 0.86, env: 0.1,
-      C: { wall: 0xc3b490, dark: 0x87775a, col: 0xb09c76, roof: 0x7a6f5c, arch: 0xb8a884, plinth: 0xb5a482 },
-      minStyle: 'ottoman', minBody: 0xbcab89, minCap: 0x4f635b,
+      paving: PAVING_STONE, tile: 7, floorRough: 0.68, floorEnv: 0.16, rough: 0.86, env: 0.12,
+      C: { wall: 0xa99778, dark: 0x6d5f49, col: 0x9c8a6a, roof: 0x62594a, arch: 0x9d8c6c, plinth: 0x928163, inner: 0x3c3428, dome: 0x8d8574 },
+      minStyle: 'ottoman', minBody: 0xa29273, minCap: 0x3d554d,
       minarets: [
         [-(26 - 0.7), -(22 - 0.7), 40], [26 - 0.7, -(22 - 0.7), 40],
         [-(26 - 0.7), 22 - 0.7, 40], [26 - 0.7, 22 - 0.7, 40],
@@ -1080,8 +1908,8 @@
     saudi: {
       halfW: 33, halfD: 27.5, H: 5.2, T: 0.95, depth: 4.0, bay: 4.9,
       paving: PAVING_MARBLE, tile: 9, floorRough: 0.5, floorEnv: 0.26, rough: 0.76, env: 0.18,
-      C: { wall: 0xd2c6a8, dark: 0x97896d, col: 0xc0b291, roof: 0x8b8d84, arch: 0xc9bc9d, plinth: 0xc6b89a },
-      minStyle: 'saudi', minBody: 0xcbbfa1, minCap: 0x4b695e,
+      C: { wall: 0xb6aa8e, dark: 0x7e7059, col: 0xa99c81, roof: 0x6f6e66, arch: 0xafa287, plinth: 0xa99b80, inner: 0x463e31, dome: 0x989486 },
+      minStyle: 'saudi', minBody: 0xb3a68c, minCap: 0x3d5f53,
       minarets: [
         [-(33 - 0.7), -(27.5 - 0.7), 46], [33 - 0.7, -(27.5 - 0.7), 46],
         [-(33 - 0.7), 27.5 - 0.7, 46], [33 - 0.7, 27.5 - 0.7, 46],
@@ -1092,9 +1920,9 @@
     },
     present: {
       halfW: 41, halfD: 34, H: 6.0, T: 1.05, depth: 4.4, bay: 5.2,
-      paving: PAVING_MARBLE, tile: 10, floorRough: 0.36, floorEnv: 0.34, rough: 0.62, env: 0.28,
-      C: { wall: 0xe4dcc9, dark: 0xb4a990, col: 0xd4cab5, roof: 0xa7a69d, arch: 0xd9d0bc, plinth: 0xd8ceba },
-      minStyle: 'modern', minBody: 0xded5c1, minCap: 0x2f6b52,
+      paving: PAVING_MARBLE, tile: 10, floorRough: 0.32, floorEnv: 0.34, rough: 0.7, env: 0.25,
+      C: { wall: 0xc4b79d, dark: 0x8c7f68, col: 0xb6a98f, roof: 0x74736c, arch: 0xbcb097, plinth: 0xb2a58b, inner: 0x494134, dome: 0xaaa599 },
+      minStyle: 'modern', minBody: 0xbab09b, minCap: 0x26573f,
       minarets: [
         [-(41 - 0.6), -(34 - 0.6), 84], [41 - 0.6, -(34 - 0.6), 84],
         [-(41 - 0.6), 34 - 0.6, 84], [41 - 0.6, 34 - 0.6, 84],
@@ -1145,10 +1973,10 @@
       en: 'the founding enclosure (reported)', ur: 'بنیاد کا احاطہ (منقول)',
       patron: 'Ibrāhīm and Ismāʿīl (PBUH)', precName: null,
       summary: 'A reported tradition places the first enclosure here: a roofless wall about nine cubits high on the full foundation — the strip later left outside as the Ḥijr was inside it. The Quran names the site; no measured dimensions survive, so the model shows the reported low, roofless wall and labels it as reported.',
-      facts: [['tradition', 'a roofless wall, about nine cubits (~4.4 m)'], ['footprint', 'the full foundation, Ḥijr inside'], ['openings', 'two, ground level, opposite (reported)'], ['covering', 'none — stacked stone, open sky'], ['note', 'reported through al-Azraqī; not measured']],
+      facts: [['tradition', 'a roofless wall, about nine cubits (~4.4 m)'], ['footprint', 'the full foundation, Ḥijr inside'], ['openings', 'two, ground level, opposite (reported)'], ['covering', 'none — roofless, open sky'], ['masonry', 'nominal fieldstone; no bond is recorded'], ['note', 'reported through al-Azraqī; not measured']],
       changes: ['The site the Quran names, with the full foundation rectangle — about 18.4 × 11.03 m (KAA-001, KAA-002, KAA-016).', 'The reported roofless wall about 9 cubits high with two ground-level openings (KAA-003): shown as reported tradition.', 'The Ḥijr strip lies inside the walls (KAA-006).'],
       claims: ['KAA-001', 'KAA-002', 'KAA-003', 'KAA-006', 'KAA-008', 'KAA-016', 'KAA-031'],
-      state: st({ xW: HOUSE.xWz, h: 4.4, doorY: 0, west: 0, hatim: 0, shad: 0, cover: 'pale', door: 'none', mizab: 'none', late: 0, wall: 'alternating', maqam: 1, prec: null, mataf: 'early', matafR: 16, open: 1 }) },
+      state: st({ xW: HOUSE.xWz, h: 4.4, doorY: 0, west: 0, hatim: 0, shad: 0, cover: 'pale', door: 'none', mizab: 'none', late: 0, wall: 'field', maqam: 1, prec: null, mataf: 'early', matafR: 16, open: 1 }) },
 
     { i: 1, id: 'quraysh', span: 'c. 605 CE', year: 'c. 605 CE', short: 'Quraysh', title: 'the Quraysh rebuild',
       en: 'the Quraysh rebuild', ur: 'قریش کی تعمیر',
@@ -1240,6 +2068,7 @@
       cover: { stone: 0, pale: 0, black: 0 },
       doorGold: S.door === 'gold' ? 1 : 0, mizabGold: S.mizab === 'gold' ? 1 : 0,
       wallAlt: S.wall === 'alternating' ? 1 : 0, wallDressed: S.wall === 'dressed' ? 1 : 0, wallBasalt: S.wall === 'basalt' ? 1 : 0,
+      wallField: S.wall === 'field' ? 1 : 0,
       maqamLate: S.maqam === 2 ? 1 : 0,
       p6: id === 'quraysh' ? 1 : 0,
       revealV: 0, kiswah: 1, inside: 0 };
@@ -1259,60 +2088,127 @@
      THE LIVE HOUSE — meshes (materials here are the only ones that change)
      ========================================================================== */
   /* the cloth side material is the ONLY map-blended material (mix canvas) */
-  var liveWallMats = {
-    alternating: new THREE.MeshStandardMaterial({ map: STONE.alternating.color, bumpMap: STONE.alternating.bump, bumpScale: 0.08, roughness: 0.9, metalness: 0.02, envMapIntensity: 0.06, transparent: true, opacity: 1 }),
-    dressed: new THREE.MeshStandardMaterial({ map: STONE.dressed.color, bumpMap: STONE.dressed.bump, bumpScale: 0.07, roughness: 0.84, metalness: 0.02, envMapIntensity: 0.1, transparent: true, opacity: 1 }),
-    basalt: new THREE.MeshStandardMaterial({ map: STONE.basalt.color, bumpMap: STONE.basalt.bump, bumpScale: 0.07, roughness: 0.74, metalness: 0.02, envMapIntensity: 0.2, transparent: true, opacity: 1 })
-  };
-  var LIVE_WALL = new THREE.MeshStandardMaterial({ color: 0x8d816b, roughness: 0.86, metalness: 0.02, envMapIntensity: 0.1 });
-  var LIVE_TOP = new THREE.MeshStandardMaterial({ roughness: 0.84, metalness: 0.04, envMapIntensity: 0.1 });
-  var LIVE_COVER = [COVER_SIDE, COVER_SIDE, LIVE_TOP, LIVE_TOP, COVER_SIDE, COVER_SIDE];
+  var liveWallMats = {};
+  ['alternating', 'dressed', 'basalt', 'field'].forEach(function (k) {
+    var m = stoneMat(k);
+    m.transparent = true; m.opacity = 1;
+    liveWallMats[k] = m;
+  });
+
+  /* Ibrāhīm's reported enclosure: the two opposite ground-level openings
+     are real cut-outs through the wall texture, not dark painted rectangles.
+     The opening map is cut from the same nominal fieldstone texture; the
+     dimensions are the model's stated approximation, not a survey. */
+  var IBR_OPEN = { w: HOUSE.xE - HOUSE.xWz, h: 4.4, openW: 2.30, openH: 2.64 };
+  var IBR_U0 = (HOUSE.doorX - IBR_OPEN.openW / 2 - HOUSE.xWz) / IBR_OPEN.w;
+  var IBR_U1 = (HOUSE.doorX + IBR_OPEN.openW / 2 - HOUSE.xWz) / IBR_OPEN.w;
+  var IBR_V1 = IBR_OPEN.openH / IBR_OPEN.h;
+  function ibrHoleMat(flip) {
+    var map = makeTex(TEXMID, TEXMID, function (g, w, h) {
+      g.drawImage(STONE.field.color.__canvas, 0, 0, w, h);
+      var a = (flip ? 1 - IBR_U1 : IBR_U0) * w;
+      var b = (flip ? 1 - IBR_U0 : IBR_U1) * w;
+      g.clearRect(a, (1 - IBR_V1) * h, b - a, IBR_V1 * h);
+    });
+    return new THREE.MeshStandardMaterial({
+      map: map, bumpMap: STONE.field.bump, bumpScale: 0.05, roughness: 0.88,
+      metalness: 0.02, envMapIntensity: 0.08, alphaTest: 0.5
+    });
+  }
+  var IBR_HOLE_PZ = ibrHoleMat(false), IBR_HOLE_NZ = ibrHoleMat(true);
+  var OPEN_WALL_BOTH = [liveWallMats.field, liveWallMats.field, liveWallMats.field, liveWallMats.field, IBR_HOLE_PZ, IBR_HOLE_NZ];
+  var LIVE_WALL = new THREE.MeshStandardMaterial({ color: srgb(0x756a57), roughness: 0.86, metalness: 0.02, envMapIntensity: 0.1 });
+  var LIVE_TOP = new THREE.MeshStandardMaterial({ map: TOP_TEX.black.map, bumpMap: TOP_TEX.black.bump, bumpScale: 0.012, roughness: 0.86, metalness: 0.0, envMapIntensity: 0.3, transparent: true, opacity: 1 });
+  var LIVE_COVER = [COVER_SIDE, LIVE_TOP];
   var liveFrame = new THREE.Group(); liveFrame.rotation.y = ROT; scene.add(liveFrame);
+  var CAP_EARLY = srgb(0xbcb09a), CAP_LATE = srgb(0xffffff);
+  var HIJR_EARLY = srgb(0xbdb29c), HIJR_LATE = srgb(0xffffff);
+  var HIJR_CAP_EARLY = srgb(0xaba08a), HIJR_CAP_LATE = srgb(0xd6ccba);
+  var HIJR_FLOOR_EARLY = srgb(0xb9ad98), HIJR_FLOOR_LATE = srgb(0xe2d8c1);
 
   var L = {};   /* live meshes */
   L.wallN = meshOf(BOX, LIVE_WALL); L.wallS = meshOf(BOX, LIVE_WALL);
   L.wallE = meshOf(BOX, LIVE_WALL); L.wallW = meshOf(BOX, LIVE_WALL);
   liveFrame.add(L.wallN, L.wallS, L.wallE, L.wallW);
-  L.cover = meshOf(BOX, LIVE_COVER); liveFrame.add(L.cover);
+  L.cover = meshOf(COVER_GEO_FULL, LIVE_COVER); liveFrame.add(L.cover);
+  L.coverGold = new THREE.Mesh(COVER_GEO_SIDES, COVER_GOLD_SIDE); L.coverGold.visible = false; L.coverGold.renderOrder = 2; liveFrame.add(L.coverGold);
   L.earth = meshOf(BOX, MAT.earth); L.earth.visible = false; L.earth.castShadow = false; liveFrame.add(L.earth);
+  L.contact = aoPlane(0.5); L.contact.position.y = 0.132; liveFrame.add(L.contact);
   L.gap = meshOf(BOX, MAT.recess); L.gap.visible = false; L.gap.castShadow = false; liveFrame.add(L.gap);
   L.gap2 = meshOf(BOX, MAT.recess); L.gap2.visible = false; L.gap2.castShadow = false; liveFrame.add(L.gap2);
-  L.capMat = new THREE.MeshStandardMaterial({ color: 0xd8d0be, roughness: 0.5, metalness: 0.02, envMapIntensity: 0.35, transparent: true, opacity: 1 });
+  var CAP_MAP = MARBLE.map.clone(); CAP_MAP.needsUpdate = true; CAP_MAP.repeat.set(5, 0.5);
+  var CAP_BUMP = MARBLE.bump.clone(); CAP_BUMP.needsUpdate = true; CAP_BUMP.repeat.set(5, 0.5);
+  L.capMat = new THREE.MeshPhysicalMaterial({ map: CAP_MAP, bumpMap: CAP_BUMP, bumpScale: 0.006, color: 0xffffff, roughness: 0.32, metalness: 0.0, clearcoat: 0.35, clearcoatRoughness: 0.25, envMapIntensity: 0.45, transparent: true, opacity: 1 });
+  L.capOpenMat = new THREE.MeshStandardMaterial({ color: srgb(0xa99c83), roughness: 0.9, metalness: 0.0, envMapIntensity: 0.1 });
+  /* the stone doorway surrounds of the founding enclosure: three quoin-like
+     jamb blocks each side, a two-course lintel and a threshold, on both faces
+     of both opposite openings. All merged into one baked stone mesh. */
+  L.ibrTrim = (function () {
+    var gg = new THREE.Group();
+    function frame(zc) {
+      [-1, 1].forEach(function (side) {
+        var inner = HOUSE.doorX + side * IBR_OPEN.openW / 2;
+        var courses = [[0, 0.86, 0.42, 0.30], [0.86, 1.78, 0.36, 0.28], [1.78, 2.64, 0.40, 0.30]];
+        courses.forEach(function (co, ci) {
+          var w = co[2], h = co[1] - co[0], d = co[3];
+          var xc = inner + side * (w / 2 - 0.012);
+          pBox(gg, w, h, d, xc, (co[0] + co[1]) / 2, zc, [0xb4a78e, 0xa79a81, 0x9c8e76, 0xb9ac93][(ci + (side > 0 ? 1 : 0)) % 4]);
+        });
+      });
+      pBox(gg, IBR_OPEN.openW + 0.74, 0.36, 0.32, HOUSE.doorX, IBR_OPEN.openH + 0.18, zc, 0xb1a48b);
+      pBox(gg, IBR_OPEN.openW + 0.54, 0.20, 0.26, HOUSE.doorX, IBR_OPEN.openH + 0.46, zc, 0xa3967d);
+      pBox(gg, IBR_OPEN.openW + 0.64, 0.14, 0.36, HOUSE.doorX, 0.07, zc, 0x9c8e75);
+    }
+    frame(HOUSE.zN + 0.055);
+    frame(HOUSE.zN - HOUSE.t - 0.055);
+    frame(HOUSE.zS - 0.055);
+    frame(HOUSE.zS + HOUSE.t + 0.055);
+    var baked = bakeStone(gg, 0.82, 0.12);
+    baked.visible = false;
+    liveFrame.add(baked);
+    return baked;
+  })();
   L.copN = boxAt(liveFrame, 1, 0.30, 0.42, 0, 0, 0, L.capMat);
   L.copS = boxAt(liveFrame, 1, 0.30, 0.42, 0, 0, 0, L.capMat);
   L.copE = boxAt(liveFrame, 0.42, 0.30, 1, 0, 0, 0, L.capMat);
   L.copW = boxAt(liveFrame, 0.42, 0.30, 1, 0, 0, 0, L.capMat);
   /* set shadharwān: one group of 3 sloping marble bars; its length is built
      to the current footprint and swapped when the footprint changes */
-  L.shadMat = new THREE.MeshStandardMaterial({ color: 0xdcd6c8, roughness: 0.42, metalness: 0.03, envMapIntensity: 0.4 });
+  L.shadMat = new THREE.MeshPhysicalMaterial({ map: MARBLE.map, bumpMap: MARBLE.bump, bumpScale: 0.008, color: 0xffffff, roughness: 0.27, metalness: 0.0, clearcoat: 0.45, clearcoatRoughness: 0.2, envMapIntensity: 0.55 });
   L.shadE = meshOf(shadGeoFor(11.03), L.shadMat); L.shadN = meshOf(shadGeoFor(12.86), L.shadMat); L.shadS = meshOf(shadGeoFor(12.86), L.shadMat);
   L.shadN.rotation.y = -Math.PI / 2; L.shadS.rotation.y = Math.PI / 2;
   liveFrame.add(L.shadE, L.shadN, L.shadS);
   var liveShadSig = '';
   /* single door group (main, NE wall) + west door group (hidden unless west > 0) */
-  L.door = buildDoorGroup('wood', 0, 0, false); liveFrame.add(L.door);
-  L.west = buildDoorGroup('wood', 0, 0, true); liveFrame.add(L.west);
-  /* the western doorway walled up by al-Hajjaj (KAA-015): a shallow darker
-     panel with a stone frame, shown from al-Hajjaj onward */
-  L.sealMat = new THREE.MeshStandardMaterial({ color: 0x5c5142, roughness: 0.88, metalness: 0.02, envMapIntensity: 0.08 });
-  L.sealFrameMat = new THREE.MeshStandardMaterial({ color: 0x8b7e65, roughness: 0.86, metalness: 0.02, envMapIntensity: 0.1 });
-  L.westSeal = new THREE.Group(); liveFrame.add(L.westSeal);
-  var sealPanel = meshOf(BOX, L.sealMat); sealPanel.scale.set(1.9, 3.1, 0.06); sealPanel.position.set(0, 1.55, 0); L.westSeal.add(sealPanel);
-  var sealTop = meshOf(BOX, L.sealFrameMat); sealTop.scale.set(2.14, 0.18, 0.10); sealTop.position.set(0, 3.19, 0); L.westSeal.add(sealTop);
-  [-1, 1].forEach(function (sg) {
-    var jamb = meshOf(BOX, L.sealFrameMat); jamb.scale.set(0.12, 3.2, 0.10); jamb.position.set(sg * 1.01, 1.6, 0); L.westSeal.add(jamb);
-  });
-  L.westSeal.visible = false;
+  L.door = mergeStaticByMaterial(buildDoorGroup('wood', 0, 0, false)); liveFrame.add(L.door);
+  L.west = mergeStaticByMaterial(buildDoorGroup('wood', 0, 0, true)); liveFrame.add(L.west);
   /* sitara */
-  var liveSitaraM = new THREE.MeshStandardMaterial({ map: SITARA_TEX, roughness: 0.62, metalness: 0.16, envMapIntensity: 0.3, transparent: true, opacity: 1, alphaTest: 0.5 });
-  L.sitara = meshOf(BOX, liveSitaraM); liveFrame.add(L.sitara);
+  var liveSitaraM = new THREE.MeshStandardMaterial({
+    map: SITARA.map, bumpMap: SITARA.bump, bumpScale: 0.014,
+    roughnessMap: SITARA.rough, metalnessMap: SITARA.metal,
+    roughness: 1.0, metalness: 1.0, envMapIntensity: 0.55,
+    transparent: true, opacity: 1, alphaTest: 0.42, side: THREE.DoubleSide
+  });
+  L.sitara = meshOf((function () {
+    var g = new THREE.PlaneGeometry(1, 1, 22, 36);
+    var p = g.attributes.position;
+    for (var i = 0; i < p.count; i++) {
+      var u = p.getX(i) + 0.5, v = p.getY(i) + 0.5;
+      var fold = 0.045 * Math.sin(u * Math.PI * 7 + 0.6) * (0.55 + 0.45 * Math.sin(v * Math.PI));
+      var belly = 0.020 * Math.sin(u * Math.PI * 2.5) * (1 - v * 0.4);
+      p.setZ(i, fold + belly + 0.012);
+    }
+    g.computeVertexNormals();
+    return g;
+  })(), liveSitaraM);
+  liveFrame.add(L.sitara);
   var sitaraEdgeM = new THREE.MeshStandardMaterial({ color: 0x8f6918, roughness: 0.4, metalness: 0.6, envMapIntensity: 0.5 });
   L.sitaraEdge = meshOf(BOX, sitaraEdgeM); liveFrame.add(L.sitaraEdge);
   /* the rope rings along the shadharwan: small gold studs on the three
      covered sides (east, north, south) */
   L.goldRings = new THREE.Group(); liveFrame.add(L.goldRings);
   L.ringGeo = new THREE.TorusGeometry(0.115, 0.03, 6, 14);
-  L.ringMat = new THREE.MeshStandardMaterial({ color: 0xc59a3a, roughness: 0.36, metalness: 0.75, envMapIntensity: 0.6, emissive: 0x1a1203 });
+  L.ringMat = new THREE.MeshStandardMaterial({ color: srgb(0xcfaa55), roughness: 0.3, metalness: 0.92, envMapIntensity: 1.25 });
   for (var rgi = 0; rgi < 7; rgi++) {
     var rg = new THREE.Mesh(L.ringGeo, L.ringMat); rg.rotation.y = Math.PI / 2;
     rg.position.set(HOUSE.xE + 0.02, HOUSE.shadH * 0.62, -3.6 + rgi * 1.2); L.goldRings.add(rg);
@@ -1327,51 +2223,51 @@
      The group faces the corner diagonal (+x, +z). */
   L.stoneG = new THREE.Group(); liveFrame.add(L.stoneG);
   L.stoneG.rotation.y = Math.PI / 4;
-  /* low-poly: a 10-sided oval bezel, a 12 x 5 faceted rim and a 20-face stone */
-  L.stoneBack = meshOf(new THREE.CylinderGeometry(0.31, 0.31, 0.12, 10), MAT.silverMatte);
-  L.stoneBack.rotation.x = Math.PI / 2; L.stoneBack.scale.set(0.82, 1, 1.12); L.stoneBack.position.z = 0.02;
-  L.stoneRim = meshOf(new THREE.TorusGeometry(0.31, 0.032, 5, 12), MAT.silverMatte);
-  L.stoneRim.scale.set(0.82, 1.12, 1); L.stoneRim.position.z = 0.082;
-  L.stoneCore = meshOf(new THREE.IcosahedronGeometry(0.19, 0), MAT.blackStone);
-  L.stoneCore.scale.set(0.78, 1.15, 0.55); L.stoneCore.rotation.z = 0.14; L.stoneCore.position.z = 0.10;
-  L.stoneG.add(L.stoneBack, L.stoneRim, L.stoneCore);
+  /* the silver setting: an oval chased plate, an inner gasket, a heavy rim
+     and twelve rivets; the stone itself is a polished, river-worn black mass */
+  L.stoneBack = meshOf(new THREE.CylinderGeometry(0.39, 0.41, 0.085, 40), MAT.silver);
+  L.stoneBack.rotation.x = Math.PI / 2; L.stoneBack.scale.set(0.80, 1, 1.12); L.stoneBack.position.z = 0.015;
+  L.stonePlate = meshOf(new THREE.TorusGeometry(0.355, 0.038, 12, 40), MAT.silver);
+  L.stonePlate.scale.set(0.80, 1.14, 1); L.stonePlate.position.z = 0.072;
+  L.stoneGasket = meshOf(new THREE.TorusGeometry(0.275, 0.026, 10, 36), MAT.silverMatte);
+  L.stoneGasket.scale.set(0.80, 1.14, 1); L.stoneGasket.position.z = 0.104;
+  L.stoneCore = meshOf(rockGeo(0.235, 4.6, 0.86, 1.28, 0.52), MAT.blackStone);
+  L.stoneCore.rotation.z = 0.14; L.stoneCore.rotation.x = -0.08; L.stoneCore.position.z = 0.148;
+  L.stoneG.add(L.stoneBack, L.stonePlate, L.stoneGasket, L.stoneCore);
+  var studG = new THREE.Group();
+  for (var sti = 0; sti < 12; sti++) {
+    var sta = sti / 12 * Math.PI * 2;
+    var stud = new THREE.Mesh(new THREE.SphereGeometry(0.025, 10, 8), MAT.silverMatte);
+    stud.position.set(Math.cos(sta) * 0.355 * 0.80, Math.sin(sta) * 0.355 * 1.14, 0.098);
+    studG.add(stud);
+  }
+  bakeMetalGroup(studG, 0.32, 1.1, 0.9);
+  L.stoneG.add(studG);
   /* mīzāb: wood and gold variants share geometry, different materials */
   L.mizabWoodG = mizabGroup(MAT.wood); L.mizabGoldG = mizabGroup(MAT.gold);
   L.mizabWoodG.rotation.z = 0.17; L.mizabGoldG.rotation.z = 0.17;
   liveFrame.add(L.mizabWoodG, L.mizabGoldG);
   /* Ḥijr: early-stone and late-marble materials on the same geometry; floor too */
   L.hijrMatEarly = new THREE.MeshStandardMaterial({ color: 0xbcb096, roughness: 0.78, metalness: 0.02, envMapIntensity: 0.1 });
-  L.hijrMatLate = new THREE.MeshStandardMaterial({ color: 0xebe6da, roughness: 0.38, metalness: 0.03, envMapIntensity: 0.4 });
-  L.hijrFloorMat = new THREE.MeshStandardMaterial({ color: 0xcfc4a9, roughness: 0.62, metalness: 0.02, envMapIntensity: 0.2 });
-  /* veined white marble for the bowl wall (Thassos-like veining, warmed) */
-  var MARBLE_TEX = makeTex(512, 512, function (g, w, h) {
-    g.fillStyle = '#f0ece2'; g.fillRect(0, 0, w, h);
-    for (var i = 0; i < 40; i++) {
-      g.strokeStyle = 'rgba(150,146,138,' + (0.05 + (i % 5) * 0.02) + ')'; g.lineWidth = 0.8 + (i % 3) * 0.5;
-      g.beginPath();
-      var y0 = (i * 71) % h;
-      g.moveTo(0, y0); g.bezierCurveTo(w * 0.3, y0 + 40 - (i % 4) * 20, w * 0.6, y0 - 50 + (i % 3) * 30, w, y0 + 20);
-      g.stroke();
-    }
-    for (var d = 0; d < 2600; d++) {
-      g.fillStyle = 'rgba(180,174,162,0.25)'; g.fillRect((d * 97) % w, (d * 53) % h, 2, 2);
-    }
-  });
-  L.hijrMat = new THREE.MeshStandardMaterial({ map: MARBLE_TEX, color: 0xffffff, roughness: 0.38, metalness: 0.03, envMapIntensity: 0.4 });
-  L.hijrCapMat = new THREE.MeshStandardMaterial({ color: 0xd8d0be, roughness: 0.5, metalness: 0.02, envMapIntensity: 0.35 });
+  L.hijrDash = new THREE.MeshStandardMaterial({ map: MARBLE.map, bumpMap: MARBLE.bump, bumpScale: 0.012, color: srgb(0xa8987c), roughness: 0.78, metalness: 0.0, envMapIntensity: 0.2, transparent: true, opacity: 1 });
+  L.hijrFloorMat = new THREE.MeshStandardMaterial({ map: MARBLE.map, bumpMap: MARBLE.bump, bumpScale: 0.01, color: srgb(0xb9ad98), roughness: 0.72, metalness: 0.0, envMapIntensity: 0.2, transparent: true, opacity: 1 });
+  L.hijrMat = new THREE.MeshPhysicalMaterial({ map: HIJR_CLAD.map, bumpMap: HIJR_CLAD.bump, bumpScale: 0.012, roughness: 0.36, metalness: 0.0, clearcoat: 0.28, clearcoatRoughness: 0.26, envMapIntensity: 0.5, transparent: true, opacity: 1 });
+  L.hijrCapMat = new THREE.MeshPhysicalMaterial({ map: MARBLE.map, bumpMap: MARBLE.bump, bumpScale: 0.008, color: srgb(0xd6ccba), roughness: 0.34, metalness: 0.0, clearcoat: 0.3, clearcoatRoughness: 0.25, envMapIntensity: 0.45, transparent: true, opacity: 1 });
   L.hijrGroup = new THREE.Group(); liveFrame.add(L.hijrGroup);
+  L.hijrAO = aoPlane(0.3); L.hijrAO.scale.set(16, 12, 1); L.hijrAO.position.set(-HIJR.cx - 1.2, 0.112, 0); L.hijrGroup.add(L.hijrAO);
   L.hijrWall = meshOf(HIJR_GEO.wall, L.hijrMat);
   L.hijrCap = meshOf(HIJR_GEO.cap, L.hijrCapMat); L.hijrCap.position.y = HIJR.h - 0.02;
   L.hijrPlinth = meshOf(HIJR_GEO.plinth, L.hijrCapMat);
-  L.hijrFloor = meshOf(HIJR_GEO.floor, L.hijrFloorMat); L.hijrFloor.position.y = 0.075; L.hijrFloor.castShadow = false; L.hijrFloor.receiveShadow = true;
+  L.hijrFloor = meshOf(HIJR_GEO.floor, L.hijrFloorMat); L.hijrFloor.position.y = 0.106; L.hijrFloor.castShadow = false; L.hijrFloor.receiveShadow = true;
   L.hijrGroup.add(L.hijrWall, L.hijrCap, L.hijrPlinth, L.hijrFloor);
   /* the two short wooden gates that close the corner openings between the
      ḥijr wall and the Kaaba (KAA-018): each spans from the Kaaba corner to
      the outer wall tip (~2.4 m), about 1.28 m high — two leaves of vertical
      boards with rails, a centre seam and a ring latch, simple barriers, not
      grand doors (Saudipedia; Umrah Guide). */
-  L.hijrGateMat = new THREE.MeshStandardMaterial({ color: 0x4a3119, roughness: 0.78, metalness: 0.02, envMapIntensity: 0.1 });
-  L.hijrGateMatD = new THREE.MeshStandardMaterial({ color: 0x2c1d0e, roughness: 0.85, metalness: 0.02, envMapIntensity: 0.06 });
+  L.hijrGateMat = new THREE.MeshStandardMaterial({ map: WOOD_TEX, color: 0xffffff, roughness: 0.78, metalness: 0.02, envMapIntensity: 0.14 });
+  L.hijrGateMatD = new THREE.MeshStandardMaterial({ map: WOOD_TEX, color: srgb(0x77664f), roughness: 0.85, metalness: 0.02, envMapIntensity: 0.08 });
+  L.hijrIron = new THREE.MeshStandardMaterial({ color: srgb(0x25211c), roughness: 0.58, metalness: 0.62, envMapIntensity: 0.5 });
   L.hijrGates = [];
   /* the outer tip of the crescent wall (phi = sweepOut): the gate spans the
      opening from the Kaaba corner to this tip, so the whole original strip is
@@ -1406,10 +2302,26 @@
       stile.scale.set(0.07, 1.24, 0.075); stile.position.set(lx + leafSg * (lw / 2 - 0.035), 0.67, 0); gg.add(stile);
       var ring = new THREE.Mesh(new THREE.TorusGeometry(0.055, 0.016, 6, 14), MAT.goldSoft);
       ring.position.set(lx - leafSg * (lw / 2 - 0.14), 0.72, 0.055); gg.add(ring);
+      /* hand-forged iron straps on the hinge side */
+      [0.34, 1.00].forEach(function (yy) {
+        var strap = new THREE.Mesh(BOX, L.hijrIron);
+        strap.scale.set(lw * 0.72, 0.048, 0.024);
+        strap.position.set(lx + leafSg * (lw * 0.12), yy, 0.047); gg.add(strap);
+      });
+    });
+    /* end posts carry the gate against the Kaaba corner and the wall tip */
+    [-1, 1].forEach(function (psg) {
+      var post = new THREE.Mesh(BOX, L.hijrGateMatD);
+      post.scale.set(0.13, 1.36, 0.13); post.position.set(psg * (glen / 2), 0.68, 0); gg.add(post);
+      var cap = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 8), MAT.goldSoft);
+      cap.position.set(psg * (glen / 2), 1.40, 0); gg.add(cap);
+      var collar = new THREE.Mesh(BOX, L.hijrIron);
+      collar.scale.set(0.16, 0.055, 0.16); collar.position.set(psg * (glen / 2), 1.20, 0); gg.add(collar);
     });
     /* a low marble sill under the gate */
     var sill = new THREE.Mesh(BOX, MAT.marble);
     sill.scale.set(glen + 0.10, 0.08, 0.22); sill.position.set(0, 0.04, 0); gg.add(sill);
+    mergeStaticByMaterial(gg);
     L.hijrGroup.add(gg); L.hijrGates.push(gg);
   });
 
@@ -1523,46 +2435,139 @@
     g.userData.frameM = frameM; g.userData.leafM = leafM;
     return g;
   }
-  function buildMaqamGroup(late) {
-    var g = gift();
-    if (!late) {
-      var b1 = new THREE.Mesh(new THREE.CylinderGeometry(1.38, 1.56, 0.26, 8), MAT.marble); b1.position.y = 0.13; b1.rotation.y = Math.PI / 8; g.add(b1);
-      var b2 = new THREE.Mesh(new THREE.CylinderGeometry(1.18, 1.30, 0.16, 8), MAT.marbleCap); b2.position.y = 0.34; b2.rotation.y = Math.PI / 8; g.add(b2);
-      var rock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.52, 1), MAT.stoneDark); rock.position.y = 0.72; rock.scale.set(1.12, 0.7, 0.94); g.add(rock);
-      [[-1.15, -0.98], [1.15, -0.98], [-1.15, 0.98], [1.15, 0.98]].forEach(function (p) {
-        var post = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.86, 6), MAT.goldSoft); post.position.set(p[0], 0.68, p[1]); g.add(post);
-        var knob = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), MAT.goldSoft); knob.position.set(p[0], 1.13, p[1]); g.add(knob);
+  /* Collapse a static group to one mesh per material while preserving UVs,
+     textures and the original material instances. Used for the doors and
+     the two Hijr gates: their boards, rails, straps and rings are many small
+     meshes, but only a handful of distinct materials. The door's wood→gold
+     colour tween still works because the frame/leaf materials are kept. */
+  function mergeStaticByMaterial(root) {
+    root.updateMatrixWorld(true);
+    var inv = new THREE.Matrix4().copy(root.matrixWorld).invert();
+    var buckets = {}, remove = [], merged = [];
+    root.traverse(function (o) {
+      if (!o.isMesh || Array.isArray(o.material) || !o.geometry || !o.geometry.attributes.position) return;
+      var key = o.material.uuid;
+      var b = buckets[key] || (buckets[key] = { mat: o.material, items: [] });
+      b.items.push(o);
+    });
+    Object.keys(buckets).forEach(function (key) {
+      var b = buckets[key], pos = [], nor = [], uv = [], idx = [], off = 0;
+      var mat4 = new THREE.Matrix4(), nm3 = new THREE.Matrix3(), v = new THREE.Vector3(), nv = new THREE.Vector3();
+      b.items.forEach(function (o) {
+        mat4.multiplyMatrices(inv, o.matrixWorld); nm3.getNormalMatrix(mat4);
+        var g = o.geometry, p = g.attributes.position, n = g.attributes.normal, u = g.attributes.uv;
+        if (!n) { g.computeVertexNormals(); n = g.attributes.normal; }
+        for (var i = 0; i < p.count; i++) {
+          v.fromBufferAttribute(p, i).applyMatrix4(mat4); pos.push(v.x, v.y, v.z);
+          nv.fromBufferAttribute(n, i).applyMatrix3(nm3).normalize(); nor.push(nv.x, nv.y, nv.z);
+          if (u) uv.push(u.getX(i), u.getY(i)); else uv.push(0, 0);
+        }
+        var count = g.index ? g.index.count : p.count;
+        for (var k = 0; k < count; k++) idx.push((g.index ? g.index.getX(k) : k) + off);
+        off += p.count;
+        remove.push(o);
       });
-      mbox(g, 2.42, 0.04, 0.04, 0, 1.07, -0.98, MAT.goldSoft);
-      mbox(g, 2.42, 0.04, 0.04, 0, 1.07, 0.98, MAT.goldSoft);
-      mbox(g, 0.04, 0.04, 1.96, -1.15, 1.07, 0, MAT.goldSoft);
-      mbox(g, 0.04, 0.04, 1.96, 1.15, 1.07, 0, MAT.goldSoft);
+      var geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+      geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+      geo.setIndex(idx);
+      geo.computeBoundingSphere();
+      var mesh = new THREE.Mesh(geo, b.mat);
+      mesh.castShadow = false; mesh.receiveShadow = false;
+      merged.push(mesh);
+    });
+    /* detach the source pieces only after every bucket has been built */
+    remove.forEach(function (o) { if (o.parent) o.parent.remove(o); });
+    merged.forEach(function (m) { root.add(m); });
+    return root;
+  }
+  function bakeMetalGroup(group, rough, env, metal) {
+    if (!group.children.length) return group;
+    var mesh = merge.bakeToMesh(group, rough, env);
+    /* bakeToMesh returns its merged copy without attaching it; keep only that
+       merged mesh so the parts really collapse to one draw. */
+    group.add(mesh);
+    group.children.slice().forEach(function (c) {
+      if (c !== mesh) group.remove(c);
+    });
+    mesh.material.metalness = metal;
+    mesh.material.roughness = rough;
+    mesh.material.envMapIntensity = env;
+    mesh.material.flatShading = false;
+    mesh.material.needsUpdate = true;
+    mesh.castShadow = false; mesh.receiveShadow = false;
+    return group;
+  }
+  function buildMaqamGroup(late) {
+    var g = gift(), goldG = gift(), woodG = gift();
+    if (!late) {
+      /* the early form: the station stone on a plain octagonal stone base,
+         held by a modest timber rail — nothing gilded is asserted for it. */
+      part(g, new THREE.CylinderGeometry(1.38, 1.56, 0.26, 8), MAT.stone, 0, 0.13, 0, 0, Math.PI / 8, 0);
+      part(g, new THREE.CylinderGeometry(1.16, 1.28, 0.16, 8), MAT.stoneDark, 0, 0.34, 0, 0, Math.PI / 8, 0);
+      part(g, rockGeo(0.52, 1.4, 1.08, 0.80, 0.94), MAT.stoneDark, 0, 0.76, 0);
+      [[-1.08, -0.96], [1.08, -0.96], [-1.08, 0.96], [1.08, 0.96]].forEach(function (p) {
+        part(woodG, new THREE.BoxGeometry(0.10, 0.05, 0.10), MAT.maqamWood, p[0], 0.445, p[1]);
+        part(woodG, new THREE.CylinderGeometry(0.034, 0.048, 0.98, 8), MAT.maqamWood, p[0], 0.95, p[1]);
+        part(goldG, new THREE.CylinderGeometry(0.048, 0.036, 0.07, 8), MAT.goldSoft, p[0], 1.44, p[1]);
+        part(goldG, new THREE.SphereGeometry(0.045, 10, 8), MAT.goldSoft, p[0], 1.52, p[1]);
+      });
+      mbox(woodG, 2.30, 0.055, 0.07, 0, 1.37, -0.96, MAT.maqamWood);
+      mbox(woodG, 2.30, 0.055, 0.07, 0, 1.37, 0.96, MAT.maqamWood);
+      mbox(woodG, 0.07, 0.055, 2.02, -1.08, 1.37, 0, MAT.maqamWood);
+      mbox(woodG, 0.07, 0.055, 2.02, 1.08, 1.37, 0, MAT.maqamWood);
+      bakeMetalGroup(woodG, 0.84, 0.08, 0.0);
+      bakeMetalGroup(goldG, 0.30, 1.25, 1.0);
+      g.add(woodG, goldG);
+      var aoE = aoPlane(0.36); aoE.scale.set(4.0, 4.0, 1); aoE.position.y = 0.108; g.add(aoE);
       return g;
     }
-    /* the gilded enclosure: stepped marble base, a gold cage of posts, a
-       ribbed dome and a tall finial (a reported later form, KAA-008) */
-    var l1 = new THREE.Mesh(new THREE.CylinderGeometry(1.24, 1.42, 0.24, 8), MAT.marble); l1.position.y = 0.12; g.add(l1);
-    var l2 = new THREE.Mesh(new THREE.CylinderGeometry(1.02, 1.14, 0.22, 8), MAT.marbleCap); l2.position.y = 0.35; g.add(l2);
-    var l3 = new THREE.Mesh(new THREE.CylinderGeometry(0.82, 0.92, 0.16, 8), MAT.goldDark); l3.position.y = 0.54; g.add(l3);
-    var rock2 = new THREE.Mesh(new THREE.DodecahedronGeometry(0.40, 1), MAT.stoneDark); rock2.position.y = 0.86; rock2.scale.set(1.1, 0.86, 0.9); g.add(rock2);
-    var glass = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 1.36, 8), MAT.glass); glass.position.y = 1.50; glass.castShadow = false; g.add(glass);
-    [1, 2, 3, 4, 5, 6, 7, 8].forEach(function (k) {
-      var a = k / 8 * Math.PI * 2 + Math.PI / 8;
-      var post = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.04, 1.40, 6), MAT.gold); post.position.set(Math.cos(a) * 0.66, 1.44, Math.sin(a) * 0.66); g.add(post);
-    });
-    var ringT = new THREE.Mesh(new THREE.TorusGeometry(0.67, 0.04, 6, 20), MAT.gold); ringT.rotation.x = Math.PI / 2; ringT.position.y = 1.15; g.add(ringT);
-    var ringT2 = ringT.clone(); ringT2.position.y = 2.15; g.add(ringT2);
-    var cornice = new THREE.Mesh(new THREE.CylinderGeometry(0.78, 0.72, 0.13, 8), MAT.gold); cornice.position.y = 2.24; g.add(cornice);
-    var cupola = new THREE.Mesh(new THREE.SphereGeometry(0.68, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), MAT.gold); cupola.position.y = 2.30; cupola.scale.y = 1.12; g.add(cupola);
-    /* ribs on the dome: eight thin gold meridian bands */
-    [0, 1, 2, 3].forEach(function (q) {
-      var rib = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.018, 4, 18, Math.PI), MAT.goldDark);
-      rib.rotation.y = q * Math.PI / 4; rib.position.y = 2.30; rib.scale.y = 1.12; g.add(rib);
-    });
-    var neck = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.16, 0.22, 8), MAT.gold); neck.position.y = 3.16; g.add(neck);
-    var fin = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.045, 0.62, 8), MAT.gold); fin.position.y = 3.56; g.add(fin);
-    var finBall = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 8), MAT.gold); finBall.position.y = 3.76; g.add(finBall);
-    var finBall2 = new THREE.Mesh(new THREE.TorusGeometry(0.10, 0.02, 6, 14, Math.PI * 1.35), MAT.gold); finBall2.position.y = 3.96; finBall2.rotation.z = Math.PI * 0.82; g.add(finBall2);
+    /* the gilded enclosure: stepped marble base, gold cage, crystal panels,
+       ribbed dome and finial (a reported later form, KAA-008). */
+    part(g, new THREE.CylinderGeometry(1.46, 1.62, 0.18, 8), MAT.marble, 0, 0.09, 0, 0, Math.PI / 8, 0);
+    part(g, new THREE.CylinderGeometry(1.22, 1.36, 0.16, 8), MAT.marbleCap, 0, 0.26, 0, 0, Math.PI / 8, 0);
+    part(g, new THREE.CylinderGeometry(1.00, 1.10, 0.14, 8), MAT.marble, 0, 0.41, 0, 0, Math.PI / 8, 0);
+    part(goldG, new THREE.CylinderGeometry(0.86, 0.96, 0.18, 8), MAT.gold, 0, 0.57, 0, 0, Math.PI / 8, 0);
+    part(goldG, new THREE.CylinderGeometry(0.80, 0.86, 0.06, 8), MAT.goldDark, 0, 0.69, 0, 0, Math.PI / 8, 0);
+    part(g, rockGeo(0.55, 2.2, 1.0, 0.84, 0.92), MAT.stoneDark, 0, 0.92, 0);
+    var glass = part(g, new THREE.CylinderGeometry(0.64, 0.64, 1.42, 8, 1, true, Math.PI / 8, Math.PI * 2), MAT.glass, 0, 1.47, 0);
+    glass.castShadow = false;
+    for (var k = 0; k < 8; k++) {
+      var a = k * Math.PI / 4 + Math.PI / 8;
+      var px = Math.cos(a) * 0.70, pz = Math.sin(a) * 0.70;
+      part(goldG, new THREE.BoxGeometry(0.13, 0.09, 0.13), MAT.gold, px, 0.76, pz, 0, -a, 0);
+      part(goldG, new THREE.CylinderGeometry(0.026, 0.034, 1.38, 10), MAT.gold, px, 1.46, pz);
+      part(goldG, new THREE.TorusGeometry(0.042, 0.012, 5, 14), MAT.goldSoft, px, 1.00, pz, Math.PI / 2, 0, 0);
+      part(goldG, new THREE.TorusGeometry(0.042, 0.012, 5, 14), MAT.goldSoft, px, 1.74, pz, Math.PI / 2, 0, 0);
+      part(goldG, new THREE.BoxGeometry(0.11, 0.07, 0.11), MAT.gold, px, 2.13, pz, 0, -a, 0);
+      part(goldG, new THREE.SphereGeometry(0.048, 10, 8), MAT.gold, px, 2.20, pz);
+      /* a pointed gold arch between this post and the next */
+      var am = a + Math.PI / 8, ar = 0.675;
+      var arch = part(goldG, parchGeo(0.44, 0.36, 0.018), MAT.gold, Math.cos(am) * ar, 1.86, Math.sin(am) * ar);
+      arch.rotation.y = Math.PI / 2 - am;
+    }
+    part(goldG, new THREE.TorusGeometry(0.70, 0.022, 6, 48), MAT.gold, 0, 0.86, 0, Math.PI / 2, 0, 0);
+    part(goldG, new THREE.TorusGeometry(0.70, 0.016, 6, 48), MAT.gold, 0, 1.57, 0, Math.PI / 2, 0, 0);
+    part(goldG, new THREE.TorusGeometry(0.70, 0.022, 6, 48), MAT.gold, 0, 2.20, 0, Math.PI / 2, 0, 0);
+    part(goldG, new THREE.CylinderGeometry(0.80, 0.72, 0.15, 8), MAT.gold, 0, 2.29, 0, 0, Math.PI / 8, 0);
+    part(goldG, new THREE.CylinderGeometry(0.84, 0.84, 0.035, 16), MAT.goldDark, 0, 2.365, 0);
+    var cupola = part(goldG, new THREE.SphereGeometry(0.68, 32, 18, 0, Math.PI * 2, 0, Math.PI / 2), MAT.gold, 0, 2.32, 0);
+    cupola.scale.y = 1.14;
+    for (var q = 0; q < 4; q++) {
+      var rib = part(goldG, new THREE.TorusGeometry(0.68, 0.016, 4, 28, Math.PI), MAT.goldDark, 0, 2.32, 0);
+      rib.rotation.y = q * Math.PI / 4; rib.scale.y = 1.14;
+    }
+    part(goldG, new THREE.TorusGeometry(0.69, 0.028, 8, 48), MAT.gold, 0, 2.33, 0, Math.PI / 2, 0, 0);
+    /* finial: neck, two knops, stem and crescent */
+    part(goldG, new THREE.CylinderGeometry(0.08, 0.15, 0.18, 12), MAT.gold, 0, 3.13, 0);
+    part(goldG, new THREE.CylinderGeometry(0.028, 0.055, 0.42, 12), MAT.gold, 0, 3.38, 0);
+    part(goldG, new THREE.SphereGeometry(0.08, 14, 10), MAT.gold, 0, 3.46, 0);
+    part(goldG, new THREE.SphereGeometry(0.055, 12, 8), MAT.gold, 0, 3.60, 0);
+    part(goldG, new THREE.TorusGeometry(0.12, 0.018, 6, 20, Math.PI * 1.35), MAT.gold, 0, 3.80, 0, 0, 0, Math.PI * 0.82);
+    bakeMetalGroup(goldG, 0.30, 1.25, 1.0);
+    g.add(goldG);
+    var aoL = aoPlane(0.46); aoL.scale.set(4.6, 4.6, 1); aoL.position.y = 0.108; g.add(aoL);
     return g;
   }
 
@@ -1607,13 +2612,13 @@
     return out;
   })();
   /* maṭāf discs: packed ground early; white marble late */
-  var liveMatafE = new THREE.Mesh(new THREE.CircleGeometry(1, 64), new THREE.MeshStandardMaterial({ map: MATAF_EARLY, roughness: 0.9, metalness: 0.02, envMapIntensity: 0.05, transparent: true, opacity: 1 }));
+  var liveMatafE = new THREE.Mesh(new THREE.CircleGeometry(1, 64), new THREE.MeshStandardMaterial({ map: MATAF_EARLY, roughness: 0.94, metalness: 0.0, envMapIntensity: 0.05, transparent: true, opacity: 1 }));
   liveMatafE.rotation.x = -Math.PI / 2; liveMatafE.position.y = 0.098; liveMatafE.visible = false; scene.add(liveMatafE);
-  var liveMatafL = new THREE.Mesh(new THREE.CircleGeometry(1, 80), new THREE.MeshStandardMaterial({ map: MATAF_LATE, roughness: 0.42, metalness: 0.04, envMapIntensity: 0.34, transparent: true, opacity: 0 }));
+  var liveMatafL = new THREE.Mesh(new THREE.CircleGeometry(1, 96), new THREE.MeshPhysicalMaterial({ map: MATAF_LATE, roughness: 0.19, metalness: 0.0, clearcoat: 0.5, clearcoatRoughness: 0.14, envMapIntensity: 0.5, transparent: true, opacity: 0 }));
   liveMatafL.rotation.x = -Math.PI / 2; liveMatafL.position.y = 0.102; liveMatafL.visible = false; scene.add(liveMatafL);
 
   /* apply the live state to the meshes */
-  var MIX_SIG = '', MU = 512;
+  var MIX_SIG = '', MU = TEXMID;
   function mixCloth() {
     var w = { pale: LIVE.cover.pale || 0, black: LIVE.cover.black || 0 };
     var order = ['pale', 'black'];
@@ -1623,22 +2628,33 @@
     if (sig === MIX_SIG) return;
     MIX_SIG = sig;
     var defA = CLOTH_DEF[first], defB = CLOTH_DEF[second || first];
-    var tA = defA.map.__canvas, tB = defB.map.__canvas;
-    MIX_CTX.clearRect(0, 0, MU, MU);
-    if (tA) MIX_CTX.drawImage(tA, 0, 0, MU, MU);
-    if (second && tB) { MIX_CTX.globalAlpha = Math.max(0, Math.min(1, w2)); MIX_CTX.drawImage(tB, 0, 0, MU, MU); MIX_CTX.globalAlpha = 1; }
-    MIX_TEX.needsUpdate = true;
-    COVER_SIDE.map = MIX_TEX;
+    var pure = !second || w2 < 0.02;
+    if (pure) {
+      COVER_SIDE.map = defA.map;
+    } else {
+      var tA = defA.map.__canvas, tB = defB.map.__canvas;
+      MIX_CTX.clearRect(0, 0, MU, MU);
+      if (tA) MIX_CTX.drawImage(tA, 0, 0, MU, MU);
+      if (tB) { MIX_CTX.globalAlpha = Math.max(0, Math.min(1, w2)); MIX_CTX.drawImage(tB, 0, 0, MU, MU); MIX_CTX.globalAlpha = 1; }
+      MIX_TEX.needsUpdate = true;
+      COVER_SIDE.map = MIX_TEX;
+    }
     COVER_SIDE.bumpMap = defA.bump; COVER_SIDE.bumpScale = defA.bumpScale;
-    COVER_SIDE.roughness = defA.rough * w1 + defB.rough * w2;
-    COVER_SIDE.metalness = defA.metal * w1 + defB.metal * w2;
+    COVER_SIDE.roughnessMap = defA.rough;
+    COVER_SIDE.roughness = 1.0;
+    COVER_SIDE.metalness = 0.0;
     COVER_SIDE.envMapIntensity = defA.env * w1 + defB.env * w2;
     COVER_SIDE.needsUpdate = true;
+    COVER_GOLD_SIDE.map = defA.map;
+    COVER_GOLD_SIDE.alphaMap = defA.metal;
+    COVER_GOLD_SIDE.bumpMap = defA.bump;
+    COVER_GOLD_SIDE.bumpScale = 0.01;
+    COVER_GOLD_SIDE.needsUpdate = true;
     /* the roof cloth: top colour and weave of the dominant cloth */
-    LIVE_TOP.map = TOP_TEX[first] || null;
-    LIVE_TOP.bumpMap = KISWAH[first].bump; LIVE_TOP.bumpScale = 0.012;
-    LIVE_TOP.roughness = 0.82; LIVE_TOP.metalness = first === 'black' ? 0.08 : 0.02;
-    LIVE_TOP.envMapIntensity = first === 'black' ? 0.24 : 0.06;
+    var top = TOP_TEX[first] || TOP_TEX.black;
+    LIVE_TOP.map = top.map; LIVE_TOP.bumpMap = top.bump; LIVE_TOP.bumpScale = 0.012;
+    LIVE_TOP.roughnessMap = top.rough; LIVE_TOP.roughness = 1.0;
+    LIVE_TOP.metalness = 0.0; LIVE_TOP.envMapIntensity = first === 'black' ? 0.3 : 0.08;
     LIVE_TOP.needsUpdate = true;
   }
   function applyLive() {
@@ -1650,29 +2666,40 @@
     L.wallS.scale.set(w, H, HOUSE.t); L.wallS.position.set(cx, H / 2, zS + HOUSE.t / 2);
     L.wallE.scale.set(HOUSE.t, H, d); L.wallE.position.set(xE - HOUSE.t / 2, H / 2, 0);
     L.wallW.scale.set(HOUSE.t, H, d); L.wallW.position.set(xW + HOUSE.t / 2, H / 2, 0);
-    /* wall material blend: only visible at door opening depth; keep one look */
-    var openW = S.open > 0.5;
-    var wm = openW ? liveWallMats.dressed
-      : (S.wallBasalt >= S.wallDressed && S.wallBasalt >= S.wallAlt ? liveWallMats.basalt
-      : S.wallDressed >= S.wallAlt ? liveWallMats.dressed : liveWallMats.alternating);
-    if (L.wallN.material !== wm) { L.wallN.material = wm; L.wallS.material = wm; L.wallE.material = wm; L.wallW.material = wm; }
+    L.contact.position.set(cx, 0.132, 0);
+    L.contact.scale.set(w + 9, d + 9, 1);
     /* cloth — for the reported roofless enclosure (Ibrahim) there is no
-       covering: the stone walls stand open to the sky, with an earth floor */
+       covering: the stone walls stand open to the sky, with an earth floor.
+       In that one state the two opposite openings are true cut-outs through
+       the nominal fieldstone, framed by dressed stone jambs and lintels. */
     var open = S.open > 0.5;
+    var wm = null;
+    if (open) {
+      if (L.wallN.material !== OPEN_WALL_BOTH) {
+        L.wallN.material = OPEN_WALL_BOTH; L.wallS.material = OPEN_WALL_BOTH;
+        L.wallE.material = liveWallMats.field; L.wallW.material = liveWallMats.field;
+      }
+    } else {
+      wm = (S.wallBasalt >= S.wallDressed && S.wallBasalt >= S.wallAlt ? liveWallMats.basalt
+        : (S.wallField || 0) >= S.wallDressed && (S.wallField || 0) >= S.wallAlt ? liveWallMats.field
+        : S.wallDressed >= S.wallAlt ? liveWallMats.dressed : liveWallMats.alternating);
+      if (L.wallN.material !== wm) { L.wallN.material = wm; L.wallS.material = wm; L.wallE.material = wm; L.wallW.material = wm; }
+    }
     L.cover.visible = !open;
+    L.coverGold.visible = false;
     L.earth.visible = open;
+    L.ibrTrim.visible = open;
+    L.gap.visible = false; L.gap2.visible = false;
+    var capM = open ? L.capOpenMat : L.capMat;
+    [L.copN, L.copS, L.copE, L.copW].forEach(function (c) { if (c.material !== capM) c.material = capM; });
     if (open) {
       L.earth.scale.set(w - 1.8, 0.12, d - 1.8); L.earth.position.set(cx, 0.06, 0);
-      L.capMat.color.setHex(0x9a8a6d); L.capMat.roughness = 0.88;
-      var gh = Math.min(2.9, H * 0.6);
-      L.gap.visible = true; L.gap.scale.set(HOUSE.doorW + 0.4, gh, 0.16); L.gap.position.set(HOUSE.doorX, gh / 2, zN + 0.02);
-      L.gap2.visible = true; L.gap2.scale.set(HOUSE.doorW + 0.4, gh, 0.16); L.gap2.position.set(HOUSE.doorX, gh / 2, zS - 0.02);
+      L.capMat.color.copy(CAP_EARLY).lerp(CAP_LATE, S.late); L.capMat.roughness = 0.78 - 0.46 * S.late;
     } else {
-      L.gap.visible = false; L.gap2.visible = false;
       L.cover.scale.set(w + 0.14, H + 0.02, d + 0.14); L.cover.position.set(cx, (H + 0.02) / 2, 0);
       mixCloth();
-      L.capMat.color.setHex(0xa99d86).lerp(new THREE.Color(0xd8d0be), S.late);
-      L.capMat.roughness = 0.86 - 0.36 * S.late;
+      L.capMat.color.copy(CAP_EARLY).lerp(CAP_LATE, S.late);
+      L.capMat.roughness = 0.78 - 0.46 * S.late;
     }
     /* the lenses: kiswah off lifts the cover and shows the era's masonry;
        inside ghosts the shell (walls, cover, coping) so the interior reads.
@@ -1690,20 +2717,24 @@
     if (open) {
       /* the founding enclosure has no cloth to lift; its walls ghost too */
       L.cover.visible = false;
+      L.coverGold.visible = false;
     } else if (kv > 0.02) {
       L.cover.visible = true;
       L.cover.scale.set(w + 0.14, H + 0.02, d + 0.14); L.cover.position.set(cx, (H + 0.02) / 2, 0);
+      L.coverGold.scale.set(w + 0.15, H + 0.02, d + 0.15); L.coverGold.position.set(cx, (H + 0.02) / 2, 0);
+      L.coverGold.visible = ghost < 0.04;
       mixCloth();
-      COVER_SIDE.opacity = kv * cop; COVER_TOP.opacity = kv * cop;
-      COVER_SIDE.depthWrite = ghost < 0.02; COVER_TOP.depthWrite = ghost < 0.02;
-      L.capMat.color.setHex(0xa99d86).lerp(new THREE.Color(0xd8d0be), S.late);
-      L.capMat.roughness = 0.86 - 0.36 * S.late;
+      COVER_SIDE.opacity = kv * cop; LIVE_TOP.opacity = kv * cop;
+      COVER_SIDE.depthWrite = ghost < 0.02; LIVE_TOP.depthWrite = ghost < 0.02;
+      L.capMat.color.copy(CAP_EARLY).lerp(CAP_LATE, S.late);
+      L.capMat.roughness = 0.78 - 0.46 * S.late;
     } else {
       L.cover.visible = false;
-      L.capMat.color.setHex(0xa99d86).lerp(new THREE.Color(0xd8d0be), S.late);
-      L.capMat.roughness = 0.86 - 0.36 * S.late;
+      L.coverGold.visible = false;
+      L.capMat.color.copy(CAP_EARLY).lerp(CAP_LATE, S.late);
+      L.capMat.roughness = 0.78 - 0.46 * S.late;
     }
-    wm.opacity = cop; wm.depthWrite = ghost < 0.02;
+    if (!open && wm) { wm.opacity = cop; wm.depthWrite = ghost < 0.02; }
     if (L.capMat) { L.capMat.transparent = true; L.capMat.opacity = cop; L.capMat.depthWrite = ghost < 0.02; }
     /* coping ring */
     var capY = H;
@@ -1719,13 +2750,6 @@
     L.west.visible = !open && wd > 0.03;
     L.west.position.set(HOUSE.doorX, doorY, zS - 0.06);
     L.west.scale.set(1, Math.max(0.03, wd), 1);
-    /* the walled-up western doorway (al-Hajjaj onward) */
-    var seal = Math.max(0, Math.min(1, S.sealed || 0));
-    L.westSeal.visible = !open && seal > 0.02;
-    if (L.westSeal.visible) {
-      L.westSeal.position.set(HOUSE.doorX, 0, zS - 0.02);
-      L.westSeal.scale.set(1, Math.max(0.01, seal), 1);
-    }
     /* metal: wood -> gold */
     var gk = Math.max(0, Math.min(1, S.doorGold));
     [L.door, L.west].forEach(function (d) {
@@ -1744,7 +2768,7 @@
     var siTop = H * (1 - 392 / 1024);            /* just under the hizam */
     var siBot = Math.max(1.85, S.doorY - 0.28);  /* just below the door frame */
     var siH = Math.max(0.05, (siTop - siBot) * S.late);
-    L.sitara.scale.set(siW, siH, 0.04);
+    L.sitara.scale.set(siW, siH, 1);
     L.sitara.position.set(HOUSE.doorX, siTop - siH / 2, zN + 0.27);
     liveSitaraM.opacity = Math.max(0, Math.min(1, kv * cop));
     liveSitaraM.depthWrite = ghost < 0.02;
@@ -1788,10 +2812,13 @@
       L.hijrCap.position.y = HIJR.h * Math.max(0.01, hat) - 0.02;
       L.hijrFloor.visible = hat > 0.15;
       L.hijrGates.forEach(function (gg) { gg.visible = hat > 0.4; gg.scale.y = Math.max(0.01, hat); });
-      L.hijrMat.color.setHex(0xcfc6b3).lerp(new THREE.Color(0xffffff), S.late);
-      L.hijrMat.roughness = 0.78 - 0.40 * S.late; L.hijrMat.envMapIntensity = 0.1 + 0.4 * S.late;
-      L.hijrCapMat.color.setHex(0xa89c84).lerp(new THREE.Color(0xd8d0be), S.late);
-      L.hijrFloorMat.color.setHex(0xcfc4a9).lerp(new THREE.Color(0xe2d8c1), S.late);
+      L.hijrMat.color.copy(HIJR_EARLY).lerp(HIJR_LATE, S.late);
+      L.hijrMat.roughness = 0.68 - 0.32 * S.late; L.hijrMat.clearcoat = 0.04 + 0.24 * S.late;
+      L.hijrMat.envMapIntensity = 0.14 + 0.36 * S.late;
+      L.hijrCapMat.color.copy(HIJR_CAP_EARLY).lerp(HIJR_CAP_LATE, S.late);
+      L.hijrCapMat.roughness = 0.6 - 0.26 * S.late;
+      L.hijrFloorMat.color.copy(HIJR_FLOOR_EARLY).lerp(HIJR_FLOOR_LATE, S.late);
+      L.hijrFloorMat.roughness = 0.82 - 0.28 * S.late;
     }
     /* the reveal hologram: the original foundation as a rectangle (KAA-006).
        Where the House is smaller than the full foundation (Quraysh onward,
@@ -1914,6 +2941,7 @@
     LIVE.wallAlt = easeVal(LIVE.wallAlt, T.wallAlt, k);
     LIVE.wallDressed = easeVal(LIVE.wallDressed, T.wallDressed, k);
     LIVE.wallBasalt = easeVal(LIVE.wallBasalt, T.wallBasalt, k);
+    LIVE.wallField = easeVal(LIVE.wallField || 0, T.wallField || 0, k);
     LIVE.maqamLate = easeVal(LIVE.maqamLate, T.maqamLate, k);
     LIVE.matafR = easeVal(LIVE.matafR, T.matafR, k);
     LIVE.mataf = T.mataf;
@@ -2094,16 +3122,16 @@
   function applyLight(E) {
     var k = E.i / (ERAS.length - 1);
     sky.sun.target.position.set(0, 0, 0);
-    sky.sun.position.set(166 + 28 * k, 58 + 46 * k, 96 + 26 * k);
-    sky.sun.intensity = 1.46 + 0.16 * k;
-    sky.sun.color.setHex(k > 0.55 ? 0xffe7c2 : 0xffcf9a);
-    sky.hemi.intensity = 0.30 + 0.08 * k;
+    sky.sun.position.set(150 + 18 * k, 55 + 26 * k, -35 - 12 * k);
+    sky.sun.intensity = 1.38 + 0.12 * k;
+    sky.sun.color.setHex(k > 0.55 ? 0xffe8cd : 0xffd9b0);
+    sky.hemi.intensity = 0.25 + 0.05 * k;
     sky.fill.intensity = 0.16 + 0.04 * k;
-    sky.rim.intensity = 0.22 - 0.06 * k;
-    scene.fog.color.setHex(k > 0.5 ? 0xcdbc9f : 0xc9b18b);
-    scene.fog.near = 250 + E.i * 30;
-    scene.fog.far = 1120 + E.i * 30;
-    renderer.toneMappingExposure = 0.92 + 0.04 * k;
+    sky.rim.intensity = 0.12 - 0.02 * k;
+    scene.fog.color.setHex(k > 0.5 ? 0xd3be9f : 0xcbae88);
+    scene.fog.near = 95 + E.i * 14;
+    scene.fog.far = 620 + E.i * 34;
+    renderer.toneMappingExposure = 0.76 + 0.02 * k;
   }
   function houseKeepOuts(E) {
     var S = E.state;
@@ -2124,13 +3152,13 @@
   var LABELS = [
     /* era date plates */
     { k: 'ibEra', at: [0, 7.2, 0], ph: [0], cls: 'is-event', tr: [0.02, 0.9],
-      en: 'reported tradition (al-Azraqī) · a roofless wall about nine cubits (~4.4 m)', ur: 'روایت (ازرقی) · بے چھت دیوار تقریباً نو ہاتھ (۴٫۴ میٹر)' },
+      en: 'reported tradition · roofless wall, about 9 cubits (4.4 m)', ur: 'منقول روایت · بے چھت دیوار، تقریباً ۴٫۴ میٹر' },
     { k: 'qzEra', at: [0, 11.6, 0], ph: [1], cls: 'is-event', tr: [0.02, 0.96], en: 'c. 605 CE · Quraysh rebuild the House', ur: 'تقریباً ۶۰۵ء · قریش نے گھر دوبارہ بنایا' },
-    { k: 'zuEra', at: [0, 15.6, 0], ph: [2], cls: 'is-event', tr: [0.03, 0.96], en: '64 AH / 683 CE · Ibn al-Zubayr (RA) builds on the full foundation', ur: '۶۴ ہجری / ۶۸۳ء · ابن زبیر رضی اللہ عنہ نے پوری بنیاد پر تعمیر کی' },
-    { k: 'hjEra', at: [0, 15.6, 0], ph: [3], cls: 'is-event', tr: [0.03, 0.96], en: '73–74 AH / 692–694 · al-Ḥajjāj restores the Quraysh line', ur: '۷۳–۷۴ ہجری / ۶۹۲–۶۹۴ · حجاج نے قریش والی بنیاد پر لوٹایا' },
-    { k: 'otEra', at: [0, 15.6, 0], ph: [4], cls: 'is-event', tr: [0.03, 0.96], en: '1039–1040 AH / 1629–1631 · Sultan Murād IV rebuilds after the flood', ur: '۱۰۳۹–۱۰۴۰ ہجری / ۱۶۲۹–۱۶۳۱ · سیلاب کے بعد سلطان مراد چہارم کی تعمیر' },
-    { k: 'saEra', at: [0, 15.6, 0], ph: [5], cls: 'is-event', tr: [0.03, 0.96], en: '1377 AH / 1957 · King Saʿūd restores the roof and the marble', ur: '۱۳۷۷ ہجری / ۱۹۵۷ · شاہ سعود نے چھت اور سنگ مرمر کی مرمت کی' },
-    { k: 'prEra', at: [0, 15.8, 0], ph: [6], cls: 'is-event', tr: [0.03, 0.84], en: 'today · the largest precinct · thirteen minarets reported', ur: 'آج · سب سے بڑا حرم · تیرہ مینار منقول' }
+    { k: 'zuEra', at: [0, 14.1, 0], ph: [2], cls: 'is-event', tr: [0.03, 0.96], en: '64 AH / 683 CE · Ibn al-Zubayr (RA) builds on the full foundation', ur: '۶۴ ہجری / ۶۸۳ء · ابن زبیر رضی اللہ عنہ نے پوری بنیاد پر تعمیر کی' },
+    { k: 'hjEra', at: [0, 14.1, 0], ph: [3], cls: 'is-event', tr: [0.03, 0.96], en: '73–74 AH / 692–694 · al-Ḥajjāj restores the Quraysh line', ur: '۷۳–۷۴ ہجری / ۶۹۲–۶۹۴ · حجاج نے قریش والی بنیاد پر لوٹایا' },
+    { k: 'otEra', at: [0, 14.1, 0], ph: [4], cls: 'is-event', tr: [0.03, 0.96], en: '1039–1040 AH / 1629–1631 · Sultan Murād IV rebuilds after the flood', ur: '۱۰۳۹–۱۰۴۰ ہجری / ۱۶۲۹–۱۶۳۱ · سیلاب کے بعد سلطان مراد چہارم کی تعمیر' },
+    { k: 'saEra', at: [0, 14.1, 0], ph: [5], cls: 'is-event', tr: [0.03, 0.96], en: '1377 AH / 1957 · King Saʿūd restores the roof and the marble', ur: '۱۳۷۷ ہجری / ۱۹۵۷ · شاہ سعود نے چھت اور سنگ مرمر کی مرمت کی' },
+    { k: 'prEra', at: [0, 14.1, 0], ph: [6], cls: 'is-event', tr: [0.03, 0.84], en: 'today · the largest precinct · thirteen minarets reported', ur: 'آج · سب سے بڑا حرم · تیرہ مینار منقول' }
   ];
 
   /* a hotspot on a wall face shows only when the camera is on that side of
@@ -2166,7 +3194,9 @@
     else { dEn = 'The gold door, about 3.1 m high and 1.9 m wide, set 2.13 m above the ground; the sitara hangs over it (KAA-017, KAA-021).'; dUr = 'سونے کا دروازہ، تقریباً ۳٫۱ میٹر بلند اور ۱٫۹ میٹر چوڑا، زمین سے ۲٫۱۳ میٹر اوپر؛ اس پر ستارہ لٹکا ہے (KAA-017، KAA-021)۔'; }
     var atDoor = lpw(HOUSE.doorX, dY + 2.9, zN + 0.35);
     LABELS.push({ k: 'hsDoor_' + ei, ph: [ei], anchor: 'dot', at: atDoor, when: facing(atDoor, DIAG, DIAG),
-      en: 'Bab ar-Rahmah (Main Door)', ur: 'باب الرحمہ (بڑا دروازہ)', ar: 'باب الرحمة', descEn: dEn, descUr: dUr });
+      en: ei === 0 ? 'Eastern Opening (reported)' : 'Bab ar-Rahmah (Main Door)',
+      ur: ei === 0 ? 'مشرقی راستہ (منقول)' : 'باب الرحمہ (بڑا دروازہ)',
+      ar: ei === 0 ? 'الفتحة الشرقية' : 'باب الرحمة', descEn: dEn, descUr: dUr });
     /* Hijr — when it stands outside */
     if (S.hatim > 0.5) {
       LABELS.push({ k: 'hsHijr_' + ei, ph: [ei], anchor: 'dot', at: lpw(xW - 9.6, 1.8, 0),
@@ -2177,22 +3207,23 @@
     /* Mizab — when present */
     if (S.mizab !== 'none') {
       var gold = S.mizab === 'gold';
-      LABELS.push({ k: 'hsMizab_' + ei, ph: [ei], anchor: 'dot', at: lpw(xW - 0.4, H + 0.7, 0),
+      LABELS.push({ k: 'hsMizab_' + ei, ph: [ei], anchor: 'dot', at: lpw(xW - 0.4, H - 0.45, 0),
         en: 'Meezab-e-Rahmah', ur: 'میزابِ رحمت', ar: 'ميزاب الرحمة',
         descEn: gold ? 'The gilded roof spout draining rainwater toward the Ḥijr; the present gilded form belongs to the later rebuilding (KAA-019).' : 'The roof spout draining rainwater toward the Ḥijr, first added when Quraysh roofed the House (KAA-019).',
         descUr: gold ? 'سنہری میزاب جو چھت کا پانی حجر کی طرف بہاتا ہے؛ موجودہ سنہری شکل بعد کی تعمیر سے ہے (KAA-019)۔' : 'چھت کا میزاب جو پانی حجر کی طرف بہاتا ہے، قریش نے پہلی بار چھت بناتے وقت لگایا (KAA-019)۔' });
     }
-    /* Western doorway — open in Zubayr, walled up from al-Hajjaj onward */
-    if (S.west > 0.5 || S.sealed > 0.5) {
-      var openW = S.west > 0.5;
+    /* Western doorway — only while it was actually open (Ibn al-Zubayr).
+       Al-Ḥajjāj walled it up (KAA-015): nothing is drawn or pinned there
+       from that rebuilding onward, so it cannot read as a standing doorway. */
+    if (S.west > 0.5) {
       var atWest = lpw(HOUSE.doorX, dY + 2.9, zS - 0.35);
       LABELS.push({ k: 'hsWest_' + ei, ph: [ei], anchor: 'dot', at: atWest, when: facing(atWest, -DIAG, -DIAG),
         en: 'Western Doorway', ur: 'مغربی دروازہ', ar: 'الباب الغربي',
-        descEn: openW ? 'The western door at ground level, facing the eastern door (KAA-013).' : 'The western door, walled up by al-Ḥajjāj; its outline remains in the wall (KAA-015).',
-        descUr: openW ? 'زمین کی سطح پر مغربی دروازہ، مشرقی دروازے کے سامنے (KAA-013)۔' : 'مغربی دروازہ، جسے حجاج نے بند کر دیا؛ اس کا نشان دیوار میں باقی ہے (KAA-015)۔' });
+        descEn: 'The western door at ground level, facing the eastern door (KAA-013).',
+        descUr: 'زمین کی سطح پر مغربی دروازہ، مشرقی دروازے کے سامنے (KAA-013)۔' });
     }
     /* Maqam — always */
-    LABELS.push({ k: 'hsMaqam_' + ei, ph: [ei], anchor: 'dot', at: [MAQAM[0], 2.8, MAQAM[1]],
+    LABELS.push({ k: 'hsMaqam_' + ei, ph: [ei], anchor: 'dot', at: [MAQAM[0], S.maqam === 2 ? 2.8 : 1.6, MAQAM[1]],
       en: 'Maqam Ibrahim', ur: 'مقامِ ابراہیم', ar: 'مقام إبراهيم',
       descEn: 'The station of Ibrahim (PBUH), where he stood while raising the walls; the gilded enclosure is a later form (KAA-008).',
       descUr: 'مقامِ ابراہیم علیہ السلام، جہاں آپ دیواریں اٹھاتے وقت کھڑے تھے؛ سنہری احاطہ بعد کی شکل ہے (KAA-008)۔' });
@@ -2363,31 +3394,29 @@
   /* one steady vantage for every era: the camera barely drifts, and choosing
      another year re-dresses the same view rather than cutting to a new shot.
      The viewer pans, orbits and zooms freely around the model. */
-  function wideShot(p0, p1, l, pot) {
-    var k = pot || 1.24;
-    return [
-      { t0: 0, t1: 1.001,
-        p0: p0, p1: p1, l0: l, l1: l,
-        /* portrait: lift the vantage a little steeper so the sight-line clears
-           the near arcade and the whole House sits in the narrow frame */
-        portrait: { p0: [p0[0] * k * 0.9, p0[1] * k * 1.22, p0[2] * k * 0.9], p1: [p1[0] * k * 0.9, p1[1] * k * 1.22, p1[2] * k * 0.9], l0: l, l1: l } }
-    ];
-  }
-  /* the vantage: from the east-north-east, a little back and high enough to
-     hold the House, the Hijr bowl, the maqam and the court in one frame.
-     Scaled to each era's court so the first glimpse of every age is the
-     whole place; the slow move is a breath, not a dolly. */
-  function stand(p, l, pot) {
-    return wideShot([p[0] + 1.2, p[1] + 0.5, p[2]], p, l, pot);
+  /* One considered vantage per era, with a deliberate portrait framing: the
+     wide view stands inside the open court near eye level (so the arcade,
+     Hijr, maqam and Black Stone sit in a real space, not a tabletop model);
+     the tall phone view climbs inside the court so the whole plan reads,
+     above the arcade roof and clear of the lens plate. The slow move is a
+     breath, not a dolly. */
+  function eraShot(p, l, pp, pl) {
+    return [{
+      t0: 0, t1: 1.001,
+      p0: [p[0] + 0.9, p[1] + 0.35, p[2]], p1: p, l0: l, l1: l,
+      portrait: {
+        p0: [pp[0] + 0.55, pp[1] + 0.25, pp[2]], p1: pp, l0: pl, l1: pl
+      }
+    }];
   }
   var SHOTS = {
-    ibrahim:  stand([28, 16, 8], [0, 3.4, 0], 1.12),
-    quraysh:  stand([32, 18.5, 10], [0, 4.4, 0], 1.12),
-    zubayr:   stand([40, 24, 16], [0, 5.2, -0.2], 1.12),
-    hajjaj:   stand([40, 24, 16], [0, 5.2, -0.2], 1.12),
-    ottoman:  stand([46, 31, 22], [0, 5.0, -0.4], 1.12),
-    saudi:    stand([50, 34, 27], [0, 5.0, -0.4], 1.12),
-    present:  stand([52, 36, 31], [0, 5.0, -0.4], 1.12)
+    ibrahim:  eraShot([25, 7.0, 19.5], [0, 2.8, 0], [44, 14.0, 38], [-1.9, 2.2, 1.9]),
+    quraysh:  eraShot([26, 6.6, 21], [0, 4.0, 0], [42, 14.0, 36], [-1.4, 2.8, 1.2]),
+    zubayr:   eraShot([31, 7.0, 24], [0, 5.5, 0], [45, 16.0, 39], [-1.9, 3.4, 1.9]),
+    hajjaj:   eraShot([29, 6.5, 23], [0, 5.1, 0], [45, 15.0, 38], [-1.4, 3.0, 1.2]),
+    ottoman:  eraShot([44, 28.0, 16], [0, 5.0, 0], [40, 20.0, 12], [0, 3.0, 0]),
+    saudi:    eraShot([46, 32.0, 24], [0, 5.0, 0], [42, 22.0, 12], [0, 3.0, 0]),
+    present:  eraShot([30, 4.5, 26.5], [0, 4.3, 0], [36, 25.0, 30], [-2.6, 2.6, 2.2])
   };
 
   var director = ENGINE.director(ctx);
@@ -2510,4 +3539,5 @@
       if (f) { f.visible = kk === k; f.material.opacity = 1; }
     });
   }
+
   })();

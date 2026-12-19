@@ -20,6 +20,7 @@ A pure-visual, interactive 3D seerah series. **The Hijrah, Badr, Uhud, Khandaq, 
 - The Prophet ﷺ is never depicted, in any form.
 - No facial features on any figure. Named Companions may appear as stylized, faceless action figures only where explicitly approved (the Badr Abu Jahl vignette); otherwise use standards/weapons as markers.
 - Honorifics in labels: (RA), (PBUH), ﷺ. Full English + Urdu (Nastaliq, RTL, Urdu numerals).
+- No Qur'anic text or Arabic letterforms are simulated on the Kaaba's cloth. Its gold ḥizām is abstract geometry only; a single wrong glyph would be disrespectful, so the real calligraphy is not approximated or copied from an image.
 - No public build/version string; `?debug=1` may show a tiny tag.
 
 ## UX contract

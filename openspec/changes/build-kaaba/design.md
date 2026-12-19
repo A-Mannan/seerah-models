@@ -29,7 +29,10 @@ covering is the black kiswah in every covered era; the ledger records that the c
 historically (white, red, green) and that black became standard under al-Nasir, but the
 references do not fix a colour for each early era, so black is kept throughout. The ḥizām sits
 two-thirds up the cloth; the sitara (door curtain) hangs over the door from the ḥizām to just
-below the sill, with the pointed lower split that shows the gold door behind it.
+below the sill, with the pointed lower split that shows the gold door behind it. The cloth
+carries **no simulated Qur'anic text or Arabic letterforms**: the ḥizām is abstract gold
+geometry (rules, rosettes, quatrefoil cartouches, scroll borders), because even one incorrect
+glyph would be disrespectful. No photographic or modelled calligraphy band is used.
 
 ## Lenses
 
@@ -54,12 +57,23 @@ framing lifts the camera and pulls x/z in. No cuts, no ghost cross-fades.
 ## Polish
 
 Carved maquette direction: veined marble ḥijr and board-leaf gates, black kiswah with ḥizām
-cartouches and medallions, sitara over the door with its pointed lower split, gilded door with
+geometric cartouches and medallions, sitara over the door with its pointed lower split, gilded door with
 sunk panels, studs and ring handles, Black Stone as a dark oval stone in an oval silver frame,
 maqām on a stepped base with ribbed dome and crescent, 1024px masonry, arcade piers with
 bases/capitals/engaged columns, dentil cornice, ridged roof and parapet, corner pavilions with
-blind niches and merlons, early court lamp posts and lean-to colonnade, maṭāf rings above the
-floor, warmer dawn key, sky and environment map. Low draw calls via merged geometry.
+blind niches and low lead-stone domes with finials (nominal roof massing; no survey is claimed),
+early court lamp posts and lean-to colonnade, maṭāf rings above the floor, warmer dawn key, sky
+and environment map. Low draw calls via merged geometry.
+
+Build `bf` refined the House itself: the founding enclosure's two ground-level openings are real
+cut-outs through the wall texture with dressed stone jambs, two-course lintels and thresholds on
+both faces; the wall is nominal coursed fieldstone with dressed corner quoins and a rough stone
+coping, and the era sheet labels the bond nominal because KAA-003 records no masonry. The cloth
+belt is now pure geometry with no script. Al-Ḥajjāj's walled-up western doorway is no longer
+drawn or pinned from his rebuild onward; only Ibn al-Zubayr's era shows the open western door.
+One mesh per material now covers each door and each Ḥijr gate, the maqām's gold and timber parts
+are each one mesh, and the cover has grouped faces: the present view draws about 81 calls /
+162.6k triangles with the shadow pass off.
 
 ## Orbit
 
