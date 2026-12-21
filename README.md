@@ -80,5 +80,6 @@ The source pages remain at `app/hijrah.html`, `app/index.html`, `app/uhud.html`,
   `awaiting_owner_review`.
 - Kaaba: live model on the shared engine — seven eras from the reported founding enclosure to the
   present precinct, the crescent ḥijr bowl with its gates, and three lenses (kiswah, inside,
-  reveal); its ledger is `awaiting_owner_review`.
+  reveal), with the House's correct handedness (facing the door wall, the Black Stone is on the
+  left and the Ḥijr on the right); its ledger is `awaiting_owner_review`.
 - The Atlas gate and all ten routes are in the repo; nothing is deployed without owner approval.

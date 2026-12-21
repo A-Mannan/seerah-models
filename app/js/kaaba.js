@@ -11,9 +11,14 @@
    opening "Ibrāhīm (PBUH)" era renders the reported roofless wall of KAA-003
    explicitly labelled "reported"; nothing measured is asserted for it.
 
-   Local frame: rotated +45°, so the door wall (local +z) faces north-east and
-   the Ḥijr side (local −x) faces north-west. Local x spans the 12.86 m door
-   wall, local z the 11.03 m Ḥijr wall; height 4.4 m Ibrāhīm (reported),
+   Local frame: the door wall (local +z) faces north-east, local x spanning the
+   12.86 m door wall and local z the 11.03 m depth. The raw plan is drafted with
+   the Ḥijr at local −x; the rendered House is reflected in local x
+   (liveFrame.scale.x = −1), so seen from outside the door wall the Black Stone
+   is on the left and the Ḥijr on the right, as on the real House. `lp` mirrors
+   local x for every label/maqam anchor, `mirrorPoint` swaps world x/z for any
+   raw anchor, and `eraShot` mirrors the camera endpoints. Keep those in step
+   when adding a hotspot, keep-out or camera. Height 4.4 m Ibrāhīm (reported),
    8.7 m Quraysh (18 cubits), 13.1 m Ibn al-Zubayr onward (27 cubits, the
    present height). The original foundation is a rectangle extending 5.5 m
    beyond the present north-western wall: about 18.4 × 11.03 m, covering
@@ -55,10 +60,10 @@
     zenith: 0x203a5c, horizon: 0xe7b47b, skyCurve: 0.42,
     stars: 0, moon: false,
     hemiSky: 0xa9bdd8, hemiGround: 0x3b2d22, hemi: 0.27,
-    sunColor: 0xffdcb4, sun: 1.46, sunPos: [150, 55, -35],
+    sunColor: 0xffdcb4, sun: 1.46, sunPos: [-35, 55, 150],
     shadows: false, shadowBounds: 58, shadowFar: 300,
-    fillColor: 0x7d92b1, fill: 0.18, fillPos: [-110, 55, 95],
-    rimColor: 0xffd9b4, rim: 0.17, rimPos: [20, 35, -150]
+    fillColor: 0x7d92b1, fill: 0.18, fillPos: [95, 55, -110],
+    rimColor: 0xffd9b4, rim: 0.17, rimPos: [-150, 35, 20]
   });
 
   /* the maṭāf is dead level; the granite walls of the valley rise only far
@@ -1220,7 +1225,12 @@
 
   /* ------------------------------ geometry helpers */
   var ROT = Math.PI / 4;
-  function lp(x, z) { return [(x + z) * Math.SQRT1_2, (z - x) * Math.SQRT1_2]; }
+  /* The render group is reflected in local x (see the header). This floor
+     mapping is reflected the same way, so prototype-space points, the maqām
+     and every hotspot/hijr label match the reflected House. At ROT = 45°
+     reflecting local x is equivalent to swapping world x and z. */
+  function lp(x, z) { return [(z - x) * Math.SQRT1_2, (z + x) * Math.SQRT1_2]; }
+  function mirrorPoint(p) { return [p[2], p[1], p[0]]; }
   var BOX = new THREE.BoxGeometry(1, 1, 1);
   function meshOf(geo, mat) { var m = new THREE.Mesh(geo, mat); m.castShadow = true; m.receiveShadow = true; return m; }
   function boxAt(parent, w, h, d, x, y, z, mat) {
@@ -2120,7 +2130,7 @@
   var LIVE_WALL = new THREE.MeshStandardMaterial({ color: srgb(0x756a57), roughness: 0.86, metalness: 0.02, envMapIntensity: 0.1 });
   var LIVE_TOP = new THREE.MeshStandardMaterial({ map: TOP_TEX.black.map, bumpMap: TOP_TEX.black.bump, bumpScale: 0.012, roughness: 0.86, metalness: 0.0, envMapIntensity: 0.3, transparent: true, opacity: 1 });
   var LIVE_COVER = [COVER_SIDE, LIVE_TOP];
-  var liveFrame = new THREE.Group(); liveFrame.rotation.y = ROT; scene.add(liveFrame);
+  var liveFrame = new THREE.Group(); liveFrame.rotation.y = ROT; liveFrame.scale.x = -1; scene.add(liveFrame);
   var CAP_EARLY = srgb(0xbcb09a), CAP_LATE = srgb(0xffffff);
   var HIJR_EARLY = srgb(0xbdb29c), HIJR_LATE = srgb(0xffffff);
   var HIJR_CAP_EARLY = srgb(0xaba08a), HIJR_CAP_LATE = srgb(0xd6ccba);
@@ -3122,7 +3132,7 @@
   function applyLight(E) {
     var k = E.i / (ERAS.length - 1);
     sky.sun.target.position.set(0, 0, 0);
-    sky.sun.position.set(150 + 18 * k, 55 + 26 * k, -35 - 12 * k);
+    sky.sun.position.set(-35 - 12 * k, 55 + 26 * k, 150 + 18 * k);
     sky.sun.intensity = 1.38 + 0.12 * k;
     sky.sun.color.setHex(k > 0.55 ? 0xffe8cd : 0xffd9b0);
     sky.hemi.intensity = 0.25 + 0.05 * k;
@@ -3137,7 +3147,9 @@
     var S = E.state;
     var half = Math.max(Math.abs(S.xW), HOUSE.xE) * 0.76 + HOUSE.zN * 0.72 + 0.7;
     var out = [{ x0: -half, x1: half, z0: -half, z1: half, y0: -1, y1: S.h + 1.2 }];
-    if (S.hatim > 0.5) out.push({ x0: -16.4, x1: -5.2, z0: -8.4, z1: 8.4, y0: -1, y1: 2.4 });
+    /* the rear Ḥijr box, reflected with the House: the raw plan's local box
+       x −16.4..−5.2, z ±8.4 becomes this world AABB (see the header) */
+    if (S.hatim > 0.5) out.push({ x0: -2.3, x1: 17.6, z0: -17.6, z1: 2.3, y0: -1, y1: 2.4 });
     return out;
   }
 
@@ -3168,7 +3180,9 @@
     return function (env) {
       if (LENS.reveal || LENS.inside) return false;
       var c = env.camera.position;
-      return (c.x - at[0]) * nx + (c.z - at[2]) * nz > 0;
+      /* the House is reflected in local x; at ROT = 45° that reflection
+         swaps the world x/z components of any outward normal */
+      return (c.x - at[0]) * nz + (c.z - at[2]) * nx > 0;
     };
   }
   var DIAG = Math.SQRT1_2;
@@ -3243,13 +3257,13 @@
   });
   /* where the House stands on the full foundation (Ibn al-Zubayr) nothing is
      missing: one note says so. (Ibrāhīm has reveal disabled.) */
-  LABELS.push({ k: 'revealWhole_2', at: [-4.5, 11.4, 4.5], ph: [2], cls: 'is-reveal', tr: null,
+  LABELS.push({ k: 'revealWhole_2', at: mirrorPoint([-4.5, 11.4, 4.5]), ph: [2], cls: 'is-reveal', tr: null,
     en: 'full foundation · nothing is missing here: the House stands on the whole rectangle',
     ur: 'پوری بنیاد · یہاں کچھ غائب نہیں: گھر پورے مستطیل پر کھڑا ہے',
     when: function () { return LENS.reveal === true; } });
   /* the inside cutaway adds one note naming the three pillars */
   [3, 4, 5, 6].forEach(function (ei) {
-    LABELS.push({ k: 'insideNote_' + ei, at: [0.0, 5.2, 0.6], ph: [ei], cls: 'is-reveal is-inside', tr: null,
+    LABELS.push({ k: 'insideNote_' + ei, at: mirrorPoint([0.0, 5.2, 0.6]), ph: [ei], cls: 'is-reveal is-inside', tr: null,
       en: 'inside · three wooden pillars support the roof; a stair at the Shāmī corner leads to it',
       ur: 'اندر · تین لکڑی کے ستون چھت کو سہارا دیتے ہیں؛ شامی کونے کی سیڑھی چھت تک جاتی ہے',
       when: function () { return LENS.inside === true; } });
@@ -3401,13 +3415,21 @@
      above the arcade roof and clear of the lens plate. The slow move is a
      breath, not a dolly. */
   function eraShot(p, l, pp, pl) {
-    return [{
+    var out = [{
       t0: 0, t1: 1.001,
       p0: [p[0] + 0.9, p[1] + 0.35, p[2]], p1: p, l0: l, l1: l,
       portrait: {
         p0: [pp[0] + 0.55, pp[1] + 0.25, pp[2]], p1: pp, l0: pl, l1: pl
       }
     }];
+    /* the whole field is reflected in local x; mirror every camera endpoint
+       so the saved composition is the correct-hand view of the same shot */
+    var shot = out[0], portrait = shot.portrait;
+    shot.p0 = mirrorPoint(shot.p0); shot.p1 = mirrorPoint(shot.p1);
+    shot.l0 = mirrorPoint(shot.l0); shot.l1 = mirrorPoint(shot.l1);
+    portrait.p0 = mirrorPoint(portrait.p0); portrait.p1 = mirrorPoint(portrait.p1);
+    portrait.l0 = mirrorPoint(portrait.l0); portrait.l1 = mirrorPoint(portrait.l1);
+    return out;
   }
   var SHOTS = {
     ibrahim:  eraShot([25, 7.0, 19.5], [0, 2.8, 0], [44, 14.0, 38], [-1.9, 2.2, 1.9]),

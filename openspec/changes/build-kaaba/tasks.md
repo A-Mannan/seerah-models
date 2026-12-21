@@ -34,3 +34,11 @@
 - [x] 5.5 Cameras and labels: present portrait re-framed to keep the Ḥijr and full House in view; Ibrāhīm date plate shortened; label probes clean at desktop/phone and EN/Urdu.
 - [x] 5.6 Verification: node check, lint, inspect, three lens probes, settled desktop and phone era probes, direct-file and HTTP boot checks; build `bf` / stamp `20261219f`; routes regenerated.
 - [x] 5.7 Commit locally; never push.
+
+## 6. Handedness correction (build `bg`)
+
+- [x] 6.1 Confirm the rendered plan is left-right reversed: from the door wall, the Black Stone sits on the right and the Ḥijr on the left.
+- [x] 6.2 Correct the handedness by reflecting the House render group, floor mapping, raw anchors, facing normals, lighting, camera shots and camera keep-outs together; leave the surrounding court as built and the ledger unchanged.
+- [x] 6.3 Keep every regular label and lens framing on the mirrored features; labels EN/Urdu desktop and phone clean (140 samples).
+- [x] 6.4 Re-capture the landing plate from the corrected present view and cache-bust both plate sizes; bump build `bg` / stamp `20261221g`; regenerate routes.
+- [x] 6.5 Verification: node check, lint, inspect, seven eras at 1400×875 and 390×844, three lenses, HTTP and direct-file boot, labels 35/35 × desktop/phone × EN/Urdu; commit locally, never push.

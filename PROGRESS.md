@@ -1,5 +1,12 @@
 # Progress
 
+## Kaaba handedness correction (2026-12-21, local, not pushed)
+
+- **The mirror**: the House's plan had been rendered left-right reversed. Standing outside the north-east door wall, the Black Stone sat on the right and the Ḥijr on the left. The raw plan keeps its local axes; the live House is now reflected in local x (`liveFrame.scale.x = −1`), and the same reflection is applied to the label and maqām floor mapping, the raw label and lens-note anchors, the facing normals, the camera shot endpoints, the light rig and the Ḥijr camera keep-out. The view now reads Black Stone left and Ḥijr right, with the door, mīzāb and maqām on their real sides. Era states, dimensions and the ledger are unchanged.
+- **Landing plate**: recaptured from the corrected present view; both `kaaba-field` plates were replaced and the gate's image URLs cache-busted.
+- **Verified**: `node --check`; lint 0 FAIL 8 WARN; inspect 0 FAIL 1 WARN; labels clean on 35 samples × desktop/phone × English/Urdu (140 sample views, 0 clipped, 0 overlapping); all seven eras settle at 1400×875 and 390×844 with zero console errors; three lenses render; the present view draws 81 calls / 162,558 triangles; both `/app/kaaba.html` and `/kaaba/` boot clean over HTTP and from disk; the gate loads the replacement plate both ways. Build `bg`, stamp `20261221g`; routes regenerated.
+- **Known limits**: the surrounding peristyle and minarets are not reflected; the reveal lens's long caption still collides with the date plate and is hidden (pre-existing), while the gold strip, the dashed footprint and the inside note render. The field still uses the app's legacy +x east / +z north nominally left-handed compass frame, so the visual left/right order (KAA-007, KAA-029) is the authoritative check. No Qur'anic text was added or approximated.
+
 ## Kaaba finish and speed pass (2026-12-19, local, not pushed)
 
 - **Founding enclosure (reported)**: the long-brick wall was replaced with nominal coursed fieldstone, dressed corner quoins and a rough stone coping. Both reported ground-level openings are now real cut-outs with dressed jambs, two-course lintels and thresholds on both faces. The era facts mark the masonry nominal (KAA-003 records no bond), and the shorter date plate now fits a phone.

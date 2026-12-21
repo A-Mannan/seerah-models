@@ -21,6 +21,7 @@ A pure-visual, interactive 3D seerah series. **The Hijrah, Badr, Uhud, Khandaq, 
 - No facial features on any figure. Named Companions may appear as stylized, faceless action figures only where explicitly approved (the Badr Abu Jahl vignette); otherwise use standards/weapons as markers.
 - Honorifics in labels: (RA), (PBUH), ﷺ. Full English + Urdu (Nastaliq, RTL, Urdu numerals).
 - No Qur'anic text or Arabic letterforms are simulated on the Kaaba's cloth. Its gold ḥizām is abstract geometry only; a single wrong glyph would be disrespectful, so the real calligraphy is not approximated or copied from an image.
+- The Kaaba's plan is not mirrored: standing outside the door wall (north-east), the Black Stone is on the left and the Ḥijr on the right. The rendered House is reflected in local x; keep every House-attached label, hotspot, keep-out and camera shot consistent with that reflection (`lp` / `mirrorPoint` / `eraShot` in `app/js/kaaba.js`).
 - No public build/version string; `?debug=1` may show a tiny tag.
 
 ## UX contract

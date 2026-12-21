@@ -8,6 +8,18 @@ not a separate era: the House does not change between the Quraysh build and 64 A
 eases between states; the open peristyle and minarets swap per era. No people, no town, no clock
 tower, no real-time shadows.
 
+## Handedness
+
+The House is not mirrored: standing outside the north-east door wall, the Black Stone is on the
+left and the Ḥijr on the right (KAA-007, KAA-029). The raw plan is still drafted with the Ḥijr at
+local −x and the door wall at local +z; the live House group is reflected in local x
+(`liveFrame.scale.x = −1`), and every companion direction is reflected with it: the floor mapping
+`lp` used by labels and the maqām, the raw lens-note anchors, the `facing` normals, the camera endpoints in `eraShot`, the lighting rig
+and the Ḥijr camera keep-out. The file header of `app/js/kaaba.js` lists this reflection; do not
+un-reflect one part without the others. The surrounding court and minarets are not reflected. The
+arrangement is fixed by the real House's left/right order, not by the app's legacy nominal compass
+(+x east / +z north is a left-handed frame). No era state, dimension or historical claim changes.
+
 ## Ḥijr
 
 A crescent bowl fitted to the OpenStreetMap survey trace (way 315911894) and the published
@@ -74,6 +86,14 @@ drawn or pinned from his rebuild onward; only Ibn al-Zubayr's era shows the open
 One mesh per material now covers each door and each Ḥijr gate, the maqām's gold and timber parts
 are each one mesh, and the cover has grouped faces: the present view draws about 81 calls /
 162.6k triangles with the shadow pass off.
+
+Build `bg` corrected the House's handedness. The plan had been rendered left-right reversed: the
+Black Stone sat on the right of the door wall and the Ḥijr on the left. The render group, the
+label/maqām floor mapping, the raw lens notes, the label facing normals, the camera shots, the
+lights and the Ḥijr keep-out are now reflected together, so the present view reads Black Stone
+left and Ḥijr right from the door side, while the era states and the ledger are unchanged. The
+landing plate was re-captured from the corrected present view; labels and lens framing were
+re-audited.
 
 ## Orbit
 

@@ -47,6 +47,14 @@ The Kaaba's cloth SHALL NOT carry simulated Qur'anic text, Arabic letterforms, o
 - **THEN** the ḥizām and sitara contain no letterforms
 - **AND** no image-derived calligraphy is loaded or drawn
 
+### Requirement: Correct handedness
+The House SHALL be rendered with the handedness of the real building: standing outside the north-east door wall, the Black Stone SHALL be on the left and the Ḥijr on the right. Every House-attached label, hotspot, camera shot, lighting position and keep-out SHALL follow the same reflection. The correction SHALL NOT alter the era states or the ledger's historical claims.
+
+#### Scenario: Present view from the door side
+- **WHEN** the present House is viewed from outside its north-east door wall
+- **THEN** the Black Stone is on the left and the Ḥijr on the right
+- **AND** the feature labels and camera framing sit on the same sides as the reflected House
+
 ### Requirement: Hotspot labels
 Feature labels SHALL be short hotspot pins in the site's own visual language (a brass pin and a paper plate), pinned to the Black Stone, main door, ḥijr, mīzāb, the western doorway while it stood open (Ibn al-Zubayr's era only) and maqām, opening a paper note card on click; the era date plate stays, far-side labels hide when facing away, and no label is clipped or overlaps at desktop or 390×844.
 

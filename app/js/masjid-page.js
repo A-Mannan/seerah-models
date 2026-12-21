@@ -1,7 +1,7 @@
 /* Masjid an-Nabawī · the page descriptor. Copy, sound cues and build tag. */
 window.BATTLE_PAGE = {
   key: 'masjid',
-  build: 'build bf · Masjid an-Nabawī on the shared engine',
+  build: 'build bg · Masjid an-Nabawī on the shared engine',
   speeds: [0.5, 1, 1.5, 2],
   copy: {
     en: {
