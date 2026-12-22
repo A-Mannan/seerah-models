@@ -1,0 +1,2696 @@
+{
+  "generatedAt": "2026-12-11T16:40:37.510Z",
+  "note": "inv11 targeted fixes: umm -r2 recaptures (stations2 cameras) + makkah house-variant closes. Supplements inv11-phases.json/inv11-supplement.json; originals kept.",
+  "jobs": [
+    {
+      "route": "hijrah",
+      "view": "desk",
+      "attempts": 1,
+      "closeRows": [
+        {
+          "kind": "close-crop (fix2)",
+          "route": "hijrah",
+          "shotId": "goats-umm-close-r2",
+          "focalSubject": "RECAPTURE2 (-r2): live goats at Umm Maʿbad mat group, stations2 measured SE mat camera (HIJ-019)",
+          "spatialRelation": "goats at mat-group east edge (TENT+1.9..2.6, +0.6..2.6); tent cloth west behind mat; camera SE of mat looking NW",
+          "actionTiming": "paused seek at phase index 4 local t=0.25",
+          "builder": "hijrah.js:1826-1828 goatAt in mat group; stations2 umm-mat camera",
+          "cameraKind": "setCam ground-relative",
+          "requestedCam": {
+            "pSpec": [
+              -256.2,
+              54.4,
+              2
+            ],
+            "lSpec": [
+              -261.6,
+              46.4,
+              0.3
+            ]
+          },
+          "appliedCam": {
+            "p": [
+              -256.2,
+              5.502666617598129,
+              54.4
+            ],
+            "l": [
+              -261.6,
+              3.5397971174122462,
+              46.4
+            ]
+          },
+          "viewport": {
+            "id": "desk",
+            "width": 1440,
+            "height": 900,
+            "dsf": 1,
+            "mobile": false
+          },
+          "plate": "inventory11/inv11-close-hijrah-goats-umm-close-r2-desk.jpg",
+          "sha256": "6ae2eac0af321f197b8bbc3074a56da6e3a254c73db4b9e0deac237f0d654829",
+          "phaseInfo": {
+            "i": 4,
+            "t": 0.25
+          },
+          "globalFraction": 0.515625,
+          "camera": {
+            "fov": 36,
+            "aspect": 1.6,
+            "p": [
+              -256.2,
+              5.5,
+              54.4
+            ],
+            "l": [
+              -261.6,
+              3.5,
+              46.4
+            ],
+            "mode": "orbit",
+            "tgt": [
+              -261.6,
+              3.5,
+              46.4
+            ],
+            "r": 9.8,
+            "az": 0.98,
+            "pol": 1.37,
+            "goal": null,
+            "playing": false,
+            "limits": {
+              "polMin": 0.04,
+              "polMax": 1.545,
+              "rMin": 3.5,
+              "rMax": 430,
+              "pan": 420,
+              "yClear": 0.8
+            }
+          },
+          "render": {
+            "calls": 31,
+            "tris": 556797,
+            "geoms": 40
+          },
+          "sceneStats": {
+            "meshes": 58,
+            "instanced": 49,
+            "points": 11,
+            "topMats": [
+              [
+                "MeshLambertMaterial · #ffffff",
+                27
+              ],
+              [
+                "MeshPhongMaterial · #ffffff · map",
+                2
+              ],
+              [
+                "MeshBasicMaterial · #ffffff",
+                2
+              ],
+              [
+                "MeshBasicMaterial · #ff9f45",
+                2
+              ],
+              [
+                "MeshBasicMaterial · #ffe0a0",
+                2
+              ],
+              [
+                "undefined · #----",
+                2
+              ],
+              [
+                "MeshBasicMaterial · #f0d79a",
+                2
+              ],
+              [
+                "MeshBasicMaterial · #171614",
+                1
+              ],
+              [
+                "MeshBasicMaterial · #cfd8e6 · map",
+                1
+              ],
+              [
+                "MeshBasicMaterial · #e9edf5",
+                1
+              ],
+              [
+                "MeshPhongMaterial · #40606a",
+                1
+              ],
+              [
+                "MeshLambertMaterial · #e6ebe6",
+                1
+              ]
+            ],
+            "topGeos": [
+              [
+                "BufferGeometry",
+                33
+              ],
+              [
+                "PlaneGeometry",
+                7
+              ],
+              [
+                "ConeGeometry",
+                6
+              ],
+              [
+                "IcosahedronGeometry",
+                4
+              ],
+              [
+                "CircleGeometry",
+                2
+              ],
+              [
+                "CylinderGeometry",
+                2
+              ],
+              [
+                "RingGeometry",
+                2
+              ],
+              [
+                "SphereGeometry",
+                1
+              ],
+              [
+                "OctahedronGeometry",
+                1
+              ]
+            ]
+          },
+          "errorBanner": {
+            "hidden": true,
+            "display": "none",
+            "text": ""
+          },
+          "horizontalOverflow": false,
+          "consoleErrorsNew": [],
+          "consoleErrorsCumulative": []
+        },
+        {
+          "kind": "close-crop (fix2)",
+          "route": "hijrah",
+          "shotId": "umm-vessels-close-r2",
+          "focalSubject": "RECAPTURE2 (-r2): Umm Maʿbad mat, vessel, bowl, skin set, stations2 measured close camera (HIJ-019)",
+          "spatialRelation": "mat/vessel set on ground SE of tent entrance; fire tripod NW of mat; goats at mat east edge; camera SE close looking NW",
+          "actionTiming": "paused seek at phase index 4 local t=0.25",
+          "builder": "hijrah.js:1800-1825 mat/vessels; stations2 umm-mat-close camera",
+          "cameraKind": "setCam ground-relative",
+          "requestedCam": {
+            "pSpec": [
+              -257.6,
+              53.8,
+              1.35
+            ],
+            "lSpec": [
+              -261.4,
+              47.5,
+              0.48
+            ]
+          },
+          "appliedCam": {
+            "p": [
+              -257.6,
+              4.797098292430221,
+              53.8
+            ],
+            "l": [
+              -261.4,
+              3.7390023434684103,
+              47.5
+            ]
+          },
+          "viewport": {
+            "id": "desk",
+            "width": 1440,
+            "height": 900,
+            "dsf": 1,
+            "mobile": false
+          },
+          "plate": "inventory11/inv11-close-hijrah-umm-vessels-close-r2-desk.jpg",
+          "sha256": "e4b3d658f1d3502e4bc226566d528a971345c5ab8042c20daa8e91542eda11c1",
+          "phaseInfo": {
+            "i": 4,
+            "t": 0.25
+          },
+          "globalFraction": 0.515625,
+          "camera": {
+            "fov": 36,
+            "aspect": 1.6,
+            "p": [
+              -257.6,
+              4.8,
+              53.8
+            ],
+            "l": [
+              -261.4,
+              3.7,
+              47.5
+            ],
+            "mode": "orbit",
+            "tgt": [
+              -261.4,
+              3.7,
+              47.5
+            ],
+            "r": 7.4,
+            "az": 1.03,
+            "pol": 1.43,
+            "goal": null,
+            "playing": false,
+            "limits": {
+              "polMin": 0.04,
+              "polMax": 1.545,
+              "rMin": 3.5,
+              "rMax": 430,
+              "pan": 420,
+              "yClear": 0.8
+            }
+          },
+          "render": {
+            "calls": 32,
+            "tris": 556799,
+            "geoms": 40
+          },
+          "sceneStats": {
+            "meshes": 58,
+            "instanced": 49,
+            "points": 11,
+            "topMats": [
+              [
+                "MeshLambertMaterial · #ffffff",
+                27
+              ],
+              [
+                "MeshPhongMaterial · #ffffff · map",
+                2
+              ],
+              [
+                "MeshBasicMaterial · #ffffff",
+                2
+              ],
+              [
+                "MeshBasicMaterial · #ff9f45",
+                2
+              ],
+              [
+                "MeshBasicMaterial · #ffe0a0",
+                2
+              ],
+              [
+                "undefined · #----",
+                2
+              ],
+              [
+                "MeshBasicMaterial · #f0d79a",
+                2
+              ],
+              [
+                "MeshBasicMaterial · #171614",
+                1
+              ],
+              [
+                "MeshBasicMaterial · #cfd8e6 · map",
+                1
+              ],
+              [
+                "MeshBasicMaterial · #e9edf5",
+                1
+              ],
+              [
+                "MeshPhongMaterial · #40606a",
+                1
+              ],
+              [
+                "MeshLambertMaterial · #e6ebe6",
+                1
+              ]
+            ],
+            "topGeos": [
+              [
+                "BufferGeometry",
+                33
+              ],
+              [
+                "PlaneGeometry",
+                7
+              ],
+              [
+                "ConeGeometry",
+                6
+              ],
+              [
+                "IcosahedronGeometry",
+                4
+              ],
+              [
+                "CircleGeometry",
+                2
+              ],
+              [
+                "CylinderGeometry",
+                2
+              ],
+              [
+                "RingGeometry",
+                2
+              ],
+              [
+                "SphereGeometry",
+                1
+              ],
+              [
+                "OctahedronGeometry",
+                1
+              ]
+            ]
+          },
+          "errorBanner": {
+            "hidden": true,
+            "display": "none",
+            "text": ""
+          },
+          "horizontalOverflow": false,
+          "consoleErrorsNew": [],
+          "consoleErrorsCumulative": []
+        }
+      ],
+      "failed": false
+    },
+    {
+      "route": "hijrah",
+      "view": "phone",
+      "attempts": 1,
+      "closeRows": [
+        {
+          "kind": "close-crop (fix2)",
+          "route": "hijrah",
+          "shotId": "goats-umm-close-r2",
+          "focalSubject": "RECAPTURE2 (-r2): live goats at Umm Maʿbad mat group, stations2 measured SE mat camera (HIJ-019)",
+          "spatialRelation": "goats at mat-group east edge (TENT+1.9..2.6, +0.6..2.6); tent cloth west behind mat; camera SE of mat looking NW",
+          "actionTiming": "paused seek at phase index 4 local t=0.25",
+          "builder": "hijrah.js:1826-1828 goatAt in mat group; stations2 umm-mat camera",
+          "cameraKind": "setCam ground-relative",
+          "requestedCam": {
+            "pSpec": [
+              -256.2,
+              54.4,
+              2
+            ],
+            "lSpec": [
+              -261.6,
+              46.4,
+              0.3
+            ]
+          },
+          "appliedCam": {
+            "p": [
+              -256.2,
+              5.502666617598129,
+              54.4
+            ],
+            "l": [
+              -261.6,
+              3.5397971174122462,
+              46.4
+            ]
+          },
+          "viewport": {
+            "id": "phone",
+            "width": 390,
+            "height": 844,
+            "dsf": 1,
+            "mobile": true
+          },
+          "plate": "inventory11/inv11-close-hijrah-goats-umm-close-r2-phone.jpg",
+          "sha256": "f48bbd9d6235c8fe953154200dafa415a85c1f58793ad9731cf6a3dd91f6a6fb",
+          "phaseInfo": {
+            "i": 4,
+            "t": 0.25
+          },
+          "globalFraction": 0.515625,
+          "camera": {
+            "fov": 52,
+            "aspect": 0.462,
+            "p": [
+              -256.2,
+              5.5,
+              54.4
+            ],
+            "l": [
+              -261.6,
+              3.5,
+              46.4
+            ],
+            "mode": "orbit",
+            "tgt": [
+              -261.6,
+              3.5,
+              46.4
+            ],
+            "r": 9.8,
+            "az": 0.98,
+            "pol": 1.37,
+            "goal": null,
+            "playing": false,
+            "limits": {
+              "polMin": 0.04,
+              "polMax": 1.545,
+              "rMin": 3.5,
+              "rMax": 430,
+              "pan": 420,
+              "yClear": 0.8
+            }
+          },
+          "render": {
+            "calls": 30,
+            "tris": 369081,
+            "geoms": 38
+          },
+          "sceneStats": {
+            "meshes": 56,
+            "instanced": 49,
+            "points": 11,
+            "topMats": [
+              [
+                "MeshLambertMaterial · #ffffff",
+                25
+              ],
+              [
+                "MeshPhongMaterial · #ffffff · map",
+                2
+              ],
+              [
+                "MeshBasicMaterial · #ffffff",
+                2
+              ],
+              [
+                "MeshBasicMaterial · #ff9f45",
+                2
+              ],
+              [
+                "MeshBasicMaterial · #ffe0a0",
+                2
+              ],
+              [
+                "undefined · #----",
+                2
+              ],
+              [
+                "MeshBasicMaterial · #f0d79a",
+                2
+              ],
+              [
+                "MeshBasicMaterial · #171614",
+                1
+              ],
+              [
+                "MeshBasicMaterial · #cfd8e6 · map",
+                1
+              ],
+              [
+                "MeshBasicMaterial · #e9edf5",
+                1
+              ],
+              [
+                "MeshPhongMaterial · #40606a",
+                1
+              ],
+              [
+                "MeshLambertMaterial · #e6ebe6",
+                1
+              ]
+            ],
+            "topGeos": [
+              [
+                "BufferGeometry",
+                31
+              ],
+              [
+                "PlaneGeometry",
+                7
+              ],
+              [
+                "ConeGeometry",
+                6
+              ],
+              [
+                "IcosahedronGeometry",
+                4
+              ],
+              [
+                "CircleGeometry",
+                2
+              ],
+              [
+                "CylinderGeometry",
+                2
+              ],
+              [
+                "RingGeometry",
+                2
+              ],
+              [
+                "SphereGeometry",
+                1
+              ],
+              [
+                "OctahedronGeometry",
+                1
+              ]
+            ]
+          },
+          "errorBanner": {
+            "hidden": true,
+            "display": "none",
+            "text": ""
+          },
+          "horizontalOverflow": false,
+          "consoleErrorsNew": [],
+          "consoleErrorsCumulative": []
+        },
+        {
+          "kind": "close-crop (fix2)",
+          "route": "hijrah",
+          "shotId": "umm-vessels-close-r2",
+          "focalSubject": "RECAPTURE2 (-r2): Umm Maʿbad mat, vessel, bowl, skin set, stations2 measured close camera (HIJ-019)",
+          "spatialRelation": "mat/vessel set on ground SE of tent entrance; fire tripod NW of mat; goats at mat east edge; camera SE close looking NW",
+          "actionTiming": "paused seek at phase index 4 local t=0.25",
+          "builder": "hijrah.js:1800-1825 mat/vessels; stations2 umm-mat-close camera",
+          "cameraKind": "setCam ground-relative",
+          "requestedCam": {
+            "pSpec": [
+              -257.6,
+              53.8,
+              1.35
+            ],
+            "lSpec": [
+              -261.4,
+              47.5,
+              0.48
+            ]
+          },
+          "appliedCam": {
+            "p": [
+              -257.6,
+              4.797098292430221,
+              53.8
+            ],
+            "l": [
+              -261.4,
+              3.7390023434684103,
+              47.5
+            ]
+          },
+          "viewport": {
+            "id": "phone",
+            "width": 390,
+            "height": 844,
+            "dsf": 1,
+            "mobile": true
+          },
+          "plate": "inventory11/inv11-close-hijrah-umm-vessels-close-r2-phone.jpg",
+          "sha256": "2e425d2a7404286885948c00a97ad601fbcb8d55764ecd318c0f787f2220a678",
+          "phaseInfo": {
+            "i": 4,
+            "t": 0.25
+          },
+          "globalFraction": 0.515625,
+          "camera": {
+            "fov": 52,
+            "aspect": 0.462,
+            "p": [
+              -257.6,
+              4.8,
+              53.8
+            ],
+            "l": [
+              -261.4,
+              3.7,
+              47.5
+            ],
+            "mode": "orbit",
+            "tgt": [
+              -261.4,
+              3.7,
+              47.5
+            ],
+            "r": 7.4,
+            "az": 1.03,
+            "pol": 1.43,
+            "goal": null,
+            "playing": false,
+            "limits": {
+              "polMin": 0.04,
+              "polMax": 1.545,
+              "rMin": 3.5,
+              "rMax": 430,
+              "pan": 420,
+              "yClear": 0.8
+            }
+          },
+          "render": {
+            "calls": 29,
+            "tris": 369063,
+            "geoms": 38
+          },
+          "sceneStats": {
+            "meshes": 56,
+            "instanced": 49,
+            "points": 11,
+            "topMats": [
+              [
+                "MeshLambertMaterial · #ffffff",
+                25
+              ],
+              [
+                "MeshPhongMaterial · #ffffff · map",
+                2
+              ],
+              [
+                "MeshBasicMaterial · #ffffff",
+                2
+              ],
+              [
+                "MeshBasicMaterial · #ff9f45",
+                2
+              ],
+              [
+                "MeshBasicMaterial · #ffe0a0",
+                2
+              ],
+              [
+                "undefined · #----",
+                2
+              ],
+              [
+                "MeshBasicMaterial · #f0d79a",
+                2
+              ],
+              [
+                "MeshBasicMaterial · #171614",
+                1
+              ],
+              [
+                "MeshBasicMaterial · #cfd8e6 · map",
+                1
+              ],
+              [
+                "MeshBasicMaterial · #e9edf5",
+                1
+              ],
+              [
+                "MeshPhongMaterial · #40606a",
+                1
+              ],
+              [
+                "MeshLambertMaterial · #e6ebe6",
+                1
+              ]
+            ],
+            "topGeos": [
+              [
+                "BufferGeometry",
+                31
+              ],
+              [
+                "PlaneGeometry",
+                7
+              ],
+              [
+                "ConeGeometry",
+                6
+              ],
+              [
+                "IcosahedronGeometry",
+                4
+              ],
+              [
+                "CircleGeometry",
+                2
+              ],
+              [
+                "CylinderGeometry",
+                2
+              ],
+              [
+                "RingGeometry",
+                2
+              ],
+              [
+                "SphereGeometry",
+                1
+              ],
+              [
+                "OctahedronGeometry",
+                1
+              ]
+            ]
+          },
+          "errorBanner": {
+            "hidden": true,
+            "display": "none",
+            "text": ""
+          },
+          "horizontalOverflow": false,
+          "consoleErrorsNew": [],
+          "consoleErrorsCumulative": []
+        }
+      ],
+      "failed": false
+    },
+    {
+      "route": "makkah",
+      "view": "desk",
+      "attempts": 1,
+      "closeRows": [
+        {
+          "kind": "close-crop (fix2)",
+          "route": "makkah",
+          "shotId": "house-kind0-lane",
+          "focalSubject": "house variant kind 0 (lane house, Khandamah lane west row east side)",
+          "spatialRelation": "kind0 house east side of Khandamah lane at (16.5,-60) facing west into lane; lane ribbon between rows; kind1/3 houses opposite across lane",
+          "actionTiming": "paused seek at phase index 0 local t=0.5",
+          "builder": "makkah.js:1033-1045 planTown laneZ; :957-1027 houseGeo(0)",
+          "cameraKind": "setCam ground-relative",
+          "requestedCam": {
+            "pSpec": [
+              5.5,
+              -60,
+              2.2
+            ],
+            "lSpec": [
+              16.5,
+              -60,
+              1.6
+            ]
+          },
+          "appliedCam": {
+            "p": [
+              5.5,
+              2.201801136640875,
+              -60
+            ],
+            "l": [
+              16.5,
+              1.6036102105006929,
+              -60
+            ]
+          },
+          "viewport": {
+            "id": "desk",
+            "width": 1440,
+            "height": 900,
+            "dsf": 1,
+            "mobile": false
+          },
+          "plate": "inventory11/inv11-close-makkah-house-kind0-lane-desk.jpg",
+          "sha256": "73bd491799988844326fa329e9202039679253be36995fe5b81ac33443eedb85",
+          "phaseInfo": {
+            "i": 0,
+            "t": 0.5
+          },
+          "globalFraction": 0.05357142857142857,
+          "camera": {
+            "fov": 36,
+            "aspect": 1.6,
+            "p": [
+              5.5,
+              2.2,
+              -60
+            ],
+            "l": [
+              16.5,
+              1.6,
+              -60
+            ],
+            "mode": "orbit",
+            "tgt": [
+              16.5,
+              1.6,
+              -60
+            ],
+            "r": 11,
+            "az": 3.14,
+            "pol": 1.52,
+            "goal": null,
+            "playing": false,
+            "limits": {
+              "polMin": 0.04,
+              "polMax": 1.545,
+              "rMin": 4.5,
+              "rMax": 300,
+              "pan": 120,
+              "yClear": 0.8
+            }
+          },
+          "render": {
+            "calls": 55,
+            "tris": 518271,
+            "geoms": 119
+          },
+          "sceneStats": {
+            "meshes": 204,
+            "instanced": 96,
+            "points": 9,
+            "topMats": [
+              [
+                "MeshLambertMaterial · #ffffff",
+                61
+              ],
+              [
+                "MeshLambertMaterial · #b59a6d",
+                17
+              ],
+              [
+                "MeshStandardMaterial · #d0a94f",
+                15
+              ],
+              [
+                "MeshLambertMaterial · #c39a33",
+                13
+              ],
+              [
+                "MeshLambertMaterial · #7a6446",
+                11
+              ],
+              [
+                "MeshLambertMaterial · #5c4f3a",
+                8
+              ],
+              [
+                "MeshLambertMaterial · #f2ead8",
+                8
+              ],
+              [
+                "MeshLambertMaterial · #241a0c",
+                7
+              ],
+              [
+                "MeshLambertMaterial · #9a9382",
+                7
+              ],
+              [
+                "MeshStandardMaterial · #ffffff",
+                6
+              ],
+              [
+                "MeshLambertMaterial · #877c68",
+                5
+              ],
+              [
+                "MeshLambertMaterial · #8a7a5a",
+                5
+              ]
+            ],
+            "topGeos": [
+              [
+                "BufferGeometry",
+                65
+              ],
+              [
+                "BoxGeometry",
+                56
+              ],
+              [
+                "CylinderGeometry",
+                37
+              ],
+              [
+                "PlaneGeometry",
+                19
+              ],
+              [
+                "SphereGeometry",
+                7
+              ],
+              [
+                "IcosahedronGeometry",
+                6
+              ],
+              [
+                "ConeGeometry",
+                6
+              ],
+              [
+                "TorusGeometry",
+                5
+              ],
+              [
+                "RingGeometry",
+                2
+              ],
+              [
+                "CircleGeometry",
+                1
+              ]
+            ]
+          },
+          "errorBanner": {
+            "hidden": true,
+            "display": "none",
+            "text": ""
+          },
+          "horizontalOverflow": false,
+          "consoleErrorsNew": [],
+          "consoleErrorsCumulative": []
+        },
+        {
+          "kind": "close-crop (fix2)",
+          "route": "makkah",
+          "shotId": "house-kind1-lane",
+          "focalSubject": "house variant kind 1 (lane house, Khandamah lane)",
+          "spatialRelation": "kind1 house east side of lane at (16.5,-73) facing west; neighbouring kind0/kind2 forms across and along lane",
+          "actionTiming": "paused seek at phase index 0 local t=0.5",
+          "builder": "makkah.js:1033-1045 planTown; :957-1027 houseGeo(1)",
+          "cameraKind": "setCam ground-relative",
+          "requestedCam": {
+            "pSpec": [
+              5.5,
+              -73,
+              2.2
+            ],
+            "lSpec": [
+              16.5,
+              -73,
+              1.6
+            ]
+          },
+          "appliedCam": {
+            "p": [
+              5.5,
+              2.201199465026574,
+              -73
+            ],
+            "l": [
+              16.5,
+              1.602763645538994,
+              -73
+            ]
+          },
+          "viewport": {
+            "id": "desk",
+            "width": 1440,
+            "height": 900,
+            "dsf": 1,
+            "mobile": false
+          },
+          "plate": "inventory11/inv11-close-makkah-house-kind1-lane-desk.jpg",
+          "sha256": "0f3cd5a1dd85bdea5db3029cee9b177a1962ec8acb5f7c1775a977332846698f",
+          "phaseInfo": {
+            "i": 0,
+            "t": 0.5
+          },
+          "globalFraction": 0.05357142857142857,
+          "camera": {
+            "fov": 36,
+            "aspect": 1.6,
+            "p": [
+              5.5,
+              2.2,
+              -73
+            ],
+            "l": [
+              16.5,
+              1.6,
+              -73
+            ],
+            "mode": "orbit",
+            "tgt": [
+              16.5,
+              1.6,
+              -73
+            ],
+            "r": 11,
+            "az": 3.14,
+            "pol": 1.52,
+            "goal": null,
+            "playing": false,
+            "limits": {
+              "polMin": 0.04,
+              "polMax": 1.545,
+              "rMin": 4.5,
+              "rMax": 300,
+              "pan": 120,
+              "yClear": 0.8
+            }
+          },
+          "render": {
+            "calls": 54,
+            "tris": 517951,
+            "geoms": 119
+          },
+          "sceneStats": {
+            "meshes": 204,
+            "instanced": 96,
+            "points": 9,
+            "topMats": [
+              [
+                "MeshLambertMaterial · #ffffff",
+                61
+              ],
+              [
+                "MeshLambertMaterial · #b59a6d",
+                17
+              ],
+              [
+                "MeshStandardMaterial · #d0a94f",
+                15
+              ],
+              [
+                "MeshLambertMaterial · #c39a33",
+                13
+              ],
+              [
+                "MeshLambertMaterial · #7a6446",
+                11
+              ],
+              [
+                "MeshLambertMaterial · #5c4f3a",
+                8
+              ],
+              [
+                "MeshLambertMaterial · #f2ead8",
+                8
+              ],
+              [
+                "MeshLambertMaterial · #241a0c",
+                7
+              ],
+              [
+                "MeshLambertMaterial · #9a9382",
+                7
+              ],
+              [
+                "MeshStandardMaterial · #ffffff",
+                6
+              ],
+              [
+                "MeshLambertMaterial · #877c68",
+                5
+              ],
+              [
+                "MeshLambertMaterial · #8a7a5a",
+                5
+              ]
+            ],
+            "topGeos": [
+              [
+                "BufferGeometry",
+                65
+              ],
+              [
+                "BoxGeometry",
+                56
+              ],
+              [
+                "CylinderGeometry",
+                37
+              ],
+              [
+                "PlaneGeometry",
+                19
+              ],
+              [
+                "SphereGeometry",
+                7
+              ],
+              [
+                "IcosahedronGeometry",
+                6
+              ],
+              [
+                "ConeGeometry",
+                6
+              ],
+              [
+                "TorusGeometry",
+                5
+              ],
+              [
+                "RingGeometry",
+                2
+              ],
+              [
+                "CircleGeometry",
+                1
+              ]
+            ]
+          },
+          "errorBanner": {
+            "hidden": true,
+            "display": "none",
+            "text": ""
+          },
+          "horizontalOverflow": false,
+          "consoleErrorsNew": [],
+          "consoleErrorsCumulative": []
+        },
+        {
+          "kind": "close-crop (fix2)",
+          "route": "makkah",
+          "shotId": "house-kind2-lane",
+          "focalSubject": "house variant kind 2 (lane house, road-mouth shifted to x=6.5)",
+          "spatialRelation": "kind2 house west side of lane at (6.5,-73) facing east (road-mouth shift applied); camera in lane looking west",
+          "actionTiming": "paused seek at phase index 0 local t=0.5",
+          "builder": "makkah.js:1037-1042 planTown (kind2, x shift); :957-1027 houseGeo(2)",
+          "cameraKind": "setCam ground-relative",
+          "requestedCam": {
+            "pSpec": [
+              14.5,
+              -73,
+              2.2
+            ],
+            "lSpec": [
+              6.5,
+              -73,
+              1.6
+            ]
+          },
+          "appliedCam": {
+            "p": [
+              14.5,
+              2.202503790010983,
+              -73
+            ],
+            "l": [
+              6.5,
+              1.601351525223294,
+              -73
+            ]
+          },
+          "viewport": {
+            "id": "desk",
+            "width": 1440,
+            "height": 900,
+            "dsf": 1,
+            "mobile": false
+          },
+          "plate": "inventory11/inv11-close-makkah-house-kind2-lane-desk.jpg",
+          "sha256": "4578500a59c9aacfbaea2ec3fcd2ca58885c1849b2cfae352078901dcb9b0498",
+          "phaseInfo": {
+            "i": 0,
+            "t": 0.5
+          },
+          "globalFraction": 0.05357142857142857,
+          "camera": {
+            "fov": 36,
+            "aspect": 1.6,
+            "p": [
+              14.5,
+              2.2,
+              -73
+            ],
+            "l": [
+              6.5,
+              1.6,
+              -73
+            ],
+            "mode": "orbit",
+            "tgt": [
+              6.5,
+              1.6,
+              -73
+            ],
+            "r": 8,
+            "az": 0,
+            "pol": 1.5,
+            "goal": null,
+            "playing": false,
+            "limits": {
+              "polMin": 0.04,
+              "polMax": 1.545,
+              "rMin": 4.5,
+              "rMax": 300,
+              "pan": 120,
+              "yClear": 0.8
+            }
+          },
+          "render": {
+            "calls": 54,
+            "tris": 517951,
+            "geoms": 119
+          },
+          "sceneStats": {
+            "meshes": 204,
+            "instanced": 96,
+            "points": 9,
+            "topMats": [
+              [
+                "MeshLambertMaterial · #ffffff",
+                61
+              ],
+              [
+                "MeshLambertMaterial · #b59a6d",
+                17
+              ],
+              [
+                "MeshStandardMaterial · #d0a94f",
+                15
+              ],
+              [
+                "MeshLambertMaterial · #c39a33",
+                13
+              ],
+              [
+                "MeshLambertMaterial · #7a6446",
+                11
+              ],
+              [
+                "MeshLambertMaterial · #5c4f3a",
+                8
+              ],
+              [
+                "MeshLambertMaterial · #f2ead8",
+                8
+              ],
+              [
+                "MeshLambertMaterial · #241a0c",
+                7
+              ],
+              [
+                "MeshLambertMaterial · #9a9382",
+                7
+              ],
+              [
+                "MeshStandardMaterial · #ffffff",
+                6
+              ],
+              [
+                "MeshLambertMaterial · #877c68",
+                5
+              ],
+              [
+                "MeshLambertMaterial · #8a7a5a",
+                5
+              ]
+            ],
+            "topGeos": [
+              [
+                "BufferGeometry",
+                65
+              ],
+              [
+                "BoxGeometry",
+                56
+              ],
+              [
+                "CylinderGeometry",
+                37
+              ],
+              [
+                "PlaneGeometry",
+                19
+              ],
+              [
+                "SphereGeometry",
+                7
+              ],
+              [
+                "IcosahedronGeometry",
+                6
+              ],
+              [
+                "ConeGeometry",
+                6
+              ],
+              [
+                "TorusGeometry",
+                5
+              ],
+              [
+                "RingGeometry",
+                2
+              ],
+              [
+                "CircleGeometry",
+                1
+              ]
+            ]
+          },
+          "errorBanner": {
+            "hidden": true,
+            "display": "none",
+            "text": ""
+          },
+          "horizontalOverflow": false,
+          "consoleErrorsNew": [],
+          "consoleErrorsCumulative": []
+        },
+        {
+          "kind": "close-crop (fix2)",
+          "route": "makkah",
+          "shotId": "house-kind3-lane",
+          "focalSubject": "house variant kind 3 (lane house, largest plan)",
+          "spatialRelation": "kind3 house east side of lane at (24.5,-60) facing west, behind kind0 row; lane and opposite row in foreground",
+          "actionTiming": "paused seek at phase index 0 local t=0.5",
+          "builder": "makkah.js:1033-1045 planTown; :957-1027 houseGeo(3)",
+          "cameraKind": "setCam ground-relative",
+          "requestedCam": {
+            "pSpec": [
+              13.5,
+              -60,
+              2.2
+            ],
+            "lSpec": [
+              24.5,
+              -60,
+              1.6
+            ]
+          },
+          "appliedCam": {
+            "p": [
+              13.5,
+              2.203186639866871,
+              -60
+            ],
+            "l": [
+              24.5,
+              1.6049578996968803,
+              -60
+            ]
+          },
+          "viewport": {
+            "id": "desk",
+            "width": 1440,
+            "height": 900,
+            "dsf": 1,
+            "mobile": false
+          },
+          "plate": "inventory11/inv11-close-makkah-house-kind3-lane-desk.jpg",
+          "sha256": "66524fbf7b6ce939d5d6caaf32f2f97fac3f1ee64b9ef00fe4cd785f1df75029",
+          "phaseInfo": {
+            "i": 0,
+            "t": 0.5
+          },
+          "globalFraction": 0.05357142857142857,
+          "camera": {
+            "fov": 36,
+            "aspect": 1.6,
+            "p": [
+              13.5,
+              2.2,
+              -60
+            ],
+            "l": [
+              24.5,
+              1.6,
+              -60
+            ],
+            "mode": "orbit",
+            "tgt": [
+              24.5,
+              1.6,
+              -60
+            ],
+            "r": 11,
+            "az": 3.14,
+            "pol": 1.52,
+            "goal": null,
+            "playing": false,
+            "limits": {
+              "polMin": 0.04,
+              "polMax": 1.545,
+              "rMin": 4.5,
+              "rMax": 300,
+              "pan": 120,
+              "yClear": 0.8
+            }
+          },
+          "render": {
+            "calls": 54,
+            "tris": 517951,
+            "geoms": 119
+          },
+          "sceneStats": {
+            "meshes": 204,
+            "instanced": 96,
+            "points": 9,
+            "topMats": [
+              [
+                "MeshLambertMaterial · #ffffff",
+                61
+              ],
+              [
+                "MeshLambertMaterial · #b59a6d",
+                17
+              ],
+              [
+                "MeshStandardMaterial · #d0a94f",
+                15
+              ],
+              [
+                "MeshLambertMaterial · #c39a33",
+                13
+              ],
+              [
+                "MeshLambertMaterial · #7a6446",
+                11
+              ],
+              [
+                "MeshLambertMaterial · #5c4f3a",
+                8
+              ],
+              [
+                "MeshLambertMaterial · #f2ead8",
+                8
+              ],
+              [
+                "MeshLambertMaterial · #241a0c",
+                7
+              ],
+              [
+                "MeshLambertMaterial · #9a9382",
+                7
+              ],
+              [
+                "MeshStandardMaterial · #ffffff",
+                6
+              ],
+              [
+                "MeshLambertMaterial · #877c68",
+                5
+              ],
+              [
+                "MeshLambertMaterial · #8a7a5a",
+                5
+              ]
+            ],
+            "topGeos": [
+              [
+                "BufferGeometry",
+                65
+              ],
+              [
+                "BoxGeometry",
+                56
+              ],
+              [
+                "CylinderGeometry",
+                37
+              ],
+              [
+                "PlaneGeometry",
+                19
+              ],
+              [
+                "SphereGeometry",
+                7
+              ],
+              [
+                "IcosahedronGeometry",
+                6
+              ],
+              [
+                "ConeGeometry",
+                6
+              ],
+              [
+                "TorusGeometry",
+                5
+              ],
+              [
+                "RingGeometry",
+                2
+              ],
+              [
+                "CircleGeometry",
+                1
+              ]
+            ]
+          },
+          "errorBanner": {
+            "hidden": true,
+            "display": "none",
+            "text": ""
+          },
+          "horizontalOverflow": false,
+          "consoleErrorsNew": [],
+          "consoleErrorsCumulative": []
+        },
+        {
+          "kind": "close-crop (fix2)",
+          "route": "makkah",
+          "shotId": "house-great",
+          "focalSubject": "great house (head-taller town house) at (-78,16)",
+          "spatialRelation": "great house west side of town ring; camera east of it looking west; lane houses and ring road around",
+          "actionTiming": "paused seek at phase index 0 local t=0.5",
+          "builder": "makkah.js:1109 greatHouse; :1987 greatHouse(-78,16,12,9,6.4,1)",
+          "cameraKind": "setCam ground-relative",
+          "requestedCam": {
+            "pSpec": [
+              -64,
+              16,
+              2.6
+            ],
+            "lSpec": [
+              -78,
+              16,
+              2.8
+            ]
+          },
+          "appliedCam": {
+            "p": [
+              -64,
+              2.6421089260161827,
+              16
+            ],
+            "l": [
+              -78,
+              2.8758407614004255,
+              16
+            ]
+          },
+          "viewport": {
+            "id": "desk",
+            "width": 1440,
+            "height": 900,
+            "dsf": 1,
+            "mobile": false
+          },
+          "plate": "inventory11/inv11-close-makkah-house-great-desk.jpg",
+          "sha256": "e478bb28e3f3fa210d970029276d99e28be01ae30fc4bea60ca272a0821f742c",
+          "phaseInfo": {
+            "i": 0,
+            "t": 0.5
+          },
+          "globalFraction": 0.05357142857142857,
+          "camera": {
+            "fov": 36,
+            "aspect": 1.6,
+            "p": [
+              -64,
+              2.9,
+              16
+            ],
+            "l": [
+              -78,
+              2.9,
+              16
+            ],
+            "mode": "orbit",
+            "tgt": [
+              -78,
+              2.9,
+              16
+            ],
+            "r": 14,
+            "az": 0,
+            "pol": 1.54,
+            "goal": null,
+            "playing": false,
+            "limits": {
+              "polMin": 0.04,
+              "polMax": 1.545,
+              "rMin": 4.5,
+              "rMax": 300,
+              "pan": 120,
+              "yClear": 0.8
+            }
+          },
+          "render": {
+            "calls": 54,
+            "tris": 517951,
+            "geoms": 119
+          },
+          "sceneStats": {
+            "meshes": 204,
+            "instanced": 96,
+            "points": 9,
+            "topMats": [
+              [
+                "MeshLambertMaterial · #ffffff",
+                61
+              ],
+              [
+                "MeshLambertMaterial · #b59a6d",
+                17
+              ],
+              [
+                "MeshStandardMaterial · #d0a94f",
+                15
+              ],
+              [
+                "MeshLambertMaterial · #c39a33",
+                13
+              ],
+              [
+                "MeshLambertMaterial · #7a6446",
+                11
+              ],
+              [
+                "MeshLambertMaterial · #5c4f3a",
+                8
+              ],
+              [
+                "MeshLambertMaterial · #f2ead8",
+                8
+              ],
+              [
+                "MeshLambertMaterial · #241a0c",
+                7
+              ],
+              [
+                "MeshLambertMaterial · #9a9382",
+                7
+              ],
+              [
+                "MeshStandardMaterial · #ffffff",
+                6
+              ],
+              [
+                "MeshLambertMaterial · #877c68",
+                5
+              ],
+              [
+                "MeshLambertMaterial · #8a7a5a",
+                5
+              ]
+            ],
+            "topGeos": [
+              [
+                "BufferGeometry",
+                65
+              ],
+              [
+                "BoxGeometry",
+                56
+              ],
+              [
+                "CylinderGeometry",
+                37
+              ],
+              [
+                "PlaneGeometry",
+                19
+              ],
+              [
+                "SphereGeometry",
+                7
+              ],
+              [
+                "IcosahedronGeometry",
+                6
+              ],
+              [
+                "ConeGeometry",
+                6
+              ],
+              [
+                "TorusGeometry",
+                5
+              ],
+              [
+                "RingGeometry",
+                2
+              ],
+              [
+                "CircleGeometry",
+                1
+              ]
+            ]
+          },
+          "errorBanner": {
+            "hidden": true,
+            "display": "none",
+            "text": ""
+          },
+          "horizontalOverflow": false,
+          "consoleErrorsNew": [],
+          "consoleErrorsCumulative": []
+        }
+      ],
+      "failed": false
+    },
+    {
+      "route": "makkah",
+      "view": "phone",
+      "attempts": 1,
+      "closeRows": [
+        {
+          "kind": "close-crop (fix2)",
+          "route": "makkah",
+          "shotId": "house-kind0-lane",
+          "focalSubject": "house variant kind 0 (lane house, Khandamah lane west row east side)",
+          "spatialRelation": "kind0 house east side of Khandamah lane at (16.5,-60) facing west into lane; lane ribbon between rows; kind1/3 houses opposite across lane",
+          "actionTiming": "paused seek at phase index 0 local t=0.5",
+          "builder": "makkah.js:1033-1045 planTown laneZ; :957-1027 houseGeo(0)",
+          "cameraKind": "setCam ground-relative",
+          "requestedCam": {
+            "pSpec": [
+              5.5,
+              -60,
+              2.2
+            ],
+            "lSpec": [
+              16.5,
+              -60,
+              1.6
+            ]
+          },
+          "appliedCam": {
+            "p": [
+              5.5,
+              2.201801136640875,
+              -60
+            ],
+            "l": [
+              16.5,
+              1.6036102105006929,
+              -60
+            ]
+          },
+          "viewport": {
+            "id": "phone",
+            "width": 390,
+            "height": 844,
+            "dsf": 1,
+            "mobile": true
+          },
+          "plate": "inventory11/inv11-close-makkah-house-kind0-lane-phone.jpg",
+          "sha256": "b5ba1ec42a9481d9dbd87bbf7e6048a0d6a9f7e85ef68d0ef98c085ec91117bc",
+          "phaseInfo": {
+            "i": 0,
+            "t": 0.5
+          },
+          "globalFraction": 0.05357142857142857,
+          "camera": {
+            "fov": 52,
+            "aspect": 0.462,
+            "p": [
+              5.5,
+              2.2,
+              -60
+            ],
+            "l": [
+              16.5,
+              1.6,
+              -60
+            ],
+            "mode": "orbit",
+            "tgt": [
+              16.5,
+              1.6,
+              -60
+            ],
+            "r": 11,
+            "az": 3.14,
+            "pol": 1.52,
+            "goal": null,
+            "playing": false,
+            "limits": {
+              "polMin": 0.04,
+              "polMax": 1.545,
+              "rMin": 4.5,
+              "rMax": 300,
+              "pan": 120,
+              "yClear": 0.8
+            }
+          },
+          "render": {
+            "calls": 54,
+            "tris": 443151,
+            "geoms": 119
+          },
+          "sceneStats": {
+            "meshes": 204,
+            "instanced": 96,
+            "points": 9,
+            "topMats": [
+              [
+                "MeshLambertMaterial · #ffffff",
+                61
+              ],
+              [
+                "MeshLambertMaterial · #b59a6d",
+                17
+              ],
+              [
+                "MeshStandardMaterial · #d0a94f",
+                15
+              ],
+              [
+                "MeshLambertMaterial · #c39a33",
+                13
+              ],
+              [
+                "MeshLambertMaterial · #7a6446",
+                11
+              ],
+              [
+                "MeshLambertMaterial · #5c4f3a",
+                8
+              ],
+              [
+                "MeshLambertMaterial · #f2ead8",
+                8
+              ],
+              [
+                "MeshLambertMaterial · #241a0c",
+                7
+              ],
+              [
+                "MeshLambertMaterial · #9a9382",
+                7
+              ],
+              [
+                "MeshStandardMaterial · #ffffff",
+                6
+              ],
+              [
+                "MeshLambertMaterial · #877c68",
+                5
+              ],
+              [
+                "MeshLambertMaterial · #8a7a5a",
+                5
+              ]
+            ],
+            "topGeos": [
+              [
+                "BufferGeometry",
+                65
+              ],
+              [
+                "BoxGeometry",
+                56
+              ],
+              [
+                "CylinderGeometry",
+                37
+              ],
+              [
+                "PlaneGeometry",
+                19
+              ],
+              [
+                "SphereGeometry",
+                7
+              ],
+              [
+                "IcosahedronGeometry",
+                6
+              ],
+              [
+                "ConeGeometry",
+                6
+              ],
+              [
+                "TorusGeometry",
+                5
+              ],
+              [
+                "RingGeometry",
+                2
+              ],
+              [
+                "CircleGeometry",
+                1
+              ]
+            ]
+          },
+          "errorBanner": {
+            "hidden": true,
+            "display": "none",
+            "text": ""
+          },
+          "horizontalOverflow": false,
+          "consoleErrorsNew": [],
+          "consoleErrorsCumulative": []
+        },
+        {
+          "kind": "close-crop (fix2)",
+          "route": "makkah",
+          "shotId": "house-kind1-lane",
+          "focalSubject": "house variant kind 1 (lane house, Khandamah lane)",
+          "spatialRelation": "kind1 house east side of lane at (16.5,-73) facing west; neighbouring kind0/kind2 forms across and along lane",
+          "actionTiming": "paused seek at phase index 0 local t=0.5",
+          "builder": "makkah.js:1033-1045 planTown; :957-1027 houseGeo(1)",
+          "cameraKind": "setCam ground-relative",
+          "requestedCam": {
+            "pSpec": [
+              5.5,
+              -73,
+              2.2
+            ],
+            "lSpec": [
+              16.5,
+              -73,
+              1.6
+            ]
+          },
+          "appliedCam": {
+            "p": [
+              5.5,
+              2.201199465026574,
+              -73
+            ],
+            "l": [
+              16.5,
+              1.602763645538994,
+              -73
+            ]
+          },
+          "viewport": {
+            "id": "phone",
+            "width": 390,
+            "height": 844,
+            "dsf": 1,
+            "mobile": true
+          },
+          "plate": "inventory11/inv11-close-makkah-house-kind1-lane-phone.jpg",
+          "sha256": "69f00d62c1e978b0cea4c06f02783414bdd1d97d711ef3210421bce44b837a19",
+          "phaseInfo": {
+            "i": 0,
+            "t": 0.5
+          },
+          "globalFraction": 0.05357142857142857,
+          "camera": {
+            "fov": 52,
+            "aspect": 0.462,
+            "p": [
+              5.5,
+              2.2,
+              -73
+            ],
+            "l": [
+              16.5,
+              1.6,
+              -73
+            ],
+            "mode": "orbit",
+            "tgt": [
+              16.5,
+              1.6,
+              -73
+            ],
+            "r": 11,
+            "az": 3.14,
+            "pol": 1.52,
+            "goal": null,
+            "playing": false,
+            "limits": {
+              "polMin": 0.04,
+              "polMax": 1.545,
+              "rMin": 4.5,
+              "rMax": 300,
+              "pan": 120,
+              "yClear": 0.8
+            }
+          },
+          "render": {
+            "calls": 54,
+            "tris": 443151,
+            "geoms": 119
+          },
+          "sceneStats": {
+            "meshes": 204,
+            "instanced": 96,
+            "points": 9,
+            "topMats": [
+              [
+                "MeshLambertMaterial · #ffffff",
+                61
+              ],
+              [
+                "MeshLambertMaterial · #b59a6d",
+                17
+              ],
+              [
+                "MeshStandardMaterial · #d0a94f",
+                15
+              ],
+              [
+                "MeshLambertMaterial · #c39a33",
+                13
+              ],
+              [
+                "MeshLambertMaterial · #7a6446",
+                11
+              ],
+              [
+                "MeshLambertMaterial · #5c4f3a",
+                8
+              ],
+              [
+                "MeshLambertMaterial · #f2ead8",
+                8
+              ],
+              [
+                "MeshLambertMaterial · #241a0c",
+                7
+              ],
+              [
+                "MeshLambertMaterial · #9a9382",
+                7
+              ],
+              [
+                "MeshStandardMaterial · #ffffff",
+                6
+              ],
+              [
+                "MeshLambertMaterial · #877c68",
+                5
+              ],
+              [
+                "MeshLambertMaterial · #8a7a5a",
+                5
+              ]
+            ],
+            "topGeos": [
+              [
+                "BufferGeometry",
+                65
+              ],
+              [
+                "BoxGeometry",
+                56
+              ],
+              [
+                "CylinderGeometry",
+                37
+              ],
+              [
+                "PlaneGeometry",
+                19
+              ],
+              [
+                "SphereGeometry",
+                7
+              ],
+              [
+                "IcosahedronGeometry",
+                6
+              ],
+              [
+                "ConeGeometry",
+                6
+              ],
+              [
+                "TorusGeometry",
+                5
+              ],
+              [
+                "RingGeometry",
+                2
+              ],
+              [
+                "CircleGeometry",
+                1
+              ]
+            ]
+          },
+          "errorBanner": {
+            "hidden": true,
+            "display": "none",
+            "text": ""
+          },
+          "horizontalOverflow": false,
+          "consoleErrorsNew": [],
+          "consoleErrorsCumulative": []
+        },
+        {
+          "kind": "close-crop (fix2)",
+          "route": "makkah",
+          "shotId": "house-kind2-lane",
+          "focalSubject": "house variant kind 2 (lane house, road-mouth shifted to x=6.5)",
+          "spatialRelation": "kind2 house west side of lane at (6.5,-73) facing east (road-mouth shift applied); camera in lane looking west",
+          "actionTiming": "paused seek at phase index 0 local t=0.5",
+          "builder": "makkah.js:1037-1042 planTown (kind2, x shift); :957-1027 houseGeo(2)",
+          "cameraKind": "setCam ground-relative",
+          "requestedCam": {
+            "pSpec": [
+              14.5,
+              -73,
+              2.2
+            ],
+            "lSpec": [
+              6.5,
+              -73,
+              1.6
+            ]
+          },
+          "appliedCam": {
+            "p": [
+              14.5,
+              2.202503790010983,
+              -73
+            ],
+            "l": [
+              6.5,
+              1.601351525223294,
+              -73
+            ]
+          },
+          "viewport": {
+            "id": "phone",
+            "width": 390,
+            "height": 844,
+            "dsf": 1,
+            "mobile": true
+          },
+          "plate": "inventory11/inv11-close-makkah-house-kind2-lane-phone.jpg",
+          "sha256": "c0f0f5df788f17982ca57049ff5d4aae88ada890114210e5ee4f45c15fcfddbf",
+          "phaseInfo": {
+            "i": 0,
+            "t": 0.5
+          },
+          "globalFraction": 0.05357142857142857,
+          "camera": {
+            "fov": 52,
+            "aspect": 0.462,
+            "p": [
+              14.5,
+              2.2,
+              -73
+            ],
+            "l": [
+              6.5,
+              1.6,
+              -73
+            ],
+            "mode": "orbit",
+            "tgt": [
+              6.5,
+              1.6,
+              -73
+            ],
+            "r": 8,
+            "az": 0,
+            "pol": 1.5,
+            "goal": null,
+            "playing": false,
+            "limits": {
+              "polMin": 0.04,
+              "polMax": 1.545,
+              "rMin": 4.5,
+              "rMax": 300,
+              "pan": 120,
+              "yClear": 0.8
+            }
+          },
+          "render": {
+            "calls": 53,
+            "tris": 442695,
+            "geoms": 119
+          },
+          "sceneStats": {
+            "meshes": 204,
+            "instanced": 96,
+            "points": 9,
+            "topMats": [
+              [
+                "MeshLambertMaterial · #ffffff",
+                61
+              ],
+              [
+                "MeshLambertMaterial · #b59a6d",
+                17
+              ],
+              [
+                "MeshStandardMaterial · #d0a94f",
+                15
+              ],
+              [
+                "MeshLambertMaterial · #c39a33",
+                13
+              ],
+              [
+                "MeshLambertMaterial · #7a6446",
+                11
+              ],
+              [
+                "MeshLambertMaterial · #5c4f3a",
+                8
+              ],
+              [
+                "MeshLambertMaterial · #f2ead8",
+                8
+              ],
+              [
+                "MeshLambertMaterial · #241a0c",
+                7
+              ],
+              [
+                "MeshLambertMaterial · #9a9382",
+                7
+              ],
+              [
+                "MeshStandardMaterial · #ffffff",
+                6
+              ],
+              [
+                "MeshLambertMaterial · #877c68",
+                5
+              ],
+              [
+                "MeshLambertMaterial · #8a7a5a",
+                5
+              ]
+            ],
+            "topGeos": [
+              [
+                "BufferGeometry",
+                65
+              ],
+              [
+                "BoxGeometry",
+                56
+              ],
+              [
+                "CylinderGeometry",
+                37
+              ],
+              [
+                "PlaneGeometry",
+                19
+              ],
+              [
+                "SphereGeometry",
+                7
+              ],
+              [
+                "IcosahedronGeometry",
+                6
+              ],
+              [
+                "ConeGeometry",
+                6
+              ],
+              [
+                "TorusGeometry",
+                5
+              ],
+              [
+                "RingGeometry",
+                2
+              ],
+              [
+                "CircleGeometry",
+                1
+              ]
+            ]
+          },
+          "errorBanner": {
+            "hidden": true,
+            "display": "none",
+            "text": ""
+          },
+          "horizontalOverflow": false,
+          "consoleErrorsNew": [],
+          "consoleErrorsCumulative": []
+        },
+        {
+          "kind": "close-crop (fix2)",
+          "route": "makkah",
+          "shotId": "house-kind3-lane",
+          "focalSubject": "house variant kind 3 (lane house, largest plan)",
+          "spatialRelation": "kind3 house east side of lane at (24.5,-60) facing west, behind kind0 row; lane and opposite row in foreground",
+          "actionTiming": "paused seek at phase index 0 local t=0.5",
+          "builder": "makkah.js:1033-1045 planTown; :957-1027 houseGeo(3)",
+          "cameraKind": "setCam ground-relative",
+          "requestedCam": {
+            "pSpec": [
+              13.5,
+              -60,
+              2.2
+            ],
+            "lSpec": [
+              24.5,
+              -60,
+              1.6
+            ]
+          },
+          "appliedCam": {
+            "p": [
+              13.5,
+              2.203186639866871,
+              -60
+            ],
+            "l": [
+              24.5,
+              1.6049578996968803,
+              -60
+            ]
+          },
+          "viewport": {
+            "id": "phone",
+            "width": 390,
+            "height": 844,
+            "dsf": 1,
+            "mobile": true
+          },
+          "plate": "inventory11/inv11-close-makkah-house-kind3-lane-phone.jpg",
+          "sha256": "2ad7030f9baf16a122a3d78500c3445d07a13a06fd27248419a802fc99a06c02",
+          "phaseInfo": {
+            "i": 0,
+            "t": 0.5
+          },
+          "globalFraction": 0.05357142857142857,
+          "camera": {
+            "fov": 52,
+            "aspect": 0.462,
+            "p": [
+              13.5,
+              2.2,
+              -60
+            ],
+            "l": [
+              24.5,
+              1.6,
+              -60
+            ],
+            "mode": "orbit",
+            "tgt": [
+              24.5,
+              1.6,
+              -60
+            ],
+            "r": 11,
+            "az": 3.14,
+            "pol": 1.52,
+            "goal": null,
+            "playing": false,
+            "limits": {
+              "polMin": 0.04,
+              "polMax": 1.545,
+              "rMin": 4.5,
+              "rMax": 300,
+              "pan": 120,
+              "yClear": 0.8
+            }
+          },
+          "render": {
+            "calls": 54,
+            "tris": 443151,
+            "geoms": 119
+          },
+          "sceneStats": {
+            "meshes": 204,
+            "instanced": 96,
+            "points": 9,
+            "topMats": [
+              [
+                "MeshLambertMaterial · #ffffff",
+                61
+              ],
+              [
+                "MeshLambertMaterial · #b59a6d",
+                17
+              ],
+              [
+                "MeshStandardMaterial · #d0a94f",
+                15
+              ],
+              [
+                "MeshLambertMaterial · #c39a33",
+                13
+              ],
+              [
+                "MeshLambertMaterial · #7a6446",
+                11
+              ],
+              [
+                "MeshLambertMaterial · #5c4f3a",
+                8
+              ],
+              [
+                "MeshLambertMaterial · #f2ead8",
+                8
+              ],
+              [
+                "MeshLambertMaterial · #241a0c",
+                7
+              ],
+              [
+                "MeshLambertMaterial · #9a9382",
+                7
+              ],
+              [
+                "MeshStandardMaterial · #ffffff",
+                6
+              ],
+              [
+                "MeshLambertMaterial · #877c68",
+                5
+              ],
+              [
+                "MeshLambertMaterial · #8a7a5a",
+                5
+              ]
+            ],
+            "topGeos": [
+              [
+                "BufferGeometry",
+                65
+              ],
+              [
+                "BoxGeometry",
+                56
+              ],
+              [
+                "CylinderGeometry",
+                37
+              ],
+              [
+                "PlaneGeometry",
+                19
+              ],
+              [
+                "SphereGeometry",
+                7
+              ],
+              [
+                "IcosahedronGeometry",
+                6
+              ],
+              [
+                "ConeGeometry",
+                6
+              ],
+              [
+                "TorusGeometry",
+                5
+              ],
+              [
+                "RingGeometry",
+                2
+              ],
+              [
+                "CircleGeometry",
+                1
+              ]
+            ]
+          },
+          "errorBanner": {
+            "hidden": true,
+            "display": "none",
+            "text": ""
+          },
+          "horizontalOverflow": false,
+          "consoleErrorsNew": [],
+          "consoleErrorsCumulative": []
+        },
+        {
+          "kind": "close-crop (fix2)",
+          "route": "makkah",
+          "shotId": "house-great",
+          "focalSubject": "great house (head-taller town house) at (-78,16)",
+          "spatialRelation": "great house west side of town ring; camera east of it looking west; lane houses and ring road around",
+          "actionTiming": "paused seek at phase index 0 local t=0.5",
+          "builder": "makkah.js:1109 greatHouse; :1987 greatHouse(-78,16,12,9,6.4,1)",
+          "cameraKind": "setCam ground-relative",
+          "requestedCam": {
+            "pSpec": [
+              -64,
+              16,
+              2.6
+            ],
+            "lSpec": [
+              -78,
+              16,
+              2.8
+            ]
+          },
+          "appliedCam": {
+            "p": [
+              -64,
+              2.6421089260161827,
+              16
+            ],
+            "l": [
+              -78,
+              2.8758407614004255,
+              16
+            ]
+          },
+          "viewport": {
+            "id": "phone",
+            "width": 390,
+            "height": 844,
+            "dsf": 1,
+            "mobile": true
+          },
+          "plate": "inventory11/inv11-close-makkah-house-great-phone.jpg",
+          "sha256": "d07578659e3269df0b8b5ae36554e9a052ce0fe67fb10b16b0172f61e2d60475",
+          "phaseInfo": {
+            "i": 0,
+            "t": 0.5
+          },
+          "globalFraction": 0.05357142857142857,
+          "camera": {
+            "fov": 52,
+            "aspect": 0.462,
+            "p": [
+              -64,
+              3.1,
+              16
+            ],
+            "l": [
+              -78,
+              2.9,
+              16
+            ],
+            "mode": "orbit",
+            "tgt": [
+              -78,
+              2.9,
+              16
+            ],
+            "r": 14,
+            "az": 0,
+            "pol": 1.54,
+            "goal": null,
+            "playing": false,
+            "limits": {
+              "polMin": 0.04,
+              "polMax": 1.545,
+              "rMin": 4.5,
+              "rMax": 300,
+              "pan": 120,
+              "yClear": 0.8
+            }
+          },
+          "render": {
+            "calls": 54,
+            "tris": 443151,
+            "geoms": 119
+          },
+          "sceneStats": {
+            "meshes": 204,
+            "instanced": 96,
+            "points": 9,
+            "topMats": [
+              [
+                "MeshLambertMaterial · #ffffff",
+                61
+              ],
+              [
+                "MeshLambertMaterial · #b59a6d",
+                17
+              ],
+              [
+                "MeshStandardMaterial · #d0a94f",
+                15
+              ],
+              [
+                "MeshLambertMaterial · #c39a33",
+                13
+              ],
+              [
+                "MeshLambertMaterial · #7a6446",
+                11
+              ],
+              [
+                "MeshLambertMaterial · #5c4f3a",
+                8
+              ],
+              [
+                "MeshLambertMaterial · #f2ead8",
+                8
+              ],
+              [
+                "MeshLambertMaterial · #241a0c",
+                7
+              ],
+              [
+                "MeshLambertMaterial · #9a9382",
+                7
+              ],
+              [
+                "MeshStandardMaterial · #ffffff",
+                6
+              ],
+              [
+                "MeshLambertMaterial · #877c68",
+                5
+              ],
+              [
+                "MeshLambertMaterial · #8a7a5a",
+                5
+              ]
+            ],
+            "topGeos": [
+              [
+                "BufferGeometry",
+                65
+              ],
+              [
+                "BoxGeometry",
+                56
+              ],
+              [
+                "CylinderGeometry",
+                37
+              ],
+              [
+                "PlaneGeometry",
+                19
+              ],
+              [
+                "SphereGeometry",
+                7
+              ],
+              [
+                "IcosahedronGeometry",
+                6
+              ],
+              [
+                "ConeGeometry",
+                6
+              ],
+              [
+                "TorusGeometry",
+                5
+              ],
+              [
+                "RingGeometry",
+                2
+              ],
+              [
+                "CircleGeometry",
+                1
+              ]
+            ]
+          },
+          "errorBanner": {
+            "hidden": true,
+            "display": "none",
+            "text": ""
+          },
+          "horizontalOverflow": false,
+          "consoleErrorsNew": [],
+          "consoleErrorsCumulative": []
+        }
+      ],
+      "failed": false
+    }
+  ]
+}

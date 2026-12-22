@@ -21,3 +21,7 @@ Portrait counterparts use the same filenames ending in `-portrait.png`; all are 
 - Both derivatives use the same skinned geometry and resources as their sources. No static merge, decimation, hidden internal human submesh or face-replacement texture was used.
 
 **Result:** PASS for the delivered **animal** assets against the no-human-face rule. No prohibited human facial content was added. This does not assert Khronos validation, contact correctness, clip quality, final integration safety or owner acceptance.
+
+## Runtime follow-up · 2026-11-27
+
+The later mounted review measured `Object_19` (`Mask`, 16 triangles) at the saddle, where it read as a small red non-anatomical artifact. It is now hidden alongside `Object_18` and `Object_21` in the private runtime; the source GLB and this original source review remain unchanged. The subsequent scale/rider/bit evidence is in `../../../scene-craft/evidence/ensembles/review.md`. No human feature was added or removed by that visibility correction.

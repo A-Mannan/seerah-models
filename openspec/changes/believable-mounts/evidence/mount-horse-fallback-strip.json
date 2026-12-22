@@ -1,0 +1,1606 @@
+{
+  "kind": "horse",
+  "rows": [
+    {
+      "gait": "walk",
+      "step": 0,
+      "viewport": "desktop",
+      "plate": "mount-horse-fallback-walk-cycle-0-desktop.png",
+      "active": "walk",
+      "contacts": [
+        {
+          "leg": "FL",
+          "x": 0.074,
+          "z": 1.878,
+          "ground": 0.214,
+          "footY": 0.2138,
+          "err": -0.0006,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "FR",
+          "x": 0.379,
+          "z": 1.549,
+          "ground": 0.173,
+          "footY": 0.225,
+          "err": 0.0522,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HL",
+          "x": -0.315,
+          "z": 0.963,
+          "ground": 0.084,
+          "footY": 0.0865,
+          "err": 0.0023,
+          "reached": true,
+          "extend": 0.0745
+        },
+        {
+          "leg": "HR",
+          "x": -0.167,
+          "z": 0.264,
+          "ground": 0.027,
+          "footY": 0.0296,
+          "err": 0.0024,
+          "reached": true,
+          "extend": 0.0243
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "gait": "walk",
+      "step": 1,
+      "viewport": "desktop",
+      "plate": "mount-horse-fallback-walk-cycle-1-desktop.png",
+      "active": "walk",
+      "contacts": [
+        {
+          "leg": "FL",
+          "x": 0.017,
+          "z": 1.89,
+          "ground": 0.215,
+          "footY": 0.2146,
+          "err": -0.0004,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "FR",
+          "x": 0.473,
+          "z": 1.916,
+          "ground": 0.227,
+          "footY": 0.2785,
+          "err": 0.051,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HL",
+          "x": -0.373,
+          "z": 0.975,
+          "ground": 0.085,
+          "footY": 0.0871,
+          "err": 0.0025,
+          "reached": true,
+          "extend": 0.0376
+        },
+        {
+          "leg": "HR",
+          "x": -0.219,
+          "z": 0.291,
+          "ground": 0.028,
+          "footY": 0.0329,
+          "err": 0.005,
+          "reached": true,
+          "extend": 0.0388
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "gait": "walk",
+      "step": 2,
+      "viewport": "desktop",
+      "plate": "mount-horse-fallback-walk-cycle-2-desktop.png",
+      "active": "walk",
+      "contacts": [
+        {
+          "leg": "FL",
+          "x": -0.041,
+          "z": 1.902,
+          "ground": 0.216,
+          "footY": 0.2155,
+          "err": -0.0002,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "FR",
+          "x": 0.567,
+          "z": 2.283,
+          "ground": 0.278,
+          "footY": 0.2804,
+          "err": 0.0025,
+          "reached": true,
+          "extend": 0.0104
+        },
+        {
+          "leg": "HL",
+          "x": -0.43,
+          "z": 0.988,
+          "ground": 0.085,
+          "footY": 0.0877,
+          "err": 0.0028,
+          "reached": true,
+          "extend": 0.0163
+        },
+        {
+          "leg": "HR",
+          "x": -0.125,
+          "z": 0.659,
+          "ground": 0.058,
+          "footY": 0.1102,
+          "err": 0.0525,
+          "reached": true,
+          "extend": 0
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "gait": "walk",
+      "step": 3,
+      "viewport": "desktop",
+      "plate": "mount-horse-fallback-walk-cycle-3-desktop.png",
+      "active": "walk",
+      "contacts": [
+        {
+          "leg": "FL",
+          "x": -0.092,
+          "z": 1.929,
+          "ground": 0.219,
+          "footY": 0.2241,
+          "err": 0.0056,
+          "reached": true,
+          "extend": 0.027
+        },
+        {
+          "leg": "FR",
+          "x": 0.509,
+          "z": 2.296,
+          "ground": 0.278,
+          "footY": 0.2784,
+          "err": 0.0001,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HL",
+          "x": -0.487,
+          "z": 1.001,
+          "ground": 0.085,
+          "footY": 0.0885,
+          "err": 0.0032,
+          "reached": true,
+          "extend": 0.0279
+        },
+        {
+          "leg": "HR",
+          "x": -0.031,
+          "z": 1.027,
+          "ground": 0.097,
+          "footY": 0.1485,
+          "err": 0.0516,
+          "reached": true,
+          "extend": 0
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "gait": "walk",
+      "step": 4,
+      "viewport": "desktop",
+      "plate": "mount-horse-fallback-walk-cycle-4-desktop.png",
+      "active": "walk",
+      "contacts": [
+        {
+          "leg": "FL",
+          "x": 0.002,
+          "z": 2.297,
+          "ground": 0.269,
+          "footY": 0.3218,
+          "err": 0.0531,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "FR",
+          "x": 0.452,
+          "z": 2.309,
+          "ground": 0.279,
+          "footY": 0.2792,
+          "err": 0.0005,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HL",
+          "x": -0.545,
+          "z": 1.013,
+          "ground": 0.086,
+          "footY": 0.0892,
+          "err": 0.0036,
+          "reached": true,
+          "extend": 0.0568
+        },
+        {
+          "leg": "HR",
+          "x": 0.063,
+          "z": 1.394,
+          "ground": 0.145,
+          "footY": 0.1486,
+          "err": 0.0033,
+          "reached": true,
+          "extend": 0.0711
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "gait": "walk",
+      "step": 5,
+      "viewport": "desktop",
+      "plate": "mount-horse-fallback-walk-cycle-5-desktop.png",
+      "active": "walk",
+      "contacts": [
+        {
+          "leg": "FL",
+          "x": 0.096,
+          "z": 2.665,
+          "ground": 0.306,
+          "footY": 0.3577,
+          "err": 0.0515,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "FR",
+          "x": 0.395,
+          "z": 2.322,
+          "ground": 0.279,
+          "footY": 0.2792,
+          "err": 0.0001,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HL",
+          "x": -0.596,
+          "z": 1.04,
+          "ground": 0.088,
+          "footY": 0.0934,
+          "err": 0.0057,
+          "reached": true,
+          "extend": 0.0805
+        },
+        {
+          "leg": "HR",
+          "x": 0.005,
+          "z": 1.407,
+          "ground": 0.146,
+          "footY": 0.1489,
+          "err": 0.0031,
+          "reached": true,
+          "extend": 0.0402
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "gait": "walk",
+      "step": 6,
+      "viewport": "desktop",
+      "plate": "mount-horse-fallback-walk-cycle-6-desktop.png",
+      "active": "walk",
+      "contacts": [
+        {
+          "leg": "FL",
+          "x": 0.189,
+          "z": 3.033,
+          "ground": 0.324,
+          "footY": 0.3269,
+          "err": 0.0027,
+          "reached": true,
+          "extend": 0.0532
+        },
+        {
+          "leg": "FR",
+          "x": 0.337,
+          "z": 2.334,
+          "ground": 0.28,
+          "footY": 0.2793,
+          "err": -0.0002,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HL",
+          "x": -0.503,
+          "z": 1.407,
+          "ground": 0.136,
+          "footY": 0.1888,
+          "err": 0.0526,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HR",
+          "x": -0.052,
+          "z": 1.419,
+          "ground": 0.146,
+          "footY": 0.1492,
+          "err": 0.0029,
+          "reached": true,
+          "extend": 0.0264
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "gait": "walk",
+      "step": 7,
+      "viewport": "desktop",
+      "plate": "mount-horse-fallback-walk-cycle-7-desktop.png",
+      "active": "walk",
+      "contacts": [
+        {
+          "leg": "FL",
+          "x": 0.132,
+          "z": 3.046,
+          "ground": 0.323,
+          "footY": 0.3259,
+          "err": 0.0026,
+          "reached": true,
+          "extend": 0.0278
+        },
+        {
+          "leg": "FR",
+          "x": 0.286,
+          "z": 2.361,
+          "ground": 0.282,
+          "footY": 0.2867,
+          "err": 0.0051,
+          "reached": true,
+          "extend": 0.0263
+        },
+        {
+          "leg": "HL",
+          "x": -0.409,
+          "z": 1.774,
+          "ground": 0.19,
+          "footY": 0.2415,
+          "err": 0.0512,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HR",
+          "x": -0.11,
+          "z": 1.43,
+          "ground": 0.147,
+          "footY": 0.1496,
+          "err": 0.0027,
+          "reached": true,
+          "extend": 0.0467
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "gait": "gallop",
+      "step": 0,
+      "viewport": "desktop",
+      "plate": "mount-horse-fallback-gallop-cycle-0-desktop.png",
+      "active": "gallop",
+      "contacts": [
+        {
+          "leg": "FL",
+          "x": -0.059,
+          "z": 2.485,
+          "ground": 0.288,
+          "footY": 0.3475,
+          "err": 0.0596,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "FR",
+          "x": 0.374,
+          "z": 2.456,
+          "ground": 0.293,
+          "footY": 0.413,
+          "err": 0.1197,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HL",
+          "x": -0.31,
+          "z": 1.894,
+          "ground": 0.209,
+          "footY": 0.212,
+          "err": 0.0027,
+          "reached": true,
+          "extend": 0.0285
+        },
+        {
+          "leg": "HR",
+          "x": -0.031,
+          "z": 1.504,
+          "ground": 0.159,
+          "footY": 0.1586,
+          "err": -0.0001,
+          "reached": true,
+          "extend": 0
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "gait": "gallop",
+      "step": 1,
+      "viewport": "desktop",
+      "plate": "mount-horse-fallback-gallop-cycle-1-desktop.png",
+      "active": "gallop",
+      "contacts": [
+        {
+          "leg": "FL",
+          "x": -0.002,
+          "z": 2.883,
+          "ground": 0.317,
+          "footY": 0.4379,
+          "err": 0.1214,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "FR",
+          "x": 0.431,
+          "z": 2.854,
+          "ground": 0.324,
+          "footY": 0.4628,
+          "err": 0.1392,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HL",
+          "x": -0.413,
+          "z": 1.915,
+          "ground": 0.21,
+          "footY": 0.2101,
+          "err": -0.0003,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HR",
+          "x": -0.133,
+          "z": 1.525,
+          "ground": 0.16,
+          "footY": 0.1593,
+          "err": -0.0003,
+          "reached": true,
+          "extend": 0
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "gait": "gallop",
+      "step": 2,
+      "viewport": "desktop",
+      "plate": "mount-horse-fallback-gallop-cycle-2-desktop.png",
+      "active": "gallop",
+      "contacts": [
+        {
+          "leg": "FL",
+          "x": 0.056,
+          "z": 3.282,
+          "ground": 0.32,
+          "footY": 0.4595,
+          "err": 0.1392,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "FR",
+          "x": 0.489,
+          "z": 3.253,
+          "ground": 0.329,
+          "footY": 0.4373,
+          "err": 0.1081,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HL",
+          "x": -0.515,
+          "z": 1.935,
+          "ground": 0.211,
+          "footY": 0.2113,
+          "err": -0.0001,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HR",
+          "x": -0.222,
+          "z": 1.575,
+          "ground": 0.165,
+          "footY": 0.1747,
+          "err": 0.0097,
+          "reached": true,
+          "extend": 0.03
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "gait": "gallop",
+      "step": 3,
+      "viewport": "desktop",
+      "plate": "mount-horse-fallback-gallop-cycle-3-desktop.png",
+      "active": "gallop",
+      "contacts": [
+        {
+          "leg": "FL",
+          "x": 0.113,
+          "z": 3.682,
+          "ground": 0.301,
+          "footY": 0.4066,
+          "err": 0.106,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "FR",
+          "x": 0.546,
+          "z": 3.653,
+          "ground": 0.311,
+          "footY": 0.3483,
+          "err": 0.0373,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HL",
+          "x": -0.598,
+          "z": 2.001,
+          "ground": 0.219,
+          "footY": 0.2322,
+          "err": 0.0132,
+          "reached": true,
+          "extend": 0.0462
+        },
+        {
+          "leg": "HR",
+          "x": -0.165,
+          "z": 1.972,
+          "ground": 0.223,
+          "footY": 0.3092,
+          "err": 0.0861,
+          "reached": true,
+          "extend": 0
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "gait": "gallop",
+      "step": 4,
+      "viewport": "desktop",
+      "plate": "mount-horse-fallback-gallop-cycle-4-desktop.png",
+      "active": "gallop",
+      "contacts": [
+        {
+          "leg": "FL",
+          "x": 0.171,
+          "z": 4.081,
+          "ground": 0.265,
+          "footY": 0.2994,
+          "err": 0.034,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "FR",
+          "x": 0.514,
+          "z": 3.84,
+          "ground": 0.295,
+          "footY": 0.2951,
+          "err": 0,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HL",
+          "x": -0.54,
+          "z": 2.398,
+          "ground": 0.27,
+          "footY": 0.3587,
+          "err": 0.0888,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HR",
+          "x": -0.107,
+          "z": 2.369,
+          "ground": 0.275,
+          "footY": 0.4089,
+          "err": 0.134,
+          "reached": true,
+          "extend": 0
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "gait": "gallop",
+      "step": 5,
+      "viewport": "desktop",
+      "plate": "mount-horse-fallback-gallop-cycle-5-desktop.png",
+      "active": "gallop",
+      "contacts": [
+        {
+          "leg": "FL",
+          "x": 0.133,
+          "z": 4.253,
+          "ground": 0.247,
+          "footY": 0.2469,
+          "err": 0,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "FR",
+          "x": 0.412,
+          "z": 3.861,
+          "ground": 0.291,
+          "footY": 0.2914,
+          "err": 0,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HL",
+          "x": -0.483,
+          "z": 2.797,
+          "ground": 0.303,
+          "footY": 0.4384,
+          "err": 0.135,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HR",
+          "x": -0.05,
+          "z": 2.768,
+          "ground": 0.31,
+          "footY": 0.443,
+          "err": 0.133,
+          "reached": true,
+          "extend": 0
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "gait": "gallop",
+      "step": 6,
+      "viewport": "desktop",
+      "plate": "mount-horse-fallback-gallop-cycle-6-desktop.png",
+      "active": "gallop",
+      "contacts": [
+        {
+          "leg": "FL",
+          "x": 0.03,
+          "z": 4.273,
+          "ground": 0.243,
+          "footY": 0.2428,
+          "err": 0.0001,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "FR",
+          "x": 0.31,
+          "z": 3.881,
+          "ground": 0.288,
+          "footY": 0.2876,
+          "err": 0.0001,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HL",
+          "x": -0.425,
+          "z": 3.196,
+          "ground": 0.313,
+          "footY": 0.4446,
+          "err": 0.1319,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HR",
+          "x": 0.008,
+          "z": 3.167,
+          "ground": 0.321,
+          "footY": 0.4047,
+          "err": 0.0835,
+          "reached": true,
+          "extend": 0
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "gait": "gallop",
+      "step": 7,
+      "viewport": "desktop",
+      "plate": "mount-horse-fallback-gallop-cycle-7-desktop.png",
+      "active": "gallop",
+      "contacts": [
+        {
+          "leg": "FL",
+          "x": -0.072,
+          "z": 4.294,
+          "ground": 0.239,
+          "footY": 0.2385,
+          "err": -0.0002,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "FR",
+          "x": 0.316,
+          "z": 4.159,
+          "ground": 0.26,
+          "footY": 0.3167,
+          "err": 0.0566,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HL",
+          "x": -0.368,
+          "z": 3.595,
+          "ground": 0.298,
+          "footY": 0.3781,
+          "err": 0.0804,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HR",
+          "x": 0.065,
+          "z": 3.565,
+          "ground": 0.308,
+          "footY": 0.3111,
+          "err": 0.0033,
+          "reached": true,
+          "extend": 0
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "gait": "walk",
+      "step": 0,
+      "viewport": "portrait",
+      "plate": "mount-horse-fallback-walk-cycle-0-portrait.png",
+      "active": "walk",
+      "contacts": [
+        {
+          "leg": "FL",
+          "x": 0.074,
+          "z": 1.878,
+          "ground": 0.214,
+          "footY": 0.2138,
+          "err": -0.0006,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "FR",
+          "x": 0.379,
+          "z": 1.549,
+          "ground": 0.173,
+          "footY": 0.225,
+          "err": 0.0522,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HL",
+          "x": -0.315,
+          "z": 0.963,
+          "ground": 0.084,
+          "footY": 0.0865,
+          "err": 0.0023,
+          "reached": true,
+          "extend": 0.0745
+        },
+        {
+          "leg": "HR",
+          "x": -0.167,
+          "z": 0.264,
+          "ground": 0.027,
+          "footY": 0.0296,
+          "err": 0.0024,
+          "reached": true,
+          "extend": 0.0243
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "gait": "walk",
+      "step": 1,
+      "viewport": "portrait",
+      "plate": "mount-horse-fallback-walk-cycle-1-portrait.png",
+      "active": "walk",
+      "contacts": [
+        {
+          "leg": "FL",
+          "x": 0.017,
+          "z": 1.89,
+          "ground": 0.215,
+          "footY": 0.2146,
+          "err": -0.0004,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "FR",
+          "x": 0.473,
+          "z": 1.916,
+          "ground": 0.227,
+          "footY": 0.2785,
+          "err": 0.051,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HL",
+          "x": -0.373,
+          "z": 0.975,
+          "ground": 0.085,
+          "footY": 0.0871,
+          "err": 0.0025,
+          "reached": true,
+          "extend": 0.0376
+        },
+        {
+          "leg": "HR",
+          "x": -0.219,
+          "z": 0.291,
+          "ground": 0.028,
+          "footY": 0.0329,
+          "err": 0.005,
+          "reached": true,
+          "extend": 0.0388
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "gait": "walk",
+      "step": 2,
+      "viewport": "portrait",
+      "plate": "mount-horse-fallback-walk-cycle-2-portrait.png",
+      "active": "walk",
+      "contacts": [
+        {
+          "leg": "FL",
+          "x": -0.041,
+          "z": 1.902,
+          "ground": 0.216,
+          "footY": 0.2155,
+          "err": -0.0002,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "FR",
+          "x": 0.567,
+          "z": 2.283,
+          "ground": 0.278,
+          "footY": 0.2804,
+          "err": 0.0025,
+          "reached": true,
+          "extend": 0.0104
+        },
+        {
+          "leg": "HL",
+          "x": -0.43,
+          "z": 0.988,
+          "ground": 0.085,
+          "footY": 0.0877,
+          "err": 0.0028,
+          "reached": true,
+          "extend": 0.0163
+        },
+        {
+          "leg": "HR",
+          "x": -0.125,
+          "z": 0.659,
+          "ground": 0.058,
+          "footY": 0.1102,
+          "err": 0.0525,
+          "reached": true,
+          "extend": 0
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "gait": "walk",
+      "step": 3,
+      "viewport": "portrait",
+      "plate": "mount-horse-fallback-walk-cycle-3-portrait.png",
+      "active": "walk",
+      "contacts": [
+        {
+          "leg": "FL",
+          "x": -0.092,
+          "z": 1.929,
+          "ground": 0.219,
+          "footY": 0.2241,
+          "err": 0.0056,
+          "reached": true,
+          "extend": 0.027
+        },
+        {
+          "leg": "FR",
+          "x": 0.509,
+          "z": 2.296,
+          "ground": 0.278,
+          "footY": 0.2784,
+          "err": 0.0001,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HL",
+          "x": -0.487,
+          "z": 1.001,
+          "ground": 0.085,
+          "footY": 0.0885,
+          "err": 0.0032,
+          "reached": true,
+          "extend": 0.0279
+        },
+        {
+          "leg": "HR",
+          "x": -0.031,
+          "z": 1.027,
+          "ground": 0.097,
+          "footY": 0.1485,
+          "err": 0.0516,
+          "reached": true,
+          "extend": 0
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "gait": "walk",
+      "step": 4,
+      "viewport": "portrait",
+      "plate": "mount-horse-fallback-walk-cycle-4-portrait.png",
+      "active": "walk",
+      "contacts": [
+        {
+          "leg": "FL",
+          "x": 0.002,
+          "z": 2.297,
+          "ground": 0.269,
+          "footY": 0.3218,
+          "err": 0.0531,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "FR",
+          "x": 0.452,
+          "z": 2.309,
+          "ground": 0.279,
+          "footY": 0.2792,
+          "err": 0.0005,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HL",
+          "x": -0.545,
+          "z": 1.013,
+          "ground": 0.086,
+          "footY": 0.0892,
+          "err": 0.0036,
+          "reached": true,
+          "extend": 0.0568
+        },
+        {
+          "leg": "HR",
+          "x": 0.063,
+          "z": 1.394,
+          "ground": 0.145,
+          "footY": 0.1486,
+          "err": 0.0033,
+          "reached": true,
+          "extend": 0.0711
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "gait": "walk",
+      "step": 5,
+      "viewport": "portrait",
+      "plate": "mount-horse-fallback-walk-cycle-5-portrait.png",
+      "active": "walk",
+      "contacts": [
+        {
+          "leg": "FL",
+          "x": 0.096,
+          "z": 2.665,
+          "ground": 0.306,
+          "footY": 0.3577,
+          "err": 0.0515,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "FR",
+          "x": 0.395,
+          "z": 2.322,
+          "ground": 0.279,
+          "footY": 0.2792,
+          "err": 0.0001,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HL",
+          "x": -0.596,
+          "z": 1.04,
+          "ground": 0.088,
+          "footY": 0.0934,
+          "err": 0.0057,
+          "reached": true,
+          "extend": 0.0805
+        },
+        {
+          "leg": "HR",
+          "x": 0.005,
+          "z": 1.407,
+          "ground": 0.146,
+          "footY": 0.1489,
+          "err": 0.0031,
+          "reached": true,
+          "extend": 0.0402
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "gait": "walk",
+      "step": 6,
+      "viewport": "portrait",
+      "plate": "mount-horse-fallback-walk-cycle-6-portrait.png",
+      "active": "walk",
+      "contacts": [
+        {
+          "leg": "FL",
+          "x": 0.189,
+          "z": 3.033,
+          "ground": 0.324,
+          "footY": 0.3269,
+          "err": 0.0027,
+          "reached": true,
+          "extend": 0.0532
+        },
+        {
+          "leg": "FR",
+          "x": 0.337,
+          "z": 2.334,
+          "ground": 0.28,
+          "footY": 0.2793,
+          "err": -0.0002,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HL",
+          "x": -0.503,
+          "z": 1.407,
+          "ground": 0.136,
+          "footY": 0.1888,
+          "err": 0.0526,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HR",
+          "x": -0.052,
+          "z": 1.419,
+          "ground": 0.146,
+          "footY": 0.1492,
+          "err": 0.0029,
+          "reached": true,
+          "extend": 0.0264
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "gait": "walk",
+      "step": 7,
+      "viewport": "portrait",
+      "plate": "mount-horse-fallback-walk-cycle-7-portrait.png",
+      "active": "walk",
+      "contacts": [
+        {
+          "leg": "FL",
+          "x": 0.132,
+          "z": 3.046,
+          "ground": 0.323,
+          "footY": 0.3259,
+          "err": 0.0026,
+          "reached": true,
+          "extend": 0.0278
+        },
+        {
+          "leg": "FR",
+          "x": 0.286,
+          "z": 2.361,
+          "ground": 0.282,
+          "footY": 0.2867,
+          "err": 0.0051,
+          "reached": true,
+          "extend": 0.0263
+        },
+        {
+          "leg": "HL",
+          "x": -0.409,
+          "z": 1.774,
+          "ground": 0.19,
+          "footY": 0.2415,
+          "err": 0.0512,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HR",
+          "x": -0.11,
+          "z": 1.43,
+          "ground": 0.147,
+          "footY": 0.1496,
+          "err": 0.0027,
+          "reached": true,
+          "extend": 0.0467
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "gait": "gallop",
+      "step": 0,
+      "viewport": "portrait",
+      "plate": "mount-horse-fallback-gallop-cycle-0-portrait.png",
+      "active": "gallop",
+      "contacts": [
+        {
+          "leg": "FL",
+          "x": -0.059,
+          "z": 2.485,
+          "ground": 0.288,
+          "footY": 0.3475,
+          "err": 0.0596,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "FR",
+          "x": 0.374,
+          "z": 2.456,
+          "ground": 0.293,
+          "footY": 0.413,
+          "err": 0.1197,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HL",
+          "x": -0.31,
+          "z": 1.894,
+          "ground": 0.209,
+          "footY": 0.212,
+          "err": 0.0027,
+          "reached": true,
+          "extend": 0.0285
+        },
+        {
+          "leg": "HR",
+          "x": -0.031,
+          "z": 1.504,
+          "ground": 0.159,
+          "footY": 0.1586,
+          "err": -0.0001,
+          "reached": true,
+          "extend": 0
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "gait": "gallop",
+      "step": 1,
+      "viewport": "portrait",
+      "plate": "mount-horse-fallback-gallop-cycle-1-portrait.png",
+      "active": "gallop",
+      "contacts": [
+        {
+          "leg": "FL",
+          "x": -0.002,
+          "z": 2.883,
+          "ground": 0.317,
+          "footY": 0.4379,
+          "err": 0.1214,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "FR",
+          "x": 0.431,
+          "z": 2.854,
+          "ground": 0.324,
+          "footY": 0.4628,
+          "err": 0.1392,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HL",
+          "x": -0.413,
+          "z": 1.915,
+          "ground": 0.21,
+          "footY": 0.2101,
+          "err": -0.0003,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HR",
+          "x": -0.133,
+          "z": 1.525,
+          "ground": 0.16,
+          "footY": 0.1593,
+          "err": -0.0003,
+          "reached": true,
+          "extend": 0
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "gait": "gallop",
+      "step": 2,
+      "viewport": "portrait",
+      "plate": "mount-horse-fallback-gallop-cycle-2-portrait.png",
+      "active": "gallop",
+      "contacts": [
+        {
+          "leg": "FL",
+          "x": 0.056,
+          "z": 3.282,
+          "ground": 0.32,
+          "footY": 0.4595,
+          "err": 0.1392,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "FR",
+          "x": 0.489,
+          "z": 3.253,
+          "ground": 0.329,
+          "footY": 0.4373,
+          "err": 0.1081,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HL",
+          "x": -0.515,
+          "z": 1.935,
+          "ground": 0.211,
+          "footY": 0.2113,
+          "err": -0.0001,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HR",
+          "x": -0.222,
+          "z": 1.575,
+          "ground": 0.165,
+          "footY": 0.1747,
+          "err": 0.0097,
+          "reached": true,
+          "extend": 0.03
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "gait": "gallop",
+      "step": 3,
+      "viewport": "portrait",
+      "plate": "mount-horse-fallback-gallop-cycle-3-portrait.png",
+      "active": "gallop",
+      "contacts": [
+        {
+          "leg": "FL",
+          "x": 0.113,
+          "z": 3.682,
+          "ground": 0.301,
+          "footY": 0.4066,
+          "err": 0.106,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "FR",
+          "x": 0.546,
+          "z": 3.653,
+          "ground": 0.311,
+          "footY": 0.3483,
+          "err": 0.0373,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HL",
+          "x": -0.598,
+          "z": 2.001,
+          "ground": 0.219,
+          "footY": 0.2322,
+          "err": 0.0132,
+          "reached": true,
+          "extend": 0.0462
+        },
+        {
+          "leg": "HR",
+          "x": -0.165,
+          "z": 1.972,
+          "ground": 0.223,
+          "footY": 0.3092,
+          "err": 0.0861,
+          "reached": true,
+          "extend": 0
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "gait": "gallop",
+      "step": 4,
+      "viewport": "portrait",
+      "plate": "mount-horse-fallback-gallop-cycle-4-portrait.png",
+      "active": "gallop",
+      "contacts": [
+        {
+          "leg": "FL",
+          "x": 0.171,
+          "z": 4.081,
+          "ground": 0.265,
+          "footY": 0.2994,
+          "err": 0.034,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "FR",
+          "x": 0.514,
+          "z": 3.84,
+          "ground": 0.295,
+          "footY": 0.2951,
+          "err": 0,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HL",
+          "x": -0.54,
+          "z": 2.398,
+          "ground": 0.27,
+          "footY": 0.3587,
+          "err": 0.0888,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HR",
+          "x": -0.107,
+          "z": 2.369,
+          "ground": 0.275,
+          "footY": 0.4089,
+          "err": 0.134,
+          "reached": true,
+          "extend": 0
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "gait": "gallop",
+      "step": 5,
+      "viewport": "portrait",
+      "plate": "mount-horse-fallback-gallop-cycle-5-portrait.png",
+      "active": "gallop",
+      "contacts": [
+        {
+          "leg": "FL",
+          "x": 0.133,
+          "z": 4.253,
+          "ground": 0.247,
+          "footY": 0.2469,
+          "err": 0,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "FR",
+          "x": 0.412,
+          "z": 3.861,
+          "ground": 0.291,
+          "footY": 0.2914,
+          "err": 0,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HL",
+          "x": -0.483,
+          "z": 2.797,
+          "ground": 0.303,
+          "footY": 0.4384,
+          "err": 0.135,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HR",
+          "x": -0.05,
+          "z": 2.768,
+          "ground": 0.31,
+          "footY": 0.443,
+          "err": 0.133,
+          "reached": true,
+          "extend": 0
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "gait": "gallop",
+      "step": 6,
+      "viewport": "portrait",
+      "plate": "mount-horse-fallback-gallop-cycle-6-portrait.png",
+      "active": "gallop",
+      "contacts": [
+        {
+          "leg": "FL",
+          "x": 0.03,
+          "z": 4.273,
+          "ground": 0.243,
+          "footY": 0.2428,
+          "err": 0.0001,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "FR",
+          "x": 0.31,
+          "z": 3.881,
+          "ground": 0.288,
+          "footY": 0.2876,
+          "err": 0.0001,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HL",
+          "x": -0.425,
+          "z": 3.196,
+          "ground": 0.313,
+          "footY": 0.4446,
+          "err": 0.1319,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HR",
+          "x": 0.008,
+          "z": 3.167,
+          "ground": 0.321,
+          "footY": 0.4047,
+          "err": 0.0835,
+          "reached": true,
+          "extend": 0
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "gait": "gallop",
+      "step": 7,
+      "viewport": "portrait",
+      "plate": "mount-horse-fallback-gallop-cycle-7-portrait.png",
+      "active": "gallop",
+      "contacts": [
+        {
+          "leg": "FL",
+          "x": -0.072,
+          "z": 4.294,
+          "ground": 0.239,
+          "footY": 0.2385,
+          "err": -0.0002,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "FR",
+          "x": 0.316,
+          "z": 4.159,
+          "ground": 0.26,
+          "footY": 0.3167,
+          "err": 0.0566,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HL",
+          "x": -0.368,
+          "z": 3.595,
+          "ground": 0.298,
+          "footY": 0.3781,
+          "err": 0.0804,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HR",
+          "x": 0.065,
+          "z": 3.565,
+          "ground": 0.308,
+          "footY": 0.3111,
+          "err": 0.0033,
+          "reached": true,
+          "extend": 0
+        }
+      ],
+      "consoleErrors": []
+    }
+  ],
+  "consoleErrors": []
+}

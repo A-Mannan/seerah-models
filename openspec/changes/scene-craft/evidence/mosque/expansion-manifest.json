@@ -1,0 +1,216 @@
+{
+  "mode": "masjid-expansion-manifest",
+  "date": "2026-12-09",
+  "files": [
+    {
+      "path": ".taste-skill/scene-craft-masjid-expansion.js",
+      "bytes": 127555,
+      "sha256": "6fc361ef4c2102787932d2084cc631cd3c7ac0d94517ffa2ebf54d30d20fc8db"
+    },
+    {
+      "path": ".taste-skill/scene-craft-masjid-early.js",
+      "bytes": 122600,
+      "sha256": "63ec0b971ac11377902400750cae44990d68f77b953687048e6a55f177b2410c"
+    },
+    {
+      "path": ".taste-skill/scene-craft-current-engine.js",
+      "bytes": 203940,
+      "sha256": "f642a1421e77436d3615ccb259639b47a96a2b923e827efb5dd766e14cc59b85"
+    },
+    {
+      "path": ".taste-skill/probe-scene-craft-masjid-expansion.mjs",
+      "bytes": 9155,
+      "sha256": "5d330216e82c87d6dae011f3cbf43c8938a1f04dca4e16f713b0ea2926e3d30c"
+    },
+    {
+      "path": ".taste-skill/probe-scene-craft-masjid-expansion-signatures.mjs",
+      "bytes": 5770,
+      "sha256": "bf16467a3d228c99bfa5a7f38dad51dc87571ba37c9d225b2599f97c10ddf581"
+    },
+    {
+      "path": ".taste-skill/probe-scene-craft-masjid-expansion-arch.mjs",
+      "bytes": 3860,
+      "sha256": "203e225c2451a28742017301f89582324a3a8d3a9a6754aa5c510e43636006a5"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/expansion-arch.json",
+      "bytes": 2218,
+      "sha256": "82f5b84aa5afcc46d37f148db498c2fc0bd4d46c43a7ade750f27b87ce0ecea2"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/expansion-era10-desktop.jpg",
+      "bytes": 231836,
+      "sha256": "eb4487c36170f5a331595a255c6c5d2806a80f2d9e13ae10096e7131693897fe"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/expansion-era10-detail-desktop.jpg",
+      "bytes": 185456,
+      "sha256": "bd4cf80d32c72b553884a03c48e670cbd1389e0bfb0c5db2679c18414299d9bb"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/expansion-era10-detail-portrait.jpg",
+      "bytes": 61793,
+      "sha256": "024d7b83bdde649b3263e709ab0ab61f9f05155eb0672f43aeb9f74b09472894"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/expansion-era10-portrait.jpg",
+      "bytes": 80780,
+      "sha256": "a87dbda5dcc623894392542ca5c45c0699c8eeafd4fea3e7ba9e04efb8bb2276"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/expansion-era4-desktop.jpg",
+      "bytes": 222423,
+      "sha256": "496d03c24d1cbaf9909ee1c11345f1de3f95b7bf8ffd552241ac12e95253b267"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/expansion-era4-detail-desktop.jpg",
+      "bytes": 228277,
+      "sha256": "4b7a071e8b36d36e031480bd80af4f149f27c07be250dbd69986e0e179966f6a"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/expansion-era4-detail-portrait.jpg",
+      "bytes": 65381,
+      "sha256": "372cacdfbe58d9ac38afc1fe94941a28900c3ae95f7e8e7a04efc5308c76a9ad"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/expansion-era4-portrait.jpg",
+      "bytes": 63787,
+      "sha256": "56453438813734ae5f8917a7a3356864fceceff1e2ebea2665e77d0429b8e853"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/expansion-era5-desktop.jpg",
+      "bytes": 218488,
+      "sha256": "798e23baaefe9c7c22ce2df691e72798408fbea3a89c626d44acfe6dcb38d5a3"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/expansion-era5-detail-desktop.jpg",
+      "bytes": 249030,
+      "sha256": "2f3e2b0bc45989ef530ff5a29eba72f980e85e63ed5084f6ae206b9168189206"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/expansion-era5-detail-portrait.jpg",
+      "bytes": 68646,
+      "sha256": "8e426f8a65533bcf0153c0921cc2e93b8d13335db7c3ce13a2768307620ad1a6"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/expansion-era5-portrait.jpg",
+      "bytes": 67531,
+      "sha256": "8882d8b7f1d697fd89f1a6fbc12631def0cabeb98f23f5c535dd9a6576043921"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/expansion-era6-arch-desktop.jpg",
+      "bytes": 165907,
+      "sha256": "5e7ecc4104ac6cfb0cd56c2a0b8ed6a0ef8d2a6516faab2b942a395ed02c5883"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/expansion-era6-arch-portrait.jpg",
+      "bytes": 58449,
+      "sha256": "c44f42bb5f492a8324bd4c6f817a5075a9f5d90d7bf4c55257347c0a8dc5ad4d"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/expansion-era6-desktop.jpg",
+      "bytes": 215859,
+      "sha256": "fa62b1de25c92e3f632b3a3d96e237807dca3edd58658d2252ab650155a70838"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/expansion-era6-detail-desktop.jpg",
+      "bytes": 212010,
+      "sha256": "287029466cf109d5c49942b771f65171a64f945fdf1b60893b10f0cebe4b9e4f"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/expansion-era6-detail-portrait.jpg",
+      "bytes": 59347,
+      "sha256": "137a055f194180cd3a3f96f21cc392ff4c0fa1b74d517a5846fa5fb79514eb90"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/expansion-era6-portrait.jpg",
+      "bytes": 95310,
+      "sha256": "cbd775c4fe1b07fdb35d25b49a68edc3a1c2dc8d1d2d15b5499c28c480e651ca"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/expansion-era7-desktop.jpg",
+      "bytes": 210296,
+      "sha256": "916c401612cafe8c00bd377401cb6fab783f57c5ee0f3e05bc627a98acb1eb3e"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/expansion-era7-detail-desktop.jpg",
+      "bytes": 171561,
+      "sha256": "09b2dc0b4025fd0888a378ced6201b6537e41049fa1f89e3ecd9a9824acaf4dc"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/expansion-era7-detail-portrait.jpg",
+      "bytes": 52313,
+      "sha256": "c88e05d7424446c958f553f1a85ee7bfbbb37c0aab9f40aa89ca357934702932"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/expansion-era7-portrait.jpg",
+      "bytes": 66280,
+      "sha256": "392486f8ba9fe336eb4b3b0c296de4b8b8c1690244c8e1ecae3771aea993c6e1"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/expansion-era8-desktop.jpg",
+      "bytes": 216865,
+      "sha256": "81a9efecdb817d62c7c9a716cf99287e0d3700e1dc1a47979e1c1ee4007f9c5f"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/expansion-era8-detail-desktop.jpg",
+      "bytes": 159906,
+      "sha256": "d3bff8c40d6a4c595ef5a2a5898ab12b8bb516851832da92f760d0188057a93f"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/expansion-era8-detail-portrait.jpg",
+      "bytes": 48755,
+      "sha256": "1338ad8d26b5073994ccce8242b4b3a613a5bdea1397e415ecfda199e8901d3d"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/expansion-era8-portrait.jpg",
+      "bytes": 66845,
+      "sha256": "3bf8f6810868a63dcc3ef85391e571dd768249ae97022828b1c427c1d9132956"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/expansion-era9-arch-desktop.jpg",
+      "bytes": 163390,
+      "sha256": "fb5a4f60f07e9eb9e6ca1ffe9608fe9b30664d7cf64a49d881596231423bedc2"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/expansion-era9-arch-portrait.jpg",
+      "bytes": 58836,
+      "sha256": "de19425f2fc53041bdfa2c14e372a7ee600667e959604e9a6cc6148706229856"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/expansion-era9-desktop.jpg",
+      "bytes": 238848,
+      "sha256": "c8957df7256bba540027e5f7881db91bfdfd7d5cc1b75acc37eae98b86d3ab86"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/expansion-era9-detail-desktop.jpg",
+      "bytes": 199887,
+      "sha256": "37a23f0441e0851b9f87c71a4ad26dbc7191543aef8a6d085a3ee24abccef027"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/expansion-era9-detail-portrait.jpg",
+      "bytes": 69325,
+      "sha256": "ff4d5e19fd5a75c79ead3d00d42b709b757fc6203a74ddc6b2c2aa008b27c7d2"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/expansion-era9-portrait.jpg",
+      "bytes": 75054,
+      "sha256": "2b121b27c7efd13b08328cd06ec9895e24ff959edeba067ea23655bd9e753007"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/expansion-result.json",
+      "bytes": 56951,
+      "sha256": "e8807ba17116f4f26a7d65a533a8fd37d248975e1df463d4bcf1d264d7088333"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/expansion-review.md",
+      "bytes": 7045,
+      "sha256": "508fd0a5455dfa6ffd05e4a7326671a0dd9d39fd61c3a066480e05452548e15b"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/expansion-signatures.json",
+      "bytes": 22342,
+      "sha256": "058c5ba770e8c071eae8c5137879f5eeeed42f66cb00da9c646be9b035ad36b7"
+    }
+  ]
+}

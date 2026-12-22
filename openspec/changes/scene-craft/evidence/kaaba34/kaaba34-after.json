@@ -1,0 +1,2370 @@
+{
+  "mode": "after",
+  "head": {
+    "makkahJsSha256": "07366de114af0a4f70d7a3d41dc7a4c601201e5230c49e491190f462186359b9",
+    "candidateSha256": "60a0f4d56eef19ac1f403f582f86aea46b947a79114911a638c9ac452f61e559",
+    "ledgerSha256": "78ac92409be235f5eab812047b306b00c1fe138b161061501a94d2ea6bd9d724"
+  },
+  "rows": [
+    {
+      "mode": "after",
+      "shot": "ne",
+      "kind": "close",
+      "viewport": "desk",
+      "plate": "kaaba34/kaaba34-after-ne-close-desk.jpg",
+      "consoleErrors": [],
+      "camera": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          22,
+          10,
+          26
+        ],
+        "l": [
+          0,
+          5.5,
+          0
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          5.5,
+          0
+        ],
+        "r": 34.4,
+        "az": 0.87,
+        "pol": 1.44,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "render": {
+        "calls": 105,
+        "tris": 1652384,
+        "geoms": 178
+      },
+      "kaaba": {
+        "meshes": 1,
+        "triangles": 1368,
+        "vertices": 861,
+        "materials": 1,
+        "textures": 0,
+        "closedDoor": true,
+        "features": {
+          "closed": true,
+          "interior": false,
+          "idols": false,
+          "mizab": false,
+          "cornerFrame": false,
+          "roofTrim": false,
+          "doorBoss": false,
+          "inscriptions": false
+        },
+        "validation": {
+          "body": {
+            "triangles": 864,
+            "vertices": 434,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateTriangles": 0,
+            "watertight": true,
+            "signedVolume": 1514.3103477774298
+          },
+          "doorSurfaceZ": 6.228279076964602,
+          "curtainSurfaceZ": 6.217468319157897,
+          "baseContactY": 0.22
+        },
+        "bounds": {
+          "min": [
+            -5.8,
+            0.08,
+            -6.3
+          ],
+          "max": [
+            5.8,
+            11.1,
+            6.403
+          ],
+          "size": [
+            11.6,
+            11.02,
+            12.703
+          ]
+        }
+      }
+    },
+    {
+      "mode": "after",
+      "shot": "nw",
+      "kind": "close",
+      "viewport": "desk",
+      "plate": "kaaba34/kaaba34-after-nw-close-desk.jpg",
+      "consoleErrors": [],
+      "camera": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          -22,
+          10,
+          26
+        ],
+        "l": [
+          0,
+          5.5,
+          0
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          5.5,
+          0
+        ],
+        "r": 34.4,
+        "az": 2.27,
+        "pol": 1.44,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "render": {
+        "calls": 104,
+        "tris": 1652718,
+        "geoms": 178
+      },
+      "kaaba": {
+        "meshes": 1,
+        "triangles": 1368,
+        "vertices": 861,
+        "materials": 1,
+        "textures": 0,
+        "closedDoor": true,
+        "features": {
+          "closed": true,
+          "interior": false,
+          "idols": false,
+          "mizab": false,
+          "cornerFrame": false,
+          "roofTrim": false,
+          "doorBoss": false,
+          "inscriptions": false
+        },
+        "validation": {
+          "body": {
+            "triangles": 864,
+            "vertices": 434,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateTriangles": 0,
+            "watertight": true,
+            "signedVolume": 1514.3103477774298
+          },
+          "doorSurfaceZ": 6.228279076964602,
+          "curtainSurfaceZ": 6.217468319157897,
+          "baseContactY": 0.22
+        },
+        "bounds": {
+          "min": [
+            -5.8,
+            0.08,
+            -6.3
+          ],
+          "max": [
+            5.8,
+            11.1,
+            6.403
+          ],
+          "size": [
+            11.6,
+            11.02,
+            12.703
+          ]
+        }
+      }
+    },
+    {
+      "mode": "after",
+      "shot": "se",
+      "kind": "close",
+      "viewport": "desk",
+      "plate": "kaaba34/kaaba34-after-se-close-desk.jpg",
+      "consoleErrors": [],
+      "camera": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          22,
+          10,
+          -26
+        ],
+        "l": [
+          0,
+          5.5,
+          0
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          5.5,
+          0
+        ],
+        "r": 34.4,
+        "az": -0.87,
+        "pol": 1.44,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "render": {
+        "calls": 156,
+        "tris": 1654642,
+        "geoms": 178
+      },
+      "kaaba": {
+        "meshes": 1,
+        "triangles": 1368,
+        "vertices": 861,
+        "materials": 1,
+        "textures": 0,
+        "closedDoor": true,
+        "features": {
+          "closed": true,
+          "interior": false,
+          "idols": false,
+          "mizab": false,
+          "cornerFrame": false,
+          "roofTrim": false,
+          "doorBoss": false,
+          "inscriptions": false
+        },
+        "validation": {
+          "body": {
+            "triangles": 864,
+            "vertices": 434,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateTriangles": 0,
+            "watertight": true,
+            "signedVolume": 1514.3103477774298
+          },
+          "doorSurfaceZ": 6.228279076964602,
+          "curtainSurfaceZ": 6.217468319157897,
+          "baseContactY": 0.22
+        },
+        "bounds": {
+          "min": [
+            -5.8,
+            0.08,
+            -6.3
+          ],
+          "max": [
+            5.8,
+            11.1,
+            6.403
+          ],
+          "size": [
+            11.6,
+            11.02,
+            12.703
+          ]
+        }
+      }
+    },
+    {
+      "mode": "after",
+      "shot": "sw",
+      "kind": "close",
+      "viewport": "desk",
+      "plate": "kaaba34/kaaba34-after-sw-close-desk.jpg",
+      "consoleErrors": [],
+      "camera": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          -22,
+          10,
+          -26
+        ],
+        "l": [
+          0,
+          5.5,
+          0
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          5.5,
+          0
+        ],
+        "r": 34.4,
+        "az": -2.27,
+        "pol": 1.44,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "render": {
+        "calls": 102,
+        "tris": 1652358,
+        "geoms": 178
+      },
+      "kaaba": {
+        "meshes": 1,
+        "triangles": 1368,
+        "vertices": 861,
+        "materials": 1,
+        "textures": 0,
+        "closedDoor": true,
+        "features": {
+          "closed": true,
+          "interior": false,
+          "idols": false,
+          "mizab": false,
+          "cornerFrame": false,
+          "roofTrim": false,
+          "doorBoss": false,
+          "inscriptions": false
+        },
+        "validation": {
+          "body": {
+            "triangles": 864,
+            "vertices": 434,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateTriangles": 0,
+            "watertight": true,
+            "signedVolume": 1514.3103477774298
+          },
+          "doorSurfaceZ": 6.228279076964602,
+          "curtainSurfaceZ": 6.217468319157897,
+          "baseContactY": 0.22
+        },
+        "bounds": {
+          "min": [
+            -5.8,
+            0.08,
+            -6.3
+          ],
+          "max": [
+            5.8,
+            11.1,
+            6.403
+          ],
+          "size": [
+            11.6,
+            11.02,
+            12.703
+          ]
+        }
+      }
+    },
+    {
+      "mode": "after",
+      "shot": "ne",
+      "kind": "close",
+      "viewport": "phone",
+      "plate": "kaaba34/kaaba34-after-ne-close-phone.jpg",
+      "consoleErrors": [],
+      "camera": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          30.8,
+          11.5,
+          36.4
+        ],
+        "l": [
+          0,
+          5.5,
+          0
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          5.5,
+          0
+        ],
+        "r": 48.1,
+        "az": 0.87,
+        "pol": 1.45,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "render": {
+        "calls": 105,
+        "tris": 1088138,
+        "geoms": 172
+      },
+      "kaaba": {
+        "meshes": 1,
+        "triangles": 1368,
+        "vertices": 861,
+        "materials": 1,
+        "textures": 0,
+        "closedDoor": true,
+        "features": {
+          "closed": true,
+          "interior": false,
+          "idols": false,
+          "mizab": false,
+          "cornerFrame": false,
+          "roofTrim": false,
+          "doorBoss": false,
+          "inscriptions": false
+        },
+        "validation": {
+          "body": {
+            "triangles": 864,
+            "vertices": 434,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateTriangles": 0,
+            "watertight": true,
+            "signedVolume": 1514.3103477774298
+          },
+          "doorSurfaceZ": 6.228279076964602,
+          "curtainSurfaceZ": 6.217468319157897,
+          "baseContactY": 0.22
+        },
+        "bounds": {
+          "min": [
+            -5.8,
+            0.08,
+            -6.3
+          ],
+          "max": [
+            5.8,
+            11.1,
+            6.403
+          ],
+          "size": [
+            11.6,
+            11.02,
+            12.703
+          ]
+        }
+      }
+    },
+    {
+      "mode": "after",
+      "shot": "nw",
+      "kind": "close",
+      "viewport": "phone",
+      "plate": "kaaba34/kaaba34-after-nw-close-phone.jpg",
+      "consoleErrors": [],
+      "camera": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          -30.8,
+          11.5,
+          36.4
+        ],
+        "l": [
+          0,
+          5.5,
+          0
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          5.5,
+          0
+        ],
+        "r": 48.1,
+        "az": 2.27,
+        "pol": 1.45,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "render": {
+        "calls": 103,
+        "tris": 1088710,
+        "geoms": 172
+      },
+      "kaaba": {
+        "meshes": 1,
+        "triangles": 1368,
+        "vertices": 861,
+        "materials": 1,
+        "textures": 0,
+        "closedDoor": true,
+        "features": {
+          "closed": true,
+          "interior": false,
+          "idols": false,
+          "mizab": false,
+          "cornerFrame": false,
+          "roofTrim": false,
+          "doorBoss": false,
+          "inscriptions": false
+        },
+        "validation": {
+          "body": {
+            "triangles": 864,
+            "vertices": 434,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateTriangles": 0,
+            "watertight": true,
+            "signedVolume": 1514.3103477774298
+          },
+          "doorSurfaceZ": 6.228279076964602,
+          "curtainSurfaceZ": 6.217468319157897,
+          "baseContactY": 0.22
+        },
+        "bounds": {
+          "min": [
+            -5.8,
+            0.08,
+            -6.3
+          ],
+          "max": [
+            5.8,
+            11.1,
+            6.403
+          ],
+          "size": [
+            11.6,
+            11.02,
+            12.703
+          ]
+        }
+      }
+    },
+    {
+      "mode": "after",
+      "shot": "se",
+      "kind": "close",
+      "viewport": "phone",
+      "plate": "kaaba34/kaaba34-after-se-close-phone.jpg",
+      "consoleErrors": [],
+      "camera": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          30.8,
+          11.5,
+          -36.4
+        ],
+        "l": [
+          0,
+          5.5,
+          0
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          5.5,
+          0
+        ],
+        "r": 48.1,
+        "az": -0.87,
+        "pol": 1.45,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "render": {
+        "calls": 121,
+        "tris": 1089398,
+        "geoms": 176
+      },
+      "kaaba": {
+        "meshes": 1,
+        "triangles": 1368,
+        "vertices": 861,
+        "materials": 1,
+        "textures": 0,
+        "closedDoor": true,
+        "features": {
+          "closed": true,
+          "interior": false,
+          "idols": false,
+          "mizab": false,
+          "cornerFrame": false,
+          "roofTrim": false,
+          "doorBoss": false,
+          "inscriptions": false
+        },
+        "validation": {
+          "body": {
+            "triangles": 864,
+            "vertices": 434,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateTriangles": 0,
+            "watertight": true,
+            "signedVolume": 1514.3103477774298
+          },
+          "doorSurfaceZ": 6.228279076964602,
+          "curtainSurfaceZ": 6.217468319157897,
+          "baseContactY": 0.22
+        },
+        "bounds": {
+          "min": [
+            -5.8,
+            0.08,
+            -6.3
+          ],
+          "max": [
+            5.8,
+            11.1,
+            6.403
+          ],
+          "size": [
+            11.6,
+            11.02,
+            12.703
+          ]
+        }
+      }
+    },
+    {
+      "mode": "after",
+      "shot": "sw",
+      "kind": "close",
+      "viewport": "phone",
+      "plate": "kaaba34/kaaba34-after-sw-close-phone.jpg",
+      "consoleErrors": [],
+      "camera": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          -30.8,
+          11.5,
+          -36.4
+        ],
+        "l": [
+          0,
+          5.5,
+          0
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          5.5,
+          0
+        ],
+        "r": 48.1,
+        "az": -2.27,
+        "pol": 1.45,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "render": {
+        "calls": 101,
+        "tris": 1088086,
+        "geoms": 176
+      },
+      "kaaba": {
+        "meshes": 1,
+        "triangles": 1368,
+        "vertices": 861,
+        "materials": 1,
+        "textures": 0,
+        "closedDoor": true,
+        "features": {
+          "closed": true,
+          "interior": false,
+          "idols": false,
+          "mizab": false,
+          "cornerFrame": false,
+          "roofTrim": false,
+          "doorBoss": false,
+          "inscriptions": false
+        },
+        "validation": {
+          "body": {
+            "triangles": 864,
+            "vertices": 434,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateTriangles": 0,
+            "watertight": true,
+            "signedVolume": 1514.3103477774298
+          },
+          "doorSurfaceZ": 6.228279076964602,
+          "curtainSurfaceZ": 6.217468319157897,
+          "baseContactY": 0.22
+        },
+        "bounds": {
+          "min": [
+            -5.8,
+            0.08,
+            -6.3
+          ],
+          "max": [
+            5.8,
+            11.1,
+            6.403
+          ],
+          "size": [
+            11.6,
+            11.02,
+            12.703
+          ]
+        }
+      }
+    },
+    {
+      "mode": "after",
+      "shot": "ne",
+      "kind": "field",
+      "viewport": "desk",
+      "plate": "kaaba34/kaaba34-after-ne-field-desk.jpg",
+      "consoleErrors": [],
+      "camera": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          44,
+          16,
+          52
+        ],
+        "l": [
+          0,
+          5.5,
+          0
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          5.5,
+          0
+        ],
+        "r": 68.9,
+        "az": 0.87,
+        "pol": 1.42,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "render": {
+        "calls": 112,
+        "tris": 1654344,
+        "geoms": 178
+      },
+      "kaaba": {
+        "meshes": 1,
+        "triangles": 1368,
+        "vertices": 861,
+        "materials": 1,
+        "textures": 0,
+        "closedDoor": true,
+        "features": {
+          "closed": true,
+          "interior": false,
+          "idols": false,
+          "mizab": false,
+          "cornerFrame": false,
+          "roofTrim": false,
+          "doorBoss": false,
+          "inscriptions": false
+        },
+        "validation": {
+          "body": {
+            "triangles": 864,
+            "vertices": 434,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateTriangles": 0,
+            "watertight": true,
+            "signedVolume": 1514.3103477774298
+          },
+          "doorSurfaceZ": 6.228279076964602,
+          "curtainSurfaceZ": 6.217468319157897,
+          "baseContactY": 0.22
+        },
+        "bounds": {
+          "min": [
+            -5.8,
+            0.08,
+            -6.3
+          ],
+          "max": [
+            5.8,
+            11.1,
+            6.403
+          ],
+          "size": [
+            11.6,
+            11.02,
+            12.703
+          ]
+        }
+      }
+    },
+    {
+      "mode": "after",
+      "shot": "nw",
+      "kind": "field",
+      "viewport": "desk",
+      "plate": "kaaba34/kaaba34-after-nw-field-desk.jpg",
+      "consoleErrors": [],
+      "camera": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          -44,
+          16,
+          52
+        ],
+        "l": [
+          0,
+          5.5,
+          0
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          5.5,
+          0
+        ],
+        "r": 68.9,
+        "az": 2.27,
+        "pol": 1.42,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "render": {
+        "calls": 105,
+        "tris": 1653038,
+        "geoms": 178
+      },
+      "kaaba": {
+        "meshes": 1,
+        "triangles": 1368,
+        "vertices": 861,
+        "materials": 1,
+        "textures": 0,
+        "closedDoor": true,
+        "features": {
+          "closed": true,
+          "interior": false,
+          "idols": false,
+          "mizab": false,
+          "cornerFrame": false,
+          "roofTrim": false,
+          "doorBoss": false,
+          "inscriptions": false
+        },
+        "validation": {
+          "body": {
+            "triangles": 864,
+            "vertices": 434,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateTriangles": 0,
+            "watertight": true,
+            "signedVolume": 1514.3103477774298
+          },
+          "doorSurfaceZ": 6.228279076964602,
+          "curtainSurfaceZ": 6.217468319157897,
+          "baseContactY": 0.22
+        },
+        "bounds": {
+          "min": [
+            -5.8,
+            0.08,
+            -6.3
+          ],
+          "max": [
+            5.8,
+            11.1,
+            6.403
+          ],
+          "size": [
+            11.6,
+            11.02,
+            12.703
+          ]
+        }
+      }
+    },
+    {
+      "mode": "after",
+      "shot": "se",
+      "kind": "field",
+      "viewport": "desk",
+      "plate": "kaaba34/kaaba34-after-se-field-desk.jpg",
+      "consoleErrors": [],
+      "camera": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          44,
+          16,
+          -52
+        ],
+        "l": [
+          0,
+          5.5,
+          0
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          5.5,
+          0
+        ],
+        "r": 68.9,
+        "az": -0.87,
+        "pol": 1.42,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "render": {
+        "calls": 161,
+        "tris": 1655962,
+        "geoms": 178
+      },
+      "kaaba": {
+        "meshes": 1,
+        "triangles": 1368,
+        "vertices": 861,
+        "materials": 1,
+        "textures": 0,
+        "closedDoor": true,
+        "features": {
+          "closed": true,
+          "interior": false,
+          "idols": false,
+          "mizab": false,
+          "cornerFrame": false,
+          "roofTrim": false,
+          "doorBoss": false,
+          "inscriptions": false
+        },
+        "validation": {
+          "body": {
+            "triangles": 864,
+            "vertices": 434,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateTriangles": 0,
+            "watertight": true,
+            "signedVolume": 1514.3103477774298
+          },
+          "doorSurfaceZ": 6.228279076964602,
+          "curtainSurfaceZ": 6.217468319157897,
+          "baseContactY": 0.22
+        },
+        "bounds": {
+          "min": [
+            -5.8,
+            0.08,
+            -6.3
+          ],
+          "max": [
+            5.8,
+            11.1,
+            6.403
+          ],
+          "size": [
+            11.6,
+            11.02,
+            12.703
+          ]
+        }
+      }
+    },
+    {
+      "mode": "after",
+      "shot": "sw",
+      "kind": "field",
+      "viewport": "desk",
+      "plate": "kaaba34/kaaba34-after-sw-field-desk.jpg",
+      "consoleErrors": [],
+      "camera": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          -44,
+          16,
+          -52
+        ],
+        "l": [
+          0,
+          5.5,
+          0
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          5.5,
+          0
+        ],
+        "r": 68.9,
+        "az": -2.27,
+        "pol": 1.42,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "render": {
+        "calls": 106,
+        "tris": 1653358,
+        "geoms": 178
+      },
+      "kaaba": {
+        "meshes": 1,
+        "triangles": 1368,
+        "vertices": 861,
+        "materials": 1,
+        "textures": 0,
+        "closedDoor": true,
+        "features": {
+          "closed": true,
+          "interior": false,
+          "idols": false,
+          "mizab": false,
+          "cornerFrame": false,
+          "roofTrim": false,
+          "doorBoss": false,
+          "inscriptions": false
+        },
+        "validation": {
+          "body": {
+            "triangles": 864,
+            "vertices": 434,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateTriangles": 0,
+            "watertight": true,
+            "signedVolume": 1514.3103477774298
+          },
+          "doorSurfaceZ": 6.228279076964602,
+          "curtainSurfaceZ": 6.217468319157897,
+          "baseContactY": 0.22
+        },
+        "bounds": {
+          "min": [
+            -5.8,
+            0.08,
+            -6.3
+          ],
+          "max": [
+            5.8,
+            11.1,
+            6.403
+          ],
+          "size": [
+            11.6,
+            11.02,
+            12.703
+          ]
+        }
+      }
+    },
+    {
+      "mode": "after",
+      "sweep": true,
+      "viewport": "desk",
+      "phases": [
+        {
+          "phase": 0,
+          "en": "the city",
+          "ur": "شہر",
+          "kaaba": {
+            "idols": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "idolsDown": 0,
+            "key": false,
+            "doorOpen": false
+          },
+          "render": {
+            "calls": 81,
+            "tris": 524039,
+            "geoms": 176
+          },
+          "visibleLabels": [
+            "Makkah · the valley",
+            "the Kaʿbah",
+            "al-Masjid al-Ḥarām · the open square",
+            "Abū Qubays",
+            "Quʿayqiʿān",
+            "the upper pass",
+            "the lower pass",
+            "Marr al-Ẓahrān · the camp",
+            "the road to Madīnah",
+            "the road to Ḥunayn",
+            "al-Wateer · the truce broken",
+            "Ṣafā",
+            "al-Marwah",
+            "al-Ḥajūn · the station",
+            "al-Khandamah",
+            "the people of Makkah",
+            "the Muslims · about 10,000",
+            "Khālid (RA) · the lower column",
+            "the main body · the Prophet’s (PBUH) banner",
+            "Abū ʿUbaydah (RA) · the side valley",
+            "Saʿd ibn ʿUbādah (RA) · the Anṣār banner",
+            "the white banner · al-Zubayr (RA)",
+            "Khuzaʿah · the aggrieved ally",
+            "Banū Bakr · the raid",
+            "Ramadan 8 AH · Makkah",
+            "the truce of al-Ḥudaybiyyah · 6 AH",
+            "the vision of the safe entry · 48:27",
+            "Shaʿbān 8 AH · Banū Bakr strike Khuzaʿah",
+            "the Quraysh arm them · the truce is broken",
+            "three demands · the Quraysh refuse",
+            "the letter is taken at Rawḍat Khākh · he is pardoned",
+            "Abū Sufyān returns from Madīnah with nothing",
+            "fires on every side · the Quraysh see them",
+            "Abū Sufyān comes to the camp · he accepts Islam",
+            "whoever enters his house is safe · whoever shuts his door",
+            "whoever enters the Sacred Mosque is safe",
+            "the columns take their roads at dawn",
+            "the white banner is fixed at al-Ḥajūn",
+            "Saʿd ibn ʿUbādah (RA) · “today the Kaʿbah is made lawful”",
+            "the Prophet (PBUH) · “today the Kaʿbah is honoured”",
+            "the upper pass · the Prophet (PBUH) enters on al-Qaṣwāʾ",
+            "not in iḥrām · a black turban",
+            "the die-hards stand at al-Khandamah",
+            "two of Khālid’s horse are martyred",
+            "reports differ on the dead",
+            "no one fights except in self-defence",
+            "the city is quiet",
+            "the House · the idols are brought down",
+            "the sirah counts 360",
+            "17:81 · “truth has come”",
+            "the tawāf · the corner is pointed to",
+            "the images are carried out",
+            "the adhān from the roof · reported",
+            "the key returns to ʿUthmān ibn Ṭalḥa (RA)",
+            "the pledge at Ṣafā · the men, then the women",
+            "no blame upon you this day · 12:92",
+            "go, you are free · reported",
+            "the city after · the idols are gone",
+            "the sanctuary returns · no blood in Makkah",
+            "the road to Ḥunayn · Shawwāl 8 AH",
+            "the city is opened"
+          ]
+        },
+        {
+          "phase": 1,
+          "en": "the broken truce",
+          "ur": "عہد کا ٹوٹنا",
+          "kaaba": {
+            "idols": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "idolsDown": 0,
+            "key": false,
+            "doorOpen": false
+          },
+          "render": {
+            "calls": 64,
+            "tris": 348511,
+            "geoms": 176
+          },
+          "visibleLabels": [
+            "Makkah · the valley",
+            "the Kaʿbah",
+            "al-Masjid al-Ḥarām · the open square",
+            "Abū Qubays",
+            "Quʿayqiʿān",
+            "the upper pass",
+            "the lower pass",
+            "Marr al-Ẓahrān · the camp",
+            "the road to Madīnah",
+            "the road to Ḥunayn",
+            "al-Wateer · the truce broken",
+            "Ṣafā",
+            "al-Marwah",
+            "al-Ḥajūn · the station",
+            "al-Khandamah",
+            "the people of Makkah",
+            "the Muslims · about 10,000",
+            "Khālid (RA) · the lower column",
+            "the main body · the Prophet’s (PBUH) banner",
+            "Abū ʿUbaydah (RA) · the side valley",
+            "Saʿd ibn ʿUbādah (RA) · the Anṣār banner",
+            "the white banner · al-Zubayr (RA)",
+            "Khuzaʿah · the aggrieved ally",
+            "Banū Bakr · the raid",
+            "Ramadan 8 AH · Makkah",
+            "the truce of al-Ḥudaybiyyah · 6 AH",
+            "the vision of the safe entry · 48:27",
+            "Shaʿbān 8 AH · Banū Bakr strike Khuzaʿah",
+            "the Quraysh arm them · the truce is broken",
+            "three demands · the Quraysh refuse",
+            "the letter is taken at Rawḍat Khākh · he is pardoned",
+            "Abū Sufyān returns from Madīnah with nothing",
+            "fires on every side · the Quraysh see them",
+            "Abū Sufyān comes to the camp · he accepts Islam",
+            "whoever enters his house is safe · whoever shuts his door",
+            "whoever enters the Sacred Mosque is safe",
+            "the columns take their roads at dawn",
+            "the white banner is fixed at al-Ḥajūn",
+            "Saʿd ibn ʿUbādah (RA) · “today the Kaʿbah is made lawful”",
+            "the Prophet (PBUH) · “today the Kaʿbah is honoured”",
+            "the upper pass · the Prophet (PBUH) enters on al-Qaṣwāʾ",
+            "not in iḥrām · a black turban",
+            "the die-hards stand at al-Khandamah",
+            "two of Khālid’s horse are martyred",
+            "reports differ on the dead",
+            "no one fights except in self-defence",
+            "the city is quiet",
+            "the House · the idols are brought down",
+            "the sirah counts 360",
+            "17:81 · “truth has come”",
+            "the tawāf · the corner is pointed to",
+            "the images are carried out",
+            "the adhān from the roof · reported",
+            "the key returns to ʿUthmān ibn Ṭalḥa (RA)",
+            "the pledge at Ṣafā · the men, then the women",
+            "no blame upon you this day · 12:92",
+            "go, you are free · reported",
+            "the city after · the idols are gone",
+            "the sanctuary returns · no blood in Makkah",
+            "the road to Ḥunayn · Shawwāl 8 AH",
+            "the city is opened"
+          ]
+        },
+        {
+          "phase": 2,
+          "en": "the camp",
+          "ur": "کیمپ",
+          "kaaba": {
+            "idols": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "idolsDown": 0,
+            "key": false,
+            "doorOpen": false
+          },
+          "render": {
+            "calls": 89,
+            "tris": 839375,
+            "geoms": 215
+          },
+          "visibleLabels": [
+            "Makkah · the valley",
+            "the Kaʿbah",
+            "al-Masjid al-Ḥarām · the open square",
+            "Abū Qubays",
+            "Quʿayqiʿān",
+            "the upper pass",
+            "the lower pass",
+            "Marr al-Ẓahrān · the camp",
+            "the road to Madīnah",
+            "the road to Ḥunayn",
+            "al-Wateer · the truce broken",
+            "Ṣafā",
+            "al-Marwah",
+            "al-Ḥajūn · the station",
+            "al-Khandamah",
+            "the people of Makkah",
+            "the Muslims · about 10,000",
+            "Khālid (RA) · the lower column",
+            "the main body · the Prophet’s (PBUH) banner",
+            "Abū ʿUbaydah (RA) · the side valley",
+            "Saʿd ibn ʿUbādah (RA) · the Anṣār banner",
+            "the white banner · al-Zubayr (RA)",
+            "Khuzaʿah · the aggrieved ally",
+            "Banū Bakr · the raid",
+            "Ramadan 8 AH · Makkah",
+            "the truce of al-Ḥudaybiyyah · 6 AH",
+            "the vision of the safe entry · 48:27",
+            "Shaʿbān 8 AH · Banū Bakr strike Khuzaʿah",
+            "the Quraysh arm them · the truce is broken",
+            "three demands · the Quraysh refuse",
+            "the letter is taken at Rawḍat Khākh · he is pardoned",
+            "Abū Sufyān returns from Madīnah with nothing",
+            "fires on every side · the Quraysh see them",
+            "Abū Sufyān comes to the camp · he accepts Islam",
+            "whoever enters his house is safe · whoever shuts his door",
+            "whoever enters the Sacred Mosque is safe",
+            "the columns take their roads at dawn",
+            "the white banner is fixed at al-Ḥajūn",
+            "Saʿd ibn ʿUbādah (RA) · “today the Kaʿbah is made lawful”",
+            "the Prophet (PBUH) · “today the Kaʿbah is honoured”",
+            "the upper pass · the Prophet (PBUH) enters on al-Qaṣwāʾ",
+            "not in iḥrām · a black turban",
+            "the die-hards stand at al-Khandamah",
+            "two of Khālid’s horse are martyred",
+            "reports differ on the dead",
+            "no one fights except in self-defence",
+            "the city is quiet",
+            "the House · the idols are brought down",
+            "the sirah counts 360",
+            "17:81 · “truth has come”",
+            "the tawāf · the corner is pointed to",
+            "the images are carried out",
+            "the adhān from the roof · reported",
+            "the key returns to ʿUthmān ibn Ṭalḥa (RA)",
+            "the pledge at Ṣafā · the men, then the women",
+            "no blame upon you this day · 12:92",
+            "go, you are free · reported",
+            "the city after · the idols are gone",
+            "the sanctuary returns · no blood in Makkah",
+            "the road to Ḥunayn · Shawwāl 8 AH",
+            "the city is opened"
+          ]
+        },
+        {
+          "phase": 3,
+          "en": "the entry",
+          "ur": "داخلہ",
+          "kaaba": {
+            "idols": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "idolsDown": 0,
+            "key": false,
+            "doorOpen": false
+          },
+          "render": {
+            "calls": 108,
+            "tris": 1654398,
+            "geoms": 215
+          },
+          "visibleLabels": [
+            "Makkah · the valley",
+            "the Kaʿbah",
+            "al-Masjid al-Ḥarām · the open square",
+            "Abū Qubays",
+            "Quʿayqiʿān",
+            "the upper pass",
+            "the lower pass",
+            "Marr al-Ẓahrān · the camp",
+            "the road to Madīnah",
+            "the road to Ḥunayn",
+            "al-Wateer · the truce broken",
+            "Ṣafā",
+            "al-Marwah",
+            "al-Ḥajūn · the station",
+            "al-Khandamah",
+            "the people of Makkah",
+            "the Muslims · about 10,000",
+            "Khālid (RA) · the lower column",
+            "the main body · the Prophet’s (PBUH) banner",
+            "Abū ʿUbaydah (RA) · the side valley",
+            "Saʿd ibn ʿUbādah (RA) · the Anṣār banner",
+            "the white banner · al-Zubayr (RA)",
+            "Khuzaʿah · the aggrieved ally",
+            "Banū Bakr · the raid",
+            "Ramadan 8 AH · Makkah",
+            "the truce of al-Ḥudaybiyyah · 6 AH",
+            "the vision of the safe entry · 48:27",
+            "Shaʿbān 8 AH · Banū Bakr strike Khuzaʿah",
+            "the Quraysh arm them · the truce is broken",
+            "three demands · the Quraysh refuse",
+            "the letter is taken at Rawḍat Khākh · he is pardoned",
+            "Abū Sufyān returns from Madīnah with nothing",
+            "fires on every side · the Quraysh see them",
+            "Abū Sufyān comes to the camp · he accepts Islam",
+            "whoever enters his house is safe · whoever shuts his door",
+            "whoever enters the Sacred Mosque is safe",
+            "the columns take their roads at dawn",
+            "the white banner is fixed at al-Ḥajūn",
+            "Saʿd ibn ʿUbādah (RA) · “today the Kaʿbah is made lawful”",
+            "the Prophet (PBUH) · “today the Kaʿbah is honoured”",
+            "the upper pass · the Prophet (PBUH) enters on al-Qaṣwāʾ",
+            "not in iḥrām · a black turban",
+            "the die-hards stand at al-Khandamah",
+            "two of Khālid’s horse are martyred",
+            "reports differ on the dead",
+            "no one fights except in self-defence",
+            "the city is quiet",
+            "the House · the idols are brought down",
+            "the sirah counts 360",
+            "17:81 · “truth has come”",
+            "the tawāf · the corner is pointed to",
+            "the images are carried out",
+            "the adhān from the roof · reported",
+            "the key returns to ʿUthmān ibn Ṭalḥa (RA)",
+            "the pledge at Ṣafā · the men, then the women",
+            "no blame upon you this day · 12:92",
+            "go, you are free · reported",
+            "the city after · the idols are gone",
+            "the sanctuary returns · no blood in Makkah",
+            "the road to Ḥunayn · Shawwāl 8 AH",
+            "the city is opened"
+          ]
+        },
+        {
+          "phase": 4,
+          "en": "al-Khandamah",
+          "ur": "خندمہ",
+          "kaaba": {
+            "idols": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "idolsDown": 0,
+            "key": false,
+            "doorOpen": false
+          },
+          "render": {
+            "calls": 160,
+            "tris": 1703482,
+            "geoms": 228
+          },
+          "visibleLabels": [
+            "Makkah · the valley",
+            "the Kaʿbah",
+            "al-Masjid al-Ḥarām · the open square",
+            "Abū Qubays",
+            "Quʿayqiʿān",
+            "the upper pass",
+            "the lower pass",
+            "Marr al-Ẓahrān · the camp",
+            "the road to Madīnah",
+            "the road to Ḥunayn",
+            "al-Wateer · the truce broken",
+            "Ṣafā",
+            "al-Marwah",
+            "al-Ḥajūn · the station",
+            "al-Khandamah",
+            "the people of Makkah",
+            "the Muslims · about 10,000",
+            "Khālid (RA) · the lower column",
+            "the main body · the Prophet’s (PBUH) banner",
+            "Abū ʿUbaydah (RA) · the side valley",
+            "Saʿd ibn ʿUbādah (RA) · the Anṣār banner",
+            "the white banner · al-Zubayr (RA)",
+            "Khuzaʿah · the aggrieved ally",
+            "Banū Bakr · the raid",
+            "Ramadan 8 AH · Makkah",
+            "the truce of al-Ḥudaybiyyah · 6 AH",
+            "the vision of the safe entry · 48:27",
+            "Shaʿbān 8 AH · Banū Bakr strike Khuzaʿah",
+            "the Quraysh arm them · the truce is broken",
+            "three demands · the Quraysh refuse",
+            "the letter is taken at Rawḍat Khākh · he is pardoned",
+            "Abū Sufyān returns from Madīnah with nothing",
+            "fires on every side · the Quraysh see them",
+            "Abū Sufyān comes to the camp · he accepts Islam",
+            "whoever enters his house is safe · whoever shuts his door",
+            "whoever enters the Sacred Mosque is safe",
+            "the columns take their roads at dawn",
+            "the white banner is fixed at al-Ḥajūn",
+            "Saʿd ibn ʿUbādah (RA) · “today the Kaʿbah is made lawful”",
+            "the Prophet (PBUH) · “today the Kaʿbah is honoured”",
+            "the upper pass · the Prophet (PBUH) enters on al-Qaṣwāʾ",
+            "not in iḥrām · a black turban",
+            "the die-hards stand at al-Khandamah",
+            "two of Khālid’s horse are martyred",
+            "reports differ on the dead",
+            "no one fights except in self-defence",
+            "the city is quiet",
+            "the House · the idols are brought down",
+            "the sirah counts 360",
+            "17:81 · “truth has come”",
+            "the tawāf · the corner is pointed to",
+            "the images are carried out",
+            "the adhān from the roof · reported",
+            "the key returns to ʿUthmān ibn Ṭalḥa (RA)",
+            "the pledge at Ṣafā · the men, then the women",
+            "no blame upon you this day · 12:92",
+            "go, you are free · reported",
+            "the city after · the idols are gone",
+            "the sanctuary returns · no blood in Makkah",
+            "the road to Ḥunayn · Shawwāl 8 AH",
+            "the city is opened"
+          ]
+        },
+        {
+          "phase": 5,
+          "en": "the House",
+          "ur": "کعبہ",
+          "kaaba": {
+            "idols": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0.97,
+              0.94,
+              0.92,
+              0.89,
+              0.86,
+              0.84,
+              0.81,
+              0.78,
+              0.76,
+              0.73,
+              0.7,
+              0.68,
+              0.65,
+              0.62
+            ],
+            "idolsDown": 13,
+            "key": false,
+            "doorOpen": false
+          },
+          "render": {
+            "calls": 109,
+            "tris": 1654590,
+            "geoms": 228
+          },
+          "visibleLabels": [
+            "Makkah · the valley",
+            "the Kaʿbah",
+            "al-Masjid al-Ḥarām · the open square",
+            "Abū Qubays",
+            "Quʿayqiʿān",
+            "the upper pass",
+            "the lower pass",
+            "Marr al-Ẓahrān · the camp",
+            "the road to Madīnah",
+            "the road to Ḥunayn",
+            "al-Wateer · the truce broken",
+            "Ṣafā",
+            "al-Marwah",
+            "al-Ḥajūn · the station",
+            "al-Khandamah",
+            "the people of Makkah",
+            "the Muslims · about 10,000",
+            "Khālid (RA) · the lower column",
+            "the main body · the Prophet’s (PBUH) banner",
+            "Abū ʿUbaydah (RA) · the side valley",
+            "Saʿd ibn ʿUbādah (RA) · the Anṣār banner",
+            "the white banner · al-Zubayr (RA)",
+            "Khuzaʿah · the aggrieved ally",
+            "Banū Bakr · the raid",
+            "Ramadan 8 AH · Makkah",
+            "the truce of al-Ḥudaybiyyah · 6 AH",
+            "the vision of the safe entry · 48:27",
+            "Shaʿbān 8 AH · Banū Bakr strike Khuzaʿah",
+            "the Quraysh arm them · the truce is broken",
+            "three demands · the Quraysh refuse",
+            "the letter is taken at Rawḍat Khākh · he is pardoned",
+            "Abū Sufyān returns from Madīnah with nothing",
+            "fires on every side · the Quraysh see them",
+            "Abū Sufyān comes to the camp · he accepts Islam",
+            "whoever enters his house is safe · whoever shuts his door",
+            "whoever enters the Sacred Mosque is safe",
+            "the columns take their roads at dawn",
+            "the white banner is fixed at al-Ḥajūn",
+            "Saʿd ibn ʿUbādah (RA) · “today the Kaʿbah is made lawful”",
+            "the Prophet (PBUH) · “today the Kaʿbah is honoured”",
+            "the upper pass · the Prophet (PBUH) enters on al-Qaṣwāʾ",
+            "not in iḥrām · a black turban",
+            "the die-hards stand at al-Khandamah",
+            "two of Khālid’s horse are martyred",
+            "reports differ on the dead",
+            "no one fights except in self-defence",
+            "the city is quiet",
+            "the House · the idols are brought down",
+            "the sirah counts 360",
+            "17:81 · “truth has come”",
+            "the tawāf · the corner is pointed to",
+            "the images are carried out",
+            "the adhān from the roof · reported",
+            "the key returns to ʿUthmān ibn Ṭalḥa (RA)",
+            "the pledge at Ṣafā · the men, then the women",
+            "no blame upon you this day · 12:92",
+            "go, you are free · reported",
+            "the city after · the idols are gone",
+            "the sanctuary returns · no blood in Makkah",
+            "the road to Ḥunayn · Shawwāl 8 AH",
+            "the city is opened"
+          ]
+        },
+        {
+          "phase": 6,
+          "en": "the call",
+          "ur": "پکار",
+          "kaaba": {
+            "idols": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "idolsDown": 24,
+            "key": true,
+            "doorOpen": false
+          },
+          "render": {
+            "calls": 121,
+            "tris": 1826094,
+            "geoms": 236
+          },
+          "visibleLabels": [
+            "Makkah · the valley",
+            "the Kaʿbah",
+            "al-Masjid al-Ḥarām · the open square",
+            "Abū Qubays",
+            "Quʿayqiʿān",
+            "the upper pass",
+            "the lower pass",
+            "Marr al-Ẓahrān · the camp",
+            "the road to Madīnah",
+            "the road to Ḥunayn",
+            "al-Wateer · the truce broken",
+            "Ṣafā",
+            "al-Marwah",
+            "al-Ḥajūn · the station",
+            "al-Khandamah",
+            "the people of Makkah",
+            "the Muslims · about 10,000",
+            "Khālid (RA) · the lower column",
+            "the main body · the Prophet’s (PBUH) banner",
+            "Abū ʿUbaydah (RA) · the side valley",
+            "Saʿd ibn ʿUbādah (RA) · the Anṣār banner",
+            "the white banner · al-Zubayr (RA)",
+            "Khuzaʿah · the aggrieved ally",
+            "Banū Bakr · the raid",
+            "Ramadan 8 AH · Makkah",
+            "the truce of al-Ḥudaybiyyah · 6 AH",
+            "the vision of the safe entry · 48:27",
+            "Shaʿbān 8 AH · Banū Bakr strike Khuzaʿah",
+            "the Quraysh arm them · the truce is broken",
+            "three demands · the Quraysh refuse",
+            "the letter is taken at Rawḍat Khākh · he is pardoned",
+            "Abū Sufyān returns from Madīnah with nothing",
+            "fires on every side · the Quraysh see them",
+            "Abū Sufyān comes to the camp · he accepts Islam",
+            "whoever enters his house is safe · whoever shuts his door",
+            "whoever enters the Sacred Mosque is safe",
+            "the columns take their roads at dawn",
+            "the white banner is fixed at al-Ḥajūn",
+            "Saʿd ibn ʿUbādah (RA) · “today the Kaʿbah is made lawful”",
+            "the Prophet (PBUH) · “today the Kaʿbah is honoured”",
+            "the upper pass · the Prophet (PBUH) enters on al-Qaṣwāʾ",
+            "not in iḥrām · a black turban",
+            "the die-hards stand at al-Khandamah",
+            "two of Khālid’s horse are martyred",
+            "reports differ on the dead",
+            "no one fights except in self-defence",
+            "the city is quiet",
+            "the House · the idols are brought down",
+            "the sirah counts 360",
+            "17:81 · “truth has come”",
+            "the tawāf · the corner is pointed to",
+            "the images are carried out",
+            "the adhān from the roof · reported",
+            "the key returns to ʿUthmān ibn Ṭalḥa (RA)",
+            "the pledge at Ṣafā · the men, then the women",
+            "no blame upon you this day · 12:92",
+            "go, you are free · reported",
+            "the city after · the idols are gone",
+            "the sanctuary returns · no blood in Makkah",
+            "the road to Ḥunayn · Shawwāl 8 AH",
+            "the city is opened"
+          ]
+        },
+        {
+          "phase": 7,
+          "en": "the road",
+          "ur": "راستہ",
+          "kaaba": {
+            "idols": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "idolsDown": 24,
+            "key": true,
+            "doorOpen": false
+          },
+          "render": {
+            "calls": 123,
+            "tris": 1830890,
+            "geoms": 263
+          },
+          "visibleLabels": [
+            "Makkah · the valley",
+            "the Kaʿbah",
+            "al-Masjid al-Ḥarām · the open square",
+            "Abū Qubays",
+            "Quʿayqiʿān",
+            "the upper pass",
+            "the lower pass",
+            "Marr al-Ẓahrān · the camp",
+            "the road to Madīnah",
+            "the road to Ḥunayn",
+            "al-Wateer · the truce broken",
+            "Ṣafā",
+            "al-Marwah",
+            "al-Ḥajūn · the station",
+            "al-Khandamah",
+            "the people of Makkah",
+            "the Muslims · about 10,000",
+            "Khālid (RA) · the lower column",
+            "the main body · the Prophet’s (PBUH) banner",
+            "Abū ʿUbaydah (RA) · the side valley",
+            "Saʿd ibn ʿUbādah (RA) · the Anṣār banner",
+            "the white banner · al-Zubayr (RA)",
+            "Khuzaʿah · the aggrieved ally",
+            "Banū Bakr · the raid",
+            "Ramadan 8 AH · Makkah",
+            "the truce of al-Ḥudaybiyyah · 6 AH",
+            "the vision of the safe entry · 48:27",
+            "Shaʿbān 8 AH · Banū Bakr strike Khuzaʿah",
+            "the Quraysh arm them · the truce is broken",
+            "three demands · the Quraysh refuse",
+            "the letter is taken at Rawḍat Khākh · he is pardoned",
+            "Abū Sufyān returns from Madīnah with nothing",
+            "fires on every side · the Quraysh see them",
+            "Abū Sufyān comes to the camp · he accepts Islam",
+            "whoever enters his house is safe · whoever shuts his door",
+            "whoever enters the Sacred Mosque is safe",
+            "the columns take their roads at dawn",
+            "the white banner is fixed at al-Ḥajūn",
+            "Saʿd ibn ʿUbādah (RA) · “today the Kaʿbah is made lawful”",
+            "the Prophet (PBUH) · “today the Kaʿbah is honoured”",
+            "the upper pass · the Prophet (PBUH) enters on al-Qaṣwāʾ",
+            "not in iḥrām · a black turban",
+            "the die-hards stand at al-Khandamah",
+            "two of Khālid’s horse are martyred",
+            "reports differ on the dead",
+            "no one fights except in self-defence",
+            "the city is quiet",
+            "the House · the idols are brought down",
+            "the sirah counts 360",
+            "17:81 · “truth has come”",
+            "the tawāf · the corner is pointed to",
+            "the images are carried out",
+            "the adhān from the roof · reported",
+            "the key returns to ʿUthmān ibn Ṭalḥa (RA)",
+            "the pledge at Ṣafā · the men, then the women",
+            "no blame upon you this day · 12:92",
+            "go, you are free · reported",
+            "the city after · the idols are gone",
+            "the sanctuary returns · no blood in Makkah",
+            "the road to Ḥunayn · Shawwāl 8 AH",
+            "the city is opened"
+          ]
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "mode": "after",
+      "shot": "ne",
+      "kind": "field",
+      "viewport": "phone",
+      "plate": "kaaba34/kaaba34-after-ne-field-phone.jpg",
+      "consoleErrors": [],
+      "camera": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          44,
+          16,
+          52
+        ],
+        "l": [
+          0,
+          5.5,
+          0
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          5.5,
+          0
+        ],
+        "r": 68.9,
+        "az": 0.87,
+        "pol": 1.42,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "render": {
+        "calls": 106,
+        "tris": 1088458,
+        "geoms": 179
+      },
+      "kaaba": {
+        "meshes": 1,
+        "triangles": 1368,
+        "vertices": 861,
+        "materials": 1,
+        "textures": 0,
+        "closedDoor": true,
+        "features": {
+          "closed": true,
+          "interior": false,
+          "idols": false,
+          "mizab": false,
+          "cornerFrame": false,
+          "roofTrim": false,
+          "doorBoss": false,
+          "inscriptions": false
+        },
+        "validation": {
+          "body": {
+            "triangles": 864,
+            "vertices": 434,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateTriangles": 0,
+            "watertight": true,
+            "signedVolume": 1514.3103477774298
+          },
+          "doorSurfaceZ": 6.228279076964602,
+          "curtainSurfaceZ": 6.217468319157897,
+          "baseContactY": 0.22
+        },
+        "bounds": {
+          "min": [
+            -5.8,
+            0.08,
+            -6.3
+          ],
+          "max": [
+            5.8,
+            11.1,
+            6.403
+          ],
+          "size": [
+            11.6,
+            11.02,
+            12.703
+          ]
+        }
+      }
+    },
+    {
+      "mode": "after",
+      "shot": "nw",
+      "kind": "field",
+      "viewport": "phone",
+      "plate": "kaaba34/kaaba34-after-nw-field-phone.jpg",
+      "consoleErrors": [],
+      "camera": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          -44,
+          16,
+          52
+        ],
+        "l": [
+          0,
+          5.5,
+          0
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          5.5,
+          0
+        ],
+        "r": 68.9,
+        "az": 2.27,
+        "pol": 1.42,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "render": {
+        "calls": 104,
+        "tris": 1088902,
+        "geoms": 179
+      },
+      "kaaba": {
+        "meshes": 1,
+        "triangles": 1368,
+        "vertices": 861,
+        "materials": 1,
+        "textures": 0,
+        "closedDoor": true,
+        "features": {
+          "closed": true,
+          "interior": false,
+          "idols": false,
+          "mizab": false,
+          "cornerFrame": false,
+          "roofTrim": false,
+          "doorBoss": false,
+          "inscriptions": false
+        },
+        "validation": {
+          "body": {
+            "triangles": 864,
+            "vertices": 434,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateTriangles": 0,
+            "watertight": true,
+            "signedVolume": 1514.3103477774298
+          },
+          "doorSurfaceZ": 6.228279076964602,
+          "curtainSurfaceZ": 6.217468319157897,
+          "baseContactY": 0.22
+        },
+        "bounds": {
+          "min": [
+            -5.8,
+            0.08,
+            -6.3
+          ],
+          "max": [
+            5.8,
+            11.1,
+            6.403
+          ],
+          "size": [
+            11.6,
+            11.02,
+            12.703
+          ]
+        }
+      }
+    },
+    {
+      "mode": "after",
+      "shot": "se",
+      "kind": "field",
+      "viewport": "phone",
+      "plate": "kaaba34/kaaba34-after-se-field-phone.jpg",
+      "consoleErrors": [],
+      "camera": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          44,
+          16,
+          -52
+        ],
+        "l": [
+          0,
+          5.5,
+          0
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          5.5,
+          0
+        ],
+        "r": 68.9,
+        "az": -0.87,
+        "pol": 1.42,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "render": {
+        "calls": 124,
+        "tris": 1090206,
+        "geoms": 179
+      },
+      "kaaba": {
+        "meshes": 1,
+        "triangles": 1368,
+        "vertices": 861,
+        "materials": 1,
+        "textures": 0,
+        "closedDoor": true,
+        "features": {
+          "closed": true,
+          "interior": false,
+          "idols": false,
+          "mizab": false,
+          "cornerFrame": false,
+          "roofTrim": false,
+          "doorBoss": false,
+          "inscriptions": false
+        },
+        "validation": {
+          "body": {
+            "triangles": 864,
+            "vertices": 434,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateTriangles": 0,
+            "watertight": true,
+            "signedVolume": 1514.3103477774298
+          },
+          "doorSurfaceZ": 6.228279076964602,
+          "curtainSurfaceZ": 6.217468319157897,
+          "baseContactY": 0.22
+        },
+        "bounds": {
+          "min": [
+            -5.8,
+            0.08,
+            -6.3
+          ],
+          "max": [
+            5.8,
+            11.1,
+            6.403
+          ],
+          "size": [
+            11.6,
+            11.02,
+            12.703
+          ]
+        }
+      }
+    },
+    {
+      "mode": "after",
+      "shot": "sw",
+      "kind": "field",
+      "viewport": "phone",
+      "plate": "kaaba34/kaaba34-after-sw-field-phone.jpg",
+      "consoleErrors": [],
+      "camera": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          -44,
+          16,
+          -52
+        ],
+        "l": [
+          0,
+          5.5,
+          0
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          5.5,
+          0
+        ],
+        "r": 68.9,
+        "az": -2.27,
+        "pol": 1.42,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "render": {
+        "calls": 102,
+        "tris": 1088542,
+        "geoms": 179
+      },
+      "kaaba": {
+        "meshes": 1,
+        "triangles": 1368,
+        "vertices": 861,
+        "materials": 1,
+        "textures": 0,
+        "closedDoor": true,
+        "features": {
+          "closed": true,
+          "interior": false,
+          "idols": false,
+          "mizab": false,
+          "cornerFrame": false,
+          "roofTrim": false,
+          "doorBoss": false,
+          "inscriptions": false
+        },
+        "validation": {
+          "body": {
+            "triangles": 864,
+            "vertices": 434,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateTriangles": 0,
+            "watertight": true,
+            "signedVolume": 1514.3103477774298
+          },
+          "doorSurfaceZ": 6.228279076964602,
+          "curtainSurfaceZ": 6.217468319157897,
+          "baseContactY": 0.22
+        },
+        "bounds": {
+          "min": [
+            -5.8,
+            0.08,
+            -6.3
+          ],
+          "max": [
+            5.8,
+            11.1,
+            6.403
+          ],
+          "size": [
+            11.6,
+            11.02,
+            12.703
+          ]
+        }
+      }
+    }
+  ]
+}

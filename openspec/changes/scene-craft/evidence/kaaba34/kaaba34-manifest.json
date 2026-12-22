@@ -1,0 +1,248 @@
+{
+  "packet": "kaaba34",
+  "task": "scene-craft 3.4 (evidence only; owner acceptance NOT given, checkbox untouched)",
+  "head": "f184ffd394e73e06d184322331820478ea4e8393",
+  "sources": {
+    "app/js/makkah.js": "07366de114af0a4f70d7a3d41dc7a4c601201e5230c49e491190f462186359b9",
+    "data/ledger/makkah.json": "78ac92409be235f5eab812047b306b00c1fe138b161061501a94d2ea6bd9d724",
+    "ledgerStatus": "awaiting_owner_review"
+  },
+  "verdict": {
+    "renders100pct_4dir_close_field_desk_portrait": "PASS",
+    "threeWeakestNamed": "PASS",
+    "historicalReview": "PASS",
+    "geometryReview": "PASS",
+    "fallbackPhasesRoutesLabelsPreserved": "PASS",
+    "closedVolumeNoIdolPersonInteriorNoInventedText": "PASS",
+    "ownerAcceptance": "NOT_GIVEN_SEPARATE_GATE",
+    "task34Checkbox": "UNCHECKED_BY_DESIGN"
+  },
+  "counts": {
+    "plates": 40,
+    "contacts": 8,
+    "jsonRecords": 3,
+    "review": "kaaba34-review.md"
+  },
+  "files": {
+    "evidence/kaaba34/kaaba34-after-ne-close-desk.jpg": {
+      "sha256": "1107b2ddc0bd46ffe5e8ad988d28b5a9f7c5b387c5c6b3c1ac1fba87f1434145",
+      "bytes": 167760
+    },
+    "evidence/kaaba34/kaaba34-after-ne-close-phone.jpg": {
+      "sha256": "2f2e9800520a8d32206c15986b0086555e7ce02c556cf60c81ca87f5a4dd9a47",
+      "bytes": 47991
+    },
+    "evidence/kaaba34/kaaba34-after-ne-field-desk.jpg": {
+      "sha256": "d2763d331c84bb5a0ee64b72c78825985258a43e18a75dbd790995f1db2f6ed3",
+      "bytes": 203642
+    },
+    "evidence/kaaba34/kaaba34-after-ne-field-phone.jpg": {
+      "sha256": "e289838f4fcbbb21afaab0f313cb69f5f03146887e7ea0a09fb173a1f43f1ad0",
+      "bytes": 53020
+    },
+    "evidence/kaaba34/kaaba34-after-nw-close-desk.jpg": {
+      "sha256": "a8d85959721cf6ba2a24e3638977b970b1e0bf1ba94321f306e6af10800a1e37",
+      "bytes": 159348
+    },
+    "evidence/kaaba34/kaaba34-after-nw-close-phone.jpg": {
+      "sha256": "7b27c09c4ba285b61051b2f89b2ecd72f7654acff76832e131bcc38f97e7ba16",
+      "bytes": 47280
+    },
+    "evidence/kaaba34/kaaba34-after-nw-field-desk.jpg": {
+      "sha256": "f8b2361a3606fa9b72a68c8bd8e5bd0dccc18df278527602c2d1be43999f0fd5",
+      "bytes": 191678
+    },
+    "evidence/kaaba34/kaaba34-after-nw-field-phone.jpg": {
+      "sha256": "8a1bc8c4e8a090ddfe043bba1ce875800025b6f5d8f4ca3b7176619169ec5281",
+      "bytes": 52973
+    },
+    "evidence/kaaba34/kaaba34-after-se-close-desk.jpg": {
+      "sha256": "baf02348945b23326a35a209a5631ab7d4b85b2c6ae183ed01e20abaa8df9633",
+      "bytes": 162542
+    },
+    "evidence/kaaba34/kaaba34-after-se-close-phone.jpg": {
+      "sha256": "f7c3d695a37e7d7ad9bb5375bc8c60bd838486c4ed142be98547134e0a9585be",
+      "bytes": 52186
+    },
+    "evidence/kaaba34/kaaba34-after-se-field-desk.jpg": {
+      "sha256": "bd143c2a6c9ca80ce26d23bb5a744c5ab453264ddff4a2c2416071b40fded103",
+      "bytes": 203971
+    },
+    "evidence/kaaba34/kaaba34-after-se-field-phone.jpg": {
+      "sha256": "9d95b6fe08a5082a4b4cf17e4adb933e7fb00b4e24d29b99807dfe2c208d5a9c",
+      "bytes": 58560
+    },
+    "evidence/kaaba34/kaaba34-after-sw-close-desk.jpg": {
+      "sha256": "5c83d828617df3be5c2111d1652811f2aaa6acc836bdd3fec9416849007045e6",
+      "bytes": 141746
+    },
+    "evidence/kaaba34/kaaba34-after-sw-close-phone.jpg": {
+      "sha256": "f83e6bfe7533ba8624999469cc7f76a28b541762cdb6bfe4281917a8f43f6dab",
+      "bytes": 42342
+    },
+    "evidence/kaaba34/kaaba34-after-sw-field-desk.jpg": {
+      "sha256": "ec664e86588388517781ebef79b2aab98f7aea579bda28e63aacfb019b5b179a",
+      "bytes": 173697
+    },
+    "evidence/kaaba34/kaaba34-after-sw-field-phone.jpg": {
+      "sha256": "223df892c5df9f8d1c3e4b4ce65277e80146f06ba3ec33e2dc0b291f0115cf6f",
+      "bytes": 48568
+    },
+    "evidence/kaaba34/kaaba34-after.json": {
+      "sha256": "5f7e1889da42e3d8f44d302ba8ce7ada0f5abd952b14552fd44a8eeb6f224b4b",
+      "bytes": 63350
+    },
+    "evidence/kaaba34/kaaba34-before-ne-close-desk.jpg": {
+      "sha256": "debcfa9fe4b927bedcb3b2442a2aad91b8a3ea0075470d513773efcda7d200bb",
+      "bytes": 196413
+    },
+    "evidence/kaaba34/kaaba34-before-ne-close-phone.jpg": {
+      "sha256": "243c0ea45a3264fa64eb29178d3503e7419b348213ba30b3e194340f330dab76",
+      "bytes": 54095
+    },
+    "evidence/kaaba34/kaaba34-before-ne-field-desk.jpg": {
+      "sha256": "3176e2a7effe1ae452a325a5f02d4e812537209903b00fde014a8ee740dbfbd4",
+      "bytes": 210770
+    },
+    "evidence/kaaba34/kaaba34-before-ne-field-phone.jpg": {
+      "sha256": "1f49ef849009741cb7b6f0192caaad2a827689bdd386edb8749d174dd9e8eada",
+      "bytes": 55857
+    },
+    "evidence/kaaba34/kaaba34-before-nw-close-desk.jpg": {
+      "sha256": "7cf3b4074837a9b8174d83670e7e9d460f8fea1e01adce6300d4d439443d656b",
+      "bytes": 179595
+    },
+    "evidence/kaaba34/kaaba34-before-nw-close-phone.jpg": {
+      "sha256": "3547f99418be0a4857f74b641fd5951e9e97a63140532444a22892bf05ceac7c",
+      "bytes": 51475
+    },
+    "evidence/kaaba34/kaaba34-before-nw-field-desk.jpg": {
+      "sha256": "6b36bdd8fb427b1c8ee4e8051801b95dddab144d6fbd0e2ec6839edcb6485267",
+      "bytes": 196317
+    },
+    "evidence/kaaba34/kaaba34-before-nw-field-phone.jpg": {
+      "sha256": "b930d1ebc17dbcb94c0161e918f6b1a4beaf3d6d6d69205274795f2adae77229",
+      "bytes": 55055
+    },
+    "evidence/kaaba34/kaaba34-before-se-close-desk.jpg": {
+      "sha256": "322caeed8e18999bb471503bfc6b3732e35ca08f9d666e8afccce86a4ebf7a82",
+      "bytes": 178249
+    },
+    "evidence/kaaba34/kaaba34-before-se-close-phone.jpg": {
+      "sha256": "86b226909ec8a5491a4bc887bff406574e7f7fb4b0518805dc2b4aa163142e9e",
+      "bytes": 56065
+    },
+    "evidence/kaaba34/kaaba34-before-se-field-desk.jpg": {
+      "sha256": "8efc23e99d9bf31505c4ffd6cbdca8c92862a49322f21711f397bb08f78513e4",
+      "bytes": 206333
+    },
+    "evidence/kaaba34/kaaba34-before-se-field-phone.jpg": {
+      "sha256": "f81bf33756fcac27d8b92504ec067756684cf264cdf3f5a3e5da50e44078ba54",
+      "bytes": 60525
+    },
+    "evidence/kaaba34/kaaba34-before-sw-close-desk.jpg": {
+      "sha256": "6e4a55b280962d9033c432a6aecf5c847711f2e02f69722dc833c15649dbe41b",
+      "bytes": 151205
+    },
+    "evidence/kaaba34/kaaba34-before-sw-close-phone.jpg": {
+      "sha256": "4fc63442a41d0795a9c57b00c7d6ecde8e610d742ad3853fdf9dcd68f1336673",
+      "bytes": 43884
+    },
+    "evidence/kaaba34/kaaba34-before-sw-field-desk.jpg": {
+      "sha256": "f2289c917b15050b708f388e43375bc2737c58751df77939876aa34a5c056554",
+      "bytes": 176037
+    },
+    "evidence/kaaba34/kaaba34-before-sw-field-phone.jpg": {
+      "sha256": "0c5d1733f8adefa7e7e3b13357dbfe892810307cb8adb78bf6bff88853e2fd23",
+      "bytes": 49541
+    },
+    "evidence/kaaba34/kaaba34-before.json": {
+      "sha256": "bc42dda7af05d013eda9bd1e86ea57001e7b608191f81746ea5f5a822cf1ed2b",
+      "bytes": 53068
+    },
+    "evidence/kaaba34/kaaba34-contact-after-close-desk.jpg": {
+      "sha256": "83f69fc579ee8c182c10854b4fe257067abc6cfd51c18acdc2d4c168a2007f18",
+      "bytes": 180987
+    },
+    "evidence/kaaba34/kaaba34-contact-after-close-phone.jpg": {
+      "sha256": "02328138a670cdba003ff2e5d7fcc6144ce02b947c56ccfe660e3001380fafcc",
+      "bytes": 182027
+    },
+    "evidence/kaaba34/kaaba34-contact-after-field-desk.jpg": {
+      "sha256": "db6476d67f4ce1179ba512be3c7ef1c6a055a7b2443a534ab38b7e02cb7e4e7f",
+      "bytes": 219860
+    },
+    "evidence/kaaba34/kaaba34-contact-after-field-phone.jpg": {
+      "sha256": "d05a420cc915b1f810e13e63dea5b98cd0cd88c908fffc6a327f6b8eaf71be7f",
+      "bytes": 202491
+    },
+    "evidence/kaaba34/kaaba34-contact-before-close-desk.jpg": {
+      "sha256": "73d8122b4a49bbb08fba48fd747ec4b197de325e6c47a4c62a0ca1fdc14fdf7c",
+      "bytes": 197773
+    },
+    "evidence/kaaba34/kaaba34-contact-before-close-phone.jpg": {
+      "sha256": "8465640bf3c205fdfa355d9736cece128fbbbaf1c013d59bc03f7ad35f9b6f91",
+      "bytes": 195965
+    },
+    "evidence/kaaba34/kaaba34-contact-before-field-desk.jpg": {
+      "sha256": "d074b45a6c22d21dd5975c22a4c6bfe51aef9b8393805a8432d21a2fb6123b7a",
+      "bytes": 222409
+    },
+    "evidence/kaaba34/kaaba34-contact-before-field-phone.jpg": {
+      "sha256": "5844307753630c8df62b73c5836ec834fe6d4a13f87acbae429a3fc48928c704",
+      "bytes": 209537
+    },
+    "evidence/kaaba34/kaaba34-review.md": {
+      "sha256": "d245b036077d22ed1e3de5ce69ffbf685e390503518deeab49571aef839a1d3f",
+      "bytes": 14167
+    },
+    "evidence/kaaba34/kaaba34-v1-ne-close-desk.jpg": {
+      "sha256": "0de817ce4467d1a57ea69134a0b1116d1d545e122f6a1c70a1b051c6ce67b622",
+      "bytes": 165925
+    },
+    "evidence/kaaba34/kaaba34-v1-ne-close-phone.jpg": {
+      "sha256": "ed398b611f8947233b011bcb718f5adb772cad7bd93e15140f958c8c763eee01",
+      "bytes": 47600
+    },
+    "evidence/kaaba34/kaaba34-v1-nw-close-desk.jpg": {
+      "sha256": "125e681ffa1f89af4f6499806a092046ecf632e111a4e6a737cea460fff906b4",
+      "bytes": 158061
+    },
+    "evidence/kaaba34/kaaba34-v1-nw-close-phone.jpg": {
+      "sha256": "9c50e795939b75c064d0732f6eefc49d44d2f66bd9a7b3cd1e39e3b3d19ab173",
+      "bytes": 46968
+    },
+    "evidence/kaaba34/kaaba34-v1-se-close-desk.jpg": {
+      "sha256": "199ca28190b330bfab4c435be78e413857ca2b0e1e7b153c78575a966b97906a",
+      "bytes": 162184
+    },
+    "evidence/kaaba34/kaaba34-v1-se-close-phone.jpg": {
+      "sha256": "c191825f59f948389d451dd2d5ec286e4a500f400c3434e42d76267ac4320bf3",
+      "bytes": 52293
+    },
+    "evidence/kaaba34/kaaba34-v1-sw-close-desk.jpg": {
+      "sha256": "61061158ee2d9d8451536c85b41020dce4f675267337281622f502400d1f2e30",
+      "bytes": 142391
+    },
+    "evidence/kaaba34/kaaba34-v1-sw-close-phone.jpg": {
+      "sha256": "84342c31ff85de2e64c68daa31cda9d359beb22ad4158e35d9911a6cbba0ae8a",
+      "bytes": 42567
+    },
+    "evidence/kaaba34/kaaba34-v1.json": {
+      "sha256": "3f13328f6a692684ff13cf6cb6869469d66f68f165ebcb20e52943e6b3660d91",
+      "bytes": 16508
+    },
+    ".taste-skill/kaaba34-candidate.js": {
+      "sha256": "60a0f4d56eef19ac1f403f582f86aea46b947a79114911a638c9ac452f61e559",
+      "bytes": 5835
+    },
+    ".taste-skill/kaaba34-candidate-v1.js": {
+      "sha256": "452419b46a779ba3297d81010552b7a50591a3f20a4d1c33b563b626f28276fe",
+      "bytes": 5695
+    },
+    ".taste-skill/kaaba34-probe.mjs": {
+      "sha256": "f4f5d9ea403bef56574ca77ce939ac5e2818eaf29161021162c045a1e6bae6ec",
+      "bytes": 9429
+    }
+  }
+}

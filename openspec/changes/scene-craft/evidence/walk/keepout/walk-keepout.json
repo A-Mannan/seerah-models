@@ -1,0 +1,4864 @@
+{
+  "mode": "walk-keepout",
+  "note": "private candidates only; no public route loads these files",
+  "engineSha256": "5386a2861b7ecef25b833b9f084af0ad15c555b106874e7bd191f44686415dc4",
+  "sceneSha256": {
+    "khaybar": "598a26e84b7f01c878391438db371d90ad0e834865f26eb82a7fb69a2eefada7",
+    "masjid": "24554138fd905b0380ad81faa86d84f95663c2c2aa2dee6fe26737cef81f2133",
+    "hijrah": "837e0e589d2d712ac7c471b43f27c3d828854301f635f364feb615578eb09981",
+    "makkah": "7e49ecd2c8e4d1a64691d1d3dc02993c94fb3881f6260c86a743f797f781936e"
+  },
+  "sourceSha256": {
+    "khaybar": "b1df7c2c1f566353fbe198ab727e910c4ed946945745fb8aa4e6ebb95ab631dd",
+    "masjid": "b227e484030d8b618ef50ac415e2a482b11dffc5a960acb1f07bbb2523b7ba21",
+    "hijrah": "80cfe7f3005fa8a073a1bea855514ef92fe27ba425be94987ad705173db73817",
+    "makkah": "07366de114af0a4f70d7a3d41dc7a4c601201e5230c49e491190f462186359b9"
+  },
+  "headSourceSha256": {
+    "khaybar": "b1df7c2c1f566353fbe198ab727e910c4ed946945745fb8aa4e6ebb95ab631dd",
+    "masjid": "b227e484030d8b618ef50ac415e2a482b11dffc5a960acb1f07bbb2523b7ba21",
+    "hijrah": "80cfe7f3005fa8a073a1bea855514ef92fe27ba425be94987ad705173db73817",
+    "makkah": "07366de114af0a4f70d7a3d41dc7a4c601201e5230c49e491190f462186359b9"
+  },
+  "publicSourceUnchanged": true,
+  "summary": {
+    "rows": 8,
+    "tests": 52,
+    "passed": 52,
+    "failed": 0,
+    "consoleErrors": 0,
+    "cameraSweepBad": 0,
+    "cameraSweepSamples": 200,
+    "failures": []
+  },
+  "volumes": {
+    "khaybar/desktop": {
+      "walk": 545,
+      "walkTags": {
+        "fort": 537,
+        "ruin": 3,
+        "gate": 5
+      },
+      "camera": 545,
+      "cameraTags": {
+        "fort": 537,
+        "ruin": 3,
+        "gate": 5
+      },
+      "present": null
+    },
+    "masjid/desktop": {
+      "walk": 10,
+      "walkTags": {
+        "wall": 7,
+        "chamber": 1,
+        "roof": 1,
+        "hujurat": 1
+      },
+      "camera": 7,
+      "cameraTags": {
+        "wall": 4,
+        "chamber": 1,
+        "roof": 1,
+        "hujurat": 1
+      },
+      "present": {
+        "volumes": 59,
+        "tags": {
+          "wall": 23,
+          "chamber": 1,
+          "roof": 6,
+          "pavilion": 19,
+          "minaret": 10
+        },
+        "keep": 41,
+        "keepTags": {
+          "wall": 4,
+          "chamber": 1,
+          "dome": 1,
+          "roof": 6,
+          "pavilion": 19,
+          "minaret": 10
+        }
+      }
+    },
+    "hijrah/desktop": {
+      "walk": 199,
+      "walkTags": {
+        "house": 198,
+        "cave": 1
+      },
+      "camera": 199,
+      "cameraTags": {
+        "house": 198,
+        "cave": 1
+      },
+      "present": null
+    },
+    "makkah/desktop": {
+      "walk": 166,
+      "walkTags": {
+        "house": 160,
+        "great": 5,
+        "kaaba": 1
+      },
+      "camera": 166,
+      "cameraTags": {
+        "house": 160,
+        "great": 5,
+        "kaaba": 1
+      },
+      "present": null
+    },
+    "khaybar/portrait": {
+      "walk": 545,
+      "walkTags": {
+        "fort": 537,
+        "ruin": 3,
+        "gate": 5
+      },
+      "camera": 545,
+      "cameraTags": {
+        "fort": 537,
+        "ruin": 3,
+        "gate": 5
+      },
+      "present": null
+    },
+    "masjid/portrait": {
+      "walk": 10,
+      "walkTags": {
+        "wall": 7,
+        "chamber": 1,
+        "roof": 1,
+        "hujurat": 1
+      },
+      "camera": 7,
+      "cameraTags": {
+        "wall": 4,
+        "chamber": 1,
+        "roof": 1,
+        "hujurat": 1
+      },
+      "present": {
+        "volumes": 59,
+        "tags": {
+          "wall": 23,
+          "chamber": 1,
+          "roof": 6,
+          "pavilion": 19,
+          "minaret": 10
+        },
+        "keep": 41,
+        "keepTags": {
+          "wall": 4,
+          "chamber": 1,
+          "dome": 1,
+          "roof": 6,
+          "pavilion": 19,
+          "minaret": 10
+        }
+      }
+    },
+    "hijrah/portrait": {
+      "walk": 173,
+      "walkTags": {
+        "house": 172,
+        "cave": 1
+      },
+      "camera": 173,
+      "cameraTags": {
+        "house": 172,
+        "cave": 1
+      },
+      "present": null
+    },
+    "makkah/portrait": {
+      "walk": 166,
+      "walkTags": {
+        "house": 160,
+        "great": 5,
+        "kaaba": 1
+      },
+      "camera": 166,
+      "cameraTags": {
+        "house": 160,
+        "great": 5,
+        "kaaba": 1
+      },
+      "present": null
+    }
+  },
+  "rows": [
+    {
+      "viewport": "desktop",
+      "scene": "khaybar",
+      "ready": true,
+      "meta": {
+        "volumes": 545,
+        "tags": {
+          "fort": 537,
+          "ruin": 3,
+          "gate": 5
+        },
+        "keep": 545,
+        "keepTags": {
+          "fort": 537,
+          "ruin": 3,
+          "gate": 5
+        },
+        "collisions": 545,
+        "cells": 4311,
+        "buildMs": 47.6,
+        "render": {
+          "calls": 120,
+          "tris": 1084130,
+          "geoms": 117
+        },
+        "phases": [
+          10,
+          13,
+          17,
+          14,
+          18,
+          14
+        ],
+        "eras": null,
+        "forts": [
+          {
+            "id": "naim",
+            "captured": false,
+            "x": -92,
+            "z": 84,
+            "padY": 10.2,
+            "w": 11,
+            "h": 7,
+            "halfW": 19.25,
+            "halfD": 15.95,
+            "wallH": 3.89,
+            "gateHalf": 3.17,
+            "gateZ": 68.05
+          },
+          {
+            "id": "zubair",
+            "captured": false,
+            "x": -44,
+            "z": 92,
+            "padY": 12.4,
+            "w": 12.5,
+            "h": 7.4,
+            "halfW": 21.875,
+            "halfD": 18.125,
+            "wallH": 3.918,
+            "gateHalf": 3.275,
+            "gateZ": 73.875
+          },
+          {
+            "id": "abi",
+            "captured": false,
+            "x": 2,
+            "z": 102,
+            "padY": 15.2,
+            "w": 11,
+            "h": 7,
+            "halfW": 19.25,
+            "halfD": 15.95,
+            "wallH": 3.89,
+            "gateHalf": 3.17,
+            "gateZ": 86.05
+          },
+          {
+            "id": "nizar",
+            "captured": false,
+            "x": 44,
+            "z": 92,
+            "padY": 13.4,
+            "w": 12,
+            "h": 7.2,
+            "halfW": 21,
+            "halfD": 17.4,
+            "wallH": 3.904,
+            "gateHalf": 3.24,
+            "gateZ": 74.6
+          },
+          {
+            "id": "qamus",
+            "captured": false,
+            "x": 94,
+            "z": 66,
+            "padY": 5.4,
+            "w": 15,
+            "h": 9.2,
+            "halfW": 26.25,
+            "halfD": 21.75,
+            "wallH": 4.044,
+            "gateHalf": 3.45,
+            "gateZ": 44.25
+          }
+        ],
+        "openGate": {
+          "volumes": 540,
+          "gates": 0,
+          "captured": true
+        }
+      },
+      "sweep": {
+        "samples": 25,
+        "keep": 540,
+        "bad": []
+      },
+      "tests": [
+        {
+          "id": "spawn-forward",
+          "kind": "spawn",
+          "target": null,
+          "start": [
+            67.208,
+            2.81,
+            24.724
+          ],
+          "yaw": null,
+          "steps": 120,
+          "end": [
+            64.883,
+            2.814,
+            28.716
+          ],
+          "spawnHits": [],
+          "entered": [],
+          "enteredCount": 0,
+          "moved": 4.62,
+          "collisions": 545,
+          "judged": {
+            "pass": true,
+            "fail": []
+          }
+        },
+        {
+          "id": "qamus-wall-west",
+          "kind": "wall-fort",
+          "target": {
+            "x0": 67.29,
+            "x1": 68.21,
+            "z0": 44.25,
+            "z1": 87.75
+          },
+          "start": [
+            65.95,
+            7.006819201973193,
+            66
+          ],
+          "yaw": 1.571,
+          "steps": 120,
+          "placed": {
+            "p": [
+              65.95,
+              7.006819201973193,
+              66
+            ],
+            "ground": 5.387,
+            "yaw": 1.5708
+          },
+          "end": [
+            67.14,
+            7.008,
+            65.423
+          ],
+          "entered": [],
+          "enteredCount": 0,
+          "path": [
+            [
+              65.96,
+              7.01,
+              66
+            ],
+            [
+              66.3,
+              7.01,
+              66
+            ],
+            [
+              66.77,
+              7.01,
+              66
+            ],
+            [
+              67.14,
+              7.01,
+              65.96
+            ],
+            [
+              67.14,
+              7.01,
+              65.87
+            ],
+            [
+              67.14,
+              7.01,
+              65.79
+            ],
+            [
+              67.14,
+              7.01,
+              65.72
+            ],
+            [
+              67.14,
+              7.01,
+              65.64
+            ],
+            [
+              67.14,
+              7.01,
+              65.57
+            ],
+            [
+              67.14,
+              7.01,
+              65.49
+            ]
+          ],
+          "blocked": 1,
+          "moved": 1.32,
+          "judged": {
+            "pass": true,
+            "fail": [],
+            "startD": 1.34,
+            "endD": 0.15,
+            "moved": 1.32
+          }
+        },
+        {
+          "id": "qamus-gate-closed",
+          "kind": "gate-closed",
+          "target": {
+            "x0": 67.75,
+            "x1": 120.25,
+            "z0": 43.45,
+            "z1": 43.95
+          },
+          "start": [
+            94,
+            7.013428200792237,
+            42.25
+          ],
+          "yaw": 0,
+          "steps": 150,
+          "placed": {
+            "p": [
+              94,
+              7.013428200792237,
+              42.25
+            ],
+            "ground": 5.393,
+            "yaw": 0
+          },
+          "end": [
+            94.784,
+            7.014,
+            43.3
+          ],
+          "entered": [],
+          "enteredCount": 0,
+          "path": [
+            [
+              94,
+              7.01,
+              42.26
+            ],
+            [
+              94,
+              7.01,
+              42.6
+            ],
+            [
+              94,
+              7.01,
+              43.07
+            ],
+            [
+              94.07,
+              7.01,
+              43.3
+            ],
+            [
+              94.15,
+              7.01,
+              43.3
+            ],
+            [
+              94.22,
+              7.01,
+              43.3
+            ],
+            [
+              94.3,
+              7.01,
+              43.3
+            ],
+            [
+              94.38,
+              7.01,
+              43.3
+            ],
+            [
+              94.45,
+              7.01,
+              43.3
+            ],
+            [
+              94.53,
+              7.01,
+              43.3
+            ],
+            [
+              94.6,
+              7.01,
+              43.3
+            ],
+            [
+              94.68,
+              7.01,
+              43.3
+            ],
+            [
+              94.75,
+              7.01,
+              43.3
+            ]
+          ],
+          "blocked": 2,
+          "moved": 1.31,
+          "judged": {
+            "pass": true,
+            "fail": [],
+            "endD": 0.15
+          }
+        },
+        {
+          "id": "qamus-keep-camera",
+          "kind": "camera",
+          "target": null,
+          "start": null,
+          "yaw": null,
+          "req": [
+            79.15,
+            7.422000000000001,
+            44.25
+          ],
+          "resolved": [
+            79.1,
+            7.4,
+            43.3
+          ],
+          "mode": "preset",
+          "hits": [],
+          "judged": {
+            "pass": true,
+            "fail": [],
+            "pushed": 0.95,
+            "req": [
+              79.15,
+              7.422000000000001,
+              44.25
+            ],
+            "resolved": [
+              79.1,
+              7.4,
+              43.3
+            ]
+          }
+        },
+        {
+          "id": "qamus-gate-open",
+          "kind": "gate-open",
+          "target": {
+            "x0": 90.55,
+            "x1": 97.45,
+            "z0": 43.75,
+            "z1": 44.75
+          },
+          "start": [
+            94,
+            7.013428200792237,
+            42.25
+          ],
+          "yaw": 0,
+          "steps": 260,
+          "placed": {
+            "p": [
+              94,
+              7.013428200792237,
+              42.25
+            ],
+            "ground": 5.393,
+            "yaw": 0
+          },
+          "end": [
+            94,
+            7.017,
+            52.469
+          ],
+          "entered": [],
+          "enteredCount": 0,
+          "path": [
+            [
+              94,
+              7.01,
+              42.26
+            ],
+            [
+              94,
+              7.01,
+              42.6
+            ],
+            [
+              94,
+              7.01,
+              43.07
+            ],
+            [
+              94,
+              7.01,
+              43.55
+            ],
+            [
+              94,
+              7.01,
+              44.03
+            ],
+            [
+              94,
+              7.01,
+              44.51
+            ],
+            [
+              94,
+              7.01,
+              44.99
+            ],
+            [
+              94,
+              7.01,
+              45.47
+            ],
+            [
+              94,
+              7.01,
+              45.95
+            ],
+            [
+              94,
+              7.01,
+              46.43
+            ],
+            [
+              94,
+              7.01,
+              46.91
+            ],
+            [
+              94,
+              7.01,
+              47.39
+            ],
+            [
+              94,
+              7.01,
+              47.87
+            ],
+            [
+              94,
+              7.01,
+              48.35
+            ],
+            [
+              94,
+              7.01,
+              48.83
+            ],
+            [
+              94,
+              7.01,
+              49.31
+            ],
+            [
+              94,
+              7.01,
+              49.79
+            ],
+            [
+              94,
+              7.01,
+              50.27
+            ],
+            [
+              94,
+              7.01,
+              50.75
+            ],
+            [
+              94,
+              7.01,
+              51.23
+            ],
+            [
+              94,
+              7.01,
+              51.71
+            ],
+            [
+              94,
+              7.01,
+              52.19
+            ]
+          ],
+          "blocked": 3,
+          "moved": 10.22,
+          "judged": {
+            "pass": true,
+            "fail": [],
+            "endZ": 52.47
+          }
+        }
+      ],
+      "plate": "walk-keepout/walk-khaybar-desktop.jpg",
+      "errors": []
+    },
+    {
+      "viewport": "desktop",
+      "scene": "masjid",
+      "ready": true,
+      "meta": {
+        "volumes": 10,
+        "tags": {
+          "wall": 7,
+          "chamber": 1,
+          "roof": 1,
+          "hujurat": 1
+        },
+        "keep": 7,
+        "keepTags": {
+          "wall": 4,
+          "chamber": 1,
+          "roof": 1,
+          "hujurat": 1
+        },
+        "collisions": 10,
+        "cells": 1199,
+        "buildMs": 15.2,
+        "render": {
+          "calls": 23,
+          "tris": 126866,
+          "geoms": 20
+        },
+        "phases": [
+          14,
+          13,
+          14,
+          14,
+          15,
+          18,
+          14,
+          16,
+          17,
+          15,
+          20
+        ],
+        "eras": [
+          {
+            "id": "first",
+            "extents": [
+              -15.25,
+              15.25,
+              -17.5,
+              17.5
+            ]
+          },
+          {
+            "id": "turning",
+            "extents": [
+              -15.25,
+              15.25,
+              -17.5,
+              17.5
+            ]
+          },
+          {
+            "id": "enlargement",
+            "extents": [
+              -34.75,
+              15.25,
+              -17.5,
+              32.5
+            ]
+          },
+          {
+            "id": "umar",
+            "extents": [
+              -44.75,
+              15.25,
+              -22.5,
+              47.5
+            ]
+          },
+          {
+            "id": "uthman",
+            "extents": [
+              -49.75,
+              15.25,
+              -27.5,
+              52.5
+            ]
+          },
+          {
+            "id": "umayyad",
+            "extents": [
+              -59.75,
+              30.25,
+              -27.5,
+              72.5
+            ]
+          },
+          {
+            "id": "abbasid",
+            "extents": [
+              -59.75,
+              30.25,
+              -27.5,
+              102.5
+            ]
+          },
+          {
+            "id": "dome",
+            "extents": [
+              -59.75,
+              31.45,
+              -27.5,
+              102.5
+            ]
+          },
+          {
+            "id": "ottoman",
+            "extents": [
+              -59.75,
+              31.45,
+              -27.5,
+              102.5
+            ]
+          },
+          {
+            "id": "saudi",
+            "extents": [
+              -62,
+              62,
+              -27.5,
+              104.5
+            ]
+          },
+          {
+            "id": "present",
+            "extents": [
+              -105,
+              105,
+              -27.5,
+              134.5
+            ]
+          }
+        ],
+        "forts": null,
+        "present": {
+          "volumes": 59,
+          "tags": {
+            "wall": 23,
+            "chamber": 1,
+            "roof": 6,
+            "pavilion": 19,
+            "minaret": 10
+          },
+          "keep": 41,
+          "keepTags": {
+            "wall": 4,
+            "chamber": 1,
+            "dome": 1,
+            "roof": 6,
+            "pavilion": 19,
+            "minaret": 10
+          }
+        }
+      },
+      "sweep": {
+        "samples": 25,
+        "keep": 41,
+        "bad": []
+      },
+      "tests": [
+        {
+          "id": "spawn-forward",
+          "kind": "spawn",
+          "target": null,
+          "start": [
+            8.596,
+            1.893,
+            -6.808
+          ],
+          "yaw": null,
+          "steps": 120,
+          "end": [
+            5.334,
+            1.885,
+            -3.538
+          ],
+          "spawnHits": [],
+          "entered": [],
+          "enteredCount": 0,
+          "moved": 4.62,
+          "collisions": 10,
+          "judged": {
+            "pass": true,
+            "fail": []
+          }
+        },
+        {
+          "id": "era1-wall-west",
+          "kind": "wall",
+          "target": {
+            "x0": -15.7,
+            "x1": -14.8,
+            "z0": -17.5,
+            "z1": -1.1
+          },
+          "start": [
+            -17.9,
+            1.9191472017951663,
+            -9.3
+          ],
+          "yaw": 1.571,
+          "steps": 180,
+          "placed": {
+            "p": [
+              -17.9,
+              1.9191472017951663,
+              -9.3
+            ],
+            "ground": 0.299,
+            "yaw": 1.5708
+          },
+          "end": [
+            -15.85,
+            1.919,
+            -10.115
+          ],
+          "entered": [],
+          "enteredCount": 0,
+          "path": [
+            [
+              -17.89,
+              1.92,
+              -9.3
+            ],
+            [
+              -17.55,
+              1.92,
+              -9.3
+            ],
+            [
+              -17.08,
+              1.92,
+              -9.3
+            ],
+            [
+              -16.6,
+              1.92,
+              -9.3
+            ],
+            [
+              -16.12,
+              1.92,
+              -9.3
+            ],
+            [
+              -15.85,
+              1.92,
+              -9.36
+            ],
+            [
+              -15.85,
+              1.92,
+              -9.45
+            ],
+            [
+              -15.85,
+              1.92,
+              -9.52
+            ],
+            [
+              -15.85,
+              1.92,
+              -9.6
+            ],
+            [
+              -15.85,
+              1.92,
+              -9.67
+            ],
+            [
+              -15.85,
+              1.92,
+              -9.74
+            ],
+            [
+              -15.85,
+              1.92,
+              -9.82
+            ],
+            [
+              -15.85,
+              1.92,
+              -9.9
+            ],
+            [
+              -15.85,
+              1.92,
+              -9.97
+            ],
+            [
+              -15.85,
+              1.92,
+              -10.05
+            ]
+          ],
+          "blocked": 1,
+          "moved": 2.21,
+          "judged": {
+            "pass": true,
+            "fail": [],
+            "startD": 2.2,
+            "endD": 0.15,
+            "moved": 2.21
+          }
+        },
+        {
+          "id": "era1-door-south",
+          "kind": "door",
+          "target": {
+            "x0": -1.2,
+            "x1": 1.2,
+            "z0": -17.95,
+            "z1": -17.05
+          },
+          "start": [
+            0,
+            1.930545250878116,
+            -19.9
+          ],
+          "yaw": 0,
+          "steps": 240,
+          "placed": {
+            "p": [
+              0,
+              1.930545250878116,
+              -19.9
+            ],
+            "ground": 0.311,
+            "yaw": 0
+          },
+          "end": [
+            0,
+            1.905,
+            -10.481
+          ],
+          "entered": [],
+          "enteredCount": 0,
+          "path": [
+            [
+              0,
+              1.93,
+              -19.89
+            ],
+            [
+              0,
+              1.93,
+              -19.55
+            ],
+            [
+              0,
+              1.93,
+              -19.08
+            ],
+            [
+              0,
+              1.93,
+              -18.6
+            ],
+            [
+              0,
+              1.93,
+              -18.12
+            ],
+            [
+              0,
+              1.93,
+              -17.64
+            ],
+            [
+              0,
+              1.92,
+              -17.16
+            ],
+            [
+              0,
+              1.92,
+              -16.68
+            ],
+            [
+              0,
+              1.92,
+              -16.2
+            ],
+            [
+              0,
+              1.92,
+              -15.72
+            ],
+            [
+              0,
+              1.92,
+              -15.24
+            ],
+            [
+              0,
+              1.92,
+              -14.76
+            ],
+            [
+              0,
+              1.92,
+              -14.28
+            ],
+            [
+              0,
+              1.92,
+              -13.8
+            ],
+            [
+              0,
+              1.91,
+              -13.32
+            ],
+            [
+              0,
+              1.91,
+              -12.84
+            ],
+            [
+              0,
+              1.91,
+              -12.36
+            ],
+            [
+              0,
+              1.91,
+              -11.88
+            ],
+            [
+              0,
+              1.91,
+              -11.4
+            ],
+            [
+              0,
+              1.91,
+              -10.92
+            ]
+          ],
+          "blocked": 2,
+          "moved": 9.42,
+          "judged": {
+            "pass": true,
+            "fail": [],
+            "endZ": -10.48,
+            "crossed": true
+          }
+        },
+        {
+          "id": "era1-chamber-east",
+          "kind": "chamber",
+          "target": {
+            "x0": 15.25,
+            "x1": 19.75,
+            "z0": -14,
+            "z1": -6
+          },
+          "start": [
+            21.95,
+            1.9020174691605671,
+            -10
+          ],
+          "yaw": -1.571,
+          "steps": 180,
+          "placed": {
+            "p": [
+              21.95,
+              1.9020174691605671,
+              -10
+            ],
+            "ground": 0.282,
+            "yaw": -1.5708
+          },
+          "end": [
+            19.957,
+            1.899,
+            -8.382
+          ],
+          "entered": [],
+          "enteredCount": 0,
+          "path": [
+            [
+              21.94,
+              1.9,
+              -10
+            ],
+            [
+              21.6,
+              1.9,
+              -10
+            ],
+            [
+              21.13,
+              1.9,
+              -10
+            ],
+            [
+              20.65,
+              1.9,
+              -10
+            ],
+            [
+              20.17,
+              1.9,
+              -10
+            ],
+            [
+              19.96,
+              1.9,
+              -9.81
+            ],
+            [
+              19.96,
+              1.9,
+              -9.66
+            ],
+            [
+              19.95,
+              1.9,
+              -9.52
+            ],
+            [
+              19.95,
+              1.9,
+              -9.37
+            ],
+            [
+              19.96,
+              1.9,
+              -9.23
+            ],
+            [
+              19.95,
+              1.9,
+              -9.09
+            ],
+            [
+              19.96,
+              1.9,
+              -8.94
+            ],
+            [
+              19.95,
+              1.9,
+              -8.8
+            ],
+            [
+              19.95,
+              1.9,
+              -8.66
+            ],
+            [
+              19.96,
+              1.9,
+              -8.51
+            ]
+          ],
+          "blocked": 3,
+          "moved": 2.57,
+          "judged": {
+            "pass": true,
+            "fail": [],
+            "startD": 2.2,
+            "endD": 0.21,
+            "moved": 2.57
+          }
+        },
+        {
+          "id": "era1-chamber-centre",
+          "kind": "teleport",
+          "target": null,
+          "start": null,
+          "yaw": null,
+          "p": [
+            19.9,
+            1.9,
+            -10
+          ],
+          "hits": [],
+          "judged": {
+            "pass": true,
+            "fail": []
+          }
+        },
+        {
+          "id": "present-wall-west",
+          "kind": "wall",
+          "target": {
+            "x0": -105.9,
+            "x1": -104.1,
+            "z0": -27.5,
+            "z1": 1.08
+          },
+          "start": [
+            -108.30000000000001,
+            1.9311339480069962,
+            -13.209999999999999
+          ],
+          "yaw": 1.571,
+          "steps": 180,
+          "placed": {
+            "p": [
+              -108.30000000000001,
+              1.9311339480069962,
+              -13.209999999999999
+            ],
+            "ground": 0.311,
+            "yaw": 1.5708
+          },
+          "end": [
+            -106.05,
+            1.931,
+            -13.994
+          ],
+          "entered": [],
+          "enteredCount": 0,
+          "path": [
+            [
+              -108.29,
+              1.93,
+              -13.21
+            ],
+            [
+              -107.95,
+              1.93,
+              -13.21
+            ],
+            [
+              -107.48,
+              1.93,
+              -13.21
+            ],
+            [
+              -107,
+              1.93,
+              -13.21
+            ],
+            [
+              -106.52,
+              1.93,
+              -13.21
+            ],
+            [
+              -106.05,
+              1.93,
+              -13.21
+            ],
+            [
+              -106.05,
+              1.93,
+              -13.32
+            ],
+            [
+              -106.05,
+              1.93,
+              -13.4
+            ],
+            [
+              -106.05,
+              1.93,
+              -13.47
+            ],
+            [
+              -106.05,
+              1.93,
+              -13.55
+            ],
+            [
+              -106.05,
+              1.93,
+              -13.62
+            ],
+            [
+              -106.05,
+              1.93,
+              -13.7
+            ],
+            [
+              -106.05,
+              1.93,
+              -13.77
+            ],
+            [
+              -106.05,
+              1.93,
+              -13.85
+            ],
+            [
+              -106.05,
+              1.93,
+              -13.92
+            ]
+          ],
+          "blocked": 4,
+          "moved": 2.38,
+          "judged": {
+            "pass": true,
+            "fail": [],
+            "startD": 2.4,
+            "endD": 0.15,
+            "moved": 2.38
+          }
+        },
+        {
+          "id": "present-door-north",
+          "kind": "door",
+          "target": {
+            "x0": -2.2,
+            "x1": 2.2,
+            "z0": 133.6,
+            "z1": 135.4
+          },
+          "start": [
+            0,
+            1.62655207634113,
+            137.1
+          ],
+          "yaw": 3.142,
+          "steps": 240,
+          "placed": {
+            "p": [
+              0,
+              1.62655207634113,
+              137.1
+            ],
+            "ground": 0.007,
+            "yaw": 3.1416
+          },
+          "end": [
+            0,
+            1.63,
+            127.681
+          ],
+          "entered": [],
+          "enteredCount": 0,
+          "path": [
+            [
+              0,
+              1.63,
+              137.09
+            ],
+            [
+              0,
+              1.63,
+              136.75
+            ],
+            [
+              0,
+              1.63,
+              136.28
+            ],
+            [
+              0,
+              1.63,
+              135.8
+            ],
+            [
+              0,
+              1.63,
+              135.32
+            ],
+            [
+              0,
+              1.63,
+              134.84
+            ],
+            [
+              0,
+              1.63,
+              134.36
+            ],
+            [
+              0,
+              1.63,
+              133.88
+            ],
+            [
+              0,
+              1.63,
+              133.4
+            ],
+            [
+              0,
+              1.63,
+              132.92
+            ],
+            [
+              0,
+              1.63,
+              132.44
+            ],
+            [
+              0,
+              1.63,
+              131.96
+            ],
+            [
+              0,
+              1.63,
+              131.48
+            ],
+            [
+              0,
+              1.63,
+              131
+            ],
+            [
+              0,
+              1.63,
+              130.52
+            ],
+            [
+              0,
+              1.63,
+              130.04
+            ],
+            [
+              0,
+              1.63,
+              129.56
+            ],
+            [
+              0,
+              1.63,
+              129.08
+            ],
+            [
+              0,
+              1.63,
+              128.6
+            ],
+            [
+              0,
+              1.63,
+              128.12
+            ]
+          ],
+          "blocked": 5,
+          "moved": 9.42,
+          "judged": {
+            "pass": true,
+            "fail": [],
+            "endZ": 127.68,
+            "crossed": true
+          }
+        },
+        {
+          "id": "present-minaret-teleport",
+          "kind": "teleport",
+          "target": null,
+          "start": null,
+          "yaw": null,
+          "p": [
+            -106.13,
+            1.94,
+            -23.5
+          ],
+          "hits": [],
+          "judged": {
+            "pass": true,
+            "fail": []
+          }
+        },
+        {
+          "id": "present-roof-teleport",
+          "kind": "teleport",
+          "target": null,
+          "start": null,
+          "yaw": null,
+          "p": [
+            0,
+            1.9,
+            -8.75
+          ],
+          "hits": [],
+          "judged": {
+            "pass": true,
+            "fail": []
+          }
+        },
+        {
+          "id": "present-roof-camera",
+          "kind": "camera",
+          "target": null,
+          "start": null,
+          "yaw": null,
+          "req": [
+            0,
+            24.174999999999997,
+            -8.75
+          ],
+          "resolved": [
+            0,
+            24.8,
+            -8.8
+          ],
+          "mode": "preset",
+          "hits": [],
+          "judged": {
+            "pass": true,
+            "fail": [],
+            "pushed": 0.63,
+            "req": [
+              0,
+              24.174999999999997,
+              -8.75
+            ],
+            "resolved": [
+              0,
+              24.8,
+              -8.8
+            ]
+          }
+        }
+      ],
+      "plate": "walk-keepout/walk-masjid-desktop.jpg",
+      "errors": []
+    },
+    {
+      "viewport": "desktop",
+      "scene": "hijrah",
+      "ready": true,
+      "meta": {
+        "volumes": 199,
+        "tags": {
+          "house": 198,
+          "cave": 1
+        },
+        "keep": 199,
+        "keepTags": {
+          "house": 198,
+          "cave": 1
+        },
+        "collisions": 199,
+        "cells": 101030,
+        "buildMs": 832.8,
+        "render": {
+          "calls": 30,
+          "tris": 543818,
+          "geoms": 31
+        },
+        "phases": [
+          14,
+          15,
+          13,
+          12,
+          15,
+          14,
+          13,
+          16
+        ],
+        "eras": null,
+        "forts": null
+      },
+      "sweep": {
+        "samples": 25,
+        "keep": 199,
+        "bad": []
+      },
+      "tests": [
+        {
+          "id": "spawn-forward",
+          "kind": "spawn",
+          "target": null,
+          "start": [
+            147.977,
+            19.619,
+            78.336
+          ],
+          "yaw": null,
+          "steps": 120,
+          "end": [
+            143.373,
+            19.844,
+            78.708
+          ],
+          "spawnHits": [],
+          "entered": [],
+          "enteredCount": 0,
+          "moved": 4.62,
+          "collisions": 199,
+          "judged": {
+            "pass": true,
+            "fail": []
+          }
+        },
+        {
+          "id": "abu-house-east",
+          "kind": "house",
+          "target": {
+            "x0": 208.24,
+            "x1": 218.76,
+            "z0": 323.84,
+            "z1": 334.76
+          },
+          "start": [
+            220.96099999999998,
+            1.62,
+            329.3
+          ],
+          "yaw": -1.571,
+          "steps": 180,
+          "placed": {
+            "p": [
+              220.96099999999998,
+              1.62,
+              329.3
+            ],
+            "ground": 0,
+            "yaw": -1.5708
+          },
+          "end": [
+            218.911,
+            1.62,
+            330.115
+          ],
+          "entered": [],
+          "enteredCount": 0,
+          "path": [
+            [
+              220.95,
+              1.62,
+              329.3
+            ],
+            [
+              220.61,
+              1.62,
+              329.3
+            ],
+            [
+              220.14,
+              1.62,
+              329.3
+            ],
+            [
+              219.66,
+              1.62,
+              329.3
+            ],
+            [
+              219.18,
+              1.62,
+              329.3
+            ],
+            [
+              218.91,
+              1.62,
+              329.36
+            ],
+            [
+              218.91,
+              1.62,
+              329.44
+            ],
+            [
+              218.91,
+              1.62,
+              329.52
+            ],
+            [
+              218.91,
+              1.62,
+              329.6
+            ],
+            [
+              218.91,
+              1.62,
+              329.67
+            ],
+            [
+              218.91,
+              1.62,
+              329.75
+            ],
+            [
+              218.91,
+              1.62,
+              329.82
+            ],
+            [
+              218.91,
+              1.62,
+              329.9
+            ],
+            [
+              218.91,
+              1.62,
+              329.97
+            ],
+            [
+              218.91,
+              1.62,
+              330.05
+            ]
+          ],
+          "blocked": 1,
+          "moved": 2.21,
+          "judged": {
+            "pass": true,
+            "fail": [],
+            "startD": 2.2,
+            "endD": 0.15,
+            "moved": 2.21
+          }
+        },
+        {
+          "id": "abu-house-camera",
+          "kind": "camera",
+          "target": null,
+          "start": null,
+          "yaw": null,
+          "req": [
+            213.5,
+            2.1,
+            329.3
+          ],
+          "resolved": [
+            213.5,
+            4.3,
+            329.3
+          ],
+          "mode": "preset",
+          "hits": [],
+          "judged": {
+            "pass": true,
+            "fail": [],
+            "pushed": 2.2,
+            "req": [
+              213.5,
+              2.1,
+              329.3
+            ],
+            "resolved": [
+              213.5,
+              4.3,
+              329.3
+            ]
+          }
+        },
+        {
+          "id": "thawr-cave-west",
+          "kind": "chamber",
+          "target": {
+            "x0": 146.28,
+            "x1": 152.35,
+            "z0": 377.74,
+            "z1": 383.21
+          },
+          "start": [
+            144.08200000000002,
+            31.62,
+            380.47900000000004
+          ],
+          "yaw": 1.571,
+          "steps": 180,
+          "placed": {
+            "p": [
+              144.08200000000002,
+              31.62,
+              380.47900000000004
+            ],
+            "ground": 30,
+            "yaw": 1.5708
+          },
+          "end": [
+            145.706,
+            31.62,
+            378.572
+          ],
+          "entered": [],
+          "enteredCount": 0,
+          "path": [
+            [
+              144.09,
+              31.62,
+              380.48
+            ],
+            [
+              144.44,
+              31.62,
+              380.48
+            ],
+            [
+              144.9,
+              31.62,
+              380.48
+            ],
+            [
+              145.25,
+              31.62,
+              380.38
+            ],
+            [
+              145.27,
+              31.62,
+              380.19
+            ],
+            [
+              145.27,
+              31.62,
+              380.05
+            ],
+            [
+              145.32,
+              31.62,
+              379.92
+            ],
+            [
+              145.48,
+              31.62,
+              379.75
+            ],
+            [
+              145.7,
+              31.62,
+              379.58
+            ],
+            [
+              145.71,
+              31.62,
+              379.42
+            ],
+            [
+              145.7,
+              31.62,
+              379.27
+            ],
+            [
+              145.71,
+              31.62,
+              379.13
+            ],
+            [
+              145.71,
+              31.62,
+              378.99
+            ],
+            [
+              145.7,
+              31.62,
+              378.84
+            ],
+            [
+              145.71,
+              31.62,
+              378.7
+            ]
+          ],
+          "blocked": 2,
+          "moved": 2.5,
+          "judged": {
+            "pass": true,
+            "fail": [],
+            "startD": 2.2,
+            "endD": 0.58,
+            "moved": 2.5
+          }
+        },
+        {
+          "id": "thawr-cave-centre",
+          "kind": "teleport",
+          "target": null,
+          "start": null,
+          "yaw": null,
+          "p": [
+            149.32,
+            31.62,
+            383.48
+          ],
+          "hits": [],
+          "judged": {
+            "pass": true,
+            "fail": []
+          }
+        },
+        {
+          "id": "makkah-lane",
+          "kind": "lane",
+          "target": null,
+          "start": [
+            206,
+            1.62,
+            304
+          ],
+          "yaw": 0.481,
+          "steps": 300,
+          "placed": {
+            "p": [
+              206,
+              1.62,
+              304
+            ],
+            "ground": 0,
+            "yaw": 0.4809
+          },
+          "end": [
+            211.467,
+            1.62,
+            314.479
+          ],
+          "entered": [],
+          "enteredCount": 0,
+          "path": [
+            [
+              206,
+              1.62,
+              304.01
+            ],
+            [
+              206.16,
+              1.62,
+              304.31
+            ],
+            [
+              206.38,
+              1.62,
+              304.73
+            ],
+            [
+              206.6,
+              1.62,
+              305.15
+            ],
+            [
+              206.82,
+              1.62,
+              305.58
+            ],
+            [
+              207.04,
+              1.62,
+              306
+            ],
+            [
+              207.27,
+              1.62,
+              306.43
+            ],
+            [
+              207.49,
+              1.62,
+              306.85
+            ],
+            [
+              207.71,
+              1.62,
+              307.28
+            ],
+            [
+              207.93,
+              1.62,
+              307.7
+            ],
+            [
+              208.16,
+              1.62,
+              308.13
+            ],
+            [
+              208.38,
+              1.62,
+              308.56
+            ],
+            [
+              208.6,
+              1.62,
+              308.98
+            ],
+            [
+              208.82,
+              1.62,
+              309.41
+            ],
+            [
+              209.04,
+              1.62,
+              309.83
+            ],
+            [
+              209.26,
+              1.62,
+              310.26
+            ],
+            [
+              209.49,
+              1.62,
+              310.68
+            ],
+            [
+              209.71,
+              1.62,
+              311.11
+            ],
+            [
+              209.93,
+              1.62,
+              311.54
+            ],
+            [
+              210.15,
+              1.62,
+              311.96
+            ],
+            [
+              210.38,
+              1.62,
+              312.39
+            ],
+            [
+              210.6,
+              1.62,
+              312.81
+            ],
+            [
+              210.82,
+              1.62,
+              313.24
+            ],
+            [
+              211.04,
+              1.62,
+              313.66
+            ],
+            [
+              211.26,
+              1.62,
+              314.09
+            ]
+          ],
+          "blocked": 3,
+          "moved": 11.82,
+          "judged": {
+            "pass": true,
+            "fail": [],
+            "moved": 11.82
+          }
+        }
+      ],
+      "plate": "walk-keepout/walk-hijrah-desktop.jpg",
+      "errors": []
+    },
+    {
+      "viewport": "desktop",
+      "scene": "makkah",
+      "ready": true,
+      "meta": {
+        "volumes": 166,
+        "tags": {
+          "house": 160,
+          "great": 5,
+          "kaaba": 1
+        },
+        "keep": 166,
+        "keepTags": {
+          "house": 160,
+          "great": 5,
+          "kaaba": 1
+        },
+        "collisions": 166,
+        "cells": 0,
+        "buildMs": 0,
+        "render": {
+          "calls": 117,
+          "tris": 523587,
+          "geoms": 119
+        },
+        "phases": [
+          12,
+          12,
+          15,
+          16,
+          12,
+          17,
+          15,
+          13
+        ],
+        "eras": null,
+        "forts": null
+      },
+      "sweep": {
+        "samples": 25,
+        "keep": 166,
+        "bad": []
+      },
+      "tests": [
+        {
+          "id": "spawn-forward",
+          "kind": "spawn",
+          "target": null,
+          "start": [
+            116.571,
+            1.742,
+            32.838
+          ],
+          "yaw": null,
+          "steps": 120,
+          "end": [
+            112.763,
+            1.722,
+            34.132
+          ],
+          "spawnHits": [],
+          "entered": [],
+          "enteredCount": 0,
+          "moved": 4.02,
+          "collisions": 166,
+          "judged": {
+            "pass": true,
+            "fail": []
+          }
+        },
+        {
+          "id": "kaaba-north",
+          "kind": "kaaba",
+          "target": {
+            "x0": -6.55,
+            "x1": 6.55,
+            "z0": -7.05,
+            "z1": 7.05
+          },
+          "start": [
+            0,
+            1.62,
+            10.25
+          ],
+          "yaw": 3.142,
+          "steps": 210,
+          "placed": {
+            "p": [
+              0,
+              1.62,
+              10.25
+            ],
+            "ground": 0,
+            "yaw": 3.1416
+          },
+          "end": [
+            -0.845,
+            1.62,
+            7.2
+          ],
+          "entered": [],
+          "enteredCount": 0,
+          "path": [
+            [
+              0,
+              1.62,
+              10.24
+            ],
+            [
+              0,
+              1.62,
+              9.9
+            ],
+            [
+              0,
+              1.62,
+              9.43
+            ],
+            [
+              0,
+              1.62,
+              8.95
+            ],
+            [
+              0,
+              1.62,
+              8.47
+            ],
+            [
+              0,
+              1.62,
+              7.99
+            ],
+            [
+              0,
+              1.62,
+              7.51
+            ],
+            [
+              -0.05,
+              1.62,
+              7.2
+            ],
+            [
+              -0.14,
+              1.62,
+              7.2
+            ],
+            [
+              -0.21,
+              1.62,
+              7.2
+            ],
+            [
+              -0.29,
+              1.62,
+              7.2
+            ],
+            [
+              -0.36,
+              1.62,
+              7.2
+            ],
+            [
+              -0.44,
+              1.62,
+              7.2
+            ],
+            [
+              -0.51,
+              1.62,
+              7.2
+            ],
+            [
+              -0.59,
+              1.62,
+              7.2
+            ],
+            [
+              -0.67,
+              1.62,
+              7.2
+            ],
+            [
+              -0.74,
+              1.62,
+              7.2
+            ],
+            [
+              -0.81,
+              1.62,
+              7.2
+            ]
+          ],
+          "blocked": 1,
+          "moved": 3.16,
+          "judged": {
+            "pass": true,
+            "fail": [],
+            "endD": 0.15
+          }
+        },
+        {
+          "id": "kaaba-centre",
+          "kind": "teleport",
+          "target": null,
+          "start": null,
+          "yaw": null,
+          "p": [
+            -6.72,
+            1.62,
+            0
+          ],
+          "hits": [],
+          "judged": {
+            "pass": true,
+            "fail": []
+          }
+        },
+        {
+          "id": "kaaba-camera",
+          "kind": "camera",
+          "target": null,
+          "start": null,
+          "yaw": null,
+          "req": [
+            0,
+            5.785,
+            0
+          ],
+          "resolved": [
+            0,
+            11.7,
+            0
+          ],
+          "mode": "preset",
+          "hits": [],
+          "judged": {
+            "pass": true,
+            "fail": [],
+            "pushed": 5.91,
+            "req": [
+              0,
+              5.785,
+              0
+            ],
+            "resolved": [
+              0,
+              11.7,
+              0
+            ]
+          }
+        },
+        {
+          "id": "makkah-house-east",
+          "kind": "house",
+          "target": {
+            "x0": 66.53,
+            "x1": 75.94,
+            "z0": -10.89,
+            "z1": -2.08
+          },
+          "start": [
+            78.13906705560348,
+            1.672663880291138,
+            -6.484623618757284
+          ],
+          "yaw": -1.571,
+          "steps": 120,
+          "placed": {
+            "p": [
+              78.13906705560348,
+              1.672663880291138,
+              -6.484623618757284
+            ],
+            "ground": 0.053,
+            "yaw": -1.5708
+          },
+          "end": [
+            76.089,
+            1.667,
+            -6.045
+          ],
+          "entered": [],
+          "enteredCount": 0,
+          "path": [
+            [
+              78.13,
+              1.67,
+              -6.49
+            ],
+            [
+              77.79,
+              1.67,
+              -6.49
+            ],
+            [
+              77.32,
+              1.67,
+              -6.49
+            ],
+            [
+              76.84,
+              1.67,
+              -6.49
+            ],
+            [
+              76.36,
+              1.67,
+              -6.49
+            ],
+            [
+              76.09,
+              1.67,
+              -6.43
+            ],
+            [
+              76.09,
+              1.67,
+              -6.34
+            ],
+            [
+              76.09,
+              1.67,
+              -6.26
+            ],
+            [
+              76.09,
+              1.67,
+              -6.19
+            ],
+            [
+              76.09,
+              1.67,
+              -6.11
+            ]
+          ],
+          "blocked": 2,
+          "moved": 2.1,
+          "judged": {
+            "pass": true,
+            "fail": [],
+            "startD": 2.2,
+            "endD": 0.15,
+            "moved": 2.1
+          }
+        }
+      ],
+      "plate": "walk-keepout/walk-makkah-desktop.jpg",
+      "errors": []
+    },
+    {
+      "viewport": "portrait",
+      "scene": "khaybar",
+      "ready": true,
+      "meta": {
+        "volumes": 545,
+        "tags": {
+          "fort": 537,
+          "ruin": 3,
+          "gate": 5
+        },
+        "keep": 545,
+        "keepTags": {
+          "fort": 537,
+          "ruin": 3,
+          "gate": 5
+        },
+        "collisions": 545,
+        "cells": 0,
+        "buildMs": 0,
+        "render": {
+          "calls": 118,
+          "tris": 1076498,
+          "geoms": 117
+        },
+        "phases": [
+          10,
+          13,
+          17,
+          14,
+          18,
+          14
+        ],
+        "eras": null,
+        "forts": [
+          {
+            "id": "naim",
+            "captured": false,
+            "x": -92,
+            "z": 84,
+            "padY": 10.2,
+            "w": 11,
+            "h": 7,
+            "halfW": 19.25,
+            "halfD": 15.95,
+            "wallH": 3.89,
+            "gateHalf": 3.17,
+            "gateZ": 68.05
+          },
+          {
+            "id": "zubair",
+            "captured": false,
+            "x": -44,
+            "z": 92,
+            "padY": 12.4,
+            "w": 12.5,
+            "h": 7.4,
+            "halfW": 21.875,
+            "halfD": 18.125,
+            "wallH": 3.918,
+            "gateHalf": 3.275,
+            "gateZ": 73.875
+          },
+          {
+            "id": "abi",
+            "captured": false,
+            "x": 2,
+            "z": 102,
+            "padY": 15.2,
+            "w": 11,
+            "h": 7,
+            "halfW": 19.25,
+            "halfD": 15.95,
+            "wallH": 3.89,
+            "gateHalf": 3.17,
+            "gateZ": 86.05
+          },
+          {
+            "id": "nizar",
+            "captured": false,
+            "x": 44,
+            "z": 92,
+            "padY": 13.4,
+            "w": 12,
+            "h": 7.2,
+            "halfW": 21,
+            "halfD": 17.4,
+            "wallH": 3.904,
+            "gateHalf": 3.24,
+            "gateZ": 74.6
+          },
+          {
+            "id": "qamus",
+            "captured": false,
+            "x": 94,
+            "z": 66,
+            "padY": 5.4,
+            "w": 15,
+            "h": 9.2,
+            "halfW": 26.25,
+            "halfD": 21.75,
+            "wallH": 4.044,
+            "gateHalf": 3.45,
+            "gateZ": 44.25
+          }
+        ],
+        "openGate": {
+          "volumes": 540,
+          "gates": 0,
+          "captured": true
+        }
+      },
+      "sweep": {
+        "samples": 25,
+        "keep": 540,
+        "bad": []
+      },
+      "tests": [
+        {
+          "id": "spawn-forward",
+          "kind": "spawn",
+          "target": null,
+          "start": [
+            10.269,
+            1.678,
+            30.358
+          ],
+          "yaw": null,
+          "steps": 120,
+          "end": [
+            8.178,
+            1.817,
+            34.477
+          ],
+          "spawnHits": [],
+          "entered": [],
+          "enteredCount": 0,
+          "moved": 4.62,
+          "collisions": 545,
+          "judged": {
+            "pass": true,
+            "fail": []
+          }
+        },
+        {
+          "id": "qamus-wall-west",
+          "kind": "wall-fort",
+          "target": {
+            "x0": 67.29,
+            "x1": 68.21,
+            "z0": 44.25,
+            "z1": 87.75
+          },
+          "start": [
+            65.95,
+            7.006819201973193,
+            66
+          ],
+          "yaw": 1.571,
+          "steps": 120,
+          "placed": {
+            "p": [
+              65.95,
+              7.006819201973193,
+              66
+            ],
+            "ground": 5.387,
+            "yaw": 1.5708
+          },
+          "end": [
+            67.14,
+            7.008,
+            65.423
+          ],
+          "entered": [],
+          "enteredCount": 0,
+          "path": [
+            [
+              65.96,
+              7.01,
+              66
+            ],
+            [
+              66.3,
+              7.01,
+              66
+            ],
+            [
+              66.77,
+              7.01,
+              66
+            ],
+            [
+              67.14,
+              7.01,
+              65.96
+            ],
+            [
+              67.14,
+              7.01,
+              65.87
+            ],
+            [
+              67.14,
+              7.01,
+              65.79
+            ],
+            [
+              67.14,
+              7.01,
+              65.72
+            ],
+            [
+              67.14,
+              7.01,
+              65.64
+            ],
+            [
+              67.14,
+              7.01,
+              65.57
+            ],
+            [
+              67.14,
+              7.01,
+              65.49
+            ]
+          ],
+          "blocked": 1,
+          "moved": 1.32,
+          "judged": {
+            "pass": true,
+            "fail": [],
+            "startD": 1.34,
+            "endD": 0.15,
+            "moved": 1.32
+          }
+        },
+        {
+          "id": "qamus-gate-closed",
+          "kind": "gate-closed",
+          "target": {
+            "x0": 67.75,
+            "x1": 120.25,
+            "z0": 43.45,
+            "z1": 43.95
+          },
+          "start": [
+            94,
+            7.013428200792237,
+            42.25
+          ],
+          "yaw": 0,
+          "steps": 150,
+          "placed": {
+            "p": [
+              94,
+              7.013428200792237,
+              42.25
+            ],
+            "ground": 5.393,
+            "yaw": 0
+          },
+          "end": [
+            94.784,
+            7.014,
+            43.3
+          ],
+          "entered": [],
+          "enteredCount": 0,
+          "path": [
+            [
+              94,
+              7.01,
+              42.26
+            ],
+            [
+              94,
+              7.01,
+              42.6
+            ],
+            [
+              94,
+              7.01,
+              43.07
+            ],
+            [
+              94.07,
+              7.01,
+              43.3
+            ],
+            [
+              94.15,
+              7.01,
+              43.3
+            ],
+            [
+              94.22,
+              7.01,
+              43.3
+            ],
+            [
+              94.3,
+              7.01,
+              43.3
+            ],
+            [
+              94.38,
+              7.01,
+              43.3
+            ],
+            [
+              94.45,
+              7.01,
+              43.3
+            ],
+            [
+              94.53,
+              7.01,
+              43.3
+            ],
+            [
+              94.6,
+              7.01,
+              43.3
+            ],
+            [
+              94.68,
+              7.01,
+              43.3
+            ],
+            [
+              94.75,
+              7.01,
+              43.3
+            ]
+          ],
+          "blocked": 2,
+          "moved": 1.31,
+          "judged": {
+            "pass": true,
+            "fail": [],
+            "endD": 0.15
+          }
+        },
+        {
+          "id": "qamus-keep-camera",
+          "kind": "camera",
+          "target": null,
+          "start": null,
+          "yaw": null,
+          "req": [
+            79.15,
+            7.422000000000001,
+            44.25
+          ],
+          "resolved": [
+            79.2,
+            7.4,
+            43.3
+          ],
+          "mode": "preset",
+          "hits": [],
+          "judged": {
+            "pass": true,
+            "fail": [],
+            "pushed": 0.95,
+            "req": [
+              79.15,
+              7.422000000000001,
+              44.25
+            ],
+            "resolved": [
+              79.2,
+              7.4,
+              43.3
+            ]
+          }
+        },
+        {
+          "id": "qamus-gate-open",
+          "kind": "gate-open",
+          "target": {
+            "x0": 90.55,
+            "x1": 97.45,
+            "z0": 43.75,
+            "z1": 44.75
+          },
+          "start": [
+            94,
+            7.013428200792237,
+            42.25
+          ],
+          "yaw": 0,
+          "steps": 260,
+          "placed": {
+            "p": [
+              94,
+              7.013428200792237,
+              42.25
+            ],
+            "ground": 5.393,
+            "yaw": 0
+          },
+          "end": [
+            94,
+            7.017,
+            52.469
+          ],
+          "entered": [],
+          "enteredCount": 0,
+          "path": [
+            [
+              94,
+              7.01,
+              42.26
+            ],
+            [
+              94,
+              7.01,
+              42.6
+            ],
+            [
+              94,
+              7.01,
+              43.07
+            ],
+            [
+              94,
+              7.01,
+              43.55
+            ],
+            [
+              94,
+              7.01,
+              44.03
+            ],
+            [
+              94,
+              7.01,
+              44.51
+            ],
+            [
+              94,
+              7.01,
+              44.99
+            ],
+            [
+              94,
+              7.01,
+              45.47
+            ],
+            [
+              94,
+              7.01,
+              45.95
+            ],
+            [
+              94,
+              7.01,
+              46.43
+            ],
+            [
+              94,
+              7.01,
+              46.91
+            ],
+            [
+              94,
+              7.01,
+              47.39
+            ],
+            [
+              94,
+              7.01,
+              47.87
+            ],
+            [
+              94,
+              7.01,
+              48.35
+            ],
+            [
+              94,
+              7.01,
+              48.83
+            ],
+            [
+              94,
+              7.01,
+              49.31
+            ],
+            [
+              94,
+              7.01,
+              49.79
+            ],
+            [
+              94,
+              7.01,
+              50.27
+            ],
+            [
+              94,
+              7.01,
+              50.75
+            ],
+            [
+              94,
+              7.01,
+              51.23
+            ],
+            [
+              94,
+              7.01,
+              51.71
+            ],
+            [
+              94,
+              7.01,
+              52.19
+            ]
+          ],
+          "blocked": 3,
+          "moved": 10.22,
+          "judged": {
+            "pass": true,
+            "fail": [],
+            "endZ": 52.47
+          }
+        }
+      ],
+      "plate": "walk-keepout/walk-khaybar-portrait.jpg",
+      "errors": []
+    },
+    {
+      "viewport": "portrait",
+      "scene": "masjid",
+      "ready": true,
+      "meta": {
+        "volumes": 10,
+        "tags": {
+          "wall": 7,
+          "chamber": 1,
+          "roof": 1,
+          "hujurat": 1
+        },
+        "keep": 7,
+        "keepTags": {
+          "wall": 4,
+          "chamber": 1,
+          "roof": 1,
+          "hujurat": 1
+        },
+        "collisions": 10,
+        "cells": 0,
+        "buildMs": 0,
+        "render": {
+          "calls": 21,
+          "tris": 126862,
+          "geoms": 20
+        },
+        "phases": [
+          14,
+          13,
+          14,
+          14,
+          15,
+          18,
+          14,
+          16,
+          17,
+          15,
+          20
+        ],
+        "eras": [
+          {
+            "id": "first",
+            "extents": [
+              -15.25,
+              15.25,
+              -17.5,
+              17.5
+            ]
+          },
+          {
+            "id": "turning",
+            "extents": [
+              -15.25,
+              15.25,
+              -17.5,
+              17.5
+            ]
+          },
+          {
+            "id": "enlargement",
+            "extents": [
+              -34.75,
+              15.25,
+              -17.5,
+              32.5
+            ]
+          },
+          {
+            "id": "umar",
+            "extents": [
+              -44.75,
+              15.25,
+              -22.5,
+              47.5
+            ]
+          },
+          {
+            "id": "uthman",
+            "extents": [
+              -49.75,
+              15.25,
+              -27.5,
+              52.5
+            ]
+          },
+          {
+            "id": "umayyad",
+            "extents": [
+              -59.75,
+              30.25,
+              -27.5,
+              72.5
+            ]
+          },
+          {
+            "id": "abbasid",
+            "extents": [
+              -59.75,
+              30.25,
+              -27.5,
+              102.5
+            ]
+          },
+          {
+            "id": "dome",
+            "extents": [
+              -59.75,
+              31.45,
+              -27.5,
+              102.5
+            ]
+          },
+          {
+            "id": "ottoman",
+            "extents": [
+              -59.75,
+              31.45,
+              -27.5,
+              102.5
+            ]
+          },
+          {
+            "id": "saudi",
+            "extents": [
+              -62,
+              62,
+              -27.5,
+              104.5
+            ]
+          },
+          {
+            "id": "present",
+            "extents": [
+              -105,
+              105,
+              -27.5,
+              134.5
+            ]
+          }
+        ],
+        "forts": null,
+        "present": {
+          "volumes": 59,
+          "tags": {
+            "wall": 23,
+            "chamber": 1,
+            "roof": 6,
+            "pavilion": 19,
+            "minaret": 10
+          },
+          "keep": 41,
+          "keepTags": {
+            "wall": 4,
+            "chamber": 1,
+            "dome": 1,
+            "roof": 6,
+            "pavilion": 19,
+            "minaret": 10
+          }
+        }
+      },
+      "sweep": {
+        "samples": 25,
+        "keep": 41,
+        "bad": []
+      },
+      "tests": [
+        {
+          "id": "spawn-forward",
+          "kind": "spawn",
+          "target": null,
+          "start": [
+            8.807,
+            1.893,
+            -6.792
+          ],
+          "yaw": null,
+          "steps": 120,
+          "end": [
+            5.503,
+            1.885,
+            -3.564
+          ],
+          "spawnHits": [],
+          "entered": [],
+          "enteredCount": 0,
+          "moved": 4.62,
+          "collisions": 10,
+          "judged": {
+            "pass": true,
+            "fail": []
+          }
+        },
+        {
+          "id": "era1-wall-west",
+          "kind": "wall",
+          "target": {
+            "x0": -15.7,
+            "x1": -14.8,
+            "z0": -17.5,
+            "z1": -1.1
+          },
+          "start": [
+            -17.9,
+            1.9191472017951663,
+            -9.3
+          ],
+          "yaw": 1.571,
+          "steps": 180,
+          "placed": {
+            "p": [
+              -17.9,
+              1.9191472017951663,
+              -9.3
+            ],
+            "ground": 0.299,
+            "yaw": 1.5708
+          },
+          "end": [
+            -15.85,
+            1.919,
+            -10.115
+          ],
+          "entered": [],
+          "enteredCount": 0,
+          "path": [
+            [
+              -17.89,
+              1.92,
+              -9.3
+            ],
+            [
+              -17.55,
+              1.92,
+              -9.3
+            ],
+            [
+              -17.08,
+              1.92,
+              -9.3
+            ],
+            [
+              -16.6,
+              1.92,
+              -9.3
+            ],
+            [
+              -16.12,
+              1.92,
+              -9.3
+            ],
+            [
+              -15.85,
+              1.92,
+              -9.36
+            ],
+            [
+              -15.85,
+              1.92,
+              -9.45
+            ],
+            [
+              -15.85,
+              1.92,
+              -9.52
+            ],
+            [
+              -15.85,
+              1.92,
+              -9.6
+            ],
+            [
+              -15.85,
+              1.92,
+              -9.67
+            ],
+            [
+              -15.85,
+              1.92,
+              -9.74
+            ],
+            [
+              -15.85,
+              1.92,
+              -9.82
+            ],
+            [
+              -15.85,
+              1.92,
+              -9.9
+            ],
+            [
+              -15.85,
+              1.92,
+              -9.97
+            ],
+            [
+              -15.85,
+              1.92,
+              -10.05
+            ]
+          ],
+          "blocked": 1,
+          "moved": 2.21,
+          "judged": {
+            "pass": true,
+            "fail": [],
+            "startD": 2.2,
+            "endD": 0.15,
+            "moved": 2.21
+          }
+        },
+        {
+          "id": "era1-door-south",
+          "kind": "door",
+          "target": {
+            "x0": -1.2,
+            "x1": 1.2,
+            "z0": -17.95,
+            "z1": -17.05
+          },
+          "start": [
+            0,
+            1.930545250878116,
+            -19.9
+          ],
+          "yaw": 0,
+          "steps": 240,
+          "placed": {
+            "p": [
+              0,
+              1.930545250878116,
+              -19.9
+            ],
+            "ground": 0.311,
+            "yaw": 0
+          },
+          "end": [
+            0,
+            1.905,
+            -10.481
+          ],
+          "entered": [],
+          "enteredCount": 0,
+          "path": [
+            [
+              0,
+              1.93,
+              -19.89
+            ],
+            [
+              0,
+              1.93,
+              -19.55
+            ],
+            [
+              0,
+              1.93,
+              -19.08
+            ],
+            [
+              0,
+              1.93,
+              -18.6
+            ],
+            [
+              0,
+              1.93,
+              -18.12
+            ],
+            [
+              0,
+              1.93,
+              -17.64
+            ],
+            [
+              0,
+              1.92,
+              -17.16
+            ],
+            [
+              0,
+              1.92,
+              -16.68
+            ],
+            [
+              0,
+              1.92,
+              -16.2
+            ],
+            [
+              0,
+              1.92,
+              -15.72
+            ],
+            [
+              0,
+              1.92,
+              -15.24
+            ],
+            [
+              0,
+              1.92,
+              -14.76
+            ],
+            [
+              0,
+              1.92,
+              -14.28
+            ],
+            [
+              0,
+              1.92,
+              -13.8
+            ],
+            [
+              0,
+              1.91,
+              -13.32
+            ],
+            [
+              0,
+              1.91,
+              -12.84
+            ],
+            [
+              0,
+              1.91,
+              -12.36
+            ],
+            [
+              0,
+              1.91,
+              -11.88
+            ],
+            [
+              0,
+              1.91,
+              -11.4
+            ],
+            [
+              0,
+              1.91,
+              -10.92
+            ]
+          ],
+          "blocked": 2,
+          "moved": 9.42,
+          "judged": {
+            "pass": true,
+            "fail": [],
+            "endZ": -10.48,
+            "crossed": true
+          }
+        },
+        {
+          "id": "era1-chamber-east",
+          "kind": "chamber",
+          "target": {
+            "x0": 15.25,
+            "x1": 19.75,
+            "z0": -14,
+            "z1": -6
+          },
+          "start": [
+            21.95,
+            1.9020174691605671,
+            -10
+          ],
+          "yaw": -1.571,
+          "steps": 180,
+          "placed": {
+            "p": [
+              21.95,
+              1.9020174691605671,
+              -10
+            ],
+            "ground": 0.282,
+            "yaw": -1.5708
+          },
+          "end": [
+            19.957,
+            1.899,
+            -8.382
+          ],
+          "entered": [],
+          "enteredCount": 0,
+          "path": [
+            [
+              21.94,
+              1.9,
+              -10
+            ],
+            [
+              21.6,
+              1.9,
+              -10
+            ],
+            [
+              21.13,
+              1.9,
+              -10
+            ],
+            [
+              20.65,
+              1.9,
+              -10
+            ],
+            [
+              20.17,
+              1.9,
+              -10
+            ],
+            [
+              19.96,
+              1.9,
+              -9.81
+            ],
+            [
+              19.96,
+              1.9,
+              -9.66
+            ],
+            [
+              19.95,
+              1.9,
+              -9.52
+            ],
+            [
+              19.95,
+              1.9,
+              -9.37
+            ],
+            [
+              19.96,
+              1.9,
+              -9.23
+            ],
+            [
+              19.95,
+              1.9,
+              -9.09
+            ],
+            [
+              19.96,
+              1.9,
+              -8.94
+            ],
+            [
+              19.95,
+              1.9,
+              -8.8
+            ],
+            [
+              19.95,
+              1.9,
+              -8.66
+            ],
+            [
+              19.96,
+              1.9,
+              -8.51
+            ]
+          ],
+          "blocked": 3,
+          "moved": 2.57,
+          "judged": {
+            "pass": true,
+            "fail": [],
+            "startD": 2.2,
+            "endD": 0.21,
+            "moved": 2.57
+          }
+        },
+        {
+          "id": "era1-chamber-centre",
+          "kind": "teleport",
+          "target": null,
+          "start": null,
+          "yaw": null,
+          "p": [
+            19.9,
+            1.9,
+            -10
+          ],
+          "hits": [],
+          "judged": {
+            "pass": true,
+            "fail": []
+          }
+        },
+        {
+          "id": "present-wall-west",
+          "kind": "wall",
+          "target": {
+            "x0": -105.9,
+            "x1": -104.1,
+            "z0": -27.5,
+            "z1": 1.08
+          },
+          "start": [
+            -108.30000000000001,
+            1.9311339480069962,
+            -13.209999999999999
+          ],
+          "yaw": 1.571,
+          "steps": 180,
+          "placed": {
+            "p": [
+              -108.30000000000001,
+              1.9311339480069962,
+              -13.209999999999999
+            ],
+            "ground": 0.311,
+            "yaw": 1.5708
+          },
+          "end": [
+            -106.05,
+            1.931,
+            -13.994
+          ],
+          "entered": [],
+          "enteredCount": 0,
+          "path": [
+            [
+              -108.29,
+              1.93,
+              -13.21
+            ],
+            [
+              -107.95,
+              1.93,
+              -13.21
+            ],
+            [
+              -107.48,
+              1.93,
+              -13.21
+            ],
+            [
+              -107,
+              1.93,
+              -13.21
+            ],
+            [
+              -106.52,
+              1.93,
+              -13.21
+            ],
+            [
+              -106.05,
+              1.93,
+              -13.21
+            ],
+            [
+              -106.05,
+              1.93,
+              -13.32
+            ],
+            [
+              -106.05,
+              1.93,
+              -13.4
+            ],
+            [
+              -106.05,
+              1.93,
+              -13.47
+            ],
+            [
+              -106.05,
+              1.93,
+              -13.55
+            ],
+            [
+              -106.05,
+              1.93,
+              -13.62
+            ],
+            [
+              -106.05,
+              1.93,
+              -13.7
+            ],
+            [
+              -106.05,
+              1.93,
+              -13.77
+            ],
+            [
+              -106.05,
+              1.93,
+              -13.85
+            ],
+            [
+              -106.05,
+              1.93,
+              -13.92
+            ]
+          ],
+          "blocked": 4,
+          "moved": 2.38,
+          "judged": {
+            "pass": true,
+            "fail": [],
+            "startD": 2.4,
+            "endD": 0.15,
+            "moved": 2.38
+          }
+        },
+        {
+          "id": "present-door-north",
+          "kind": "door",
+          "target": {
+            "x0": -2.2,
+            "x1": 2.2,
+            "z0": 133.6,
+            "z1": 135.4
+          },
+          "start": [
+            0,
+            1.62655207634113,
+            137.1
+          ],
+          "yaw": 3.142,
+          "steps": 240,
+          "placed": {
+            "p": [
+              0,
+              1.62655207634113,
+              137.1
+            ],
+            "ground": 0.007,
+            "yaw": 3.1416
+          },
+          "end": [
+            0,
+            1.63,
+            127.681
+          ],
+          "entered": [],
+          "enteredCount": 0,
+          "path": [
+            [
+              0,
+              1.63,
+              137.09
+            ],
+            [
+              0,
+              1.63,
+              136.75
+            ],
+            [
+              0,
+              1.63,
+              136.28
+            ],
+            [
+              0,
+              1.63,
+              135.8
+            ],
+            [
+              0,
+              1.63,
+              135.32
+            ],
+            [
+              0,
+              1.63,
+              134.84
+            ],
+            [
+              0,
+              1.63,
+              134.36
+            ],
+            [
+              0,
+              1.63,
+              133.88
+            ],
+            [
+              0,
+              1.63,
+              133.4
+            ],
+            [
+              0,
+              1.63,
+              132.92
+            ],
+            [
+              0,
+              1.63,
+              132.44
+            ],
+            [
+              0,
+              1.63,
+              131.96
+            ],
+            [
+              0,
+              1.63,
+              131.48
+            ],
+            [
+              0,
+              1.63,
+              131
+            ],
+            [
+              0,
+              1.63,
+              130.52
+            ],
+            [
+              0,
+              1.63,
+              130.04
+            ],
+            [
+              0,
+              1.63,
+              129.56
+            ],
+            [
+              0,
+              1.63,
+              129.08
+            ],
+            [
+              0,
+              1.63,
+              128.6
+            ],
+            [
+              0,
+              1.63,
+              128.12
+            ]
+          ],
+          "blocked": 5,
+          "moved": 9.42,
+          "judged": {
+            "pass": true,
+            "fail": [],
+            "endZ": 127.68,
+            "crossed": true
+          }
+        },
+        {
+          "id": "present-minaret-teleport",
+          "kind": "teleport",
+          "target": null,
+          "start": null,
+          "yaw": null,
+          "p": [
+            -106.13,
+            1.94,
+            -23.5
+          ],
+          "hits": [],
+          "judged": {
+            "pass": true,
+            "fail": []
+          }
+        },
+        {
+          "id": "present-roof-teleport",
+          "kind": "teleport",
+          "target": null,
+          "start": null,
+          "yaw": null,
+          "p": [
+            0,
+            1.9,
+            -8.75
+          ],
+          "hits": [],
+          "judged": {
+            "pass": true,
+            "fail": []
+          }
+        },
+        {
+          "id": "present-roof-camera",
+          "kind": "camera",
+          "target": null,
+          "start": null,
+          "yaw": null,
+          "req": [
+            0,
+            24.174999999999997,
+            -8.75
+          ],
+          "resolved": [
+            0,
+            24.8,
+            -8.8
+          ],
+          "mode": "preset",
+          "hits": [],
+          "judged": {
+            "pass": true,
+            "fail": [],
+            "pushed": 0.63,
+            "req": [
+              0,
+              24.174999999999997,
+              -8.75
+            ],
+            "resolved": [
+              0,
+              24.8,
+              -8.8
+            ]
+          }
+        }
+      ],
+      "plate": "walk-keepout/walk-masjid-portrait.jpg",
+      "errors": []
+    },
+    {
+      "viewport": "portrait",
+      "scene": "hijrah",
+      "ready": true,
+      "meta": {
+        "volumes": 173,
+        "tags": {
+          "house": 172,
+          "cave": 1
+        },
+        "keep": 173,
+        "keepTags": {
+          "house": 172,
+          "cave": 1
+        },
+        "collisions": 173,
+        "cells": 0,
+        "buildMs": 0,
+        "render": {
+          "calls": 28,
+          "tris": 356100,
+          "geoms": 29
+        },
+        "phases": [
+          14,
+          15,
+          13,
+          12,
+          15,
+          14,
+          13,
+          16
+        ],
+        "eras": null,
+        "forts": null
+      },
+      "sweep": {
+        "samples": 25,
+        "keep": 173,
+        "bad": []
+      },
+      "tests": [
+        {
+          "id": "spawn-forward",
+          "kind": "spawn",
+          "target": null,
+          "start": [
+            59.195,
+            18.752,
+            -194.3
+          ],
+          "yaw": null,
+          "steps": 120,
+          "end": [
+            56.031,
+            18.895,
+            -197.666
+          ],
+          "spawnHits": [],
+          "entered": [],
+          "enteredCount": 0,
+          "moved": 4.62,
+          "collisions": 173,
+          "judged": {
+            "pass": true,
+            "fail": []
+          }
+        },
+        {
+          "id": "abu-house-east",
+          "kind": "house",
+          "target": {
+            "x0": 208.24,
+            "x1": 218.76,
+            "z0": 323.84,
+            "z1": 334.76
+          },
+          "start": [
+            220.96099999999998,
+            1.62,
+            329.3
+          ],
+          "yaw": -1.571,
+          "steps": 180,
+          "placed": {
+            "p": [
+              220.96099999999998,
+              1.62,
+              329.3
+            ],
+            "ground": 0,
+            "yaw": -1.5708
+          },
+          "end": [
+            218.911,
+            1.62,
+            330.115
+          ],
+          "entered": [],
+          "enteredCount": 0,
+          "path": [
+            [
+              220.95,
+              1.62,
+              329.3
+            ],
+            [
+              220.61,
+              1.62,
+              329.3
+            ],
+            [
+              220.14,
+              1.62,
+              329.3
+            ],
+            [
+              219.66,
+              1.62,
+              329.3
+            ],
+            [
+              219.18,
+              1.62,
+              329.3
+            ],
+            [
+              218.91,
+              1.62,
+              329.36
+            ],
+            [
+              218.91,
+              1.62,
+              329.44
+            ],
+            [
+              218.91,
+              1.62,
+              329.52
+            ],
+            [
+              218.91,
+              1.62,
+              329.6
+            ],
+            [
+              218.91,
+              1.62,
+              329.67
+            ],
+            [
+              218.91,
+              1.62,
+              329.75
+            ],
+            [
+              218.91,
+              1.62,
+              329.82
+            ],
+            [
+              218.91,
+              1.62,
+              329.9
+            ],
+            [
+              218.91,
+              1.62,
+              329.97
+            ],
+            [
+              218.91,
+              1.62,
+              330.05
+            ]
+          ],
+          "blocked": 1,
+          "moved": 2.21,
+          "judged": {
+            "pass": true,
+            "fail": [],
+            "startD": 2.2,
+            "endD": 0.15,
+            "moved": 2.21
+          }
+        },
+        {
+          "id": "abu-house-camera",
+          "kind": "camera",
+          "target": null,
+          "start": null,
+          "yaw": null,
+          "req": [
+            213.5,
+            2.1,
+            329.3
+          ],
+          "resolved": [
+            213.5,
+            4.3,
+            329.3
+          ],
+          "mode": "preset",
+          "hits": [],
+          "judged": {
+            "pass": true,
+            "fail": [],
+            "pushed": 2.2,
+            "req": [
+              213.5,
+              2.1,
+              329.3
+            ],
+            "resolved": [
+              213.5,
+              4.3,
+              329.3
+            ]
+          }
+        },
+        {
+          "id": "thawr-cave-west",
+          "kind": "chamber",
+          "target": {
+            "x0": 146.28,
+            "x1": 152.35,
+            "z0": 377.74,
+            "z1": 383.21
+          },
+          "start": [
+            144.08200000000002,
+            31.62,
+            380.47900000000004
+          ],
+          "yaw": 1.571,
+          "steps": 180,
+          "placed": {
+            "p": [
+              144.08200000000002,
+              31.62,
+              380.47900000000004
+            ],
+            "ground": 30,
+            "yaw": 1.5708
+          },
+          "end": [
+            145.706,
+            31.62,
+            378.572
+          ],
+          "entered": [],
+          "enteredCount": 0,
+          "path": [
+            [
+              144.09,
+              31.62,
+              380.48
+            ],
+            [
+              144.44,
+              31.62,
+              380.48
+            ],
+            [
+              144.9,
+              31.62,
+              380.48
+            ],
+            [
+              145.25,
+              31.62,
+              380.38
+            ],
+            [
+              145.27,
+              31.62,
+              380.19
+            ],
+            [
+              145.27,
+              31.62,
+              380.05
+            ],
+            [
+              145.32,
+              31.62,
+              379.92
+            ],
+            [
+              145.48,
+              31.62,
+              379.75
+            ],
+            [
+              145.7,
+              31.62,
+              379.58
+            ],
+            [
+              145.71,
+              31.62,
+              379.42
+            ],
+            [
+              145.7,
+              31.62,
+              379.27
+            ],
+            [
+              145.71,
+              31.62,
+              379.13
+            ],
+            [
+              145.71,
+              31.62,
+              378.99
+            ],
+            [
+              145.7,
+              31.62,
+              378.84
+            ],
+            [
+              145.71,
+              31.62,
+              378.7
+            ]
+          ],
+          "blocked": 2,
+          "moved": 2.5,
+          "judged": {
+            "pass": true,
+            "fail": [],
+            "startD": 2.2,
+            "endD": 0.58,
+            "moved": 2.5
+          }
+        },
+        {
+          "id": "thawr-cave-centre",
+          "kind": "teleport",
+          "target": null,
+          "start": null,
+          "yaw": null,
+          "p": [
+            149.32,
+            31.62,
+            383.48
+          ],
+          "hits": [],
+          "judged": {
+            "pass": true,
+            "fail": []
+          }
+        },
+        {
+          "id": "makkah-lane",
+          "kind": "lane",
+          "target": null,
+          "start": [
+            206,
+            1.62,
+            304
+          ],
+          "yaw": 0.481,
+          "steps": 300,
+          "placed": {
+            "p": [
+              206,
+              1.62,
+              304
+            ],
+            "ground": 0,
+            "yaw": 0.4809
+          },
+          "end": [
+            211.467,
+            1.62,
+            314.479
+          ],
+          "entered": [],
+          "enteredCount": 0,
+          "path": [
+            [
+              206,
+              1.62,
+              304.01
+            ],
+            [
+              206.16,
+              1.62,
+              304.31
+            ],
+            [
+              206.38,
+              1.62,
+              304.73
+            ],
+            [
+              206.6,
+              1.62,
+              305.15
+            ],
+            [
+              206.82,
+              1.62,
+              305.58
+            ],
+            [
+              207.04,
+              1.62,
+              306
+            ],
+            [
+              207.27,
+              1.62,
+              306.43
+            ],
+            [
+              207.49,
+              1.62,
+              306.85
+            ],
+            [
+              207.71,
+              1.62,
+              307.28
+            ],
+            [
+              207.93,
+              1.62,
+              307.7
+            ],
+            [
+              208.16,
+              1.62,
+              308.13
+            ],
+            [
+              208.38,
+              1.62,
+              308.56
+            ],
+            [
+              208.6,
+              1.62,
+              308.98
+            ],
+            [
+              208.82,
+              1.62,
+              309.41
+            ],
+            [
+              209.04,
+              1.62,
+              309.83
+            ],
+            [
+              209.26,
+              1.62,
+              310.26
+            ],
+            [
+              209.49,
+              1.62,
+              310.68
+            ],
+            [
+              209.71,
+              1.62,
+              311.11
+            ],
+            [
+              209.93,
+              1.62,
+              311.54
+            ],
+            [
+              210.15,
+              1.62,
+              311.96
+            ],
+            [
+              210.38,
+              1.62,
+              312.39
+            ],
+            [
+              210.6,
+              1.62,
+              312.81
+            ],
+            [
+              210.82,
+              1.62,
+              313.24
+            ],
+            [
+              211.04,
+              1.62,
+              313.66
+            ],
+            [
+              211.26,
+              1.62,
+              314.09
+            ]
+          ],
+          "blocked": 3,
+          "moved": 11.82,
+          "judged": {
+            "pass": true,
+            "fail": [],
+            "moved": 11.82
+          }
+        }
+      ],
+      "plate": "walk-keepout/walk-hijrah-portrait.jpg",
+      "errors": []
+    },
+    {
+      "viewport": "portrait",
+      "scene": "makkah",
+      "ready": true,
+      "meta": {
+        "volumes": 166,
+        "tags": {
+          "house": 160,
+          "great": 5,
+          "kaaba": 1
+        },
+        "keep": 166,
+        "keepTags": {
+          "house": 160,
+          "great": 5,
+          "kaaba": 1
+        },
+        "collisions": 166,
+        "cells": 0,
+        "buildMs": 0,
+        "render": {
+          "calls": 115,
+          "tris": 447875,
+          "geoms": 119
+        },
+        "phases": [
+          12,
+          12,
+          15,
+          16,
+          12,
+          17,
+          15,
+          13
+        ],
+        "eras": null,
+        "forts": null
+      },
+      "sweep": {
+        "samples": 25,
+        "keep": 166,
+        "bad": []
+      },
+      "tests": [
+        {
+          "id": "spawn-forward",
+          "kind": "spawn",
+          "target": null,
+          "start": [
+            29.853,
+            1.62,
+            16.817
+          ],
+          "yaw": null,
+          "steps": 120,
+          "end": [
+            25.924,
+            1.62,
+            19.247
+          ],
+          "spawnHits": [],
+          "entered": [],
+          "enteredCount": 0,
+          "moved": 4.62,
+          "collisions": 166,
+          "judged": {
+            "pass": true,
+            "fail": []
+          }
+        },
+        {
+          "id": "kaaba-north",
+          "kind": "kaaba",
+          "target": {
+            "x0": -6.55,
+            "x1": 6.55,
+            "z0": -7.05,
+            "z1": 7.05
+          },
+          "start": [
+            0,
+            1.62,
+            10.25
+          ],
+          "yaw": 3.142,
+          "steps": 210,
+          "placed": {
+            "p": [
+              0,
+              1.62,
+              10.25
+            ],
+            "ground": 0,
+            "yaw": 3.1416
+          },
+          "end": [
+            -0.845,
+            1.62,
+            7.2
+          ],
+          "entered": [],
+          "enteredCount": 0,
+          "path": [
+            [
+              0,
+              1.62,
+              10.24
+            ],
+            [
+              0,
+              1.62,
+              9.9
+            ],
+            [
+              0,
+              1.62,
+              9.43
+            ],
+            [
+              0,
+              1.62,
+              8.95
+            ],
+            [
+              0,
+              1.62,
+              8.47
+            ],
+            [
+              0,
+              1.62,
+              7.99
+            ],
+            [
+              0,
+              1.62,
+              7.51
+            ],
+            [
+              -0.05,
+              1.62,
+              7.2
+            ],
+            [
+              -0.14,
+              1.62,
+              7.2
+            ],
+            [
+              -0.21,
+              1.62,
+              7.2
+            ],
+            [
+              -0.29,
+              1.62,
+              7.2
+            ],
+            [
+              -0.36,
+              1.62,
+              7.2
+            ],
+            [
+              -0.44,
+              1.62,
+              7.2
+            ],
+            [
+              -0.51,
+              1.62,
+              7.2
+            ],
+            [
+              -0.59,
+              1.62,
+              7.2
+            ],
+            [
+              -0.67,
+              1.62,
+              7.2
+            ],
+            [
+              -0.74,
+              1.62,
+              7.2
+            ],
+            [
+              -0.81,
+              1.62,
+              7.2
+            ]
+          ],
+          "blocked": 1,
+          "moved": 3.16,
+          "judged": {
+            "pass": true,
+            "fail": [],
+            "endD": 0.15
+          }
+        },
+        {
+          "id": "kaaba-centre",
+          "kind": "teleport",
+          "target": null,
+          "start": null,
+          "yaw": null,
+          "p": [
+            -6.72,
+            1.62,
+            0
+          ],
+          "hits": [],
+          "judged": {
+            "pass": true,
+            "fail": []
+          }
+        },
+        {
+          "id": "kaaba-camera",
+          "kind": "camera",
+          "target": null,
+          "start": null,
+          "yaw": null,
+          "req": [
+            0,
+            5.785,
+            0
+          ],
+          "resolved": [
+            0,
+            11.7,
+            0
+          ],
+          "mode": "preset",
+          "hits": [],
+          "judged": {
+            "pass": true,
+            "fail": [],
+            "pushed": 5.91,
+            "req": [
+              0,
+              5.785,
+              0
+            ],
+            "resolved": [
+              0,
+              11.7,
+              0
+            ]
+          }
+        },
+        {
+          "id": "makkah-house-east",
+          "kind": "house",
+          "target": {
+            "x0": 66.53,
+            "x1": 75.94,
+            "z0": -10.89,
+            "z1": -2.08
+          },
+          "start": [
+            78.13906705560348,
+            1.672663880291138,
+            -6.484623618757284
+          ],
+          "yaw": -1.571,
+          "steps": 120,
+          "placed": {
+            "p": [
+              78.13906705560348,
+              1.672663880291138,
+              -6.484623618757284
+            ],
+            "ground": 0.053,
+            "yaw": -1.5708
+          },
+          "end": [
+            76.089,
+            1.667,
+            -6.045
+          ],
+          "entered": [],
+          "enteredCount": 0,
+          "path": [
+            [
+              78.13,
+              1.67,
+              -6.49
+            ],
+            [
+              77.79,
+              1.67,
+              -6.49
+            ],
+            [
+              77.32,
+              1.67,
+              -6.49
+            ],
+            [
+              76.84,
+              1.67,
+              -6.49
+            ],
+            [
+              76.36,
+              1.67,
+              -6.49
+            ],
+            [
+              76.09,
+              1.67,
+              -6.43
+            ],
+            [
+              76.09,
+              1.67,
+              -6.34
+            ],
+            [
+              76.09,
+              1.67,
+              -6.26
+            ],
+            [
+              76.09,
+              1.67,
+              -6.19
+            ],
+            [
+              76.09,
+              1.67,
+              -6.11
+            ]
+          ],
+          "blocked": 2,
+          "moved": 2.1,
+          "judged": {
+            "pass": true,
+            "fail": [],
+            "startD": 2.2,
+            "endD": 0.15,
+            "moved": 2.1
+          }
+        }
+      ],
+      "plate": "walk-keepout/walk-makkah-portrait.jpg",
+      "errors": []
+    }
+  ]
+}

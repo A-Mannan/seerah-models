@@ -1,0 +1,104 @@
+{
+  "mode": "masjid-early-gating",
+  "engineSha256": "f642a1421e77436d3615ccb259639b47a96a2b923e827efb5dd766e14cc59b85",
+  "earlySha256": "63ec0b971ac11377902400750cae44990d68f77b953687048e6a55f177b2410c",
+  "erasSha256": "2686b734e3a3a97f58bbffd9ed683fc1c7fdc31576ca14ee99b2e99da088d725",
+  "rows": [
+    {
+      "era": 4,
+      "earlyChamber": {
+        "inside": false,
+        "at": [
+          -111.56,
+          37.29,
+          -46.59
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          -16.9,
+          3.4,
+          8.9
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "erasChamber": {
+        "inside": false,
+        "at": [
+          -111.56,
+          37.29,
+          -46.59
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          -16.9,
+          3.4,
+          8.9
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "earlyErrors": [],
+      "erasErrors": [],
+      "diffs": [],
+      "partsEarly": 15,
+      "partsEras": 15
+    },
+    {
+      "era": 11,
+      "earlyChamber": {
+        "inside": false,
+        "at": [
+          199.8,
+          80.26,
+          -131.52
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          0,
+          26.9,
+          45.9
+        ],
+        "mode": "orbit",
+        "keepOut": 6
+      },
+      "erasChamber": {
+        "inside": false,
+        "at": [
+          199.8,
+          80.26,
+          -131.52
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          0,
+          26.9,
+          45.9
+        ],
+        "mode": "orbit",
+        "keepOut": 6
+      },
+      "earlyErrors": [],
+      "erasErrors": [],
+      "diffs": [],
+      "partsEarly": 20,
+      "partsEras": 20
+    }
+  ]
+}

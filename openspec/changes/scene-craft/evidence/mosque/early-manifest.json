@@ -1,0 +1,176 @@
+{
+  "mode": "masjid-early-manifest",
+  "date": "2026-12-08",
+  "files": [
+    {
+      "path": ".taste-skill/scene-craft-masjid-early.js",
+      "bytes": 122600,
+      "sha256": "63ec0b971ac11377902400750cae44990d68f77b953687048e6a55f177b2410c"
+    },
+    {
+      "path": ".taste-skill/probe-scene-craft-masjid-early.mjs",
+      "bytes": 13558,
+      "sha256": "d338aee6d4e5b52f3df59e5ebaf539133713827f954c619fdffc3bc9a5421718"
+    },
+    {
+      "path": ".taste-skill/probe-scene-craft-masjid-early-gating.mjs",
+      "bytes": 4296,
+      "sha256": "731552b64417778c63ef4ee16192be96c857a21ff7ce7d19c8d0f285832a35c8"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/early-era1-desktop.jpg",
+      "bytes": 281055,
+      "sha256": "cdce843d3b48675167391ab18150813cf234740038e9969ee55298aca6bfaf91"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/early-era1-detail-desktop.jpg",
+      "bytes": 283348,
+      "sha256": "3743766a7f9bab724c3a8f9ed2f28b9f2d049ba27fa2e4e070c1219bc81d4b42"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/early-era1-detail-portrait.jpg",
+      "bytes": 80567,
+      "sha256": "6a47f60840b66ad29ed3e9cba024314bac8243534f70d0810692fc13ca155590"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/early-era1-households-desktop.jpg",
+      "bytes": 254581,
+      "sha256": "09543da451bf64033cde5bec433e445b91aa5acfa75a8facf81447a4dbbeb2b7"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/early-era1-households-portrait.jpg",
+      "bytes": 81017,
+      "sha256": "21c09b9f36f10dca3d2918692bb1a85a803dfc2316548382a97658a30e888caf"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/early-era1-portrait.jpg",
+      "bytes": 69817,
+      "sha256": "6b5d6f3470b0ae92db479292944a547d41353dba66409d5febc7c360ef87da33"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/early-era1-qibla-desktop.jpg",
+      "bytes": 102277,
+      "sha256": "28be21e273d8b0473541a5457fc6c8186ff3da8aa09b30f90c851cfffc5ec308"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/early-era1-qibla-portrait.jpg",
+      "bytes": 32822,
+      "sha256": "dc99d788c493f62d38739d6a09068f97a7c67aefbc79e7d919c0719f0173bf43"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/early-era2-desktop.jpg",
+      "bytes": 258749,
+      "sha256": "fe7b615d81d849e99051161a690a145bbd57b9b0e17de1e2575f6d0c32d2cc0f"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/early-era2-detail-desktop.jpg",
+      "bytes": 285679,
+      "sha256": "eecc74fae983bd68f0c7cd04f8a0ff6d4cefb62a7445d8e13e69ca76b0793276"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/early-era2-detail-portrait.jpg",
+      "bytes": 85308,
+      "sha256": "de1db38d2ccf0f3a51d10db57c3ed538b9dbb70906cd340447421d1a6a5afd42"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/early-era2-northdoor-desktop.jpg",
+      "bytes": 206192,
+      "sha256": "e07c7064ebbfe84e6dcbf18af9195318744fb77213d46c8bacd2ee91da5ed6d5"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/early-era2-northdoor-portrait.jpg",
+      "bytes": 62567,
+      "sha256": "33c8bce04a6015cb8fedc0cf744a1d395646876d932ea1365464daf4f6c7a04b"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/early-era2-portrait.jpg",
+      "bytes": 72158,
+      "sha256": "f97d74cdff67513bb4a548b4750684bae94efa174fb180755f119dfb43174a89"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/early-era2-qibla-desktop.jpg",
+      "bytes": 116893,
+      "sha256": "056bd983a23a00aea6e3614727155191ce1c337426cffbe7f784439bb88d9fb6"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/early-era2-qibla-portrait.jpg",
+      "bytes": 45387,
+      "sha256": "b691ad9de2f9e92ae695a24e4a313442bbeb908ba68a2dd2a4f6858a80f96392"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/early-era2-suffah-desktop.jpg",
+      "bytes": 248018,
+      "sha256": "ca3f032aa9f4b4f65bd9e455692d03937230f4dcbd67ad0ae96d7487e1778850"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/early-era2-suffah-portrait.jpg",
+      "bytes": 62018,
+      "sha256": "5593aaa2e6d38fa4be75d4bbaad0a725d1924cf2a4ab1f81ae47f91cea12c772"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/early-era3-desktop.jpg",
+      "bytes": 212571,
+      "sha256": "8edffc1f18731a9937e7bc5f4e787a1d25f595075b0d491241451f2ddf0e4d1f"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/early-era3-detail-desktop.jpg",
+      "bytes": 243122,
+      "sha256": "4bf7f0081e06d2217c68272046aa1e357eb5c3367a802103ec6e693be5585373"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/early-era3-detail-portrait.jpg",
+      "bytes": 74827,
+      "sha256": "60854bd5f2fbed1d6055c897a1b960f069040f5e4c0a058b069e0da5b1a0f11f"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/early-era3-northdoor-desktop.jpg",
+      "bytes": 183079,
+      "sha256": "dba4e5ca40cc571c714c3f0fe3193ee36f0f4349370aceaaa18ea31fc3f8b51e"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/early-era3-northdoor-portrait.jpg",
+      "bytes": 66120,
+      "sha256": "00b2e4514399622e5dfd18cf7c91a0f453800e9fe268bdd58b0b32dc1f591f24"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/early-era3-portrait.jpg",
+      "bytes": 66565,
+      "sha256": "b419f9b4f85ca4f5e83144ae705026bb8b610cb03f2ccb67a5721570cc6f6e04"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/early-era3-qibla-desktop.jpg",
+      "bytes": 146913,
+      "sha256": "de8df4412753c131400196bd92db2edb430c8108a18306208da55557da960b40"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/early-era3-qibla-portrait.jpg",
+      "bytes": 56749,
+      "sha256": "16fc5c3b7314fbcd133adba3d46e1f7cf5804c669206fb60fb15ce1ac0ff5dc6"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/early-era3-suffah-desktop.jpg",
+      "bytes": 259139,
+      "sha256": "21c010e5d3dea743f502a788cb4db4f644fe0261692c3b5f569a9a9f4e1f0d6f"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/early-era3-suffah-portrait.jpg",
+      "bytes": 70602,
+      "sha256": "705f298d77a904495069179923676bc41f383c4ed79d32bf2d167040fd462955"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/early-gating.json",
+      "bytes": 1918,
+      "sha256": "a4d8c82bc5c36f09137d8d3854afa2390e72c6d669a08409efd474ac032324a4"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/early-result.json",
+      "bytes": 80009,
+      "sha256": "d54155d40384260c65662d5aee997ab2d25e7f69e450c805a715f42121f95484"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/early-review.md",
+      "bytes": 6398,
+      "sha256": "1e82c06d9db264c114c755cadf325ea11d0acf6e5c8d0255d4671c265808ce47"
+    }
+  ]
+}

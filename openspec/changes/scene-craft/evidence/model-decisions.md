@@ -83,7 +83,7 @@ A 2,484-triangle alternative retains more trunk relief for only 19,036 additiona
 
 ![Date palm original, previous cut, 2,484 and 2,049 candidates](images/date-palm-comparison.png)
 
-**Field staging:** Badr, the Hijrah and Khaybar now have matched private instanced-tree comparisons, including 220 palms in Khaybar's groves. Trees are static and do not cast alpha-foliage shadows. Draw calls fall on Badr/Khaybar, but Khaybar gains about 359k visible triangles; this is not mobile-performance acceptance. **Next:** owner acceptance, physical-phone measurement and full route regression before replacing any live palm.
+**Field staging:** Badr, the Hijrah and Khaybar now have matched private instanced-tree comparisons, including 220 palms in Khaybar's groves. The current candidate uses **four deterministic static trunk/crown variants** after the one-silhouette version was rejected. Roots and triangles are unchanged, but 16 palm batches replace four; see [variant review](landscape/variant-review.md). Khaybar still gains about 359k visible triangles over public, so this is not mobile-performance acceptance. **Next:** owner acceptance, physical-phone measurement and full route regression before replacing any live palm.
 
 ## Fire
 

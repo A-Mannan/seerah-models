@@ -1,0 +1,68 @@
+supp close hijrah desk goats-thawr-close-r
+supp close hijrah desk goats-umm-close-r
+screenshot retry inv11-close-hijrah-umm-vessels-close-r-desk.jpg CDP timeout: Page.captureScreenshot
+job failed hijrah desk attempt 1 CDP timeout: Page.captureScreenshot
+supp close hijrah desk goats-thawr-close-r
+supp close hijrah desk goats-umm-close-r
+supp close hijrah desk umm-vessels-close-r
+JOB DONE hijrah desk phases 0 close 5 failed false
+supp close hijrah phone goats-thawr-close-r
+supp close hijrah phone goats-umm-close-r
+supp close hijrah phone umm-vessels-close-r
+JOB DONE hijrah phone phases 0 close 3 failed false
+supp close mutah desk well-village-r
+JOB DONE mutah desk phases 0 close 1 failed false
+supp close mutah phone well-village-r
+JOB DONE mutah phone phases 0 close 1 failed false
+supp close khaybar desk std-fortflags-r
+JOB DONE khaybar desk phases 0 close 1 failed false
+supp close khaybar phone std-fortflags-r
+JOB DONE khaybar phone phases 0 close 1 failed false
+supp phase masjid phone 1 first
+supp phase masjid phone 2 turning
+supp phase masjid phone 3 enlargement
+supp phase masjid phone 4 umar
+supp phase masjid phone 5 uthman
+supp phase masjid phone 6 umayyad
+supp phase masjid phone 7 abbasid
+supp phase masjid phone 8 dome
+supp phase masjid phone 9 ottoman
+supp phase masjid phone 10 saudi
+supp phase masjid phone 11 present
+supp close masjid phone present-wide-authored
+supp close masjid phone present-dome-authored
+JOB DONE masjid phone phases 11 close 2 failed false
+supp phase hunayn desk 1 ground
+screenshot retry inv11-hunayn-02-march-t50-desk.jpg CDP timeout: Page.captureScreenshot
+job failed hunayn desk attempt 1 CDP timeout: Page.captureScreenshot
+screenshot retry inv11-hunayn-01-ground-t50-desk.jpg CDP timeout: Page.captureScreenshot
+supp phase hunayn desk 1 ground
+supp phase hunayn desk 2 march
+supp phase hunayn desk 3 ambush
+supp phase hunayn desk 4 call
+supp phase hunayn desk 5 break
+job failed hunayn desk attempt 2 CDP timeout: Runtime.evaluate
+JOB DONE hunayn desk phases 6 close 0 failed true
+(node:253722) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 exit listeners added to [process]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:253722) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 SIGINT listeners added to [process]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(node:253722) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 SIGTERM listeners added to [process]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(node:253722) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 SIGHUP listeners added to [process]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+supp phase hunayn phone 1 ground
+supp phase hunayn phone 2 march
+supp phase hunayn phone 3 ambush
+supp phase hunayn phone 4 call
+supp phase hunayn phone 5 break
+supp phase hunayn phone 6 taif
+supp phase hunayn phone 7 spoils
+supp phase hunayn phone 8 return
+supp close hunayn phone std-white-ansar
+supp close hunayn phone std-malik
+supp close hunayn phone std-jiranah
+supp close hunayn phone tents-awtas
+supp close hunayn phone well-jiranah
+supp close hunayn phone well-taif
+supp close hunayn phone palms
+supp close hunayn phone depot-clutter
+JOB DONE hunayn phone phases 8 close 8 failed false
+SUPPLEMENT DONE

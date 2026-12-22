@@ -643,12 +643,12 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
   /* each plate is cropped on its own subject on a phone too, where the kept
      slice is narrow: the focal points are measured from edge energy, not
      guessed, and the mount keeps its place in the frame */
-  .gate[data-battle="badr"] .stage-layer--badr img[data-frame="0"] { object-position: 47% 56%; }
-  .gate[data-battle="badr"] .stage-layer--badr img[data-frame="1"] { object-position: 70% 47%; }
-  .gate[data-battle="badr"] .stage-layer--badr img[data-frame="2"] { object-position: 34% 58%; }
-  .gate[data-battle="badr"] .stage-layer--badr img[data-frame="3"] { object-position: 40% 58%; }
-  .gate[data-battle="badr"] .stage-layer--badr img[data-frame="4"] { object-position: 45% 58%; }
-  .gate[data-battle="badr"] .stage-layer--badr img[data-frame="5"] { object-position: 58% 58%; }
+  .gate[data-battle="badr"] .stage-layer--badr img[data-frame="0"] { object-position: 50% 56%; }
+  .gate[data-battle="badr"] .stage-layer--badr img[data-frame="1"] { object-position: 50% 58%; }
+  .gate[data-battle="badr"] .stage-layer--badr img[data-frame="2"] { object-position: 50% 56%; }
+  .gate[data-battle="badr"] .stage-layer--badr img[data-frame="3"] { object-position: 45% 58%; }
+  .gate[data-battle="badr"] .stage-layer--badr img[data-frame="4"] { object-position: 44% 60%; }
+  .gate[data-battle="badr"] .stage-layer--badr img[data-frame="5"] { object-position: 56% 58%; }
   .gate[data-battle="hijrah"] .stage-layer--hijrah img { object-position: 39% 54%; }
   .gate[data-battle="uhud"] .stage-layer--uhud img { object-position: 70% 44%; }
   .gate[data-battle="khandaq"] .stage-layer--khandaq img { object-position: 63% 43%; }
@@ -824,9 +824,10 @@ a { color: inherit; -webkit-tap-highlight-color: transparent; }
 }
 
 /* ------------------------------ locked fields.
-   Only Badr is live while it is rebuilt. A locked door stays in the register
-   (the chronology is the point) but reads as a closed folio: muted, a hollow
-   tick instead of a brass one, no thumbnail, and a small "rebuilding" mark. */
+   Badr and the Kaaba are live; the other eight wait behind lock pages. A
+   locked door stays in the register (the chronology is the point) but reads
+   as a closed folio: muted, a hollow tick instead of a brass one, a faded
+   thumbnail, and a lock mark. */
 .door.is-locked { pointer-events: none; color: var(--ink-3); }
 .door.is-locked .door-en,
 .door.is-locked .door-ar,

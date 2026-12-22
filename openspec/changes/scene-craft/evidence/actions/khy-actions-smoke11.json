@@ -1,0 +1,4576 @@
+{
+  "mode": "khy-actions-smoke11",
+  "ledger": "KHY-008..014",
+  "candidate": "private audit of ʿĀmir/Marḥab combat, al-Qamūṣ capture/gate, gate-carry transition; no public edit",
+  "sceneSha256": "d6a7170828812b8ac633857a702c8a21ea6193369d3f15066a1e96898b46dcea",
+  "engineSha256": "7a51499e6849717b6889c625da97798c3b3449f5ce8a8c69d594974962206bfe",
+  "instrumentedSceneSha256": "cdfa5f61716a6038352165dced373e4681fc287bd093818524444a3553304521",
+  "rows": [
+    {
+      "phase": 2,
+      "t": 0.84,
+      "id": "forts-ram",
+      "viewport": "desktop",
+      "plate": "actions/khy-actions-smoke11-forts-ram-desktop.jpg",
+      "metrics": {
+        "phase": {
+          "i": 2,
+          "t": 0.84
+        },
+        "aliPos": [
+          56,
+          0.02,
+          22
+        ],
+        "amirPos": [
+          60,
+          0.17,
+          20
+        ],
+        "marhabPos": [
+          80,
+          4.74,
+          44
+        ],
+        "amirFallen": false,
+        "marhabFallen": false,
+        "amirRotation": 0,
+        "marhabRotation": 0,
+        "amirGround": -0.006750142937979181,
+        "marhabGround": -0.08087248370085653,
+        "amirWeaponGround": -0.006750142937979181,
+        "marhabWeaponGround": -0.08087248370085653,
+        "amirBody": {
+          "min": [
+            59.73676946759224,
+            0.1555886370126811,
+            19.756738409399986
+          ],
+          "max": [
+            60.26500000089407,
+            1.6958945839662758,
+            20.756636381149292
+          ],
+          "centre": [
+            60.00088473424316,
+            0.9257416104894785,
+            20.25668739527464
+          ],
+          "size": [
+            0.52823053330183,
+            1.5403059469535947,
+            0.9998979717493057
+          ]
+        },
+        "marhabBody": {
+          "min": [
+            79.35740000901222,
+            4.726946905611164,
+            43.73727748215199
+          ],
+          "max": [
+            80.2862000009656,
+            6.482277369519776,
+            44.81716729164123
+          ],
+          "centre": [
+            79.82180000498892,
+            5.60461213756547,
+            44.27722238689661
+          ],
+          "size": [
+            0.9287999919533689,
+            1.7553304639086127,
+            1.079889809489245
+          ]
+        },
+        "bladeGap": 31.143493142070223,
+        "shieldGap": 30.65307392769045,
+        "aliGap": 32.508520846800046,
+        "aliShieldGap": 31.943217593749026,
+        "amKnee": 0.20189513263176434,
+        "amBlade": [
+          [
+            60.18,
+            0.73,
+            20.1
+          ],
+          [
+            60.18,
+            0.44,
+            20.75
+          ]
+        ],
+        "mbBlade": [
+          [
+            80.19,
+            5.35,
+            44.1
+          ],
+          [
+            80.19,
+            5.04,
+            44.81
+          ]
+        ],
+        "aliBlade": [
+          [
+            56.19,
+            0.6,
+            22.1
+          ],
+          [
+            56.19,
+            0.3,
+            22.78
+          ]
+        ],
+        "amirHand": [
+          60.18,
+          0.75,
+          20.02
+        ],
+        "marhabHand": [
+          80.19,
+          5.37,
+          44.02
+        ],
+        "amirArm": [
+          0,
+          0
+        ],
+        "marhabArms": [
+          0,
+          0
+        ],
+        "aliArms": [
+          0,
+          0
+        ],
+        "aliStd": [
+          false,
+          0,
+          0.3
+        ],
+        "marhabStd": [
+          false,
+          0,
+          2.56
+        ],
+        "forts": [
+          {
+            "id": "naim",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "zubair",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "abi",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "nizar",
+            "captured": true,
+            "gateL": -0.57,
+            "gateR": 0.57,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "qamus",
+            "captured": false,
+            "gateL": 0,
+            "gateR": 0,
+            "gateRVisible": true,
+            "white": false,
+            "garrison": true
+          }
+        ],
+        "qamusDust": {
+          "visible": false,
+          "opacity": 0
+        },
+        "gate": {
+          "visible": true,
+          "pos": [
+            98.1,
+            5.4,
+            43.7
+          ],
+          "rotY": 0,
+          "boxMin": [
+            94.05,
+            5.5,
+            43.55
+          ],
+          "boxMax": [
+            98.22,
+            8.98,
+            43.9
+          ]
+        },
+        "ram": {
+          "visible": true,
+          "pos": [
+            44,
+            13.4,
+            72.6
+          ],
+          "distToNizarGate": 2
+        },
+        "camera": {
+          "pos": [
+            -2.31,
+            77.1,
+            -6.43
+          ],
+          "project": {
+            "amirTorso": {
+              "x": -0.819,
+              "y": -1.481,
+              "z": 0.998
+            },
+            "marhabTorso": {
+              "x": -0.682,
+              "y": -0.632,
+              "z": 0.998
+            },
+            "aliTorso": {
+              "x": -0.724,
+              "y": -1.504,
+              "z": 0.998
+            },
+            "gateCentre": {
+              "x": -0.859,
+              "y": -0.452,
+              "z": 0.998
+            },
+            "focus": {
+              "x": -0.758,
+              "y": -1.15,
+              "z": 0.998
+            },
+            "focusPoint": [
+              66.69,
+              2.27,
+              28.31
+            ]
+          },
+          "focus": "contact",
+          "occluded": false,
+          "firstHit": {
+            "d": 109.11,
+            "geo": "PlaneGeometry"
+          },
+          "targetDist": 107.55,
+          "inView": false
+        },
+        "render": {
+          "calls": 114,
+          "tris": 1069072,
+          "geoms": 138
+        },
+        "army": {
+          "muslims": 1400,
+          "confederates": 0,
+          "horse": 200,
+          "divisions": 3
+        },
+        "fortsApi": [
+          {
+            "id": "naim",
+            "captured": true,
+            "pos": [
+              -92,
+              10.2,
+              84
+            ]
+          },
+          {
+            "id": "zubair",
+            "captured": true,
+            "pos": [
+              -44,
+              12.4,
+              92
+            ]
+          },
+          {
+            "id": "abi",
+            "captured": true,
+            "pos": [
+              2,
+              15.2,
+              102
+            ]
+          },
+          {
+            "id": "nizar",
+            "captured": true,
+            "pos": [
+              44,
+              13.4,
+              92
+            ]
+          },
+          {
+            "id": "qamus",
+            "captured": false,
+            "pos": [
+              94,
+              5.4,
+              66
+            ]
+          }
+        ]
+      },
+      "consoleErrors": []
+    },
+    {
+      "phase": 4,
+      "t": 0.055,
+      "id": "duel-amir-advance",
+      "viewport": "desktop",
+      "plate": "actions/khy-actions-smoke11-duel-amir-advance-desktop.jpg",
+      "metrics": {
+        "phase": {
+          "i": 4,
+          "t": 0.055
+        },
+        "aliPos": [
+          56,
+          0.02,
+          22
+        ],
+        "amirPos": [
+          61.27,
+          0.51,
+          21.68
+        ],
+        "marhabPos": [
+          79.99,
+          4.78,
+          43.98
+        ],
+        "amirFallen": false,
+        "marhabFallen": false,
+        "amirRotation": 0,
+        "marhabRotation": 0,
+        "amirGround": 0.013143244296447865,
+        "marhabGround": 0.029071161883495122,
+        "amirWeaponGround": 0.013143244296447865,
+        "marhabWeaponGround": 0.029071161883495122,
+        "amirBody": {
+          "min": [
+            60.91060912690355,
+            0.4993760792947316,
+            21.326748575947875
+          ],
+          "max": [
+            62.14372200806296,
+            2.039682026248326,
+            22.437273827832204
+          ],
+          "centre": [
+            61.52716556748325,
+            1.2695290527715288,
+            21.882011201890037
+          ],
+          "size": [
+            1.233112881159407,
+            1.5403059469535947,
+            1.1105252518843294
+          ]
+        },
+        "marhabBody": {
+          "min": [
+            79.03304959886847,
+            4.75994001629184,
+            43.1210161006889
+          ],
+          "max": [
+            80.51448647261945,
+            6.515270480200453,
+            44.366931470621395
+          ],
+          "centre": [
+            79.77376803574396,
+            5.637605248246146,
+            43.74397378565514
+          ],
+          "size": [
+            1.4814368737509795,
+            1.7553304639086127,
+            1.2459153699324972
+          ]
+        },
+        "bladeGap": 27.153892469488,
+        "shieldGap": 27.877360630152214,
+        "aliGap": 30.556524623331157,
+        "aliShieldGap": 31.313662341647635,
+        "amKnee": 0.4891065396457929,
+        "amBlade": [
+          [
+            61.66,
+            1.22,
+            21.87
+          ],
+          [
+            62.12,
+            1.31,
+            22.42
+          ]
+        ],
+        "mbBlade": [
+          [
+            79.55,
+            5.55,
+            43.77
+          ],
+          [
+            79.06,
+            5.67,
+            43.18
+          ]
+        ],
+        "aliBlade": [
+          [
+            56.42,
+            0.75,
+            22.14
+          ],
+          [
+            56.97,
+            0.84,
+            22.63
+          ]
+        ],
+        "amirHand": [
+          61.61,
+          1.19,
+          21.81
+        ],
+        "marhabHand": [
+          79.6,
+          5.52,
+          43.83
+        ],
+        "amirArm": [
+          -0.55,
+          0
+        ],
+        "marhabArms": [
+          -0.58,
+          -0.82
+        ],
+        "aliArms": [
+          -0.55,
+          0
+        ],
+        "aliStd": [
+          true,
+          0,
+          0.3
+        ],
+        "marhabStd": [
+          true,
+          0,
+          2.57
+        ],
+        "forts": [
+          {
+            "id": "naim",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "zubair",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "abi",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "nizar",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "qamus",
+            "captured": false,
+            "gateL": 0,
+            "gateR": 0,
+            "gateRVisible": true,
+            "white": false,
+            "garrison": true
+          }
+        ],
+        "qamusDust": {
+          "visible": false,
+          "opacity": 0
+        },
+        "gate": {
+          "visible": true,
+          "pos": [
+            98.1,
+            5.4,
+            43.7
+          ],
+          "rotY": 0,
+          "boxMin": [
+            94.05,
+            5.5,
+            43.55
+          ],
+          "boxMax": [
+            98.22,
+            8.98,
+            43.9
+          ]
+        },
+        "ram": {
+          "visible": true,
+          "pos": [
+            44,
+            13.4,
+            72.6
+          ],
+          "distToNizarGate": 2
+        },
+        "camera": {
+          "pos": [
+            45.34,
+            8.54,
+            4.82
+          ],
+          "project": {
+            "amirTorso": {
+              "x": -0.091,
+              "y": -0.336,
+              "z": 0.992
+            },
+            "marhabTorso": {
+              "x": -0.032,
+              "y": 0.411,
+              "z": 0.996
+            },
+            "aliTorso": {
+              "x": 0.28,
+              "y": -0.542,
+              "z": 0.991
+            },
+            "gateCentre": {
+              "x": -0.414,
+              "y": 0.512,
+              "z": 0.997
+            },
+            "focus": {
+              "x": -0.091,
+              "y": -0.373,
+              "z": 0.992
+            },
+            "focusPoint": [
+              61.27,
+              1.21,
+              21.68
+            ]
+          },
+          "focus": "amir",
+          "occluded": false,
+          "firstHit": {
+            "d": 24.13,
+            "geo": "BufferGeometry"
+          },
+          "targetDist": 24.32,
+          "inView": true
+        },
+        "render": {
+          "calls": 140,
+          "tris": 1081396,
+          "geoms": 165
+        },
+        "army": {
+          "muslims": 1400,
+          "confederates": 0,
+          "horse": 200,
+          "divisions": 3
+        },
+        "fortsApi": [
+          {
+            "id": "naim",
+            "captured": true,
+            "pos": [
+              -92,
+              10.2,
+              84
+            ]
+          },
+          {
+            "id": "zubair",
+            "captured": true,
+            "pos": [
+              -44,
+              12.4,
+              92
+            ]
+          },
+          {
+            "id": "abi",
+            "captured": true,
+            "pos": [
+              2,
+              15.2,
+              102
+            ]
+          },
+          {
+            "id": "nizar",
+            "captured": true,
+            "pos": [
+              44,
+              13.4,
+              92
+            ]
+          },
+          {
+            "id": "qamus",
+            "captured": false,
+            "pos": [
+              94,
+              5.4,
+              66
+            ]
+          }
+        ]
+      },
+      "consoleErrors": []
+    },
+    {
+      "phase": 4,
+      "t": 0.122,
+      "id": "duel-contact",
+      "viewport": "desktop",
+      "plate": "actions/khy-actions-smoke11-duel-contact-desktop.jpg",
+      "metrics": {
+        "phase": {
+          "i": 4,
+          "t": 0.122
+        },
+        "aliPos": [
+          56,
+          0.02,
+          22
+        ],
+        "amirPos": [
+          69.9,
+          1.2,
+          32.9
+        ],
+        "marhabPos": [
+          71.74,
+          1.21,
+          32.12
+        ],
+        "amirFallen": false,
+        "marhabFallen": false,
+        "amirRotation": 0,
+        "marhabRotation": 0,
+        "amirGround": 0.004612856183130232,
+        "marhabGround": 0.0030081625300826254,
+        "amirWeaponGround": 0.004612856183130232,
+        "marhabWeaponGround": 0.0030081625300826254,
+        "amirBody": {
+          "min": [
+            69.58340679374749,
+            1.1845761432874353,
+            32.54718415566464
+          ],
+          "max": [
+            70.95542474592632,
+            2.8533847413661313,
+            33.22879870593874
+          ],
+          "centre": [
+            70.26941576983691,
+            2.018980442326783,
+            32.88799143080169
+          ],
+          "size": [
+            1.3720179521788367,
+            1.668808598078696,
+            0.6816145502741051
+          ]
+        },
+        "marhabBody": {
+          "min": [
+            70.58868820624751,
+            1.1910390652938978,
+            31.508908212320037
+          ],
+          "max": [
+            72.08188782751326,
+            2.946369529202511,
+            32.673906867220694
+          ],
+          "centre": [
+            71.33528801688038,
+            2.068704297248204,
+            32.091407539770366
+          ],
+          "size": [
+            1.4931996212657452,
+            1.7553304639086131,
+            1.164998654900657
+          ]
+        },
+        "bladeGap": 0.018637400872107076,
+        "shieldGap": 0.7342180785776462,
+        "aliGap": 17.037247299963905,
+        "aliShieldGap": 16.953930529215636,
+        "amKnee": 0.8206507595683958,
+        "amBlade": [
+          [
+            70.42,
+            2.21,
+            32.68
+          ],
+          [
+            70.95,
+            2.7,
+            32.58
+          ]
+        ],
+        "mbBlade": [
+          [
+            71.22,
+            2.2,
+            32.45
+          ],
+          [
+            70.6,
+            2.63,
+            32.64
+          ]
+        ],
+        "aliBlade": [
+          [
+            56.44,
+            0.75,
+            22.06
+          ],
+          [
+            57.06,
+            0.84,
+            22.46
+          ]
+        ],
+        "amirHand": [
+          70.38,
+          2.15,
+          32.69
+        ],
+        "marhabHand": [
+          71.28,
+          2.14,
+          32.43
+        ],
+        "amirArm": [
+          -1.15,
+          -0.25
+        ],
+        "marhabArms": [
+          -1,
+          -0.92
+        ],
+        "aliArms": [
+          -0.55,
+          0
+        ],
+        "aliStd": [
+          true,
+          0,
+          0.3
+        ],
+        "marhabStd": [
+          true,
+          0,
+          2.57
+        ],
+        "forts": [
+          {
+            "id": "naim",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "zubair",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "abi",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "nizar",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "qamus",
+            "captured": false,
+            "gateL": 0,
+            "gateR": 0,
+            "gateRVisible": true,
+            "white": false,
+            "garrison": true
+          }
+        ],
+        "qamusDust": {
+          "visible": false,
+          "opacity": 0
+        },
+        "gate": {
+          "visible": true,
+          "pos": [
+            98.1,
+            5.4,
+            43.7
+          ],
+          "rotY": 0,
+          "boxMin": [
+            94.05,
+            5.5,
+            43.55
+          ],
+          "boxMax": [
+            98.22,
+            8.98,
+            43.9
+          ]
+        },
+        "ram": {
+          "visible": true,
+          "pos": [
+            44,
+            13.4,
+            72.6
+          ],
+          "distToNizarGate": 2
+        },
+        "camera": {
+          "pos": [
+            49.4,
+            7.98,
+            8.26
+          ],
+          "project": {
+            "amirTorso": {
+              "x": -0.012,
+              "y": 0.054,
+              "z": 0.994
+            },
+            "marhabTorso": {
+              "x": -0.123,
+              "y": 0.064,
+              "z": 0.994
+            },
+            "aliTorso": {
+              "x": 0.439,
+              "y": -0.763,
+              "z": 0.988
+            },
+            "gateCentre": {
+              "x": -0.466,
+              "y": 0.57,
+              "z": 0.997
+            },
+            "focus": {
+              "x": -0.076,
+              "y": 0.077,
+              "z": 0.994
+            },
+            "focusPoint": [
+              70.9,
+              2.4,
+              32.41
+            ]
+          },
+          "focus": "contact",
+          "occluded": false,
+          "firstHit": {
+            "d": 39.79,
+            "geo": "PlaneGeometry"
+          },
+          "targetDist": 32.81,
+          "inView": true
+        },
+        "render": {
+          "calls": 140,
+          "tris": 1081396,
+          "geoms": 165
+        },
+        "army": {
+          "muslims": 1400,
+          "confederates": 0,
+          "horse": 200,
+          "divisions": 3
+        },
+        "fortsApi": [
+          {
+            "id": "naim",
+            "captured": true,
+            "pos": [
+              -92,
+              10.2,
+              84
+            ]
+          },
+          {
+            "id": "zubair",
+            "captured": true,
+            "pos": [
+              -44,
+              12.4,
+              92
+            ]
+          },
+          {
+            "id": "abi",
+            "captured": true,
+            "pos": [
+              2,
+              15.2,
+              102
+            ]
+          },
+          {
+            "id": "nizar",
+            "captured": true,
+            "pos": [
+              44,
+              13.4,
+              92
+            ]
+          },
+          {
+            "id": "qamus",
+            "captured": false,
+            "pos": [
+              94,
+              5.4,
+              66
+            ]
+          }
+        ]
+      },
+      "consoleErrors": []
+    },
+    {
+      "phase": 4,
+      "t": 0.135,
+      "id": "duel-recoil",
+      "viewport": "desktop",
+      "plate": "actions/khy-actions-smoke11-duel-recoil-desktop.jpg",
+      "metrics": {
+        "phase": {
+          "i": 4,
+          "t": 0.135
+        },
+        "aliPos": [
+          56,
+          0.02,
+          22
+        ],
+        "amirPos": [
+          69.87,
+          1.2,
+          32.88
+        ],
+        "marhabPos": [
+          71.74,
+          1.21,
+          32.12
+        ],
+        "amirFallen": false,
+        "marhabFallen": false,
+        "amirRotation": 0,
+        "marhabRotation": 0,
+        "amirGround": 0.004585269916222767,
+        "marhabGround": 0.0030081625300826254,
+        "amirWeaponGround": 0.004585269916222767,
+        "marhabWeaponGround": 0.0030081625300826254,
+        "amirBody": {
+          "min": [
+            69.55179657174698,
+            1.1845067011746073,
+            32.519393066198894
+          ],
+          "max": [
+            70.87295454816372,
+            2.724812648128202,
+            33.21299359493849
+          ],
+          "centre": [
+            70.21237555995535,
+            1.9546596746514044,
+            32.86619333056869
+          ],
+          "size": [
+            1.3211579764167425,
+            1.5403059469535945,
+            0.6936005287395943
+          ]
+        },
+        "marhabBody": {
+          "min": [
+            70.58868820624751,
+            1.1910390652938978,
+            31.508908212320037
+          ],
+          "max": [
+            72.08188782751326,
+            2.946369529202511,
+            32.673906867220694
+          ],
+          "centre": [
+            71.33528801688038,
+            2.068704297248204,
+            32.091407539770366
+          ],
+          "size": [
+            1.4931996212657452,
+            1.7553304639086131,
+            1.164998654900657
+          ]
+        },
+        "bladeGap": 0.48732559955913163,
+        "shieldGap": 0.7754307812277842,
+        "aliGap": 17.037247299963905,
+        "aliShieldGap": 16.953930529215636,
+        "amKnee": 0.4028783025254282,
+        "amBlade": [
+          [
+            70.16,
+            1.87,
+            32.76
+          ],
+          [
+            70.86,
+            1.87,
+            32.59
+          ]
+        ],
+        "mbBlade": [
+          [
+            71.22,
+            2.2,
+            32.45
+          ],
+          [
+            70.6,
+            2.63,
+            32.64
+          ]
+        ],
+        "aliBlade": [
+          [
+            56.44,
+            0.75,
+            22.06
+          ],
+          [
+            57.06,
+            0.84,
+            22.46
+          ]
+        ],
+        "amirHand": [
+          70.09,
+          1.85,
+          32.78
+        ],
+        "marhabHand": [
+          71.28,
+          2.14,
+          32.43
+        ],
+        "amirArm": [
+          -0.41,
+          -0.27
+        ],
+        "marhabArms": [
+          -1,
+          -0.92
+        ],
+        "aliArms": [
+          -0.55,
+          0
+        ],
+        "aliStd": [
+          true,
+          0,
+          0.3
+        ],
+        "marhabStd": [
+          true,
+          0,
+          2.57
+        ],
+        "forts": [
+          {
+            "id": "naim",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "zubair",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "abi",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "nizar",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "qamus",
+            "captured": false,
+            "gateL": 0,
+            "gateR": 0,
+            "gateRVisible": true,
+            "white": false,
+            "garrison": true
+          }
+        ],
+        "qamusDust": {
+          "visible": false,
+          "opacity": 0
+        },
+        "gate": {
+          "visible": true,
+          "pos": [
+            98.1,
+            5.4,
+            43.7
+          ],
+          "rotY": 0,
+          "boxMin": [
+            94.05,
+            5.5,
+            43.55
+          ],
+          "boxMax": [
+            98.22,
+            8.98,
+            43.9
+          ]
+        },
+        "ram": {
+          "visible": true,
+          "pos": [
+            44,
+            13.4,
+            72.6
+          ],
+          "distToNizarGate": 2
+        },
+        "camera": {
+          "pos": [
+            50.19,
+            7.87,
+            8.93
+          ],
+          "project": {
+            "amirTorso": {
+              "x": -0.008,
+              "y": 0.054,
+              "z": 0.994
+            },
+            "marhabTorso": {
+              "x": -0.124,
+              "y": 0.065,
+              "z": 0.994
+            },
+            "aliTorso": {
+              "x": 0.484,
+              "y": -0.825,
+              "z": 0.987
+            },
+            "gateCentre": {
+              "x": -0.478,
+              "y": 0.582,
+              "z": 0.996
+            },
+            "focus": {
+              "x": -0.008,
+              "y": 0.025,
+              "z": 0.994
+            },
+            "focusPoint": [
+              69.87,
+              1.9,
+              32.88
+            ]
+          },
+          "focus": "amir",
+          "occluded": false,
+          "firstHit": {
+            "d": 31.37,
+            "geo": "BufferGeometry"
+          },
+          "targetDist": 31.57,
+          "inView": true
+        },
+        "render": {
+          "calls": 140,
+          "tris": 1081396,
+          "geoms": 165
+        },
+        "army": {
+          "muslims": 1400,
+          "confederates": 0,
+          "horse": 200,
+          "divisions": 3
+        },
+        "fortsApi": [
+          {
+            "id": "naim",
+            "captured": true,
+            "pos": [
+              -92,
+              10.2,
+              84
+            ]
+          },
+          {
+            "id": "zubair",
+            "captured": true,
+            "pos": [
+              -44,
+              12.4,
+              92
+            ]
+          },
+          {
+            "id": "abi",
+            "captured": true,
+            "pos": [
+              2,
+              15.2,
+              102
+            ]
+          },
+          {
+            "id": "nizar",
+            "captured": true,
+            "pos": [
+              44,
+              13.4,
+              92
+            ]
+          },
+          {
+            "id": "qamus",
+            "captured": false,
+            "pos": [
+              94,
+              5.4,
+              66
+            ]
+          }
+        ]
+      },
+      "consoleErrors": []
+    },
+    {
+      "phase": 4,
+      "t": 0.185,
+      "id": "duel-amir-fall",
+      "viewport": "desktop",
+      "plate": "actions/khy-actions-smoke11-duel-amir-fall-desktop.jpg",
+      "metrics": {
+        "phase": {
+          "i": 4,
+          "t": 0.185
+        },
+        "aliPos": [
+          66.39,
+          1.24,
+          29.99
+        ],
+        "amirPos": [
+          69.8,
+          1.28,
+          32.85
+        ],
+        "marhabPos": [
+          71.8,
+          1.21,
+          32.15
+        ],
+        "amirFallen": true,
+        "marhabFallen": false,
+        "amirRotation": -1.169,
+        "marhabRotation": 0,
+        "amirGround": 0.01200000000000001,
+        "marhabGround": 0.002685757560165758,
+        "amirWeaponGround": 0.01200000000000001,
+        "marhabWeaponGround": 0.002685757560165758,
+        "amirBody": {
+          "min": [
+            68.45454420602766,
+            1.015571557201724,
+            32.59503890007023
+          ],
+          "max": [
+            70.06462252024605,
+            2.3006104972744517,
+            33.981641781067275
+          ],
+          "centre": [
+            69.25958336313685,
+            1.658091027238088,
+            33.28834034056875
+          ],
+          "size": [
+            1.6100783142183843,
+            1.2850389400727276,
+            1.3866028809970459
+          ]
+        },
+        "marhabBody": {
+          "min": [
+            70.5898222853329,
+            1.1910621299123254,
+            31.302348499921834
+          ],
+          "max": [
+            72.14940568905861,
+            2.9463925938209385,
+            32.51143829627293
+          ],
+          "centre": [
+            71.36961398719575,
+            2.0687273618666318,
+            31.90689339809738
+          ],
+          "size": [
+            1.5595834037257106,
+            1.7553304639086131,
+            1.209089796351094
+          ]
+        },
+        "bladeGap": 1.30256893129975,
+        "shieldGap": 1.9275615064007525,
+        "aliGap": 3.4973250042900914,
+        "aliShieldGap": 4.105249781060942,
+        "amKnee": 0.22598254363810896,
+        "amBlade": [
+          [
+            69.39,
+            1.64,
+            33.11
+          ],
+          [
+            69.83,
+            2.18,
+            32.93
+          ]
+        ],
+        "mbBlade": [
+          [
+            71.32,
+            1.98,
+            32.17
+          ],
+          [
+            70.61,
+            2.1,
+            31.88
+          ]
+        ],
+        "aliBlade": [
+          [
+            66.84,
+            1.96,
+            29.97
+          ],
+          [
+            67.52,
+            2.06,
+            30.24
+          ]
+        ],
+        "amirHand": [
+          69.35,
+          1.58,
+          33.12
+        ],
+        "marhabHand": [
+          71.39,
+          1.95,
+          32.2
+        ],
+        "amirArm": [
+          -0.09,
+          -0.17
+        ],
+        "marhabArms": [
+          -0.58,
+          -0.82
+        ],
+        "aliArms": [
+          -0.55,
+          0
+        ],
+        "aliStd": [
+          true,
+          0,
+          0.3
+        ],
+        "marhabStd": [
+          true,
+          0,
+          2.57
+        ],
+        "forts": [
+          {
+            "id": "naim",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "zubair",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "abi",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "nizar",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "qamus",
+            "captured": false,
+            "gateL": 0,
+            "gateR": 0,
+            "gateRVisible": true,
+            "white": false,
+            "garrison": true
+          }
+        ],
+        "qamusDust": {
+          "visible": false,
+          "opacity": 0
+        },
+        "gate": {
+          "visible": true,
+          "pos": [
+            98.1,
+            5.4,
+            43.7
+          ],
+          "rotY": 0,
+          "boxMin": [
+            94.05,
+            5.5,
+            43.55
+          ],
+          "boxMax": [
+            98.22,
+            8.98,
+            43.9
+          ]
+        },
+        "ram": {
+          "visible": true,
+          "pos": [
+            44,
+            13.4,
+            72.6
+          ],
+          "distToNizarGate": 2
+        },
+        "camera": {
+          "pos": [
+            53.22,
+            7.45,
+            11.5
+          ],
+          "project": {
+            "amirTorso": {
+              "x": 0.008,
+              "y": 0.058,
+              "z": 0.993
+            },
+            "marhabTorso": {
+              "x": -0.129,
+              "y": 0.065,
+              "z": 0.993
+            },
+            "aliTorso": {
+              "x": 0.086,
+              "y": -0.055,
+              "z": 0.992
+            },
+            "gateCentre": {
+              "x": -0.527,
+              "y": 0.636,
+              "z": 0.996
+            },
+            "focus": {
+              "x": 0.008,
+              "y": 0.025,
+              "z": 0.993
+            },
+            "focusPoint": [
+              69.8,
+              1.98,
+              32.85
+            ]
+          },
+          "focus": "amir",
+          "occluded": false,
+          "firstHit": {
+            "d": 31.52,
+            "geo": "PlaneGeometry"
+          },
+          "targetDist": 27.58,
+          "inView": true
+        },
+        "render": {
+          "calls": 140,
+          "tris": 1081396,
+          "geoms": 165
+        },
+        "army": {
+          "muslims": 1400,
+          "confederates": 0,
+          "horse": 200,
+          "divisions": 3
+        },
+        "fortsApi": [
+          {
+            "id": "naim",
+            "captured": true,
+            "pos": [
+              -92,
+              10.2,
+              84
+            ]
+          },
+          {
+            "id": "zubair",
+            "captured": true,
+            "pos": [
+              -44,
+              12.4,
+              92
+            ]
+          },
+          {
+            "id": "abi",
+            "captured": true,
+            "pos": [
+              2,
+              15.2,
+              102
+            ]
+          },
+          {
+            "id": "nizar",
+            "captured": true,
+            "pos": [
+              44,
+              13.4,
+              92
+            ]
+          },
+          {
+            "id": "qamus",
+            "captured": false,
+            "pos": [
+              94,
+              5.4,
+              66
+            ]
+          }
+        ]
+      },
+      "consoleErrors": []
+    },
+    {
+      "phase": 4,
+      "t": 0.2,
+      "id": "duel-amir-settled",
+      "viewport": "desktop",
+      "plate": "actions/khy-actions-smoke11-duel-amir-settled-desktop.jpg",
+      "metrics": {
+        "phase": {
+          "i": 4,
+          "t": 0.2
+        },
+        "aliPos": [
+          70.07,
+          1.2,
+          33.67
+        ],
+        "amirPos": [
+          69.8,
+          1.38,
+          32.85
+        ],
+        "marhabPos": [
+          71.8,
+          1.21,
+          32.15
+        ],
+        "amirFallen": true,
+        "marhabFallen": false,
+        "amirRotation": -1.42,
+        "marhabRotation": 0,
+        "amirGround": 0.01200000000000001,
+        "marhabGround": 0.003286562993938258,
+        "amirWeaponGround": 0.01200000000000001,
+        "marhabWeaponGround": 0.003286562993938258,
+        "amirBody": {
+          "min": [
+            68.44323617600267,
+            1.1238573899666013,
+            32.624592791513464
+          ],
+          "max": [
+            70.01778379889167,
+            2.2965705972077326,
+            34.037510078207255
+          ],
+          "centre": [
+            69.23050998744716,
+            1.710213993587167,
+            33.331051434860356
+          ],
+          "size": [
+            1.5745476228889999,
+            1.1727132072411313,
+            1.4129172866937907
+          ]
+        },
+        "marhabBody": {
+          "min": [
+            70.9343780687084,
+            1.1910621299123254,
+            31.62874985403787
+          ],
+          "max": [
+            72.18493640450718,
+            2.9463925938209385,
+            33.11857730225631
+          ],
+          "centre": [
+            71.55965723660779,
+            2.0687273618666318,
+            32.37366357814709
+          ],
+          "size": [
+            1.250558335798786,
+            1.7553304639086131,
+            1.489827448218442
+          ]
+        },
+        "bladeGap": 1.453639143551442,
+        "shieldGap": 1.7098941829433394,
+        "aliGap": 0.38640328641792226,
+        "aliShieldGap": 0.7574237724475366,
+        "amKnee": 0.2362467325417836,
+        "amBlade": [
+          [
+            69.31,
+            1.63,
+            33.12
+          ],
+          [
+            69.58,
+            2.28,
+            32.97
+          ]
+        ],
+        "mbBlade": [
+          [
+            71.6,
+            1.98,
+            32.59
+          ],
+          [
+            71.02,
+            2.1,
+            33.09
+          ]
+        ],
+        "aliBlade": [
+          [
+            70.25,
+            1.93,
+            33.26
+          ],
+          [
+            70.8,
+            2.02,
+            32.78
+          ]
+        ],
+        "amirHand": [
+          69.29,
+          1.56,
+          33.13
+        ],
+        "marhabHand": [
+          71.66,
+          1.95,
+          32.53
+        ],
+        "amirArm": [
+          -0.12,
+          -0.1
+        ],
+        "marhabArms": [
+          -0.58,
+          -0.82
+        ],
+        "aliArms": [
+          -0.55,
+          0
+        ],
+        "aliStd": [
+          true,
+          0,
+          0.3
+        ],
+        "marhabStd": [
+          true,
+          0,
+          2.57
+        ],
+        "forts": [
+          {
+            "id": "naim",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "zubair",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "abi",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "nizar",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "qamus",
+            "captured": false,
+            "gateL": 0,
+            "gateR": 0,
+            "gateRVisible": true,
+            "white": false,
+            "garrison": true
+          }
+        ],
+        "qamusDust": {
+          "visible": false,
+          "opacity": 0
+        },
+        "gate": {
+          "visible": true,
+          "pos": [
+            98.1,
+            5.4,
+            43.7
+          ],
+          "rotY": 0,
+          "boxMin": [
+            94.05,
+            5.5,
+            43.55
+          ],
+          "boxMax": [
+            98.22,
+            8.98,
+            43.9
+          ]
+        },
+        "ram": {
+          "visible": true,
+          "pos": [
+            44,
+            13.4,
+            72.6
+          ],
+          "distToNizarGate": 2
+        },
+        "camera": {
+          "pos": [
+            54.13,
+            7.32,
+            12.27
+          ],
+          "project": {
+            "amirTorso": {
+              "x": 0.014,
+              "y": 0.069,
+              "z": 0.993
+            },
+            "marhabTorso": {
+              "x": -0.129,
+              "y": 0.064,
+              "z": 0.993
+            },
+            "aliTorso": {
+              "x": 0.034,
+              "y": 0.066,
+              "z": 0.993
+            },
+            "gateCentre": {
+              "x": -0.544,
+              "y": 0.654,
+              "z": 0.996
+            },
+            "focus": {
+              "x": 0.014,
+              "y": 0.034,
+              "z": 0.993
+            },
+            "focusPoint": [
+              69.8,
+              2.08,
+              32.85
+            ]
+          },
+          "focus": "amir",
+          "occluded": false,
+          "firstHit": {
+            "d": 26.98,
+            "geo": "BufferGeometry"
+          },
+          "targetDist": 26.39,
+          "inView": true
+        },
+        "render": {
+          "calls": 140,
+          "tris": 1081396,
+          "geoms": 165
+        },
+        "army": {
+          "muslims": 1400,
+          "confederates": 0,
+          "horse": 200,
+          "divisions": 3
+        },
+        "fortsApi": [
+          {
+            "id": "naim",
+            "captured": true,
+            "pos": [
+              -92,
+              10.2,
+              84
+            ]
+          },
+          {
+            "id": "zubair",
+            "captured": true,
+            "pos": [
+              -44,
+              12.4,
+              92
+            ]
+          },
+          {
+            "id": "abi",
+            "captured": true,
+            "pos": [
+              2,
+              15.2,
+              102
+            ]
+          },
+          {
+            "id": "nizar",
+            "captured": true,
+            "pos": [
+              44,
+              13.4,
+              92
+            ]
+          },
+          {
+            "id": "qamus",
+            "captured": false,
+            "pos": [
+              94,
+              5.4,
+              66
+            ]
+          }
+        ]
+      },
+      "consoleErrors": []
+    },
+    {
+      "phase": 4,
+      "t": 0.208,
+      "id": "duel-ali-advance",
+      "viewport": "desktop",
+      "plate": "actions/khy-actions-smoke11-duel-ali-advance-desktop.jpg",
+      "metrics": {
+        "phase": {
+          "i": 4,
+          "t": 0.208
+        },
+        "aliPos": [
+          70.51,
+          1.22,
+          34.11
+        ],
+        "amirPos": [
+          69.8,
+          1.38,
+          32.85
+        ],
+        "marhabPos": [
+          71.8,
+          1.21,
+          32.15
+        ],
+        "amirFallen": true,
+        "marhabFallen": false,
+        "amirRotation": -1.42,
+        "marhabRotation": 0,
+        "amirGround": 0.01200000000000001,
+        "marhabGround": 0.00349012942654503,
+        "amirWeaponGround": 0.01200000000000001,
+        "marhabWeaponGround": 0.00349012942654503,
+        "amirBody": {
+          "min": [
+            68.44323617600267,
+            1.1238573899666013,
+            32.624592791513464
+          ],
+          "max": [
+            70.01778379889167,
+            2.2965705972077326,
+            34.037510078207255
+          ],
+          "centre": [
+            69.23050998744716,
+            1.710213993587167,
+            33.331051434860356
+          ],
+          "size": [
+            1.5745476228889999,
+            1.1727132072411313,
+            1.4129172866937907
+          ]
+        },
+        "marhabBody": {
+          "min": [
+            70.92070886533425,
+            1.1910621299123254,
+            31.74790726426955
+          ],
+          "max": [
+            72.18195045062262,
+            2.9463925938209385,
+            33.28685507264453
+          ],
+          "centre": [
+            71.55132965797844,
+            2.0687273618666318,
+            32.517381168457035
+          ],
+          "size": [
+            1.2612415852883743,
+            1.7553304639086131,
+            1.538947808374978
+          ]
+        },
+        "bladeGap": 1.7497035257478755,
+        "shieldGap": 1.6544672161636982,
+        "aliGap": 0.3842455026362126,
+        "aliShieldGap": 0.8631437136065583,
+        "amKnee": 0.2362467325417836,
+        "amBlade": [
+          [
+            69.31,
+            1.63,
+            33.12
+          ],
+          [
+            69.58,
+            2.28,
+            32.97
+          ]
+        ],
+        "mbBlade": [
+          [
+            71.72,
+            1.98,
+            32.62
+          ],
+          [
+            71.3,
+            2.1,
+            33.27
+          ]
+        ],
+        "aliBlade": [
+          [
+            70.58,
+            1.95,
+            33.67
+          ],
+          [
+            70.98,
+            2.04,
+            33.05
+          ]
+        ],
+        "amirHand": [
+          69.29,
+          1.56,
+          33.13
+        ],
+        "marhabHand": [
+          71.76,
+          1.95,
+          32.56
+        ],
+        "amirArm": [
+          -0.12,
+          -0.1
+        ],
+        "marhabArms": [
+          -0.58,
+          -0.82
+        ],
+        "aliArms": [
+          -0.55,
+          0
+        ],
+        "aliStd": [
+          true,
+          0,
+          0.3
+        ],
+        "marhabStd": [
+          true,
+          0,
+          2.57
+        ],
+        "forts": [
+          {
+            "id": "naim",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "zubair",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "abi",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "nizar",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "qamus",
+            "captured": false,
+            "gateL": 0,
+            "gateR": 0,
+            "gateRVisible": true,
+            "white": false,
+            "garrison": true
+          }
+        ],
+        "qamusDust": {
+          "visible": false,
+          "opacity": 0
+        },
+        "gate": {
+          "visible": true,
+          "pos": [
+            98.1,
+            5.4,
+            43.7
+          ],
+          "rotY": 0,
+          "boxMin": [
+            94.05,
+            5.5,
+            43.55
+          ],
+          "boxMax": [
+            98.22,
+            8.98,
+            43.9
+          ]
+        },
+        "ram": {
+          "visible": true,
+          "pos": [
+            44,
+            13.4,
+            72.6
+          ],
+          "distToNizarGate": 2
+        },
+        "camera": {
+          "pos": [
+            54.62,
+            7.25,
+            12.68
+          ],
+          "project": {
+            "amirTorso": {
+              "x": 0.018,
+              "y": 0.068,
+              "z": 0.992
+            },
+            "marhabTorso": {
+              "x": -0.129,
+              "y": 0.063,
+              "z": 0.993
+            },
+            "aliTorso": {
+              "x": 0.032,
+              "y": 0.082,
+              "z": 0.993
+            },
+            "gateCentre": {
+              "x": -0.553,
+              "y": 0.664,
+              "z": 0.996
+            },
+            "focus": {
+              "x": -0.002,
+              "y": 0.033,
+              "z": 0.992
+            },
+            "focusPoint": [
+              70.08,
+              2.06,
+              32.77
+            ]
+          },
+          "focus": "contact",
+          "occluded": false,
+          "firstHit": {
+            "d": 30.2,
+            "geo": "PlaneGeometry"
+          },
+          "targetDist": 25.88,
+          "inView": true
+        },
+        "render": {
+          "calls": 140,
+          "tris": 1081396,
+          "geoms": 165
+        },
+        "army": {
+          "muslims": 1400,
+          "confederates": 0,
+          "horse": 200,
+          "divisions": 3
+        },
+        "fortsApi": [
+          {
+            "id": "naim",
+            "captured": true,
+            "pos": [
+              -92,
+              10.2,
+              84
+            ]
+          },
+          {
+            "id": "zubair",
+            "captured": true,
+            "pos": [
+              -44,
+              12.4,
+              92
+            ]
+          },
+          {
+            "id": "abi",
+            "captured": true,
+            "pos": [
+              2,
+              15.2,
+              102
+            ]
+          },
+          {
+            "id": "nizar",
+            "captured": true,
+            "pos": [
+              44,
+              13.4,
+              92
+            ]
+          },
+          {
+            "id": "qamus",
+            "captured": false,
+            "pos": [
+              94,
+              5.4,
+              66
+            ]
+          }
+        ]
+      },
+      "consoleErrors": []
+    },
+    {
+      "phase": 4,
+      "t": 0.222,
+      "id": "duel-ali-strike",
+      "viewport": "desktop",
+      "plate": "actions/khy-actions-smoke11-duel-ali-strike-desktop.jpg",
+      "metrics": {
+        "phase": {
+          "i": 4,
+          "t": 0.222
+        },
+        "aliPos": [
+          70.72,
+          1.21,
+          34.22
+        ],
+        "amirPos": [
+          69.8,
+          1.38,
+          32.85
+        ],
+        "marhabPos": [
+          71.8,
+          1.21,
+          32.15
+        ],
+        "amirFallen": true,
+        "marhabFallen": false,
+        "amirRotation": -1.42,
+        "marhabRotation": 0,
+        "amirGround": 0.01200000000000001,
+        "marhabGround": 0.003503827403979143,
+        "amirWeaponGround": 0.01200000000000001,
+        "marhabWeaponGround": 0.003503827403979143,
+        "amirBody": {
+          "min": [
+            68.44323617600267,
+            1.1238573899666013,
+            32.624592791513464
+          ],
+          "max": [
+            70.01778379889167,
+            2.2965705972077326,
+            34.037510078207255
+          ],
+          "centre": [
+            69.23050998744716,
+            1.710213993587167,
+            33.331051434860356
+          ],
+          "size": [
+            1.5745476228889999,
+            1.1727132072411313,
+            1.4129172866937907
+          ]
+        },
+        "marhabBody": {
+          "min": [
+            70.91222267285183,
+            1.1910621299123254,
+            31.76071465624453
+          ],
+          "max": [
+            72.18031922462208,
+            2.9463925938209385,
+            33.31054767145054
+          ],
+          "centre": [
+            71.54627094873695,
+            2.0687273618666318,
+            32.53563116384754
+          ],
+          "size": [
+            1.268096551770256,
+            1.7553304639086131,
+            1.549833015206012
+          ]
+        },
+        "bladeGap": 1.7070340399027544,
+        "shieldGap": 1.6428181440017788,
+        "aliGap": 0.12339144972094447,
+        "aliShieldGap": 0.8837296640022653,
+        "amKnee": 0.2362467325417836,
+        "amBlade": [
+          [
+            69.31,
+            1.63,
+            33.12
+          ],
+          [
+            69.58,
+            2.28,
+            32.97
+          ]
+        ],
+        "mbBlade": [
+          [
+            71.66,
+            2.07,
+            32.68
+          ],
+          [
+            71.26,
+            2.34,
+            33.29
+          ]
+        ],
+        "aliBlade": [
+          [
+            70.84,
+            2.04,
+            33.71
+          ],
+          [
+            71.22,
+            2.3,
+            33.13
+          ]
+        ],
+        "amirHand": [
+          69.29,
+          1.56,
+          33.13
+        ],
+        "marhabHand": [
+          71.7,
+          2.03,
+          32.62
+        ],
+        "amirArm": [
+          -0.12,
+          -0.1
+        ],
+        "marhabArms": [
+          -0.77,
+          -0.87
+        ],
+        "aliArms": [
+          -0.78,
+          -0.03
+        ],
+        "aliStd": [
+          true,
+          -0.01,
+          0.3
+        ],
+        "marhabStd": [
+          true,
+          0,
+          2.57
+        ],
+        "forts": [
+          {
+            "id": "naim",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "zubair",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "abi",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "nizar",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "qamus",
+            "captured": false,
+            "gateL": 0,
+            "gateR": 0,
+            "gateRVisible": true,
+            "white": false,
+            "garrison": true
+          }
+        ],
+        "qamusDust": {
+          "visible": false,
+          "opacity": 0
+        },
+        "gate": {
+          "visible": true,
+          "pos": [
+            98.1,
+            5.4,
+            43.7
+          ],
+          "rotY": 0,
+          "boxMin": [
+            94.05,
+            5.5,
+            43.55
+          ],
+          "boxMax": [
+            98.22,
+            8.98,
+            43.9
+          ]
+        },
+        "ram": {
+          "visible": true,
+          "pos": [
+            44,
+            13.4,
+            72.6
+          ],
+          "distToNizarGate": 2
+        },
+        "camera": {
+          "pos": [
+            79.14,
+            3.58,
+            26.99
+          ],
+          "project": {
+            "amirTorso": {
+              "x": 0.028,
+              "y": 0.355,
+              "z": 0.982
+            },
+            "marhabTorso": {
+              "x": -0.072,
+              "y": 0.219,
+              "z": 0.978
+            },
+            "aliTorso": {
+              "x": -0.26,
+              "y": 0.306,
+              "z": 0.982
+            },
+            "gateCentre": {
+              "x": 7.651,
+              "y": -1.272,
+              "z": 1.034
+            },
+            "focus": {
+              "x": 0.012,
+              "y": 0.256,
+              "z": 0.982
+            },
+            "focusPoint": [
+              70.08,
+              2.07,
+              32.78
+            ]
+          },
+          "focus": "contact",
+          "occluded": true,
+          "firstHit": {
+            "d": 9.61,
+            "geo": "BufferGeometry"
+          },
+          "targetDist": 10.85,
+          "inView": true
+        },
+        "render": {
+          "calls": 139,
+          "tris": 1081732,
+          "geoms": 165
+        },
+        "army": {
+          "muslims": 1400,
+          "confederates": 0,
+          "horse": 200,
+          "divisions": 3
+        },
+        "fortsApi": [
+          {
+            "id": "naim",
+            "captured": true,
+            "pos": [
+              -92,
+              10.2,
+              84
+            ]
+          },
+          {
+            "id": "zubair",
+            "captured": true,
+            "pos": [
+              -44,
+              12.4,
+              92
+            ]
+          },
+          {
+            "id": "abi",
+            "captured": true,
+            "pos": [
+              2,
+              15.2,
+              102
+            ]
+          },
+          {
+            "id": "nizar",
+            "captured": true,
+            "pos": [
+              44,
+              13.4,
+              92
+            ]
+          },
+          {
+            "id": "qamus",
+            "captured": false,
+            "pos": [
+              94,
+              5.4,
+              66
+            ]
+          }
+        ]
+      },
+      "consoleErrors": []
+    },
+    {
+      "phase": 4,
+      "t": 0.288,
+      "id": "duel-marhab-fall",
+      "viewport": "desktop",
+      "plate": "actions/khy-actions-smoke11-duel-marhab-fall-desktop.jpg",
+      "metrics": {
+        "phase": {
+          "i": 4,
+          "t": 0.288
+        },
+        "aliPos": [
+          70.55,
+          1.21,
+          34.15
+        ],
+        "amirPos": [
+          69.8,
+          1.38,
+          32.85
+        ],
+        "marhabPos": [
+          71.8,
+          1.28,
+          32.15
+        ],
+        "amirFallen": true,
+        "marhabFallen": true,
+        "amirRotation": -1.42,
+        "marhabRotation": -1.122,
+        "amirGround": 0.01200000000000001,
+        "marhabGround": 0.01200000000000001,
+        "amirWeaponGround": 0.01200000000000001,
+        "marhabWeaponGround": 0.01200000000000001,
+        "amirBody": {
+          "min": [
+            68.44323617600267,
+            1.1238573899666013,
+            32.624592791513464
+          ],
+          "max": [
+            70.01778379889167,
+            2.2965705972077326,
+            34.037510078207255
+          ],
+          "centre": [
+            69.23050998744716,
+            1.710213993587167,
+            33.331051434860356
+          ],
+          "size": [
+            1.5745476228889999,
+            1.1727132072411313,
+            1.4129172866937907
+          ]
+        },
+        "marhabBody": {
+          "min": [
+            71.28452431637639,
+            0.9972790089136432,
+            30.42905416425552
+          ],
+          "max": [
+            72.46640358194277,
+            2.9032774489339843,
+            32.348327175396534
+          ],
+          "centre": [
+            71.87546394915958,
+            1.9502782289238136,
+            31.388690669826026
+          ],
+          "size": [
+            1.18187926556638,
+            1.9059984400203411,
+            1.9192730111410157
+          ]
+        },
+        "bladeGap": 2.8915752687547838,
+        "shieldGap": 2.482420417626557,
+        "aliGap": 1.8544595147608947,
+        "aliShieldGap": 1.8130409523067152,
+        "amKnee": 0.2362467325417836,
+        "amBlade": [
+          [
+            69.31,
+            1.63,
+            33.12
+          ],
+          [
+            69.58,
+            2.28,
+            32.97
+          ]
+        ],
+        "mbBlade": [
+          [
+            72.19,
+            2.12,
+            31.66
+          ],
+          [
+            72.14,
+            2.9,
+            31.74
+          ]
+        ],
+        "aliBlade": [
+          [
+            70.61,
+            1.93,
+            33.71
+          ],
+          [
+            71,
+            2.03,
+            33.08
+          ]
+        ],
+        "amirHand": [
+          69.29,
+          1.56,
+          33.13
+        ],
+        "marhabHand": [
+          72.2,
+          2.04,
+          31.67
+        ],
+        "amirArm": [
+          -0.12,
+          -0.1
+        ],
+        "marhabArms": [
+          -0.73,
+          -0.43
+        ],
+        "aliArms": [
+          -0.55,
+          0
+        ],
+        "aliStd": [
+          true,
+          0,
+          0.3
+        ],
+        "marhabStd": [
+          true,
+          0.99,
+          2.57
+        ],
+        "forts": [
+          {
+            "id": "naim",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "zubair",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "abi",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "nizar",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "qamus",
+            "captured": false,
+            "gateL": 0,
+            "gateR": 0,
+            "gateRVisible": true,
+            "white": false,
+            "garrison": true
+          }
+        ],
+        "qamusDust": {
+          "visible": false,
+          "opacity": 0
+        },
+        "gate": {
+          "visible": true,
+          "pos": [
+            98.1,
+            5.4,
+            43.7
+          ],
+          "rotY": 0,
+          "boxMin": [
+            94.05,
+            5.5,
+            43.55
+          ],
+          "boxMax": [
+            98.22,
+            8.98,
+            43.9
+          ]
+        },
+        "ram": {
+          "visible": true,
+          "pos": [
+            44,
+            13.4,
+            72.6
+          ],
+          "distToNizarGate": 2
+        },
+        "camera": {
+          "pos": [
+            80.29,
+            3.43,
+            31.23
+          ],
+          "project": {
+            "amirTorso": {
+              "x": 0.141,
+              "y": 0.437,
+              "z": 0.981
+            },
+            "marhabTorso": {
+              "x": 0.228,
+              "y": 0.324,
+              "z": 0.977
+            },
+            "aliTorso": {
+              "x": -0.125,
+              "y": 0.371,
+              "z": 0.98
+            },
+            "gateCentre": {
+              "x": 2.295,
+              "y": -0.164,
+              "z": 1.015
+            },
+            "focus": {
+              "x": 0.199,
+              "y": 0.282,
+              "z": 0.981
+            },
+            "focusPoint": [
+              70.19,
+              1.91,
+              32.47
+            ]
+          },
+          "focus": "contact",
+          "occluded": false,
+          "firstHit": {
+            "d": 15.17,
+            "geo": "PlaneGeometry"
+          },
+          "targetDist": 10.29,
+          "inView": true
+        },
+        "render": {
+          "calls": 141,
+          "tris": 1081396,
+          "geoms": 165
+        },
+        "army": {
+          "muslims": 1400,
+          "confederates": 0,
+          "horse": 200,
+          "divisions": 3
+        },
+        "fortsApi": [
+          {
+            "id": "naim",
+            "captured": true,
+            "pos": [
+              -92,
+              10.2,
+              84
+            ]
+          },
+          {
+            "id": "zubair",
+            "captured": true,
+            "pos": [
+              -44,
+              12.4,
+              92
+            ]
+          },
+          {
+            "id": "abi",
+            "captured": true,
+            "pos": [
+              2,
+              15.2,
+              102
+            ]
+          },
+          {
+            "id": "nizar",
+            "captured": true,
+            "pos": [
+              44,
+              13.4,
+              92
+            ]
+          },
+          {
+            "id": "qamus",
+            "captured": false,
+            "pos": [
+              94,
+              5.4,
+              66
+            ]
+          }
+        ]
+      },
+      "consoleErrors": []
+    },
+    {
+      "phase": 4,
+      "t": 0.298,
+      "id": "duel-marhab-settled",
+      "viewport": "desktop",
+      "plate": "actions/khy-actions-smoke11-duel-marhab-settled-desktop.jpg",
+      "metrics": {
+        "phase": {
+          "i": 4,
+          "t": 0.298
+        },
+        "aliPos": [
+          70.55,
+          1.21,
+          34.15
+        ],
+        "amirPos": [
+          69.8,
+          1.38,
+          32.85
+        ],
+        "marhabPos": [
+          71.8,
+          1.41,
+          32.15
+        ],
+        "amirFallen": true,
+        "marhabFallen": true,
+        "amirRotation": -1.42,
+        "marhabRotation": -1.419,
+        "amirGround": 0.01200000000000001,
+        "marhabGround": 0.01200000000000001,
+        "amirWeaponGround": 0.01200000000000001,
+        "marhabWeaponGround": 0.01200000000000001,
+        "amirBody": {
+          "min": [
+            68.44323617600267,
+            1.1238573899666013,
+            32.624592791513464
+          ],
+          "max": [
+            70.01778379889167,
+            2.2965705972077326,
+            34.037510078207255
+          ],
+          "centre": [
+            69.23050998744716,
+            1.710213993587167,
+            33.331051434860356
+          ],
+          "size": [
+            1.5745476228889999,
+            1.1727132072411313,
+            1.4129172866937907
+          ]
+        },
+        "marhabBody": {
+          "min": [
+            71.36043026369694,
+            1.129430759426989,
+            30.369854880633934
+          ],
+          "max": [
+            72.45290391345951,
+            2.814165995673741,
+            32.25794901944243
+          ],
+          "centre": [
+            71.90666708857822,
+            1.971798377550365,
+            31.31390195003818
+          ],
+          "size": [
+            1.0924736497625673,
+            1.6847352362467518,
+            1.8880941388084942
+          ]
+        },
+        "bladeGap": 3.1591382520091624,
+        "shieldGap": 2.589920493024242,
+        "aliGap": 2.1259379884862084,
+        "aliShieldGap": 1.9183685721496275,
+        "amKnee": 0.2362467325417836,
+        "amBlade": [
+          [
+            69.31,
+            1.63,
+            33.12
+          ],
+          [
+            69.58,
+            2.28,
+            32.97
+          ]
+        ],
+        "mbBlade": [
+          [
+            72.32,
+            2.05,
+            31.42
+          ],
+          [
+            72.42,
+            2.8,
+            31.25
+          ]
+        ],
+        "aliBlade": [
+          [
+            70.61,
+            1.93,
+            33.71
+          ],
+          [
+            71,
+            2.03,
+            33.08
+          ]
+        ],
+        "amirHand": [
+          69.29,
+          1.56,
+          33.13
+        ],
+        "marhabHand": [
+          72.31,
+          1.97,
+          31.46
+        ],
+        "amirArm": [
+          -0.12,
+          -0.1
+        ],
+        "marhabArms": [
+          -0.78,
+          -0.3
+        ],
+        "aliArms": [
+          -0.55,
+          0
+        ],
+        "aliStd": [
+          true,
+          0,
+          0.3
+        ],
+        "marhabStd": [
+          true,
+          1.25,
+          2.57
+        ],
+        "forts": [
+          {
+            "id": "naim",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "zubair",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "abi",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "nizar",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "qamus",
+            "captured": false,
+            "gateL": 0,
+            "gateR": 0,
+            "gateRVisible": true,
+            "white": false,
+            "garrison": true
+          }
+        ],
+        "qamusDust": {
+          "visible": false,
+          "opacity": 0
+        },
+        "gate": {
+          "visible": true,
+          "pos": [
+            98.1,
+            5.4,
+            43.7
+          ],
+          "rotY": 0,
+          "boxMin": [
+            94.05,
+            5.5,
+            43.55
+          ],
+          "boxMax": [
+            98.22,
+            8.98,
+            43.9
+          ]
+        },
+        "ram": {
+          "visible": true,
+          "pos": [
+            44,
+            13.4,
+            72.6
+          ],
+          "distToNizarGate": 2
+        },
+        "camera": {
+          "pos": [
+            80.47,
+            3.4,
+            31.87
+          ],
+          "project": {
+            "amirTorso": {
+              "x": 0.134,
+              "y": 0.447,
+              "z": 0.981
+            },
+            "marhabTorso": {
+              "x": 0.249,
+              "y": 0.384,
+              "z": 0.977
+            },
+            "aliTorso": {
+              "x": -0.126,
+              "y": 0.378,
+              "z": 0.98
+            },
+            "gateCentre": {
+              "x": 1.939,
+              "y": -0.11,
+              "z": 1.014
+            },
+            "focus": {
+              "x": 0.201,
+              "y": 0.28,
+              "z": 0.981
+            },
+            "focusPoint": [
+              70.2,
+              1.87,
+              32.45
+            ]
+          },
+          "focus": "contact",
+          "occluded": false,
+          "firstHit": {
+            "d": 14.96,
+            "geo": "PlaneGeometry"
+          },
+          "targetDist": 10.39,
+          "inView": true
+        },
+        "render": {
+          "calls": 141,
+          "tris": 1081396,
+          "geoms": 165
+        },
+        "army": {
+          "muslims": 1400,
+          "confederates": 0,
+          "horse": 200,
+          "divisions": 3
+        },
+        "fortsApi": [
+          {
+            "id": "naim",
+            "captured": true,
+            "pos": [
+              -92,
+              10.2,
+              84
+            ]
+          },
+          {
+            "id": "zubair",
+            "captured": true,
+            "pos": [
+              -44,
+              12.4,
+              92
+            ]
+          },
+          {
+            "id": "abi",
+            "captured": true,
+            "pos": [
+              2,
+              15.2,
+              102
+            ]
+          },
+          {
+            "id": "nizar",
+            "captured": true,
+            "pos": [
+              44,
+              13.4,
+              92
+            ]
+          },
+          {
+            "id": "qamus",
+            "captured": false,
+            "pos": [
+              94,
+              5.4,
+              66
+            ]
+          }
+        ]
+      },
+      "consoleErrors": []
+    },
+    {
+      "phase": 4,
+      "t": 0.325,
+      "id": "qamus-fall",
+      "viewport": "desktop",
+      "plate": "actions/khy-actions-smoke11-qamus-fall-desktop.jpg",
+      "metrics": {
+        "phase": {
+          "i": 4,
+          "t": 0.325
+        },
+        "aliPos": [
+          73.62,
+          1.25,
+          34.11
+        ],
+        "amirPos": [
+          69.8,
+          1.38,
+          32.85
+        ],
+        "marhabPos": [
+          71.8,
+          1.41,
+          32.15
+        ],
+        "amirFallen": true,
+        "marhabFallen": true,
+        "amirRotation": -1.42,
+        "marhabRotation": -1.42,
+        "amirGround": 0.01200000000000001,
+        "marhabGround": 0.01200000000000001,
+        "amirWeaponGround": 0.01200000000000001,
+        "marhabWeaponGround": 0.01200000000000001,
+        "amirBody": {
+          "min": [
+            68.44323617600267,
+            1.1238573899666013,
+            32.624592791513464
+          ],
+          "max": [
+            70.01778379889167,
+            2.2965705972077326,
+            34.037510078207255
+          ],
+          "centre": [
+            69.23050998744716,
+            1.710213993587167,
+            33.331051434860356
+          ],
+          "size": [
+            1.5745476228889999,
+            1.1727132072411313,
+            1.4129172866937907
+          ]
+        },
+        "marhabBody": {
+          "min": [
+            71.36071502880152,
+            1.1300901092594198,
+            30.369876142593654
+          ],
+          "max": [
+            72.45408171583163,
+            2.813264486606795,
+            32.25752493708749
+          ],
+          "centre": [
+            71.90739837231658,
+            1.9716772979331074,
+            31.31370053984057
+          ],
+          "size": [
+            1.0933666870301124,
+            1.6831743773473753,
+            1.8876487944938347
+          ]
+        },
+        "bladeGap": 3.1601493506649567,
+        "shieldGap": 2.590260449542792,
+        "aliGap": 2.99473582473031,
+        "aliShieldGap": 3.3267548010051042,
+        "amKnee": 0.2362467325417836,
+        "amBlade": [
+          [
+            69.31,
+            1.63,
+            33.12
+          ],
+          [
+            69.58,
+            2.28,
+            32.97
+          ]
+        ],
+        "mbBlade": [
+          [
+            72.32,
+            2.05,
+            31.42
+          ],
+          [
+            72.42,
+            2.8,
+            31.25
+          ]
+        ],
+        "aliBlade": [
+          [
+            73.97,
+            1.94,
+            33.92
+          ],
+          [
+            74.71,
+            1.96,
+            33.91
+          ]
+        ],
+        "amirHand": [
+          69.29,
+          1.56,
+          33.13
+        ],
+        "marhabHand": [
+          72.32,
+          1.97,
+          31.46
+        ],
+        "amirArm": [
+          -0.12,
+          -0.1
+        ],
+        "marhabArms": [
+          -0.78,
+          -0.3
+        ],
+        "aliArms": [
+          -0.45,
+          0
+        ],
+        "aliStd": [
+          true,
+          0,
+          0.3
+        ],
+        "marhabStd": [
+          true,
+          1.25,
+          2.57
+        ],
+        "forts": [
+          {
+            "id": "naim",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "zubair",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "abi",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "nizar",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "qamus",
+            "captured": false,
+            "gateL": -0.174,
+            "gateR": 0,
+            "gateRVisible": true,
+            "white": false,
+            "garrison": true
+          }
+        ],
+        "qamusDust": {
+          "visible": true,
+          "opacity": 0.176
+        },
+        "gate": {
+          "visible": true,
+          "pos": [
+            98.1,
+            5.4,
+            43.7
+          ],
+          "rotY": 0,
+          "boxMin": [
+            94.05,
+            5.5,
+            43.55
+          ],
+          "boxMax": [
+            98.22,
+            8.98,
+            43.9
+          ]
+        },
+        "ram": {
+          "visible": true,
+          "pos": [
+            44,
+            13.4,
+            72.6
+          ],
+          "distToNizarGate": 2
+        },
+        "camera": {
+          "pos": [
+            64.14,
+            6.56,
+            23.49
+          ],
+          "project": {
+            "amirTorso": {
+              "x": 0.45,
+              "y": -0.343,
+              "z": 0.982
+            },
+            "marhabTorso": {
+              "x": 0.117,
+              "y": -0.251,
+              "z": 0.984
+            },
+            "aliTorso": {
+              "x": 0.11,
+              "y": -0.093,
+              "z": 0.987
+            },
+            "gateCentre": {
+              "x": -0.445,
+              "y": 0.894,
+              "z": 0.994
+            },
+            "focus": {
+              "x": -0.445,
+              "y": 0.894,
+              "z": 0.994
+            },
+            "focusPoint": [
+              96.13,
+              7.24,
+              43.73
+            ]
+          },
+          "focus": "gate",
+          "occluded": false,
+          "firstHit": {
+            "d": 37.62,
+            "geo": "BufferGeometry"
+          },
+          "targetDist": 37.86,
+          "inView": true
+        },
+        "render": {
+          "calls": 140,
+          "tris": 1081204,
+          "geoms": 166
+        },
+        "army": {
+          "muslims": 1400,
+          "confederates": 0,
+          "horse": 200,
+          "divisions": 3
+        },
+        "fortsApi": [
+          {
+            "id": "naim",
+            "captured": true,
+            "pos": [
+              -92,
+              10.2,
+              84
+            ]
+          },
+          {
+            "id": "zubair",
+            "captured": true,
+            "pos": [
+              -44,
+              12.4,
+              92
+            ]
+          },
+          {
+            "id": "abi",
+            "captured": true,
+            "pos": [
+              2,
+              15.2,
+              102
+            ]
+          },
+          {
+            "id": "nizar",
+            "captured": true,
+            "pos": [
+              44,
+              13.4,
+              92
+            ]
+          },
+          {
+            "id": "qamus",
+            "captured": false,
+            "pos": [
+              94,
+              5.4,
+              66
+            ]
+          }
+        ]
+      },
+      "consoleErrors": []
+    },
+    {
+      "phase": 4,
+      "t": 0.4,
+      "id": "gate-approach",
+      "viewport": "desktop",
+      "plate": "actions/khy-actions-smoke11-gate-approach-desktop.jpg",
+      "metrics": {
+        "phase": {
+          "i": 4,
+          "t": 0.4
+        },
+        "aliPos": [
+          82.71,
+          3.04,
+          34.39
+        ],
+        "amirPos": [
+          69.8,
+          1.38,
+          32.85
+        ],
+        "marhabPos": [
+          71.8,
+          1.41,
+          32.15
+        ],
+        "amirFallen": true,
+        "marhabFallen": true,
+        "amirRotation": -1.42,
+        "marhabRotation": -1.42,
+        "amirGround": 0.01200000000000001,
+        "marhabGround": 0.01200000000000001,
+        "amirWeaponGround": 0.01200000000000001,
+        "marhabWeaponGround": 0.01200000000000001,
+        "amirBody": {
+          "min": [
+            68.44323617600267,
+            1.1238573899666013,
+            32.624592791513464
+          ],
+          "max": [
+            70.01778379889167,
+            2.2965705972077326,
+            34.037510078207255
+          ],
+          "centre": [
+            69.23050998744716,
+            1.710213993587167,
+            33.331051434860356
+          ],
+          "size": [
+            1.5745476228889999,
+            1.1727132072411313,
+            1.4129172866937907
+          ]
+        },
+        "marhabBody": {
+          "min": [
+            71.36071502880152,
+            1.1300901092594198,
+            30.369876142593654
+          ],
+          "max": [
+            72.45408171583163,
+            2.813264486606795,
+            32.25752493708749
+          ],
+          "centre": [
+            71.90739837231658,
+            1.9716772979331074,
+            31.31370053984057
+          ],
+          "size": [
+            1.0933666870301124,
+            1.6831743773473753,
+            1.8876487944938347
+          ]
+        },
+        "bladeGap": 3.1601493506649567,
+        "shieldGap": 2.590260449542792,
+        "aliGap": 11.185553161653859,
+        "aliShieldGap": 11.720611634666222,
+        "amKnee": 0.2362467325417836,
+        "amBlade": [
+          [
+            69.31,
+            1.63,
+            33.12
+          ],
+          [
+            69.58,
+            2.28,
+            32.97
+          ]
+        ],
+        "mbBlade": [
+          [
+            72.32,
+            2.05,
+            31.42
+          ],
+          [
+            72.42,
+            2.8,
+            31.25
+          ]
+        ],
+        "aliBlade": [
+          [
+            83.12,
+            3.72,
+            34.4
+          ],
+          [
+            83.77,
+            3.75,
+            34.76
+          ]
+        ],
+        "amirHand": [
+          69.29,
+          1.56,
+          33.13
+        ],
+        "marhabHand": [
+          72.32,
+          1.97,
+          31.46
+        ],
+        "amirArm": [
+          -0.12,
+          -0.1
+        ],
+        "marhabArms": [
+          -0.78,
+          -0.3
+        ],
+        "aliArms": [
+          -0.45,
+          0
+        ],
+        "aliStd": [
+          true,
+          0,
+          0.3
+        ],
+        "marhabStd": [
+          true,
+          1.25,
+          2.57
+        ],
+        "forts": [
+          {
+            "id": "naim",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "zubair",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "abi",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "nizar",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0.95,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          },
+          {
+            "id": "qamus",
+            "captured": true,
+            "gateL": -0.95,
+            "gateR": 0,
+            "gateRVisible": true,
+            "white": true,
+            "garrison": false
+          }
+        ],
+        "qamusDust": {
+          "visible": false,
+          "opacity": 0
+        },
+        "gate": {
+          "visible": true,
+          "pos": [
+            98.1,
+            5.4,
+            43.7
+          ],
+          "rotY": 0,
+          "boxMin": [
+            94.05,
+            5.5,
+            43.55
+          ],
+          "boxMax": [
+            98.22,
+            8.98,
+            43.9
+          ]
+        },
+        "ram": {
+          "visible": true,
+          "pos": [
+            44,
+            13.4,
+            72.6
+          ],
+          "distToNizarGate": 2
+        },
+        "camera": {
+          "pos": [
+            70.57,
+            6.75,
+            24.96
+          ],
+          "project": {
+            "amirTorso": {
+              "x": 1.833,
+              "y": -1.63,
+              "z": 0.967
+            },
+            "marhabTorso": {
+              "x": 1.078,
+              "y": -1.362,
+              "z": 0.971
+            },
+            "aliTorso": {
+              "x": -0.347,
+              "y": 0.058,
+              "z": 0.987
+            },
+            "gateCentre": {
+              "x": -0.416,
+              "y": 0.662,
+              "z": 0.994
+            },
+            "focus": {
+              "x": -0.416,
+              "y": 0.662,
+              "z": 0.994
+            },
+            "focusPoint": [
+              96.13,
+              7.24,
+              43.73
+            ]
+          },
+          "focus": "gate",
+          "occluded": false,
+          "firstHit": {
+            "d": 31.5,
+            "geo": "BufferGeometry"
+          },
+          "targetDist": 31.71,
+          "inView": false
+        },
+        "render": {
+          "calls": 136,
+          "tris": 1077484,
+          "geoms": 168
+        },
+        "army": {
+          "muslims": 1400,
+          "confederates": 0,
+          "horse": 200,
+          "divisions": 3
+        },
+        "fortsApi": [
+          {
+            "id": "naim",
+            "captured": true,
+            "pos": [
+              -92,
+              10.2,
+              84
+            ]
+          },
+          {
+            "id": "zubair",
+            "captured": true,
+            "pos": [
+              -44,
+              12.4,
+              92
+            ]
+          },
+          {
+            "id": "abi",
+            "captured": true,
+            "pos": [
+              2,
+              15.2,
+              102
+            ]
+          },
+          {
+            "id": "nizar",
+            "captured": true,
+            "pos": [
+              44,
+              13.4,
+              92
+            ]
+          },
+          {
+            "id": "qamus",
+            "captured": true,
+            "pos": [
+              94,
+              5.4,
+              66
+            ]
+          }
+        ]
+      },
+      "consoleErrors": []
+    }
+  ],
+  "closeups": [],
+  "transport": [
+    {
+      "viewport": "desktop",
+      "deterministic": true,
+      "diffs": [],
+      "diffRoots": [],
+      "speedChecks": [
+        {
+          "rate": 0.5,
+          "repeat": true,
+          "sameStoryTime": true,
+          "bad": []
+        },
+        {
+          "rate": 1,
+          "repeat": true,
+          "sameStoryTime": true,
+          "bad": []
+        },
+        {
+          "rate": 1.5,
+          "repeat": true,
+          "sameStoryTime": true,
+          "bad": []
+        },
+        {
+          "rate": 2,
+          "repeat": true,
+          "sameStoryTime": true,
+          "bad": []
+        }
+      ],
+      "discontinuity": {
+        "max": {
+          "ali": 0.4901255510232188,
+          "amir": 0,
+          "marhab": 0.0545503059454191,
+          "gate": 0.5373764344983843,
+          "aliR": 0.16900000000000004,
+          "amirR": 0,
+          "marhabR": 0.34699999999999986
+        },
+        "jumps": [
+          {
+            "t": 0.6967,
+            "jump": {
+              "ali": 0.28713805785419966,
+              "amir": 0,
+              "marhab": 0,
+              "gate": 0.5373764344983843,
+              "aliR": 0,
+              "amirR": 0,
+              "marhabR": 0
+            },
+            "ali": [
+              93.44444444444444,
+              5.419406844152122,
+              42.21839169555555
+            ],
+            "gate": [
+              93.37140441794438,
+              5.865177727514538,
+              43.95981333056644
+            ]
+          },
+          {
+            "t": 0.6933,
+            "jump": {
+              "ali": 0.286601609655299,
+              "amir": 0,
+              "marhab": 0,
+              "gate": 0.5364280185912532,
+              "aliR": 0,
+              "amirR": 0,
+              "marhabR": 0
+            },
+            "ali": [
+              93.72222222222221,
+              5.44189017019815,
+              42.28754565777778
+            ],
+            "gate": [
+              93.90482312092122,
+              5.887661053560565,
+              44.020906863109616
+            ]
+          },
+          {
+            "t": 0.7,
+            "jump": {
+              "ali": 0.28660092981374075,
+              "amir": 0,
+              "marhab": 0,
+              "gate": 0.5280772832274397,
+              "aliR": 0,
+              "amirR": 0,
+              "marhabR": 0
+            },
+            "ali": [
+              93.16666666666666,
+              5.433454215860137,
+              42.14923773333333
+            ],
+            "gate": [
+              92.85235310393257,
+              5.879225099222553,
+              43.86361550402348
+            ]
+          },
+          {
+            "t": 0.69,
+            "jump": {
+              "ali": 0.28625885927190686,
+              "amir": 0,
+              "marhab": 0,
+              "gate": 0.5260571013025435,
+              "aliR": 0,
+              "amirR": 0,
+              "marhabR": 0
+            },
+            "ali": [
+              94,
+              5.45595140552122,
+              42.35669962
+            ],
+            "gate": [
+              94.44060981553784,
+              5.901722288883636,
+              44.043040969432795
+            ]
+          },
+          {
+            "t": 0.7033,
+            "jump": {
+              "ali": 0.28691024571528256,
+              "amir": 0,
+              "marhab": 0,
+              "gate": 0.5099267860477192,
+              "aliR": 0,
+              "amirR": 0,
+              "marhabR": 0
+            },
+            "ali": [
+              92.88888888888889,
+              5.4528120250908865,
+              42.080083771111106
+            ],
+            "gate": [
+              92.35796409807173,
+              5.898582908453302,
+              43.740205159097805
+            ]
+          },
+          {
+            "t": 0.6867,
+            "jump": {
+              "ali": 0.28651286697440337,
+              "amir": 0,
+              "marhab": 0,
+              "gate": 0.5071930798716384,
+              "aliR": 0,
+              "amirR": 0,
+              "marhabR": 0
+            },
+            "ali": [
+              94.27777777777777,
+              5.45712195815336,
+              42.42585358222222
+            ],
+            "gate": [
+              94.9664208471087,
+              5.902892841515776,
+              44.026995324672775
+            ]
+          },
+          {
+            "t": 0.4067,
+            "jump": {
+              "ali": 0.4901255510232188,
+              "amir": 0,
+              "marhab": 0,
+              "gate": 0,
+              "aliR": 0,
+              "amirR": 0,
+              "marhabR": 0
+            },
+            "ali": [
+              83.42857142857142,
+              3.5223304310422847,
+              34.785714285714285
+            ],
+            "gate": [
+              98.1,
+              5.4,
+              43.7
+            ]
+          },
+          {
+            "t": 0.3967,
+            "jump": {
+              "ali": 0.4876759668787445,
+              "amir": 0,
+              "marhab": 0,
+              "gate": 0,
+              "aliR": 0,
+              "amirR": 0,
+              "marhabR": 0
+            },
+            "ali": [
+              82.35714285714285,
+              2.7912139615762857,
+              34.19642857142857
+            ],
+            "gate": [
+              98.1,
+              5.4,
+              43.7
+            ]
+          },
+          {
+            "t": 0.7067,
+            "jump": {
+              "ali": 0.28636517697675784,
+              "amir": 0,
+              "marhab": 0,
+              "gate": 0.4827662160566966,
+              "aliR": 0,
+              "amirR": 0,
+              "marhabR": 0
+            },
+            "ali": [
+              92.6111111111111,
+              5.460701908913427,
+              42.01092980888889
+            ],
+            "gate": [
+              91.89595035676729,
+              5.906472792275843,
+              43.600404329540766
+            ]
+          },
+          {
+            "t": 0.6833,
+            "jump": {
+              "ali": 0.287068849757037,
+              "amir": 0,
+              "marhab": 0,
+              "gate": 0.48096411157878366,
+              "aliR": 0,
+              "amirR": 0,
+              "marhabR": 0
+            },
+            "ali": [
+              94.55555555555556,
+              5.445003434163469,
+              42.49500754444445
+            ],
+            "gate": [
+              95.47110881928059,
+              5.890774317525885,
+              43.978128030998924
+            ]
+          }
+        ],
+        "gateJumps": [
+          {
+            "t": 0.6967,
+            "jump": {
+              "ali": 0.28713805785419966,
+              "amir": 0,
+              "marhab": 0,
+              "gate": 0.5373764344983843,
+              "aliR": 0,
+              "amirR": 0,
+              "marhabR": 0
+            },
+            "ali": [
+              93.44444444444444,
+              5.419406844152122,
+              42.21839169555555
+            ],
+            "gate": [
+              93.37140441794438,
+              5.865177727514538,
+              43.95981333056644
+            ]
+          },
+          {
+            "t": 0.6933,
+            "jump": {
+              "ali": 0.286601609655299,
+              "amir": 0,
+              "marhab": 0,
+              "gate": 0.5364280185912532,
+              "aliR": 0,
+              "amirR": 0,
+              "marhabR": 0
+            },
+            "ali": [
+              93.72222222222221,
+              5.44189017019815,
+              42.28754565777778
+            ],
+            "gate": [
+              93.90482312092122,
+              5.887661053560565,
+              44.020906863109616
+            ]
+          },
+          {
+            "t": 0.7,
+            "jump": {
+              "ali": 0.28660092981374075,
+              "amir": 0,
+              "marhab": 0,
+              "gate": 0.5280772832274397,
+              "aliR": 0,
+              "amirR": 0,
+              "marhabR": 0
+            },
+            "ali": [
+              93.16666666666666,
+              5.433454215860137,
+              42.14923773333333
+            ],
+            "gate": [
+              92.85235310393257,
+              5.879225099222553,
+              43.86361550402348
+            ]
+          },
+          {
+            "t": 0.69,
+            "jump": {
+              "ali": 0.28625885927190686,
+              "amir": 0,
+              "marhab": 0,
+              "gate": 0.5260571013025435,
+              "aliR": 0,
+              "amirR": 0,
+              "marhabR": 0
+            },
+            "ali": [
+              94,
+              5.45595140552122,
+              42.35669962
+            ],
+            "gate": [
+              94.44060981553784,
+              5.901722288883636,
+              44.043040969432795
+            ]
+          },
+          {
+            "t": 0.7033,
+            "jump": {
+              "ali": 0.28691024571528256,
+              "amir": 0,
+              "marhab": 0,
+              "gate": 0.5099267860477192,
+              "aliR": 0,
+              "amirR": 0,
+              "marhabR": 0
+            },
+            "ali": [
+              92.88888888888889,
+              5.4528120250908865,
+              42.080083771111106
+            ],
+            "gate": [
+              92.35796409807173,
+              5.898582908453302,
+              43.740205159097805
+            ]
+          },
+          {
+            "t": 0.6867,
+            "jump": {
+              "ali": 0.28651286697440337,
+              "amir": 0,
+              "marhab": 0,
+              "gate": 0.5071930798716384,
+              "aliR": 0,
+              "amirR": 0,
+              "marhabR": 0
+            },
+            "ali": [
+              94.27777777777777,
+              5.45712195815336,
+              42.42585358222222
+            ],
+            "gate": [
+              94.9664208471087,
+              5.902892841515776,
+              44.026995324672775
+            ]
+          }
+        ],
+        "bounds": [
+          {
+            "t": [
+              0.2999,
+              0.3001
+            ],
+            "ali": 0.012268975513755222,
+            "gate": 0,
+            "aliR": 0.10000000000000003,
+            "gateQ": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "t": [
+              0.429,
+              0.431
+            ],
+            "ali": 0.2615987587077567,
+            "gate": 0,
+            "aliR": 0,
+            "gateQ": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "t": [
+              0.5799,
+              0.5801
+            ],
+            "ali": 0.006094380737935192,
+            "gate": 0,
+            "aliR": 0,
+            "gateQ": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "t": [
+              0.6199,
+              0.6201
+            ],
+            "ali": 0,
+            "gate": 3.230745331913592e-8,
+            "aliR": 0,
+            "gateQ": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "t": [
+              0.6599,
+              0.6601
+            ],
+            "ali": 0.008587714549190125,
+            "gate": 0.008592051710822089,
+            "aliR": 0,
+            "gateQ": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "t": [
+              0.8999,
+              0.9001
+            ],
+            "ali": 0.008658510788926576,
+            "gate": 0.008658746398100535,
+            "aliR": 0,
+            "gateQ": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "t": [
+              0.9599,
+              0.9601
+            ],
+            "ali": 0,
+            "gate": 4.427814204946791e-9,
+            "aliR": 0,
+            "gateQ": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "consoleErrors": []
+    }
+  ]
+}

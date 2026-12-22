@@ -1,37 +1,58 @@
 {
-  "generatedFor": "task 3.3 slip",
+  "generatedFor": "task 3.3 / scene-craft 8.4 slip — corrected world-space ground frame",
+  "method": "Deformed sole positions are already world-space ground-frame coordinates. X/Z travel is measured directly during each authored stance interval; root distance is never subtracted a second time. Walk uses 15 samples per leg and uncorrected/corrected playback. Gallop/run uses 9 samples per leg because the CCD comparison is expensive.",
   "cases": [
     {
       "gait": "walk",
       "uncorrected": {
         "FL": {
-          "slip": 0.202,
+          "slip": 0.2706,
           "dx": 0.0662,
-          "dz": 0.1908,
+          "dz": 0.2624,
+          "anchorSlip": 0.2056,
+          "solverMaxError": null,
+          "solverFailed": 0,
+          "maxOverreach": null,
+          "maxReachRatio": null,
           "yMin": 0.1273,
           "yMax": 0.1564,
           "samples": 15
         },
         "FR": {
-          "slip": 0.1806,
+          "slip": 0.1305,
           "dx": 0.057,
-          "dz": 0.1713,
+          "dz": 0.1174,
+          "anchorSlip": 0.0809,
+          "solverMaxError": null,
+          "solverFailed": 0,
+          "maxOverreach": null,
+          "maxReachRatio": null,
           "yMin": 0.0858,
           "yMax": 0.1047,
           "samples": 15
         },
         "BL": {
-          "slip": 0.2484,
+          "slip": 0.1528,
           "dx": 0.0071,
-          "dz": 0.2483,
+          "dz": 0.1527,
+          "anchorSlip": 0.1516,
+          "solverMaxError": null,
+          "solverFailed": 0,
+          "maxOverreach": null,
+          "maxReachRatio": null,
           "yMin": 0.0767,
           "yMax": 0.0885,
           "samples": 15
         },
         "BR": {
-          "slip": 0.2106,
+          "slip": 0.1748,
           "dx": 0.0774,
-          "dz": 0.1959,
+          "dz": 0.1568,
+          "anchorSlip": 0.0807,
+          "solverMaxError": null,
+          "solverFailed": 0,
+          "maxOverreach": null,
+          "maxReachRatio": null,
           "yMin": 0.0553,
           "yMax": 0.0724,
           "samples": 15
@@ -39,113 +60,173 @@
       },
       "corrected": {
         "FL": {
-          "slip": 0.2834,
+          "slip": 0.1313,
           "dx": 0.0505,
-          "dz": 0.2789,
+          "dz": 0.1212,
+          "anchorSlip": 0.1473,
+          "solverMaxError": 0.1003,
+          "solverFailed": 5,
+          "maxOverreach": 0,
+          "maxReachRatio": 0,
           "yMin": 0.0832,
           "yMax": 0.1658,
           "samples": 15
         },
         "FR": {
-          "slip": 0.3182,
+          "slip": 0.1872,
           "dx": 0.0359,
-          "dz": 0.3162,
+          "dz": 0.1837,
+          "anchorSlip": 0.1872,
+          "solverMaxError": 0.0628,
+          "solverFailed": 3,
+          "maxOverreach": 0,
+          "maxReachRatio": 0,
           "yMin": 0.0472,
           "yMax": 0.1047,
           "samples": 15
         },
         "BL": {
-          "slip": 0.3611,
+          "slip": 0.2853,
           "dx": 0.1499,
-          "dz": 0.3286,
+          "dz": 0.2428,
+          "anchorSlip": 0.2319,
+          "solverMaxError": 0.0416,
+          "solverFailed": 4,
+          "maxOverreach": 0,
+          "maxReachRatio": 0,
           "yMin": 0.0125,
           "yMax": 0.0621,
           "samples": 15
         },
         "BR": {
-          "slip": 0.2926,
+          "slip": 0.1568,
           "dx": 0.1125,
-          "dz": 0.2701,
+          "dz": 0.1093,
+          "anchorSlip": 0.2137,
+          "solverMaxError": 0.0139,
+          "solverFailed": 0,
+          "maxOverreach": 0,
+          "maxReachRatio": 0,
           "yMin": 0.0076,
           "yMax": 0.0724,
           "samples": 15
         }
       },
-      "maxSlipUncorrected": 0.2484,
-      "maxSlipCorrected": 0.3611
+      "maxSlipUncorrected": 0.2706,
+      "maxSlipCorrected": 0.2853
     },
     {
       "gait": "gallop",
       "uncorrected": {
         "FL": {
-          "slip": 0.8361,
-          "dx": 0.0341,
-          "dz": 0.8354,
-          "yMin": 0.1456,
+          "slip": 0.5241,
+          "dx": 0.033,
+          "dz": 0.523,
+          "anchorSlip": 0.5873,
+          "solverMaxError": null,
+          "solverFailed": 0,
+          "maxOverreach": null,
+          "maxReachRatio": null,
+          "yMin": 0.1602,
           "yMax": 0.2401,
-          "samples": 15
+          "samples": 9
         },
         "FR": {
-          "slip": 1.0362,
-          "dx": 0.0684,
-          "dz": 1.0339,
-          "yMin": 0.1161,
+          "slip": 0.7686,
+          "dx": 0.0717,
+          "dz": 0.7652,
+          "anchorSlip": 0.7869,
+          "solverMaxError": null,
+          "solverFailed": 0,
+          "maxOverreach": null,
+          "maxReachRatio": null,
+          "yMin": 0.115,
           "yMax": 0.2173,
-          "samples": 15
+          "samples": 9
         },
         "BL": {
-          "slip": 1.0735,
-          "dx": 0.1822,
-          "dz": 1.058,
-          "yMin": 0.0414,
+          "slip": 0.7189,
+          "dx": 0.1814,
+          "dz": 0.6957,
+          "anchorSlip": 0.7963,
+          "solverMaxError": null,
+          "solverFailed": 0,
+          "maxOverreach": null,
+          "maxReachRatio": null,
+          "yMin": 0.0512,
           "yMax": 0.1666,
-          "samples": 15
+          "samples": 9
         },
         "BR": {
-          "slip": 0.8846,
-          "dx": 0.1834,
-          "dz": 0.8654,
-          "yMin": 0.0661,
+          "slip": 0.6778,
+          "dx": 0.182,
+          "dz": 0.6529,
+          "anchorSlip": 0.7543,
+          "solverMaxError": null,
+          "solverFailed": 0,
+          "maxOverreach": null,
+          "maxReachRatio": null,
+          "yMin": 0.0697,
           "yMax": 0.168,
-          "samples": 15
+          "samples": 9
         }
       },
       "corrected": {
         "FL": {
-          "slip": 0.9338,
-          "dx": 0.0418,
-          "dz": 0.9329,
-          "yMin": 0.1368,
+          "slip": 0.5618,
+          "dx": 0.0416,
+          "dz": 0.5603,
+          "anchorSlip": 0.6278,
+          "solverMaxError": 0.0933,
+          "solverFailed": 4,
+          "maxOverreach": 0,
+          "maxReachRatio": 0,
+          "yMin": 0.1363,
           "yMax": 0.2401,
-          "samples": 15
+          "samples": 9
         },
         "FR": {
-          "slip": 1.1605,
-          "dx": 0.0436,
-          "dz": 1.1597,
-          "yMin": 0.0878,
+          "slip": 0.8918,
+          "dx": 0.038,
+          "dz": 0.891,
+          "anchorSlip": 0.893,
+          "solverMaxError": 0.255,
+          "solverFailed": 9,
+          "maxOverreach": 0,
+          "maxReachRatio": 0,
+          "yMin": 0.088,
           "yMax": 0.2316,
-          "samples": 15
+          "samples": 9
         },
         "BL": {
-          "slip": 1.316,
-          "dx": 0.1424,
-          "dz": 1.3083,
-          "yMin": 0.0174,
+          "slip": 0.9558,
+          "dx": 0.1413,
+          "dz": 0.9453,
+          "anchorSlip": 0.9868,
+          "solverMaxError": 0.1342,
+          "solverFailed": 2,
+          "maxOverreach": 0,
+          "maxReachRatio": 0,
+          "yMin": 0.0179,
           "yMax": 0.1666,
-          "samples": 15
+          "samples": 9
         },
         "BR": {
-          "slip": 1.0416,
-          "dx": 0.0897,
-          "dz": 1.0378,
-          "yMin": 0.0167,
+          "slip": 0.7866,
+          "dx": 0.0879,
+          "dz": 0.7816,
+          "anchorSlip": 0.7822,
+          "solverMaxError": 0.063,
+          "solverFailed": 2,
+          "maxOverreach": 0,
+          "maxReachRatio": 0,
+          "yMin": 0.0175,
           "yMax": 0.1178,
-          "samples": 15
+          "samples": 9
         }
       },
-      "maxSlipUncorrected": 1.0735,
-      "maxSlipCorrected": 1.316
+      "maxSlipUncorrected": 0.7686,
+      "maxSlipCorrected": 0.9558
     }
   ],
   "consoleErrors": []

@@ -1,0 +1,411 @@
+{
+  "tag": "mut-rest-v2-desktop2",
+  "ledger": [
+    "MUT-011",
+    "MUT-012",
+    "MUT-013",
+    "MUT-014",
+    "MUT-016",
+    "MUT-017",
+    "MUT-018",
+    "MUT-023"
+  ],
+  "publicMutahSha256": "8bf0b1db864b9eb833b78c4c166fdbb1ab4644e0927e937ae4c840668c9d1107",
+  "publicEngineSha256": "89172848acfe91c7575f156366b93d24a441e3290c06665f81e51c16adc40a5e",
+  "candidateMutahSha256": "ab1e154406210c3c6191f546cb2ebefb258584000342d4eb952f1660183a38bf",
+  "candidateEngineSha256": "10212f1b03c0c40e6c0f422811838acaff639c8ddfb1813535ef43774cfe2219",
+  "candidate": "retained seating/static-cloth/seek-reset + row-aware succession shots + phased MUT-017 band choreography + MUT-023 return beat + swords two-beat shot",
+  "rows": [
+    {
+      "kind": "field",
+      "phase": 5,
+      "t": 0.9,
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "actions/mut-rest-v2-desktop2-5-0_9-desktop.jpg",
+      "metrics": {
+        "standards": [
+          {
+            "visible": true,
+            "position": [
+              -9,
+              0.375,
+              -13
+            ],
+            "fallen": 1,
+            "rotation": 1.34,
+            "contact": {
+              "minClearance": 0,
+              "support": [
+                -9.108769777621873,
+                -0.018494286807641758,
+                -12.796956405043602
+              ],
+              "vertices": 467
+            },
+            "projected": {
+              "minX": 0.11532524935904302,
+              "maxX": 0.2026166772426955,
+              "minY": 0.292699371436597,
+              "maxY": 0.3863487746276395
+            }
+          },
+          {
+            "visible": true,
+            "position": [
+              0,
+              0.366,
+              -13
+            ],
+            "fallen": 1,
+            "rotation": 1.34,
+            "contact": {
+              "minClearance": -1.734723475976807e-17,
+              "support": [
+                -0.10876977762187301,
+                -0.027966053074498565,
+                -12.796956405043602
+              ],
+              "vertices": 467
+            },
+            "projected": {
+              "minX": -0.03634137078263771,
+              "maxX": 0.04920904879287345,
+              "minY": 0.29084571284916966,
+              "maxY": 0.3847474699251407
+            }
+          },
+          {
+            "visible": true,
+            "position": [
+              9,
+              0.37,
+              -13
+            ],
+            "fallen": 1,
+            "rotation": 1.34,
+            "contact": {
+              "minClearance": -3.469446951953614e-18,
+              "support": [
+                8.891230222378127,
+                -0.023446746687109943,
+                -12.796956405043602
+              ],
+              "vertices": 467
+            },
+            "projected": {
+              "minX": -0.19075694379204794,
+              "maxX": -0.10390286935865081,
+              "minY": 0.2893588079734591,
+              "maxY": 0.3835168545296776
+            }
+          },
+          {
+            "visible": true,
+            "position": [
+              18,
+              -0.348,
+              -8
+            ],
+            "fallen": 0,
+            "rotation": 0,
+            "contact": {
+              "minClearance": 0,
+              "support": [
+                18,
+                -0.3475283425135971,
+                -8.219999998807907
+              ],
+              "vertices": 467
+            },
+            "projected": {
+              "minX": -0.3579818038608017,
+              "maxX": -0.3126125648508759,
+              "minY": 0.31219451172749396,
+              "maxY": 0.4400371291929127
+            }
+          }
+        ],
+        "swords": {
+          "visible": true,
+          "reportedCount": 9,
+          "siteCount": 9,
+          "sites": [
+            {
+              "position": [
+                19.433,
+                -0.488,
+                -7.557
+              ],
+              "clearance": 0.02,
+              "proj": {
+                "base": [
+                  -0.349,
+                  0.312
+                ],
+                "top": [
+                  -0.349,
+                  0.332
+                ],
+                "inFrame": true
+              }
+            },
+            {
+              "position": [
+                19.409,
+                -0.967,
+                -5.815
+              ],
+              "clearance": 0.02,
+              "proj": {
+                "base": [
+                  -0.344,
+                  0.308
+                ],
+                "top": [
+                  -0.345,
+                  0.328
+                ],
+                "inFrame": true
+              }
+            },
+            {
+              "position": [
+                17.537,
+                -1.415,
+                -4.329
+              ],
+              "clearance": 0.02,
+              "proj": {
+                "base": [
+                  -0.311,
+                  0.303
+                ],
+                "top": [
+                  -0.311,
+                  0.324
+                ],
+                "inFrame": true
+              }
+            },
+            {
+              "position": [
+                16.9,
+                -0.612,
+                -6.981
+              ],
+              "clearance": 0.02,
+              "proj": {
+                "base": [
+                  -0.306,
+                  0.312
+                ],
+                "top": [
+                  -0.307,
+                  0.332
+                ],
+                "inFrame": true
+              }
+            },
+            {
+              "position": [
+                15.403,
+                -0.385,
+                -7.872
+              ],
+              "clearance": 0.02,
+              "proj": {
+                "base": [
+                  -0.283,
+                  0.314
+                ],
+                "top": [
+                  -0.284,
+                  0.334
+                ],
+                "inFrame": true
+              }
+            },
+            {
+              "position": [
+                15.052,
+                -0.033,
+                -10.236
+              ],
+              "clearance": 0.02,
+              "proj": {
+                "base": [
+                  -0.282,
+                  0.312
+                ],
+                "top": [
+                  -0.282,
+                  0.333
+                ],
+                "inFrame": true
+              }
+            },
+            {
+              "position": [
+                17.667,
+                -0.117,
+                -9.463
+              ],
+              "clearance": 0.02,
+              "proj": {
+                "base": [
+                  -0.324,
+                  0.313
+                ],
+                "top": [
+                  -0.325,
+                  0.334
+                ],
+                "inFrame": true
+              }
+            },
+            {
+              "position": [
+                19.188,
+                -0.041,
+                -10.313
+              ],
+              "clearance": 0.02,
+              "proj": {
+                "base": [
+                  -0.351,
+                  0.31
+                ],
+                "top": [
+                  -0.352,
+                  0.332
+                ],
+                "inFrame": true
+              }
+            },
+            {
+              "position": [
+                21.411,
+                -0.141,
+                -9.434
+              ],
+              "clearance": 0.02,
+              "proj": {
+                "base": [
+                  -0.386,
+                  0.312
+                ],
+                "top": [
+                  -0.387,
+                  0.333
+                ],
+                "inFrame": true
+              }
+            }
+          ],
+          "vertexClearance": -0.11978625950725497,
+          "projected": {
+            "minX": -0.391213317513023,
+            "maxX": -0.26912641315955677,
+            "minY": 0.2699826075347512,
+            "maxY": 0.3605911090395735
+          }
+        },
+        "bands": [
+          {
+            "idx": 0,
+            "side": 0,
+            "home": [
+              -30,
+              -112
+            ],
+            "pos": [
+              -37,
+              0,
+              -86
+            ]
+          },
+          {
+            "idx": 1,
+            "side": 0,
+            "home": [
+              0,
+              -112
+            ],
+            "pos": [
+              0,
+              0,
+              -86
+            ]
+          },
+          {
+            "idx": 2,
+            "side": 0,
+            "home": [
+              30,
+              -112
+            ],
+            "pos": [
+              37,
+              0,
+              -86
+            ]
+          },
+          {
+            "idx": 3,
+            "side": 1,
+            "home": [
+              -40,
+              36
+            ],
+            "pos": [
+              -40,
+              0,
+              24
+            ]
+          },
+          {
+            "idx": 4,
+            "side": 1,
+            "home": [
+              0,
+              36
+            ],
+            "pos": [
+              0,
+              0,
+              24
+            ]
+          },
+          {
+            "idx": 5,
+            "side": 1,
+            "home": [
+              40,
+              36
+            ],
+            "pos": [
+              40,
+              0,
+              24
+            ]
+          }
+        ],
+        "memorialVisible": false,
+        "camera": [
+          2.16,
+          20.72,
+          -124.88
+        ]
+      },
+      "consoleErrors": []
+    }
+  ],
+  "grids": [],
+  "transport": [],
+  "denseContactWorst": null
+}

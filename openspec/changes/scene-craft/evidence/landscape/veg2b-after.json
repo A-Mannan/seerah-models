@@ -1,0 +1,2072 @@
+{
+  "mode": "after",
+  "date": "2026-12-10T05:57:47.683Z",
+  "builderSha256": "e3620a4ee17262491041d824d06d79d5fa320501539e9a73f78a10b0285b22fa",
+  "probeSha256": "f965f6d1722be70108e4385745b9d3cbff6beffee0f9d7253510090b2fe432e7",
+  "engineSha256": "89172848acfe91c7575f156366b93d24a441e3290c06665f81e51c16adc40a5e",
+  "note": "Private veg2b acacia staging only. Scrub/reeds are carried forward unchanged from veg2; palms are intentionally unchanged.",
+  "routes": {
+    "hijrah": {
+      "page": "hijrah",
+      "sourceSha256": "80cfe7f3005fa8a073a1bea855514ef92fe27ba425be94987ad705173db73817",
+      "rows": [
+        {
+          "shot": "acacia",
+          "viewport": {
+            "id": "desk",
+            "width": 1440,
+            "height": 900,
+            "mobile": false
+          },
+          "plate": "landscape/veg2b-after-hijrah-acacia-desk.jpg",
+          "camera": {
+            "p": [
+              -268,
+              4.02770380769424,
+              70
+            ],
+            "l": [
+              -278,
+              5.03432983049037,
+              60
+            ]
+          },
+          "render": {
+            "calls": 31,
+            "tris": 585024,
+            "geoms": 39
+          },
+          "palms": {
+            "engine": 0,
+            "grove": 0,
+            "datePalm": 144,
+            "total": 144
+          },
+          "veg": {
+            "active": true,
+            "batches": 2,
+            "families": {
+              "scrub": {
+                "instances": 0,
+                "variants": 2,
+                "variantCounts": [],
+                "instancedDraws": 0,
+                "trianglesPerInstance": [
+                  290,
+                  370
+                ],
+                "renderedTriangles": 0,
+                "materials": 0,
+                "perLeafDraws": 0
+              },
+              "reeds": {
+                "instances": 0,
+                "variants": 1,
+                "variantCounts": [],
+                "instancedDraws": 0,
+                "trianglesPerInstance": [
+                  192
+                ],
+                "renderedTriangles": 0,
+                "materials": 0,
+                "perLeafDraws": 0
+              },
+              "acacia": {
+                "instances": 8,
+                "variants": 2,
+                "variantCounts": [
+                  {
+                    "variant": 1,
+                    "count": 3
+                  },
+                  {
+                    "variant": 0,
+                    "count": 5
+                  }
+                ],
+                "instancedDraws": 2,
+                "trianglesPerInstance": [
+                  4193,
+                  4193
+                ],
+                "renderedTriangles": 33544,
+                "materials": 1,
+                "perLeafDraws": 0
+              }
+            },
+            "contactError": {
+              "count": 8,
+              "min": 0,
+              "max": 0
+            },
+            "contactBelow": 0,
+            "geometry": {
+              "scrub": [
+                {
+                  "variant": 0,
+                  "triangles": 290,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.163,
+                  "bounds": {
+                    "min": [
+                      -0.19715186953544617,
+                      -0.012000000104308128,
+                      -0.2783536911010742
+                    ],
+                    "max": [
+                      0.2415442317724228,
+                      0.3244931399822235,
+                      0.2699447274208069
+                    ]
+                  }
+                },
+                {
+                  "variant": 1,
+                  "triangles": 370,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.416,
+                  "bounds": {
+                    "min": [
+                      -0.2887851893901825,
+                      -0.012000000104308128,
+                      -0.2529723048210144
+                    ],
+                    "max": [
+                      0.3150562047958374,
+                      0.44355538487434387,
+                      0.24777752161026
+                    ]
+                  }
+                }
+              ],
+              "reeds": [
+                {
+                  "variant": 0,
+                  "triangles": 192,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.588,
+                  "bounds": {
+                    "min": [
+                      -0.2920534014701843,
+                      -0.0012656428152695298,
+                      -0.2587314546108246
+                    ],
+                    "max": [
+                      0.24970099329948425,
+                      1.170006275177002,
+                      0.2926397919654846
+                    ]
+                  }
+                }
+              ],
+              "acacia": [
+                {
+                  "variant": 0,
+                  "triangles": 4193,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.821,
+                  "bounds": {
+                    "min": [
+                      -1.8582390546798706,
+                      -0.02496076188981533,
+                      -1.6961804628372192
+                    ],
+                    "max": [
+                      1.5048447847366333,
+                      2.707329273223877,
+                      2.1702067852020264
+                    ]
+                  }
+                },
+                {
+                  "variant": 1,
+                  "triangles": 4193,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.797,
+                  "bounds": {
+                    "min": [
+                      -1.576859712600708,
+                      -0.024997157976031303,
+                      -1.7203049659729004
+                    ],
+                    "max": [
+                      1.9948526620864868,
+                      2.7256946563720703,
+                      1.6591507196426392
+                    ]
+                  }
+                }
+              ]
+            },
+            "material": {
+              "uuid": "561078D8-FB7F-471D-828F-171E8D4096FA",
+              "vertexColors": true,
+              "side": 2
+            },
+            "static": true,
+            "motion": false,
+            "stateHash": "c9dda9f7",
+            "tags": [
+              {
+                "name": "veg2-acacia-1",
+                "count": 3,
+                "kind": "acacia",
+                "variant": 1
+              },
+              {
+                "name": "veg2-acacia-0",
+                "count": 5,
+                "kind": "acacia",
+                "variant": 0
+              }
+            ]
+          },
+          "probe": {
+            "scrub": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            },
+            "reeds": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            },
+            "acacia": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            }
+          },
+          "probePositionHash": "b0aa9bac6b69c7a3",
+          "instancedVeg": [
+            {
+              "name": "veg2-acacia-1",
+              "count": 3,
+              "role": "acacia"
+            },
+            {
+              "name": "veg2-acacia-0",
+              "count": 5,
+              "role": "acacia"
+            }
+          ],
+          "consoleErrors": [],
+          "staticProbe": {
+            "atBuild": "c9dda9f7",
+            "afterSeek": "c9dda9f7",
+            "afterPlay": "c9dda9f7",
+            "static": true
+          }
+        },
+        {
+          "shot": "acacia-field",
+          "viewport": {
+            "id": "desk",
+            "width": 1440,
+            "height": 900,
+            "mobile": false
+          },
+          "plate": "landscape/veg2b-after-hijrah-acacia-field-desk.jpg",
+          "camera": {
+            "p": [
+              -258,
+              3.961946189562282,
+              82
+            ],
+            "l": [
+              -274,
+              4.495250051249137,
+              66
+            ]
+          },
+          "render": {
+            "calls": 31,
+            "tris": 585024,
+            "geoms": 39
+          },
+          "palms": {
+            "engine": 0,
+            "grove": 0,
+            "datePalm": 144,
+            "total": 144
+          },
+          "veg": {
+            "active": true,
+            "batches": 2,
+            "families": {
+              "scrub": {
+                "instances": 0,
+                "variants": 2,
+                "variantCounts": [],
+                "instancedDraws": 0,
+                "trianglesPerInstance": [
+                  290,
+                  370
+                ],
+                "renderedTriangles": 0,
+                "materials": 0,
+                "perLeafDraws": 0
+              },
+              "reeds": {
+                "instances": 0,
+                "variants": 1,
+                "variantCounts": [],
+                "instancedDraws": 0,
+                "trianglesPerInstance": [
+                  192
+                ],
+                "renderedTriangles": 0,
+                "materials": 0,
+                "perLeafDraws": 0
+              },
+              "acacia": {
+                "instances": 8,
+                "variants": 2,
+                "variantCounts": [
+                  {
+                    "variant": 1,
+                    "count": 3
+                  },
+                  {
+                    "variant": 0,
+                    "count": 5
+                  }
+                ],
+                "instancedDraws": 2,
+                "trianglesPerInstance": [
+                  4193,
+                  4193
+                ],
+                "renderedTriangles": 33544,
+                "materials": 1,
+                "perLeafDraws": 0
+              }
+            },
+            "contactError": {
+              "count": 8,
+              "min": 0,
+              "max": 0
+            },
+            "contactBelow": 0,
+            "geometry": {
+              "scrub": [
+                {
+                  "variant": 0,
+                  "triangles": 290,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.163,
+                  "bounds": {
+                    "min": [
+                      -0.19715186953544617,
+                      -0.012000000104308128,
+                      -0.2783536911010742
+                    ],
+                    "max": [
+                      0.2415442317724228,
+                      0.3244931399822235,
+                      0.2699447274208069
+                    ]
+                  }
+                },
+                {
+                  "variant": 1,
+                  "triangles": 370,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.416,
+                  "bounds": {
+                    "min": [
+                      -0.2887851893901825,
+                      -0.012000000104308128,
+                      -0.2529723048210144
+                    ],
+                    "max": [
+                      0.3150562047958374,
+                      0.44355538487434387,
+                      0.24777752161026
+                    ]
+                  }
+                }
+              ],
+              "reeds": [
+                {
+                  "variant": 0,
+                  "triangles": 192,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.588,
+                  "bounds": {
+                    "min": [
+                      -0.2920534014701843,
+                      -0.0012656428152695298,
+                      -0.2587314546108246
+                    ],
+                    "max": [
+                      0.24970099329948425,
+                      1.170006275177002,
+                      0.2926397919654846
+                    ]
+                  }
+                }
+              ],
+              "acacia": [
+                {
+                  "variant": 0,
+                  "triangles": 4193,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.821,
+                  "bounds": {
+                    "min": [
+                      -1.8582390546798706,
+                      -0.02496076188981533,
+                      -1.6961804628372192
+                    ],
+                    "max": [
+                      1.5048447847366333,
+                      2.707329273223877,
+                      2.1702067852020264
+                    ]
+                  }
+                },
+                {
+                  "variant": 1,
+                  "triangles": 4193,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.797,
+                  "bounds": {
+                    "min": [
+                      -1.576859712600708,
+                      -0.024997157976031303,
+                      -1.7203049659729004
+                    ],
+                    "max": [
+                      1.9948526620864868,
+                      2.7256946563720703,
+                      1.6591507196426392
+                    ]
+                  }
+                }
+              ]
+            },
+            "material": {
+              "uuid": "561078D8-FB7F-471D-828F-171E8D4096FA",
+              "vertexColors": true,
+              "side": 2
+            },
+            "static": true,
+            "motion": false,
+            "stateHash": "c9dda9f7",
+            "tags": [
+              {
+                "name": "veg2-acacia-1",
+                "count": 3,
+                "kind": "acacia",
+                "variant": 1
+              },
+              {
+                "name": "veg2-acacia-0",
+                "count": 5,
+                "kind": "acacia",
+                "variant": 0
+              }
+            ]
+          },
+          "probe": {
+            "scrub": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            },
+            "reeds": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            },
+            "acacia": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            }
+          },
+          "probePositionHash": "b0aa9bac6b69c7a3",
+          "instancedVeg": [
+            {
+              "name": "veg2-acacia-1",
+              "count": 3,
+              "role": "acacia"
+            },
+            {
+              "name": "veg2-acacia-0",
+              "count": 5,
+              "role": "acacia"
+            }
+          ],
+          "consoleErrors": [],
+          "staticProbe": {
+            "atBuild": "c9dda9f7",
+            "afterSeek": "c9dda9f7",
+            "afterPlay": "c9dda9f7",
+            "static": true
+          }
+        },
+        {
+          "shot": "palms",
+          "viewport": {
+            "id": "desk",
+            "width": 1440,
+            "height": 900,
+            "mobile": false
+          },
+          "plate": "landscape/veg2b-after-hijrah-palms-desk.jpg",
+          "camera": {
+            "p": [
+              -260,
+              5.314041471920868,
+              65
+            ],
+            "l": [
+              -272.5,
+              8.2,
+              53.5
+            ]
+          },
+          "render": {
+            "calls": 31,
+            "tris": 585024,
+            "geoms": 40
+          },
+          "palms": {
+            "engine": 0,
+            "grove": 0,
+            "datePalm": 144,
+            "total": 144
+          },
+          "veg": {
+            "active": true,
+            "batches": 2,
+            "families": {
+              "scrub": {
+                "instances": 0,
+                "variants": 2,
+                "variantCounts": [],
+                "instancedDraws": 0,
+                "trianglesPerInstance": [
+                  290,
+                  370
+                ],
+                "renderedTriangles": 0,
+                "materials": 0,
+                "perLeafDraws": 0
+              },
+              "reeds": {
+                "instances": 0,
+                "variants": 1,
+                "variantCounts": [],
+                "instancedDraws": 0,
+                "trianglesPerInstance": [
+                  192
+                ],
+                "renderedTriangles": 0,
+                "materials": 0,
+                "perLeafDraws": 0
+              },
+              "acacia": {
+                "instances": 8,
+                "variants": 2,
+                "variantCounts": [
+                  {
+                    "variant": 1,
+                    "count": 3
+                  },
+                  {
+                    "variant": 0,
+                    "count": 5
+                  }
+                ],
+                "instancedDraws": 2,
+                "trianglesPerInstance": [
+                  4193,
+                  4193
+                ],
+                "renderedTriangles": 33544,
+                "materials": 1,
+                "perLeafDraws": 0
+              }
+            },
+            "contactError": {
+              "count": 8,
+              "min": 0,
+              "max": 0
+            },
+            "contactBelow": 0,
+            "geometry": {
+              "scrub": [
+                {
+                  "variant": 0,
+                  "triangles": 290,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.163,
+                  "bounds": {
+                    "min": [
+                      -0.19715186953544617,
+                      -0.012000000104308128,
+                      -0.2783536911010742
+                    ],
+                    "max": [
+                      0.2415442317724228,
+                      0.3244931399822235,
+                      0.2699447274208069
+                    ]
+                  }
+                },
+                {
+                  "variant": 1,
+                  "triangles": 370,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.416,
+                  "bounds": {
+                    "min": [
+                      -0.2887851893901825,
+                      -0.012000000104308128,
+                      -0.2529723048210144
+                    ],
+                    "max": [
+                      0.3150562047958374,
+                      0.44355538487434387,
+                      0.24777752161026
+                    ]
+                  }
+                }
+              ],
+              "reeds": [
+                {
+                  "variant": 0,
+                  "triangles": 192,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.588,
+                  "bounds": {
+                    "min": [
+                      -0.2920534014701843,
+                      -0.0012656428152695298,
+                      -0.2587314546108246
+                    ],
+                    "max": [
+                      0.24970099329948425,
+                      1.170006275177002,
+                      0.2926397919654846
+                    ]
+                  }
+                }
+              ],
+              "acacia": [
+                {
+                  "variant": 0,
+                  "triangles": 4193,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.821,
+                  "bounds": {
+                    "min": [
+                      -1.8582390546798706,
+                      -0.02496076188981533,
+                      -1.6961804628372192
+                    ],
+                    "max": [
+                      1.5048447847366333,
+                      2.707329273223877,
+                      2.1702067852020264
+                    ]
+                  }
+                },
+                {
+                  "variant": 1,
+                  "triangles": 4193,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.797,
+                  "bounds": {
+                    "min": [
+                      -1.576859712600708,
+                      -0.024997157976031303,
+                      -1.7203049659729004
+                    ],
+                    "max": [
+                      1.9948526620864868,
+                      2.7256946563720703,
+                      1.6591507196426392
+                    ]
+                  }
+                }
+              ]
+            },
+            "material": {
+              "uuid": "561078D8-FB7F-471D-828F-171E8D4096FA",
+              "vertexColors": true,
+              "side": 2
+            },
+            "static": true,
+            "motion": false,
+            "stateHash": "c9dda9f7",
+            "tags": [
+              {
+                "name": "veg2-acacia-1",
+                "count": 3,
+                "kind": "acacia",
+                "variant": 1
+              },
+              {
+                "name": "veg2-acacia-0",
+                "count": 5,
+                "kind": "acacia",
+                "variant": 0
+              }
+            ]
+          },
+          "probe": {
+            "scrub": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            },
+            "reeds": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            },
+            "acacia": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            }
+          },
+          "probePositionHash": "b0aa9bac6b69c7a3",
+          "instancedVeg": [
+            {
+              "name": "veg2-acacia-1",
+              "count": 3,
+              "role": "acacia"
+            },
+            {
+              "name": "veg2-acacia-0",
+              "count": 5,
+              "role": "acacia"
+            }
+          ],
+          "consoleErrors": [],
+          "staticProbe": {
+            "atBuild": "c9dda9f7",
+            "afterSeek": "c9dda9f7",
+            "afterPlay": "c9dda9f7",
+            "static": true
+          }
+        },
+        {
+          "shot": "quba-grove",
+          "viewport": {
+            "id": "desk",
+            "width": 1440,
+            "height": 900,
+            "mobile": false
+          },
+          "plate": "landscape/veg2b-after-hijrah-quba-grove-desk.jpg",
+          "camera": {
+            "p": [
+              42,
+              16.438947578535196,
+              -240
+            ],
+            "l": [
+              68,
+              16.36853955079313,
+              -268
+            ]
+          },
+          "render": {
+            "calls": 26,
+            "tris": 575958,
+            "geoms": 41
+          },
+          "palms": {
+            "engine": 0,
+            "grove": 0,
+            "datePalm": 144,
+            "total": 144
+          },
+          "veg": {
+            "active": true,
+            "batches": 2,
+            "families": {
+              "scrub": {
+                "instances": 0,
+                "variants": 2,
+                "variantCounts": [],
+                "instancedDraws": 0,
+                "trianglesPerInstance": [
+                  290,
+                  370
+                ],
+                "renderedTriangles": 0,
+                "materials": 0,
+                "perLeafDraws": 0
+              },
+              "reeds": {
+                "instances": 0,
+                "variants": 1,
+                "variantCounts": [],
+                "instancedDraws": 0,
+                "trianglesPerInstance": [
+                  192
+                ],
+                "renderedTriangles": 0,
+                "materials": 0,
+                "perLeafDraws": 0
+              },
+              "acacia": {
+                "instances": 8,
+                "variants": 2,
+                "variantCounts": [
+                  {
+                    "variant": 1,
+                    "count": 3
+                  },
+                  {
+                    "variant": 0,
+                    "count": 5
+                  }
+                ],
+                "instancedDraws": 2,
+                "trianglesPerInstance": [
+                  4193,
+                  4193
+                ],
+                "renderedTriangles": 33544,
+                "materials": 1,
+                "perLeafDraws": 0
+              }
+            },
+            "contactError": {
+              "count": 8,
+              "min": 0,
+              "max": 0
+            },
+            "contactBelow": 0,
+            "geometry": {
+              "scrub": [
+                {
+                  "variant": 0,
+                  "triangles": 290,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.163,
+                  "bounds": {
+                    "min": [
+                      -0.19715186953544617,
+                      -0.012000000104308128,
+                      -0.2783536911010742
+                    ],
+                    "max": [
+                      0.2415442317724228,
+                      0.3244931399822235,
+                      0.2699447274208069
+                    ]
+                  }
+                },
+                {
+                  "variant": 1,
+                  "triangles": 370,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.416,
+                  "bounds": {
+                    "min": [
+                      -0.2887851893901825,
+                      -0.012000000104308128,
+                      -0.2529723048210144
+                    ],
+                    "max": [
+                      0.3150562047958374,
+                      0.44355538487434387,
+                      0.24777752161026
+                    ]
+                  }
+                }
+              ],
+              "reeds": [
+                {
+                  "variant": 0,
+                  "triangles": 192,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.588,
+                  "bounds": {
+                    "min": [
+                      -0.2920534014701843,
+                      -0.0012656428152695298,
+                      -0.2587314546108246
+                    ],
+                    "max": [
+                      0.24970099329948425,
+                      1.170006275177002,
+                      0.2926397919654846
+                    ]
+                  }
+                }
+              ],
+              "acacia": [
+                {
+                  "variant": 0,
+                  "triangles": 4193,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.821,
+                  "bounds": {
+                    "min": [
+                      -1.8582390546798706,
+                      -0.02496076188981533,
+                      -1.6961804628372192
+                    ],
+                    "max": [
+                      1.5048447847366333,
+                      2.707329273223877,
+                      2.1702067852020264
+                    ]
+                  }
+                },
+                {
+                  "variant": 1,
+                  "triangles": 4193,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.797,
+                  "bounds": {
+                    "min": [
+                      -1.576859712600708,
+                      -0.024997157976031303,
+                      -1.7203049659729004
+                    ],
+                    "max": [
+                      1.9948526620864868,
+                      2.7256946563720703,
+                      1.6591507196426392
+                    ]
+                  }
+                }
+              ]
+            },
+            "material": {
+              "uuid": "561078D8-FB7F-471D-828F-171E8D4096FA",
+              "vertexColors": true,
+              "side": 2
+            },
+            "static": true,
+            "motion": false,
+            "stateHash": "c9dda9f7",
+            "tags": [
+              {
+                "name": "veg2-acacia-1",
+                "count": 3,
+                "kind": "acacia",
+                "variant": 1
+              },
+              {
+                "name": "veg2-acacia-0",
+                "count": 5,
+                "kind": "acacia",
+                "variant": 0
+              }
+            ]
+          },
+          "probe": {
+            "scrub": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            },
+            "reeds": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            },
+            "acacia": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            }
+          },
+          "probePositionHash": "b0aa9bac6b69c7a3",
+          "instancedVeg": [
+            {
+              "name": "veg2-acacia-1",
+              "count": 3,
+              "role": "acacia"
+            },
+            {
+              "name": "veg2-acacia-0",
+              "count": 5,
+              "role": "acacia"
+            }
+          ],
+          "consoleErrors": [],
+          "staticProbe": {
+            "atBuild": "c9dda9f7",
+            "afterSeek": "c9dda9f7",
+            "afterPlay": "c9dda9f7",
+            "static": true
+          }
+        },
+        {
+          "shot": "acacia",
+          "viewport": {
+            "id": "phone",
+            "width": 390,
+            "height": 844,
+            "mobile": true
+          },
+          "plate": "landscape/veg2b-after-hijrah-acacia-phone.jpg",
+          "camera": {
+            "p": [
+              -268,
+              4.02770380769424,
+              70
+            ],
+            "l": [
+              -278,
+              5.03432983049037,
+              60
+            ]
+          },
+          "render": {
+            "calls": 30,
+            "tris": 397332,
+            "geoms": 38
+          },
+          "palms": {
+            "engine": 0,
+            "grove": 0,
+            "datePalm": 98,
+            "total": 98
+          },
+          "veg": {
+            "active": true,
+            "batches": 2,
+            "families": {
+              "scrub": {
+                "instances": 0,
+                "variants": 2,
+                "variantCounts": [],
+                "instancedDraws": 0,
+                "trianglesPerInstance": [
+                  290,
+                  370
+                ],
+                "renderedTriangles": 0,
+                "materials": 0,
+                "perLeafDraws": 0
+              },
+              "reeds": {
+                "instances": 0,
+                "variants": 1,
+                "variantCounts": [],
+                "instancedDraws": 0,
+                "trianglesPerInstance": [
+                  192
+                ],
+                "renderedTriangles": 0,
+                "materials": 0,
+                "perLeafDraws": 0
+              },
+              "acacia": {
+                "instances": 8,
+                "variants": 2,
+                "variantCounts": [
+                  {
+                    "variant": 1,
+                    "count": 3
+                  },
+                  {
+                    "variant": 0,
+                    "count": 5
+                  }
+                ],
+                "instancedDraws": 2,
+                "trianglesPerInstance": [
+                  4193,
+                  4193
+                ],
+                "renderedTriangles": 33544,
+                "materials": 1,
+                "perLeafDraws": 0
+              }
+            },
+            "contactError": {
+              "count": 8,
+              "min": 0,
+              "max": 0
+            },
+            "contactBelow": 0,
+            "geometry": {
+              "scrub": [
+                {
+                  "variant": 0,
+                  "triangles": 290,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.163,
+                  "bounds": {
+                    "min": [
+                      -0.19715186953544617,
+                      -0.012000000104308128,
+                      -0.2783536911010742
+                    ],
+                    "max": [
+                      0.2415442317724228,
+                      0.3244931399822235,
+                      0.2699447274208069
+                    ]
+                  }
+                },
+                {
+                  "variant": 1,
+                  "triangles": 370,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.416,
+                  "bounds": {
+                    "min": [
+                      -0.2887851893901825,
+                      -0.012000000104308128,
+                      -0.2529723048210144
+                    ],
+                    "max": [
+                      0.3150562047958374,
+                      0.44355538487434387,
+                      0.24777752161026
+                    ]
+                  }
+                }
+              ],
+              "reeds": [
+                {
+                  "variant": 0,
+                  "triangles": 192,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.588,
+                  "bounds": {
+                    "min": [
+                      -0.2920534014701843,
+                      -0.0012656428152695298,
+                      -0.2587314546108246
+                    ],
+                    "max": [
+                      0.24970099329948425,
+                      1.170006275177002,
+                      0.2926397919654846
+                    ]
+                  }
+                }
+              ],
+              "acacia": [
+                {
+                  "variant": 0,
+                  "triangles": 4193,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.821,
+                  "bounds": {
+                    "min": [
+                      -1.8582390546798706,
+                      -0.02496076188981533,
+                      -1.6961804628372192
+                    ],
+                    "max": [
+                      1.5048447847366333,
+                      2.707329273223877,
+                      2.1702067852020264
+                    ]
+                  }
+                },
+                {
+                  "variant": 1,
+                  "triangles": 4193,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.797,
+                  "bounds": {
+                    "min": [
+                      -1.576859712600708,
+                      -0.024997157976031303,
+                      -1.7203049659729004
+                    ],
+                    "max": [
+                      1.9948526620864868,
+                      2.7256946563720703,
+                      1.6591507196426392
+                    ]
+                  }
+                }
+              ]
+            },
+            "material": {
+              "uuid": "B849FD91-C118-47E3-836D-0A2E804221E9",
+              "vertexColors": true,
+              "side": 2
+            },
+            "static": true,
+            "motion": false,
+            "stateHash": "c9dda9f7",
+            "tags": [
+              {
+                "name": "veg2-acacia-1",
+                "count": 3,
+                "kind": "acacia",
+                "variant": 1
+              },
+              {
+                "name": "veg2-acacia-0",
+                "count": 5,
+                "kind": "acacia",
+                "variant": 0
+              }
+            ]
+          },
+          "probe": {
+            "scrub": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            },
+            "reeds": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            },
+            "acacia": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            }
+          },
+          "probePositionHash": "b0aa9bac6b69c7a3",
+          "instancedVeg": [
+            {
+              "name": "veg2-acacia-1",
+              "count": 3,
+              "role": "acacia"
+            },
+            {
+              "name": "veg2-acacia-0",
+              "count": 5,
+              "role": "acacia"
+            }
+          ],
+          "consoleErrors": [],
+          "staticProbe": {
+            "atBuild": "c9dda9f7",
+            "afterSeek": "c9dda9f7",
+            "afterPlay": "c9dda9f7",
+            "static": true
+          }
+        },
+        {
+          "shot": "acacia-field",
+          "viewport": {
+            "id": "phone",
+            "width": 390,
+            "height": 844,
+            "mobile": true
+          },
+          "plate": "landscape/veg2b-after-hijrah-acacia-field-phone.jpg",
+          "camera": {
+            "p": [
+              -258,
+              3.961946189562282,
+              82
+            ],
+            "l": [
+              -274,
+              4.495250051249137,
+              66
+            ]
+          },
+          "render": {
+            "calls": 30,
+            "tris": 397332,
+            "geoms": 38
+          },
+          "palms": {
+            "engine": 0,
+            "grove": 0,
+            "datePalm": 98,
+            "total": 98
+          },
+          "veg": {
+            "active": true,
+            "batches": 2,
+            "families": {
+              "scrub": {
+                "instances": 0,
+                "variants": 2,
+                "variantCounts": [],
+                "instancedDraws": 0,
+                "trianglesPerInstance": [
+                  290,
+                  370
+                ],
+                "renderedTriangles": 0,
+                "materials": 0,
+                "perLeafDraws": 0
+              },
+              "reeds": {
+                "instances": 0,
+                "variants": 1,
+                "variantCounts": [],
+                "instancedDraws": 0,
+                "trianglesPerInstance": [
+                  192
+                ],
+                "renderedTriangles": 0,
+                "materials": 0,
+                "perLeafDraws": 0
+              },
+              "acacia": {
+                "instances": 8,
+                "variants": 2,
+                "variantCounts": [
+                  {
+                    "variant": 1,
+                    "count": 3
+                  },
+                  {
+                    "variant": 0,
+                    "count": 5
+                  }
+                ],
+                "instancedDraws": 2,
+                "trianglesPerInstance": [
+                  4193,
+                  4193
+                ],
+                "renderedTriangles": 33544,
+                "materials": 1,
+                "perLeafDraws": 0
+              }
+            },
+            "contactError": {
+              "count": 8,
+              "min": 0,
+              "max": 0
+            },
+            "contactBelow": 0,
+            "geometry": {
+              "scrub": [
+                {
+                  "variant": 0,
+                  "triangles": 290,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.163,
+                  "bounds": {
+                    "min": [
+                      -0.19715186953544617,
+                      -0.012000000104308128,
+                      -0.2783536911010742
+                    ],
+                    "max": [
+                      0.2415442317724228,
+                      0.3244931399822235,
+                      0.2699447274208069
+                    ]
+                  }
+                },
+                {
+                  "variant": 1,
+                  "triangles": 370,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.416,
+                  "bounds": {
+                    "min": [
+                      -0.2887851893901825,
+                      -0.012000000104308128,
+                      -0.2529723048210144
+                    ],
+                    "max": [
+                      0.3150562047958374,
+                      0.44355538487434387,
+                      0.24777752161026
+                    ]
+                  }
+                }
+              ],
+              "reeds": [
+                {
+                  "variant": 0,
+                  "triangles": 192,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.588,
+                  "bounds": {
+                    "min": [
+                      -0.2920534014701843,
+                      -0.0012656428152695298,
+                      -0.2587314546108246
+                    ],
+                    "max": [
+                      0.24970099329948425,
+                      1.170006275177002,
+                      0.2926397919654846
+                    ]
+                  }
+                }
+              ],
+              "acacia": [
+                {
+                  "variant": 0,
+                  "triangles": 4193,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.821,
+                  "bounds": {
+                    "min": [
+                      -1.8582390546798706,
+                      -0.02496076188981533,
+                      -1.6961804628372192
+                    ],
+                    "max": [
+                      1.5048447847366333,
+                      2.707329273223877,
+                      2.1702067852020264
+                    ]
+                  }
+                },
+                {
+                  "variant": 1,
+                  "triangles": 4193,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.797,
+                  "bounds": {
+                    "min": [
+                      -1.576859712600708,
+                      -0.024997157976031303,
+                      -1.7203049659729004
+                    ],
+                    "max": [
+                      1.9948526620864868,
+                      2.7256946563720703,
+                      1.6591507196426392
+                    ]
+                  }
+                }
+              ]
+            },
+            "material": {
+              "uuid": "B849FD91-C118-47E3-836D-0A2E804221E9",
+              "vertexColors": true,
+              "side": 2
+            },
+            "static": true,
+            "motion": false,
+            "stateHash": "c9dda9f7",
+            "tags": [
+              {
+                "name": "veg2-acacia-1",
+                "count": 3,
+                "kind": "acacia",
+                "variant": 1
+              },
+              {
+                "name": "veg2-acacia-0",
+                "count": 5,
+                "kind": "acacia",
+                "variant": 0
+              }
+            ]
+          },
+          "probe": {
+            "scrub": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            },
+            "reeds": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            },
+            "acacia": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            }
+          },
+          "probePositionHash": "b0aa9bac6b69c7a3",
+          "instancedVeg": [
+            {
+              "name": "veg2-acacia-1",
+              "count": 3,
+              "role": "acacia"
+            },
+            {
+              "name": "veg2-acacia-0",
+              "count": 5,
+              "role": "acacia"
+            }
+          ],
+          "consoleErrors": [],
+          "staticProbe": {
+            "atBuild": "c9dda9f7",
+            "afterSeek": "c9dda9f7",
+            "afterPlay": "c9dda9f7",
+            "static": true
+          }
+        },
+        {
+          "shot": "palms",
+          "viewport": {
+            "id": "phone",
+            "width": 390,
+            "height": 844,
+            "mobile": true
+          },
+          "plate": "landscape/veg2b-after-hijrah-palms-phone.jpg",
+          "camera": {
+            "p": [
+              -260,
+              5.314041471920868,
+              65
+            ],
+            "l": [
+              -272.5,
+              8.2,
+              53.5
+            ]
+          },
+          "render": {
+            "calls": 30,
+            "tris": 397332,
+            "geoms": 38
+          },
+          "palms": {
+            "engine": 0,
+            "grove": 0,
+            "datePalm": 98,
+            "total": 98
+          },
+          "veg": {
+            "active": true,
+            "batches": 2,
+            "families": {
+              "scrub": {
+                "instances": 0,
+                "variants": 2,
+                "variantCounts": [],
+                "instancedDraws": 0,
+                "trianglesPerInstance": [
+                  290,
+                  370
+                ],
+                "renderedTriangles": 0,
+                "materials": 0,
+                "perLeafDraws": 0
+              },
+              "reeds": {
+                "instances": 0,
+                "variants": 1,
+                "variantCounts": [],
+                "instancedDraws": 0,
+                "trianglesPerInstance": [
+                  192
+                ],
+                "renderedTriangles": 0,
+                "materials": 0,
+                "perLeafDraws": 0
+              },
+              "acacia": {
+                "instances": 8,
+                "variants": 2,
+                "variantCounts": [
+                  {
+                    "variant": 1,
+                    "count": 3
+                  },
+                  {
+                    "variant": 0,
+                    "count": 5
+                  }
+                ],
+                "instancedDraws": 2,
+                "trianglesPerInstance": [
+                  4193,
+                  4193
+                ],
+                "renderedTriangles": 33544,
+                "materials": 1,
+                "perLeafDraws": 0
+              }
+            },
+            "contactError": {
+              "count": 8,
+              "min": 0,
+              "max": 0
+            },
+            "contactBelow": 0,
+            "geometry": {
+              "scrub": [
+                {
+                  "variant": 0,
+                  "triangles": 290,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.163,
+                  "bounds": {
+                    "min": [
+                      -0.19715186953544617,
+                      -0.012000000104308128,
+                      -0.2783536911010742
+                    ],
+                    "max": [
+                      0.2415442317724228,
+                      0.3244931399822235,
+                      0.2699447274208069
+                    ]
+                  }
+                },
+                {
+                  "variant": 1,
+                  "triangles": 370,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.416,
+                  "bounds": {
+                    "min": [
+                      -0.2887851893901825,
+                      -0.012000000104308128,
+                      -0.2529723048210144
+                    ],
+                    "max": [
+                      0.3150562047958374,
+                      0.44355538487434387,
+                      0.24777752161026
+                    ]
+                  }
+                }
+              ],
+              "reeds": [
+                {
+                  "variant": 0,
+                  "triangles": 192,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.588,
+                  "bounds": {
+                    "min": [
+                      -0.2920534014701843,
+                      -0.0012656428152695298,
+                      -0.2587314546108246
+                    ],
+                    "max": [
+                      0.24970099329948425,
+                      1.170006275177002,
+                      0.2926397919654846
+                    ]
+                  }
+                }
+              ],
+              "acacia": [
+                {
+                  "variant": 0,
+                  "triangles": 4193,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.821,
+                  "bounds": {
+                    "min": [
+                      -1.8582390546798706,
+                      -0.02496076188981533,
+                      -1.6961804628372192
+                    ],
+                    "max": [
+                      1.5048447847366333,
+                      2.707329273223877,
+                      2.1702067852020264
+                    ]
+                  }
+                },
+                {
+                  "variant": 1,
+                  "triangles": 4193,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.797,
+                  "bounds": {
+                    "min": [
+                      -1.576859712600708,
+                      -0.024997157976031303,
+                      -1.7203049659729004
+                    ],
+                    "max": [
+                      1.9948526620864868,
+                      2.7256946563720703,
+                      1.6591507196426392
+                    ]
+                  }
+                }
+              ]
+            },
+            "material": {
+              "uuid": "B849FD91-C118-47E3-836D-0A2E804221E9",
+              "vertexColors": true,
+              "side": 2
+            },
+            "static": true,
+            "motion": false,
+            "stateHash": "c9dda9f7",
+            "tags": [
+              {
+                "name": "veg2-acacia-1",
+                "count": 3,
+                "kind": "acacia",
+                "variant": 1
+              },
+              {
+                "name": "veg2-acacia-0",
+                "count": 5,
+                "kind": "acacia",
+                "variant": 0
+              }
+            ]
+          },
+          "probe": {
+            "scrub": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            },
+            "reeds": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            },
+            "acacia": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            }
+          },
+          "probePositionHash": "b0aa9bac6b69c7a3",
+          "instancedVeg": [
+            {
+              "name": "veg2-acacia-1",
+              "count": 3,
+              "role": "acacia"
+            },
+            {
+              "name": "veg2-acacia-0",
+              "count": 5,
+              "role": "acacia"
+            }
+          ],
+          "consoleErrors": [],
+          "staticProbe": {
+            "atBuild": "c9dda9f7",
+            "afterSeek": "c9dda9f7",
+            "afterPlay": "c9dda9f7",
+            "static": true
+          }
+        },
+        {
+          "shot": "quba-grove",
+          "viewport": {
+            "id": "phone",
+            "width": 390,
+            "height": 844,
+            "mobile": true
+          },
+          "plate": "landscape/veg2b-after-hijrah-quba-grove-phone.jpg",
+          "camera": {
+            "p": [
+              42,
+              16.438947578535196,
+              -240
+            ],
+            "l": [
+              68,
+              16.36853955079313,
+              -268
+            ]
+          },
+          "render": {
+            "calls": 24,
+            "tris": 388240,
+            "geoms": 39
+          },
+          "palms": {
+            "engine": 0,
+            "grove": 0,
+            "datePalm": 98,
+            "total": 98
+          },
+          "veg": {
+            "active": true,
+            "batches": 2,
+            "families": {
+              "scrub": {
+                "instances": 0,
+                "variants": 2,
+                "variantCounts": [],
+                "instancedDraws": 0,
+                "trianglesPerInstance": [
+                  290,
+                  370
+                ],
+                "renderedTriangles": 0,
+                "materials": 0,
+                "perLeafDraws": 0
+              },
+              "reeds": {
+                "instances": 0,
+                "variants": 1,
+                "variantCounts": [],
+                "instancedDraws": 0,
+                "trianglesPerInstance": [
+                  192
+                ],
+                "renderedTriangles": 0,
+                "materials": 0,
+                "perLeafDraws": 0
+              },
+              "acacia": {
+                "instances": 8,
+                "variants": 2,
+                "variantCounts": [
+                  {
+                    "variant": 1,
+                    "count": 3
+                  },
+                  {
+                    "variant": 0,
+                    "count": 5
+                  }
+                ],
+                "instancedDraws": 2,
+                "trianglesPerInstance": [
+                  4193,
+                  4193
+                ],
+                "renderedTriangles": 33544,
+                "materials": 1,
+                "perLeafDraws": 0
+              }
+            },
+            "contactError": {
+              "count": 8,
+              "min": 0,
+              "max": 0
+            },
+            "contactBelow": 0,
+            "geometry": {
+              "scrub": [
+                {
+                  "variant": 0,
+                  "triangles": 290,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.163,
+                  "bounds": {
+                    "min": [
+                      -0.19715186953544617,
+                      -0.012000000104308128,
+                      -0.2783536911010742
+                    ],
+                    "max": [
+                      0.2415442317724228,
+                      0.3244931399822235,
+                      0.2699447274208069
+                    ]
+                  }
+                },
+                {
+                  "variant": 1,
+                  "triangles": 370,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.416,
+                  "bounds": {
+                    "min": [
+                      -0.2887851893901825,
+                      -0.012000000104308128,
+                      -0.2529723048210144
+                    ],
+                    "max": [
+                      0.3150562047958374,
+                      0.44355538487434387,
+                      0.24777752161026
+                    ]
+                  }
+                }
+              ],
+              "reeds": [
+                {
+                  "variant": 0,
+                  "triangles": 192,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.588,
+                  "bounds": {
+                    "min": [
+                      -0.2920534014701843,
+                      -0.0012656428152695298,
+                      -0.2587314546108246
+                    ],
+                    "max": [
+                      0.24970099329948425,
+                      1.170006275177002,
+                      0.2926397919654846
+                    ]
+                  }
+                }
+              ],
+              "acacia": [
+                {
+                  "variant": 0,
+                  "triangles": 4193,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.821,
+                  "bounds": {
+                    "min": [
+                      -1.8582390546798706,
+                      -0.02496076188981533,
+                      -1.6961804628372192
+                    ],
+                    "max": [
+                      1.5048447847366333,
+                      2.707329273223877,
+                      2.1702067852020264
+                    ]
+                  }
+                },
+                {
+                  "variant": 1,
+                  "triangles": 4193,
+                  "nonFinite": 0,
+                  "degenerate": 0,
+                  "maxEdge": 0.797,
+                  "bounds": {
+                    "min": [
+                      -1.576859712600708,
+                      -0.024997157976031303,
+                      -1.7203049659729004
+                    ],
+                    "max": [
+                      1.9948526620864868,
+                      2.7256946563720703,
+                      1.6591507196426392
+                    ]
+                  }
+                }
+              ]
+            },
+            "material": {
+              "uuid": "B849FD91-C118-47E3-836D-0A2E804221E9",
+              "vertexColors": true,
+              "side": 2
+            },
+            "static": true,
+            "motion": false,
+            "stateHash": "c9dda9f7",
+            "tags": [
+              {
+                "name": "veg2-acacia-1",
+                "count": 3,
+                "kind": "acacia",
+                "variant": 1
+              },
+              {
+                "name": "veg2-acacia-0",
+                "count": 5,
+                "kind": "acacia",
+                "variant": 0
+              }
+            ]
+          },
+          "probe": {
+            "scrub": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            },
+            "reeds": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            },
+            "acacia": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            }
+          },
+          "probePositionHash": "b0aa9bac6b69c7a3",
+          "instancedVeg": [
+            {
+              "name": "veg2-acacia-1",
+              "count": 3,
+              "role": "acacia"
+            },
+            {
+              "name": "veg2-acacia-0",
+              "count": 5,
+              "role": "acacia"
+            }
+          ],
+          "consoleErrors": [],
+          "staticProbe": {
+            "atBuild": "c9dda9f7",
+            "afterSeek": "c9dda9f7",
+            "afterPlay": "c9dda9f7",
+            "static": true
+          }
+        }
+      ]
+    }
+  }
+}

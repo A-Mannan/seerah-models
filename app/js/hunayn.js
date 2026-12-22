@@ -1,3 +1,4 @@
+Promise.all([window.SCENE_CRAFT_TREES ? SCENE_CRAFT_TREES.ready : Promise.resolve(true), window.VEG2C_PLANTS ? VEG2C_PLANTS.ready : Promise.resolve(true), window.__mountsReady ? __mountsReady : Promise.resolve(true)]).then(function(){
 /* Ḥunayn · the valley in 3D — the Ḥunayn scene module.
    The valley between Makkah and Ṭā’if: the night march up from Makkah, the
    ambush out of the slopes and narrow places, the stand at the white mule,
@@ -9,6 +10,7 @@
    Claims: data/ledger/hunayn.json (HUN-001 … HUN-032). */
 (function () {
   'use strict';
+  var __vegRandomState=123456789; window.SCENE_CRAFT_RANDOM=function(){__vegRandomState=(Math.imul(1664525,__vegRandomState)+1013904223)>>>0;return __vegRandomState/4294967296;};
   var U = ENGINE.util;
   var easeIO = U.easeIO, clamp01 = U.clamp01, smoothN = U.smoothN, fbm = ENGINE.fbm;
   var ctx = ENGINE.boot({
@@ -18,6 +20,14 @@
   if (!ctx) return;
   var canvas = ctx.canvas, labelBox = ctx.labelBox, reduce = ctx.reduce, MOBILE = ctx.MOBILE;
   var renderer = ctx.renderer, scene = ctx.scene, camera = ctx.camera;
+  function sceneCraftEnginePalm(x,z,h,lean,simple) {
+    var g = window.SCENE_CRAFT_TREES && SCENE_CRAFT_TREES.enginePalm(ctx,heightAt,x,z,h,lean,simple);
+    return g || props['palm'](x,z,h,lean,simple);
+  }
+  function sceneCraftPalmGrove(x,z,w,d,n,opts) {
+    var g = window.SCENE_CRAFT_TREES && SCENE_CRAFT_TREES.palmGrove(ctx,heightAt,x,z,w,d,n,opts);
+    return g || props['palmGrove'](x,z,w,d,n,opts);
+  }
 
   /* ------------------------------ a dry, broken valley at dawn.
      Ḥunayn is a sloping valley on the Ṭā’if road: pale gravel floor, dark
@@ -115,6 +125,33 @@
   var props = ENGINE.props(ctx, heightAt);
   var cast = ENGINE.cast(ctx);
   var merge = ENGINE.merge;
+  /* 4.6 residual: measured masses for the Ḥunayn houses, camps and wells.
+     The depot and siege camps are hidden by phase, so each box carries its
+     host group and is only a keep-out while that host is visible. */
+  var WALK46_BOXES = [];
+  function mark46(g, kind, host) {
+    if (!g) return g;
+    g.updateMatrixWorld(true);
+    var bb = new THREE.Box3().setFromObject(g);
+    if (!isFinite(bb.min.x)) return g;
+    WALK46_BOXES.push({
+      x0: +bb.min.x.toFixed(3), x1: +bb.max.x.toFixed(3),
+      z0: +bb.min.z.toFixed(3), z1: +bb.max.z.toFixed(3),
+      y0: +bb.min.y.toFixed(3), y1: +bb.max.y.toFixed(3),
+      k: kind, host: host || null
+    });
+    return g;
+  }
+  function visible46(o) { for (var p = o; p; p = p.parent) if (p.visible === false) return false; return true; }
+  function walk46Volumes() {
+    var out = [];
+    for (var i = 0; i < WALK46_BOXES.length; i++) {
+      var b = WALK46_BOXES[i];
+      if (b.host && !visible46(b.host)) continue;
+      out.push({ x0: b.x0, x1: b.x1, z0: b.z0, z1: b.z1, y0: b.y0, y1: b.y1, k: b.k });
+    }
+    return out;
+  }
   var WAVERS = cast.wavers;
 
   props.scrubField(MOBILE ? 70 : 110, 23);
@@ -149,9 +186,9 @@
   })(MOBILE ? 90 : 170, 41);
 
   /* the palm country of the valley floor and Jiʿrānah (permanent ground) */
-  props.palmGrove(-76, -200, 30, 24, 20);
-  props.palmGrove(58, -196, 30, 22, 18);
-  props.palmGrove(88, -18, 30, 24, 16);
+  sceneCraftPalmGrove(-76, -200, 30, 24, 20);
+  sceneCraftPalmGrove(58, -196, 30, 22, 18);
+  sceneCraftPalmGrove(88, -18, 30, 24, 16);
 
   /* ------------------------------ roads */
   function roadRibbon(pts, width, color) {
@@ -207,6 +244,7 @@
     var slit = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.34, 0.08), new THREE.MeshLambertMaterial({ color: 0x2b241a }));
     slit.position.set(-w * 0.24, h * 0.68, d / 2 + 0.04); g.add(slit);
     scene.add(g);
+    mark46(g, 'house');
     return g;
   }
   house(144, 142, 7.2, 5.8, 3.3, 1);
@@ -216,7 +254,7 @@
   house(138, 156, 6.0, 4.8, 2.8, 5);
   house(154, 170, 6.4, 5.2, 3.0, 6);
   house(136, 142, 5.4, 4.4, 2.6, 7);
-  props.well(152, 158, true);
+  mark46(props.well(152, 158, true), 'well');
 
   /* the ring wall: eight towers, the gate on the south-west face */
   var TOWERS = [];
@@ -306,12 +344,14 @@
     lintel.castShadow = true;
     scene.add(lintel);
     /* the rope over the wall beside the gate (HUN-024): a marker, no figure */
-    var rx = g0.x - 1.2, rz = g0.z + 1.0;
+    var sF = Math.sign(Math.sin(gRy) * -0.66 + Math.cos(gRy) * -0.75) || 1;
+    var rx = gx + Math.cos(gRy) * 5.4 + Math.sin(gRy) * 1.15 * sF;
+    var rz = gz - Math.sin(gRy) * 5.4 + Math.cos(gRy) * 1.15 * sF;
     var ry0 = heightAt(rx, rz);
-    var rope = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 4.0, 5), new THREE.MeshLambertMaterial({ color: 0x8a7a5a }));
+    var rope = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 4.0, 5), new THREE.MeshLambertMaterial({ color: 0xa8905e }));
     rope.position.set(rx, ry0 + 2.4, rz);
     scene.add(rope);
-    var coil = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.05, 4, 10), rope.material);
+    var coil = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.07, 4, 10), rope.material);
     coil.position.set(rx, ry0 + 0.55, rz);
     coil.rotation.x = Math.PI / 2;
     scene.add(coil);
@@ -517,7 +557,7 @@
       new THREE.MeshLambertMaterial({ color: tint }));
     sleeve.position.set(0.84, 4.17, 0);
     sleeve.castShadow = true; g.add(sleeve);
-    cast.wavers.push({ mesh: cloth, base: geo.attributes.position.array.slice(0), w: 1.62, phase: Math.random() * 6.28 });
+    cast.wavers.push({ mesh: cloth, base: geo.attributes.position.array.slice(0), w: 1.62, phase: SCENE_CRAFT_RANDOM() * 6.28 });
     if (withWeapons) {
       [[-0.55, 0.1, 0.28], [0.55, -0.12, -0.22], [0.1, 0.5, 0.34]].forEach(function (p, i) {
         var sp = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.03, 1.9, 5), cast.mats.ironM);
@@ -553,15 +593,31 @@
     var g = props.horse(x, z, ry, false, null, {
       coat: 0xe4dccb, coatDark: 0xc9bfa9, tack: 0x3a3025, mule: true, rein: true
     });
-    g.position.y = heightAt(x, z);
-    merge.mergeMeshList(merge.collectMergeable(g), g, true);
+    if (!g.userData.importedMount) {
+      g.position.y = heightAt(x, z);
+      merge.mergeMeshList(merge.collectMergeable(g), g, true);
+    }
+    /* mule ears + hanging rein drape (imported horse supplies the body) */
+    var earM = new THREE.MeshLambertMaterial({ color: 0xe4dccb });
+    [-0.09, 0.09].forEach(function (ez) {
+      var ear = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.24, 5), earM);
+      ear.position.set(1.02, 2.08, ez);
+      ear.rotation.set(ez > 0 ? -0.35 : 0.35, 0, -0.25);
+      g.add(ear);
+    });
+    var reinCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(1.18, 1.72, 0.05), new THREE.Vector3(0.82, 1.32, 0.13),
+      new THREE.Vector3(0.38, 1.42, 0.1), new THREE.Vector3(0.12, 1.66, 0.04)
+    ]);
+    var rein = new THREE.Mesh(new THREE.TubeGeometry(reinCurve, 12, 0.016, 5), new THREE.MeshLambertMaterial({ color: 0x4a3826 }));
+    g.add(rein);
     g.userData.dynamicRoot = true;
     return g;
   }
   var mule = whiteMule(12.4, -35.6, -Math.PI / 2);
 
   /* Mālik's banner rides with the enemy centre (HUN-001) */
-  var malikStd = standard(6, 42, 0x453b2f, true);
+  var malikStd = standard(6, 42, 0x5f5344, true);
   malikStd.k = 'malikStd'; malikStd.label = 'the banner of Mālik ibn ʿAwf · reported';
   malikStd.group.visible = false;
 
@@ -573,7 +629,9 @@
   (function awtasCamp() {
     [[96, -8], [108, -12], [120, -6], [126, 6], [120, 16], [106, 18], [94, 10], [112, 2]
     ].forEach(function (p, i) {
-      awtasGroup.add(props.ridgeTent(p[0], p[1], i % 3 === 0, 4.2 + (i % 2) * 0.5, 5.0 + (i % 3) * 0.4, 1.5));
+      var t = props.ridgeTent(p[0], p[1], i % 3 === 0, 4.2 + (i % 2) * 0.5, 5.0 + (i % 3) * 0.4, 1.5);
+      awtasGroup.add(t);
+      mark46(t, 'tent', awtasGroup);
     });
     var c1 = props.camel(102, 8, 0.6, awtasGroup); c1.position.y = heightAt(102, 8);
     var c2 = props.camel(122, 10, -2.1, awtasGroup); c2.position.y = heightAt(122, 10);
@@ -627,32 +685,21 @@
     parent.add(g);
   }
   function flock(x, z, w, d, n, seed, parent) {
-    var body = new THREE.SphereGeometry(0.30, 6, 5);
-    body.scale(1.25, 0.9, 0.85);
-    var geo = merge.mergeParts([
-      { geo: body, p: [0, 0.52, 0], c: new THREE.Color(0xd6cdba) },
-      { geo: new THREE.SphereGeometry(0.13, 5, 4), p: [0.38, 0.58, 0], c: new THREE.Color(0x8b8069) },
-      { geo: new THREE.CylinderGeometry(0.035, 0.04, 0.34, 4), p: [-0.18, 0.17, 0.11], c: new THREE.Color(0x7a7059) },
-      { geo: new THREE.CylinderGeometry(0.035, 0.04, 0.34, 4), p: [-0.18, 0.17, -0.11], c: new THREE.Color(0x7a7059) },
-      { geo: new THREE.CylinderGeometry(0.035, 0.04, 0.34, 4), p: [0.2, 0.17, 0.11], c: new THREE.Color(0x7a7059) },
-      { geo: new THREE.CylinderGeometry(0.035, 0.04, 0.34, 4), p: [0.2, 0.17, -0.11], c: new THREE.Color(0x7a7059) },
-      { geo: new THREE.ConeGeometry(0.045, 0.14, 4), p: [-0.4, 0.56, 0], r: [0, 0, 1.2], c: new THREE.Color(0xd6cdba) }
-    ]);
-    var mesh = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true }), n);
-    var dd = new THREE.Object3D();
     for (var i = 0; i < n; i++) {
       var hx = Math.abs(Math.sin((i + seed) * 12.9898) * 43758.5453) % 1;
       var hz = Math.abs(Math.sin((i + seed) * 78.233) * 19341.17) % 1;
       var px = x - w / 2 + hx * w, pz = z - d / 2 + hz * d;
       var sc = 0.8 + (Math.abs(Math.sin((i + seed) * 3.7) * 811) % 1) * 0.35;
-      dd.position.set(px, heightAt(px, pz) + 0.02, pz);
-      dd.rotation.set(0, hx * 6.28, 0);
-      dd.scale.set(sc, sc, sc);
-      dd.updateMatrix();
-      mesh.setMatrixAt(i, dd.matrix);
+      var holder = new THREE.Group();
+      holder.position.set(px, heightAt(px, pz) + 0.02, pz);
+      holder.rotation.y = hx * 6.28;
+      holder.scale.setScalar(sc);
+      holder.userData.sceneCraftSpecies = 'sheep';
+      var fb = new THREE.Mesh(new THREE.SphereGeometry(0.3, 6, 5), new THREE.MeshLambertMaterial({ color: 0xcabfa8 }));
+      fb.scale.set(1.25, 0.9, 0.85); fb.position.y = 0.52;
+      holder.add(fb);
+      parent.add(holder);
     }
-    mesh.castShadow = true; mesh.receiveShadow = true;
-    parent.add(mesh);
   }
 
   var depotGroup = new THREE.Group();
@@ -669,6 +716,7 @@
       else if (hex === 0x16100b) o.material.color.setHex(0x241b12);
     });
     g.add(ansarTent);
+    mark46(ansarTent, 'depot-tent', depotGroup);
     [[-153.6, 0xcabfa6], [-151.4, 0xbdb39b]].forEach(function (r) {
       var strip = new THREE.Mesh(new THREE.BoxGeometry(9.0, 0.10, 1.5), new THREE.MeshLambertMaterial({ color: r[1] }));
       strip.position.set(2, heightAt(2, r[0]) + 0.05, r[0]);
@@ -677,7 +725,9 @@
     });
     /* the stores */
     [[-26, -168], [14, -170], [-34, -154], [22, -158]].forEach(function (p, i) {
-      g.add(props.ridgeTent(p[0], p[1], false, 3.8 + (i % 2) * 0.4, 4.6 + (i % 3) * 0.4, 1.4));
+      var t = props.ridgeTent(p[0], p[1], false, 3.8 + (i % 2) * 0.4, 4.6 + (i % 3) * 0.4, 1.4);
+      g.add(t);
+      mark46(t, 'depot-tent', depotGroup);
     });
     baleStack(-20, -156, 9, 3, g);
     baleStack(8, -164, 7, 4, g);
@@ -714,7 +764,9 @@
     });
     /* the well and the standard of the depot */
     var w = props.well(12, -178, true); scene.remove(w); g.add(w);
-    props.campClutter(-6, -150, g);
+    mark46(w, 'depot-well', depotGroup);
+    var depClutter = props.campClutter(-6, -150, g);
+    mark46(depClutter, 'depot-camp', depotGroup);
     var st = standard(-16, -156, 0xf0ead9, true);
     st.k = 'jiranahStd'; st.label = 'the standard at Jiʿrānah';
     scene.remove(st.group); g.add(st.group);
@@ -731,9 +783,13 @@
   siegeGroup.userData.dynamicRoot = true;
   (function siegeCamp() {
     [[86, 90], [104, 86], [82, 102], [100, 106]].forEach(function (p, i) {
-      siegeGroup.add(props.ridgeTent(p[0], p[1], false, 3.8 + (i % 2) * 0.4, 4.6 + (i % 3) * 0.4, 1.4));
+      var t = props.ridgeTent(p[0], p[1], false, 3.8 + (i % 2) * 0.4, 4.6 + (i % 3) * 0.4, 1.4);
+      siegeGroup.add(t);
+      mark46(t, 'siege-tent', siegeGroup);
     });
-    siegeGroup.add(props.campClutter(94, 96));
+    var sClutter = props.campClutter(94, 96);
+    siegeGroup.add(sClutter);
+    mark46(sClutter, 'siege-camp', siegeGroup);
     merge.mergeMeshList(merge.collectMergeable(siegeGroup), siegeGroup, true);
     siegeGroup.visible = false;
     scene.add(siegeGroup);
@@ -1033,8 +1089,8 @@
       /* in the valley below the enemy, looking back up at the slopes: the
          spring, the archers and the narrowing ground are the subject, not
          the backs of the Muslim line */
-      { t0: 0, t1: 1.001, p0: [0, 4.5, -2], p1: [2, 4.2, 0], l0: [0, 3.5, 12], l1: [2, 3.5, 14],
-        portrait: { p0: [0, 5.2, 0], p1: [2, 4.8, 2], l0: [0, 3.5, 12], l1: [2, 3.5, 14] } }
+      { t0: 0, t1: 1.001, p0: [-26, 17, -38], p1: [-22, 15, -32], l0: [2, 3, 10], l1: [4, 3, 14],
+        portrait: { p0: [-18, 14, -30], p1: [-14, 12, -24], l0: [2, 3, 10], l1: [4, 3, 14] } }
     ],
     call: [
       { t0: 0, t1: 0.55, p0: [16, 10, -62], p1: [12, 8, -52], l0: [8, 4, -30], l1: [8, 3.6, -26],
@@ -1042,7 +1098,7 @@
       /* the station: the mule held, the reins hanging, the hundred answering.
          Side-on from the east so the whole mule and the white standard share
          the frame; the mule is never a foreground wedge between lens and look. */
-      { t0: 0.55, t1: 1.001, p0: [22, 3.4, -31], p1: [20, 3.0, -33], l0: [11, 1.9, -35], l1: [11.5, 1.8, -35],
+      { t0: 0.55, t1: 1.001, p0: [19, 2.8, -29], p1: [18, 2.6, -31], l0: [12.2, 1.7, -35.4], l1: [12.3, 1.7, -35.5],
         portrait: { p0: [26, 5.2, -26], p1: [24, 4.6, -28], l0: [10.5, 2.3, -35], l1: [11, 2.1, -35] } }
     ],
     break: [
@@ -1055,8 +1111,8 @@
         portrait: { p0: [66, 17, -20], p1: [74, 14, -8], l0: [104, 4.8, 12], l1: [108, 4, 7] } }
     ],
     taif: [
-      { t0: 0, t1: 1.001, p0: [64, 30, 44], p1: [86, 26, 62], l0: [128, 26, 132], l1: [134, 25, 138],
-        portrait: { p0: [60, 18, 62], p1: [78, 17, 80], l0: [120, 19, 122], l1: [126, 19, 130] } }
+      { t0: 0, t1: 1.001, p0: [84, 40, 84], p1: [90, 37, 92], l0: [126, 26, 130], l1: [128, 27, 133],
+        portrait: { p0: [74, 32, 78], p1: [82, 30, 86], l0: [124, 25, 128], l1: [126, 26, 131] } }
     ],
     spoils: [
       { t0: 0, t1: 1.001, p0: [-34, 24, -220], p1: [-24, 18, -196], l0: [-2, 4, -154], l1: [-4, 3.4, -150],
@@ -1084,6 +1140,19 @@
   };
   var director = ENGINE.director(ctx);
   var clock = director.clock;
+  var _walk46Sig = '';
+  function walk46Sync() {
+    var sig = '';
+    for (var i = 0; i < WALK46_BOXES.length; i++) {
+      var b = WALK46_BOXES[i];
+      sig += (b.host ? (visible46(b.host) ? '1' : '0') : '1');
+    }
+    if (sig !== _walk46Sig) {
+      _walk46Sig = sig;
+      director.setKeepOut(walk46Volumes());
+    }
+  }
+  walk46Sync();
 
   /* ------------------------------ applying a frame */
   var FOG_BASE = new THREE.Color(0xb9ae99);
@@ -1133,13 +1202,13 @@
   var DTV = [];
   for (var dtp = 0; dtp < DUST_N; dtp++) {
     DTV.push({
-      x0: 9 + (Math.random() - 0.5) * 3.0,
-      y0: 0.5 + Math.random() * 1.7,
-      z0: -29 + (Math.random() - 0.5) * 2.2,
-      vx: (Math.random() - 0.35) * 3.0,
-      vy: 1.2 + Math.random() * 1.8,
-      vz: 6.0 + Math.random() * 6.0,
-      delay: Math.random()
+      x0: 9 + (SCENE_CRAFT_RANDOM() - 0.5) * 3.0,
+      y0: 0.5 + SCENE_CRAFT_RANDOM() * 1.7,
+      z0: -29 + (SCENE_CRAFT_RANDOM() - 0.5) * 2.2,
+      vx: (SCENE_CRAFT_RANDOM() - 0.35) * 3.0,
+      vy: 1.2 + SCENE_CRAFT_RANDOM() * 1.8,
+      vz: 6.0 + SCENE_CRAFT_RANDOM() * 6.0,
+      delay: SCENE_CRAFT_RANDOM()
     });
   }
   dustThrowGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(DUST_N * 3), 3));
@@ -1277,26 +1346,25 @@
     updateMass: updateMass,
     crowdEnv: crowdEnv,
     setLang: setLang,
+    walkVolumes: function () { return walk46Volumes(); },
     frame: function (f) {
+      walk46Sync();
       var now = f.now;
-      if (!reduce && !MOBILE) {
-        updateCloth(now / 1000);
-        particles.smoke.update(f.dt, now);
-      } else if (MOBILE && (Math.floor(now / 140) % 2 === 0)) {
-        updateCloth(now / 2500);
-      }
+      /* ambient cloth/leaf/smoke motion removed */
       var volley = curPhaseIdx === 2 && curPhaseT > 0.02 && curPhaseT < 0.52;
       if (volley && !reduce) {
         particles.arrows.spawn(f.dt, 1.1, function (ar) {
-          var ax = -40 + Math.random() * 80;
-          ar.from.set(ax, 6 + Math.random() * 4, 10 + Math.random() * 24);
-          ar.to.set(ax + (Math.random() - 0.5) * 12, 1.2, -70 + Math.random() * 45);
+          var ax = -40 + SCENE_CRAFT_RANDOM() * 80;
+          ar.from.set(ax, 6 + SCENE_CRAFT_RANDOM() * 4, 10 + SCENE_CRAFT_RANDOM() * 24);
+          ar.to.set(ax + (SCENE_CRAFT_RANDOM() - 0.5) * 12, 1.2, -70 + SCENE_CRAFT_RANDOM() * 45);
         });
       }
       particles.arrows.setAllVisible(true);
       particles.arrows.update(f.dt);
     },
     api: {
+      walkVolumes: function () { return walk46Volumes(); },
+      cameraVolumes: function () { return director.keepOut(); },
       army: function () {
         return {
           muslims: 12000,
@@ -1333,3 +1401,7 @@
     }
   });
 })();
+
+
+;if(window.SCENE_CRAFT_INSTANCES&&window.BATTLE){try{SCENE_CRAFT_INSTANCES.stamp(BATTLE.scene,BATTLE.groundAt);}catch(e){console.warn('livestock stamp failed',e);}}
+});

@@ -1,0 +1,1366 @@
+{
+  "mode": "teardown-before",
+  "engineSha256": "80a47e7dd3b0bb5e9c9c54981b5e273929619820b0a236ee0a48ffece9f39c68",
+  "sceneSha256": "b227e484030d8b618ef50ac415e2a482b11dffc5a960acb1f07bbb2523b7ba21",
+  "candidate": "live masjid control",
+  "rows": [
+    {
+      "era": 1,
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "closed": {
+        "tear": {
+          "open": false,
+          "amt": 0
+        },
+        "chamber": {
+          "inside": false,
+          "at": [
+            14.66,
+            2,
+            -10
+          ],
+          "centre": [
+            17.5,
+            2,
+            -10
+          ],
+          "look": [
+            22,
+            2,
+            -10
+          ],
+          "mode": "preset",
+          "keepOut": 5
+        },
+        "parts": {
+          "floor": {
+            "vis": true,
+            "y": 0,
+            "sig": "120|-1501.9500"
+          },
+          "court": {
+            "vis": true,
+            "y": 0,
+            "sig": "24|-472.9000"
+          },
+          "halls": {
+            "vis": true,
+            "y": 0,
+            "sig": "24|598.1000"
+          },
+          "wall-s": {
+            "vis": true,
+            "y": 0,
+            "sig": "144|-5542.7101"
+          },
+          "wall-n": {
+            "vis": true,
+            "y": 0,
+            "sig": "120|5120.4700"
+          },
+          "wall-w": {
+            "vis": true,
+            "y": 0,
+            "sig": "144|-2793.3500"
+          },
+          "wall-e": {
+            "vis": true,
+            "y": 0,
+            "sig": "144|1598.6500"
+          },
+          "arcade": {
+            "vis": true,
+            "y": 0,
+            "sig": "2688|81069.0652"
+          },
+          "chamber": {
+            "vis": true,
+            "y": 0,
+            "sig": "72|-420.8800"
+          },
+          "hujurat": {
+            "vis": true,
+            "y": 0,
+            "sig": "600|16411.5499"
+          },
+          "palmtrunk": {
+            "vis": true,
+            "y": 0,
+            "sig": "364|11138.3365"
+          },
+          "roof": {
+            "vis": true,
+            "y": 0,
+            "sig": "768|23963.2201"
+          },
+          "misc": {
+            "vis": true,
+            "y": 0,
+            "sig": "96|-493.6200"
+          }
+        }
+      },
+      "open": {
+        "tear": {
+          "open": true,
+          "amt": 0
+        }
+      },
+      "opened": {
+        "tear": {
+          "open": true,
+          "amt": 0.997
+        },
+        "chamber": {
+          "inside": true,
+          "at": [
+            17.5,
+            2,
+            -10
+          ],
+          "centre": [
+            17.5,
+            2,
+            -10
+          ],
+          "look": [
+            22,
+            2,
+            -10
+          ],
+          "mode": "preset",
+          "keepOut": 5
+        },
+        "parts": {
+          "floor": {
+            "vis": true,
+            "y": 0,
+            "sig": "120|-1501.9500"
+          },
+          "court": {
+            "vis": true,
+            "y": 0,
+            "sig": "24|-472.9000"
+          },
+          "halls": {
+            "vis": true,
+            "y": 0,
+            "sig": "24|598.1000"
+          },
+          "wall-s": {
+            "vis": true,
+            "y": 15.95,
+            "sig": "144|-5542.7101"
+          },
+          "wall-n": {
+            "vis": true,
+            "y": 15.95,
+            "sig": "120|5120.4700"
+          },
+          "wall-w": {
+            "vis": true,
+            "y": 15.95,
+            "sig": "144|-2793.3500"
+          },
+          "wall-e": {
+            "vis": true,
+            "y": 15.95,
+            "sig": "144|1598.6500"
+          },
+          "arcade": {
+            "vis": true,
+            "y": 7.98,
+            "sig": "2688|81069.0652"
+          },
+          "chamber": {
+            "vis": true,
+            "y": 0,
+            "sig": "72|-420.8800"
+          },
+          "hujurat": {
+            "vis": true,
+            "y": 0,
+            "sig": "600|16411.5499"
+          },
+          "palmtrunk": {
+            "vis": true,
+            "y": 0,
+            "sig": "364|11138.3365"
+          },
+          "roof": {
+            "vis": true,
+            "y": 33.9,
+            "sig": "768|23963.2201"
+          },
+          "misc": {
+            "vis": true,
+            "y": 0,
+            "sig": "96|-493.6200"
+          }
+        }
+      },
+      "plate": "mosque/teardown-before-era1-open-desktop.jpg",
+      "consoleErrors": []
+    },
+    {
+      "era": 7,
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "closed": {
+        "tear": {
+          "open": false,
+          "amt": 0
+        },
+        "chamber": {
+          "inside": false,
+          "at": [
+            14.91,
+            2,
+            -10
+          ],
+          "centre": [
+            17.5,
+            2,
+            -10
+          ],
+          "look": [
+            22,
+            2,
+            -10
+          ],
+          "mode": "preset",
+          "keepOut": 5
+        },
+        "parts": {
+          "floor": {
+            "vis": true,
+            "y": 0,
+            "sig": "120|-420.9500"
+          },
+          "court": {
+            "vis": true,
+            "y": 0,
+            "sig": "24|1119.1000"
+          },
+          "halls": {
+            "vis": true,
+            "y": 0,
+            "sig": "120|8717.5000"
+          },
+          "trace": {
+            "vis": true,
+            "y": -0.02,
+            "sig": "576|1785.1202"
+          },
+          "wall-s": {
+            "vis": true,
+            "y": -0.46,
+            "sig": "888|-65342.2502"
+          },
+          "wall-n": {
+            "vis": true,
+            "y": -1.24,
+            "sig": "960|222043.7890"
+          },
+          "wall-w": {
+            "vis": true,
+            "y": -2.6,
+            "sig": "1056|31876.7498"
+          },
+          "wall-e": {
+            "vis": true,
+            "y": -4.71,
+            "sig": "1056|128044.7502"
+          },
+          "arcade": {
+            "vis": true,
+            "y": -7.46,
+            "sig": "74344|4699890.3400"
+          },
+          "chamber": {
+            "vis": true,
+            "y": -4.3,
+            "sig": "72|-376.8800"
+          },
+          "suffah": {
+            "vis": true,
+            "y": -4.41,
+            "sig": "208|47145.4500"
+          },
+          "roof": {
+            "vis": true,
+            "y": -14.49,
+            "sig": "4848|459314.2617"
+          },
+          "minarets": {
+            "vis": true,
+            "y": -32.98,
+            "sig": "2596|308424.7430"
+          }
+        }
+      },
+      "open": {
+        "tear": {
+          "open": true,
+          "amt": 0
+        }
+      },
+      "opened": {
+        "tear": {
+          "open": true,
+          "amt": 0.997
+        },
+        "chamber": {
+          "inside": true,
+          "at": [
+            17.5,
+            2,
+            -10
+          ],
+          "centre": [
+            17.5,
+            2,
+            -10
+          ],
+          "look": [
+            22,
+            2,
+            -10
+          ],
+          "mode": "preset",
+          "keepOut": 5
+        },
+        "parts": {
+          "floor": {
+            "vis": true,
+            "y": 0,
+            "sig": "120|-420.9500"
+          },
+          "court": {
+            "vis": true,
+            "y": 0,
+            "sig": "24|1119.1000"
+          },
+          "halls": {
+            "vis": true,
+            "y": 0,
+            "sig": "120|8717.5000"
+          },
+          "trace": {
+            "vis": true,
+            "y": 0,
+            "sig": "576|1785.1202"
+          },
+          "wall-s": {
+            "vis": true,
+            "y": 15.95,
+            "sig": "888|-65342.2502"
+          },
+          "wall-n": {
+            "vis": true,
+            "y": 15.95,
+            "sig": "960|222043.7890"
+          },
+          "wall-w": {
+            "vis": true,
+            "y": 15.95,
+            "sig": "1056|31876.7498"
+          },
+          "wall-e": {
+            "vis": true,
+            "y": 15.95,
+            "sig": "1056|128044.7502"
+          },
+          "arcade": {
+            "vis": true,
+            "y": 7.98,
+            "sig": "74344|4699890.3400"
+          },
+          "chamber": {
+            "vis": true,
+            "y": 0,
+            "sig": "72|-376.8800"
+          },
+          "suffah": {
+            "vis": true,
+            "y": 0,
+            "sig": "208|47145.4500"
+          },
+          "roof": {
+            "vis": true,
+            "y": 33.9,
+            "sig": "4848|459314.2617"
+          },
+          "minarets": {
+            "vis": true,
+            "y": 0,
+            "sig": "2596|308424.7430"
+          }
+        }
+      },
+      "plate": "mosque/teardown-before-era7-open-desktop.jpg",
+      "consoleErrors": []
+    },
+    {
+      "era": 11,
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "closed": {
+        "tear": {
+          "open": false,
+          "amt": 0
+        },
+        "chamber": {
+          "inside": false,
+          "at": [
+            14.91,
+            2,
+            -10
+          ],
+          "centre": [
+            17.5,
+            2,
+            -10
+          ],
+          "look": [
+            22,
+            2,
+            -10
+          ],
+          "mode": "preset",
+          "keepOut": 6
+        },
+        "parts": {
+          "floor": {
+            "vis": true,
+            "y": -0.98,
+            "sig": "120|605.0502"
+          },
+          "plaza": {
+            "vis": true,
+            "y": -1.19,
+            "sig": "120|8585.6003"
+          },
+          "court": {
+            "vis": true,
+            "y": -1.57,
+            "sig": "24|2285.1000"
+          },
+          "halls": {
+            "vis": true,
+            "y": -1.85,
+            "sig": "144|13598.6000"
+          },
+          "trace": {
+            "vis": true,
+            "y": -2.01,
+            "sig": "960|24214.4002"
+          },
+          "wall-s": {
+            "vis": true,
+            "y": -29.12,
+            "sig": "1828|-71899.1166"
+          },
+          "wall-n": {
+            "vis": true,
+            "y": -29.59,
+            "sig": "2057|701027.2945"
+          },
+          "wall-w": {
+            "vis": true,
+            "y": -29.67,
+            "sig": "1913|86384.5995"
+          },
+          "wall-e": {
+            "vis": true,
+            "y": -29.67,
+            "sig": "1913|489956.5988"
+          },
+          "arcade": {
+            "vis": true,
+            "y": -26,
+            "sig": "169425|16824285.7361"
+          },
+          "chamber": {
+            "vis": true,
+            "y": -5.96,
+            "sig": "528|-3748.8201"
+          },
+          "suffah": {
+            "vis": true,
+            "y": -5.18,
+            "sig": "208|62825.4503"
+          },
+          "minbar": {
+            "vis": true,
+            "y": -3.7,
+            "sig": "144|-6427.3000"
+          },
+          "figures": {
+            "vis": true,
+            "y": -3.38,
+            "sig": "46360|437603.2221"
+          },
+          "roof": {
+            "vis": true,
+            "y": -27.1,
+            "sig": "7536|1150267.8849"
+          },
+          "dome": {
+            "vis": true,
+            "y": -41.81,
+            "sig": "1096|46315.4494"
+          },
+          "slide": {
+            "vis": true,
+            "y": -30.57,
+            "sig": "15051|2441957.7627"
+          },
+          "minarets": {
+            "vis": true,
+            "y": -103.17,
+            "sig": "7690|1836857.7956"
+          },
+          "umbrellas": {
+            "vis": true,
+            "y": -19.4,
+            "sig": "1120|152914.2099"
+          },
+          "city": {
+            "vis": true,
+            "y": -245.54,
+            "sig": "465|-385113.0088"
+          }
+        }
+      },
+      "open": {
+        "tear": {
+          "open": true,
+          "amt": 0
+        }
+      },
+      "opened": {
+        "tear": {
+          "open": true,
+          "amt": 0.376
+        },
+        "chamber": {
+          "inside": true,
+          "at": [
+            17.5,
+            2,
+            -10
+          ],
+          "centre": [
+            17.5,
+            2,
+            -10
+          ],
+          "look": [
+            22,
+            2,
+            -10
+          ],
+          "mode": "preset",
+          "keepOut": 6
+        },
+        "parts": {
+          "floor": {
+            "vis": true,
+            "y": 0,
+            "sig": "120|605.0502"
+          },
+          "plaza": {
+            "vis": true,
+            "y": 0,
+            "sig": "120|8585.6003"
+          },
+          "court": {
+            "vis": true,
+            "y": 0,
+            "sig": "24|2285.1000"
+          },
+          "halls": {
+            "vis": true,
+            "y": 0,
+            "sig": "144|13598.6000"
+          },
+          "trace": {
+            "vis": true,
+            "y": 0,
+            "sig": "960|24214.4002"
+          },
+          "wall-s": {
+            "vis": true,
+            "y": 6.01,
+            "sig": "1828|-71899.1166"
+          },
+          "wall-n": {
+            "vis": true,
+            "y": 6.01,
+            "sig": "2057|701027.2945"
+          },
+          "wall-w": {
+            "vis": true,
+            "y": 6.01,
+            "sig": "1913|86384.5995"
+          },
+          "wall-e": {
+            "vis": true,
+            "y": 6.01,
+            "sig": "1913|489956.5988"
+          },
+          "arcade": {
+            "vis": true,
+            "y": 3,
+            "sig": "169425|16824285.7361"
+          },
+          "chamber": {
+            "vis": true,
+            "y": -0.03,
+            "sig": "528|-3748.8201"
+          },
+          "suffah": {
+            "vis": true,
+            "y": -0.14,
+            "sig": "208|62825.4503"
+          },
+          "minbar": {
+            "vis": true,
+            "y": -0.17,
+            "sig": "144|-6427.3000"
+          },
+          "figures": {
+            "vis": true,
+            "y": -0.26,
+            "sig": "46360|437603.2221"
+          },
+          "roof": {
+            "vis": true,
+            "y": 8.34,
+            "sig": "7536|1150267.8849"
+          },
+          "dome": {
+            "vis": true,
+            "y": 3.35,
+            "sig": "1096|46315.4494"
+          },
+          "slide": {
+            "vis": true,
+            "y": 3.57,
+            "sig": "15051|2441957.7627"
+          },
+          "minarets": {
+            "vis": true,
+            "y": -51.58,
+            "sig": "7690|1836857.7956"
+          },
+          "umbrellas": {
+            "vis": true,
+            "y": -11.79,
+            "sig": "1120|152914.2099"
+          },
+          "city": {
+            "vis": true,
+            "y": -171.61,
+            "sig": "465|-385113.0088"
+          }
+        }
+      },
+      "plate": "mosque/teardown-before-era11-open-desktop.jpg",
+      "consoleErrors": []
+    },
+    {
+      "era": 1,
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "closed": {
+        "tear": {
+          "open": false,
+          "amt": 0
+        },
+        "chamber": {
+          "inside": false,
+          "at": [
+            14.66,
+            2,
+            -10
+          ],
+          "centre": [
+            17.5,
+            2,
+            -10
+          ],
+          "look": [
+            22,
+            2,
+            -10
+          ],
+          "mode": "preset",
+          "keepOut": 5
+        },
+        "parts": {
+          "floor": {
+            "vis": true,
+            "y": 0,
+            "sig": "120|-1501.9500"
+          },
+          "court": {
+            "vis": true,
+            "y": 0,
+            "sig": "24|-472.9000"
+          },
+          "halls": {
+            "vis": true,
+            "y": 0,
+            "sig": "24|598.1000"
+          },
+          "wall-s": {
+            "vis": true,
+            "y": 0,
+            "sig": "144|-5542.7101"
+          },
+          "wall-n": {
+            "vis": true,
+            "y": 0,
+            "sig": "120|5120.4700"
+          },
+          "wall-w": {
+            "vis": true,
+            "y": 0,
+            "sig": "144|-2793.3500"
+          },
+          "wall-e": {
+            "vis": true,
+            "y": 0,
+            "sig": "144|1598.6500"
+          },
+          "arcade": {
+            "vis": true,
+            "y": 0,
+            "sig": "2688|81069.0652"
+          },
+          "chamber": {
+            "vis": true,
+            "y": 0,
+            "sig": "72|-420.8800"
+          },
+          "hujurat": {
+            "vis": true,
+            "y": 0,
+            "sig": "600|16411.5499"
+          },
+          "palmtrunk": {
+            "vis": true,
+            "y": 0,
+            "sig": "364|11138.3365"
+          },
+          "roof": {
+            "vis": true,
+            "y": 0,
+            "sig": "768|23963.2201"
+          },
+          "misc": {
+            "vis": true,
+            "y": 0,
+            "sig": "96|-493.6200"
+          }
+        }
+      },
+      "open": {
+        "tear": {
+          "open": true,
+          "amt": 0
+        }
+      },
+      "opened": {
+        "tear": {
+          "open": true,
+          "amt": 1
+        },
+        "chamber": {
+          "inside": true,
+          "at": [
+            17.5,
+            2,
+            -10
+          ],
+          "centre": [
+            17.5,
+            2,
+            -10
+          ],
+          "look": [
+            22,
+            2,
+            -10
+          ],
+          "mode": "preset",
+          "keepOut": 5
+        },
+        "parts": {
+          "floor": {
+            "vis": true,
+            "y": 0,
+            "sig": "120|-1501.9500"
+          },
+          "court": {
+            "vis": true,
+            "y": 0,
+            "sig": "24|-472.9000"
+          },
+          "halls": {
+            "vis": true,
+            "y": 0,
+            "sig": "24|598.1000"
+          },
+          "wall-s": {
+            "vis": true,
+            "y": 16,
+            "sig": "144|-5542.7101"
+          },
+          "wall-n": {
+            "vis": true,
+            "y": 16,
+            "sig": "120|5120.4700"
+          },
+          "wall-w": {
+            "vis": true,
+            "y": 16,
+            "sig": "144|-2793.3500"
+          },
+          "wall-e": {
+            "vis": true,
+            "y": 16,
+            "sig": "144|1598.6500"
+          },
+          "arcade": {
+            "vis": true,
+            "y": 8,
+            "sig": "2688|81069.0652"
+          },
+          "chamber": {
+            "vis": true,
+            "y": 0,
+            "sig": "72|-420.8800"
+          },
+          "hujurat": {
+            "vis": true,
+            "y": 0,
+            "sig": "600|16411.5499"
+          },
+          "palmtrunk": {
+            "vis": true,
+            "y": 0,
+            "sig": "364|11138.3365"
+          },
+          "roof": {
+            "vis": true,
+            "y": 34,
+            "sig": "768|23963.2201"
+          },
+          "misc": {
+            "vis": true,
+            "y": 0,
+            "sig": "96|-493.6200"
+          }
+        }
+      },
+      "plate": "mosque/teardown-before-era1-open-portrait.jpg",
+      "consoleErrors": []
+    },
+    {
+      "era": 7,
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "closed": {
+        "tear": {
+          "open": false,
+          "amt": 0
+        },
+        "chamber": {
+          "inside": false,
+          "at": [
+            14.91,
+            2,
+            -10
+          ],
+          "centre": [
+            17.5,
+            2,
+            -10
+          ],
+          "look": [
+            22,
+            2,
+            -10
+          ],
+          "mode": "preset",
+          "keepOut": 5
+        },
+        "parts": {
+          "floor": {
+            "vis": true,
+            "y": 0,
+            "sig": "120|-420.9500"
+          },
+          "court": {
+            "vis": true,
+            "y": 0,
+            "sig": "24|1119.1000"
+          },
+          "halls": {
+            "vis": true,
+            "y": 0,
+            "sig": "120|8717.5000"
+          },
+          "trace": {
+            "vis": true,
+            "y": 0,
+            "sig": "576|1785.1202"
+          },
+          "wall-s": {
+            "vis": true,
+            "y": 0,
+            "sig": "888|-65342.2502"
+          },
+          "wall-n": {
+            "vis": true,
+            "y": 0,
+            "sig": "960|222043.7890"
+          },
+          "wall-w": {
+            "vis": true,
+            "y": 0,
+            "sig": "1056|31876.7498"
+          },
+          "wall-e": {
+            "vis": true,
+            "y": 0,
+            "sig": "1056|128044.7502"
+          },
+          "arcade": {
+            "vis": true,
+            "y": 0,
+            "sig": "74344|4699890.3400"
+          },
+          "chamber": {
+            "vis": true,
+            "y": 0,
+            "sig": "72|-376.8800"
+          },
+          "suffah": {
+            "vis": true,
+            "y": 0,
+            "sig": "208|47145.4500"
+          },
+          "roof": {
+            "vis": true,
+            "y": 0,
+            "sig": "4848|459314.2617"
+          },
+          "minarets": {
+            "vis": true,
+            "y": 0,
+            "sig": "2596|308424.7430"
+          }
+        }
+      },
+      "open": {
+        "tear": {
+          "open": true,
+          "amt": 0
+        }
+      },
+      "opened": {
+        "tear": {
+          "open": true,
+          "amt": 1
+        },
+        "chamber": {
+          "inside": true,
+          "at": [
+            17.5,
+            2,
+            -10
+          ],
+          "centre": [
+            17.5,
+            2,
+            -10
+          ],
+          "look": [
+            22,
+            2,
+            -10
+          ],
+          "mode": "preset",
+          "keepOut": 5
+        },
+        "parts": {
+          "floor": {
+            "vis": true,
+            "y": 0,
+            "sig": "120|-420.9500"
+          },
+          "court": {
+            "vis": true,
+            "y": 0,
+            "sig": "24|1119.1000"
+          },
+          "halls": {
+            "vis": true,
+            "y": 0,
+            "sig": "120|8717.5000"
+          },
+          "trace": {
+            "vis": true,
+            "y": 0,
+            "sig": "576|1785.1202"
+          },
+          "wall-s": {
+            "vis": true,
+            "y": 16,
+            "sig": "888|-65342.2502"
+          },
+          "wall-n": {
+            "vis": true,
+            "y": 16,
+            "sig": "960|222043.7890"
+          },
+          "wall-w": {
+            "vis": true,
+            "y": 16,
+            "sig": "1056|31876.7498"
+          },
+          "wall-e": {
+            "vis": true,
+            "y": 16,
+            "sig": "1056|128044.7502"
+          },
+          "arcade": {
+            "vis": true,
+            "y": 8,
+            "sig": "74344|4699890.3400"
+          },
+          "chamber": {
+            "vis": true,
+            "y": 0,
+            "sig": "72|-376.8800"
+          },
+          "suffah": {
+            "vis": true,
+            "y": 0,
+            "sig": "208|47145.4500"
+          },
+          "roof": {
+            "vis": true,
+            "y": 34,
+            "sig": "4848|459314.2617"
+          },
+          "minarets": {
+            "vis": true,
+            "y": 0,
+            "sig": "2596|308424.7430"
+          }
+        }
+      },
+      "plate": "mosque/teardown-before-era7-open-portrait.jpg",
+      "consoleErrors": []
+    },
+    {
+      "era": 11,
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "closed": {
+        "tear": {
+          "open": false,
+          "amt": 0
+        },
+        "chamber": {
+          "inside": false,
+          "at": [
+            14.91,
+            2,
+            -10
+          ],
+          "centre": [
+            17.5,
+            2,
+            -10
+          ],
+          "look": [
+            22,
+            2,
+            -10
+          ],
+          "mode": "preset",
+          "keepOut": 6
+        },
+        "parts": {
+          "floor": {
+            "vis": true,
+            "y": -1.95,
+            "sig": "120|605.0502"
+          },
+          "plaza": {
+            "vis": true,
+            "y": -1.97,
+            "sig": "120|8585.6003"
+          },
+          "court": {
+            "vis": true,
+            "y": -2.07,
+            "sig": "24|2285.1000"
+          },
+          "halls": {
+            "vis": true,
+            "y": -2.13,
+            "sig": "144|13598.6000"
+          },
+          "trace": {
+            "vis": true,
+            "y": -2.14,
+            "sig": "960|24214.4002"
+          },
+          "wall-s": {
+            "vis": true,
+            "y": -29.67,
+            "sig": "1828|-71899.1166"
+          },
+          "wall-n": {
+            "vis": true,
+            "y": -29.67,
+            "sig": "2057|701027.2945"
+          },
+          "wall-w": {
+            "vis": true,
+            "y": -29.67,
+            "sig": "1913|86384.5995"
+          },
+          "wall-e": {
+            "vis": true,
+            "y": -29.67,
+            "sig": "1913|489956.5988"
+          },
+          "arcade": {
+            "vis": true,
+            "y": -26,
+            "sig": "169425|16824285.7361"
+          },
+          "chamber": {
+            "vis": true,
+            "y": -5.96,
+            "sig": "528|-3748.8201"
+          },
+          "suffah": {
+            "vis": true,
+            "y": -5.18,
+            "sig": "208|62825.4503"
+          },
+          "minbar": {
+            "vis": true,
+            "y": -3.7,
+            "sig": "144|-6427.3000"
+          },
+          "figures": {
+            "vis": true,
+            "y": -3.38,
+            "sig": "46360|437603.2221"
+          },
+          "roof": {
+            "vis": true,
+            "y": -27.1,
+            "sig": "7536|1150267.8849"
+          },
+          "dome": {
+            "vis": true,
+            "y": -41.81,
+            "sig": "1096|46315.4494"
+          },
+          "slide": {
+            "vis": true,
+            "y": -30.57,
+            "sig": "15051|2441957.7627"
+          },
+          "minarets": {
+            "vis": true,
+            "y": -103.17,
+            "sig": "7690|1836857.7956"
+          },
+          "umbrellas": {
+            "vis": true,
+            "y": -19.4,
+            "sig": "1120|152914.2099"
+          },
+          "city": {
+            "vis": true,
+            "y": -245.54,
+            "sig": "465|-385113.0088"
+          }
+        }
+      },
+      "open": {
+        "tear": {
+          "open": true,
+          "amt": 0
+        }
+      },
+      "opened": {
+        "tear": {
+          "open": true,
+          "amt": 1
+        },
+        "chamber": {
+          "inside": true,
+          "at": [
+            17.5,
+            2,
+            -10
+          ],
+          "centre": [
+            17.5,
+            2,
+            -10
+          ],
+          "look": [
+            22,
+            2,
+            -10
+          ],
+          "mode": "preset",
+          "keepOut": 6
+        },
+        "parts": {
+          "floor": {
+            "vis": true,
+            "y": 0,
+            "sig": "120|605.0502"
+          },
+          "plaza": {
+            "vis": true,
+            "y": 0,
+            "sig": "120|8585.6003"
+          },
+          "court": {
+            "vis": true,
+            "y": 0,
+            "sig": "24|2285.1000"
+          },
+          "halls": {
+            "vis": true,
+            "y": 0,
+            "sig": "144|13598.6000"
+          },
+          "trace": {
+            "vis": true,
+            "y": 0,
+            "sig": "960|24214.4002"
+          },
+          "wall-s": {
+            "vis": true,
+            "y": 16,
+            "sig": "1828|-71899.1166"
+          },
+          "wall-n": {
+            "vis": true,
+            "y": 16,
+            "sig": "2057|701027.2945"
+          },
+          "wall-w": {
+            "vis": true,
+            "y": 16,
+            "sig": "1913|86384.5995"
+          },
+          "wall-e": {
+            "vis": true,
+            "y": 16,
+            "sig": "1913|489956.5988"
+          },
+          "arcade": {
+            "vis": true,
+            "y": 8,
+            "sig": "169425|16824285.7361"
+          },
+          "chamber": {
+            "vis": true,
+            "y": 0,
+            "sig": "528|-3748.8201"
+          },
+          "suffah": {
+            "vis": true,
+            "y": 0,
+            "sig": "208|62825.4503"
+          },
+          "minbar": {
+            "vis": true,
+            "y": 0,
+            "sig": "144|-6427.3000"
+          },
+          "figures": {
+            "vis": true,
+            "y": 0,
+            "sig": "46360|437603.2221"
+          },
+          "roof": {
+            "vis": true,
+            "y": 34,
+            "sig": "7536|1150267.8849"
+          },
+          "dome": {
+            "vis": true,
+            "y": 34,
+            "sig": "1096|46315.4494"
+          },
+          "slide": {
+            "vis": true,
+            "y": 34,
+            "sig": "15051|2441957.7627"
+          },
+          "minarets": {
+            "vis": true,
+            "y": 0,
+            "sig": "7690|1836857.7956"
+          },
+          "umbrellas": {
+            "vis": true,
+            "y": 0,
+            "sig": "1120|152914.2099"
+          },
+          "city": {
+            "vis": true,
+            "y": 0,
+            "sig": "465|-385113.0088"
+          }
+        }
+      },
+      "plate": "mosque/teardown-before-era11-open-portrait.jpg",
+      "consoleErrors": []
+    }
+  ]
+}

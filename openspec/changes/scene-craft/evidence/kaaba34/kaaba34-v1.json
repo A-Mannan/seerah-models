@@ -1,0 +1,770 @@
+{
+  "mode": "v1",
+  "head": {
+    "makkahJsSha256": "07366de114af0a4f70d7a3d41dc7a4c601201e5230c49e491190f462186359b9",
+    "candidateSha256": "452419b46a779ba3297d81010552b7a50591a3f20a4d1c33b563b626f28276fe",
+    "ledgerSha256": "78ac92409be235f5eab812047b306b00c1fe138b161061501a94d2ea6bd9d724"
+  },
+  "rows": [
+    {
+      "mode": "v1",
+      "shot": "ne",
+      "kind": "close",
+      "viewport": "desk",
+      "plate": "kaaba34/kaaba34-v1-ne-close-desk.jpg",
+      "consoleErrors": [],
+      "camera": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          22,
+          10,
+          26
+        ],
+        "l": [
+          0,
+          5.5,
+          0
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          5.5,
+          0
+        ],
+        "r": 34.4,
+        "az": 0.87,
+        "pol": 1.44,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "render": {
+        "calls": 105,
+        "tris": 1652192,
+        "geoms": 178
+      },
+      "kaaba": {
+        "meshes": 1,
+        "triangles": 1176,
+        "vertices": 757,
+        "materials": 1,
+        "textures": 0,
+        "closedDoor": true,
+        "features": {
+          "closed": true,
+          "interior": false,
+          "idols": false,
+          "mizab": false,
+          "cornerFrame": false,
+          "roofTrim": false,
+          "doorBoss": false,
+          "inscriptions": false
+        },
+        "validation": {
+          "body": {
+            "triangles": 720,
+            "vertices": 362,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateTriangles": 0,
+            "watertight": true,
+            "signedVolume": 1506.8848760031033
+          },
+          "doorSurfaceZ": 6.260923155638388,
+          "curtainSurfaceZ": 6.236430037678642,
+          "baseContactY": 0.22
+        },
+        "bounds": {
+          "min": [
+            -5.92,
+            0.08,
+            -6.42
+          ],
+          "max": [
+            5.92,
+            11.1,
+            6.42
+          ],
+          "size": [
+            11.84,
+            11.02,
+            12.84
+          ]
+        }
+      }
+    },
+    {
+      "mode": "v1",
+      "shot": "nw",
+      "kind": "close",
+      "viewport": "desk",
+      "plate": "kaaba34/kaaba34-v1-nw-close-desk.jpg",
+      "consoleErrors": [],
+      "camera": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          -22,
+          10,
+          26
+        ],
+        "l": [
+          0,
+          5.5,
+          0
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          5.5,
+          0
+        ],
+        "r": 34.4,
+        "az": 2.27,
+        "pol": 1.44,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "render": {
+        "calls": 104,
+        "tris": 1652526,
+        "geoms": 178
+      },
+      "kaaba": {
+        "meshes": 1,
+        "triangles": 1176,
+        "vertices": 757,
+        "materials": 1,
+        "textures": 0,
+        "closedDoor": true,
+        "features": {
+          "closed": true,
+          "interior": false,
+          "idols": false,
+          "mizab": false,
+          "cornerFrame": false,
+          "roofTrim": false,
+          "doorBoss": false,
+          "inscriptions": false
+        },
+        "validation": {
+          "body": {
+            "triangles": 720,
+            "vertices": 362,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateTriangles": 0,
+            "watertight": true,
+            "signedVolume": 1506.8848760031033
+          },
+          "doorSurfaceZ": 6.260923155638388,
+          "curtainSurfaceZ": 6.236430037678642,
+          "baseContactY": 0.22
+        },
+        "bounds": {
+          "min": [
+            -5.92,
+            0.08,
+            -6.42
+          ],
+          "max": [
+            5.92,
+            11.1,
+            6.42
+          ],
+          "size": [
+            11.84,
+            11.02,
+            12.84
+          ]
+        }
+      }
+    },
+    {
+      "mode": "v1",
+      "shot": "se",
+      "kind": "close",
+      "viewport": "desk",
+      "plate": "kaaba34/kaaba34-v1-se-close-desk.jpg",
+      "consoleErrors": [],
+      "camera": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          22,
+          10,
+          -26
+        ],
+        "l": [
+          0,
+          5.5,
+          0
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          5.5,
+          0
+        ],
+        "r": 34.4,
+        "az": -0.87,
+        "pol": 1.44,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "render": {
+        "calls": 156,
+        "tris": 1654450,
+        "geoms": 178
+      },
+      "kaaba": {
+        "meshes": 1,
+        "triangles": 1176,
+        "vertices": 757,
+        "materials": 1,
+        "textures": 0,
+        "closedDoor": true,
+        "features": {
+          "closed": true,
+          "interior": false,
+          "idols": false,
+          "mizab": false,
+          "cornerFrame": false,
+          "roofTrim": false,
+          "doorBoss": false,
+          "inscriptions": false
+        },
+        "validation": {
+          "body": {
+            "triangles": 720,
+            "vertices": 362,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateTriangles": 0,
+            "watertight": true,
+            "signedVolume": 1506.8848760031033
+          },
+          "doorSurfaceZ": 6.260923155638388,
+          "curtainSurfaceZ": 6.236430037678642,
+          "baseContactY": 0.22
+        },
+        "bounds": {
+          "min": [
+            -5.92,
+            0.08,
+            -6.42
+          ],
+          "max": [
+            5.92,
+            11.1,
+            6.42
+          ],
+          "size": [
+            11.84,
+            11.02,
+            12.84
+          ]
+        }
+      }
+    },
+    {
+      "mode": "v1",
+      "shot": "sw",
+      "kind": "close",
+      "viewport": "desk",
+      "plate": "kaaba34/kaaba34-v1-sw-close-desk.jpg",
+      "consoleErrors": [],
+      "camera": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          -22,
+          10,
+          -26
+        ],
+        "l": [
+          0,
+          5.5,
+          0
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          5.5,
+          0
+        ],
+        "r": 34.4,
+        "az": -2.27,
+        "pol": 1.44,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "render": {
+        "calls": 102,
+        "tris": 1652166,
+        "geoms": 178
+      },
+      "kaaba": {
+        "meshes": 1,
+        "triangles": 1176,
+        "vertices": 757,
+        "materials": 1,
+        "textures": 0,
+        "closedDoor": true,
+        "features": {
+          "closed": true,
+          "interior": false,
+          "idols": false,
+          "mizab": false,
+          "cornerFrame": false,
+          "roofTrim": false,
+          "doorBoss": false,
+          "inscriptions": false
+        },
+        "validation": {
+          "body": {
+            "triangles": 720,
+            "vertices": 362,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateTriangles": 0,
+            "watertight": true,
+            "signedVolume": 1506.8848760031033
+          },
+          "doorSurfaceZ": 6.260923155638388,
+          "curtainSurfaceZ": 6.236430037678642,
+          "baseContactY": 0.22
+        },
+        "bounds": {
+          "min": [
+            -5.92,
+            0.08,
+            -6.42
+          ],
+          "max": [
+            5.92,
+            11.1,
+            6.42
+          ],
+          "size": [
+            11.84,
+            11.02,
+            12.84
+          ]
+        }
+      }
+    },
+    {
+      "mode": "v1",
+      "shot": "ne",
+      "kind": "close",
+      "viewport": "phone",
+      "plate": "kaaba34/kaaba34-v1-ne-close-phone.jpg",
+      "consoleErrors": [],
+      "camera": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          30.8,
+          11.5,
+          36.4
+        ],
+        "l": [
+          0,
+          5.5,
+          0
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          5.5,
+          0
+        ],
+        "r": 48.1,
+        "az": 0.87,
+        "pol": 1.45,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "render": {
+        "calls": 105,
+        "tris": 1087946,
+        "geoms": 172
+      },
+      "kaaba": {
+        "meshes": 1,
+        "triangles": 1176,
+        "vertices": 757,
+        "materials": 1,
+        "textures": 0,
+        "closedDoor": true,
+        "features": {
+          "closed": true,
+          "interior": false,
+          "idols": false,
+          "mizab": false,
+          "cornerFrame": false,
+          "roofTrim": false,
+          "doorBoss": false,
+          "inscriptions": false
+        },
+        "validation": {
+          "body": {
+            "triangles": 720,
+            "vertices": 362,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateTriangles": 0,
+            "watertight": true,
+            "signedVolume": 1506.8848760031033
+          },
+          "doorSurfaceZ": 6.260923155638388,
+          "curtainSurfaceZ": 6.236430037678642,
+          "baseContactY": 0.22
+        },
+        "bounds": {
+          "min": [
+            -5.92,
+            0.08,
+            -6.42
+          ],
+          "max": [
+            5.92,
+            11.1,
+            6.42
+          ],
+          "size": [
+            11.84,
+            11.02,
+            12.84
+          ]
+        }
+      }
+    },
+    {
+      "mode": "v1",
+      "shot": "nw",
+      "kind": "close",
+      "viewport": "phone",
+      "plate": "kaaba34/kaaba34-v1-nw-close-phone.jpg",
+      "consoleErrors": [],
+      "camera": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          -30.8,
+          11.5,
+          36.4
+        ],
+        "l": [
+          0,
+          5.5,
+          0
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          5.5,
+          0
+        ],
+        "r": 48.1,
+        "az": 2.27,
+        "pol": 1.45,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "render": {
+        "calls": 103,
+        "tris": 1088518,
+        "geoms": 172
+      },
+      "kaaba": {
+        "meshes": 1,
+        "triangles": 1176,
+        "vertices": 757,
+        "materials": 1,
+        "textures": 0,
+        "closedDoor": true,
+        "features": {
+          "closed": true,
+          "interior": false,
+          "idols": false,
+          "mizab": false,
+          "cornerFrame": false,
+          "roofTrim": false,
+          "doorBoss": false,
+          "inscriptions": false
+        },
+        "validation": {
+          "body": {
+            "triangles": 720,
+            "vertices": 362,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateTriangles": 0,
+            "watertight": true,
+            "signedVolume": 1506.8848760031033
+          },
+          "doorSurfaceZ": 6.260923155638388,
+          "curtainSurfaceZ": 6.236430037678642,
+          "baseContactY": 0.22
+        },
+        "bounds": {
+          "min": [
+            -5.92,
+            0.08,
+            -6.42
+          ],
+          "max": [
+            5.92,
+            11.1,
+            6.42
+          ],
+          "size": [
+            11.84,
+            11.02,
+            12.84
+          ]
+        }
+      }
+    },
+    {
+      "mode": "v1",
+      "shot": "se",
+      "kind": "close",
+      "viewport": "phone",
+      "plate": "kaaba34/kaaba34-v1-se-close-phone.jpg",
+      "consoleErrors": [],
+      "camera": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          30.8,
+          11.5,
+          -36.4
+        ],
+        "l": [
+          0,
+          5.5,
+          0
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          5.5,
+          0
+        ],
+        "r": 48.1,
+        "az": -0.87,
+        "pol": 1.45,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "render": {
+        "calls": 121,
+        "tris": 1089206,
+        "geoms": 176
+      },
+      "kaaba": {
+        "meshes": 1,
+        "triangles": 1176,
+        "vertices": 757,
+        "materials": 1,
+        "textures": 0,
+        "closedDoor": true,
+        "features": {
+          "closed": true,
+          "interior": false,
+          "idols": false,
+          "mizab": false,
+          "cornerFrame": false,
+          "roofTrim": false,
+          "doorBoss": false,
+          "inscriptions": false
+        },
+        "validation": {
+          "body": {
+            "triangles": 720,
+            "vertices": 362,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateTriangles": 0,
+            "watertight": true,
+            "signedVolume": 1506.8848760031033
+          },
+          "doorSurfaceZ": 6.260923155638388,
+          "curtainSurfaceZ": 6.236430037678642,
+          "baseContactY": 0.22
+        },
+        "bounds": {
+          "min": [
+            -5.92,
+            0.08,
+            -6.42
+          ],
+          "max": [
+            5.92,
+            11.1,
+            6.42
+          ],
+          "size": [
+            11.84,
+            11.02,
+            12.84
+          ]
+        }
+      }
+    },
+    {
+      "mode": "v1",
+      "shot": "sw",
+      "kind": "close",
+      "viewport": "phone",
+      "plate": "kaaba34/kaaba34-v1-sw-close-phone.jpg",
+      "consoleErrors": [],
+      "camera": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          -30.8,
+          11.5,
+          -36.4
+        ],
+        "l": [
+          0,
+          5.5,
+          0
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          5.5,
+          0
+        ],
+        "r": 48.1,
+        "az": -2.27,
+        "pol": 1.45,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "render": {
+        "calls": 101,
+        "tris": 1087894,
+        "geoms": 176
+      },
+      "kaaba": {
+        "meshes": 1,
+        "triangles": 1176,
+        "vertices": 757,
+        "materials": 1,
+        "textures": 0,
+        "closedDoor": true,
+        "features": {
+          "closed": true,
+          "interior": false,
+          "idols": false,
+          "mizab": false,
+          "cornerFrame": false,
+          "roofTrim": false,
+          "doorBoss": false,
+          "inscriptions": false
+        },
+        "validation": {
+          "body": {
+            "triangles": 720,
+            "vertices": 362,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "degenerateTriangles": 0,
+            "watertight": true,
+            "signedVolume": 1506.8848760031033
+          },
+          "doorSurfaceZ": 6.260923155638388,
+          "curtainSurfaceZ": 6.236430037678642,
+          "baseContactY": 0.22
+        },
+        "bounds": {
+          "min": [
+            -5.92,
+            0.08,
+            -6.42
+          ],
+          "max": [
+            5.92,
+            11.1,
+            6.42
+          ],
+          "size": [
+            11.84,
+            11.02,
+            12.84
+          ]
+        }
+      }
+    }
+  ]
+}

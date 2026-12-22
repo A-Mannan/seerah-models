@@ -1,0 +1,800 @@
+{
+  "mode": "before",
+  "date": "2026-12-10T06:30:50.331Z",
+  "builderSha256": "e3620a4ee17262491041d824d06d79d5fa320501539e9a73f78a10b0285b22fa",
+  "probeSha256": "f965f6d1722be70108e4385745b9d3cbff6beffee0f9d7253510090b2fe432e7",
+  "engineSha256": "89172848acfe91c7575f156366b93d24a441e3290c06665f81e51c16adc40a5e",
+  "note": "Private veg2b acacia staging only. Scrub/reeds are carried forward unchanged from veg2; palms are intentionally unchanged.",
+  "routes": {
+    "hijrah": {
+      "page": "hijrah",
+      "sourceSha256": "80cfe7f3005fa8a073a1bea855514ef92fe27ba425be94987ad705173db73817",
+      "rows": [
+        {
+          "shot": "acacia",
+          "viewport": {
+            "id": "desk",
+            "width": 1440,
+            "height": 900,
+            "mobile": false
+          },
+          "plate": "landscape/veg2b-before-hijrah-acacia-desk.jpg",
+          "camera": {
+            "p": [
+              -268,
+              4.02770380769424,
+              70
+            ],
+            "l": [
+              -278,
+              5.03432983049037,
+              60
+            ]
+          },
+          "render": {
+            "calls": 29,
+            "tris": 556760,
+            "geoms": 37
+          },
+          "palms": {
+            "engine": 0,
+            "grove": 0,
+            "datePalm": 144,
+            "total": 144
+          },
+          "veg": null,
+          "probe": {
+            "scrub": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            },
+            "reeds": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            },
+            "acacia": {
+              "count": 8,
+              "errorMin": -0.397356,
+              "errorMax": -0.30201,
+              "positions": [
+                [
+                  null,
+                  -201,
+                  157
+                ],
+                [
+                  null,
+                  -278,
+                  60
+                ],
+                [
+                  null,
+                  -30,
+                  210
+                ],
+                [
+                  null,
+                  -140,
+                  60
+                ],
+                [
+                  null,
+                  -236,
+                  -80
+                ],
+                [
+                  null,
+                  24,
+                  -216
+                ],
+                [
+                  null,
+                  120,
+                  -286
+                ],
+                [
+                  null,
+                  -250,
+                  8
+                ]
+              ]
+            }
+          },
+          "probePositionHash": "b0aa9bac6b69c7a3",
+          "instancedVeg": [],
+          "consoleErrors": []
+        },
+        {
+          "shot": "acacia-field",
+          "viewport": {
+            "id": "desk",
+            "width": 1440,
+            "height": 900,
+            "mobile": false
+          },
+          "plate": "landscape/veg2b-before-hijrah-acacia-field-desk.jpg",
+          "camera": {
+            "p": [
+              -258,
+              3.961946189562282,
+              82
+            ],
+            "l": [
+              -274,
+              4.495250051249137,
+              66
+            ]
+          },
+          "render": {
+            "calls": 29,
+            "tris": 556760,
+            "geoms": 37
+          },
+          "palms": {
+            "engine": 0,
+            "grove": 0,
+            "datePalm": 144,
+            "total": 144
+          },
+          "veg": null,
+          "probe": {
+            "scrub": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            },
+            "reeds": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            },
+            "acacia": {
+              "count": 8,
+              "errorMin": -0.397356,
+              "errorMax": -0.30201,
+              "positions": [
+                [
+                  null,
+                  -201,
+                  157
+                ],
+                [
+                  null,
+                  -278,
+                  60
+                ],
+                [
+                  null,
+                  -30,
+                  210
+                ],
+                [
+                  null,
+                  -140,
+                  60
+                ],
+                [
+                  null,
+                  -236,
+                  -80
+                ],
+                [
+                  null,
+                  24,
+                  -216
+                ],
+                [
+                  null,
+                  120,
+                  -286
+                ],
+                [
+                  null,
+                  -250,
+                  8
+                ]
+              ]
+            }
+          },
+          "probePositionHash": "b0aa9bac6b69c7a3",
+          "instancedVeg": [],
+          "consoleErrors": []
+        },
+        {
+          "shot": "palms",
+          "viewport": {
+            "id": "desk",
+            "width": 1440,
+            "height": 900,
+            "mobile": false
+          },
+          "plate": "landscape/veg2b-before-hijrah-palms-desk.jpg",
+          "camera": {
+            "p": [
+              -260,
+              5.314041471920868,
+              65
+            ],
+            "l": [
+              -272.5,
+              8.2,
+              53.5
+            ]
+          },
+          "render": {
+            "calls": 29,
+            "tris": 556760,
+            "geoms": 38
+          },
+          "palms": {
+            "engine": 0,
+            "grove": 0,
+            "datePalm": 144,
+            "total": 144
+          },
+          "veg": null,
+          "probe": {
+            "scrub": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            },
+            "reeds": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            },
+            "acacia": {
+              "count": 8,
+              "errorMin": -0.397356,
+              "errorMax": -0.30201,
+              "positions": [
+                [
+                  null,
+                  -201,
+                  157
+                ],
+                [
+                  null,
+                  -278,
+                  60
+                ],
+                [
+                  null,
+                  -30,
+                  210
+                ],
+                [
+                  null,
+                  -140,
+                  60
+                ],
+                [
+                  null,
+                  -236,
+                  -80
+                ],
+                [
+                  null,
+                  24,
+                  -216
+                ],
+                [
+                  null,
+                  120,
+                  -286
+                ],
+                [
+                  null,
+                  -250,
+                  8
+                ]
+              ]
+            }
+          },
+          "probePositionHash": "b0aa9bac6b69c7a3",
+          "instancedVeg": [],
+          "consoleErrors": []
+        },
+        {
+          "shot": "quba-grove",
+          "viewport": {
+            "id": "desk",
+            "width": 1440,
+            "height": 900,
+            "mobile": false
+          },
+          "plate": "landscape/veg2b-before-hijrah-quba-grove-desk.jpg",
+          "camera": {
+            "p": [
+              42,
+              16.438947578535196,
+              -240
+            ],
+            "l": [
+              68,
+              16.36853955079313,
+              -268
+            ]
+          },
+          "render": {
+            "calls": 24,
+            "tris": 547694,
+            "geoms": 39
+          },
+          "palms": {
+            "engine": 0,
+            "grove": 0,
+            "datePalm": 144,
+            "total": 144
+          },
+          "veg": null,
+          "probe": {
+            "scrub": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            },
+            "reeds": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            },
+            "acacia": {
+              "count": 8,
+              "errorMin": -0.397356,
+              "errorMax": -0.30201,
+              "positions": [
+                [
+                  null,
+                  -201,
+                  157
+                ],
+                [
+                  null,
+                  -278,
+                  60
+                ],
+                [
+                  null,
+                  -30,
+                  210
+                ],
+                [
+                  null,
+                  -140,
+                  60
+                ],
+                [
+                  null,
+                  -236,
+                  -80
+                ],
+                [
+                  null,
+                  24,
+                  -216
+                ],
+                [
+                  null,
+                  120,
+                  -286
+                ],
+                [
+                  null,
+                  -250,
+                  8
+                ]
+              ]
+            }
+          },
+          "probePositionHash": "b0aa9bac6b69c7a3",
+          "instancedVeg": [],
+          "consoleErrors": []
+        },
+        {
+          "shot": "acacia",
+          "viewport": {
+            "id": "phone",
+            "width": 390,
+            "height": 844,
+            "mobile": true
+          },
+          "plate": "landscape/veg2b-before-hijrah-acacia-phone.jpg",
+          "camera": {
+            "p": [
+              -268,
+              4.02770380769424,
+              70
+            ],
+            "l": [
+              -278,
+              5.03432983049037,
+              60
+            ]
+          },
+          "render": {
+            "calls": 28,
+            "tris": 369068,
+            "geoms": 36
+          },
+          "palms": {
+            "engine": 0,
+            "grove": 0,
+            "datePalm": 98,
+            "total": 98
+          },
+          "veg": null,
+          "probe": {
+            "scrub": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            },
+            "reeds": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            },
+            "acacia": {
+              "count": 8,
+              "errorMin": -0.397356,
+              "errorMax": -0.30201,
+              "positions": [
+                [
+                  null,
+                  -201,
+                  157
+                ],
+                [
+                  null,
+                  -278,
+                  60
+                ],
+                [
+                  null,
+                  -30,
+                  210
+                ],
+                [
+                  null,
+                  -140,
+                  60
+                ],
+                [
+                  null,
+                  -236,
+                  -80
+                ],
+                [
+                  null,
+                  24,
+                  -216
+                ],
+                [
+                  null,
+                  120,
+                  -286
+                ],
+                [
+                  null,
+                  -250,
+                  8
+                ]
+              ]
+            }
+          },
+          "probePositionHash": "b0aa9bac6b69c7a3",
+          "instancedVeg": [],
+          "consoleErrors": []
+        },
+        {
+          "shot": "acacia-field",
+          "viewport": {
+            "id": "phone",
+            "width": 390,
+            "height": 844,
+            "mobile": true
+          },
+          "plate": "landscape/veg2b-before-hijrah-acacia-field-phone.jpg",
+          "camera": {
+            "p": [
+              -258,
+              3.961946189562282,
+              82
+            ],
+            "l": [
+              -274,
+              4.495250051249137,
+              66
+            ]
+          },
+          "render": {
+            "calls": 28,
+            "tris": 369068,
+            "geoms": 36
+          },
+          "palms": {
+            "engine": 0,
+            "grove": 0,
+            "datePalm": 98,
+            "total": 98
+          },
+          "veg": null,
+          "probe": {
+            "scrub": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            },
+            "reeds": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            },
+            "acacia": {
+              "count": 8,
+              "errorMin": -0.397356,
+              "errorMax": -0.30201,
+              "positions": [
+                [
+                  null,
+                  -201,
+                  157
+                ],
+                [
+                  null,
+                  -278,
+                  60
+                ],
+                [
+                  null,
+                  -30,
+                  210
+                ],
+                [
+                  null,
+                  -140,
+                  60
+                ],
+                [
+                  null,
+                  -236,
+                  -80
+                ],
+                [
+                  null,
+                  24,
+                  -216
+                ],
+                [
+                  null,
+                  120,
+                  -286
+                ],
+                [
+                  null,
+                  -250,
+                  8
+                ]
+              ]
+            }
+          },
+          "probePositionHash": "b0aa9bac6b69c7a3",
+          "instancedVeg": [],
+          "consoleErrors": []
+        },
+        {
+          "shot": "palms",
+          "viewport": {
+            "id": "phone",
+            "width": 390,
+            "height": 844,
+            "mobile": true
+          },
+          "plate": "landscape/veg2b-before-hijrah-palms-phone.jpg",
+          "camera": {
+            "p": [
+              -260,
+              5.314041471920868,
+              65
+            ],
+            "l": [
+              -272.5,
+              8.2,
+              53.5
+            ]
+          },
+          "render": {
+            "calls": 28,
+            "tris": 369068,
+            "geoms": 36
+          },
+          "palms": {
+            "engine": 0,
+            "grove": 0,
+            "datePalm": 98,
+            "total": 98
+          },
+          "veg": null,
+          "probe": {
+            "scrub": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            },
+            "reeds": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            },
+            "acacia": {
+              "count": 8,
+              "errorMin": -0.397356,
+              "errorMax": -0.30201,
+              "positions": [
+                [
+                  null,
+                  -201,
+                  157
+                ],
+                [
+                  null,
+                  -278,
+                  60
+                ],
+                [
+                  null,
+                  -30,
+                  210
+                ],
+                [
+                  null,
+                  -140,
+                  60
+                ],
+                [
+                  null,
+                  -236,
+                  -80
+                ],
+                [
+                  null,
+                  24,
+                  -216
+                ],
+                [
+                  null,
+                  120,
+                  -286
+                ],
+                [
+                  null,
+                  -250,
+                  8
+                ]
+              ]
+            }
+          },
+          "probePositionHash": "b0aa9bac6b69c7a3",
+          "instancedVeg": [],
+          "consoleErrors": []
+        },
+        {
+          "shot": "quba-grove",
+          "viewport": {
+            "id": "phone",
+            "width": 390,
+            "height": 844,
+            "mobile": true
+          },
+          "plate": "landscape/veg2b-before-hijrah-quba-grove-phone.jpg",
+          "camera": {
+            "p": [
+              42,
+              16.438947578535196,
+              -240
+            ],
+            "l": [
+              68,
+              16.36853955079313,
+              -268
+            ]
+          },
+          "render": {
+            "calls": 22,
+            "tris": 359976,
+            "geoms": 37
+          },
+          "palms": {
+            "engine": 0,
+            "grove": 0,
+            "datePalm": 98,
+            "total": 98
+          },
+          "veg": null,
+          "probe": {
+            "scrub": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            },
+            "reeds": {
+              "count": 0,
+              "errorMin": null,
+              "errorMax": null,
+              "positions": []
+            },
+            "acacia": {
+              "count": 8,
+              "errorMin": -0.397356,
+              "errorMax": -0.30201,
+              "positions": [
+                [
+                  null,
+                  -201,
+                  157
+                ],
+                [
+                  null,
+                  -278,
+                  60
+                ],
+                [
+                  null,
+                  -30,
+                  210
+                ],
+                [
+                  null,
+                  -140,
+                  60
+                ],
+                [
+                  null,
+                  -236,
+                  -80
+                ],
+                [
+                  null,
+                  24,
+                  -216
+                ],
+                [
+                  null,
+                  120,
+                  -286
+                ],
+                [
+                  null,
+                  -250,
+                  8
+                ]
+              ]
+            }
+          },
+          "probePositionHash": "b0aa9bac6b69c7a3",
+          "instancedVeg": [],
+          "consoleErrors": []
+        }
+      ]
+    }
+  }
+}

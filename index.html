@@ -4,23 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>The Seerah Atlas · the Hijrah, Badr, Uhud, Khandaq, Khaybar, Muʿtah, Makkah, Ḥunayn, the Prophet's Mosque and the Kaaba in 3D</title>
-<meta name="description" content="The Hijrah, the seven battles, al-Masjid an-Nabawī and the Kaaba as interactive 3D models. Enter the field, orbit the ground, and follow the road, the day, or fourteen centuries of one building and the House at the centre of Makkah. Ten models live, 1 AH to today.">
+<meta name="description" content="The Hijrah, the seven battles, al-Masjid an-Nabawī and the Kaaba as interactive 3D models. Enter the field, orbit the ground, and follow the road, the day, or fourteen centuries of one building and the House at the centre of Makkah. Badr and the Kaaba are open now; the other eight fields are being rebuilt.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#d9d8d1">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Seerah Atlas">
-<meta property="og:description" content="The life of the Prophet ﷺ, mapped in 3D. Ten models live: the Hijrah, Badr, Uhud, Khandaq, Khaybar, Muʿtah, Makkah, Ḥunayn, al-Masjid an-Nabawī across fourteen centuries and the Kaaba through time.">
-<meta property="og:image" content="assets/landing/img/badr-day-2-1400.webp">
+<meta property="og:description" content="The life of the Prophet ﷺ, mapped in 3D. Badr and the Kaaba are open now; the Hijrah, the battles, al-Masjid an-Nabawī and the House through time are being rebuilt.">
+<meta property="og:image" content="assets/landing/img/badr-day-2-1400.webp?v=20261222i">
 <meta property="og:image:alt" content="The field of Badr at dawn, rendered as a 3D terrain model.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/landing/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/landing/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/landing/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/landing/fonts/amiri.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/landing/img/badr-day-2-1400.webp" imagesrcset="assets/landing/img/badr-day-2-800.webp 800w, assets/landing/img/badr-day-2-1400.webp 1400w" imagesizes="(min-width: 1200px) 67vw, 100vw" fetchpriority="high">
+<link rel="preload" as="image" href="assets/landing/img/badr-day-2-1400.webp?v=20261222i" imagesrcset="assets/landing/img/badr-day-2-800.webp?v=20261222i 800w, assets/landing/img/badr-day-2-1400.webp?v=20261222i 1400w" imagesizes="(min-width: 1200px) 67vw, 100vw" fetchpriority="high">
 <link rel="stylesheet" href="assets/landing/fonts/fonts.css">
-<link rel="stylesheet" href="assets/landing/css/landing.css?v=20261222h">
-<link rel="stylesheet" href="app/css/hijaz-map.css?v=20261222h">
+<link rel="stylesheet" href="assets/landing/css/landing.css?v=20261222i">
+<link rel="stylesheet" href="app/css/hijaz-map.css?v=20261222i">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -31,16 +31,16 @@
   <div class="stage" aria-hidden="true">
     <div class="stage-track" id="stageTrack" tabindex="-1">
       <div class="stage-layer stage-layer--hijrah" data-field="hijrah">
-        <img src="assets/landing/img/hijrah-field-1400.webp?v=20261222h" srcset="assets/landing/img/hijrah-field-800.webp?v=20261222h 800w, assets/landing/img/hijrah-field-1400.webp?v=20261222h 1400w" sizes="(min-width: 1200px) 67vw, 100vw" width="1400" height="875" alt="" loading="lazy" decoding="async">
+        <img src="assets/landing/img/hijrah-field-1400.webp?v=20261222i" srcset="assets/landing/img/hijrah-field-800.webp?v=20261222i 800w, assets/landing/img/hijrah-field-1400.webp?v=20261222i 1400w" sizes="(min-width: 1200px) 67vw, 100vw" width="1400" height="875" alt="" loading="lazy" decoding="async">
       </div>
 
       <div class="stage-layer stage-layer--badr" data-field="badr">
-        <img class="day-frame" data-frame="0" src="assets/landing/img/badr-day-0-1400.webp" srcset="assets/landing/img/badr-day-0-800.webp 800w, assets/landing/img/badr-day-0-1400.webp 1400w" sizes="(min-width: 1200px) 67vw, 100vw" width="1400" height="875" alt="" loading="lazy" decoding="async">
-        <img class="day-frame" data-frame="1" src="assets/landing/img/badr-day-1-1400.webp" srcset="assets/landing/img/badr-day-1-800.webp 800w, assets/landing/img/badr-day-1-1400.webp 1400w" sizes="(min-width: 1200px) 67vw, 100vw" width="1400" height="875" alt="" loading="lazy" decoding="async">
-        <img class="day-frame is-on" data-frame="2" src="assets/landing/img/badr-day-2-1400.webp" srcset="assets/landing/img/badr-day-2-800.webp 800w, assets/landing/img/badr-day-2-1400.webp 1400w" sizes="(min-width: 1200px) 67vw, 100vw" width="1400" height="875" alt="" fetchpriority="high" decoding="async">
-        <img class="day-frame" data-frame="3" src="assets/landing/img/badr-day-3-1400.webp" srcset="assets/landing/img/badr-day-3-800.webp 800w, assets/landing/img/badr-day-3-1400.webp 1400w" sizes="(min-width: 1200px) 67vw, 100vw" width="1400" height="875" alt="" loading="lazy" decoding="async">
-        <img class="day-frame" data-frame="4" src="assets/landing/img/badr-day-4-1400.webp" srcset="assets/landing/img/badr-day-4-800.webp 800w, assets/landing/img/badr-day-4-1400.webp 1400w" sizes="(min-width: 1200px) 67vw, 100vw" width="1400" height="875" alt="" loading="lazy" decoding="async">
-        <img class="day-frame" data-frame="5" src="assets/landing/img/badr-day-5-1400.webp" srcset="assets/landing/img/badr-day-5-800.webp 800w, assets/landing/img/badr-day-5-1400.webp 1400w" sizes="(min-width: 1200px) 67vw, 100vw" width="1400" height="875" alt="" loading="lazy" decoding="async">
+        <img class="day-frame" data-frame="0" src="assets/landing/img/badr-day-0-1400.webp?v=20261222i" srcset="assets/landing/img/badr-day-0-800.webp?v=20261222i 800w, assets/landing/img/badr-day-0-1400.webp?v=20261222i 1400w" sizes="(min-width: 1200px) 67vw, 100vw" width="1400" height="875" alt="" loading="lazy" decoding="async">
+        <img class="day-frame" data-frame="1" src="assets/landing/img/badr-day-1-1400.webp?v=20261222i" srcset="assets/landing/img/badr-day-1-800.webp?v=20261222i 800w, assets/landing/img/badr-day-1-1400.webp?v=20261222i 1400w" sizes="(min-width: 1200px) 67vw, 100vw" width="1400" height="875" alt="" loading="lazy" decoding="async">
+        <img class="day-frame is-on" data-frame="2" src="assets/landing/img/badr-day-2-1400.webp?v=20261222i" srcset="assets/landing/img/badr-day-2-800.webp?v=20261222i 800w, assets/landing/img/badr-day-2-1400.webp?v=20261222i 1400w" sizes="(min-width: 1200px) 67vw, 100vw" width="1400" height="875" alt="" fetchpriority="high" decoding="async">
+        <img class="day-frame" data-frame="3" src="assets/landing/img/badr-day-3-1400.webp?v=20261222i" srcset="assets/landing/img/badr-day-3-800.webp?v=20261222i 800w, assets/landing/img/badr-day-3-1400.webp?v=20261222i 1400w" sizes="(min-width: 1200px) 67vw, 100vw" width="1400" height="875" alt="" loading="lazy" decoding="async">
+        <img class="day-frame" data-frame="4" src="assets/landing/img/badr-day-4-1400.webp?v=20261222i" srcset="assets/landing/img/badr-day-4-800.webp?v=20261222i 800w, assets/landing/img/badr-day-4-1400.webp?v=20261222i 1400w" sizes="(min-width: 1200px) 67vw, 100vw" width="1400" height="875" alt="" loading="lazy" decoding="async">
+        <img class="day-frame" data-frame="5" src="assets/landing/img/badr-day-5-1400.webp?v=20261222i" srcset="assets/landing/img/badr-day-5-800.webp?v=20261222i 800w, assets/landing/img/badr-day-5-1400.webp?v=20261222i 1400w" sizes="(min-width: 1200px) 67vw, 100vw" width="1400" height="875" alt="" loading="lazy" decoding="async">
       </div>
 
       <div class="stage-layer stage-layer--uhud" data-field="uhud">
@@ -72,7 +72,7 @@
       </div>
 
       <div class="stage-layer stage-layer--kaaba" data-field="kaaba">
-        <img src="assets/landing/img/kaaba-field-1400.webp?v=20261222h" srcset="assets/landing/img/kaaba-field-800.webp?v=20261222h 800w, assets/landing/img/kaaba-field-1400.webp?v=20261222h 1400w" sizes="(min-width: 1200px) 67vw, 100vw" width="1400" height="875" alt="" loading="lazy" decoding="async">
+        <img src="assets/landing/img/kaaba-field-1400.webp?v=20261222i" srcset="assets/landing/img/kaaba-field-800.webp?v=20261222i 800w, assets/landing/img/kaaba-field-1400.webp?v=20261222i 1400w" sizes="(min-width: 1200px) 67vw, 100vw" width="1400" height="875" alt="" loading="lazy" decoding="async">
       </div>
     </div>
     <p class="plate-mark" id="plateMark" aria-hidden="true">Badr · 2 AH</p>
@@ -110,63 +110,63 @@
     <nav class="register" aria-label="The ten models">
       <p class="register-head">the ten fields, in order</p>
       <ol class="doors" id="doors" tabindex="-1">
-        <li class="door-cell"><a class="door" href="hijrah/index.html" data-door="hijrah" aria-label="Enter the Hijrah model, 1 AH">
+        <li class="door-cell"><a class="door is-locked" href="hijrah/index.html" data-door="hijrah" aria-disabled="true" tabindex="-1" aria-label="Enter the Hijrah model, 1 AH · under rebuild">
           <span class="door-meta">1 AH</span>
           <span class="door-en">Hijrah</span>
           <span class="door-ar" lang="ar" dir="rtl">الهجرة</span>
-          <span class="door-thumb" aria-hidden="true"><img src="assets/landing/img/hijrah-field-800.webp?v=20261222h" alt="" loading="lazy" decoding="async"></span>
+          <span class="door-thumb" aria-hidden="true"><img src="assets/landing/img/hijrah-field-800.webp?v=20261222i" alt="" loading="lazy" decoding="async"></span>
         </a></li>
 
         <li class="door-cell"><a class="door" href="badr/index.html" data-door="badr" aria-label="Enter the Badr model, 2 AH">
           <span class="door-meta">2 AH</span>
           <span class="door-en">Badr</span>
           <span class="door-ar" lang="ar" dir="rtl">بدر</span>
-          <span class="door-thumb" aria-hidden="true"><img src="assets/landing/img/badr-day-2-800.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="door-thumb" aria-hidden="true"><img src="assets/landing/img/badr-day-2-800.webp?v=20261222i" alt="" loading="lazy" decoding="async"></span>
         </a></li>
 
-        <li class="door-cell"><a class="door is-locked" href="uhud/index.html" data-door="uhud" aria-disabled="true" tabindex="-1" aria-label="Enter the Uhud model, 3 AH · locked while Badr is rebuilt">
+        <li class="door-cell"><a class="door is-locked" href="uhud/index.html" data-door="uhud" aria-disabled="true" tabindex="-1" aria-label="Enter the Uhud model, 3 AH · under rebuild">
           <span class="door-meta">3 AH</span>
           <span class="door-en">Uhud</span>
           <span class="door-ar" lang="ar" dir="rtl">أحد</span>
           <span class="door-thumb" aria-hidden="true"><img src="assets/landing/img/uhud-flank-800.webp" alt="" loading="lazy" decoding="async"></span>
         </a></li>
 
-        <li class="door-cell"><a class="door is-locked" href="khandaq/index.html" data-door="khandaq" aria-disabled="true" tabindex="-1" aria-label="Enter the Khandaq model, 5 AH · locked while Badr is rebuilt">
+        <li class="door-cell"><a class="door is-locked" href="khandaq/index.html" data-door="khandaq" aria-disabled="true" tabindex="-1" aria-label="Enter the Khandaq model, 5 AH · under rebuild">
           <span class="door-meta">5 AH</span>
           <span class="door-en">Khandaq</span>
           <span class="door-ar" lang="ar" dir="rtl">الخندق</span>
           <span class="door-thumb" aria-hidden="true"><img src="assets/landing/img/khandaq-field-800.webp" alt="" loading="lazy" decoding="async"></span>
         </a></li>
 
-        <li class="door-cell"><a class="door is-locked" href="khaybar/index.html" data-door="khaybar" aria-disabled="true" tabindex="-1" aria-label="Enter the Khaybar model, 7 AH · locked while Badr is rebuilt">
+        <li class="door-cell"><a class="door is-locked" href="khaybar/index.html" data-door="khaybar" aria-disabled="true" tabindex="-1" aria-label="Enter the Khaybar model, 7 AH · under rebuild">
           <span class="door-meta">7 AH</span>
           <span class="door-en">Khaybar</span>
           <span class="door-ar" lang="ar" dir="rtl">خيبر</span>
           <span class="door-thumb" aria-hidden="true"><img src="assets/landing/img/khaybar-fort-800.webp" alt="" loading="lazy" decoding="async"></span>
         </a></li>
 
-        <li class="door-cell"><a class="door is-locked" href="mutah/index.html" data-door="mutah" aria-disabled="true" tabindex="-1" aria-label="Enter the Muʿtah model, 8 AH · locked while Badr is rebuilt">
+        <li class="door-cell"><a class="door is-locked" href="mutah/index.html" data-door="mutah" aria-disabled="true" tabindex="-1" aria-label="Enter the Muʿtah model, 8 AH · under rebuild">
           <span class="door-meta">8 AH</span>
           <span class="door-en">Muʿtah</span>
           <span class="door-ar" lang="ar" dir="rtl">مؤتة</span>
           <span class="door-thumb" aria-hidden="true"><img src="assets/landing/img/mutah-field-800.webp" alt="" loading="lazy" decoding="async"></span>
         </a></li>
 
-        <li class="door-cell"><a class="door is-locked" href="makkah/index.html" data-door="makkah" aria-disabled="true" tabindex="-1" aria-label="Enter the Makkah model, 8 AH · locked while Badr is rebuilt">
+        <li class="door-cell"><a class="door is-locked" href="makkah/index.html" data-door="makkah" aria-disabled="true" tabindex="-1" aria-label="Enter the Makkah model, 8 AH · under rebuild">
           <span class="door-meta">8 AH</span>
           <span class="door-en">Makkah</span>
           <span class="door-ar" lang="ar" dir="rtl">مكة</span>
           <span class="door-thumb" aria-hidden="true"><img src="assets/landing/img/makkah-field-800.webp" alt="" loading="lazy" decoding="async"></span>
         </a></li>
 
-        <li class="door-cell"><a class="door is-locked" href="hunayn/index.html" data-door="hunayn" aria-disabled="true" tabindex="-1" aria-label="Enter the Ḥunayn model, 8 AH · locked while Badr is rebuilt">
+        <li class="door-cell"><a class="door is-locked" href="hunayn/index.html" data-door="hunayn" aria-disabled="true" tabindex="-1" aria-label="Enter the Ḥunayn model, 8 AH · under rebuild">
           <span class="door-meta">8 AH</span>
           <span class="door-en">Ḥunayn</span>
           <span class="door-ar" lang="ar" dir="rtl">حنين</span>
           <span class="door-thumb" aria-hidden="true"><img src="assets/landing/img/hunayn-field-800.webp" alt="" loading="lazy" decoding="async"></span>
         </a></li>
 
-        <li class="door-cell"><a class="door is-locked" href="masjid/index.html" data-door="masjid" aria-disabled="true" tabindex="-1" aria-label="Enter the Masjid an-Nabawī model, 1 AH to today · locked while Badr is rebuilt">
+        <li class="door-cell"><a class="door is-locked" href="masjid/index.html" data-door="masjid" aria-disabled="true" tabindex="-1" aria-label="Enter the Masjid an-Nabawī model, 1 AH to today · under rebuild">
           <span class="door-meta">1 AH – today</span>
           <span class="door-en">Masjid an-Nabawī</span>
           <span class="door-ar" lang="ar" dir="rtl">المسجد النبوي</span>
@@ -177,7 +177,7 @@
           <span class="door-meta">reported – today</span>
           <span class="door-en">The Kaaba</span>
           <span class="door-ar" lang="ar" dir="rtl">الكعبة</span>
-          <span class="door-thumb" aria-hidden="true"><img src="assets/landing/img/kaaba-field-800.webp?v=20261222h" alt="" loading="lazy" decoding="async"></span>
+          <span class="door-thumb" aria-hidden="true"><img src="assets/landing/img/kaaba-field-800.webp?v=20261222i" alt="" loading="lazy" decoding="async"></span>
         </a></li>
       </ol>
     </nav>
@@ -187,7 +187,7 @@
 
 </main>
 
-<script src="app/js/hijaz-map.js?v=20261222h" defer></script>
-<script src="assets/landing/js/landing.js?v=20261222h" defer></script>
+<script src="app/js/hijaz-map.js?v=20261222i" defer></script>
+<script src="assets/landing/js/landing.js?v=20261222i" defer></script>
 </body>
 </html>

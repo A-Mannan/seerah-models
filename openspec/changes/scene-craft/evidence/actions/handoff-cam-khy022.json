@@ -1,0 +1,1697 @@
+{
+  "mode": "handoff-cam-khy022",
+  "ledger": "KHY-022",
+  "candidate": "actual source leaf + two-hand pre-lift grip + grip-derived lift/carry + transformed-vertex plant + 42 s remapped phase",
+  "sceneSha256": "ff8cc1390ef0e54275a1c5c3ee607f9083b7da160c34eada3284904a02ad5695",
+  "engineSha256": "5ca1069b628a765d6d2232bd678e67fcb55e8143d021f01f5a68dc391114c927",
+  "instrumentedSceneSha256": "ba08e639038715144fe342fbf44c0c0b4881260bc037d309d1107cd4e89e3fa3",
+  "rows": [],
+  "closeups": [
+    {
+      "phase": 4,
+      "t": 0.6,
+      "id": "grip",
+      "dynamic": true,
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "actions/handoff-cam-khy022-close-grip-desktop.jpg",
+      "metrics": {
+        "phaseDuration": 42,
+        "gateVisible": true,
+        "proxyVisible": false,
+        "aliVisible": true,
+        "gatePosition": [
+          98.1,
+          5.4,
+          43.7
+        ],
+        "gateQuaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "gateBox": {
+          "min": [
+            94.04999980926513,
+            5.500000023841858,
+            43.54999999403954
+          ],
+          "max": [
+            98.21999999731779,
+            8.977840089797974,
+            43.85000000596047
+          ]
+        },
+        "minGroundError": 0.10232233270587798,
+        "maxGroundError": 3.586726225775762,
+        "nonFinite": 0,
+        "aliPosition": [
+          96.5,
+          5.4188392837834565,
+          42.97908528
+        ],
+        "aliQuaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "arms": [
+          -1.2,
+          -1.2
+        ],
+        "hands": [
+          {
+            "point": [
+              96.6854,
+              6.416366766430016,
+              43.54334999969904
+            ],
+            "boxDistance": 0.006649994340499177,
+            "gripError": 2.663618051931028e-9
+          },
+          {
+            "point": [
+              96.3146,
+              6.416366766430016,
+              43.54334999969904
+            ],
+            "boxDistance": 0.006649994340499177,
+            "gripError": 2.6636180518931196e-9
+          }
+        ],
+        "propHits": [
+          {
+            "xz": [
+              90,
+              41
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          },
+          {
+            "xz": [
+              100,
+              40
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          },
+          {
+            "xz": [
+              110,
+              41
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          },
+          {
+            "xz": [
+              116,
+              40
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          }
+        ],
+        "plant": null,
+        "army": {
+          "muslims": 1400,
+          "confederates": 0,
+          "horse": 200,
+          "divisions": 3
+        },
+        "forts": 5,
+        "render": {
+          "calls": 129,
+          "tris": 1080092,
+          "geoms": 155
+        }
+      },
+      "consoleErrors": []
+    },
+    {
+      "phase": 4,
+      "t": 0.64,
+      "id": "lift",
+      "dynamic": true,
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "actions/handoff-cam-khy022-close-lift-desktop.jpg",
+      "metrics": {
+        "phaseDuration": 42,
+        "gateVisible": true,
+        "proxyVisible": false,
+        "aliVisible": true,
+        "gatePosition": [
+          98.1,
+          5.77654089622966,
+          44.11570510533829
+        ],
+        "gateQuaternion": [
+          -0.1986693307950584,
+          0,
+          0,
+          0.9800665778412422
+        ],
+        "gateBox": {
+          "min": [
+            94.04999980926513,
+            5.810234263922343,
+            42.58426939393337
+          ],
+          "max": [
+            98.21999999731779,
+            9.130362599389771,
+            44.21492241641336
+          ]
+        },
+        "minGroundError": 0.41261840593363885,
+        "maxGroundError": 3.734359342348627,
+        "nonFinite": 0,
+        "aliPosition": [
+          96.5,
+          5.4188392837834565,
+          42.97908528
+        ],
+        "aliQuaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "arms": [
+          -1.5999999999999943,
+          -1.5999999999999943
+        ],
+        "hands": [
+          {
+            "point": [
+              96.6854,
+              6.651674294628898,
+              43.575629040297585
+            ],
+            "boxDistance": 0,
+            "gripError": 1.4210854715202004e-14
+          },
+          {
+            "point": [
+              96.3146,
+              6.651674294628898,
+              43.575629040297585
+            ],
+            "boxDistance": 0,
+            "gripError": 0
+          }
+        ],
+        "propHits": [
+          {
+            "xz": [
+              90,
+              41
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          },
+          {
+            "xz": [
+              100,
+              40
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          },
+          {
+            "xz": [
+              110,
+              41
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          },
+          {
+            "xz": [
+              116,
+              40
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          }
+        ],
+        "plant": null,
+        "army": {
+          "muslims": 1400,
+          "confederates": 0,
+          "horse": 200,
+          "divisions": 3
+        },
+        "forts": 5,
+        "render": {
+          "calls": 129,
+          "tris": 1079564,
+          "geoms": 155
+        }
+      },
+      "consoleErrors": []
+    },
+    {
+      "phase": 4,
+      "t": 0.74,
+      "id": "carry-early",
+      "dynamic": true,
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "actions/handoff-cam-khy022-close-carry-early-desktop.jpg",
+      "metrics": {
+        "phaseDuration": 42,
+        "gateVisible": true,
+        "proxyVisible": false,
+        "aliVisible": true,
+        "gatePosition": [
+          91.81829422593046,
+          6.314626280475788,
+          43.46239190882531
+        ],
+        "gateQuaternion": [
+          -0.23980385989271003,
+          -0.7257061833310268,
+          -0.30682365310871135,
+          0.5671894658301554
+        ],
+        "gateBox": {
+          "min": [
+            91.75750482239253,
+            6.276693550110583,
+            39.52443280971682
+          ],
+          "max": [
+            95.38867083758964,
+            8.914934893920005,
+            44.22412102819947
+          ]
+        },
+        "minGroundError": 0.8735291038264386,
+        "maxGroundError": 3.5244139566957786,
+        "nonFinite": 0,
+        "aliPosition": [
+          93.53703703703704,
+          5.448224345175905,
+          42.241443016296294
+        ],
+        "aliQuaternion": [
+          0,
+          -0.7879024169476057,
+          0,
+          0.6158001147841086
+        ],
+        "arms": [
+          -2,
+          -2
+        ],
+        "hands": [
+          {
+            "point": [
+              92.97344202549927,
+              6.910361992321777,
+              42.29219265066183
+            ],
+            "boxDistance": 0,
+            "gripError": 0
+          },
+          {
+            "point": [
+              93.06302005163666,
+              6.910361992321777,
+              41.932375450915444
+            ],
+            "boxDistance": 0,
+            "gripError": 0
+          }
+        ],
+        "propHits": [
+          {
+            "xz": [
+              90,
+              41
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          },
+          {
+            "xz": [
+              100,
+              40
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          },
+          {
+            "xz": [
+              110,
+              41
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          },
+          {
+            "xz": [
+              116,
+              40
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          }
+        ],
+        "plant": null,
+        "army": {
+          "muslims": 1400,
+          "confederates": 0,
+          "horse": 200,
+          "divisions": 3
+        },
+        "forts": 5,
+        "render": {
+          "calls": 126,
+          "tris": 1077932,
+          "geoms": 155
+        }
+      },
+      "consoleErrors": []
+    },
+    {
+      "phase": 4,
+      "t": 0.82,
+      "id": "carry",
+      "dynamic": true,
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "actions/handoff-cam-khy022-close-carry-desktop.jpg",
+      "metrics": {
+        "phaseDuration": 42,
+        "gateVisible": true,
+        "proxyVisible": false,
+        "aliVisible": true,
+        "gatePosition": [
+          77.74422015185638,
+          3.2166903476185174,
+          39.95859115623272
+        ],
+        "gateQuaternion": [
+          -0.23980385989271003,
+          -0.7257061833310268,
+          -0.30682365310871135,
+          0.5671894658301554
+        ],
+        "gateBox": {
+          "min": [
+            77.68343074831846,
+            3.1787576172533125,
+            36.02063205712423
+          ],
+          "max": [
+            81.31459676351557,
+            5.816998961062733,
+            40.72032027560688
+          ]
+        },
+        "minGroundError": 1.0110433333960311,
+        "maxGroundError": 3.286608815554981,
+        "nonFinite": 0,
+        "aliPosition": [
+          79.46296296296296,
+          2.3502884123186347,
+          38.737642263703705
+        ],
+        "aliQuaternion": [
+          0,
+          -0.7879024169476057,
+          0,
+          0.6158001147841086
+        ],
+        "arms": [
+          -2,
+          -2
+        ],
+        "hands": [
+          {
+            "point": [
+              78.89936795142519,
+              3.8124260594645065,
+              38.78839189806924
+            ],
+            "boxDistance": 0,
+            "gripError": 4.440892098500626e-16
+          },
+          {
+            "point": [
+              78.98894597756258,
+              3.8124260594645065,
+              38.428574698322855
+            ],
+            "boxDistance": 0,
+            "gripError": 4.440892098500626e-16
+          }
+        ],
+        "propHits": [
+          {
+            "xz": [
+              90,
+              41
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          },
+          {
+            "xz": [
+              100,
+              40
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          },
+          {
+            "xz": [
+              110,
+              41
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          },
+          {
+            "xz": [
+              116,
+              40
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          }
+        ],
+        "plant": null,
+        "army": {
+          "muslims": 1400,
+          "confederates": 0,
+          "horse": 200,
+          "divisions": 3
+        },
+        "forts": 5,
+        "render": {
+          "calls": 127,
+          "tris": 1078124,
+          "geoms": 155
+        }
+      },
+      "consoleErrors": []
+    },
+    {
+      "phase": 4,
+      "t": 0.94,
+      "id": "plant",
+      "dynamic": true,
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "actions/handoff-cam-khy022-close-plant-desktop.jpg",
+      "metrics": {
+        "phaseDuration": 42,
+        "gateVisible": true,
+        "proxyVisible": false,
+        "aliVisible": true,
+        "gatePosition": [
+          75.05069341486659,
+          1.7528483830820496,
+          39.40012613694642
+        ],
+        "gateQuaternion": [
+          -0.15057146412238998,
+          -0.7833290632490122,
+          -0.08363101106359773,
+          0.5972685048200227
+        ],
+        "gateBox": {
+          "min": [
+            74.91874959612363,
+            1.2495081733449882,
+            35.29284749011885
+          ],
+          "max": [
+            77.3655399343217,
+            5.181360595994006,
+            39.55143284595368
+          ]
+        },
+        "minGroundError": 0.07724314815239564,
+        "maxGroundError": 3.7916548710943143,
+        "nonFinite": 0,
+        "aliPosition": [
+          76.5,
+          1.2562457530558713,
+          38
+        ],
+        "aliQuaternion": [
+          0,
+          -0.7879024169476057,
+          0,
+          0.6158001147841086
+        ],
+        "arms": [
+          -1.5648148148148153,
+          -1.4796296296296307
+        ],
+        "hands": [
+          {
+            "point": [
+              75.8753963001314,
+              2.468072050589836,
+              38.03556126126453
+            ],
+            "boxDistance": 0,
+            "gripError": 0.0017389231603650156
+          },
+          {
+            "point": [
+              75.96567104423973,
+              2.4171726326626355,
+              37.675917512427816
+            ],
+            "boxDistance": 0,
+            "gripError": 0.0017389231603649551
+          }
+        ],
+        "propHits": [
+          {
+            "xz": [
+              90,
+              41
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          },
+          {
+            "xz": [
+              100,
+              40
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          },
+          {
+            "xz": [
+              110,
+              41
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          },
+          {
+            "xz": [
+              116,
+              40
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          }
+        ],
+        "plant": {
+          "armL": -1.4499999999999997,
+          "armR": -1.5499999999999998,
+          "error": 0.0027981772493754775,
+          "position": [
+            75.0619992290198,
+            1.7688524112064536,
+            39.41897114216865
+          ]
+        },
+        "army": {
+          "muslims": 1400,
+          "confederates": 0,
+          "horse": 200,
+          "divisions": 3
+        },
+        "forts": 5,
+        "render": {
+          "calls": 126,
+          "tris": 1077932,
+          "geoms": 155
+        }
+      },
+      "consoleErrors": []
+    },
+    {
+      "phase": 4,
+      "t": 0.96,
+      "id": "release",
+      "dynamic": true,
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "actions/handoff-cam-khy022-close-release-desktop.jpg",
+      "metrics": {
+        "phaseDuration": 42,
+        "gateVisible": true,
+        "proxyVisible": false,
+        "aliVisible": true,
+        "gatePosition": [
+          75.0619992290198,
+          1.7688524112064536,
+          39.41897114216865
+        ],
+        "gateQuaternion": [
+          -0.1523326559304176,
+          -0.7858096042852304,
+          -0.06751709673073787,
+          0.5956000918395892
+        ],
+        "gateBox": {
+          "min": [
+            74.92736652810771,
+            1.1762848363171545,
+            35.23284100063633
+          ],
+          "max": [
+            77.33228969532148,
+            5.210237038676871,
+            39.568442178474136
+          ]
+        },
+        "minGroundError": 0.0027981772493754775,
+        "maxGroundError": 3.8381253793239316,
+        "nonFinite": 0,
+        "aliPosition": [
+          76.5,
+          1.2562457530558713,
+          38
+        ],
+        "aliQuaternion": [
+          0,
+          -0.7879024169476057,
+          0,
+          0.6158001147841086
+        ],
+        "arms": [
+          -1.5499999999999998,
+          -1.4499999999999997
+        ],
+        "hands": [
+          {
+            "point": [
+              75.87521516616452,
+              2.4592184684686043,
+              38.035516167191126
+            ],
+            "boxDistance": 0,
+            "gripError": 0.0023916229492739866
+          },
+          {
+            "point": [
+              75.96689901206545,
+              2.3995072862511804,
+              37.67622322025409
+            ],
+            "boxDistance": 0,
+            "gripError": 0.0023916229492806427
+          }
+        ],
+        "propHits": [
+          {
+            "xz": [
+              90,
+              41
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          },
+          {
+            "xz": [
+              100,
+              40
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          },
+          {
+            "xz": [
+              110,
+              41
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          },
+          {
+            "xz": [
+              116,
+              40
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          }
+        ],
+        "plant": {
+          "armL": -1.4499999999999997,
+          "armR": -1.5499999999999998,
+          "error": 0.0027981772493754775,
+          "position": [
+            75.0619992290198,
+            1.7688524112064536,
+            39.41897114216865
+          ]
+        },
+        "army": {
+          "muslims": 1400,
+          "confederates": 0,
+          "horse": 200,
+          "divisions": 3
+        },
+        "forts": 5,
+        "render": {
+          "calls": 126,
+          "tris": 1077932,
+          "geoms": 155
+        }
+      },
+      "consoleErrors": []
+    },
+    {
+      "phase": 4,
+      "t": 0.6,
+      "id": "grip",
+      "dynamic": true,
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "actions/handoff-cam-khy022-close-grip-portrait.jpg",
+      "metrics": {
+        "phaseDuration": 42,
+        "gateVisible": true,
+        "proxyVisible": false,
+        "aliVisible": true,
+        "gatePosition": [
+          98.1,
+          5.4,
+          43.7
+        ],
+        "gateQuaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "gateBox": {
+          "min": [
+            94.04999980926513,
+            5.500000023841858,
+            43.54999999403954
+          ],
+          "max": [
+            98.21999999731779,
+            8.977840089797974,
+            43.85000000596047
+          ]
+        },
+        "minGroundError": 0.10232233270587798,
+        "maxGroundError": 3.586726225775762,
+        "nonFinite": 0,
+        "aliPosition": [
+          96.5,
+          5.4188392837834565,
+          42.97908528
+        ],
+        "aliQuaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "arms": [
+          -1.2,
+          -1.2
+        ],
+        "hands": [
+          {
+            "point": [
+              96.6854,
+              6.416366766430016,
+              43.54334999969904
+            ],
+            "boxDistance": 0.006649994340499177,
+            "gripError": 2.663618051931028e-9
+          },
+          {
+            "point": [
+              96.3146,
+              6.416366766430016,
+              43.54334999969904
+            ],
+            "boxDistance": 0.006649994340499177,
+            "gripError": 2.6636180518931196e-9
+          }
+        ],
+        "propHits": [
+          {
+            "xz": [
+              90,
+              41
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          },
+          {
+            "xz": [
+              100,
+              40
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          },
+          {
+            "xz": [
+              110,
+              41
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          },
+          {
+            "xz": [
+              116,
+              40
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          }
+        ],
+        "plant": null,
+        "army": {
+          "muslims": 1400,
+          "confederates": 0,
+          "horse": 200,
+          "divisions": 3
+        },
+        "forts": 5,
+        "render": {
+          "calls": 129,
+          "tris": 1073372,
+          "geoms": 155
+        }
+      },
+      "consoleErrors": []
+    },
+    {
+      "phase": 4,
+      "t": 0.64,
+      "id": "lift",
+      "dynamic": true,
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "actions/handoff-cam-khy022-close-lift-portrait.jpg",
+      "metrics": {
+        "phaseDuration": 42,
+        "gateVisible": true,
+        "proxyVisible": false,
+        "aliVisible": true,
+        "gatePosition": [
+          98.1,
+          5.77654089622966,
+          44.11570510533829
+        ],
+        "gateQuaternion": [
+          -0.1986693307950584,
+          0,
+          0,
+          0.9800665778412422
+        ],
+        "gateBox": {
+          "min": [
+            94.04999980926513,
+            5.810234263922343,
+            42.58426939393337
+          ],
+          "max": [
+            98.21999999731779,
+            9.130362599389771,
+            44.21492241641336
+          ]
+        },
+        "minGroundError": 0.41261840593363885,
+        "maxGroundError": 3.734359342348627,
+        "nonFinite": 0,
+        "aliPosition": [
+          96.5,
+          5.4188392837834565,
+          42.97908528
+        ],
+        "aliQuaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "arms": [
+          -1.5999999999999943,
+          -1.5999999999999943
+        ],
+        "hands": [
+          {
+            "point": [
+              96.6854,
+              6.651674294628898,
+              43.575629040297585
+            ],
+            "boxDistance": 0,
+            "gripError": 1.4210854715202004e-14
+          },
+          {
+            "point": [
+              96.3146,
+              6.651674294628898,
+              43.575629040297585
+            ],
+            "boxDistance": 0,
+            "gripError": 0
+          }
+        ],
+        "propHits": [
+          {
+            "xz": [
+              90,
+              41
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          },
+          {
+            "xz": [
+              100,
+              40
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          },
+          {
+            "xz": [
+              110,
+              41
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          },
+          {
+            "xz": [
+              116,
+              40
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          }
+        ],
+        "plant": null,
+        "army": {
+          "muslims": 1400,
+          "confederates": 0,
+          "horse": 200,
+          "divisions": 3
+        },
+        "forts": 5,
+        "render": {
+          "calls": 128,
+          "tris": 1072652,
+          "geoms": 155
+        }
+      },
+      "consoleErrors": []
+    },
+    {
+      "phase": 4,
+      "t": 0.74,
+      "id": "carry-early",
+      "dynamic": true,
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "actions/handoff-cam-khy022-close-carry-early-portrait.jpg",
+      "metrics": {
+        "phaseDuration": 42,
+        "gateVisible": true,
+        "proxyVisible": false,
+        "aliVisible": true,
+        "gatePosition": [
+          91.81829422593046,
+          6.314626280475788,
+          43.46239190882531
+        ],
+        "gateQuaternion": [
+          -0.23980385989271003,
+          -0.7257061833310268,
+          -0.30682365310871135,
+          0.5671894658301554
+        ],
+        "gateBox": {
+          "min": [
+            91.75750482239253,
+            6.276693550110583,
+            39.52443280971682
+          ],
+          "max": [
+            95.38867083758964,
+            8.914934893920005,
+            44.22412102819947
+          ]
+        },
+        "minGroundError": 0.8735291038264386,
+        "maxGroundError": 3.5244139566957786,
+        "nonFinite": 0,
+        "aliPosition": [
+          93.53703703703704,
+          5.448224345175905,
+          42.241443016296294
+        ],
+        "aliQuaternion": [
+          0,
+          -0.7879024169476057,
+          0,
+          0.6158001147841086
+        ],
+        "arms": [
+          -2,
+          -2
+        ],
+        "hands": [
+          {
+            "point": [
+              92.97344202549927,
+              6.910361992321777,
+              42.29219265066183
+            ],
+            "boxDistance": 0,
+            "gripError": 0
+          },
+          {
+            "point": [
+              93.06302005163666,
+              6.910361992321777,
+              41.932375450915444
+            ],
+            "boxDistance": 0,
+            "gripError": 0
+          }
+        ],
+        "propHits": [
+          {
+            "xz": [
+              90,
+              41
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          },
+          {
+            "xz": [
+              100,
+              40
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          },
+          {
+            "xz": [
+              110,
+              41
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          },
+          {
+            "xz": [
+              116,
+              40
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          }
+        ],
+        "plant": null,
+        "army": {
+          "muslims": 1400,
+          "confederates": 0,
+          "horse": 200,
+          "divisions": 3
+        },
+        "forts": 5,
+        "render": {
+          "calls": 126,
+          "tris": 1071212,
+          "geoms": 155
+        }
+      },
+      "consoleErrors": []
+    },
+    {
+      "phase": 4,
+      "t": 0.82,
+      "id": "carry",
+      "dynamic": true,
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "actions/handoff-cam-khy022-close-carry-portrait.jpg",
+      "metrics": {
+        "phaseDuration": 42,
+        "gateVisible": true,
+        "proxyVisible": false,
+        "aliVisible": true,
+        "gatePosition": [
+          77.74422015185638,
+          3.2166903476185174,
+          39.95859115623272
+        ],
+        "gateQuaternion": [
+          -0.23980385989271003,
+          -0.7257061833310268,
+          -0.30682365310871135,
+          0.5671894658301554
+        ],
+        "gateBox": {
+          "min": [
+            77.68343074831846,
+            3.1787576172533125,
+            36.02063205712423
+          ],
+          "max": [
+            81.31459676351557,
+            5.816998961062733,
+            40.72032027560688
+          ]
+        },
+        "minGroundError": 1.0110433333960311,
+        "maxGroundError": 3.286608815554981,
+        "nonFinite": 0,
+        "aliPosition": [
+          79.46296296296296,
+          2.3502884123186347,
+          38.737642263703705
+        ],
+        "aliQuaternion": [
+          0,
+          -0.7879024169476057,
+          0,
+          0.6158001147841086
+        ],
+        "arms": [
+          -2,
+          -2
+        ],
+        "hands": [
+          {
+            "point": [
+              78.89936795142519,
+              3.8124260594645065,
+              38.78839189806924
+            ],
+            "boxDistance": 0,
+            "gripError": 4.440892098500626e-16
+          },
+          {
+            "point": [
+              78.98894597756258,
+              3.8124260594645065,
+              38.428574698322855
+            ],
+            "boxDistance": 0,
+            "gripError": 4.440892098500626e-16
+          }
+        ],
+        "propHits": [
+          {
+            "xz": [
+              90,
+              41
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          },
+          {
+            "xz": [
+              100,
+              40
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          },
+          {
+            "xz": [
+              110,
+              41
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          },
+          {
+            "xz": [
+              116,
+              40
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          }
+        ],
+        "plant": null,
+        "army": {
+          "muslims": 1400,
+          "confederates": 0,
+          "horse": 200,
+          "divisions": 3
+        },
+        "forts": 5,
+        "render": {
+          "calls": 127,
+          "tris": 1071404,
+          "geoms": 155
+        }
+      },
+      "consoleErrors": []
+    },
+    {
+      "phase": 4,
+      "t": 0.94,
+      "id": "plant",
+      "dynamic": true,
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "actions/handoff-cam-khy022-close-plant-portrait.jpg",
+      "metrics": {
+        "phaseDuration": 42,
+        "gateVisible": true,
+        "proxyVisible": false,
+        "aliVisible": true,
+        "gatePosition": [
+          75.05069341486659,
+          1.7528483830820496,
+          39.40012613694642
+        ],
+        "gateQuaternion": [
+          -0.15057146412238998,
+          -0.7833290632490122,
+          -0.08363101106359773,
+          0.5972685048200227
+        ],
+        "gateBox": {
+          "min": [
+            74.91874959612363,
+            1.2495081733449882,
+            35.29284749011885
+          ],
+          "max": [
+            77.3655399343217,
+            5.181360595994006,
+            39.55143284595368
+          ]
+        },
+        "minGroundError": 0.07724314815239564,
+        "maxGroundError": 3.7916548710943143,
+        "nonFinite": 0,
+        "aliPosition": [
+          76.5,
+          1.2562457530558713,
+          38
+        ],
+        "aliQuaternion": [
+          0,
+          -0.7879024169476057,
+          0,
+          0.6158001147841086
+        ],
+        "arms": [
+          -1.5648148148148153,
+          -1.4796296296296307
+        ],
+        "hands": [
+          {
+            "point": [
+              75.8753963001314,
+              2.468072050589836,
+              38.03556126126453
+            ],
+            "boxDistance": 0,
+            "gripError": 0.0017389231603650156
+          },
+          {
+            "point": [
+              75.96567104423973,
+              2.4171726326626355,
+              37.675917512427816
+            ],
+            "boxDistance": 0,
+            "gripError": 0.0017389231603649551
+          }
+        ],
+        "propHits": [
+          {
+            "xz": [
+              90,
+              41
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          },
+          {
+            "xz": [
+              100,
+              40
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          },
+          {
+            "xz": [
+              110,
+              41
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          },
+          {
+            "xz": [
+              116,
+              40
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          }
+        ],
+        "plant": {
+          "armL": -1.4499999999999997,
+          "armR": -1.5499999999999998,
+          "error": 0.0027981772493754775,
+          "position": [
+            75.0619992290198,
+            1.7688524112064536,
+            39.41897114216865
+          ]
+        },
+        "army": {
+          "muslims": 1400,
+          "confederates": 0,
+          "horse": 200,
+          "divisions": 3
+        },
+        "forts": 5,
+        "render": {
+          "calls": 127,
+          "tris": 1071212,
+          "geoms": 156
+        }
+      },
+      "consoleErrors": []
+    },
+    {
+      "phase": 4,
+      "t": 0.96,
+      "id": "release",
+      "dynamic": true,
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "actions/handoff-cam-khy022-close-release-portrait.jpg",
+      "metrics": {
+        "phaseDuration": 42,
+        "gateVisible": true,
+        "proxyVisible": false,
+        "aliVisible": true,
+        "gatePosition": [
+          75.0619992290198,
+          1.7688524112064536,
+          39.41897114216865
+        ],
+        "gateQuaternion": [
+          -0.1523326559304176,
+          -0.7858096042852304,
+          -0.06751709673073787,
+          0.5956000918395892
+        ],
+        "gateBox": {
+          "min": [
+            74.92736652810771,
+            1.1762848363171545,
+            35.23284100063633
+          ],
+          "max": [
+            77.33228969532148,
+            5.210237038676871,
+            39.568442178474136
+          ]
+        },
+        "minGroundError": 0.0027981772493754775,
+        "maxGroundError": 3.8381253793239316,
+        "nonFinite": 0,
+        "aliPosition": [
+          76.5,
+          1.2562457530558713,
+          38
+        ],
+        "aliQuaternion": [
+          0,
+          -0.7879024169476057,
+          0,
+          0.6158001147841086
+        ],
+        "arms": [
+          -1.5499999999999998,
+          -1.4499999999999997
+        ],
+        "hands": [
+          {
+            "point": [
+              75.87521516616452,
+              2.4592184684686043,
+              38.035516167191126
+            ],
+            "boxDistance": 0,
+            "gripError": 0.0023916229492739866
+          },
+          {
+            "point": [
+              75.96689901206545,
+              2.3995072862511804,
+              37.67622322025409
+            ],
+            "boxDistance": 0,
+            "gripError": 0.0023916229492806427
+          }
+        ],
+        "propHits": [
+          {
+            "xz": [
+              90,
+              41
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          },
+          {
+            "xz": [
+              100,
+              40
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          },
+          {
+            "xz": [
+              110,
+              41
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          },
+          {
+            "xz": [
+              116,
+              40
+            ],
+            "gateVerticesInside": 0,
+            "boxOverlap": false
+          }
+        ],
+        "plant": {
+          "armL": -1.4499999999999997,
+          "armR": -1.5499999999999998,
+          "error": 0.0027981772493754775,
+          "position": [
+            75.0619992290198,
+            1.7688524112064536,
+            39.41897114216865
+          ]
+        },
+        "army": {
+          "muslims": 1400,
+          "confederates": 0,
+          "horse": 200,
+          "divisions": 3
+        },
+        "forts": 5,
+        "render": {
+          "calls": 127,
+          "tris": 1071212,
+          "geoms": 156
+        }
+      },
+      "consoleErrors": []
+    }
+  ],
+  "transport": [
+    {
+      "viewport": "desktop",
+      "deterministic": true,
+      "speedChecks": [
+        {
+          "rate": 0.5,
+          "repeat": true,
+          "sameStoryTime": true
+        },
+        {
+          "rate": 1,
+          "repeat": true,
+          "sameStoryTime": true
+        },
+        {
+          "rate": 1.5,
+          "repeat": true,
+          "sameStoryTime": true
+        },
+        {
+          "rate": 2,
+          "repeat": true,
+          "sameStoryTime": true
+        }
+      ],
+      "consoleErrors": [],
+      "reducedMotion": {
+        "reduce": true,
+        "sameStoryTime": true,
+        "deterministic": true,
+        "speedChecks": [
+          {
+            "rate": 0.5,
+            "repeat": true,
+            "sameStoryTime": true
+          },
+          {
+            "rate": 1,
+            "repeat": true,
+            "sameStoryTime": true
+          },
+          {
+            "rate": 1.5,
+            "repeat": true,
+            "sameStoryTime": true
+          },
+          {
+            "rate": 2,
+            "repeat": true,
+            "sameStoryTime": true
+          }
+        ],
+        "plate": "actions/handoff-cam-khy022-reduced-desktop.jpg",
+        "consoleErrors": []
+      }
+    },
+    {
+      "viewport": "portrait",
+      "deterministic": true,
+      "speedChecks": [
+        {
+          "rate": 0.5,
+          "repeat": true,
+          "sameStoryTime": true
+        },
+        {
+          "rate": 1,
+          "repeat": true,
+          "sameStoryTime": true
+        },
+        {
+          "rate": 1.5,
+          "repeat": true,
+          "sameStoryTime": true
+        },
+        {
+          "rate": 2,
+          "repeat": true,
+          "sameStoryTime": true
+        }
+      ],
+      "consoleErrors": [],
+      "reducedMotion": {
+        "reduce": true,
+        "sameStoryTime": true,
+        "deterministic": true,
+        "speedChecks": [
+          {
+            "rate": 0.5,
+            "repeat": true,
+            "sameStoryTime": true
+          },
+          {
+            "rate": 1,
+            "repeat": true,
+            "sameStoryTime": true
+          },
+          {
+            "rate": 1.5,
+            "repeat": true,
+            "sameStoryTime": true
+          },
+          {
+            "rate": 2,
+            "repeat": true,
+            "sameStoryTime": true
+          }
+        ],
+        "plate": "actions/handoff-cam-khy022-reduced-portrait.jpg",
+        "consoleErrors": []
+      }
+    }
+  ]
+}

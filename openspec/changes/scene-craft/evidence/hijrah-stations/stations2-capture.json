@@ -1,0 +1,4557 @@
+{
+  "mode": "final",
+  "build": true,
+  "evidence": true,
+  "sourceSha256": "80cfe7f3005fa8a073a1bea855514ef92fe27ba425be94987ad705173db73817",
+  "priorBuilderSha256": "75111bf7e8bd4593cc8930a0618a33b72465c4a40435c9ee1fb47d75c2bfadd5",
+  "builderSha256": "844035d21710d39485a0bfa1c021025443dd13014bf971ad498b98c3a37485bb",
+  "probeSha256": "f3dd036bac2d04a314da37ca7dfdd137d47194bb16bb3a9f9bcd3c5eec82fa79",
+  "rows": [
+    {
+      "shot": {
+        "id": "thawr-bench",
+        "phase": 1,
+        "frac": 0.2,
+        "x": 132.6,
+        "z": 382.9,
+        "eye": 3.5,
+        "tx": 146.6,
+        "tz": 379.5,
+        "ty": 2,
+        "phone": {
+          "x": 132,
+          "z": 384,
+          "eye": 3.8,
+          "tx": 146.6,
+          "tz": 379.5,
+          "ty": 2.2
+        }
+      },
+      "id": "thawr-bench",
+      "viewport": "desk",
+      "plate": "hijrah-stations/stations2-thawr-bench-desk.jpg",
+      "camera": {
+        "p": [
+          132.6,
+          33.44,
+          382.9
+        ],
+        "l": [
+          146.6,
+          32,
+          379.5
+        ],
+        "ground": 29.94,
+        "targetGround": 30
+      },
+      "actual": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          132.6,
+          33.4,
+          382.9
+        ],
+        "l": [
+          146.6,
+          32,
+          379.5
+        ],
+        "mode": "orbit",
+        "tgt": [
+          146.6,
+          32,
+          379.5
+        ],
+        "r": 14.5,
+        "az": 2.9,
+        "pol": 1.47,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 3.5,
+          "rMax": 430,
+          "pan": 420,
+          "yClear": 0.8
+        }
+      },
+      "centre": [
+        {
+          "d": 16.79,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            148.8,
+            31.8,
+            379
+          ]
+        },
+        {
+          "d": 149.01,
+          "geo": "PlaneGeometry",
+          "col": "ffffff",
+          "p": [
+            276.7,
+            18.6,
+            347.9
+          ]
+        },
+        {
+          "d": 462.7,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            580,
+            -12.6,
+            274.2
+          ]
+        },
+        {
+          "d": 618.86,
+          "geo": "SphereGeometry",
+          "col": "ffffff",
+          "p": [
+            731,
+            -28.1,
+            237.6
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "d": 13.09,
+          "p": [
+            143.54,
+            30,
+            376.59
+          ]
+        },
+        {
+          "d": 15.96,
+          "p": [
+            146.4,
+            31.91,
+            375.03
+          ]
+        },
+        {
+          "d": 15.76,
+          "p": [
+            146.29,
+            34.61,
+            375.18
+          ]
+        },
+        {
+          "d": 11.11,
+          "p": [
+            142.98,
+            30.41,
+            380.38
+          ]
+        },
+        {
+          "d": 16.79,
+          "p": [
+            148.83,
+            31.77,
+            378.96
+          ]
+        },
+        {
+          "d": 12.66,
+          "p": [
+            144.87,
+            34.42,
+            379.92
+          ]
+        },
+        {
+          "d": 10.28,
+          "p": [
+            142.51,
+            30.74,
+            383.36
+          ]
+        },
+        {
+          "d": 10.73,
+          "p": [
+            143.27,
+            32.41,
+            383.34
+          ]
+        },
+        {
+          "d": 10.48,
+          "p": [
+            143.04,
+            34.22,
+            383.29
+          ]
+        }
+      ],
+      "render": {
+        "calls": 23,
+        "tris": 540159,
+        "geoms": 31
+      },
+      "cave": {
+        "at": [
+          148,
+          30,
+          380
+        ],
+        "empty": true,
+        "web": false,
+        "dove": false,
+        "note": "HIJ-014 UNKNOWN, not rendered"
+      },
+      "contacts": [
+        {
+          "name": "mouth-lip",
+          "points": 13,
+          "plane": 0.02,
+          "sealedCap": -1.03,
+          "interior": false
+        },
+        {
+          "name": "mouth-visor",
+          "worldLocal": [
+            -0.04,
+            3.43,
+            0.52
+          ]
+        },
+        {
+          "name": "bench-slab-0",
+          "local": [
+            -3.55,
+            0.45,
+            4.05
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "bench-slab-1",
+          "local": [
+            0.75,
+            0.425,
+            4.35
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "bench-slab-2",
+          "local": [
+            2.95,
+            0.435,
+            3.72
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "tent-east-hem",
+          "x": -264,
+          "z": 46,
+          "footprint": [
+            7.6,
+            5.8,
+            3.4
+          ],
+          "rearClosed": true,
+          "addedPoles": 0,
+          "ties": 2
+        },
+        {
+          "name": "abu-house-door",
+          "closed": true,
+          "interior": false,
+          "localZ": -3.3,
+          "base": 0,
+          "thresholdSupport": 0
+        }
+      ],
+      "measure": {
+        "gateDoorDelta": 0,
+        "tentMatDelta": 0.0333,
+        "caveMouthDelta": 0
+      },
+      "audit": {
+        "meshes": 106,
+        "nonFiniteMeshes": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "shot": {
+        "id": "thawr-bench-wide",
+        "phase": 1,
+        "frac": 0.2,
+        "x": 136.5,
+        "z": 383.5,
+        "eye": 4.8,
+        "tx": 146.6,
+        "tz": 379.5,
+        "ty": 1
+      },
+      "id": "thawr-bench-wide",
+      "viewport": "desk",
+      "plate": "hijrah-stations/stations2-thawr-bench-wide-desk.jpg",
+      "camera": {
+        "p": [
+          136.5,
+          35.05,
+          383.5
+        ],
+        "l": [
+          146.6,
+          31,
+          379.5
+        ],
+        "ground": 30.25,
+        "targetGround": 30
+      },
+      "actual": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          136.5,
+          35.1,
+          383.5
+        ],
+        "l": [
+          146.6,
+          31,
+          379.5
+        ],
+        "mode": "orbit",
+        "tgt": [
+          146.6,
+          31,
+          379.5
+        ],
+        "r": 11.6,
+        "az": 2.76,
+        "pol": 1.21,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 3.5,
+          "rMax": 430,
+          "pan": 420,
+          "yClear": 0.8
+        }
+      },
+      "centre": [
+        {
+          "d": 13.93,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            148.6,
+            30.2,
+            378.7
+          ]
+        },
+        {
+          "d": 14.46,
+          "geo": "PlaneGeometry",
+          "col": "ffffff",
+          "p": [
+            149.1,
+            30,
+            378.5
+          ]
+        },
+        {
+          "d": 88.66,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            213.7,
+            4.1,
+            352.9
+          ]
+        },
+        {
+          "d": 89.24,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            214.2,
+            3.9,
+            352.7
+          ]
+        },
+        {
+          "d": 89.64,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            214.6,
+            3.7,
+            352.6
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "d": 7.91,
+          "p": [
+            141.8,
+            31.18,
+            379.1
+          ]
+        },
+        {
+          "d": 13.9,
+          "p": [
+            146.74,
+            30.38,
+            375.34
+          ]
+        },
+        {
+          "d": 12.71,
+          "p": [
+            146.42,
+            32.86,
+            375.87
+          ]
+        },
+        {
+          "d": 9.12,
+          "p": [
+            143.8,
+            30.41,
+            380.61
+          ]
+        },
+        {
+          "d": 13.93,
+          "p": [
+            148.64,
+            30.18,
+            378.69
+          ]
+        },
+        {
+          "d": 10.38,
+          "p": [
+            145.99,
+            33.19,
+            379.74
+          ]
+        },
+        {
+          "d": 8.63,
+          "p": [
+            144.01,
+            30.83,
+            383.04
+          ]
+        },
+        {
+          "d": 7.37,
+          "p": [
+            143.42,
+            32.57,
+            382.94
+          ]
+        },
+        {
+          "d": 6.89,
+          "p": [
+            143.25,
+            33.86,
+            382.83
+          ]
+        }
+      ],
+      "render": {
+        "calls": 23,
+        "tris": 540159,
+        "geoms": 31
+      },
+      "cave": {
+        "at": [
+          148,
+          30,
+          380
+        ],
+        "empty": true,
+        "web": false,
+        "dove": false,
+        "note": "HIJ-014 UNKNOWN, not rendered"
+      },
+      "contacts": [
+        {
+          "name": "mouth-lip",
+          "points": 13,
+          "plane": 0.02,
+          "sealedCap": -1.03,
+          "interior": false
+        },
+        {
+          "name": "mouth-visor",
+          "worldLocal": [
+            -0.04,
+            3.43,
+            0.52
+          ]
+        },
+        {
+          "name": "bench-slab-0",
+          "local": [
+            -3.55,
+            0.45,
+            4.05
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "bench-slab-1",
+          "local": [
+            0.75,
+            0.425,
+            4.35
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "bench-slab-2",
+          "local": [
+            2.95,
+            0.435,
+            3.72
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "tent-east-hem",
+          "x": -264,
+          "z": 46,
+          "footprint": [
+            7.6,
+            5.8,
+            3.4
+          ],
+          "rearClosed": true,
+          "addedPoles": 0,
+          "ties": 2
+        },
+        {
+          "name": "abu-house-door",
+          "closed": true,
+          "interior": false,
+          "localZ": -3.3,
+          "base": 0,
+          "thresholdSupport": 0
+        }
+      ],
+      "measure": {
+        "gateDoorDelta": 0,
+        "tentMatDelta": 0.0333,
+        "caveMouthDelta": 0
+      },
+      "audit": {
+        "meshes": 106,
+        "nonFiniteMeshes": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "shot": {
+        "id": "umm-mat",
+        "phase": 4,
+        "frac": 0.18,
+        "x": -256.2,
+        "z": 54.4,
+        "eye": 2,
+        "tx": -261.6,
+        "tz": 46.4,
+        "ty": 0.3,
+        "phone": {
+          "x": -257.2,
+          "z": 53.2,
+          "eye": 1.9,
+          "tx": -261.8,
+          "tz": 46.8,
+          "ty": 0.85
+        }
+      },
+      "id": "umm-mat",
+      "viewport": "desk",
+      "plate": "hijrah-stations/stations2-umm-mat-desk.jpg",
+      "camera": {
+        "p": [
+          -256.2,
+          5.5,
+          54.4
+        ],
+        "l": [
+          -261.6,
+          3.54,
+          46.4
+        ],
+        "ground": 3.5,
+        "targetGround": 3.24
+      },
+      "actual": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          -256.2,
+          5.5,
+          54.4
+        ],
+        "l": [
+          -261.6,
+          3.5,
+          46.4
+        ],
+        "mode": "orbit",
+        "tgt": [
+          -261.6,
+          3.5,
+          46.4
+        ],
+        "r": 9.8,
+        "az": 0.98,
+        "pol": 1.37,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 3.5,
+          "rMax": 430,
+          "pan": 420,
+          "yClear": 0.8
+        }
+      },
+      "centre": [
+        {
+          "d": 5.58,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            -259.3,
+            4.4,
+            49.9
+          ]
+        },
+        {
+          "d": 8.58,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            -260.9,
+            3.8,
+            47.4
+          ]
+        },
+        {
+          "d": 11.36,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            -262.4,
+            3.2,
+            45.2
+          ]
+        },
+        {
+          "d": 11.56,
+          "geo": "PlaneGeometry",
+          "col": "ffffff",
+          "p": [
+            -262.5,
+            3.2,
+            45
+          ]
+        },
+        {
+          "d": 32.88,
+          "geo": "PlaneGeometry",
+          "col": "40606a",
+          "p": [
+            -274.2,
+            -1.1,
+            27.7
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "d": 6.12,
+          "p": [
+            -260.63,
+            3.33,
+            50.79
+          ]
+        },
+        {
+          "d": 5.81,
+          "p": [
+            -260.59,
+            4.39,
+            50.76
+          ]
+        },
+        {
+          "d": 9.14,
+          "p": [
+            -263.18,
+            5.29,
+            48.49
+          ]
+        },
+        {
+          "d": 5.75,
+          "p": [
+            -259.19,
+            3.38,
+            49.97
+          ]
+        },
+        {
+          "d": 5.58,
+          "p": [
+            -259.26,
+            4.39,
+            49.86
+          ]
+        },
+        {
+          "d": 12.1,
+          "p": [
+            -262.97,
+            5.21,
+            44.38
+          ]
+        },
+        {
+          "d": 5.85,
+          "p": [
+            -257.81,
+            3.43,
+            49.18
+          ]
+        },
+        {
+          "d": 5.81,
+          "p": [
+            -257.94,
+            4.39,
+            48.97
+          ]
+        },
+        {
+          "d": 165.64,
+          "p": [
+            -308.18,
+            1.71,
+            -102.82
+          ]
+        }
+      ],
+      "render": {
+        "calls": 31,
+        "tris": 558754,
+        "geoms": 39
+      },
+      "cave": {
+        "at": [
+          148,
+          30,
+          380
+        ],
+        "empty": true,
+        "web": false,
+        "dove": false,
+        "note": "HIJ-014 UNKNOWN, not rendered"
+      },
+      "contacts": [
+        {
+          "name": "mouth-lip",
+          "points": 13,
+          "plane": 0.02,
+          "sealedCap": -1.03,
+          "interior": false
+        },
+        {
+          "name": "mouth-visor",
+          "worldLocal": [
+            -0.04,
+            3.43,
+            0.52
+          ]
+        },
+        {
+          "name": "bench-slab-0",
+          "local": [
+            -3.55,
+            0.45,
+            4.05
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "bench-slab-1",
+          "local": [
+            0.75,
+            0.425,
+            4.35
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "bench-slab-2",
+          "local": [
+            2.95,
+            0.435,
+            3.72
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "tent-east-hem",
+          "x": -264,
+          "z": 46,
+          "footprint": [
+            7.6,
+            5.8,
+            3.4
+          ],
+          "rearClosed": true,
+          "addedPoles": 0,
+          "ties": 2
+        },
+        {
+          "name": "abu-house-door",
+          "closed": true,
+          "interior": false,
+          "localZ": -3.3,
+          "base": 0,
+          "thresholdSupport": 0
+        }
+      ],
+      "measure": {
+        "gateDoorDelta": 0,
+        "tentMatDelta": 0.0333,
+        "caveMouthDelta": 0
+      },
+      "audit": {
+        "meshes": 106,
+        "nonFiniteMeshes": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "shot": {
+        "id": "umm-mat-close",
+        "phase": 4,
+        "frac": 0.18,
+        "x": -257.6,
+        "z": 53.8,
+        "eye": 1.35,
+        "tx": -261.4,
+        "tz": 47.5,
+        "ty": 0.48
+      },
+      "id": "umm-mat-close",
+      "viewport": "desk",
+      "plate": "hijrah-stations/stations2-umm-mat-close-desk.jpg",
+      "camera": {
+        "p": [
+          -257.6,
+          4.8,
+          53.8
+        ],
+        "l": [
+          -261.4,
+          3.74,
+          47.5
+        ],
+        "ground": 3.45,
+        "targetGround": 3.26
+      },
+      "actual": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          -257.6,
+          4.8,
+          53.8
+        ],
+        "l": [
+          -261.4,
+          3.7,
+          47.5
+        ],
+        "mode": "orbit",
+        "tgt": [
+          -261.4,
+          3.7,
+          47.5
+        ],
+        "r": 7.4,
+        "az": 1.03,
+        "pol": 1.43,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 3.5,
+          "rMax": 430,
+          "pan": 420,
+          "yClear": 0.8
+        }
+      },
+      "centre": [
+        {
+          "d": 11.25,
+          "geo": "PlaneGeometry",
+          "col": "ffffff",
+          "p": [
+            -263.4,
+            3.2,
+            44.3
+          ]
+        },
+        {
+          "d": 41.08,
+          "geo": "PlaneGeometry",
+          "col": "40606a",
+          "p": [
+            -278.6,
+            -1.1,
+            19
+          ]
+        },
+        {
+          "d": 132.05,
+          "geo": "PlaneGeometry",
+          "col": "171614",
+          "p": [
+            -325.1,
+            -14,
+            -58.1
+          ]
+        },
+        {
+          "d": 617.62,
+          "geo": "SphereGeometry",
+          "col": "ffffff",
+          "p": [
+            -573.3,
+            -83.1,
+            -469.7
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "d": 4.92,
+          "p": [
+            -261.06,
+            3.31,
+            50.64
+          ]
+        },
+        {
+          "d": 11.67,
+          "p": [
+            -266.08,
+            3.2,
+            45.95
+          ]
+        },
+        {
+          "d": 7.42,
+          "p": [
+            -263.01,
+            5.04,
+            48.73
+          ]
+        },
+        {
+          "d": 4.61,
+          "p": [
+            -259.86,
+            3.35,
+            50.05
+          ]
+        },
+        {
+          "d": 11.25,
+          "p": [
+            -263.35,
+            3.2,
+            44.26
+          ]
+        },
+        {
+          "d": 10.24,
+          "p": [
+            -262.88,
+            5.15,
+            45.04
+          ]
+        },
+        {
+          "d": 4.65,
+          "p": [
+            -258.71,
+            3.39,
+            49.51
+          ]
+        },
+        {
+          "d": 10.16,
+          "p": [
+            -260.2,
+            3.41,
+            44.08
+          ]
+        },
+        {
+          "d": 615.6,
+          "p": [
+            -420.66,
+            24.94,
+            -539.47
+          ]
+        }
+      ],
+      "render": {
+        "calls": 32,
+        "tris": 558756,
+        "geoms": 39
+      },
+      "cave": {
+        "at": [
+          148,
+          30,
+          380
+        ],
+        "empty": true,
+        "web": false,
+        "dove": false,
+        "note": "HIJ-014 UNKNOWN, not rendered"
+      },
+      "contacts": [
+        {
+          "name": "mouth-lip",
+          "points": 13,
+          "plane": 0.02,
+          "sealedCap": -1.03,
+          "interior": false
+        },
+        {
+          "name": "mouth-visor",
+          "worldLocal": [
+            -0.04,
+            3.43,
+            0.52
+          ]
+        },
+        {
+          "name": "bench-slab-0",
+          "local": [
+            -3.55,
+            0.45,
+            4.05
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "bench-slab-1",
+          "local": [
+            0.75,
+            0.425,
+            4.35
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "bench-slab-2",
+          "local": [
+            2.95,
+            0.435,
+            3.72
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "tent-east-hem",
+          "x": -264,
+          "z": 46,
+          "footprint": [
+            7.6,
+            5.8,
+            3.4
+          ],
+          "rearClosed": true,
+          "addedPoles": 0,
+          "ties": 2
+        },
+        {
+          "name": "abu-house-door",
+          "closed": true,
+          "interior": false,
+          "localZ": -3.3,
+          "base": 0,
+          "thresholdSupport": 0
+        }
+      ],
+      "measure": {
+        "gateDoorDelta": 0,
+        "tentMatDelta": 0.0333,
+        "caveMouthDelta": 0
+      },
+      "audit": {
+        "meshes": 106,
+        "nonFiniteMeshes": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "shot": {
+        "id": "umm-fire",
+        "phase": 4,
+        "frac": 0.18,
+        "x": -254.2,
+        "z": 48.2,
+        "eye": 1.8,
+        "tx": -260.6,
+        "tz": 43.6,
+        "ty": 1,
+        "phone": {
+          "x": -253.6,
+          "z": 49,
+          "eye": 2,
+          "tx": -260.6,
+          "tz": 43.6,
+          "ty": 1
+        }
+      },
+      "id": "umm-fire",
+      "viewport": "desk",
+      "plate": "hijrah-stations/stations2-umm-fire-desk.jpg",
+      "camera": {
+        "p": [
+          -254.2,
+          5.38,
+          48.2
+        ],
+        "l": [
+          -260.6,
+          4.2,
+          43.6
+        ],
+        "ground": 3.58,
+        "targetGround": 3.2
+      },
+      "actual": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          -254.2,
+          5.4,
+          48.2
+        ],
+        "l": [
+          -260.6,
+          4.2,
+          43.6
+        ],
+        "mode": "orbit",
+        "tgt": [
+          -260.6,
+          4.2,
+          43.6
+        ],
+        "r": 8,
+        "az": 0.62,
+        "pol": 1.42,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 3.5,
+          "rMax": 430,
+          "pan": 420,
+          "yClear": 0.8
+        }
+      },
+      "centre": [
+        {
+          "d": 7.73,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            -260.4,
+            4.2,
+            43.7
+          ]
+        },
+        {
+          "d": 7.95,
+          "geo": "ConeGeometry",
+          "col": "ffa44e",
+          "p": [
+            -260.6,
+            4.2,
+            43.6
+          ]
+        },
+        {
+          "d": 14.93,
+          "geo": "PlaneGeometry",
+          "col": "ffffff",
+          "p": [
+            -266.2,
+            3.2,
+            39.6
+          ]
+        },
+        {
+          "d": 25.13,
+          "geo": "BufferGeometry",
+          "col": "d2c0a2",
+          "p": [
+            -274.4,
+            1.6,
+            33.7
+          ]
+        },
+        {
+          "d": 43.19,
+          "geo": "PlaneGeometry",
+          "col": "40606a",
+          "p": [
+            -288.9,
+            -1.1,
+            23.3
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "d": 6.81,
+          "p": [
+            -260.32,
+            3.28,
+            46.07
+          ]
+        },
+        {
+          "d": 8.28,
+          "p": [
+            -261.92,
+            4.2,
+            45.45
+          ]
+        },
+        {
+          "d": 9.71,
+          "p": [
+            -263.32,
+            5.64,
+            44.88
+          ]
+        },
+        {
+          "d": 6.73,
+          "p": [
+            -259.37,
+            3.23,
+            44.48
+          ]
+        },
+        {
+          "d": 7.73,
+          "p": [
+            -260.4,
+            4.23,
+            43.74
+          ]
+        },
+        {
+          "d": 616.77,
+          "p": [
+            -754.84,
+            22.23,
+            -311.63
+          ]
+        },
+        {
+          "d": 7.12,
+          "p": [
+            -258.34,
+            3.19,
+            42.85
+          ]
+        },
+        {
+          "d": 6.94,
+          "p": [
+            -258.45,
+            4.39,
+            42.8
+          ]
+        },
+        {
+          "d": 615.6,
+          "p": [
+            -637.85,
+            21.57,
+            -432.96
+          ]
+        }
+      ],
+      "render": {
+        "calls": 32,
+        "tris": 558756,
+        "geoms": 39
+      },
+      "cave": {
+        "at": [
+          148,
+          30,
+          380
+        ],
+        "empty": true,
+        "web": false,
+        "dove": false,
+        "note": "HIJ-014 UNKNOWN, not rendered"
+      },
+      "contacts": [
+        {
+          "name": "mouth-lip",
+          "points": 13,
+          "plane": 0.02,
+          "sealedCap": -1.03,
+          "interior": false
+        },
+        {
+          "name": "mouth-visor",
+          "worldLocal": [
+            -0.04,
+            3.43,
+            0.52
+          ]
+        },
+        {
+          "name": "bench-slab-0",
+          "local": [
+            -3.55,
+            0.45,
+            4.05
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "bench-slab-1",
+          "local": [
+            0.75,
+            0.425,
+            4.35
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "bench-slab-2",
+          "local": [
+            2.95,
+            0.435,
+            3.72
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "tent-east-hem",
+          "x": -264,
+          "z": 46,
+          "footprint": [
+            7.6,
+            5.8,
+            3.4
+          ],
+          "rearClosed": true,
+          "addedPoles": 0,
+          "ties": 2
+        },
+        {
+          "name": "abu-house-door",
+          "closed": true,
+          "interior": false,
+          "localZ": -3.3,
+          "base": 0,
+          "thresholdSupport": 0
+        }
+      ],
+      "measure": {
+        "gateDoorDelta": 0,
+        "tentMatDelta": 0.0333,
+        "caveMouthDelta": 0
+      },
+      "audit": {
+        "meshes": 106,
+        "nonFiniteMeshes": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "shot": {
+        "id": "abu-house",
+        "phase": 6,
+        "frac": 0.8,
+        "x": 33,
+        "z": -312,
+        "eye": 2.2,
+        "tx": 33,
+        "tz": -321.4,
+        "ty": 1.7
+      },
+      "id": "abu-house",
+      "viewport": "desk",
+      "plate": "hijrah-stations/stations2-abu-house-desk.jpg",
+      "camera": {
+        "p": [
+          33,
+          15.2,
+          -312
+        ],
+        "l": [
+          33,
+          14.7,
+          -321.4
+        ],
+        "ground": 13,
+        "targetGround": 13
+      },
+      "actual": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          33,
+          15.2,
+          -312
+        ],
+        "l": [
+          33,
+          14.7,
+          -321.4
+        ],
+        "mode": "orbit",
+        "tgt": [
+          33,
+          14.7,
+          -321.4
+        ],
+        "r": 9.4,
+        "az": 1.57,
+        "pol": 1.52,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 3.5,
+          "rMax": 430,
+          "pan": 420,
+          "yClear": 0.8
+        }
+      },
+      "centre": [
+        {
+          "d": 5.71,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            33,
+            14.9,
+            -317.7
+          ]
+        },
+        {
+          "d": 5.71,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            33,
+            14.9,
+            -317.7
+          ]
+        },
+        {
+          "d": 9.35,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            33,
+            14.7,
+            -321.3
+          ]
+        },
+        {
+          "d": 17.42,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            33,
+            14.3,
+            -329.4
+          ]
+        },
+        {
+          "d": 41.42,
+          "geo": "PlaneGeometry",
+          "col": "ffffff",
+          "p": [
+            33,
+            13,
+            -353.4
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "d": 4.47,
+          "p": [
+            31.79,
+            14.22,
+            -316.19
+          ]
+        },
+        {
+          "d": 10.57,
+          "p": [
+            30.09,
+            14.66,
+            -322.15
+          ]
+        },
+        {
+          "d": 9.66,
+          "p": [
+            30.38,
+            16.35,
+            -321.23
+          ]
+        },
+        {
+          "d": 4.56,
+          "p": [
+            33,
+            14.16,
+            -316.44
+          ]
+        },
+        {
+          "d": 5.71,
+          "p": [
+            33,
+            14.9,
+            -317.7
+          ]
+        },
+        {
+          "d": 5.75,
+          "p": [
+            33,
+            15.91,
+            -317.71
+          ]
+        },
+        {
+          "d": 4.47,
+          "p": [
+            34.21,
+            14.22,
+            -316.19
+          ]
+        },
+        {
+          "d": 18.12,
+          "p": [
+            37.98,
+            14.27,
+            -329.4
+          ]
+        },
+        {
+          "d": 9.66,
+          "p": [
+            35.62,
+            16.35,
+            -321.23
+          ]
+        }
+      ],
+      "render": {
+        "calls": 30,
+        "tris": 579821,
+        "geoms": 45
+      },
+      "cave": {
+        "at": [
+          148,
+          30,
+          380
+        ],
+        "empty": true,
+        "web": false,
+        "dove": false,
+        "note": "HIJ-014 UNKNOWN, not rendered"
+      },
+      "contacts": [
+        {
+          "name": "mouth-lip",
+          "points": 13,
+          "plane": 0.02,
+          "sealedCap": -1.03,
+          "interior": false
+        },
+        {
+          "name": "mouth-visor",
+          "worldLocal": [
+            -0.04,
+            3.43,
+            0.52
+          ]
+        },
+        {
+          "name": "bench-slab-0",
+          "local": [
+            -3.55,
+            0.45,
+            4.05
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "bench-slab-1",
+          "local": [
+            0.75,
+            0.425,
+            4.35
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "bench-slab-2",
+          "local": [
+            2.95,
+            0.435,
+            3.72
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "tent-east-hem",
+          "x": -264,
+          "z": 46,
+          "footprint": [
+            7.6,
+            5.8,
+            3.4
+          ],
+          "rearClosed": true,
+          "addedPoles": 0,
+          "ties": 2
+        },
+        {
+          "name": "abu-house-door",
+          "closed": true,
+          "interior": false,
+          "localZ": -3.3,
+          "base": 0,
+          "thresholdSupport": 0
+        }
+      ],
+      "measure": {
+        "gateDoorDelta": 0,
+        "tentMatDelta": 0.0333,
+        "caveMouthDelta": 0
+      },
+      "audit": {
+        "meshes": 106,
+        "nonFiniteMeshes": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "shot": {
+        "id": "abu-door",
+        "phase": 6,
+        "frac": 0.8,
+        "x": 35,
+        "z": -314.8,
+        "eye": 2.3,
+        "tx": 34.5,
+        "tz": -321.8,
+        "ty": 1.9
+      },
+      "id": "abu-door",
+      "viewport": "desk",
+      "plate": "hijrah-stations/stations2-abu-door-desk.jpg",
+      "camera": {
+        "p": [
+          35,
+          15.3,
+          -314.8
+        ],
+        "l": [
+          34.5,
+          14.9,
+          -321.8
+        ],
+        "ground": 13,
+        "targetGround": 13
+      },
+      "actual": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          35,
+          15.3,
+          -314.8
+        ],
+        "l": [
+          34.5,
+          14.9,
+          -321.8
+        ],
+        "mode": "orbit",
+        "tgt": [
+          34.5,
+          14.9,
+          -321.8
+        ],
+        "r": 7,
+        "az": 1.5,
+        "pol": 1.51,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 3.5,
+          "rMax": 430,
+          "pan": 420,
+          "yClear": 0.8
+        }
+      },
+      "centre": [
+        {
+          "d": 1.26,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            34.9,
+            15.2,
+            -316.1
+          ]
+        },
+        {
+          "d": 14.66,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            34,
+            14.5,
+            -329.4
+          ]
+        },
+        {
+          "d": 40.42,
+          "geo": "PlaneGeometry",
+          "col": "ffffff",
+          "p": [
+            32.1,
+            13,
+            -355
+          ]
+        },
+        {
+          "d": 40.74,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            32.1,
+            13,
+            -355.4
+          ]
+        },
+        {
+          "d": 57.89,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            30.9,
+            12,
+            -372.4
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "d": 5.11,
+          "p": [
+            33.28,
+            14.16,
+            -319.48
+          ]
+        },
+        {
+          "d": 6.97,
+          "p": [
+            32.61,
+            14.92,
+            -321.34
+          ]
+        },
+        {
+          "d": 6.95,
+          "p": [
+            32.65,
+            16.1,
+            -321.29
+          ]
+        },
+        {
+          "d": 1.29,
+          "p": [
+            34.91,
+            15,
+            -316.05
+          ]
+        },
+        {
+          "d": 1.26,
+          "p": [
+            34.91,
+            15.23,
+            -316.05
+          ]
+        },
+        {
+          "d": 1.27,
+          "p": [
+            34.91,
+            15.45,
+            -316.05
+          ]
+        },
+        {
+          "d": 2.08,
+          "p": [
+            35.42,
+            14.84,
+            -316.78
+          ]
+        },
+        {
+          "d": 2.02,
+          "p": [
+            35.41,
+            15.19,
+            -316.77
+          ]
+        },
+        {
+          "d": 2.01,
+          "p": [
+            35.41,
+            15.53,
+            -316.76
+          ]
+        }
+      ],
+      "render": {
+        "calls": 30,
+        "tris": 579821,
+        "geoms": 45
+      },
+      "cave": {
+        "at": [
+          148,
+          30,
+          380
+        ],
+        "empty": true,
+        "web": false,
+        "dove": false,
+        "note": "HIJ-014 UNKNOWN, not rendered"
+      },
+      "contacts": [
+        {
+          "name": "mouth-lip",
+          "points": 13,
+          "plane": 0.02,
+          "sealedCap": -1.03,
+          "interior": false
+        },
+        {
+          "name": "mouth-visor",
+          "worldLocal": [
+            -0.04,
+            3.43,
+            0.52
+          ]
+        },
+        {
+          "name": "bench-slab-0",
+          "local": [
+            -3.55,
+            0.45,
+            4.05
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "bench-slab-1",
+          "local": [
+            0.75,
+            0.425,
+            4.35
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "bench-slab-2",
+          "local": [
+            2.95,
+            0.435,
+            3.72
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "tent-east-hem",
+          "x": -264,
+          "z": 46,
+          "footprint": [
+            7.6,
+            5.8,
+            3.4
+          ],
+          "rearClosed": true,
+          "addedPoles": 0,
+          "ties": 2
+        },
+        {
+          "name": "abu-house-door",
+          "closed": true,
+          "interior": false,
+          "localZ": -3.3,
+          "base": 0,
+          "thresholdSupport": 0
+        }
+      ],
+      "measure": {
+        "gateDoorDelta": 0,
+        "tentMatDelta": 0.0333,
+        "caveMouthDelta": 0
+      },
+      "audit": {
+        "meshes": 106,
+        "nonFiniteMeshes": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "shot": {
+        "id": "abu-house-angle",
+        "phase": 6,
+        "frac": 0.8,
+        "x": 39.5,
+        "z": -326.8,
+        "eye": 2.4,
+        "tx": 34.5,
+        "tz": -322,
+        "ty": 1.7
+      },
+      "id": "abu-house-angle",
+      "viewport": "desk",
+      "plate": "hijrah-stations/stations2-abu-house-angle-desk.jpg",
+      "camera": {
+        "p": [
+          39.5,
+          15.4,
+          -326.8
+        ],
+        "l": [
+          34.5,
+          14.7,
+          -322
+        ],
+        "ground": 13,
+        "targetGround": 13
+      },
+      "actual": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          39.5,
+          15.4,
+          -326.8
+        ],
+        "l": [
+          34.5,
+          14.7,
+          -322
+        ],
+        "mode": "orbit",
+        "tgt": [
+          34.5,
+          14.7,
+          -322
+        ],
+        "r": 7,
+        "az": -0.76,
+        "pol": 1.47,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 3.5,
+          "rMax": 430,
+          "pan": 420,
+          "yClear": 0.8
+        }
+      },
+      "centre": [
+        {
+          "d": 7.76,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            33.9,
+            14.6,
+            -321.5
+          ]
+        },
+        {
+          "d": 7.84,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            33.9,
+            14.6,
+            -321.4
+          ]
+        },
+        {
+          "d": 7.91,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            33.8,
+            14.6,
+            -321.3
+          ]
+        },
+        {
+          "d": 11.74,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            31.1,
+            14.2,
+            -318.7
+          ]
+        },
+        {
+          "d": 12.34,
+          "geo": "BufferGeometry",
+          "col": "f0cf86",
+          "p": [
+            30.6,
+            14.2,
+            -318.3
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "d": 4.63,
+          "p": [
+            37.28,
+            14.18,
+            -322.93
+          ]
+        },
+        {
+          "d": 6.27,
+          "p": [
+            36.37,
+            14.79,
+            -321.4
+          ]
+        },
+        {
+          "d": 6.28,
+          "p": [
+            36.33,
+            15.86,
+            -321.4
+          ]
+        },
+        {
+          "d": 4.45,
+          "p": [
+            36.41,
+            14.18,
+            -323.83
+          ]
+        },
+        {
+          "d": 7.76,
+          "p": [
+            33.93,
+            14.62,
+            -321.45
+          ]
+        },
+        {
+          "d": 7.82,
+          "p": [
+            33.87,
+            16,
+            -321.4
+          ]
+        },
+        {
+          "d": 6.45,
+          "p": [
+            33.98,
+            13.7,
+            -323.93
+          ]
+        },
+        {
+          "d": 11.63,
+          "p": [
+            29.26,
+            14.28,
+            -321.4
+          ]
+        },
+        {
+          "d": 9.55,
+          "p": [
+            31.09,
+            16.1,
+            -322.32
+          ]
+        }
+      ],
+      "render": {
+        "calls": 32,
+        "tris": 580249,
+        "geoms": 49
+      },
+      "cave": {
+        "at": [
+          148,
+          30,
+          380
+        ],
+        "empty": true,
+        "web": false,
+        "dove": false,
+        "note": "HIJ-014 UNKNOWN, not rendered"
+      },
+      "contacts": [
+        {
+          "name": "mouth-lip",
+          "points": 13,
+          "plane": 0.02,
+          "sealedCap": -1.03,
+          "interior": false
+        },
+        {
+          "name": "mouth-visor",
+          "worldLocal": [
+            -0.04,
+            3.43,
+            0.52
+          ]
+        },
+        {
+          "name": "bench-slab-0",
+          "local": [
+            -3.55,
+            0.45,
+            4.05
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "bench-slab-1",
+          "local": [
+            0.75,
+            0.425,
+            4.35
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "bench-slab-2",
+          "local": [
+            2.95,
+            0.435,
+            3.72
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "tent-east-hem",
+          "x": -264,
+          "z": 46,
+          "footprint": [
+            7.6,
+            5.8,
+            3.4
+          ],
+          "rearClosed": true,
+          "addedPoles": 0,
+          "ties": 2
+        },
+        {
+          "name": "abu-house-door",
+          "closed": true,
+          "interior": false,
+          "localZ": -3.3,
+          "base": 0,
+          "thresholdSupport": 0
+        }
+      ],
+      "measure": {
+        "gateDoorDelta": 0,
+        "tentMatDelta": 0.0333,
+        "caveMouthDelta": 0
+      },
+      "audit": {
+        "meshes": 106,
+        "nonFiniteMeshes": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "shot": {
+        "id": "thawr-bench",
+        "phase": 1,
+        "frac": 0.2,
+        "x": 132,
+        "z": 384,
+        "eye": 3.8,
+        "tx": 146.6,
+        "tz": 379.5,
+        "ty": 2.2,
+        "phone": {
+          "x": 132,
+          "z": 384,
+          "eye": 3.8,
+          "tx": 146.6,
+          "tz": 379.5,
+          "ty": 2.2
+        }
+      },
+      "id": "thawr-bench",
+      "viewport": "phone",
+      "plate": "hijrah-stations/stations2-thawr-bench-phone.jpg",
+      "camera": {
+        "p": [
+          132,
+          34.45,
+          384
+        ],
+        "l": [
+          146.6,
+          32.2,
+          379.5
+        ],
+        "ground": 30.65,
+        "targetGround": 30
+      },
+      "actual": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          132,
+          34.5,
+          384
+        ],
+        "l": [
+          146.6,
+          32.2,
+          379.5
+        ],
+        "mode": "orbit",
+        "tgt": [
+          146.6,
+          32.2,
+          379.5
+        ],
+        "r": 15.4,
+        "az": 2.84,
+        "pol": 1.42,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 3.5,
+          "rMax": 430,
+          "pan": 420,
+          "yClear": 0.8
+        }
+      },
+      "centre": [
+        {
+          "d": 17.71,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            148.7,
+            31.9,
+            378.8
+          ]
+        },
+        {
+          "d": 22.44,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            153.2,
+            31.2,
+            377.5
+          ]
+        },
+        {
+          "d": 154.71,
+          "geo": "PlaneGeometry",
+          "col": "ffffff",
+          "p": [
+            278.3,
+            11.9,
+            338.9
+          ]
+        },
+        {
+          "d": 332.21,
+          "geo": "PlaneGeometry",
+          "col": "171614",
+          "p": [
+            446.1,
+            -14,
+            287.2
+          ]
+        },
+        {
+          "d": 619.27,
+          "geo": "SphereGeometry",
+          "col": "ffffff",
+          "p": [
+            717.5,
+            -55.9,
+            203.5
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "d": 11.29,
+          "p": [
+            141.44,
+            30,
+            379.69
+          ]
+        },
+        {
+          "d": 16.58,
+          "p": [
+            146.96,
+            32.05,
+            377.26
+          ]
+        },
+        {
+          "d": 16.2,
+          "p": [
+            146.7,
+            36.31,
+            377.45
+          ]
+        },
+        {
+          "d": 11.21,
+          "p": [
+            141.83,
+            30,
+            380.97
+          ]
+        },
+        {
+          "d": 17.71,
+          "p": [
+            148.74,
+            31.87,
+            378.84
+          ]
+        },
+        {
+          "d": 18.68,
+          "p": [
+            149.73,
+            36.61,
+            378.53
+          ]
+        },
+        {
+          "d": 11.02,
+          "p": [
+            141.98,
+            30.11,
+            382.29
+          ]
+        },
+        {
+          "d": 12.47,
+          "p": [
+            144.15,
+            32.65,
+            381.86
+          ]
+        },
+        {
+          "d": 12.53,
+          "p": [
+            144.25,
+            35.89,
+            381.78
+          ]
+        }
+      ],
+      "render": {
+        "calls": 23,
+        "tris": 352441,
+        "geoms": 29
+      },
+      "cave": {
+        "at": [
+          148,
+          30,
+          380
+        ],
+        "empty": true,
+        "web": false,
+        "dove": false,
+        "note": "HIJ-014 UNKNOWN, not rendered"
+      },
+      "contacts": [
+        {
+          "name": "mouth-lip",
+          "points": 13,
+          "plane": 0.02,
+          "sealedCap": -1.03,
+          "interior": false
+        },
+        {
+          "name": "mouth-visor",
+          "worldLocal": [
+            -0.04,
+            3.43,
+            0.52
+          ]
+        },
+        {
+          "name": "bench-slab-0",
+          "local": [
+            -3.55,
+            0.45,
+            4.05
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "bench-slab-1",
+          "local": [
+            0.75,
+            0.425,
+            4.35
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "bench-slab-2",
+          "local": [
+            2.95,
+            0.435,
+            3.72
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "tent-east-hem",
+          "x": -264,
+          "z": 46,
+          "footprint": [
+            7.6,
+            5.8,
+            3.4
+          ],
+          "rearClosed": true,
+          "addedPoles": 0,
+          "ties": 2
+        },
+        {
+          "name": "abu-house-door",
+          "closed": true,
+          "interior": false,
+          "localZ": -3.3,
+          "base": 0,
+          "thresholdSupport": 0
+        }
+      ],
+      "measure": {
+        "gateDoorDelta": 0,
+        "tentMatDelta": 0.0333,
+        "caveMouthDelta": 0
+      },
+      "audit": {
+        "meshes": 104,
+        "nonFiniteMeshes": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "shot": {
+        "id": "thawr-bench-wide",
+        "phase": 1,
+        "frac": 0.2,
+        "x": 136.5,
+        "z": 383.5,
+        "eye": 4.8,
+        "tx": 146.6,
+        "tz": 379.5,
+        "ty": 1
+      },
+      "id": "thawr-bench-wide",
+      "viewport": "phone",
+      "plate": "hijrah-stations/stations2-thawr-bench-wide-phone.jpg",
+      "camera": {
+        "p": [
+          136.5,
+          35.05,
+          383.5
+        ],
+        "l": [
+          146.6,
+          31,
+          379.5
+        ],
+        "ground": 30.25,
+        "targetGround": 30
+      },
+      "actual": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          136.5,
+          35.1,
+          383.5
+        ],
+        "l": [
+          146.6,
+          31,
+          379.5
+        ],
+        "mode": "orbit",
+        "tgt": [
+          146.6,
+          31,
+          379.5
+        ],
+        "r": 11.6,
+        "az": 2.76,
+        "pol": 1.21,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 3.5,
+          "rMax": 430,
+          "pan": 420,
+          "yClear": 0.8
+        }
+      },
+      "centre": [
+        {
+          "d": 13.93,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            148.6,
+            30.2,
+            378.7
+          ]
+        },
+        {
+          "d": 14.46,
+          "geo": "PlaneGeometry",
+          "col": "ffffff",
+          "p": [
+            149.1,
+            30,
+            378.5
+          ]
+        },
+        {
+          "d": 88.66,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            213.7,
+            4.1,
+            352.9
+          ]
+        },
+        {
+          "d": 89.24,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            214.2,
+            3.9,
+            352.7
+          ]
+        },
+        {
+          "d": 89.64,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            214.6,
+            3.7,
+            352.6
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "d": 6.72,
+          "p": [
+            141.26,
+            31.18,
+            380.76
+          ]
+        },
+        {
+          "d": 12.24,
+          "p": [
+            146.52,
+            30.81,
+            377.91
+          ]
+        },
+        {
+          "d": 9.73,
+          "p": [
+            145.02,
+            34.14,
+            378.88
+          ]
+        },
+        {
+          "d": 6.67,
+          "p": [
+            141.55,
+            31.18,
+            381.5
+          ]
+        },
+        {
+          "d": 13.93,
+          "p": [
+            148.64,
+            30.18,
+            378.69
+          ]
+        },
+        {
+          "d": 9.08,
+          "p": [
+            144.91,
+            34.19,
+            380.17
+          ]
+        },
+        {
+          "d": 6.72,
+          "p": [
+            141.85,
+            31.18,
+            382.24
+          ]
+        },
+        {
+          "d": 9.46,
+          "p": [
+            145.1,
+            31.77,
+            381.34
+          ]
+        },
+        {
+          "d": 8.08,
+          "p": [
+            144.28,
+            34.29,
+            381.45
+          ]
+        }
+      ],
+      "render": {
+        "calls": 23,
+        "tris": 352441,
+        "geoms": 29
+      },
+      "cave": {
+        "at": [
+          148,
+          30,
+          380
+        ],
+        "empty": true,
+        "web": false,
+        "dove": false,
+        "note": "HIJ-014 UNKNOWN, not rendered"
+      },
+      "contacts": [
+        {
+          "name": "mouth-lip",
+          "points": 13,
+          "plane": 0.02,
+          "sealedCap": -1.03,
+          "interior": false
+        },
+        {
+          "name": "mouth-visor",
+          "worldLocal": [
+            -0.04,
+            3.43,
+            0.52
+          ]
+        },
+        {
+          "name": "bench-slab-0",
+          "local": [
+            -3.55,
+            0.45,
+            4.05
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "bench-slab-1",
+          "local": [
+            0.75,
+            0.425,
+            4.35
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "bench-slab-2",
+          "local": [
+            2.95,
+            0.435,
+            3.72
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "tent-east-hem",
+          "x": -264,
+          "z": 46,
+          "footprint": [
+            7.6,
+            5.8,
+            3.4
+          ],
+          "rearClosed": true,
+          "addedPoles": 0,
+          "ties": 2
+        },
+        {
+          "name": "abu-house-door",
+          "closed": true,
+          "interior": false,
+          "localZ": -3.3,
+          "base": 0,
+          "thresholdSupport": 0
+        }
+      ],
+      "measure": {
+        "gateDoorDelta": 0,
+        "tentMatDelta": 0.0333,
+        "caveMouthDelta": 0
+      },
+      "audit": {
+        "meshes": 104,
+        "nonFiniteMeshes": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "shot": {
+        "id": "umm-mat",
+        "phase": 4,
+        "frac": 0.18,
+        "x": -257.2,
+        "z": 53.2,
+        "eye": 1.9,
+        "tx": -261.8,
+        "tz": 46.8,
+        "ty": 0.85,
+        "phone": {
+          "x": -257.2,
+          "z": 53.2,
+          "eye": 1.9,
+          "tx": -261.8,
+          "tz": 46.8,
+          "ty": 0.85
+        }
+      },
+      "id": "umm-mat",
+      "viewport": "phone",
+      "plate": "hijrah-stations/stations2-umm-mat-phone.jpg",
+      "camera": {
+        "p": [
+          -257.2,
+          5.38,
+          53.2
+        ],
+        "l": [
+          -261.8,
+          4.09,
+          46.8
+        ],
+        "ground": 3.48,
+        "targetGround": 3.24
+      },
+      "actual": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          -257.2,
+          5.4,
+          53.2
+        ],
+        "l": [
+          -261.8,
+          4.1,
+          46.8
+        ],
+        "mode": "orbit",
+        "tgt": [
+          -261.8,
+          4.1,
+          46.8
+        ],
+        "r": 8,
+        "az": 0.95,
+        "pol": 1.41,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 3.5,
+          "rMax": 430,
+          "pan": 420,
+          "yClear": 0.8
+        }
+      },
+      "centre": [
+        {
+          "d": 5.82,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            -260.6,
+            4.4,
+            48.5
+          ]
+        },
+        {
+          "d": 6.9,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            -261.2,
+            4.3,
+            47.7
+          ]
+        },
+        {
+          "d": 7.18,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            -261.3,
+            4.2,
+            47.4
+          ]
+        },
+        {
+          "d": 12.53,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            -264.4,
+            3.4,
+            43.2
+          ]
+        },
+        {
+          "d": 13.73,
+          "geo": "PlaneGeometry",
+          "col": "ffffff",
+          "p": [
+            -265.1,
+            3.2,
+            42.2
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "d": 5.06,
+          "p": [
+            -260.36,
+            3.31,
+            49.84
+          ]
+        },
+        {
+          "d": 6.92,
+          "p": [
+            -261.85,
+            4.27,
+            48.19
+          ]
+        },
+        {
+          "d": 9.73,
+          "p": [
+            -263.75,
+            6.34,
+            46.07
+          ]
+        },
+        {
+          "d": 4.97,
+          "p": [
+            -259.85,
+            3.33,
+            49.52
+          ]
+        },
+        {
+          "d": 5.82,
+          "p": [
+            -260.55,
+            4.44,
+            48.53
+          ]
+        },
+        {
+          "d": 616.11,
+          "p": [
+            -614.99,
+            66.9,
+            -444.59
+          ]
+        },
+        {
+          "d": 4.97,
+          "p": [
+            -259.34,
+            3.35,
+            49.21
+          ]
+        },
+        {
+          "d": 6.89,
+          "p": [
+            -260.45,
+            4.28,
+            47.22
+          ]
+        },
+        {
+          "d": 614.9,
+          "p": [
+            -552.4,
+            66.34,
+            -482.75
+          ]
+        }
+      ],
+      "render": {
+        "calls": 28,
+        "tris": 370999,
+        "geoms": 35
+      },
+      "cave": {
+        "at": [
+          148,
+          30,
+          380
+        ],
+        "empty": true,
+        "web": false,
+        "dove": false,
+        "note": "HIJ-014 UNKNOWN, not rendered"
+      },
+      "contacts": [
+        {
+          "name": "mouth-lip",
+          "points": 13,
+          "plane": 0.02,
+          "sealedCap": -1.03,
+          "interior": false
+        },
+        {
+          "name": "mouth-visor",
+          "worldLocal": [
+            -0.04,
+            3.43,
+            0.52
+          ]
+        },
+        {
+          "name": "bench-slab-0",
+          "local": [
+            -3.55,
+            0.45,
+            4.05
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "bench-slab-1",
+          "local": [
+            0.75,
+            0.425,
+            4.35
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "bench-slab-2",
+          "local": [
+            2.95,
+            0.435,
+            3.72
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "tent-east-hem",
+          "x": -264,
+          "z": 46,
+          "footprint": [
+            7.6,
+            5.8,
+            3.4
+          ],
+          "rearClosed": true,
+          "addedPoles": 0,
+          "ties": 2
+        },
+        {
+          "name": "abu-house-door",
+          "closed": true,
+          "interior": false,
+          "localZ": -3.3,
+          "base": 0,
+          "thresholdSupport": 0
+        }
+      ],
+      "measure": {
+        "gateDoorDelta": 0,
+        "tentMatDelta": 0.0333,
+        "caveMouthDelta": 0
+      },
+      "audit": {
+        "meshes": 104,
+        "nonFiniteMeshes": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "shot": {
+        "id": "umm-mat-close",
+        "phase": 4,
+        "frac": 0.18,
+        "x": -257.6,
+        "z": 53.8,
+        "eye": 1.35,
+        "tx": -261.4,
+        "tz": 47.5,
+        "ty": 0.48
+      },
+      "id": "umm-mat-close",
+      "viewport": "phone",
+      "plate": "hijrah-stations/stations2-umm-mat-close-phone.jpg",
+      "camera": {
+        "p": [
+          -257.6,
+          4.8,
+          53.8
+        ],
+        "l": [
+          -261.4,
+          3.74,
+          47.5
+        ],
+        "ground": 3.45,
+        "targetGround": 3.26
+      },
+      "actual": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          -257.6,
+          4.8,
+          53.8
+        ],
+        "l": [
+          -261.4,
+          3.7,
+          47.5
+        ],
+        "mode": "orbit",
+        "tgt": [
+          -261.4,
+          3.7,
+          47.5
+        ],
+        "r": 7.4,
+        "az": 1.03,
+        "pol": 1.43,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 3.5,
+          "rMax": 430,
+          "pan": 420,
+          "yClear": 0.8
+        }
+      },
+      "centre": [
+        {
+          "d": 11.26,
+          "geo": "PlaneGeometry",
+          "col": "ffffff",
+          "p": [
+            -263.4,
+            3.2,
+            44.3
+          ]
+        },
+        {
+          "d": 41.08,
+          "geo": "PlaneGeometry",
+          "col": "40606a",
+          "p": [
+            -278.6,
+            -1.1,
+            19
+          ]
+        },
+        {
+          "d": 132.05,
+          "geo": "PlaneGeometry",
+          "col": "171614",
+          "p": [
+            -325.1,
+            -14,
+            -58.1
+          ]
+        },
+        {
+          "d": 617.62,
+          "geo": "SphereGeometry",
+          "col": "ffffff",
+          "p": [
+            -573.3,
+            -83.1,
+            -469.7
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "d": 3.71,
+          "p": [
+            -259.73,
+            3.35,
+            51.13
+          ]
+        },
+        {
+          "d": 7.61,
+          "p": [
+            -262.26,
+            3.72,
+            47.88
+          ]
+        },
+        {
+          "d": 9.8,
+          "p": [
+            -263.59,
+            5.96,
+            46.13
+          ]
+        },
+        {
+          "d": 3.65,
+          "p": [
+            -259.33,
+            3.36,
+            50.93
+          ]
+        },
+        {
+          "d": 11.26,
+          "p": [
+            -263.36,
+            3.19,
+            44.26
+          ]
+        },
+        {
+          "d": 12.52,
+          "p": [
+            -264.02,
+            6.29,
+            43.16
+          ]
+        },
+        {
+          "d": 3.63,
+          "p": [
+            -258.94,
+            3.38,
+            50.74
+          ]
+        },
+        {
+          "d": 11.36,
+          "p": [
+            -262.17,
+            3.19,
+            43.53
+          ]
+        },
+        {
+          "d": 616.67,
+          "p": [
+            -508.83,
+            77.64,
+            -504.64
+          ]
+        }
+      ],
+      "render": {
+        "calls": 29,
+        "tris": 371020,
+        "geoms": 36
+      },
+      "cave": {
+        "at": [
+          148,
+          30,
+          380
+        ],
+        "empty": true,
+        "web": false,
+        "dove": false,
+        "note": "HIJ-014 UNKNOWN, not rendered"
+      },
+      "contacts": [
+        {
+          "name": "mouth-lip",
+          "points": 13,
+          "plane": 0.02,
+          "sealedCap": -1.03,
+          "interior": false
+        },
+        {
+          "name": "mouth-visor",
+          "worldLocal": [
+            -0.04,
+            3.43,
+            0.52
+          ]
+        },
+        {
+          "name": "bench-slab-0",
+          "local": [
+            -3.55,
+            0.45,
+            4.05
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "bench-slab-1",
+          "local": [
+            0.75,
+            0.425,
+            4.35
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "bench-slab-2",
+          "local": [
+            2.95,
+            0.435,
+            3.72
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "tent-east-hem",
+          "x": -264,
+          "z": 46,
+          "footprint": [
+            7.6,
+            5.8,
+            3.4
+          ],
+          "rearClosed": true,
+          "addedPoles": 0,
+          "ties": 2
+        },
+        {
+          "name": "abu-house-door",
+          "closed": true,
+          "interior": false,
+          "localZ": -3.3,
+          "base": 0,
+          "thresholdSupport": 0
+        }
+      ],
+      "measure": {
+        "gateDoorDelta": 0,
+        "tentMatDelta": 0.0333,
+        "caveMouthDelta": 0
+      },
+      "audit": {
+        "meshes": 104,
+        "nonFiniteMeshes": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "shot": {
+        "id": "umm-fire",
+        "phase": 4,
+        "frac": 0.18,
+        "x": -253.6,
+        "z": 49,
+        "eye": 2,
+        "tx": -260.6,
+        "tz": 43.6,
+        "ty": 1,
+        "phone": {
+          "x": -253.6,
+          "z": 49,
+          "eye": 2,
+          "tx": -260.6,
+          "tz": 43.6,
+          "ty": 1
+        }
+      },
+      "id": "umm-fire",
+      "viewport": "phone",
+      "plate": "hijrah-stations/stations2-umm-fire-phone.jpg",
+      "camera": {
+        "p": [
+          -253.6,
+          5.69,
+          49
+        ],
+        "l": [
+          -260.6,
+          4.2,
+          43.6
+        ],
+        "ground": 3.69,
+        "targetGround": 3.2
+      },
+      "actual": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          -253.6,
+          5.7,
+          49
+        ],
+        "l": [
+          -260.6,
+          4.2,
+          43.6
+        ],
+        "mode": "orbit",
+        "tgt": [
+          -260.6,
+          4.2,
+          43.6
+        ],
+        "r": 9,
+        "az": 0.66,
+        "pol": 1.4,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 3.5,
+          "rMax": 430,
+          "pan": 420,
+          "yClear": 0.8
+        }
+      },
+      "centre": [
+        {
+          "d": 8.72,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            -260.4,
+            4.2,
+            43.7
+          ]
+        },
+        {
+          "d": 8.94,
+          "geo": "ConeGeometry",
+          "col": "ffa44e",
+          "p": [
+            -260.6,
+            4.2,
+            43.6
+          ]
+        },
+        {
+          "d": 14.62,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            -265,
+            3.3,
+            40.2
+          ]
+        },
+        {
+          "d": 15.24,
+          "geo": "PlaneGeometry",
+          "col": "ffffff",
+          "p": [
+            -265.5,
+            3.2,
+            39.8
+          ]
+        },
+        {
+          "d": 40.48,
+          "geo": "PlaneGeometry",
+          "col": "40606a",
+          "p": [
+            -285.2,
+            -1.1,
+            24.6
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "d": 5.77,
+          "p": [
+            -258.15,
+            3.3,
+            46.36
+          ]
+        },
+        {
+          "d": 9.66,
+          "p": [
+            -261.81,
+            4.09,
+            44.17
+          ]
+        },
+        {
+          "d": 615.43,
+          "p": [
+            -779.94,
+            63.54,
+            -264.64
+          ]
+        },
+        {
+          "d": 5.76,
+          "p": [
+            -257.74,
+            3.29,
+            45.8
+          ]
+        },
+        {
+          "d": 8.72,
+          "p": [
+            -260.41,
+            4.24,
+            43.75
+          ]
+        },
+        {
+          "d": 615.05,
+          "p": [
+            -738.4,
+            63.92,
+            -324.99
+          ]
+        },
+        {
+          "d": 5.82,
+          "p": [
+            -257.34,
+            3.28,
+            45.24
+          ]
+        },
+        {
+          "d": 15.73,
+          "p": [
+            -264.6,
+            3.09,
+            38.07
+          ]
+        },
+        {
+          "d": 617.22,
+          "p": [
+            -691.84,
+            63.71,
+            -381.74
+          ]
+        }
+      ],
+      "render": {
+        "calls": 30,
+        "tris": 371038,
+        "geoms": 37
+      },
+      "cave": {
+        "at": [
+          148,
+          30,
+          380
+        ],
+        "empty": true,
+        "web": false,
+        "dove": false,
+        "note": "HIJ-014 UNKNOWN, not rendered"
+      },
+      "contacts": [
+        {
+          "name": "mouth-lip",
+          "points": 13,
+          "plane": 0.02,
+          "sealedCap": -1.03,
+          "interior": false
+        },
+        {
+          "name": "mouth-visor",
+          "worldLocal": [
+            -0.04,
+            3.43,
+            0.52
+          ]
+        },
+        {
+          "name": "bench-slab-0",
+          "local": [
+            -3.55,
+            0.45,
+            4.05
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "bench-slab-1",
+          "local": [
+            0.75,
+            0.425,
+            4.35
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "bench-slab-2",
+          "local": [
+            2.95,
+            0.435,
+            3.72
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "tent-east-hem",
+          "x": -264,
+          "z": 46,
+          "footprint": [
+            7.6,
+            5.8,
+            3.4
+          ],
+          "rearClosed": true,
+          "addedPoles": 0,
+          "ties": 2
+        },
+        {
+          "name": "abu-house-door",
+          "closed": true,
+          "interior": false,
+          "localZ": -3.3,
+          "base": 0,
+          "thresholdSupport": 0
+        }
+      ],
+      "measure": {
+        "gateDoorDelta": 0,
+        "tentMatDelta": 0.0333,
+        "caveMouthDelta": 0
+      },
+      "audit": {
+        "meshes": 104,
+        "nonFiniteMeshes": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "shot": {
+        "id": "abu-house",
+        "phase": 6,
+        "frac": 0.8,
+        "x": 33,
+        "z": -312,
+        "eye": 2.2,
+        "tx": 33,
+        "tz": -321.4,
+        "ty": 1.7
+      },
+      "id": "abu-house",
+      "viewport": "phone",
+      "plate": "hijrah-stations/stations2-abu-house-phone.jpg",
+      "camera": {
+        "p": [
+          33,
+          15.2,
+          -312
+        ],
+        "l": [
+          33,
+          14.7,
+          -321.4
+        ],
+        "ground": 13,
+        "targetGround": 13
+      },
+      "actual": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          33,
+          15.2,
+          -312
+        ],
+        "l": [
+          33,
+          14.7,
+          -321.4
+        ],
+        "mode": "orbit",
+        "tgt": [
+          33,
+          14.7,
+          -321.4
+        ],
+        "r": 9.4,
+        "az": 1.57,
+        "pol": 1.52,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 3.5,
+          "rMax": 430,
+          "pan": 420,
+          "yClear": 0.8
+        }
+      },
+      "centre": [
+        {
+          "d": 5.71,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            33,
+            14.9,
+            -317.7
+          ]
+        },
+        {
+          "d": 9.35,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            33,
+            14.7,
+            -321.3
+          ]
+        },
+        {
+          "d": 17.42,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            33,
+            14.3,
+            -329.4
+          ]
+        },
+        {
+          "d": 41.42,
+          "geo": "PlaneGeometry",
+          "col": "ffffff",
+          "p": [
+            33,
+            13,
+            -353.4
+          ]
+        },
+        {
+          "d": 47.05,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            33,
+            12.7,
+            -359
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "d": 4.03,
+          "p": [
+            32.52,
+            13.96,
+            -315.8
+          ]
+        },
+        {
+          "d": 17.56,
+          "p": [
+            30.84,
+            14.27,
+            -329.4
+          ]
+        },
+        {
+          "d": 612.13,
+          "p": [
+            -39.77,
+            141.27,
+            -906.57
+          ]
+        },
+        {
+          "d": 4,
+          "p": [
+            33,
+            13.96,
+            -315.8
+          ]
+        },
+        {
+          "d": 5.71,
+          "p": [
+            33,
+            14.9,
+            -317.7
+          ]
+        },
+        {
+          "d": 5.84,
+          "p": [
+            33,
+            16.41,
+            -317.71
+          ]
+        },
+        {
+          "d": 4.03,
+          "p": [
+            33.48,
+            13.96,
+            -315.8
+          ]
+        },
+        {
+          "d": 17.56,
+          "p": [
+            35.16,
+            14.27,
+            -329.4
+          ]
+        },
+        {
+          "d": 612.13,
+          "p": [
+            105.77,
+            141.27,
+            -906.57
+          ]
+        }
+      ],
+      "render": {
+        "calls": 27,
+        "tris": 380677,
+        "geoms": 43
+      },
+      "cave": {
+        "at": [
+          148,
+          30,
+          380
+        ],
+        "empty": true,
+        "web": false,
+        "dove": false,
+        "note": "HIJ-014 UNKNOWN, not rendered"
+      },
+      "contacts": [
+        {
+          "name": "mouth-lip",
+          "points": 13,
+          "plane": 0.02,
+          "sealedCap": -1.03,
+          "interior": false
+        },
+        {
+          "name": "mouth-visor",
+          "worldLocal": [
+            -0.04,
+            3.43,
+            0.52
+          ]
+        },
+        {
+          "name": "bench-slab-0",
+          "local": [
+            -3.55,
+            0.45,
+            4.05
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "bench-slab-1",
+          "local": [
+            0.75,
+            0.425,
+            4.35
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "bench-slab-2",
+          "local": [
+            2.95,
+            0.435,
+            3.72
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "tent-east-hem",
+          "x": -264,
+          "z": 46,
+          "footprint": [
+            7.6,
+            5.8,
+            3.4
+          ],
+          "rearClosed": true,
+          "addedPoles": 0,
+          "ties": 2
+        },
+        {
+          "name": "abu-house-door",
+          "closed": true,
+          "interior": false,
+          "localZ": -3.3,
+          "base": 0,
+          "thresholdSupport": 0
+        }
+      ],
+      "measure": {
+        "gateDoorDelta": 0,
+        "tentMatDelta": 0.0333,
+        "caveMouthDelta": 0
+      },
+      "audit": {
+        "meshes": 104,
+        "nonFiniteMeshes": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "shot": {
+        "id": "abu-door",
+        "phase": 6,
+        "frac": 0.8,
+        "x": 35,
+        "z": -314.8,
+        "eye": 2.3,
+        "tx": 34.5,
+        "tz": -321.8,
+        "ty": 1.9
+      },
+      "id": "abu-door",
+      "viewport": "phone",
+      "plate": "hijrah-stations/stations2-abu-door-phone.jpg",
+      "camera": {
+        "p": [
+          35,
+          15.3,
+          -314.8
+        ],
+        "l": [
+          34.5,
+          14.9,
+          -321.8
+        ],
+        "ground": 13,
+        "targetGround": 13
+      },
+      "actual": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          35,
+          15.3,
+          -314.8
+        ],
+        "l": [
+          34.5,
+          14.9,
+          -321.8
+        ],
+        "mode": "orbit",
+        "tgt": [
+          34.5,
+          14.9,
+          -321.8
+        ],
+        "r": 7,
+        "az": 1.5,
+        "pol": 1.51,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 3.5,
+          "rMax": 430,
+          "pan": 420,
+          "yClear": 0.8
+        }
+      },
+      "centre": [
+        {
+          "d": 1.26,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            34.9,
+            15.2,
+            -316.1
+          ]
+        },
+        {
+          "d": 14.66,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            34,
+            14.5,
+            -329.4
+          ]
+        },
+        {
+          "d": 40.42,
+          "geo": "PlaneGeometry",
+          "col": "ffffff",
+          "p": [
+            32.1,
+            13,
+            -355
+          ]
+        },
+        {
+          "d": 40.74,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            32.1,
+            13,
+            -355.4
+          ]
+        },
+        {
+          "d": 266.31,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            16.1,
+            0.1,
+            -580
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "d": 3.66,
+          "p": [
+            34.32,
+            14.16,
+            -318.21
+          ]
+        },
+        {
+          "d": 6.68,
+          "p": [
+            33.71,
+            14.92,
+            -321.34
+          ]
+        },
+        {
+          "d": 614.64,
+          "p": [
+            -80.45,
+            139.62,
+            -905.56
+          ]
+        },
+        {
+          "d": 1.32,
+          "p": [
+            34.91,
+            14.88,
+            -316.05
+          ]
+        },
+        {
+          "d": 1.26,
+          "p": [
+            34.91,
+            15.23,
+            -316.05
+          ]
+        },
+        {
+          "d": 1.28,
+          "p": [
+            34.91,
+            15.56,
+            -316.05
+          ]
+        },
+        {
+          "d": 1.49,
+          "p": [
+            35.08,
+            14.83,
+            -316.22
+          ]
+        },
+        {
+          "d": 1.42,
+          "p": [
+            35.07,
+            15.22,
+            -316.21
+          ]
+        },
+        {
+          "d": 1.44,
+          "p": [
+            35.07,
+            15.59,
+            -316.21
+          ]
+        }
+      ],
+      "render": {
+        "calls": 27,
+        "tris": 380677,
+        "geoms": 43
+      },
+      "cave": {
+        "at": [
+          148,
+          30,
+          380
+        ],
+        "empty": true,
+        "web": false,
+        "dove": false,
+        "note": "HIJ-014 UNKNOWN, not rendered"
+      },
+      "contacts": [
+        {
+          "name": "mouth-lip",
+          "points": 13,
+          "plane": 0.02,
+          "sealedCap": -1.03,
+          "interior": false
+        },
+        {
+          "name": "mouth-visor",
+          "worldLocal": [
+            -0.04,
+            3.43,
+            0.52
+          ]
+        },
+        {
+          "name": "bench-slab-0",
+          "local": [
+            -3.55,
+            0.45,
+            4.05
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "bench-slab-1",
+          "local": [
+            0.75,
+            0.425,
+            4.35
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "bench-slab-2",
+          "local": [
+            2.95,
+            0.435,
+            3.72
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "tent-east-hem",
+          "x": -264,
+          "z": 46,
+          "footprint": [
+            7.6,
+            5.8,
+            3.4
+          ],
+          "rearClosed": true,
+          "addedPoles": 0,
+          "ties": 2
+        },
+        {
+          "name": "abu-house-door",
+          "closed": true,
+          "interior": false,
+          "localZ": -3.3,
+          "base": 0,
+          "thresholdSupport": 0
+        }
+      ],
+      "measure": {
+        "gateDoorDelta": 0,
+        "tentMatDelta": 0.0333,
+        "caveMouthDelta": 0
+      },
+      "audit": {
+        "meshes": 104,
+        "nonFiniteMeshes": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "shot": {
+        "id": "abu-house-angle",
+        "phase": 6,
+        "frac": 0.8,
+        "x": 39.5,
+        "z": -326.8,
+        "eye": 2.4,
+        "tx": 34.5,
+        "tz": -322,
+        "ty": 1.7
+      },
+      "id": "abu-house-angle",
+      "viewport": "phone",
+      "plate": "hijrah-stations/stations2-abu-house-angle-phone.jpg",
+      "camera": {
+        "p": [
+          39.5,
+          15.4,
+          -326.8
+        ],
+        "l": [
+          34.5,
+          14.7,
+          -322
+        ],
+        "ground": 13,
+        "targetGround": 13
+      },
+      "actual": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          39.5,
+          15.4,
+          -326.8
+        ],
+        "l": [
+          34.5,
+          14.7,
+          -322
+        ],
+        "mode": "orbit",
+        "tgt": [
+          34.5,
+          14.7,
+          -322
+        ],
+        "r": 7,
+        "az": -0.76,
+        "pol": 1.47,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 3.5,
+          "rMax": 430,
+          "pan": 420,
+          "yClear": 0.8
+        }
+      },
+      "centre": [
+        {
+          "d": 7.76,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            33.9,
+            14.6,
+            -321.5
+          ]
+        },
+        {
+          "d": 7.84,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            33.9,
+            14.6,
+            -321.4
+          ]
+        },
+        {
+          "d": 7.91,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            33.8,
+            14.6,
+            -321.3
+          ]
+        },
+        {
+          "d": 11.74,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            31.1,
+            14.2,
+            -318.7
+          ]
+        },
+        {
+          "d": 12.34,
+          "geo": "BufferGeometry",
+          "col": "f0cf86",
+          "p": [
+            30.6,
+            14.2,
+            -318.3
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "d": 4.83,
+          "p": [
+            36.67,
+            13.7,
+            -323.28
+          ]
+        },
+        {
+          "d": 6.99,
+          "p": [
+            35.12,
+            14.7,
+            -321.4
+          ]
+        },
+        {
+          "d": 4.39,
+          "p": [
+            36.76,
+            16.1,
+            -323.45
+          ]
+        },
+        {
+          "d": 4.79,
+          "p": [
+            36.27,
+            13.7,
+            -323.7
+          ]
+        },
+        {
+          "d": 7.76,
+          "p": [
+            33.93,
+            14.62,
+            -321.45
+          ]
+        },
+        {
+          "d": 4.36,
+          "p": [
+            36.4,
+            16.1,
+            -323.82
+          ]
+        },
+        {
+          "d": 4.83,
+          "p": [
+            35.87,
+            13.7,
+            -324.11
+          ]
+        },
+        {
+          "d": 8.97,
+          "p": [
+            32.34,
+            14.51,
+            -321.46
+          ]
+        },
+        {
+          "d": 4.39,
+          "p": [
+            36.04,
+            16.1,
+            -324.2
+          ]
+        }
+      ],
+      "render": {
+        "calls": 27,
+        "tris": 380677,
+        "geoms": 43
+      },
+      "cave": {
+        "at": [
+          148,
+          30,
+          380
+        ],
+        "empty": true,
+        "web": false,
+        "dove": false,
+        "note": "HIJ-014 UNKNOWN, not rendered"
+      },
+      "contacts": [
+        {
+          "name": "mouth-lip",
+          "points": 13,
+          "plane": 0.02,
+          "sealedCap": -1.03,
+          "interior": false
+        },
+        {
+          "name": "mouth-visor",
+          "worldLocal": [
+            -0.04,
+            3.43,
+            0.52
+          ]
+        },
+        {
+          "name": "bench-slab-0",
+          "local": [
+            -3.55,
+            0.45,
+            4.05
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "bench-slab-1",
+          "local": [
+            0.75,
+            0.425,
+            4.35
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "bench-slab-2",
+          "local": [
+            2.95,
+            0.435,
+            3.72
+          ],
+          "shelfTop": 0.39,
+          "embedded": 0.04
+        },
+        {
+          "name": "tent-east-hem",
+          "x": -264,
+          "z": 46,
+          "footprint": [
+            7.6,
+            5.8,
+            3.4
+          ],
+          "rearClosed": true,
+          "addedPoles": 0,
+          "ties": 2
+        },
+        {
+          "name": "abu-house-door",
+          "closed": true,
+          "interior": false,
+          "localZ": -3.3,
+          "base": 0,
+          "thresholdSupport": 0
+        }
+      ],
+      "measure": {
+        "gateDoorDelta": 0,
+        "tentMatDelta": 0.0333,
+        "caveMouthDelta": 0
+      },
+      "audit": {
+        "meshes": 104,
+        "nonFiniteMeshes": []
+      },
+      "consoleErrors": []
+    }
+  ]
+}

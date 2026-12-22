@@ -85,10 +85,10 @@
     }
   ];
 
-  /* Badr, Hijrah and the Kaaba are live. The other seven keep their pages and
-     scene modules, but every door says so instead of opening a field that is
-     not finished. */
-  var LOCKED_FIELDS = ['uhud', 'khandaq', 'khaybar', 'mutah', 'makkah', 'hunayn', 'masjid'];
+  /* Badr and the Kaaba are live. The other eight keep their pages and scene
+     modules, but every door says so instead of opening a field that is not
+     finished. */
+  var LOCKED_FIELDS = ['hijrah', 'uhud', 'khandaq', 'khaybar', 'mutah', 'makkah', 'hunayn', 'masjid'];
   ATLAS.forEach(function (b) { b.locked = LOCKED_FIELDS.indexOf(b.key) >= 0; });
 
   var TEXT = {

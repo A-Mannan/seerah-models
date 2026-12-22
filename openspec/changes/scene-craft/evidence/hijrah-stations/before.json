@@ -1,6 +1,6 @@
 {
   "mode": "before",
-  "sourceSha256": "a95cef279561a53447e1fbae7279c6b1454bb464f2c593cd042a2186b4b3034c",
+  "sourceSha256": "80cfe7f3005fa8a073a1bea855514ef92fe27ba425be94987ad705173db73817",
   "rows": [
     {
       "station": "thawr-bench",
@@ -13,18 +13,93 @@
       "plate": "hijrah-stations/before-thawr-bench-desk.jpg",
       "camera": {
         "p": [
-          125,
-          23.864775728062533,
-          366
+          140,
+          31.75,
+          377.5
         ],
         "l": [
-          145.6,
-          31.25,
-          378.2
+          148,
+          31.55,
+          380
         ],
-        "ground": 22.114775728062533,
+        "ground": 30,
         "targetGround": 30
       },
+      "actual": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          140,
+          31.8,
+          377.5
+        ],
+        "l": [
+          148,
+          31.6,
+          380
+        ],
+        "mode": "orbit",
+        "tgt": [
+          148,
+          31.6,
+          380
+        ],
+        "r": 8.4,
+        "az": -2.84,
+        "pol": 1.54,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 3.5,
+          "rMax": 430,
+          "pan": 420,
+          "yClear": 0.8
+        }
+      },
+      "ray": [
+        {
+          "d": 6.88,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            146.6,
+            31.6,
+            379.6
+          ]
+        },
+        {
+          "d": 8.11,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            147.7,
+            31.6,
+            379.9
+          ]
+        },
+        {
+          "d": 24.61,
+          "geo": "PlaneGeometry",
+          "col": "ffffff",
+          "p": [
+            163.5,
+            31.1,
+            384.8
+          ]
+        },
+        {
+          "d": 615.99,
+          "geo": "SphereGeometry",
+          "col": "ffffff",
+          "p": [
+            727.8,
+            15.9,
+            561.2
+          ]
+        }
+      ],
       "render": {
         "calls": 23,
         "tris": 538202,
@@ -42,6 +117,10 @@
         "note": "HIJ-014 UNKNOWN, not rendered"
       },
       "contacts": [],
+      "audit": {
+        "meshes": 107,
+        "nonFiniteMeshes": []
+      },
       "consoleErrors": []
     },
     {
@@ -67,6 +146,91 @@
         "ground": 3.2819206959386777,
         "targetGround": 3.2568033075283305
       },
+      "actual": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          -261.3,
+          4.7,
+          54.2
+        ],
+        "l": [
+          -261.3,
+          3.7,
+          47.2
+        ],
+        "mode": "orbit",
+        "tgt": [
+          -261.3,
+          3.7,
+          47.2
+        ],
+        "r": 7.1,
+        "az": 1.57,
+        "pol": 1.43,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 3.5,
+          "rMax": 430,
+          "pan": 420,
+          "yClear": 0.8
+        }
+      },
+      "ray": [
+        {
+          "d": 2.36,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            -261.3,
+            4.4,
+            51.9
+          ]
+        },
+        {
+          "d": 6.92,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            -261.3,
+            3.7,
+            47.4
+          ]
+        },
+        {
+          "d": 7.29,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            -261.3,
+            3.7,
+            47
+          ]
+        },
+        {
+          "d": 8.76,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            -261.3,
+            3.5,
+            45.5
+          ]
+        },
+        {
+          "d": 10.28,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            -261.3,
+            3.2,
+            44
+          ]
+        }
+      ],
       "render": {
         "calls": 32,
         "tris": 556799,
@@ -84,6 +248,10 @@
         "note": "HIJ-014 UNKNOWN, not rendered"
       },
       "contacts": [],
+      "audit": {
+        "meshes": 107,
+        "nonFiniteMeshes": []
+      },
       "consoleErrors": []
     },
     {
@@ -109,6 +277,91 @@
         "ground": 3.5840192890325984,
         "targetGround": 3.196736565039089
       },
+      "actual": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          -254.2,
+          5.4,
+          48.2
+        ],
+        "l": [
+          -260.6,
+          4.2,
+          43.6
+        ],
+        "mode": "orbit",
+        "tgt": [
+          -260.6,
+          4.2,
+          43.6
+        ],
+        "r": 8,
+        "az": 0.62,
+        "pol": 1.42,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 3.5,
+          "rMax": 430,
+          "pan": 420,
+          "yClear": 0.8
+        }
+      },
+      "ray": [
+        {
+          "d": 7.71,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            -260.4,
+            4.2,
+            43.7
+          ]
+        },
+        {
+          "d": 7.83,
+          "geo": "BufferGeometry",
+          "col": "cbbca6",
+          "p": [
+            -260.5,
+            4.2,
+            43.7
+          ]
+        },
+        {
+          "d": 7.95,
+          "geo": "ConeGeometry",
+          "col": "ffa44e",
+          "p": [
+            -260.6,
+            4.2,
+            43.6
+          ]
+        },
+        {
+          "d": 7.95,
+          "geo": "BufferGeometry",
+          "col": "cbbca6",
+          "p": [
+            -260.6,
+            4.2,
+            43.6
+          ]
+        },
+        {
+          "d": 7.99,
+          "geo": "BufferGeometry",
+          "col": "cbbca6",
+          "p": [
+            -260.6,
+            4.2,
+            43.6
+          ]
+        }
+      ],
       "render": {
         "calls": 32,
         "tris": 556799,
@@ -126,6 +379,10 @@
         "note": "HIJ-014 UNKNOWN, not rendered"
       },
       "contacts": [],
+      "audit": {
+        "meshes": 107,
+        "nonFiniteMeshes": []
+      },
       "consoleErrors": []
     },
     {
@@ -151,6 +408,91 @@
         "ground": 12.01135222877898,
         "targetGround": 12.218637573037586
       },
+      "actual": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          68,
+          14.3,
+          -247.5
+        ],
+        "l": [
+          68,
+          14,
+          -261
+        ],
+        "mode": "orbit",
+        "tgt": [
+          68,
+          14,
+          -261
+        ],
+        "r": 13.5,
+        "az": 1.57,
+        "pol": 1.54,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 3.5,
+          "rMax": 430,
+          "pan": 420,
+          "yClear": 0.8
+        }
+      },
+      "ray": [
+        {
+          "d": 14.2,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            68,
+            14,
+            -261.7
+          ]
+        },
+        {
+          "d": 14.2,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            68,
+            14,
+            -261.7
+          ]
+        },
+        {
+          "d": 20.17,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            68,
+            13.8,
+            -267.7
+          ]
+        },
+        {
+          "d": 20.3,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            68,
+            13.8,
+            -267.8
+          ]
+        },
+        {
+          "d": 50.49,
+          "geo": "PlaneGeometry",
+          "col": "ffffff",
+          "p": [
+            68,
+            13.1,
+            -298
+          ]
+        }
+      ],
       "render": {
         "calls": 30,
         "tris": 553912,
@@ -168,6 +510,10 @@
         "note": "HIJ-014 UNKNOWN, not rendered"
       },
       "contacts": [],
+      "audit": {
+        "meshes": 107,
+        "nonFiniteMeshes": []
+      },
       "consoleErrors": []
     },
     {
@@ -193,6 +539,91 @@
         "ground": 12,
         "targetGround": 12.182095394549314
       },
+      "actual": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          87,
+          13.9,
+          -265
+        ],
+        "l": [
+          78,
+          13.6,
+          -273.3
+        ],
+        "mode": "orbit",
+        "tgt": [
+          78,
+          13.6,
+          -273.3
+        ],
+        "r": 12.2,
+        "az": 0.74,
+        "pol": 1.54,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 3.5,
+          "rMax": 430,
+          "pan": 420,
+          "yClear": 0.8
+        }
+      },
+      "ray": [
+        {
+          "d": 8.98,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            80.4,
+            13.7,
+            -271.1
+          ]
+        },
+        {
+          "d": 26.07,
+          "geo": "BufferGeometry",
+          "col": "e0c079",
+          "p": [
+            67.8,
+            13.3,
+            -282.7
+          ]
+        },
+        {
+          "d": 39.28,
+          "geo": "PlaneGeometry",
+          "col": "ffffff",
+          "p": [
+            58.1,
+            12.9,
+            -291.6
+          ]
+        },
+        {
+          "d": 360.1,
+          "geo": "PlaneGeometry",
+          "col": "ffffff",
+          "p": [
+            -177.6,
+            4.8,
+            -509
+          ]
+        },
+        {
+          "d": 592.99,
+          "geo": "PlaneGeometry",
+          "col": "40606a",
+          "p": [
+            -348.8,
+            -1,
+            -666.9
+          ]
+        }
+      ],
       "render": {
         "calls": 30,
         "tris": 553912,
@@ -210,6 +641,10 @@
         "note": "HIJ-014 UNKNOWN, not rendered"
       },
       "contacts": [],
+      "audit": {
+        "meshes": 107,
+        "nonFiniteMeshes": []
+      },
       "consoleErrors": []
     },
     {
@@ -235,6 +670,91 @@
         "ground": 13,
         "targetGround": 13
       },
+      "actual": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          33,
+          15.4,
+          -305
+        ],
+        "l": [
+          33,
+          15.1,
+          -318
+        ],
+        "mode": "orbit",
+        "tgt": [
+          33,
+          15.1,
+          -318
+        ],
+        "r": 13,
+        "az": 1.57,
+        "pol": 1.54,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 3.5,
+          "rMax": 430,
+          "pan": 420,
+          "yClear": 0.8
+        }
+      },
+      "ray": [
+        {
+          "d": 12.71,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            33,
+            15.1,
+            -317.7
+          ]
+        },
+        {
+          "d": 12.71,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            33,
+            15.1,
+            -317.7
+          ]
+        },
+        {
+          "d": 16.18,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            33,
+            15,
+            -321.2
+          ]
+        },
+        {
+          "d": 16.4,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            33,
+            15,
+            -321.4
+          ]
+        },
+        {
+          "d": 53.99,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            33,
+            14.1,
+            -359
+          ]
+        }
+      ],
       "render": {
         "calls": 30,
         "tris": 577864,
@@ -252,6 +772,10 @@
         "note": "HIJ-014 UNKNOWN, not rendered"
       },
       "contacts": [],
+      "audit": {
+        "meshes": 107,
+        "nonFiniteMeshes": []
+      },
       "consoleErrors": []
     },
     {
@@ -277,6 +801,91 @@
         "ground": 13,
         "targetGround": 13
       },
+      "actual": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          33,
+          14.8,
+          -313.5
+        ],
+        "l": [
+          33,
+          14.6,
+          -321.4
+        ],
+        "mode": "orbit",
+        "tgt": [
+          33,
+          14.6,
+          -321.4
+        ],
+        "r": 7.9,
+        "az": 1.57,
+        "pol": 1.54,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 3.5,
+          "rMax": 430,
+          "pan": 420,
+          "yClear": 0.8
+        }
+      },
+      "ray": [
+        {
+          "d": 4.2,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            33,
+            14.6,
+            -317.7
+          ]
+        },
+        {
+          "d": 7.68,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            33,
+            14.6,
+            -321.2
+          ]
+        },
+        {
+          "d": 7.9,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            33,
+            14.6,
+            -321.4
+          ]
+        },
+        {
+          "d": 45.5,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            33,
+            13.6,
+            -359
+          ]
+        },
+        {
+          "d": 61.99,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            33,
+            13.2,
+            -375.5
+          ]
+        }
+      ],
       "render": {
         "calls": 30,
         "tris": 577864,
@@ -294,6 +903,10 @@
         "note": "HIJ-014 UNKNOWN, not rendered"
       },
       "contacts": [],
+      "audit": {
+        "meshes": 107,
+        "nonFiniteMeshes": []
+      },
       "consoleErrors": []
     },
     {
@@ -307,18 +920,93 @@
       "plate": "hijrah-stations/before-thawr-bench-phone.jpg",
       "camera": {
         "p": [
-          125,
-          23.864775728062533,
-          366
+          140,
+          31.75,
+          377.5
         ],
         "l": [
-          145.6,
-          31.25,
-          378.2
+          148,
+          31.55,
+          380
         ],
-        "ground": 22.114775728062533,
+        "ground": 30,
         "targetGround": 30
       },
+      "actual": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          140,
+          31.8,
+          377.5
+        ],
+        "l": [
+          148,
+          31.6,
+          380
+        ],
+        "mode": "orbit",
+        "tgt": [
+          148,
+          31.6,
+          380
+        ],
+        "r": 8.4,
+        "az": -2.84,
+        "pol": 1.54,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 3.5,
+          "rMax": 430,
+          "pan": 420,
+          "yClear": 0.8
+        }
+      },
+      "ray": [
+        {
+          "d": 6.88,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            146.6,
+            31.6,
+            379.6
+          ]
+        },
+        {
+          "d": 8.11,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            147.7,
+            31.6,
+            379.9
+          ]
+        },
+        {
+          "d": 24.57,
+          "geo": "PlaneGeometry",
+          "col": "ffffff",
+          "p": [
+            163.4,
+            31.1,
+            384.8
+          ]
+        },
+        {
+          "d": 616,
+          "geo": "SphereGeometry",
+          "col": "ffffff",
+          "p": [
+            727.8,
+            15.9,
+            561.2
+          ]
+        }
+      ],
       "render": {
         "calls": 23,
         "tris": 350484,
@@ -336,6 +1024,10 @@
         "note": "HIJ-014 UNKNOWN, not rendered"
       },
       "contacts": [],
+      "audit": {
+        "meshes": 105,
+        "nonFiniteMeshes": []
+      },
       "consoleErrors": []
     },
     {
@@ -361,6 +1053,91 @@
         "ground": 3.2819206959386777,
         "targetGround": 3.2568033075283305
       },
+      "actual": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          -261.3,
+          4.7,
+          54.2
+        ],
+        "l": [
+          -261.3,
+          3.7,
+          47.2
+        ],
+        "mode": "orbit",
+        "tgt": [
+          -261.3,
+          3.7,
+          47.2
+        ],
+        "r": 7.1,
+        "az": 1.57,
+        "pol": 1.43,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 3.5,
+          "rMax": 430,
+          "pan": 420,
+          "yClear": 0.8
+        }
+      },
+      "ray": [
+        {
+          "d": 2.36,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            -261.3,
+            4.4,
+            51.9
+          ]
+        },
+        {
+          "d": 6.92,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            -261.3,
+            3.7,
+            47.4
+          ]
+        },
+        {
+          "d": 7.29,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            -261.3,
+            3.7,
+            47
+          ]
+        },
+        {
+          "d": 8.76,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            -261.3,
+            3.5,
+            45.5
+          ]
+        },
+        {
+          "d": 10.28,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            -261.3,
+            3.2,
+            44
+          ]
+        }
+      ],
       "render": {
         "calls": 29,
         "tris": 369079,
@@ -378,6 +1155,10 @@
         "note": "HIJ-014 UNKNOWN, not rendered"
       },
       "contacts": [],
+      "audit": {
+        "meshes": 105,
+        "nonFiniteMeshes": []
+      },
       "consoleErrors": []
     },
     {
@@ -403,6 +1184,91 @@
         "ground": 3.5840192890325984,
         "targetGround": 3.196736565039089
       },
+      "actual": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          -254.2,
+          5.4,
+          48.2
+        ],
+        "l": [
+          -260.6,
+          4.2,
+          43.6
+        ],
+        "mode": "orbit",
+        "tgt": [
+          -260.6,
+          4.2,
+          43.6
+        ],
+        "r": 8,
+        "az": 0.62,
+        "pol": 1.42,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 3.5,
+          "rMax": 430,
+          "pan": 420,
+          "yClear": 0.8
+        }
+      },
+      "ray": [
+        {
+          "d": 7.71,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            -260.4,
+            4.2,
+            43.7
+          ]
+        },
+        {
+          "d": 7.95,
+          "geo": "ConeGeometry",
+          "col": "ffa44e",
+          "p": [
+            -260.6,
+            4.2,
+            43.6
+          ]
+        },
+        {
+          "d": 14.95,
+          "geo": "PlaneGeometry",
+          "col": "ffffff",
+          "p": [
+            -266.2,
+            3.2,
+            39.6
+          ]
+        },
+        {
+          "d": 43.19,
+          "geo": "PlaneGeometry",
+          "col": "40606a",
+          "p": [
+            -288.9,
+            -1.1,
+            23.3
+          ]
+        },
+        {
+          "d": 130.13,
+          "geo": "PlaneGeometry",
+          "col": "171614",
+          "p": [
+            -358.7,
+            -14,
+            -26.9
+          ]
+        }
+      ],
       "render": {
         "calls": 30,
         "tris": 369081,
@@ -420,6 +1286,10 @@
         "note": "HIJ-014 UNKNOWN, not rendered"
       },
       "contacts": [],
+      "audit": {
+        "meshes": 105,
+        "nonFiniteMeshes": []
+      },
       "consoleErrors": []
     },
     {
@@ -445,6 +1315,91 @@
         "ground": 12.01135222877898,
         "targetGround": 12.218637573037586
       },
+      "actual": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          68,
+          14.3,
+          -247.5
+        ],
+        "l": [
+          68,
+          14,
+          -261
+        ],
+        "mode": "orbit",
+        "tgt": [
+          68,
+          14,
+          -261
+        ],
+        "r": 13.5,
+        "az": 1.57,
+        "pol": 1.54,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 3.5,
+          "rMax": 430,
+          "pan": 420,
+          "yClear": 0.8
+        }
+      },
+      "ray": [
+        {
+          "d": 14.2,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            68,
+            14,
+            -261.7
+          ]
+        },
+        {
+          "d": 14.2,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            68,
+            14,
+            -261.7
+          ]
+        },
+        {
+          "d": 20.17,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            68,
+            13.8,
+            -267.7
+          ]
+        },
+        {
+          "d": 20.3,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            68,
+            13.8,
+            -267.8
+          ]
+        },
+        {
+          "d": 49.5,
+          "geo": "PlaneGeometry",
+          "col": "ffffff",
+          "p": [
+            68,
+            13.1,
+            -297
+          ]
+        }
+      ],
       "render": {
         "calls": 26,
         "tris": 366024,
@@ -462,6 +1417,10 @@
         "note": "HIJ-014 UNKNOWN, not rendered"
       },
       "contacts": [],
+      "audit": {
+        "meshes": 105,
+        "nonFiniteMeshes": []
+      },
       "consoleErrors": []
     },
     {
@@ -487,6 +1446,91 @@
         "ground": 12,
         "targetGround": 12.182095394549314
       },
+      "actual": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          87,
+          13.9,
+          -265
+        ],
+        "l": [
+          78,
+          13.6,
+          -273.3
+        ],
+        "mode": "orbit",
+        "tgt": [
+          78,
+          13.6,
+          -273.3
+        ],
+        "r": 12.2,
+        "az": 0.74,
+        "pol": 1.54,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 3.5,
+          "rMax": 430,
+          "pan": 420,
+          "yClear": 0.8
+        }
+      },
+      "ray": [
+        {
+          "d": 8.98,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            80.4,
+            13.7,
+            -271.1
+          ]
+        },
+        {
+          "d": 25.96,
+          "geo": "BufferGeometry",
+          "col": "e0c079",
+          "p": [
+            67.9,
+            13.3,
+            -282.6
+          ]
+        },
+        {
+          "d": 39.13,
+          "geo": "PlaneGeometry",
+          "col": "ffffff",
+          "p": [
+            58.2,
+            12.9,
+            -291.5
+          ]
+        },
+        {
+          "d": 359.62,
+          "geo": "PlaneGeometry",
+          "col": "ffffff",
+          "p": [
+            -177.3,
+            4.7,
+            -508.7
+          ]
+        },
+        {
+          "d": 584.35,
+          "geo": "PlaneGeometry",
+          "col": "40606a",
+          "p": [
+            -342.4,
+            -1,
+            -661
+          ]
+        }
+      ],
       "render": {
         "calls": 29,
         "tris": 366220,
@@ -504,6 +1548,10 @@
         "note": "HIJ-014 UNKNOWN, not rendered"
       },
       "contacts": [],
+      "audit": {
+        "meshes": 105,
+        "nonFiniteMeshes": []
+      },
       "consoleErrors": []
     },
     {
@@ -529,6 +1577,91 @@
         "ground": 13,
         "targetGround": 13
       },
+      "actual": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          33,
+          15.4,
+          -305
+        ],
+        "l": [
+          33,
+          15.1,
+          -318
+        ],
+        "mode": "orbit",
+        "tgt": [
+          33,
+          15.1,
+          -318
+        ],
+        "r": 13,
+        "az": 1.57,
+        "pol": 1.54,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 3.5,
+          "rMax": 430,
+          "pan": 420,
+          "yClear": 0.8
+        }
+      },
+      "ray": [
+        {
+          "d": 12.71,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            33,
+            15.1,
+            -317.7
+          ]
+        },
+        {
+          "d": 12.71,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            33,
+            15.1,
+            -317.7
+          ]
+        },
+        {
+          "d": 16.19,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            33,
+            15,
+            -321.2
+          ]
+        },
+        {
+          "d": 16.41,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            33,
+            15,
+            -321.4
+          ]
+        },
+        {
+          "d": 54,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            33,
+            14.1,
+            -359
+          ]
+        }
+      ],
       "render": {
         "calls": 27,
         "tris": 378720,
@@ -546,6 +1679,10 @@
         "note": "HIJ-014 UNKNOWN, not rendered"
       },
       "contacts": [],
+      "audit": {
+        "meshes": 105,
+        "nonFiniteMeshes": []
+      },
       "consoleErrors": []
     },
     {
@@ -571,6 +1708,91 @@
         "ground": 13,
         "targetGround": 13
       },
+      "actual": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          33,
+          14.8,
+          -313.5
+        ],
+        "l": [
+          33,
+          14.6,
+          -321.4
+        ],
+        "mode": "orbit",
+        "tgt": [
+          33,
+          14.6,
+          -321.4
+        ],
+        "r": 7.9,
+        "az": 1.57,
+        "pol": 1.54,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 3.5,
+          "rMax": 430,
+          "pan": 420,
+          "yClear": 0.8
+        }
+      },
+      "ray": [
+        {
+          "d": 4.2,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            33,
+            14.6,
+            -317.7
+          ]
+        },
+        {
+          "d": 4.2,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            33,
+            14.6,
+            -317.7
+          ]
+        },
+        {
+          "d": 7.68,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            33,
+            14.6,
+            -321.2
+          ]
+        },
+        {
+          "d": 7.9,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            33,
+            14.6,
+            -321.4
+          ]
+        },
+        {
+          "d": 45.5,
+          "geo": "BufferGeometry",
+          "col": "ffffff",
+          "p": [
+            33,
+            13.6,
+            -359
+          ]
+        }
+      ],
       "render": {
         "calls": 27,
         "tris": 378720,
@@ -588,6 +1810,10 @@
         "note": "HIJ-014 UNKNOWN, not rendered"
       },
       "contacts": [],
+      "audit": {
+        "meshes": 105,
+        "nonFiniteMeshes": []
+      },
       "consoleErrors": []
     }
   ]

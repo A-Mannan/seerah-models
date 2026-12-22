@@ -1,0 +1,123 @@
+{
+  "validator": {
+    "name": "validator-validate.py — custom offline structural validator (Python stdlib only, no downloads)",
+    "version": "1.0.0",
+    "khronosValidatorSearch": {
+      "candidatesChecked": [
+        "gltf_validator",
+        "gltf-validator",
+        "gltf_validator_bin"
+      ],
+      "found": [],
+      "run": false,
+      "note": "No Khronos glTF Validator binary/package was found locally (also checked by the operator with `which` and global npm listing). Per brief, nothing was downloaded; the documented structural validator below was run instead. This does NOT satisfy the believable-mounts 1.4 Khronos gate."
+    },
+    "stlNote": "Khronos glTF Validator does not apply to STL files; goat/sheep received the structural STL checks documented in the script header.",
+    "severityPolicy": "error = container/schema/reference/bounds/non-finite/hash violation that would break conformance or a loader; warning = SHOULD-level, degenerate/redundant geometry, or a custom-validator downgrade (noted inline); info = informational. PASS means zero errors under THIS custom validator only."
+  },
+  "generatedAt": "2026-12-11T19:06:38.314458+05:00",
+  "unit": {
+    "id": "sheep-1804831-2000-stl",
+    "family": "sheep",
+    "kind": "STL (binary)",
+    "path": "openspec/changes/scene-craft/evidence/models/sheep-1804831-2000.stl",
+    "manifest": {
+      "source": "scene-craft evidence/model-manifest.json id=sheep-1804831-2000 (final)",
+      "mainFile": {
+        "path": "openspec/changes/scene-craft/evidence/models/sheep-1804831-2000.stl",
+        "exists": true,
+        "bytes": 100084,
+        "sha256": "ed8ecb2d84f733c77cf2b52098dd01041cf42f61c1e79c770a3bfd3ea6fc77e9",
+        "expectedBytes": 100084,
+        "bytesMatch": true,
+        "expectedSha256": "ed8ecb2d84f733c77cf2b52098dd01041cf42f61c1e79c770a3bfd3ea6fc77e9",
+        "hashMatch": true
+      },
+      "companionFiles": [],
+      "expectedTrianglesFromManifest": 2000
+    },
+    "rights": "Owner approved personal/non-commercial project use per manifest. Listing https://www.printables.com/model/1804831-low-poly-sheep could not be re-fetched in that pass (HTTP 403); re-check licence before any public distribution. NOT cleared by this validator.",
+    "ownerAcceptanceClaimed": false,
+    "khronosValidatorApplicable": false,
+    "khronosValidatorRun": false,
+    "khronosGateSatisfied": false,
+    "structuralVerdict": "PASS",
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "errors": [],
+    "warnings": [],
+    "infos": [],
+    "container": {
+      "containerKind": "STL",
+      "fileBytes": 100084,
+      "declaredTriangleCount": 2000,
+      "format": "binary",
+      "triangles": 2000,
+      "header80AsciiPreview": "Private scene-craft livestock decimation bench",
+      "attributeByteValues": [
+        0
+      ],
+      "weldedVertices": 1002,
+      "bounds": {
+        "min": [
+          -0.20111900568008423,
+          -0.5577439665794373,
+          0.00017401434888597578
+        ],
+        "max": [
+          0.20013800263404846,
+          0.5632350444793701,
+          0.8434180021286011
+        ]
+      },
+      "signedVolume": 0.12081283298457346,
+      "watertightByEdgeCount": true,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "directedInconsistentEdges": 0,
+      "connectedComponentsBySharedEdge": 1,
+      "degenerateTriangles": 0,
+      "zeroStoredNormals": 0,
+      "storedNormalLengthDeviations": 0,
+      "storedNormalDirectionMismatches": 0,
+      "nonFiniteVertexCoordinates": 0,
+      "nonFiniteStoredNormals": 0
+    },
+    "stats": {
+      "fileBytes": 100084,
+      "declaredTriangleCount": 2000,
+      "format": "binary",
+      "triangles": 2000,
+      "header80AsciiPreview": "Private scene-craft livestock decimation bench",
+      "attributeByteValues": [
+        0
+      ],
+      "weldedVertices": 1002,
+      "bounds": {
+        "min": [
+          -0.20111900568008423,
+          -0.5577439665794373,
+          0.00017401434888597578
+        ],
+        "max": [
+          0.20013800263404846,
+          0.5632350444793701,
+          0.8434180021286011
+        ]
+      },
+      "signedVolume": 0.12081283298457346,
+      "watertightByEdgeCount": true,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "directedInconsistentEdges": 0,
+      "connectedComponentsBySharedEdge": 1,
+      "degenerateTriangles": 0,
+      "zeroStoredNormals": 0,
+      "storedNormalLengthDeviations": 0,
+      "storedNormalDirectionMismatches": 0,
+      "nonFiniteVertexCoordinates": 0,
+      "nonFiniteStoredNormals": 0
+    }
+  }
+}

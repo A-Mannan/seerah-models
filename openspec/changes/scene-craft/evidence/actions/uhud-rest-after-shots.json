@@ -1,0 +1,309 @@
+{
+  "mode": "after",
+  "sourceSha256": "90f07cc169ff6322d35796fe567c4785c13a2ed4c719c03158f3fb0d3e9788a1",
+  "engineSha256": "89172848acfe91c7575f156366b93d24a441e3290c06665f81e51c16adc40a5e",
+  "candidate": false,
+  "rows": [
+    {
+      "tSec": 48,
+      "beat": "fallmid",
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "actions/uhud-rest-after-fallmid-48-desktop.jpg",
+      "totalArchers": 50,
+      "arrived": 8,
+      "held": 10,
+      "sq4Min": -0.0217,
+      "sq4MinMenLegs": -0.0217,
+      "descentSupportMax": 0,
+      "bow": {
+        "drawn": 5,
+        "handGrip": {
+          "min": 0.6017599020224539,
+          "max": 0.6105444222899018,
+          "mean": 0.6074922974596253
+        },
+        "justReleased": 5,
+        "justReleasedFromBow": null,
+        "liveArrows": 0
+      },
+      "khalid": {
+        "pos": [
+          28.24,
+          0.496,
+          -33.872
+        ],
+        "yaw": -2.8501,
+        "groundGap": 0.3317,
+        "legMin": 0.002
+      },
+      "ikrimah": {
+        "pos": [
+          -35.366,
+          0.113,
+          -0.254
+        ],
+        "yaw": 0.3805,
+        "groundGap": 0.0763,
+        "legMin": 0.002
+      },
+      "abdDar": {
+        "rotZ": 0,
+        "pos": [
+          -10.057,
+          0.07,
+          13.184
+        ],
+        "min": 0.002
+      },
+      "assault": {
+        "pos": [
+          16.07,
+          0.04,
+          -11.56
+        ]
+      },
+      "prophetVisible": true,
+      "ring": [
+        {
+          "idx": 0,
+          "rotX": 0,
+          "min": 0.002
+        },
+        {
+          "idx": 1,
+          "rotX": 0,
+          "min": 0.002
+        },
+        {
+          "idx": 2,
+          "rotX": 0,
+          "min": 0.002
+        },
+        {
+          "idx": 3,
+          "rotX": 0,
+          "min": 0.002
+        },
+        {
+          "idx": 4,
+          "rotX": 0,
+          "min": 0.002
+        },
+        {
+          "idx": 5,
+          "rotX": 0,
+          "min": 0.002
+        },
+        {
+          "idx": 6,
+          "rotX": 0,
+          "min": 0.002
+        }
+      ],
+      "raised": {
+        "visible": false,
+        "scaleY": 1,
+        "pos": [
+          17.6,
+          0.178,
+          -38.2
+        ],
+        "min": null
+      },
+      "musabPos": [
+        -22.74,
+        0.01,
+        -19.69
+      ],
+      "musabRotX": -0.005,
+      "calls": 112,
+      "tris": 2353552,
+      "labelSample": [
+        "Mount Uḥud",
+        "the archers’ hill",
+        "the Prophet’s station (PBUH)",
+        "al-Mihras · the water at the defile",
+        "the Quraysh camp",
+        "the Muslim camp",
+        "the graves of the martyrs · 70",
+        "Madinah · beyond the pass",
+        "the archers · 50 · ʻAbdullāh ibn Jubayr (RA)",
+        "hold the hill, whatever happens",
+        "40 leave the hill · 9 stay",
+        "Khalid wheels the empty hill"
+      ],
+      "honorificLabels": 9,
+      "labelCount": 26,
+      "consoleErrors": []
+    },
+    {
+      "tSec": 48,
+      "beat": "fallclose-close",
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "actions/uhud-rest-after-fallclose-48-close-desktop.jpg",
+      "closeOnly": true,
+      "consoleErrors": []
+    },
+    {
+      "tSec": 48,
+      "beat": "fallmid",
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "actions/uhud-rest-after-fallmid-48-portrait.jpg",
+      "totalArchers": 50,
+      "arrived": 8,
+      "held": 10,
+      "sq4Min": -0.0217,
+      "sq4MinMenLegs": -0.0217,
+      "descentSupportMax": 0,
+      "bow": {
+        "drawn": 5,
+        "handGrip": {
+          "min": 0.6017599020224539,
+          "max": 0.6105444222899018,
+          "mean": 0.6074922974596253
+        },
+        "justReleased": 5,
+        "justReleasedFromBow": null,
+        "liveArrows": 0
+      },
+      "khalid": {
+        "pos": [
+          28.24,
+          0.496,
+          -33.872
+        ],
+        "yaw": -2.8501,
+        "groundGap": 0.3317,
+        "legMin": 0.002
+      },
+      "ikrimah": {
+        "pos": [
+          -35.366,
+          0.113,
+          -0.254
+        ],
+        "yaw": 0.3805,
+        "groundGap": 0.0763,
+        "legMin": 0.002
+      },
+      "abdDar": {
+        "rotZ": 0,
+        "pos": [
+          -10.057,
+          0.07,
+          13.184
+        ],
+        "min": 0.002
+      },
+      "assault": {
+        "pos": [
+          16.07,
+          0.04,
+          -11.56
+        ]
+      },
+      "prophetVisible": true,
+      "ring": [
+        {
+          "idx": 0,
+          "rotX": 0,
+          "min": 0.002
+        },
+        {
+          "idx": 1,
+          "rotX": 0,
+          "min": 0.002
+        },
+        {
+          "idx": 2,
+          "rotX": 0,
+          "min": 0.002
+        },
+        {
+          "idx": 3,
+          "rotX": 0,
+          "min": 0.002
+        },
+        {
+          "idx": 4,
+          "rotX": 0,
+          "min": 0.002
+        },
+        {
+          "idx": 5,
+          "rotX": 0,
+          "min": 0.002
+        },
+        {
+          "idx": 6,
+          "rotX": 0,
+          "min": 0.002
+        }
+      ],
+      "raised": {
+        "visible": false,
+        "scaleY": 1,
+        "pos": [
+          17.6,
+          0.178,
+          -38.2
+        ],
+        "min": null
+      },
+      "musabPos": [
+        -22.74,
+        0.01,
+        -19.69
+      ],
+      "musabRotX": -0.005,
+      "calls": 107,
+      "tris": 2353168,
+      "labelSample": [
+        "Mount Uḥud",
+        "the archers’ hill",
+        "the Prophet’s station (PBUH)",
+        "al-Mihras · the water at the defile",
+        "the Quraysh camp",
+        "the Muslim camp",
+        "the graves of the martyrs · 70",
+        "Madinah · beyond the pass",
+        "the archers · 50 · ʻAbdullāh ibn Jubayr (RA)",
+        "hold the hill, whatever happens",
+        "40 leave the hill · 9 stay",
+        "Khalid wheels the empty hill"
+      ],
+      "honorificLabels": 9,
+      "labelCount": 26,
+      "consoleErrors": []
+    },
+    {
+      "tSec": 48,
+      "beat": "fallclose-close",
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "actions/uhud-rest-after-fallclose-48-close-portrait.jpg",
+      "closeOnly": true,
+      "consoleErrors": []
+    }
+  ],
+  "notes": "private uhud-rest probe; no public file edited"
+}

@@ -1,3 +1,4 @@
+Promise.all([window.SCENE_CRAFT_TREES ? SCENE_CRAFT_TREES.ready : Promise.resolve(true), window.VEG2C_PLANTS ? VEG2C_PLANTS.ready : Promise.resolve(true), window.__mountsReady ? __mountsReady : Promise.resolve(true)]).then(function(){
 /* Uhud · the battle in 3D — the Uhud scene module.
    The plain south of Mount Uhud, the archers' hill, the two lines, the camps,
    the defile and the seven phases that follow from one decision: the archers
@@ -8,6 +9,7 @@
    Claims: data/ledger/uhud.json (UHUD-001 … UHUD-039). */
 (function () {
   'use strict';
+  var __vegRandomState=123456789; window.SCENE_CRAFT_RANDOM=function(){__vegRandomState=(Math.imul(1664525,__vegRandomState)+1013904223)>>>0;return __vegRandomState/4294967296;};
   var U = ENGINE.util;
   var easeIO = U.easeIO, clamp01 = U.clamp01, smoothN = U.smoothN, fbm = ENGINE.fbm;
   var ctx = ENGINE.boot({
@@ -17,6 +19,17 @@
   if (!ctx) return;
   var canvas = ctx.canvas, labelBox = ctx.labelBox, reduce = ctx.reduce, MOBILE = ctx.MOBILE;
   var renderer = ctx.renderer, scene = ctx.scene, camera = ctx.camera;
+  function sceneCraftEnginePalm(x,z,h,lean,simple) {
+    var g = window.SCENE_CRAFT_TREES && SCENE_CRAFT_TREES.enginePalm(ctx,heightAt,x,z,h,lean,simple);
+    return g || props['palm'](x,z,h,lean,simple);
+  }
+  function sceneCraftPalmGrove(x,z,w,d,n,opts) {
+    var g = window.SCENE_CRAFT_TREES && SCENE_CRAFT_TREES.palmGrove(ctx,heightAt,x,z,w,d,n,opts);
+    return g || props['palmGrove'](x,z,w,d,n,opts);
+  }
+  /* 4.6 residual: measured camp masses. Declared before the camps are built. */
+  var WALK46 = [], WALK46_BOXES = [];
+  function mark46(g, kind) { if (g) WALK46.push({ g: g, k: kind }); return g; }
 
   /* ------------------------------ a later, harder morning than Badr.
      The sun is already up and south-east: the massif's south face takes a
@@ -215,8 +228,8 @@
   props.pebbleField(50, 10, 24, 30, 18);
   props.scrubField(200, 7);
   /* palms: the farms at the mountain's foot, and a stand by the Quraysh camp */
-  props.palm(-62, -38, 3.4, 0.8); props.palm(-58.5, -35.4, 2.8, 0.5); props.palm(-66, -34, 2.6, 0.9);
-  props.palm(-72, -30, 3.1, 0.6); props.palm(-54, 44, 2.9, 0.7); props.palm(-50, 48, 2.3, 0.5);
+  sceneCraftEnginePalm(-62, -38, 3.4, 0.8); sceneCraftEnginePalm(-58.5, -35.4, 2.8, 0.5); sceneCraftEnginePalm(-66, -34, 2.6, 0.9);
+  sceneCraftEnginePalm(-72, -30, 3.1, 0.6); sceneCraftEnginePalm(-54, 44, 2.9, 0.7); sceneCraftEnginePalm(-50, 48, 2.3, 0.5);
 
   /* al-Mihras: the hollow rock at the defile (UHUD-036) */
   var mihras = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.2, 0.62, 9, 1, true), props.mats.stoneDark);
@@ -244,15 +257,18 @@
 
   /* camps: the Muslims under the massif, the Quraysh to the south-west */
   [-50, -44, -38, -46, -40, -34].forEach(function (x, k) {
-    props.ridgeTent(x, -36 - (k % 2) * 3.2, false, 3.4, 4.4, 1.25);
+    mark46(props.ridgeTent(x, -36 - (k % 2) * 3.2, false, 3.4, 4.4, 1.25), 'tent');
   });
-  [-48, -42, -36].forEach(function (x) { props.ridgeTent(x, -30.4, false, 3.2, 4.0, 1.15); });
+  [-48, -42, -36].forEach(function (x) { mark46(props.ridgeTent(x, -30.4, false, 3.2, 4.0, 1.15), 'tent'); });
   [-52, -44, -36, -28, -20].forEach(function (x, k) {
-    props.ridgeTent(x, 50 + (k % 2) * 5.4, true, 3.6, 4.4, 1.3);
+    mark46(props.ridgeTent(x, 50 + (k % 2) * 5.4, true, 3.6, 4.4, 1.3), 'tent');
   });
-  [-48, -34, -22].forEach(function (x) { props.ridgeTent(x, 60, true, 3.3, 4.2, 1.2); });
-  props.campClutter(-44, -33); props.campClutter(-36, -28);
-  props.campClutter(-46, 50); props.campClutter(-28, 52); props.campClutter(-18, 58);
+  [-48, -34, -22].forEach(function (x) { mark46(props.ridgeTent(x, 60, true, 3.3, 4.2, 1.2), 'tent'); });
+  mark46(props.campClutter(-44, -33), 'camp');
+  mark46(props.campClutter(-36, -28), 'camp');
+  mark46(props.campClutter(-46, 50), 'camp');
+  mark46(props.campClutter(-28, 52), 'camp');
+  mark46(props.campClutter(-18, 58), 'camp');
   props.camel(-54, 46, 0.5); props.camel(-48.5, 47.4, -0.2); props.camel(-42, 45.8, 0.3);
   props.camel(-57, -32, -0.4); props.camel(-51, -34.2, 0.2);
 
@@ -725,10 +741,10 @@
     var hd = new THREE.Mesh(stuckHead, stuckM);
     hd.position.y = 0.55;
     arw.add(hd);
-    var ax = -6 + Math.random() * 34, az = 8 + Math.random() * 22;
+    var ax = -6 + SCENE_CRAFT_RANDOM() * 34, az = 8 + SCENE_CRAFT_RANDOM() * 22;
     arw.position.set(ax, heightAt(ax, az) - 0.06, az);
-    arw.rotation.x = 0.24 + Math.random() * 0.3;
-    arw.rotation.z = (Math.random() - 0.5) * 0.5;
+    arw.rotation.x = 0.24 + SCENE_CRAFT_RANDOM() * 0.3;
+    arw.rotation.z = (SCENE_CRAFT_RANDOM() - 0.5) * 0.5;
     stuckArrows.add(arw);
   }
   stuckArrows.visible = false;
@@ -767,6 +783,18 @@
     });
     merge.mergeMeshList(statics, scene, false);
   }
+  (function collect46() {
+    scene.updateMatrixWorld(true);
+    WALK46.forEach(function (rec) {
+      var bb = new THREE.Box3().setFromObject(rec.g);
+      if (!isFinite(bb.min.x)) return;
+      WALK46_BOXES.push({
+        x0: +bb.min.x.toFixed(3), x1: +bb.max.x.toFixed(3),
+        z0: +bb.min.z.toFixed(3), z1: +bb.max.z.toFixed(3),
+        y0: +bb.min.y.toFixed(3), y1: +bb.max.y.toFixed(3), k: rec.k
+      });
+    });
+  })();
   mergeStaticScene();
   merge.mergeMeshList(merge.collectMergeable(graveGroup), graveGroup, true);
   merge.mergeMeshList(merge.collectMergeable(spoilMark), spoilMark, true);
@@ -788,7 +816,7 @@
   var SHOTS = {
     ground: [
       { t0: 0, t1: 1.001, p0: [104, 84, 144], p1: [82, 58, 108], l0: [0, 14, -4], l1: [0, 6, -18],
-        portrait: { p0: [40, 60, 96], p1: [30, 44, 70], l0: [0, 4, -26], l1: [0, 2, -36] } }
+        portrait: { p0: [26, 34, 72], p1: [20, 26, 56], l0: [0, 4, -20], l1: [0, 3, -28] } }
     ],
     archers: [
       /* from the enemy side of the hill: the bows, the draw and the crest,
@@ -809,7 +837,8 @@
         portrait: { p0: [10, 6.5, 30], p1: [7, 5.5, 26], l0: [2, 1.2, 18], l1: [2, 1.0, 18] } }
     ],
     flank: [
-      { t0: 0, t1: 0.5, p0: [60, 34, 32], p1: [52, 26, 20], l0: [64, 3, -16], l1: [58, 3, -24] },
+      { t0: 0, t1: 0.5, p0: [60, 34, 32], p1: [52, 26, 20], l0: [64, 3, -16], l1: [58, 3, -24],
+        portrait: { p0: [44, 20, 28], p1: [38, 16, 16], l0: [58, 3, -18], l1: [54, 3, -22] } },
       { t0: 0.5, t1: 1.001, p0: [34, 12, -44], p1: [24, 9, -40], l0: [10, 2.2, -24], l1: [6, 1.8, -20] }
     ],
     turn: [
@@ -838,6 +867,9 @@
   };
   var director = ENGINE.director(ctx);
   var clock = director.clock;
+  /* 4.6: the camp masses are the camera's keep-outs too; the survey and the
+     phase cameras resolve against the same measured boxes the walker uses */
+  director.setKeepOut(WALK46_BOXES);
 
   /* ------------------------------ applying a frame */
   var UNITS = mBands.concat(qBands, [abdDar], [assaultBand]);
@@ -935,8 +967,8 @@
           else if (du < 0.74) { var dk = (du - 0.68) / 0.06; reach = 1.38 - 0.95 * dk; }
           else reach = 0.42 * (1 - easeIO(clamp01((du - 0.74) / 0.26)));
         }
-        var daAx = fx + lean * 0.6 - reach - gait * amp * 0.35 * (walking ? 1 : 0);
-        writeA(daA, o, wx + 0.17 * cy2, gy + bob + 1.16 * man.hs * Math.cos(fx) - 0.06 * fall,
+        var daAx = fx + lean * 0.6 - reach * 0.83 - gait * amp * 0.35 * (walking ? 1 : 0);
+        writeA(daA, o, wx + (0.17 - 0.20 * Math.min(1, reach / 1.38)) * cy2, gy + bob + 1.16 * man.hs * Math.cos(fx) - 0.06 * fall,
           wz + 0.12 * fall + 0.03 - 0.17 * sy2 + 1.16 * man.hs * Math.sin(fx), daAx, yaw, man.hs);
       }
       sq.men.instanceMatrix.needsUpdate = true;
@@ -1076,15 +1108,15 @@
        happens to sit above the hill */
     var volley = (i === 1 && t > 0.62) || (i === 2 && t < 0.8) || (i === 3 && t < 0.2);
     if (volley && !reduce) particles.arrows.spawn(clock.dt || 0, (clock.speed || 1) * 1.9, function (ar) {
-      var sq = ARCHERS[(Math.random() * ARCHERS.length) | 0];
-      var mi = (Math.random() * sq.count) | 0;
-      var yaw = sq.ry + (Math.random() - 0.5) * 0.34;
+      var sq = ARCHERS[(SCENE_CRAFT_RANDOM() * ARCHERS.length) | 0];
+      var mi = (SCENE_CRAFT_RANDOM() * sq.count) | 0;
+      var yaw = sq.ry + (SCENE_CRAFT_RANDOM() - 0.5) * 0.34;
       var fx = Math.sin(yaw), fz = Math.cos(yaw);
       var ox = sq.home[0] + (mi % 5 - 2) * 0.92;
       var oz = sq.home[1] + Math.floor(mi / 5) * 0.92;
       ar.from.set(ox + fx * 0.6, heightAt(ox, oz) + 1.45, oz + fz * 0.6);
-      var d = 15 + Math.random() * 17;
-      ar.to.set(ox + fx * d + (Math.random() - 0.5) * 8, 0.9, oz + fz * d + (Math.random() - 0.5) * 8);
+      var d = 15 + SCENE_CRAFT_RANDOM() * 17;
+      ar.to.set(ox + fx * d + (SCENE_CRAFT_RANDOM() - 0.5) * 8, 0.9, oz + fz * d + (SCENE_CRAFT_RANDOM() - 0.5) * 8);
     });
     particles.arrows.update(clock.dt || 0);
     particles.arrows.setAllVisible(true);
@@ -1167,21 +1199,14 @@
     updateMass: updateMass,
     crowdEnv: crowdEnv,
     setLang: setLang,
+    walkVolumes: function () { return WALK46_BOXES; },
     frame: function (f) {
       var now = f.now;
-      if (!reduce && !MOBILE) {
-        updateCloth(now / 1000);
-        for (var pw = 0; pw < props.palms.length; pw++) {
-          var pp = props.palms[pw];
-          pp.crown.rotation.z = Math.sin(now / 1600 + pp.phase) * 0.035;
-          pp.crown.rotation.x = Math.cos(now / 2100 + pp.phase) * 0.022;
-        }
-        particles.smoke.update(f.dt, now);
-      } else if (MOBILE && (Math.floor(now / 140) % 2 === 0)) {
-        updateCloth(now / 2500);
-      }
+      /* ambient cloth/leaf/smoke motion removed */
     },
     api: {
+      walkVolumes: function () { return WALK46_BOXES; },
+      cameraVolumes: function () { return director.keepOut(); },
       archers: function () {
         return ARCHERS.map(function (a) {
           return { home: [a.home[0], +heightAt(a.home[0], a.home[1]).toFixed(1), a.home[1]], count: a.count };
@@ -1201,3 +1226,4 @@
     }
   });
 })();
+});

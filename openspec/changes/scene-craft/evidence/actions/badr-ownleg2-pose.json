@@ -1,0 +1,273 @@
+{
+  "sourceSha256": "4035cd1f7747a00ff31311af2437b9d36b4b8a429c434500ba56bd98aba86e02",
+  "rows": [
+    {
+      "id": "A-tight-side",
+      "h": -0.69,
+      "k": 1.18,
+      "a": -0.59,
+      "cam": [
+        -11.15,
+        0.52,
+        -0.82
+      ],
+      "tgt": [
+        -10.27,
+        0.3,
+        -1.03
+      ],
+      "viewport": "desktop",
+      "angles": [
+        -0.69,
+        1.18,
+        -0.59
+      ],
+      "pts": [
+        {
+          "p": [
+            -10.346,
+            0.319,
+            -1.059
+          ],
+          "support": 0.317,
+          "clearance": 0.0015,
+          "overArm": true
+        },
+        {
+          "p": [
+            -10.346,
+            0.319,
+            -0.857
+          ],
+          "support": 0.22,
+          "clearance": 0.099,
+          "overArm": false
+        },
+        {
+          "p": [
+            -10.235,
+            0.319,
+            -0.857
+          ],
+          "support": 0.22,
+          "clearance": 0.099,
+          "overArm": false
+        },
+        {
+          "p": [
+            -10.235,
+            0.319,
+            -1.059
+          ],
+          "support": 0.315,
+          "clearance": 0.0042,
+          "overArm": true
+        }
+      ],
+      "min": 0.0015,
+      "contacts": 2,
+      "plate": "badr-ownleg2-pose-A-tight-side-desktop.jpg"
+    },
+    {
+      "id": "A-tight-side2",
+      "h": -0.69,
+      "k": 1.18,
+      "a": -0.59,
+      "cam": [
+        -11,
+        0.75,
+        -0.55
+      ],
+      "tgt": [
+        -10.28,
+        0.3,
+        -1.04
+      ],
+      "viewport": "desktop",
+      "angles": [
+        -0.69,
+        1.18,
+        -0.59
+      ],
+      "pts": [
+        {
+          "p": [
+            -10.346,
+            0.319,
+            -1.059
+          ],
+          "support": 0.317,
+          "clearance": 0.0015,
+          "overArm": true
+        },
+        {
+          "p": [
+            -10.346,
+            0.319,
+            -0.857
+          ],
+          "support": 0.22,
+          "clearance": 0.099,
+          "overArm": false
+        },
+        {
+          "p": [
+            -10.235,
+            0.319,
+            -0.857
+          ],
+          "support": 0.22,
+          "clearance": 0.099,
+          "overArm": false
+        },
+        {
+          "p": [
+            -10.235,
+            0.319,
+            -1.059
+          ],
+          "support": 0.315,
+          "clearance": 0.0042,
+          "overArm": true
+        }
+      ],
+      "min": 0.0015,
+      "contacts": 2,
+      "plate": "badr-ownleg2-pose-A-tight-side2-desktop.jpg"
+    },
+    {
+      "id": "A-tight-side",
+      "h": -0.69,
+      "k": 1.18,
+      "a": -0.59,
+      "cam": [
+        -11.15,
+        0.52,
+        -0.82
+      ],
+      "tgt": [
+        -10.27,
+        0.3,
+        -1.03
+      ],
+      "viewport": "portrait",
+      "angles": [
+        -0.69,
+        1.18,
+        -0.59
+      ],
+      "pts": [
+        {
+          "p": [
+            -10.346,
+            0.319,
+            -1.059
+          ],
+          "support": 0.317,
+          "clearance": 0.0015,
+          "overArm": true
+        },
+        {
+          "p": [
+            -10.346,
+            0.319,
+            -0.857
+          ],
+          "support": 0.22,
+          "clearance": 0.099,
+          "overArm": false
+        },
+        {
+          "p": [
+            -10.235,
+            0.319,
+            -0.857
+          ],
+          "support": 0.22,
+          "clearance": 0.099,
+          "overArm": false
+        },
+        {
+          "p": [
+            -10.235,
+            0.319,
+            -1.059
+          ],
+          "support": 0.315,
+          "clearance": 0.0042,
+          "overArm": true
+        }
+      ],
+      "min": 0.0015,
+      "contacts": 2,
+      "plate": "badr-ownleg2-pose-A-tight-side-portrait.jpg"
+    },
+    {
+      "id": "A-tight-side2",
+      "h": -0.69,
+      "k": 1.18,
+      "a": -0.59,
+      "cam": [
+        -11,
+        0.75,
+        -0.55
+      ],
+      "tgt": [
+        -10.28,
+        0.3,
+        -1.04
+      ],
+      "viewport": "portrait",
+      "angles": [
+        -0.69,
+        1.18,
+        -0.59
+      ],
+      "pts": [
+        {
+          "p": [
+            -10.346,
+            0.319,
+            -1.059
+          ],
+          "support": 0.317,
+          "clearance": 0.0015,
+          "overArm": true
+        },
+        {
+          "p": [
+            -10.346,
+            0.319,
+            -0.857
+          ],
+          "support": 0.22,
+          "clearance": 0.099,
+          "overArm": false
+        },
+        {
+          "p": [
+            -10.235,
+            0.319,
+            -0.857
+          ],
+          "support": 0.22,
+          "clearance": 0.099,
+          "overArm": false
+        },
+        {
+          "p": [
+            -10.235,
+            0.319,
+            -1.059
+          ],
+          "support": 0.315,
+          "clearance": 0.0042,
+          "overArm": true
+        }
+      ],
+      "min": 0.0015,
+      "contacts": 2,
+      "plate": "badr-ownleg2-pose-A-tight-side2-portrait.jpg"
+    }
+  ]
+}

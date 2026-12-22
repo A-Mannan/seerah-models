@@ -1,3 +1,4 @@
+Promise.all([window.SCENE_CRAFT_TREES ? SCENE_CRAFT_TREES.ready : Promise.resolve(true), window.VEG2C_PLANTS ? VEG2C_PLANTS.ready : Promise.resolve(true), window.__mountsReady ? __mountsReady : Promise.resolve(true)]).then(function(){
 /* Khandaq · the battle in 3D — the Khandaq scene module.
    The open northern approach to Madinah, the trench cut across it, Sīlāʿ at the
    Muslim rear, the Qurayẓa forts behind the line, the three Confederate camps,
@@ -8,6 +9,7 @@
    Claims: data/ledger/khandaq.json (KHANDAQ-001 … KHANDAQ-038). */
 (function () {
   'use strict';
+  var __vegRandomState=123456789; window.SCENE_CRAFT_RANDOM=function(){__vegRandomState=(Math.imul(1664525,__vegRandomState)+1013904223)>>>0;return __vegRandomState/4294967296;};
   var U = ENGINE.util;
   var easeIO = U.easeIO, clamp01 = U.clamp01, smoothN = U.smoothN, fbm = ENGINE.fbm;
   var ctx = ENGINE.boot({
@@ -17,6 +19,14 @@
   if (!ctx) return;
   var canvas = ctx.canvas, labelBox = ctx.labelBox, reduce = ctx.reduce, MOBILE = ctx.MOBILE;
   var renderer = ctx.renderer, scene = ctx.scene, camera = ctx.camera;
+  function sceneCraftEnginePalm(x,z,h,lean,simple) {
+    var g = window.SCENE_CRAFT_TREES && SCENE_CRAFT_TREES.enginePalm(ctx,heightAt,x,z,h,lean,simple);
+    return g || props['palm'](x,z,h,lean,simple);
+  }
+  function sceneCraftPalmGrove(x,z,w,d,n,opts) {
+    var g = window.SCENE_CRAFT_TREES && SCENE_CRAFT_TREES.palmGrove(ctx,heightAt,x,z,w,d,n,opts);
+    return g || props['palmGrove'](x,z,w,d,n,opts);
+  }
 
   /* ------------------------------ a bruised afternoon before the storm.
      The sun is low in the west, so the trench wall takes a raking light and
@@ -173,14 +183,14 @@
    [72, -46, 4.2, 0.8], [82, -50, 3.6, 0.5], [90, -46, 4.4, 0.9], [96, -54, 3.4, 0.6],
    [-118, 24, 3.8, 0.7], [-124, 32, 3.2, 0.5], [116, 22, 3.6, 0.6], [122, 30, 3.0, 0.8],
    [-46, -50, 4.2, 0.7], [-34, -48, 3.6, 0.5], [50, -50, 3.8, 0.6], [42, -44, 3.2, 0.8]
-  ].forEach(function (p) { props.palm(p[0], p[1], p[2], p[3]); });
+  ].forEach(function (p) { sceneCraftEnginePalm(p[0], p[1], p[2], p[3]); });
 
   /* ------------------------------ the trench itself.
      The terrain is cut, then the cut is lined with a dark floor, two walls and
      two spoil berms, so the ditch reads at every angle. The lining stops short
      of the filled neck at the crossing; the causeway spans it. */
-  var trenchMat = new THREE.MeshLambertMaterial({ color: 0x4c3e2d });
-  var wallMat = new THREE.MeshLambertMaterial({ color: 0x5b4a36 });
+  var trenchMat = new THREE.MeshLambertMaterial({ color: 0x77664e });
+  var wallMat = new THREE.MeshLambertMaterial({ color: 0x8a775c });
   var bermMat = new THREE.MeshLambertMaterial({ color: 0xa8916b });
   var causewayMat = new THREE.MeshLambertMaterial({ color: 0x8d7654 });
   var spoilMat = new THREE.MeshLambertMaterial({ color: 0xb19a72 });
@@ -321,19 +331,26 @@
   var stuckArrows = new THREE.Group();
   for (var sa = 0; sa < 40; sa++) {
     var arw = props.makeArrow();
-    var ax = -88 + Math.random() * 148;
-    var az = (Math.random() < 0.5 ? -1 : 1) * (4.9 + Math.random() * 0.7);
+    var ax = -88 + SCENE_CRAFT_RANDOM() * 148;
+    var az = (SCENE_CRAFT_RANDOM() < 0.5 ? -1 : 1) * (4.9 + SCENE_CRAFT_RANDOM() * 0.7);
     arw.position.set(ax, heightAt(ax, az) + 0.28, az);
-    arw.rotation.x = 1.0 + Math.random() * 0.55;
-    arw.rotation.z = (Math.random() - 0.5) * 0.8;
+    arw.rotation.x = 1.0 + SCENE_CRAFT_RANDOM() * 0.55;
+    arw.rotation.z = (SCENE_CRAFT_RANDOM() - 0.5) * 0.8;
     stuckArrows.add(arw);
   }
   stuckArrows.visible = false;
   scene.add(stuckArrows);
+  var sadArrow = props.makeArrow();
+  sadArrow.position.set(8, heightAt(8, -12) + 0.30, -12);
+  sadArrow.rotation.x = 1.05;
+  sadArrow.rotation.z = 0.3;
+  sadArrow.userData.keep = true;
+  sadArrow.visible = false;
+  scene.add(sadArrow);
 
   /* ------------------------------ the marsh at the eastern crossing (011) */
   var waterM = props.mats.waterM;
-  var shoreM = new THREE.MeshLambertMaterial({ color: 0x8a7c62 });
+  var shoreM = new THREE.MeshLambertMaterial({ color: 0xa08a68 });
   [[78, -12, 8.4, 1.45, 0.8, -0.58], [70, -8, 5.0, 1.1, 0.7, -0.52], [85, -18, 5.6, 1.25, 0.7, -0.58]
   ].forEach(function (w) {
     var shore = new THREE.Mesh(new THREE.CircleGeometry(w[2] * 1.4, 20), shoreM);
@@ -341,27 +358,30 @@
     shore.scale.set(w[3], w[4], 1);
     shore.position.set(w[0], w[5] - 0.04, w[1]);
     scene.add(shore);
-    var pool = new THREE.Mesh(new THREE.CircleGeometry(w[2], 20), waterM);
+    var pool = new THREE.Mesh(new THREE.CircleGeometry(w[2], 20), new THREE.MeshLambertMaterial({ color: 0x6d7f78, transparent: true, opacity: 0.82 }));
     pool.rotation.x = -Math.PI / 2;
     pool.scale.set(w[3], w[4], 1);
     pool.position.set(w[0], w[5], w[1]);
     scene.add(pool);
   });
   var REEDS = 110;
-  var reedGeo = new THREE.ConeGeometry(0.022, 0.62, 4);
-  var reeds = new THREE.InstancedMesh(reedGeo, new THREE.MeshLambertMaterial({ color: 0x6f7a4a }), REEDS);
+  var reedGeo = VEG2C_PLANTS.reedGeometry;
+  var reeds = new THREE.InstancedMesh(reedGeo, VEG2C_PLANTS.material, REEDS);
+  reeds.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(REEDS * 3).fill(1), 3);
   var reedD = new THREE.Object3D(), reedN = 0;
   for (var rd = 0; rd < 500 && reedN < REEDS; rd++) {
-    var rx = 62 + Math.random() * 34, rz = -30 + Math.random() * 28;
+    var rx = 62 + SCENE_CRAFT_RANDOM() * 34, rz = -30 + SCENE_CRAFT_RANDOM() * 28;
     var gy = heightAt(rx, rz);
     if (gy > -0.12) continue;
-    reedD.position.set(rx, gy + 0.26, rz);
-    reedD.rotation.set((Math.random() - 0.5) * 0.35, Math.random() * 3, (Math.random() - 0.5) * 0.35);
-    reedD.scale.setScalar(0.7 + Math.random() * 0.9);
+    reedD.position.set(rx, gy, rz);
+    reedD.rotation.set((SCENE_CRAFT_RANDOM() - 0.5) * 0.35, SCENE_CRAFT_RANDOM() * 3, (SCENE_CRAFT_RANDOM() - 0.5) * 0.35);
+    reedD.scale.setScalar(0.7 + SCENE_CRAFT_RANDOM() * 0.9);
     reedD.updateMatrix();
+    VEG2C_PLANTS.seatObject(reedD, reedGeo, heightAt);
     reeds.setMatrixAt(reedN++, reedD.matrix);
   }
   reeds.count = reedN;
+  reeds.name = 'veg2c-khandaq-reeds';
   scene.add(reeds);
 
   /* ------------------------------ the forts of Banū Qurayẓa (014/035).
@@ -522,7 +542,7 @@
   for (var slab = 0; slab < 7; slab++) {
     var sb = new THREE.Mesh(new THREE.BoxGeometry(1.7 + (slab % 2) * 0.4, 0.12, 0.6), props.mats.stoneDark);
     var sba = slab / 7 * Math.PI * 2;
-    sb.position.set(Math.cos(sba) * 3.7, 0.06, Math.sin(sba) * 3.7);
+    sb.position.set(Math.cos(sba) * 3.7, heightAt(STATION.x + Math.cos(sba) * 3.7, STATION.z + Math.sin(sba) * 3.7) - stationY + 0.06, Math.sin(sba) * 3.7);
     sb.rotation.y = sba;
     sb.castShadow = true; sb.receiveShadow = true;
     stationMark.add(sb);
@@ -572,7 +592,8 @@
   [[-12, 96], [0, 100], [12, 94], [-22, 100]].forEach(function (t, k) {
     var tent = props.ridgeTent(t[0], t[1], true, 3.8, 4.6, 1.35);
     tent.userData.keep = true;
-    stormTents.push({ g: tent, y: tent.position.y, dir: k % 2 ? 1 : -1, lean: 0.95 + k * 0.05 });
+    tent.userData.stormTent = true;
+    stormTents.push({ g: tent, y: tent.position.y, x: tent.position.x, z: tent.position.z, dir: k % 2 ? 1 : -1, lean: 0.95 + k * 0.05 });
   });
   var stormPots = [];
   [[-6, 94], [6, 98], [18, 96]].forEach(function (p) {
@@ -678,6 +699,36 @@
   amrStd.k = 'amrStd'; aliStd.k = 'aliStd';
   var amrBase = { x: CROSS_X, z: 5.4 };
   var aliBase = { x: CROSS_X - 1.5, z: -5.4 };
+  var seatV = new THREE.Vector3();
+  function seatOnGround(g) {
+    g.updateWorldMatrix(true, true);
+    var minClearance = Infinity;
+    g.traverse(function (o) {
+      if (!o.isMesh || !o.geometry.attributes.position) return;
+      var pos = o.geometry.attributes.position;
+      for (var n = 0; n < pos.count; n++) {
+        seatV.fromBufferAttribute(pos, n).applyMatrix4(o.matrixWorld);
+        minClearance = Math.min(minClearance, seatV.y - heightAt(seatV.x, seatV.z));
+      }
+    });
+    if (isFinite(minClearance)) g.position.y -= minClearance;
+    /* storm tents: poles stay the lowest points after a lean, which would
+       lift the canvas corners — re-seat on canvas meshes only */
+    if (g.userData && g.userData.stormTent) {
+      var mc2 = Infinity;
+      g.traverse(function (o) {
+        if (!o.isMesh || !o.geometry.attributes.position) return;
+        if (o.geometry.type === 'CylinderGeometry') return;
+        var pos = o.geometry.attributes.position;
+        for (var n = 0; n < pos.count; n++) {
+          seatV.fromBufferAttribute(pos, n).applyMatrix4(o.matrixWorld);
+          mc2 = Math.min(mc2, seatV.y - heightAt(seatV.x, seatV.z));
+        }
+      });
+      if (isFinite(mc2)) g.position.y -= mc2;
+    }
+    g.updateWorldMatrix(true, true);
+  }
 
   /* the night patrol's standard (024): a lone light standard, no figure */
   var hudMark = cast.eventStandard(30, -18, 0, 0, false);
@@ -855,10 +906,10 @@
   var rainX = new Float32Array(STORM_N), rainY = new Float32Array(STORM_N);
   var rainZ = new Float32Array(STORM_N), rainL = new Float32Array(STORM_N);
   for (var rn = 0; rn < STORM_N; rn++) {
-    rainX[rn] = -100 + Math.random() * 200;
-    rainY[rn] = Math.random() * 26;
-    rainZ[rn] = -30 + Math.random() * 140;
-    rainL[rn] = 0.6 + Math.random() * 0.9;
+    rainX[rn] = -100 + SCENE_CRAFT_RANDOM() * 200;
+    rainY[rn] = SCENE_CRAFT_RANDOM() * 26;
+    rainZ[rn] = -30 + SCENE_CRAFT_RANDOM() * 140;
+    rainL[rn] = 0.6 + SCENE_CRAFT_RANDOM() * 0.9;
   }
   rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
   var rain = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({ color: 0xb9c5d0, transparent: true, opacity: 0, depthWrite: false }));
@@ -885,7 +936,7 @@
     for (var i = 0; i < STORM_N; i++) {
       rainY[i] -= dt * 26;
       rainX[i] += dt * 7.5;
-      if (rainY[i] < 0) rainY[i] = 22 + Math.random() * 7;
+      if (rainY[i] < 0) rainY[i] = 22 + SCENE_CRAFT_RANDOM() * 7;
       if (rainX[i] > 100) rainX[i] = -100;
       var o = i * 6;
       pa.array[o] = rainX[i]; pa.array[o + 1] = rainY[i]; pa.array[o + 2] = rainZ[i];
@@ -952,27 +1003,33 @@
     ],
     siege: [
       { t0: 0, t1: 0.52, p0: [-92, 15, -44], p1: [-64, 8.5, -27], l0: [-30, 2.6, 12], l1: [-6, 3.2, 19] },
-      { t0: 0.52, t1: 1.001, p0: [96, 12, 36], p1: [76, 7, 24], l0: [38, 2.6, 15], l1: [6, 1.8, 7] }
+      { t0: 0.52, t1: 0.72, p0: [96, 12, 36], p1: [76, 7, 24], l0: [38, 2.6, 15], l1: [6, 1.8, 7] },
+      { t0: 0.72, t1: 1.001, p0: [-2, 5.5, -24], p1: [1, 4.8, -21], l0: [8, 1.2, -12], l1: [8, 1.2, -12],
+        portrait: { p0: [-2, 10, -37], p1: [2, 9, -33], l0: [8, 1.7, -12], l1: [8, 1.6, -12] } }
     ],
     crossing: [
-      { t0: 0, t1: 0.5, p0: [76, 11, 52], p1: [68, 8, 38], l0: [58, 1.8, -1], l1: [57, 1.4, 1],
+      { t0: 0, t1: 0.5, p0: [84, 13, 26], p1: [78, 10, 18], l0: [60, 2, -2], l1: [58, 1.8, 0],
         portrait: { p0: [40, 14, -30], p1: [38.5, 15.5, -33], l0: [57, 2, 3], l1: [57.5, 1.9, 1.5] } },
-      { t0: 0.5, t1: 1.001, p0: [96, 14, -30], p1: [86, 10, -22], l0: [57, 1.8, 0], l1: [56, 1.5, 2],
+      { t0: 0.5, t1: 1.001, p0: [88, 12, -34], p1: [82, 9, -26], l0: [62, 2, -6], l1: [60, 1.8, -2],
         portrait: { p0: [38.5, 15.5, -33], p1: [37, 17, -36], l0: [57.5, 1.9, 1.5], l1: [58, 1.8, 2] } }
     ],
     covenant: [
-      { t0: 0, t1: 0.52, p0: [70, 20, -2], p1: [80, 15, -12], l0: [104, 8.4, -31], l1: [104, 7.8, -32] },
-      { t0: 0.52, t1: 1.001, p0: [124, 64, 126], p1: [94, 44, 102], l0: [26, 4, 24], l1: [-2, 4, 26] }
+      { t0: 0, t1: 0.30, p0: [58, 26, 4], p1: [64, 23, -4], l0: [102, 8, -30], l1: [100, 7.5, -30] },
+      { t0: 0.30, t1: 0.72, p0: [52, 11, -14], p1: [74, 12, -13], l0: [66, 3.5, -32], l1: [97, 5, -29],
+        portrait: { p0: [58, 13, -2], p1: [78, 13, -5], l0: [70, 3.5, -32], l1: [99, 5, -29] } },
+      { t0: 0.72, t1: 1.001, p0: [124, 64, 126], p1: [94, 44, 102], l0: [26, 4, 24], l1: [-2, 4, 26] }
     ],
     storm: [
       { t0: 0, t1: 0.5, p0: [38, 12, 132], p1: [26, 8, 114], l0: [2, 4, 100], l1: [-4, 2.6, 92] },
-      /* the line holds at the cut in the rain, then the patrol finds them gone */
-      { t0: 0.5, t1: 0.78, p0: [-44, 6.5, 26], p1: [-36, 5, 20], l0: [-18, 2.2, -2], l1: [-18, 1.8, -6] },
-      { t0: 0.78, t1: 1.001, p0: [-86, 4.6, 6], p1: [-60, 3.4, 3], l0: [10, 1, 0], l1: [46, 1, 1.5] }
+      /* the line holds at the cut in the rain, the bands draw north, the patrol crosses */
+      { t0: 0.5, t1: 0.66, p0: [-44, 6.5, 26], p1: [-36, 5, 20], l0: [-18, 2.2, -2], l1: [-18, 1.8, -6] },
+      { t0: 0.66, t1: 0.86, p0: [92, 18, -30], p1: [76, 14, -16], l0: [54, 2, 8], l1: [44, 3, 32],
+        portrait: { p0: [80, 16, -24], p1: [68, 13, -12], l0: [54, 2, 8], l1: [44, 3, 28] } },
+      { t0: 0.86, t1: 1.001, p0: [-62, 14, 42], p1: [-46, 11, 32], l0: [0, 2, 68], l1: [22, 2, 84] }
     ],
     reckoning: [
       { t0: 0, t1: 0.44, p0: [64, 28, -74], p1: [36, 17, -46], l0: [-4, 4, 28], l1: [-2, 3, 48] },
-      { t0: 0.44, t1: 1.001, p0: [-2, 14, -74], p1: [-8, 9, -62], l0: [-18, 4.6, -58], l1: [-18, 2.6, -34] }
+      { t0: 0.44, t1: 1.001, p0: [-2, 14, -74], p1: [-16, 13, -66], l0: [-18, 4.6, -58], l1: [-18, 3, -48] }
     ]
   };
   var IMPACTS = [
@@ -1068,19 +1125,25 @@
 
     /* the standards at the crossing: ʿAlī steps to the neck, ʿAmr falls */
     var adv = i < 3 ? 0 : i === 3 ? easeIO(clamp01((t - 0.36) / 0.26)) : 1 - easeIO(clamp01(t / 0.34));
-    aliStd.position.set(aliBase.x + adv * 1.7, 0.02, aliBase.z + adv * 4.9);
+    aliStd.position.set(aliBase.x + adv * 1.7, 0, aliBase.z + adv * 4.9);
     aliStd.visible = i >= 2;
     var fall = i > 3 ? 1 : (i === 3 ? clamp01((t - 0.56) / 0.12) : 0);
     amrStd.rotation.z = 1.25 * fall;
-    amrStd.position.y = 0.18 * fall;
+    amrStd.position.y = 0;
     amrStd.visible = i >= 2;
     amrDef.u.labelY = 4.2 - 2.7 * fall;
+    seatOnGround(aliStd);
+    seatOnGround(amrStd);
 
     /* the night patrol */
     hudMark.visible = i === 5;
     if (i === 5) {
       var hp = pathAt(HUD_PATH, easeIO(clamp01((t - 0.22) / 0.7)));
       hudMark.position.set(hp[0], heightAt(hp[0], hp[1]) + 0.02, hp[1]);
+      hudMark.rotation.y = 1.1;
+      seatOnGround(hudMark);
+    } else {
+      hudMark.position.set(30, heightAt(30, -18) + 0.02, -18);
       hudMark.rotation.y = 1.1;
     }
 
@@ -1092,6 +1155,7 @@
     else sp = [52, -28];
     scouts.position.set(sp[0], heightAt(sp[0], sp[1]) + 0.02, sp[1]);
     scouts.rotation.y = i === 5 ? -1.6 : 1.45;
+    seatOnGround(scouts);
 
     /* the horse: through the neck into the marsh, out again after the duel */
     var cp, chead, cspd = 0;
@@ -1119,13 +1183,21 @@
     var tf = i < 5 ? 0 : i === 5 ? clamp01((t - 0.30) / 0.16) : 1;
     for (var tt = 0; tt < stormTents.length; tt++) {
       var st2 = stormTents[tt];
-      st2.g.rotation.z = st2.dir * st2.lean * tf;
-      st2.g.rotation.x = 0.22 * tf;
-      st2.g.position.y = st2.y - 0.30 * tf;
+      var th = st2.dir * st2.lean * tf;
+      var xp = -st2.dir * 1.9;
+      var phx = 0.22 * tf;
+      st2.g.rotation.z = th;
+      st2.g.rotation.x = phx;
+      st2.g.position.set(
+        st2.x + xp * (1 - Math.cos(th)),
+        st2.y - xp * Math.sin(th) + 2.3 * Math.sin(phx),
+        st2.z + 2.3 * (1 - Math.cos(phx)));
+      seatOnGround(st2.g);
     }
     for (var pp = 0; pp < stormPots.length; pp++) {
       stormPots[pp].m.rotation.z = 1.3 * tf;
       stormPots[pp].m.position.y = stormPots[pp].y - 0.12 * tf;
+      seatOnGround(stormPots[pp].m);
     }
 
     /* the enemy is gone once the withdrawal has passed */
@@ -1150,12 +1222,14 @@
 
     var volley = (i === 2 && t > 0.12) || (i === 3 && t < 0.5);
     if (volley && !reduce) particles.arrows.spawn(clock.dt || 0, clock.speed, function (ar) {
-      ar.from.set(-70 + Math.random() * 104, heightAt(0, 8) + 1.8 + Math.random() * 1.4, 6 + Math.random() * 10);
-      ar.to.set(-64 + Math.random() * 92, 1.2, -12 - Math.random() * 8);
+      ar.from.set(-70 + SCENE_CRAFT_RANDOM() * 104, heightAt(0, 8) + 1.8 + SCENE_CRAFT_RANDOM() * 1.4, 6 + SCENE_CRAFT_RANDOM() * 10);
+      ar.to.set(-64 + SCENE_CRAFT_RANDOM() * 92, 1.2, -12 - SCENE_CRAFT_RANDOM() * 8);
     });
     particles.arrows.update(clock.dt || 0);
     particles.arrows.setAllVisible(true);
     stuckArrows.visible = i >= 2;
+    sadArrow.visible = i === 2 && t >= 0.62;
+    seatOnGround(sadArrow);
 
     director.applyCamera(i, t);
   }
@@ -1214,6 +1288,7 @@
     }
   }
 
+  window.__khanRest = { camera:camera, heightAt:heightAt, cav:cav, amrStd:amrStd, aliStd:aliStd, hudMark:hudMark, scouts:scouts, stormTents:stormTents, stormPots:stormPots, stuckArrows:stuckArrows, sadArrow:sadArrow, qBands:qBands, mBands:mBands, ENEMY_MASS:ENEMY_MASS, rain:rain, reduce:reduce };
   ENGINE.runner(ctx, {
     phases: PHASES, shots: SHOTS, impacts: IMPACTS, presets: PRESETS,
     director: director,
@@ -1234,17 +1309,7 @@
           ww.g.rotation.x = ww.base + Math.sin(now / 150 + ww.ph) * 0.16;
         }
       }
-      if (!reduce && !MOBILE) {
-        updateCloth(now / 1000);
-        for (var pw = 0; pw < props.palms.length; pw++) {
-          var pp = props.palms[pw];
-          pp.crown.rotation.z = Math.sin(now / 1600 + pp.phase) * 0.035;
-          pp.crown.rotation.x = Math.cos(now / 2100 + pp.phase) * 0.022;
-        }
-        particles.smoke.update(f.dt, now);
-      } else if (MOBILE && (Math.floor(now / 140) % 2 === 0)) {
-        updateCloth(now / 2500);
-      }
+      /* ambient cloth/leaf/smoke motion removed */
       updateRain(f.dt);
     },
     api: {
@@ -1272,3 +1337,5 @@
     }
   });
 })();
+
+});

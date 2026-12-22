@@ -1,0 +1,1188 @@
+{
+  "mode": "masjid-expansion-signatures",
+  "engineSha256": "f642a1421e77436d3615ccb259639b47a96a2b923e827efb5dd766e14cc59b85",
+  "baselineSha256": "63ec0b971ac11377902400750cae44990d68f77b953687048e6a55f177b2410c",
+  "candidateSha256": "6fc361ef4c2102787932d2084cc631cd3c7ac0d94517ffa2ebf54d30d20fc8db",
+  "expectedChanged": {
+    "4": [
+      "arcade"
+    ],
+    "5": [
+      "arcade",
+      "wall-n",
+      "wall-w",
+      "wall-e"
+    ],
+    "6": [
+      "arcade",
+      "wall-s",
+      "wall-n",
+      "wall-w",
+      "wall-e",
+      "minarets"
+    ],
+    "7": [
+      "arcade",
+      "wall-s",
+      "wall-n",
+      "wall-w",
+      "wall-e",
+      "minarets"
+    ],
+    "8": [
+      "arcade",
+      "wall-s",
+      "wall-n",
+      "wall-w",
+      "wall-e",
+      "dome",
+      "minarets"
+    ],
+    "9": [
+      "arcade",
+      "wall-s",
+      "wall-n",
+      "wall-w",
+      "wall-e",
+      "dome",
+      "minarets"
+    ],
+    "10": [
+      "arcade",
+      "wall-s",
+      "wall-n",
+      "wall-w",
+      "wall-e",
+      "dome"
+    ]
+  },
+  "rows": [
+    {
+      "era": 1,
+      "stable": [
+        "arcade",
+        "chamber",
+        "court",
+        "floor",
+        "halls",
+        "hujurat",
+        "misc",
+        "palmtrunk",
+        "roof",
+        "wall-e",
+        "wall-n",
+        "wall-s",
+        "wall-w"
+      ],
+      "changed": [],
+      "expectedChanged": [],
+      "unexpectedChanged": [],
+      "expectedNotChanged": [],
+      "steadyBaseline": {
+        "from": 0,
+        "to": 1,
+        "steady": [
+          "chamber",
+          "floor",
+          "hujurat",
+          "misc",
+          "wall-e",
+          "wall-w"
+        ],
+        "change": [
+          "arcade",
+          "court",
+          "halls",
+          "palmtrunk",
+          "roof",
+          "suffah",
+          "trace",
+          "wall-n",
+          "wall-s"
+        ]
+      },
+      "steadyCandidate": {
+        "from": 0,
+        "to": 1,
+        "steady": [
+          "chamber",
+          "floor",
+          "hujurat",
+          "misc",
+          "wall-e",
+          "wall-w"
+        ],
+        "change": [
+          "arcade",
+          "court",
+          "halls",
+          "palmtrunk",
+          "roof",
+          "suffah",
+          "trace",
+          "wall-n",
+          "wall-s"
+        ]
+      },
+      "doorCountsBaseline": {
+        "era": 1,
+        "total": 3,
+        "north": 0,
+        "east": 1,
+        "west": 1,
+        "south": 1
+      },
+      "doorCountsCandidate": {
+        "era": 1,
+        "total": 3,
+        "north": 0,
+        "east": 1,
+        "west": 1,
+        "south": 1
+      },
+      "massingBaseline": null,
+      "massingCandidate": {
+        "id": "first",
+        "extents": [
+          -15.25,
+          15.25,
+          -17.5,
+          17.5
+        ],
+        "area": 1067.5,
+        "note": null
+      }
+    },
+    {
+      "era": 2,
+      "stable": [
+        "arcade",
+        "chamber",
+        "court",
+        "floor",
+        "halls",
+        "hujurat",
+        "misc",
+        "palmtrunk",
+        "roof",
+        "suffah",
+        "trace",
+        "wall-e",
+        "wall-n",
+        "wall-s",
+        "wall-w"
+      ],
+      "changed": [],
+      "expectedChanged": [],
+      "unexpectedChanged": [],
+      "expectedNotChanged": [],
+      "steadyBaseline": {
+        "from": 1,
+        "to": 2,
+        "steady": [
+          "chamber",
+          "hujurat",
+          "misc"
+        ],
+        "change": [
+          "arcade",
+          "court",
+          "floor",
+          "halls",
+          "palmtrunk",
+          "roof",
+          "suffah",
+          "trace",
+          "wall-e",
+          "wall-n",
+          "wall-s",
+          "wall-w"
+        ]
+      },
+      "steadyCandidate": {
+        "from": 1,
+        "to": 2,
+        "steady": [
+          "chamber",
+          "hujurat",
+          "misc"
+        ],
+        "change": [
+          "arcade",
+          "court",
+          "floor",
+          "halls",
+          "palmtrunk",
+          "roof",
+          "suffah",
+          "trace",
+          "wall-e",
+          "wall-n",
+          "wall-s",
+          "wall-w"
+        ]
+      },
+      "doorCountsBaseline": {
+        "era": 2,
+        "total": 3,
+        "north": 1,
+        "east": 1,
+        "west": 1,
+        "south": 0
+      },
+      "doorCountsCandidate": {
+        "era": 2,
+        "total": 3,
+        "north": 1,
+        "east": 1,
+        "west": 1,
+        "south": 0
+      },
+      "massingBaseline": null,
+      "massingCandidate": {
+        "id": "turning",
+        "extents": [
+          -15.25,
+          15.25,
+          -17.5,
+          17.5
+        ],
+        "area": 1067.5,
+        "note": null
+      }
+    },
+    {
+      "era": 3,
+      "stable": [
+        "arcade",
+        "chamber",
+        "court",
+        "floor",
+        "halls",
+        "hujurat",
+        "misc",
+        "palmtrunk",
+        "roof",
+        "suffah",
+        "trace",
+        "wall-e",
+        "wall-n",
+        "wall-s",
+        "wall-w"
+      ],
+      "changed": [],
+      "expectedChanged": [],
+      "unexpectedChanged": [],
+      "expectedNotChanged": [],
+      "steadyBaseline": {
+        "from": 2,
+        "to": 3,
+        "steady": [],
+        "change": [
+          "arcade",
+          "chamber",
+          "court",
+          "floor",
+          "halls",
+          "hujurat",
+          "misc",
+          "palmtrunk",
+          "roof",
+          "suffah",
+          "trace",
+          "wall-e",
+          "wall-n",
+          "wall-s",
+          "wall-w"
+        ]
+      },
+      "steadyCandidate": {
+        "from": 2,
+        "to": 3,
+        "steady": [],
+        "change": [
+          "arcade",
+          "chamber",
+          "court",
+          "floor",
+          "halls",
+          "hujurat",
+          "misc",
+          "palmtrunk",
+          "roof",
+          "suffah",
+          "trace",
+          "wall-e",
+          "wall-n",
+          "wall-s",
+          "wall-w"
+        ]
+      },
+      "doorCountsBaseline": {
+        "era": 3,
+        "total": 3,
+        "north": 1,
+        "east": 1,
+        "west": 1,
+        "south": 0
+      },
+      "doorCountsCandidate": {
+        "era": 3,
+        "total": 3,
+        "north": 1,
+        "east": 1,
+        "west": 1,
+        "south": 0
+      },
+      "massingBaseline": null,
+      "massingCandidate": {
+        "id": "enlargement",
+        "extents": [
+          -34.75,
+          15.25,
+          -17.5,
+          32.5
+        ],
+        "area": 2500,
+        "note": null
+      }
+    },
+    {
+      "era": 4,
+      "stable": [
+        "chamber",
+        "court",
+        "floor",
+        "halls",
+        "hujurat",
+        "misc",
+        "palmtrunk",
+        "roof",
+        "suffah",
+        "trace",
+        "wall-e",
+        "wall-n",
+        "wall-s",
+        "wall-w"
+      ],
+      "changed": [
+        "arcade"
+      ],
+      "expectedChanged": [
+        "arcade"
+      ],
+      "unexpectedChanged": [],
+      "expectedNotChanged": [],
+      "steadyBaseline": {
+        "from": 3,
+        "to": 4,
+        "steady": [
+          "chamber",
+          "hujurat",
+          "misc"
+        ],
+        "change": [
+          "arcade",
+          "court",
+          "figures",
+          "floor",
+          "halls",
+          "maqsura",
+          "palmtrunk",
+          "roof",
+          "suffah",
+          "trace",
+          "wall-e",
+          "wall-n",
+          "wall-s",
+          "wall-w"
+        ]
+      },
+      "steadyCandidate": {
+        "from": 3,
+        "to": 4,
+        "steady": [
+          "chamber",
+          "hujurat",
+          "misc"
+        ],
+        "change": [
+          "arcade",
+          "court",
+          "figures",
+          "floor",
+          "halls",
+          "maqsura",
+          "palmtrunk",
+          "roof",
+          "suffah",
+          "trace",
+          "wall-e",
+          "wall-n",
+          "wall-s",
+          "wall-w"
+        ]
+      },
+      "doorCountsBaseline": {
+        "era": 4,
+        "total": 6,
+        "north": 2,
+        "east": 2,
+        "west": 2,
+        "south": 0
+      },
+      "doorCountsCandidate": {
+        "era": 4,
+        "total": 6,
+        "north": 2,
+        "east": 2,
+        "west": 2,
+        "south": 0
+      },
+      "massingBaseline": null,
+      "massingCandidate": {
+        "id": "umar",
+        "extents": [
+          -44.75,
+          15.25,
+          -22.5,
+          47.5
+        ],
+        "area": 4200,
+        "note": null
+      }
+    },
+    {
+      "era": 5,
+      "stable": [
+        "chamber",
+        "court",
+        "figures",
+        "floor",
+        "halls",
+        "hujurat",
+        "maqsura",
+        "misc",
+        "palmtrunk",
+        "roof",
+        "suffah",
+        "trace",
+        "wall-s"
+      ],
+      "changed": [
+        "arcade",
+        "wall-e",
+        "wall-n",
+        "wall-w"
+      ],
+      "expectedChanged": [
+        "arcade",
+        "wall-n",
+        "wall-w",
+        "wall-e"
+      ],
+      "unexpectedChanged": [],
+      "expectedNotChanged": [],
+      "steadyBaseline": {
+        "from": 4,
+        "to": 5,
+        "steady": [
+          "hujurat"
+        ],
+        "change": [
+          "arcade",
+          "chamber",
+          "court",
+          "figures",
+          "floor",
+          "halls",
+          "maqsura",
+          "minarets",
+          "misc",
+          "palmtrunk",
+          "roof",
+          "suffah",
+          "trace",
+          "wall-e",
+          "wall-n",
+          "wall-s",
+          "wall-w"
+        ]
+      },
+      "steadyCandidate": {
+        "from": 4,
+        "to": 5,
+        "steady": [
+          "hujurat"
+        ],
+        "change": [
+          "arcade",
+          "chamber",
+          "court",
+          "figures",
+          "floor",
+          "halls",
+          "maqsura",
+          "minarets",
+          "misc",
+          "palmtrunk",
+          "roof",
+          "suffah",
+          "trace",
+          "wall-e",
+          "wall-n",
+          "wall-s",
+          "wall-w"
+        ]
+      },
+      "doorCountsBaseline": {
+        "era": 5,
+        "total": 6,
+        "north": 2,
+        "east": 2,
+        "west": 2,
+        "south": 0
+      },
+      "doorCountsCandidate": {
+        "era": 5,
+        "total": 6,
+        "north": 2,
+        "east": 2,
+        "west": 2,
+        "south": 0
+      },
+      "massingBaseline": null,
+      "massingCandidate": {
+        "id": "uthman",
+        "extents": [
+          -49.75,
+          15.25,
+          -27.5,
+          52.5
+        ],
+        "area": 5200,
+        "note": null
+      }
+    },
+    {
+      "era": 6,
+      "stable": [
+        "chamber",
+        "court",
+        "floor",
+        "halls",
+        "hujurat",
+        "roof",
+        "suffah",
+        "trace"
+      ],
+      "changed": [
+        "arcade",
+        "minarets",
+        "wall-e",
+        "wall-n",
+        "wall-s",
+        "wall-w"
+      ],
+      "expectedChanged": [
+        "arcade",
+        "wall-s",
+        "wall-n",
+        "wall-w",
+        "wall-e",
+        "minarets"
+      ],
+      "unexpectedChanged": [],
+      "expectedNotChanged": [],
+      "steadyBaseline": {
+        "from": 5,
+        "to": 6,
+        "steady": [
+          "chamber",
+          "court"
+        ],
+        "change": [
+          "arcade",
+          "floor",
+          "halls",
+          "hujurat",
+          "minarets",
+          "roof",
+          "suffah",
+          "trace",
+          "wall-e",
+          "wall-n",
+          "wall-s",
+          "wall-w"
+        ]
+      },
+      "steadyCandidate": {
+        "from": 5,
+        "to": 6,
+        "steady": [
+          "chamber",
+          "court"
+        ],
+        "change": [
+          "arcade",
+          "floor",
+          "halls",
+          "hujurat",
+          "minarets",
+          "roof",
+          "suffah",
+          "trace",
+          "wall-e",
+          "wall-n",
+          "wall-s",
+          "wall-w"
+        ]
+      },
+      "doorCountsBaseline": {
+        "era": 6,
+        "total": 20,
+        "north": 5,
+        "east": 5,
+        "west": 5,
+        "south": 5
+      },
+      "doorCountsCandidate": {
+        "era": 6,
+        "total": 20,
+        "north": 5,
+        "east": 5,
+        "west": 5,
+        "south": 5
+      },
+      "massingBaseline": null,
+      "massingCandidate": {
+        "id": "umayyad",
+        "extents": [
+          -59.75,
+          30.25,
+          -27.5,
+          72.5
+        ],
+        "area": 9000,
+        "note": "model grid 90 x 100; MAS-018 reports 6,440 or 8,672 m²; MAS-017 long side 101.76 m is not built because no second side or angle is recorded"
+      }
+    },
+    {
+      "era": 7,
+      "stable": [
+        "chamber",
+        "court",
+        "floor",
+        "halls",
+        "roof",
+        "suffah",
+        "trace"
+      ],
+      "changed": [
+        "arcade",
+        "minarets",
+        "wall-e",
+        "wall-n",
+        "wall-s",
+        "wall-w"
+      ],
+      "expectedChanged": [
+        "arcade",
+        "wall-s",
+        "wall-n",
+        "wall-w",
+        "wall-e",
+        "minarets"
+      ],
+      "unexpectedChanged": [],
+      "expectedNotChanged": [],
+      "steadyBaseline": {
+        "from": 6,
+        "to": 7,
+        "steady": [
+          "chamber",
+          "court",
+          "suffah"
+        ],
+        "change": [
+          "arcade",
+          "dome",
+          "figures",
+          "floor",
+          "halls",
+          "minarets",
+          "minbar",
+          "roof",
+          "trace",
+          "wall-e",
+          "wall-n",
+          "wall-s",
+          "wall-w"
+        ]
+      },
+      "steadyCandidate": {
+        "from": 6,
+        "to": 7,
+        "steady": [
+          "chamber",
+          "court",
+          "suffah"
+        ],
+        "change": [
+          "arcade",
+          "dome",
+          "figures",
+          "floor",
+          "halls",
+          "minarets",
+          "minbar",
+          "roof",
+          "trace",
+          "wall-e",
+          "wall-n",
+          "wall-s",
+          "wall-w"
+        ]
+      },
+      "doorCountsBaseline": {
+        "era": 7,
+        "total": 24,
+        "north": 6,
+        "east": 6,
+        "west": 6,
+        "south": 6
+      },
+      "doorCountsCandidate": {
+        "era": 7,
+        "total": 24,
+        "north": 6,
+        "east": 6,
+        "west": 6,
+        "south": 6
+      },
+      "massingBaseline": null,
+      "massingCandidate": {
+        "id": "abbasid",
+        "extents": [
+          -59.75,
+          30.25,
+          -27.5,
+          102.5
+        ],
+        "area": 11700,
+        "note": "model grid 90 x 130; the +30 m north extension is built; MAS-044 8,890 m² conflicts with 8,672 + 2,450 m², so no total is asserted"
+      }
+    },
+    {
+      "era": 8,
+      "stable": [
+        "chamber",
+        "court",
+        "figures",
+        "floor",
+        "halls",
+        "minbar",
+        "roof",
+        "suffah",
+        "trace"
+      ],
+      "changed": [
+        "arcade",
+        "dome",
+        "minarets",
+        "wall-e",
+        "wall-n",
+        "wall-s",
+        "wall-w"
+      ],
+      "expectedChanged": [
+        "arcade",
+        "wall-s",
+        "wall-n",
+        "wall-w",
+        "wall-e",
+        "dome",
+        "minarets"
+      ],
+      "unexpectedChanged": [],
+      "expectedNotChanged": [],
+      "steadyBaseline": {
+        "from": 7,
+        "to": 8,
+        "steady": [
+          "arcade",
+          "court",
+          "floor",
+          "halls",
+          "minbar",
+          "roof",
+          "suffah",
+          "wall-e",
+          "wall-n",
+          "wall-s",
+          "wall-w"
+        ],
+        "change": [
+          "chamber",
+          "dome",
+          "domefield",
+          "figures",
+          "minarets",
+          "trace"
+        ]
+      },
+      "steadyCandidate": {
+        "from": 7,
+        "to": 8,
+        "steady": [
+          "arcade",
+          "court",
+          "floor",
+          "halls",
+          "minbar",
+          "roof",
+          "suffah",
+          "wall-e",
+          "wall-n",
+          "wall-s",
+          "wall-w"
+        ],
+        "change": [
+          "chamber",
+          "dome",
+          "domefield",
+          "figures",
+          "minarets",
+          "trace"
+        ]
+      },
+      "doorCountsBaseline": {
+        "era": 8,
+        "total": 19,
+        "north": 5,
+        "east": 5,
+        "west": 5,
+        "south": 4
+      },
+      "doorCountsCandidate": {
+        "era": 8,
+        "total": 19,
+        "north": 5,
+        "east": 5,
+        "west": 5,
+        "south": 4
+      },
+      "massingBaseline": null,
+      "massingCandidate": {
+        "id": "dome",
+        "extents": [
+          -59.75,
+          31.45,
+          -27.5,
+          102.5
+        ],
+        "area": 11856,
+        "note": null
+      }
+    },
+    {
+      "era": 9,
+      "stable": [
+        "chamber",
+        "court",
+        "domefield",
+        "floor",
+        "halls",
+        "minbar",
+        "roof",
+        "suffah",
+        "trace"
+      ],
+      "changed": [
+        "arcade",
+        "dome",
+        "minarets",
+        "wall-e",
+        "wall-n",
+        "wall-s",
+        "wall-w"
+      ],
+      "expectedChanged": [
+        "arcade",
+        "wall-s",
+        "wall-n",
+        "wall-w",
+        "wall-e",
+        "dome",
+        "minarets"
+      ],
+      "unexpectedChanged": [],
+      "expectedNotChanged": [],
+      "steadyBaseline": {
+        "from": 8,
+        "to": 9,
+        "steady": [
+          "chamber",
+          "minbar"
+        ],
+        "change": [
+          "arcade",
+          "court",
+          "dome",
+          "domefield",
+          "figures",
+          "floor",
+          "halls",
+          "minarets",
+          "roof",
+          "suffah",
+          "trace",
+          "wall-e",
+          "wall-n",
+          "wall-s",
+          "wall-w"
+        ]
+      },
+      "steadyCandidate": {
+        "from": 8,
+        "to": 9,
+        "steady": [
+          "chamber",
+          "minbar"
+        ],
+        "change": [
+          "arcade",
+          "court",
+          "dome",
+          "domefield",
+          "figures",
+          "floor",
+          "halls",
+          "minarets",
+          "roof",
+          "suffah",
+          "trace",
+          "wall-e",
+          "wall-n",
+          "wall-s",
+          "wall-w"
+        ]
+      },
+      "doorCountsBaseline": {
+        "era": 9,
+        "total": 19,
+        "north": 5,
+        "east": 5,
+        "west": 5,
+        "south": 4
+      },
+      "doorCountsCandidate": {
+        "era": 9,
+        "total": 19,
+        "north": 5,
+        "east": 5,
+        "west": 5,
+        "south": 4
+      },
+      "massingBaseline": null,
+      "massingCandidate": {
+        "id": "ottoman",
+        "extents": [
+          -59.75,
+          31.45,
+          -27.5,
+          102.5
+        ],
+        "area": 11856,
+        "note": null
+      }
+    },
+    {
+      "era": 10,
+      "stable": [
+        "chamber",
+        "court",
+        "domefield",
+        "figures",
+        "floor",
+        "halls",
+        "minarets",
+        "minbar",
+        "roof",
+        "suffah",
+        "trace"
+      ],
+      "changed": [
+        "arcade",
+        "dome",
+        "wall-e",
+        "wall-n",
+        "wall-s",
+        "wall-w"
+      ],
+      "expectedChanged": [
+        "arcade",
+        "wall-s",
+        "wall-n",
+        "wall-w",
+        "wall-e",
+        "dome"
+      ],
+      "unexpectedChanged": [],
+      "expectedNotChanged": [],
+      "steadyBaseline": {
+        "from": 9,
+        "to": 10,
+        "steady": [
+          "chamber",
+          "minbar"
+        ],
+        "change": [
+          "arcade",
+          "city",
+          "court",
+          "dome",
+          "domefield",
+          "figures",
+          "floor",
+          "halls",
+          "minarets",
+          "plaza",
+          "roof",
+          "slide",
+          "suffah",
+          "trace",
+          "umbrellas",
+          "wall-e",
+          "wall-n",
+          "wall-s",
+          "wall-w"
+        ]
+      },
+      "steadyCandidate": {
+        "from": 9,
+        "to": 10,
+        "steady": [
+          "chamber",
+          "minbar"
+        ],
+        "change": [
+          "arcade",
+          "city",
+          "court",
+          "dome",
+          "domefield",
+          "figures",
+          "floor",
+          "halls",
+          "minarets",
+          "plaza",
+          "roof",
+          "slide",
+          "suffah",
+          "trace",
+          "umbrellas",
+          "wall-e",
+          "wall-n",
+          "wall-s",
+          "wall-w"
+        ]
+      },
+      "doorCountsBaseline": {
+        "era": 10,
+        "total": 19,
+        "north": 5,
+        "east": 5,
+        "west": 5,
+        "south": 4
+      },
+      "doorCountsCandidate": {
+        "era": 10,
+        "total": 19,
+        "north": 5,
+        "east": 5,
+        "west": 5,
+        "south": 4
+      },
+      "massingBaseline": null,
+      "massingCandidate": {
+        "id": "saudi",
+        "extents": [
+          -62,
+          62,
+          -27.5,
+          104.5
+        ],
+        "area": 16368,
+        "note": null
+      }
+    },
+    {
+      "era": 11,
+      "stable": [
+        "arcade",
+        "chamber",
+        "city",
+        "court",
+        "dome",
+        "figures",
+        "floor",
+        "halls",
+        "minarets",
+        "minbar",
+        "plaza",
+        "roof",
+        "slide",
+        "suffah",
+        "trace",
+        "umbrellas",
+        "wall-e",
+        "wall-n",
+        "wall-s",
+        "wall-w"
+      ],
+      "changed": [],
+      "expectedChanged": [],
+      "unexpectedChanged": [],
+      "expectedNotChanged": [],
+      "steadyBaseline": null,
+      "steadyCandidate": null,
+      "doorCountsBaseline": {
+        "era": 11,
+        "total": 19,
+        "north": 5,
+        "east": 5,
+        "west": 5,
+        "south": 4
+      },
+      "doorCountsCandidate": {
+        "era": 11,
+        "total": 19,
+        "north": 5,
+        "east": 5,
+        "west": 5,
+        "south": 4
+      },
+      "massingBaseline": null,
+      "massingCandidate": {
+        "id": "present",
+        "extents": [
+          -105,
+          105,
+          -27.5,
+          134.5
+        ],
+        "area": 34020,
+        "note": null
+      }
+    }
+  ],
+  "baselineErrors": [],
+  "candidateErrors": [],
+  "summary": {
+    "rows": 11,
+    "unexpected": [],
+    "stableCount": 134,
+    "changedCount": 37
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "validator": {
+    "name": "validator-validate.py — custom offline structural validator (Python stdlib only, no downloads)",
+    "version": "1.0.0",
+    "khronosValidatorSearch": {
+      "candidatesChecked": [
+        "gltf_validator",
+        "gltf-validator",
+        "gltf_validator_bin"
+      ],
+      "found": [],
+      "run": false,
+      "note": "No Khronos glTF Validator binary/package was found locally (also checked by the operator with `which` and global npm listing). Per brief, nothing was downloaded; the documented structural validator below was run instead. This does NOT satisfy the believable-mounts 1.4 Khronos gate."
+    },
+    "stlNote": "Khronos glTF Validator does not apply to STL files; goat/sheep received the structural STL checks documented in the script header.",
+    "severityPolicy": "error = container/schema/reference/bounds/non-finite/hash violation that would break conformance or a loader; warning = SHOULD-level, degenerate/redundant geometry, or a custom-validator downgrade (noted inline); info = informational. PASS means zero errors under THIS custom validator only."
+  },
+  "generatedAt": "2026-12-11T19:06:38.314458+05:00",
+  "unit": {
+    "id": "horse-runtime-glb",
+    "family": "horse",
+    "kind": "GLB",
+    "path": ".taste-skill/assets/runtime/horse.glb",
+    "manifest": {
+      "source": "openspec/changes/believable-mounts/asset-manifest.md 'Selected delivery and private runtime derivatives' + evidence/assets/asset-inventory.json (derivative)",
+      "mainFile": {
+        "path": ".taste-skill/assets/runtime/horse.glb",
+        "exists": true,
+        "bytes": 884424,
+        "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+        "expectedBytes": 884424,
+        "bytesMatch": true,
+        "expectedSha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+        "hashMatch": true
+      },
+      "companionFiles": [],
+      "expectedTrianglesFromManifest": null
+    },
+    "rights": "CC BY 4.0 (publisher/supplied notice), antemeossa, Sketchfab Low-Poly Horse d1ca14c1befe47c8a4686d2f64c82f45. Upstream authorship beyond supplied notice not independently reconstructed.",
+    "ownerAcceptanceClaimed": false,
+    "khronosValidatorApplicable": true,
+    "khronosValidatorRun": false,
+    "khronosGateSatisfied": false,
+    "structuralVerdict": "PASS",
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "errors": [],
+    "warnings": [],
+    "infos": [],
+    "container": {
+      "fileBytes": 884424,
+      "magic": "glTF",
+      "containerVersion": 2,
+      "headerLength": 884424,
+      "chunks": [
+        {
+          "offset": 12,
+          "type": "JSON",
+          "length": 204216
+        },
+        {
+          "offset": 204236,
+          "type": "BIN\u0000",
+          "length": 680180
+        }
+      ],
+      "binChunkBytes": 680180,
+      "containerKind": "GLB"
+    },
+    "stats": {
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "buffers": 1,
+      "bufferViews": 9,
+      "accessors": 791,
+      "meshes": 7,
+      "nodes": 87,
+      "skins": 1,
+      "materials": [
+        "Horse_Skin",
+        "Black",
+        "Saddle",
+        "DarkLeather",
+        "Metal",
+        "Mask"
+      ],
+      "materialCount": 6,
+      "textures": 0,
+      "images": 0,
+      "animations": 8,
+      "scenes": 1,
+      "jointsPerSkin": [
+        66
+      ],
+      "vertexAccessorEntries": 7828,
+      "triangles": 3902,
+      "primitiveCounts": {
+        "points": 0,
+        "lines": 0,
+        "triangles": 3902
+      },
+      "degenerateTriangles": 0,
+      "positionBoundsComputed": {
+        "min": [
+          -1.5443223714828491,
+          -0.019275782629847527,
+          -3.5909855365753174
+        ],
+        "max": [
+          1.5443223714828491,
+          5.3604912757873535,
+          6.125214099884033
+        ]
+      },
+      "nonUnitQuaternionNodes": 0,
+      "animationSummaries": [
+        {
+          "name": "Armature|ArmatureAction",
+          "channels": 23,
+          "samplers": 23
+        },
+        {
+          "name": "Armature|Run",
+          "channels": 47,
+          "samplers": 47
+        },
+        {
+          "name": "Armature|Run_Left",
+          "channels": 45,
+          "samplers": 45
+        },
+        {
+          "name": "Armature|Run_Right",
+          "channels": 45,
+          "samplers": 45
+        },
+        {
+          "name": "Armature|Run_To_Stop",
+          "channels": 80,
+          "samplers": 80
+        },
+        {
+          "name": "Armature|Walk",
+          "channels": 44,
+          "samplers": 44
+        },
+        {
+          "name": "Armature|Walk_Left",
+          "channels": 46,
+          "samplers": 46
+        },
+        {
+          "name": "Armature|Walk_Right",
+          "channels": 44,
+          "samplers": 44
+        }
+      ],
+      "animationChannels": 374,
+      "imagesDetail": []
+    }
+  }
+}

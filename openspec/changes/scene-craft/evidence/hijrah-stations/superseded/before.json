@@ -1,0 +1,594 @@
+{
+  "mode": "before",
+  "sourceSha256": "a95cef279561a53447e1fbae7279c6b1454bb464f2c593cd042a2186b4b3034c",
+  "rows": [
+    {
+      "station": "thawr-bench",
+      "viewport": {
+        "id": "desk",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "hijrah-stations/before-thawr-bench-desk.jpg",
+      "camera": {
+        "p": [
+          125,
+          23.864775728062533,
+          366
+        ],
+        "l": [
+          145.6,
+          31.25,
+          378.2
+        ],
+        "ground": 22.114775728062533,
+        "targetGround": 30
+      },
+      "render": {
+        "calls": 23,
+        "tris": 538202,
+        "geoms": 31
+      },
+      "cave": {
+        "at": [
+          148,
+          30,
+          380
+        ],
+        "empty": true,
+        "web": false,
+        "dove": false,
+        "note": "HIJ-014 UNKNOWN, not rendered"
+      },
+      "contacts": [],
+      "consoleErrors": []
+    },
+    {
+      "station": "umm-mat",
+      "viewport": {
+        "id": "desk",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "hijrah-stations/before-umm-mat-desk.jpg",
+      "camera": {
+        "p": [
+          -261.3,
+          4.731920695938678,
+          54.2
+        ],
+        "l": [
+          -261.3,
+          3.7068033075283306,
+          47.2
+        ],
+        "ground": 3.2819206959386777,
+        "targetGround": 3.2568033075283305
+      },
+      "render": {
+        "calls": 32,
+        "tris": 556799,
+        "geoms": 40
+      },
+      "cave": {
+        "at": [
+          148,
+          30,
+          380
+        ],
+        "empty": true,
+        "web": false,
+        "dove": false,
+        "note": "HIJ-014 UNKNOWN, not rendered"
+      },
+      "contacts": [],
+      "consoleErrors": []
+    },
+    {
+      "station": "umm-fire",
+      "viewport": {
+        "id": "desk",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "hijrah-stations/before-umm-fire-desk.jpg",
+      "camera": {
+        "p": [
+          -254.2,
+          5.384019289032598,
+          48.2
+        ],
+        "l": [
+          -260.6,
+          4.196736565039089,
+          43.6
+        ],
+        "ground": 3.5840192890325984,
+        "targetGround": 3.196736565039089
+      },
+      "render": {
+        "calls": 32,
+        "tris": 556799,
+        "geoms": 40
+      },
+      "cave": {
+        "at": [
+          148,
+          30,
+          380
+        ],
+        "empty": true,
+        "web": false,
+        "dove": false,
+        "note": "HIJ-014 UNKNOWN, not rendered"
+      },
+      "contacts": [],
+      "consoleErrors": []
+    },
+    {
+      "station": "quba",
+      "viewport": {
+        "id": "desk",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "hijrah-stations/before-quba-desk.jpg",
+      "camera": {
+        "p": [
+          68,
+          13.76135222877898,
+          -247.5
+        ],
+        "l": [
+          68,
+          13.968637573037586,
+          -261
+        ],
+        "ground": 12.01135222877898,
+        "targetGround": 12.218637573037586
+      },
+      "render": {
+        "calls": 30,
+        "tris": 553912,
+        "geoms": 45
+      },
+      "cave": {
+        "at": [
+          148,
+          30,
+          380
+        ],
+        "empty": true,
+        "web": false,
+        "dove": false,
+        "note": "HIJ-014 UNKNOWN, not rendered"
+      },
+      "contacts": [],
+      "consoleErrors": []
+    },
+    {
+      "station": "quba-house",
+      "viewport": {
+        "id": "desk",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "hijrah-stations/before-quba-house-desk.jpg",
+      "camera": {
+        "p": [
+          87,
+          13.8,
+          -265
+        ],
+        "l": [
+          78,
+          13.632095394549314,
+          -273.3
+        ],
+        "ground": 12,
+        "targetGround": 12.182095394549314
+      },
+      "render": {
+        "calls": 30,
+        "tris": 553912,
+        "geoms": 45
+      },
+      "cave": {
+        "at": [
+          148,
+          30,
+          380
+        ],
+        "empty": true,
+        "web": false,
+        "dove": false,
+        "note": "HIJ-014 UNKNOWN, not rendered"
+      },
+      "contacts": [],
+      "consoleErrors": []
+    },
+    {
+      "station": "abu-gate",
+      "viewport": {
+        "id": "desk",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "hijrah-stations/before-abu-gate-desk.jpg",
+      "camera": {
+        "p": [
+          33,
+          14.75,
+          -305
+        ],
+        "l": [
+          33,
+          15.1,
+          -318
+        ],
+        "ground": 13,
+        "targetGround": 13
+      },
+      "render": {
+        "calls": 30,
+        "tris": 577864,
+        "geoms": 51
+      },
+      "cave": {
+        "at": [
+          148,
+          30,
+          380
+        ],
+        "empty": true,
+        "web": false,
+        "dove": false,
+        "note": "HIJ-014 UNKNOWN, not rendered"
+      },
+      "contacts": [],
+      "consoleErrors": []
+    },
+    {
+      "station": "abu-house",
+      "viewport": {
+        "id": "desk",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "hijrah-stations/before-abu-house-desk.jpg",
+      "camera": {
+        "p": [
+          33,
+          14.75,
+          -313.5
+        ],
+        "l": [
+          33,
+          14.55,
+          -321.4
+        ],
+        "ground": 13,
+        "targetGround": 13
+      },
+      "render": {
+        "calls": 30,
+        "tris": 577864,
+        "geoms": 51
+      },
+      "cave": {
+        "at": [
+          148,
+          30,
+          380
+        ],
+        "empty": true,
+        "web": false,
+        "dove": false,
+        "note": "HIJ-014 UNKNOWN, not rendered"
+      },
+      "contacts": [],
+      "consoleErrors": []
+    },
+    {
+      "station": "thawr-bench",
+      "viewport": {
+        "id": "phone",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "hijrah-stations/before-thawr-bench-phone.jpg",
+      "camera": {
+        "p": [
+          125,
+          23.864775728062533,
+          366
+        ],
+        "l": [
+          145.6,
+          31.25,
+          378.2
+        ],
+        "ground": 22.114775728062533,
+        "targetGround": 30
+      },
+      "render": {
+        "calls": 23,
+        "tris": 350484,
+        "geoms": 29
+      },
+      "cave": {
+        "at": [
+          148,
+          30,
+          380
+        ],
+        "empty": true,
+        "web": false,
+        "dove": false,
+        "note": "HIJ-014 UNKNOWN, not rendered"
+      },
+      "contacts": [],
+      "consoleErrors": []
+    },
+    {
+      "station": "umm-mat",
+      "viewport": {
+        "id": "phone",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "hijrah-stations/before-umm-mat-phone.jpg",
+      "camera": {
+        "p": [
+          -261.3,
+          4.731920695938678,
+          54.2
+        ],
+        "l": [
+          -261.3,
+          3.7068033075283306,
+          47.2
+        ],
+        "ground": 3.2819206959386777,
+        "targetGround": 3.2568033075283305
+      },
+      "render": {
+        "calls": 29,
+        "tris": 369079,
+        "geoms": 38
+      },
+      "cave": {
+        "at": [
+          148,
+          30,
+          380
+        ],
+        "empty": true,
+        "web": false,
+        "dove": false,
+        "note": "HIJ-014 UNKNOWN, not rendered"
+      },
+      "contacts": [],
+      "consoleErrors": []
+    },
+    {
+      "station": "umm-fire",
+      "viewport": {
+        "id": "phone",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "hijrah-stations/before-umm-fire-phone.jpg",
+      "camera": {
+        "p": [
+          -254.2,
+          5.384019289032598,
+          48.2
+        ],
+        "l": [
+          -260.6,
+          4.196736565039089,
+          43.6
+        ],
+        "ground": 3.5840192890325984,
+        "targetGround": 3.196736565039089
+      },
+      "render": {
+        "calls": 30,
+        "tris": 369081,
+        "geoms": 38
+      },
+      "cave": {
+        "at": [
+          148,
+          30,
+          380
+        ],
+        "empty": true,
+        "web": false,
+        "dove": false,
+        "note": "HIJ-014 UNKNOWN, not rendered"
+      },
+      "contacts": [],
+      "consoleErrors": []
+    },
+    {
+      "station": "quba",
+      "viewport": {
+        "id": "phone",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "hijrah-stations/before-quba-phone.jpg",
+      "camera": {
+        "p": [
+          68,
+          13.76135222877898,
+          -247.5
+        ],
+        "l": [
+          68,
+          13.968637573037586,
+          -261
+        ],
+        "ground": 12.01135222877898,
+        "targetGround": 12.218637573037586
+      },
+      "render": {
+        "calls": 26,
+        "tris": 366024,
+        "geoms": 43
+      },
+      "cave": {
+        "at": [
+          148,
+          30,
+          380
+        ],
+        "empty": true,
+        "web": false,
+        "dove": false,
+        "note": "HIJ-014 UNKNOWN, not rendered"
+      },
+      "contacts": [],
+      "consoleErrors": []
+    },
+    {
+      "station": "quba-house",
+      "viewport": {
+        "id": "phone",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "hijrah-stations/before-quba-house-phone.jpg",
+      "camera": {
+        "p": [
+          87,
+          13.8,
+          -265
+        ],
+        "l": [
+          78,
+          13.632095394549314,
+          -273.3
+        ],
+        "ground": 12,
+        "targetGround": 12.182095394549314
+      },
+      "render": {
+        "calls": 29,
+        "tris": 366220,
+        "geoms": 44
+      },
+      "cave": {
+        "at": [
+          148,
+          30,
+          380
+        ],
+        "empty": true,
+        "web": false,
+        "dove": false,
+        "note": "HIJ-014 UNKNOWN, not rendered"
+      },
+      "contacts": [],
+      "consoleErrors": []
+    },
+    {
+      "station": "abu-gate",
+      "viewport": {
+        "id": "phone",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "hijrah-stations/before-abu-gate-phone.jpg",
+      "camera": {
+        "p": [
+          33,
+          14.75,
+          -305
+        ],
+        "l": [
+          33,
+          15.1,
+          -318
+        ],
+        "ground": 13,
+        "targetGround": 13
+      },
+      "render": {
+        "calls": 27,
+        "tris": 378720,
+        "geoms": 50
+      },
+      "cave": {
+        "at": [
+          148,
+          30,
+          380
+        ],
+        "empty": true,
+        "web": false,
+        "dove": false,
+        "note": "HIJ-014 UNKNOWN, not rendered"
+      },
+      "contacts": [],
+      "consoleErrors": []
+    },
+    {
+      "station": "abu-house",
+      "viewport": {
+        "id": "phone",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "hijrah-stations/before-abu-house-phone.jpg",
+      "camera": {
+        "p": [
+          33,
+          14.75,
+          -313.5
+        ],
+        "l": [
+          33,
+          14.55,
+          -321.4
+        ],
+        "ground": 13,
+        "targetGround": 13
+      },
+      "render": {
+        "calls": 27,
+        "tris": 378720,
+        "geoms": 50
+      },
+      "cave": {
+        "at": [
+          148,
+          30,
+          380
+        ],
+        "empty": true,
+        "web": false,
+        "dove": false,
+        "note": "HIJ-014 UNKNOWN, not rendered"
+      },
+      "contacts": [],
+      "consoleErrors": []
+    }
+  ]
+}

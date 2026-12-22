@@ -56,32 +56,33 @@ The source pages remain at `app/hijrah.html`, `app/index.html`, `app/uhud.html`,
 - The Atlas gate: ten doors, each with a window onto its field, so every model is identifiable
   on touch without hover. One screen at 1440×900, 768×1024, 390×844, 320×640 and landscape
   phones.
-- Staged rebuild: Badr, Hijrah and the Kaaba are open now; Uhud, Khandaq, Khaybar, Muʿtah,
+- Staged rebuild: Badr and the Kaaba are open now; Hijrah, Uhud, Khandaq, Khaybar, Muʿtah,
   Makkah, Ḥunayn and Masjid an-Nabawī wait behind lock pages until their upgrade passes run.
-- Hijrah: live model on the shared engine — one continuous Makkah-to-Madīnah road, the cave bench
-  left empty, the sea-shore road, Surāqah, the tent, Qubāʾ, the entry and Madīnah; its eight
-  phases, 1,159-unit road, 3D survey and drawn-sheet door. The upgraded field now carries the
-  imported camel and horse mounts with soft packs, crafted faceless FIGURE riders and crowds,
-  imported date palms and acacias, and the farm-livestock set; its ledger is
+- Hijrah: upgraded scene module on the shared engine, held behind its lock page — one continuous
+  Makkah-to-Madīnah road, the cave bench left empty, the sea-shore road, Surāqah, the tent, Qubāʾ,
+  the entry and Madīnah; its eight phases, 1,159-unit road, 3D survey and drawn-sheet door. The
+  upgrade carries the imported camel and horse mounts with soft packs, crafted faceless FIGURE
+  riders and crowds, imported date palms and acacias, and the farm-livestock set; its ledger is
   `awaiting_owner_review`.
-- Badr: live model on the shared engine.
-- Uhud: live model; its ledger is `awaiting_owner_review`.
-- Khandaq: live model on the shared engine — the trench, the crossing, the seven phases from the
-  digging to the withdrawal; its ledger is `awaiting_owner_review`.
-- Khaybar: live model on the shared engine — the volcanic plain, the fort chain, the six phases
-  from the muster to the reckoning; its ledger is `awaiting_owner_review`.
-- Muʿtah: live model on the shared engine — the wādī, the three standards, the nine swords and the
-  ordered withdrawal; its ledger is `awaiting_owner_review`.
-- Makkah: live model on the shared engine — the valley city, the broken truce, the camp at Marr
-  al-Ẓahrān, the entry, al-Khandamah, the House cleared of the idols, the call at the door and the
-  road to Ḥunayn; its ledger is `awaiting_owner_review`.
-- Ḥunayn: live model on the shared engine — the ambush in the valley, the stand at the station, the
-  call to the Anṣār, the siege of Ṭāʾif and the spoils at Jiʿrānah; its ledger is
-  `awaiting_owner_review`.
-- Masjid an-Nabawī: live model on the shared engine — eleven eras from the 1 AH enclosure to the
-  present complex, the qiblah turning, ʿUmar's and ʿUthmān's growth, the Umayyad chambers' absorption,
-  the ʿAbbāsid north hall, the dome, the Ottoman mosque and the two Saudi expansions; its ledger is
-  `awaiting_owner_review`.
+- Badr: live model on the shared engine — the ground, the wells, the 3-versus-3 duel, the advance,
+  the clash, the sand vignette, the rout and the quiet after; crafted faceless FIGURE crowds and
+  combatants, scene-craft palms and acacias, imported mounts and livestock, the Qalib fallen, the
+  field dead, the spoils and the three white standards; its ledger is `awaiting_owner_review`.
+- Uhud: locked; its ledger is `awaiting_owner_review`.
+- Khandaq: locked — the trench, the crossing, the seven phases from the digging to the withdrawal;
+  its ledger is `awaiting_owner_review`.
+- Khaybar: locked — the volcanic plain, the fort chain, the six phases from the muster to the
+  reckoning; its ledger is `awaiting_owner_review`.
+- Muʿtah: locked — the wādī, the three standards, the nine swords and the ordered withdrawal; its
+  ledger is `awaiting_owner_review`.
+- Makkah: locked — the valley city, the broken truce, the camp at Marr al-Ẓahrān, the entry,
+  al-Khandamah, the House cleared of the idols, the call at the door and the road to Ḥunayn; its
+  ledger is `awaiting_owner_review`.
+- Ḥunayn: locked — the ambush in the valley, the stand at the station, the call to the Anṣār, the
+  siege of Ṭāʾif and the spoils at Jiʿrānah; its ledger is `awaiting_owner_review`.
+- Masjid an-Nabawī: locked — eleven eras from the 1 AH enclosure to the present complex, the qiblah
+  turning, ʿUmar's and ʿUthmān's growth, the Umayyad chambers' absorption, the ʿAbbāsid north hall,
+  the dome, the Ottoman mosque and the two Saudi expansions; its ledger is `awaiting_owner_review`.
 - Kaaba: live model on the shared engine — seven eras from the reported founding enclosure to the
   present precinct, the crescent ḥijr bowl with its gates, and three lenses (kiswah, inside,
   reveal), with the House's correct handedness (facing the door wall, the Black Stone is on the

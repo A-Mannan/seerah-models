@@ -1,0 +1,200 @@
+{
+  "generatedFor": "task 3.3 slip",
+  "cases": [
+    {
+      "gait": "walk",
+      "uncorrected": {
+        "FL": {
+          "slip": 0.202,
+          "dx": 0.0662,
+          "dz": 0.1908,
+          "anchorSlip": 0.1515,
+          "solverMaxError": null,
+          "solverFailed": 0,
+          "yMin": 0.1273,
+          "yMax": 0.1564,
+          "samples": 15
+        },
+        "FR": {
+          "slip": 0.1806,
+          "dx": 0.057,
+          "dz": 0.1713,
+          "anchorSlip": 0.1467,
+          "solverMaxError": null,
+          "solverFailed": 0,
+          "yMin": 0.0858,
+          "yMax": 0.1047,
+          "samples": 15
+        },
+        "BL": {
+          "slip": 0.2484,
+          "dx": 0.0071,
+          "dz": 0.2483,
+          "anchorSlip": 0.2469,
+          "solverMaxError": null,
+          "solverFailed": 0,
+          "yMin": 0.0767,
+          "yMax": 0.0885,
+          "samples": 15
+        },
+        "BR": {
+          "slip": 0.2106,
+          "dx": 0.0774,
+          "dz": 0.1959,
+          "anchorSlip": 0.2429,
+          "solverMaxError": null,
+          "solverFailed": 0,
+          "yMin": 0.0553,
+          "yMax": 0.0724,
+          "samples": 15
+        }
+      },
+      "corrected": {
+        "FL": {
+          "slip": 0.2152,
+          "dx": 0.0301,
+          "dz": 0.2131,
+          "anchorSlip": 0.2145,
+          "solverMaxError": 0.0883,
+          "solverFailed": 2,
+          "yMin": 0.0958,
+          "yMax": 0.16,
+          "samples": 15
+        },
+        "FR": {
+          "slip": 0.1856,
+          "dx": 0.0267,
+          "dz": 0.1837,
+          "anchorSlip": 0.1808,
+          "solverMaxError": 0.0247,
+          "solverFailed": 0,
+          "yMin": 0.0526,
+          "yMax": 0.1047,
+          "samples": 15
+        },
+        "BL": {
+          "slip": 0.2375,
+          "dx": 0.0343,
+          "dz": 0.235,
+          "anchorSlip": 0.1057,
+          "solverMaxError": 0.093,
+          "solverFailed": 15,
+          "yMin": 0.0606,
+          "yMax": 0.0966,
+          "samples": 15
+        },
+        "BR": {
+          "slip": 0.2973,
+          "dx": 0.1839,
+          "dz": 0.2335,
+          "anchorSlip": 0.2429,
+          "solverMaxError": 0.0386,
+          "solverFailed": 8,
+          "yMin": 0.0375,
+          "yMax": 0.0724,
+          "samples": 15
+        }
+      },
+      "maxSlipUncorrected": 0.2484,
+      "maxSlipCorrected": 0.2973
+    },
+    {
+      "gait": "gallop",
+      "uncorrected": {
+        "FL": {
+          "slip": 0.8361,
+          "dx": 0.0341,
+          "dz": 0.8354,
+          "anchorSlip": 0.8994,
+          "solverMaxError": null,
+          "solverFailed": 0,
+          "yMin": 0.1456,
+          "yMax": 0.2401,
+          "samples": 15
+        },
+        "FR": {
+          "slip": 1.0362,
+          "dx": 0.0684,
+          "dz": 1.0339,
+          "anchorSlip": 1.0554,
+          "solverMaxError": null,
+          "solverFailed": 0,
+          "yMin": 0.1161,
+          "yMax": 0.2173,
+          "samples": 15
+        },
+        "BL": {
+          "slip": 1.0735,
+          "dx": 0.1822,
+          "dz": 1.058,
+          "anchorSlip": 1.1579,
+          "solverMaxError": null,
+          "solverFailed": 0,
+          "yMin": 0.0414,
+          "yMax": 0.1666,
+          "samples": 15
+        },
+        "BR": {
+          "slip": 0.8846,
+          "dx": 0.1834,
+          "dz": 0.8654,
+          "anchorSlip": 0.9666,
+          "solverMaxError": null,
+          "solverFailed": 0,
+          "yMin": 0.0661,
+          "yMax": 0.168,
+          "samples": 15
+        }
+      },
+      "corrected": {
+        "FL": {
+          "slip": 0.8363,
+          "dx": 0.0405,
+          "dz": 0.8354,
+          "anchorSlip": 0.8991,
+          "solverMaxError": 0.0689,
+          "solverFailed": 13,
+          "yMin": 0.1834,
+          "yMax": 0.2401,
+          "samples": 15
+        },
+        "FR": {
+          "slip": 0.3448,
+          "dx": 0.0571,
+          "dz": 0.3401,
+          "anchorSlip": 0.2645,
+          "solverMaxError": 0.1664,
+          "solverFailed": 15,
+          "yMin": 0.1459,
+          "yMax": 0.1858,
+          "samples": 15
+        },
+        "BL": {
+          "slip": 1.1271,
+          "dx": 0.1056,
+          "dz": 1.1221,
+          "anchorSlip": 1.1581,
+          "solverMaxError": 0.2632,
+          "solverFailed": 13,
+          "yMin": 0.0881,
+          "yMax": 0.2387,
+          "samples": 15
+        },
+        "BR": {
+          "slip": 0.9761,
+          "dx": 0.1848,
+          "dz": 0.9585,
+          "anchorSlip": 0.9589,
+          "solverMaxError": 0.2473,
+          "solverFailed": 14,
+          "yMin": 0.0901,
+          "yMax": 0.1689,
+          "samples": 15
+        }
+      },
+      "maxSlipUncorrected": 1.0735,
+      "maxSlipCorrected": 1.1271
+    }
+  ],
+  "consoleErrors": []
+}

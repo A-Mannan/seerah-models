@@ -1,7 +1,7 @@
 # AGENTS.md — seerah-models
 
 ## What this is
-A pure-visual, interactive 3D seerah series. Ten fields sit on the shared engine: **the Hijrah, Badr, Uhud, Khandaq, Khaybar, Muʿtah, Makkah, Ḥunayn, Masjid an-Nabawī and the Kaaba**. In the staged rebuild **Badr, Hijrah and the Kaaba are open**; the other seven wait behind lock pages until their upgrade passes run. The ledgers for all ten still await owner review. No article, narration, captions, info cards, references, or scholar's mode. The model speaks for itself.
+A pure-visual, interactive 3D seerah series. Ten fields sit on the shared engine: **the Hijrah, Badr, Uhud, Khandaq, Khaybar, Muʿtah, Makkah, Ḥunayn, Masjid an-Nabawī and the Kaaba**. In the staged rebuild **Badr and the Kaaba are open**; the other eight wait behind lock pages until their upgrade passes run. The ledgers for all ten still await owner review. No article, narration, captions, info cards, references, or scholar's mode. The model speaks for itself.
 
 ## Stack / run
 - Static site, no build step: `python3 -m http.server 8000` → `/app/index.html`.
@@ -60,8 +60,8 @@ A pure-visual, interactive 3D seerah series. Ten fields sit on the shared engine
 
 ## Architecture / next battles
 - Split done (build r): `app/js/engine.js` is the shared engine (renderer boot, dawn sky, heightfield, props, merge, crowd, labels, camera director with clock/orbit/shots, particles, runner, `ENGINE.built` keep-outs and `ENGINE.interior`); `hijrah.js`, `badr.js`, `uhud.js`, `khandaq.js`, `khaybar.js`, `mutah.js`, `makkah.js`, `hunayn.js`, `masjid.js` and `kaaba.js` are scene modules supplying layout, plans, choreography, shots and copy. A new field is a data/scene module on the same engine. React/R3F is optional for the UI shell only — not the instanced 3D engine.
-- All ten fields share the engine. In the staged rebuild Badr, Hijrah and the Kaaba are open; the other seven routes stay locked until their upgrade passes run. Every ledger, the mosque and the Kaaba included, remains `awaiting_owner_review`.
+- All ten fields share the engine. In the staged rebuild Badr and the Kaaba are open; the other eight routes stay locked until their upgrade passes run. Every ledger, the mosque and the Kaaba included, remains `awaiting_owner_review`.
 - OpenSpec: planning artifacts live in `openspec/changes/<change>/`; implement through the apply workflow; archive when accepted.
 
 ## Current focus
-The Hijrah upgrade shipped in build `bh` (2026-12-22) and the field is open again. The next pass is Uhud, then the remaining fields one by one; Badr, Hijrah and the Kaaba are open while the other seven wait at their lock pages. All ledgers await owner review.
+Build `bi` (2026-12-22) ships the Badr scene-craft pass and puts the Hijrah back behind its lock page: Badr and the Kaaba are open, while the Hijrah and the other seven fields wait at their lock pages. The next pass is Uhud, then the remaining fields one by one. All ledgers await owner review.

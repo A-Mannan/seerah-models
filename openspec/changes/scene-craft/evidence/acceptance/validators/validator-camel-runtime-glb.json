@@ -1,0 +1,157 @@
+{
+  "validator": {
+    "name": "validator-validate.py — custom offline structural validator (Python stdlib only, no downloads)",
+    "version": "1.0.0",
+    "khronosValidatorSearch": {
+      "candidatesChecked": [
+        "gltf_validator",
+        "gltf-validator",
+        "gltf_validator_bin"
+      ],
+      "found": [],
+      "run": false,
+      "note": "No Khronos glTF Validator binary/package was found locally (also checked by the operator with `which` and global npm listing). Per brief, nothing was downloaded; the documented structural validator below was run instead. This does NOT satisfy the believable-mounts 1.4 Khronos gate."
+    },
+    "stlNote": "Khronos glTF Validator does not apply to STL files; goat/sheep received the structural STL checks documented in the script header.",
+    "severityPolicy": "error = container/schema/reference/bounds/non-finite/hash violation that would break conformance or a loader; warning = SHOULD-level, degenerate/redundant geometry, or a custom-validator downgrade (noted inline); info = informational. PASS means zero errors under THIS custom validator only."
+  },
+  "generatedAt": "2026-12-11T19:06:38.314458+05:00",
+  "unit": {
+    "id": "camel-runtime-glb",
+    "family": "camel (dromedary)",
+    "kind": "GLB",
+    "path": ".taste-skill/assets/runtime/camel.glb",
+    "manifest": {
+      "source": "believable-mounts asset-manifest.md selected delivery + asset-inventory.json (derivative)",
+      "mainFile": {
+        "path": ".taste-skill/assets/runtime/camel.glb",
+        "exists": true,
+        "bytes": 720956,
+        "sha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+        "expectedBytes": 720956,
+        "bytesMatch": true,
+        "expectedSha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+        "hashMatch": true
+      },
+      "companionFiles": [],
+      "expectedTrianglesFromManifest": null
+    },
+    "rights": "CC BY 4.0 (publisher/supplied notice), planeta-elefante, Sketchfab Dromedary 3e1ddd35d0f045ab84177f6f68678ef3. Upstream authorship beyond supplied notice not independently reconstructed.",
+    "ownerAcceptanceClaimed": false,
+    "khronosValidatorApplicable": true,
+    "khronosValidatorRun": false,
+    "khronosGateSatisfied": false,
+    "structuralVerdict": "PASS",
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "errors": [],
+    "warnings": [],
+    "infos": [],
+    "container": {
+      "fileBytes": 720956,
+      "magic": "glTF",
+      "containerVersion": 2,
+      "headerLength": 720956,
+      "chunks": [
+        {
+          "offset": 12,
+          "type": "JSON",
+          "length": 170812
+        },
+        {
+          "offset": 170832,
+          "type": "BIN\u0000",
+          "length": 550116
+        }
+      ],
+      "binChunkBytes": 550116,
+      "containerKind": "GLB"
+    },
+    "stats": {
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "buffers": 1,
+      "bufferViews": 10,
+      "accessors": 691,
+      "meshes": 1,
+      "nodes": 47,
+      "skins": 1,
+      "materials": [
+        "camel1"
+      ],
+      "materialCount": 1,
+      "textures": 1,
+      "images": 1,
+      "animations": 5,
+      "scenes": 1,
+      "jointsPerSkin": [
+        39
+      ],
+      "vertexAccessorEntries": 2012,
+      "triangles": 3354,
+      "primitiveCounts": {
+        "points": 0,
+        "lines": 0,
+        "triangles": 3354
+      },
+      "degenerateTriangles": 0,
+      "positionBoundsComputed": {
+        "min": [
+          -0.4701455235481262,
+          -0.012263119220733643,
+          -1.3291910886764526
+        ],
+        "max": [
+          0.47016292810440063,
+          3.0322701930999756,
+          2.1283323764801025
+        ]
+      },
+      "nonUnitQuaternionNodes": 0,
+      "animationSummaries": [
+        {
+          "name": "Take 001",
+          "channels": 41,
+          "samplers": 41
+        },
+        {
+          "name": "Take 001_1",
+          "channels": 68,
+          "samplers": 68
+        },
+        {
+          "name": "Take 001_2",
+          "channels": 76,
+          "samplers": 76
+        },
+        {
+          "name": "Take 001_3",
+          "channels": 77,
+          "samplers": 77
+        },
+        {
+          "name": "Take 001_4",
+          "channels": 80,
+          "samplers": 80
+        }
+      ],
+      "animationChannels": 342,
+      "imagesDetail": [
+        {
+          "index": 0,
+          "name": null,
+          "mimeType": "image/png",
+          "sourceKind": "bufferView",
+          "uri": null,
+          "bufferView": 9,
+          "bytes": 121461,
+          "dimensions": [
+            512,
+            512
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "validator": {
+    "name": "validator-validate.py — custom offline structural validator (Python stdlib only, no downloads)",
+    "version": "1.0.0",
+    "khronosValidatorSearch": {
+      "candidatesChecked": [
+        "gltf_validator",
+        "gltf-validator",
+        "gltf_validator_bin"
+      ],
+      "found": [],
+      "run": false,
+      "note": "No Khronos glTF Validator binary/package was found locally (also checked by the operator with `which` and global npm listing). Per brief, nothing was downloaded; the documented structural validator below was run instead. This does NOT satisfy the believable-mounts 1.4 Khronos gate."
+    },
+    "stlNote": "Khronos glTF Validator does not apply to STL files; goat/sheep received the structural STL checks documented in the script header.",
+    "severityPolicy": "error = container/schema/reference/bounds/non-finite/hash violation that would break conformance or a loader; warning = SHOULD-level, degenerate/redundant geometry, or a custom-validator downgrade (noted inline); info = informational. PASS means zero errors under THIS custom validator only."
+  },
+  "generatedAt": "2026-12-11T19:06:38.314458+05:00",
+  "unit": {
+    "id": "acacia-optimized-glb",
+    "family": "acacia",
+    "kind": "GLB",
+    "path": "openspec/changes/scene-craft/evidence/models/acacia-optimized.glb",
+    "manifest": {
+      "source": "openspec/changes/scene-craft/evidence/model-manifest.json id=acacia-optimized (final)",
+      "mainFile": {
+        "path": "openspec/changes/scene-craft/evidence/models/acacia-optimized.glb",
+        "exists": true,
+        "bytes": 199448,
+        "sha256": "38d3610deeb14c4a1e2652b55150d833e9b8cde8efd1ba9c67e66cc0cf8eb3ef",
+        "expectedBytes": 199448,
+        "bytesMatch": true,
+        "expectedSha256": "38d3610deeb14c4a1e2652b55150d833e9b8cde8efd1ba9c67e66cc0cf8eb3ef",
+        "hashMatch": true
+      },
+      "companionFiles": [],
+      "expectedTrianglesFromManifest": 1644
+    },
+    "rights": "Creative Commons Attribution per manifest (version not stated there); credit Poly by Google (poly.pizza/m/0j86RMO4kQC).",
+    "ownerAcceptanceClaimed": false,
+    "khronosValidatorApplicable": true,
+    "khronosValidatorRun": false,
+    "khronosGateSatisfied": false,
+    "structuralVerdict": "PASS",
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "errors": [],
+    "warnings": [
+      {
+        "severity": "warning",
+        "code": "EXTENSION_REQUIRED_LOADER_SUPPORT",
+        "path": "$.extensionsRequired",
+        "message": "extensionsRequired present: conforming loaders without support must reject; project-loader support for required extensions was not proven by this structural validator",
+        "count": 1,
+        "examples": [
+          "EXT_texture_webp"
+        ]
+      }
+    ],
+    "infos": [],
+    "container": {
+      "fileBytes": 199448,
+      "magic": "glTF",
+      "containerVersion": 2,
+      "headerLength": 199448,
+      "chunks": [
+        {
+          "offset": 12,
+          "type": "JSON",
+          "length": 1572
+        },
+        {
+          "offset": 1592,
+          "type": "BIN\u0000",
+          "length": 197848
+        }
+      ],
+      "binChunkBytes": 197848,
+      "containerKind": "GLB"
+    },
+    "stats": {
+      "extensionsUsed": [
+        "EXT_texture_webp"
+      ],
+      "extensionsRequired": [
+        "EXT_texture_webp"
+      ],
+      "buffers": 1,
+      "bufferViews": 3,
+      "accessors": 4,
+      "meshes": 1,
+      "nodes": 1,
+      "skins": 0,
+      "materials": [
+        "Acacia_Mat"
+      ],
+      "materialCount": 1,
+      "textures": 1,
+      "images": 1,
+      "animations": 0,
+      "scenes": 1,
+      "jointsPerSkin": [],
+      "vertexAccessorEntries": 3687,
+      "triangles": 1644,
+      "primitiveCounts": {
+        "points": 0,
+        "lines": 0,
+        "triangles": 1644
+      },
+      "degenerateTriangles": 0,
+      "positionBoundsComputed": {
+        "min": [
+          -11.658644676208496,
+          -0.0077749998308718204,
+          -6.379499912261963
+        ],
+        "max": [
+          11.658644676208496,
+          10.195924758911133,
+          6.379499912261963
+        ]
+      },
+      "nonUnitQuaternionNodes": 0,
+      "animationChannels": 0,
+      "imagesDetail": [
+        {
+          "index": 0,
+          "name": "Acacia_BaseColor",
+          "mimeType": "image/webp",
+          "sourceKind": "bufferView",
+          "uri": null,
+          "bufferView": 0,
+          "bytes": 70000,
+          "dimensions": [
+            1024,
+            1024
+          ]
+        }
+      ]
+    }
+  }
+}

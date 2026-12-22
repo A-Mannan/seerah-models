@@ -1,3 +1,5 @@
+Promise.all([window.SCENE_CRAFT_TREES ? SCENE_CRAFT_TREES.ready : Promise.resolve(true), window.VEG2C_PLANTS ? VEG2C_PLANTS.ready : Promise.resolve(true), window.__mountsReady ? __mountsReady : Promise.resolve(true)]).then(function(){
+Promise.all([window.SCENE_CRAFT_TREES ? SCENE_CRAFT_TREES.ready : Promise.resolve(true), window.VEG2C_PLANTS ? VEG2C_PLANTS.ready : Promise.resolve(true)]).then(function(){
 /* Khaybar · the campaign in 3D — the Khaybar scene module.
    The volcanic oasis north of Madinah, the fort chain on its rising shelf,
    the groves and wells on the floor, the Muslim camp, the six phases from the
@@ -8,6 +10,8 @@
    Claims: data/ledger/khaybar.json (KHY-001 … KHY-021). */
 (function () {
   'use strict';
+  var __vegRandomState=123456789; window.SCENE_CRAFT_RANDOM=function(){__vegRandomState=(Math.imul(1664525,__vegRandomState)+1013904223)>>>0;return __vegRandomState/4294967296;};
+  var __vegRandomState=123456789; window.SCENE_CRAFT_RANDOM=function(){__vegRandomState=(Math.imul(1664525,__vegRandomState)+1013904223)>>>0;return __vegRandomState/4294967296;};
   var U = ENGINE.util;
   var easeIO = U.easeIO, clamp01 = U.clamp01, smoothN = U.smoothN, fbm = ENGINE.fbm;
   var ctx = ENGINE.boot({
@@ -17,6 +21,22 @@
   if (!ctx) return;
   var canvas = ctx.canvas, labelBox = ctx.labelBox, reduce = ctx.reduce, MOBILE = ctx.MOBILE;
   var renderer = ctx.renderer, scene = ctx.scene, camera = ctx.camera;
+  function sceneCraftEnginePalm(x,z,h,lean,simple) {
+    var g = window.SCENE_CRAFT_TREES && SCENE_CRAFT_TREES.enginePalm(ctx,heightAt,x,z,h,lean,simple);
+    return g || props['palm'](x,z,h,lean,simple);
+  }
+  function sceneCraftPalmGrove(x,z,w,d,n,opts) {
+    var g = window.SCENE_CRAFT_TREES && SCENE_CRAFT_TREES.palmGrove(ctx,heightAt,x,z,w,d,n,opts);
+    return g || props['palmGrove'](x,z,w,d,n,opts);
+  }
+  function sceneCraftEnginePalm(x,z,h,lean,simple) {
+    var g = window.SCENE_CRAFT_TREES && SCENE_CRAFT_TREES.enginePalm(ctx,heightAt,x,z,h,lean,simple);
+    return g || props['palm'](x,z,h,lean,simple);
+  }
+  function sceneCraftPalmGrove(x,z,w,d,n,opts) {
+    var g = window.SCENE_CRAFT_TREES && SCENE_CRAFT_TREES.palmGrove(ctx,heightAt,x,z,w,d,n,opts);
+    return g || props['palmGrove'](x,z,w,d,n,opts);
+  }
 
   /* ------------------------------ a hard dawn over the ḥarra.
      The sun comes from the east; the basalt shelf takes a raking light, the
@@ -116,10 +136,10 @@
   for (var bi = 0; bi < 520 && bN < BOULDERS; bi++) {
     var bx, bz;
     var pick = Math.abs(Math.sin(bi * 12.9898) * 43758.5453) % 1;
-    if (pick < 0.34) { bx = -138 + Math.random() * 28; bz = -76 + Math.random() * 168; }
-    else if (pick < 0.58) { bx = 116 + Math.random() * 26; bz = -56 + Math.random() * 150; }
-    else if (pick < 0.82) { bx = -110 + Math.random() * 226; bz = 118 + Math.random() * 44; }
-    else { bx = -120 + Math.random() * 240; bz = -146 + Math.random() * 60; }
+    if (pick < 0.34) { bx = -138 + SCENE_CRAFT_RANDOM() * 28; bz = -76 + SCENE_CRAFT_RANDOM() * 168; }
+    else if (pick < 0.58) { bx = 116 + SCENE_CRAFT_RANDOM() * 26; bz = -56 + SCENE_CRAFT_RANDOM() * 150; }
+    else if (pick < 0.82) { bx = -110 + SCENE_CRAFT_RANDOM() * 226; bz = 118 + SCENE_CRAFT_RANDOM() * 44; }
+    else { bx = -120 + SCENE_CRAFT_RANDOM() * 240; bz = -146 + SCENE_CRAFT_RANDOM() * 60; }
     if (Math.abs(bx) < 62 && bz > -96 && bz < 26) continue;
     if (Math.hypot(bx - DUEL.x, bz - DUEL.z) < 20) continue;
     var onPad = false;
@@ -128,10 +148,10 @@
       if (Math.hypot(bx - bc.x, bz - bc.z) < Math.hypot(bc.w * 1.75, bc.w * 1.45) + 4) { onPad = true; break; }
     }
     if (onPad) continue;
-    var bs = 0.7 + Math.random() * 1.9;
+    var bs = 0.7 + SCENE_CRAFT_RANDOM() * 1.9;
     bD.position.set(bx, heightAt(bx, bz) + bs * 0.26, bz);
-    bD.rotation.set(Math.random() * 3, Math.random() * 3, Math.random() * 3);
-    bD.scale.set(bs * (1.0 + Math.random() * 0.5), bs * (0.45 + Math.random() * 0.4), bs);
+    bD.rotation.set(SCENE_CRAFT_RANDOM() * 3, SCENE_CRAFT_RANDOM() * 3, SCENE_CRAFT_RANDOM() * 3);
+    bD.scale.set(bs * (1.0 + SCENE_CRAFT_RANDOM() * 0.5), bs * (0.45 + SCENE_CRAFT_RANDOM() * 0.4), bs);
     bD.updateMatrix();
     boulderMesh.setMatrixAt(bN++, bD.matrix);
   }
@@ -212,18 +232,18 @@
     return g;
   }
 
-  props.palmGrove(-88, -48, 26, 24, 42, { rows: true, wall: true });
-  props.palmGrove(52, -50, 28, 26, 46, { rows: true, wall: true });
-  props.palmGrove(-116, -16, 22, 20, 30, { rows: true });
-  props.palmGrove(104, -30, 22, 18, 28, { rows: true });
-  props.palmGrove(-102, -106, 16, 12, 18, { rows: true });
-  props.palmGrove(86, 0, 18, 14, 24, { rows: true });
-  props.palmGrove(-22, 26, 26, 18, 28, { rows: true, wall: true });
+  sceneCraftPalmGrove(-88, -48, 26, 24, 42, { rows: true, wall: true });
+  sceneCraftPalmGrove(52, -50, 28, 26, 46, { rows: true, wall: true });
+  sceneCraftPalmGrove(-116, -16, 22, 20, 30, { rows: true });
+  sceneCraftPalmGrove(104, -30, 22, 18, 28, { rows: true });
+  sceneCraftPalmGrove(-102, -106, 16, 12, 18, { rows: true });
+  sceneCraftPalmGrove(86, 0, 18, 14, 24, { rows: true });
+  sceneCraftPalmGrove(-22, 26, 26, 18, 28, { rows: true, wall: true });
 
   props.well(-70, -18, true);
   props.well(66, -10, true);
   [[-76, -24, 4.4, 0.7], [-63, -12, 3.9, 0.5], [60, -16, 4.2, 0.8], [72, -4, 3.7, 0.5]
-  ].forEach(function (p) { props.palm(p[0], p[1], p[2], p[3]); });
+  ].forEach(function (p) { sceneCraftEnginePalm(p[0], p[1], p[2], p[3]); });
 
   house(-64, -66, 7.4, 5.8, 3.0, 1);
   house(-50, -70, 6.2, 5.2, 2.7, 2);
@@ -603,6 +623,9 @@
      The Marḥab pairing and the kill are reported, never certain. */
   function duelFigure(o) {
     var f = cast.makeFighter(o);
+    /* the loose prop's blade runs back up the forearm; turn it to continue
+       the arm so raisedarm strikes read as chops, not points */
+    if (f.weaponR) f.weaponR.rotation.x = Math.PI;
     f.group.remove(f.stump); f.group.remove(f.stepLeg);
     f.armR.userData.keep = true;
     f.armL.userData.keep = true;
@@ -633,6 +656,10 @@
   var aliStd = cast.championUnit(0, 58, 24, 'ʿAlī (RA)', 'KHY-009');
   var marhabStd = cast.championUnit(1, 79, 40, 'Marḥab · reported', 'KHY-011');
   aliStd.group.position.y = heightAt(58, 24);
+  [aliStd, marhabStd].forEach(function (sg) {
+    var foot = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.14, 0.55), new THREE.MeshLambertMaterial({ color: 0x6e6252 }));
+    foot.position.y = 0.03; foot.castShadow = true; foot.receiveShadow = true; sg.group.add(foot);
+  });
   marhabStd.group.position.y = heightAt(79, 40);
   aliStd.group.visible = false;
   marhabStd.group.visible = false;
@@ -743,9 +770,9 @@
   var qdGeo = new THREE.BufferGeometry();
   var qdPos = new Float32Array(QD_N * 3);
   for (var qi = 0; qi < QD_N; qi++) {
-    qdPos[qi * 3] = 94 + (Math.random() - 0.5) * 12;
-    qdPos[qi * 3 + 1] = 0.4 + Math.random() * 3.4;
-    qdPos[qi * 3 + 2] = 43 + (Math.random() - 0.5) * 7;
+    qdPos[qi * 3] = 94 + (SCENE_CRAFT_RANDOM() - 0.5) * 12;
+    qdPos[qi * 3 + 1] = 0.4 + SCENE_CRAFT_RANDOM() * 3.4;
+    qdPos[qi * 3 + 2] = 43 + (SCENE_CRAFT_RANDOM() - 0.5) * 7;
   }
   qdGeo.setAttribute('position', new THREE.BufferAttribute(qdPos, 3));
   var qamusDust = new THREE.Points(qdGeo, new THREE.PointsMaterial({
@@ -999,8 +1026,8 @@
         portrait: { p0: [46, 10, 20], p1: [56, 7, 28], l0: [70, 3, 33], l1: [72, 3, 34] } },
       /* the duel at close range, then a dedicated look at the gate carry:
          one wide shot could not keep both the men and the leaf legible */
-      { t0: 0.5, t1: 0.68, p0: [64, 3.0, 36], p1: [66.5, 2.6, 37.5], l0: [72.5, 1.3, 32.5], l1: [75, 2.6, 36],
-        portrait: { p0: [64, 3.2, 36], p1: [67, 2.8, 38], l0: [73, 1.6, 33], l1: [76, 3, 37] } },
+      { t0: 0.5, t1: 0.68, p0: [67, 3.4, 43.5], p1: [69.5, 3.1, 42.5], l0: [72, 1.5, 32.5], l1: [73, 2.2, 33],
+        portrait: { p0: [67, 3.6, 44], p1: [70, 3.3, 43], l0: [72, 1.8, 32.5], l1: [73.5, 2.4, 33] } },
       { t0: 0.68, t1: 1.001, p0: [64, 3.0, 30], p1: [63, 2.8, 32], l0: [77, 2.5, 39], l1: [78, 2.8, 40],
         portrait: { p0: [62, 3.4, 28], p1: [61, 3.2, 30], l0: [77, 2.5, 39], l1: [78, 2.8, 40] } }
     ],
@@ -1110,7 +1137,7 @@
     var mbz = t < 0.38 ? 44 + (32.8 - 44) * mbv : 32.8;
     var mbWalk = (t >= 0.22 && t < 0.38) ? Math.sin(t * 32) : 0;
     var mbArm = 0;
-    if (t >= 0.50) mbArm = -1.6 * clamp01((t - 0.50) / 0.04) * (1 - clamp01((t - 0.58) / 0.05));
+    if (t >= 0.46) mbArm = -1.6 * clamp01((t - 0.46) / 0.04) * (1 - clamp01((t - 0.58) / 0.05));
     var mbFall = easeIO(clamp01((t - 0.58) / 0.12));
     /* ʿAlī: forward, the answer, the standing triumph (KHY-009 … KHY-011) */
     var alv = easeIO(clamp01((t - 0.30) / 0.18));
@@ -1118,7 +1145,7 @@
     var alz = t < 0.48 ? 22 + (32.2 - 22) * alv : 32.2;
     var alWalk = (t >= 0.30 && t < 0.48) ? Math.sin(t * 30) : 0;
     var alArm = 0;
-    if (t >= 0.50) alArm = -2.0 * clamp01((t - 0.50) / 0.03) * (1 - clamp01((t - 0.60) / 0.06));
+    if (t >= 0.46) alArm = -2.0 * clamp01((t - 0.46) / 0.03) * (1 - clamp01((t - 0.60) / 0.06));
     var alTriumph = easeIO(clamp01((t - 0.70) / 0.12));
 
     var amRy = Math.atan2(mbx - amx, mbz - amz);
@@ -1129,7 +1156,7 @@
     poseDuel(ali, alx, alz, alRy, alWalk, 0, alArm, -2.35 * alTriumph);
 
     var fall = mbFall;
-    marhabStd.group.rotation.z = 1.25 * fall;
+    marhabStd.group.rotation.x = -1.45 * fall; /* topples north, clear of the gate-carry path */
     marhabStd.group.position.y = marhabStdBaseY + 0.18 * fall;
     marhabLabel.u.labelY = 4.9 - 2.9 * fall;
     aliStd.group.rotation.z = -0.02 * alTriumph;
@@ -1198,22 +1225,22 @@
         /* the leaf tears free and comes to the champion's hands early in the
            walk, so the long stretch reads as a man carrying it, not a beam
            chasing him */
-        var mix = easeIO(clamp01((carryT - 0.74) / 0.14));
+        var mix = easeIO(clamp01((carryT - 0.72) / 0.10));
         var ax2 = 71 + (76.5 - 71) * walkU, az2 = 32.2 + (38.0 - 32.2) * walkU;
         var alRy = Math.atan2(94 - ax2, 66 - az2);
         poseDuel(ali, ax2, az2, alRy, walkU > 0.01 && walkU < 0.99 ? Math.sin(carryT * 30) : 0, 0, -0.55, -2.35);
         var hx2 = ax2 + Math.sin(alRy) * 1.15, hz2 = az2 + Math.cos(alRy) * 1.15;
-        var hy2 = heightAt(hx2, hz2) + 1.15;
+        var hy2 = heightAt(ax2, az2) + 0.05;
         gateCarry.position.set(
           gv.x + (hx2 - gv.x) * mix,
-          gv.y + 0.9 * lift + (hy2 - gv.y) * mix,
+          gv.y + 0.9 * lift * (1 - mix) + (hy2 - gv.y) * mix,
           gv.z + (hz2 - gv.z) * mix);
         /* angled off the fort bearing so the leaf's face reads from the duel camera */
         gateCarry.rotation.set(0.08, alRy - 0.55, 0.12 * (1 - mix));
       } else {
         var px3 = 78.6, pz3 = 40.4;
         poseDuel(ali, 76.5, 38.0, Math.atan2(94 - 76.5, 66 - 38.0), 0, 0, -0.55, -2.35);
-        gateCarry.position.set(px3, heightAt(px3, pz3) + 1.42, pz3);
+        gateCarry.position.set(px3, heightAt(px3, pz3) + 0.12, pz3);
         gateCarry.rotation.set(0.1, 0.9, 0.6);
       }
     } else {
@@ -1312,17 +1339,7 @@
     setLang: setLang,
     frame: function (f) {
       var now = f.now;
-      if (!reduce && !MOBILE) {
-        updateCloth(now / 1000);
-        for (var pw = 0; pw < props.palms.length; pw++) {
-          var pp = props.palms[pw];
-          pp.crown.rotation.z = Math.sin(now / 1600 + pp.phase) * 0.035;
-          pp.crown.rotation.x = Math.cos(now / 2100 + pp.phase) * 0.022;
-        }
-        particles.smoke.update(f.dt, now);
-      } else if (MOBILE && (Math.floor(now / 140) % 2 === 0)) {
-        updateCloth(now / 2500);
-      }
+      /* ambient cloth/leaf/smoke motion removed */
       updateGateDust(f.dt);
     },
     api: {
@@ -1355,3 +1372,7 @@
     }
   });
 })();
+
+});
+
+});

@@ -1,0 +1,181 @@
+{
+  "candidateSha256": "1ef6b1b8fb53f81954222bc2620e551589a8e0a7636fbb315f56d4170eee731f",
+  "publicSha256": "698ce83e35d080dddc775de8f7e3b9618e82456fe059d9cc80a7b8c5edc2b8dc",
+  "engineSha256": "89172848acfe91c7575f156366b93d24a441e3290c06665f81e51c16adc40a5e",
+  "part": "desktop10",
+  "rows": [
+    {
+      "beat": "taif-siege",
+      "ledger": "HUN-023",
+      "phase": 5,
+      "t": 0.24,
+      "viewport": "desktop",
+      "plate": "hun-action/hun-action-validate-taif-siege-field-desktop.jpg",
+      "metrics": {
+        "cam": {
+          "fov": 36,
+          "aspect": 1.6,
+          "p": [
+            70.8,
+            13.5,
+            78.4
+          ],
+          "l": [
+            121.2,
+            14.8,
+            127.2
+          ],
+          "mode": "orbit",
+          "tgt": [
+            121.2,
+            14.8,
+            127.2
+          ],
+          "r": 70.3,
+          "az": -2.37,
+          "pol": 1.54,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "dist": 108.88,
+        "focal": {
+          "name": "town",
+          "p": [
+            150,
+            26,
+            152
+          ],
+          "siege": true,
+          "ndc": {
+            "x": -0.039,
+            "y": 0.298,
+            "z": 0.998
+          },
+          "inFrame": true
+        },
+        "labels": [
+          "Ṭā’if · the walled town",
+          "the siege · ten to twenty days · disputed"
+        ],
+        "phaseNow": {
+          "i": 5,
+          "t": 0.23999999999999963
+        },
+        "counts": {
+          "muslims": 12000,
+          "enemyStaged": 5000,
+          "rally": 100,
+          "arrowsLive": 0
+        },
+        "paths": {
+          "m": [
+            [
+              -29.63,
+              0.01,
+              -101.61
+            ],
+            [
+              0,
+              0.04,
+              -95.61
+            ],
+            [
+              29.63,
+              0.03,
+              -101.61
+            ]
+          ],
+          "e": [
+            [
+              -36.3,
+              0.01,
+              27.05
+            ],
+            [
+              0,
+              0.02,
+              30.9
+            ],
+            [
+              40.15,
+              0.02,
+              23.19
+            ]
+          ],
+          "rally": [
+            10,
+            0,
+            -24
+          ]
+        },
+        "contacts": {
+          "mule": 0,
+          "white": 0,
+          "ansar": 0.0993,
+          "malik": -0.0007,
+          "cairn": 1.4841,
+          "mFoot": {
+            "min": -0.0337,
+            "max": 0.0059,
+            "n": 12
+          },
+          "eFoot": {
+            "min": -0.0095,
+            "max": 0.0303,
+            "n": 12
+          },
+          "rFoot": {
+            "min": -0.0192,
+            "max": 0.0202,
+            "n": 12
+          }
+        },
+        "station": {
+          "muleVisible": false,
+          "whiteVisible": false,
+          "ridden": false
+        },
+        "visible": {
+          "siege": true,
+          "awtas": true,
+          "cairn": true,
+          "depot": false,
+          "dust": false
+        },
+        "render": {
+          "calls": 37,
+          "tris": 5262048,
+          "geoms": 199
+        }
+      },
+      "consoleErrors": []
+    }
+  ],
+  "checks": {
+    "desktop": {
+      "replay": {
+        "station": {
+          "equal": true,
+          "len": 565
+        },
+        "dust": {
+          "equal": true,
+          "len": 559
+        },
+        "volley": {
+          "equal": true,
+          "len": 1103
+        }
+      },
+      "errors": []
+    }
+  }
+}

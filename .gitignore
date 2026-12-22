@@ -13,4 +13,11 @@ openspec/changes/scene-craft/evidence/bench/
 openspec/changes/*/evidence/*.png
 openspec/changes/*/evidence/*.jpg
 openspec/changes/*/evidence/*.webp
+openspec/changes/*/evidence/**/*.png
+openspec/changes/*/evidence/**/*.jpg
+openspec/changes/*/evidence/**/*.jpeg
+openspec/changes/*/evidence/**/*.webp
 openspec/changes/*/evidence/before/
+# local tool caches and asset-validator output stay off the site
+__pycache__/
+/validator-*

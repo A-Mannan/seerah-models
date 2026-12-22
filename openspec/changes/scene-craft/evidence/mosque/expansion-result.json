@@ -1,0 +1,2834 @@
+{
+  "mode": "masjid-expansion",
+  "date": "2026-12-08",
+  "engineSha256": "f642a1421e77436d3615ccb259639b47a96a2b923e827efb5dd766e14cc59b85",
+  "sceneSha256": "6fc361ef4c2102787932d2084cc631cd3c7ac0d94517ffa2ebf54d30d20fc8db",
+  "expectedDoors": {
+    "4": 6,
+    "5": 6,
+    "6": 20,
+    "7": 24,
+    "8": 19,
+    "9": 19,
+    "10": 19
+  },
+  "rows": [
+    {
+      "era": 4,
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "phaseT": 0.45,
+      "matchedPlate": "mosque/expansion-era4-desktop.jpg",
+      "detailPlate": "mosque/expansion-era4-detail-desktop.jpg",
+      "camera": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          -117.7,
+          37.3,
+          -34.7
+        ],
+        "l": [
+          -16.9,
+          3.4,
+          8.9
+        ],
+        "mode": "orbit",
+        "tgt": [
+          -16.9,
+          3.4,
+          8.9
+        ],
+        "r": 114.9,
+        "az": -2.73,
+        "pol": 1.27,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4,
+          "rMax": 159,
+          "pan": 160,
+          "yClear": 0.9
+        }
+      },
+      "cost": {
+        "calls": 25,
+        "tris": 134494,
+        "geoms": 35
+      },
+      "doors": {
+        "era": 4,
+        "total": 6,
+        "north": 2,
+        "east": 2,
+        "west": 2,
+        "south": 0
+      },
+      "massing": {
+        "id": "umar",
+        "extents": [
+          -44.75,
+          15.25,
+          -22.5,
+          47.5
+        ],
+        "area": 4200,
+        "note": null
+      },
+      "chamber": {
+        "inside": false,
+        "at": [
+          -117.69,
+          37.29,
+          -34.66
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          -16.9,
+          3.4,
+          8.9
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "detailChamber": {
+        "inside": false,
+        "at": [
+          42,
+          12,
+          -28
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          -8,
+          4,
+          8
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "parts": {
+        "floor": {
+          "vis": true,
+          "y": 0,
+          "sig": "120|-1400.9499"
+        },
+        "court": {
+          "vis": true,
+          "y": 0,
+          "sig": "24|486.6000"
+        },
+        "halls": {
+          "vis": true,
+          "y": 0,
+          "sig": "72|37.8000"
+        },
+        "trace": {
+          "vis": true,
+          "y": 0,
+          "sig": "288|-901.4399"
+        },
+        "wall-s": {
+          "vis": true,
+          "y": 0,
+          "sig": "120|-7332.9301"
+        },
+        "wall-n": {
+          "vis": true,
+          "y": 0,
+          "sig": "384|42461.5102"
+        },
+        "wall-w": {
+          "vis": true,
+          "y": 0,
+          "sig": "384|-15453.3300"
+        },
+        "wall-e": {
+          "vis": true,
+          "y": 0,
+          "sig": "384|8489.0700"
+        },
+        "arcade": {
+          "vis": true,
+          "y": 0,
+          "sig": "11984|-4305.8354"
+        },
+        "chamber": {
+          "vis": true,
+          "y": 0,
+          "sig": "72|-420.8800"
+        },
+        "hujurat": {
+          "vis": true,
+          "y": 0,
+          "sig": "600|16411.5499"
+        },
+        "suffah": {
+          "vis": true,
+          "y": 0,
+          "sig": "208|20195.4500"
+        },
+        "palmtrunk": {
+          "vis": true,
+          "y": 0,
+          "sig": "364|-4184.8635"
+        },
+        "roof": {
+          "vis": true,
+          "y": 0,
+          "sig": "4104|29691.2800"
+        },
+        "misc": {
+          "vis": true,
+          "y": 0,
+          "sig": "96|-493.6200"
+        }
+      },
+      "labelsVisible": [
+        "17 AH / 638 · ʿUmar’s expansion",
+        "the burial chamber",
+        "the earlier footprint, traced on the floor"
+      ],
+      "teardown": null,
+      "consoleErrors": [],
+      "issues": []
+    },
+    {
+      "era": 5,
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "phaseT": 0.45,
+      "matchedPlate": "mosque/expansion-era5-desktop.jpg",
+      "detailPlate": "mosque/expansion-era5-detail-desktop.jpg",
+      "camera": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          92.3,
+          49.6,
+          -76.1
+        ],
+        "l": [
+          -13.1,
+          4.4,
+          -1.5
+        ],
+        "mode": "orbit",
+        "tgt": [
+          -13.1,
+          4.4,
+          -1.5
+        ],
+        "r": 136.8,
+        "az": -0.62,
+        "pol": 1.23,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4,
+          "rMax": 176,
+          "pan": 160,
+          "yClear": 0.9
+        }
+      },
+      "cost": {
+        "calls": 23,
+        "tris": 149890,
+        "geoms": 52
+      },
+      "doors": {
+        "era": 5,
+        "total": 6,
+        "north": 2,
+        "east": 2,
+        "west": 2,
+        "south": 0
+      },
+      "massing": {
+        "id": "uthman",
+        "extents": [
+          -49.75,
+          15.25,
+          -27.5,
+          52.5
+        ],
+        "area": 5200,
+        "note": null
+      },
+      "chamber": {
+        "inside": false,
+        "at": [
+          92.31,
+          49.6,
+          -76.11
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          -13.1,
+          4.4,
+          -1.5
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "detailChamber": {
+        "inside": false,
+        "at": [
+          55,
+          16,
+          -42
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          -10,
+          5,
+          10
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "parts": {
+        "floor": {
+          "vis": true,
+          "y": 0,
+          "sig": "120|-1530.9500"
+        },
+        "court": {
+          "vis": true,
+          "y": 0,
+          "sig": "24|424.6000"
+        },
+        "halls": {
+          "vis": true,
+          "y": 0,
+          "sig": "96|248.9000"
+        },
+        "trace": {
+          "vis": true,
+          "y": 0,
+          "sig": "384|-485.9199"
+        },
+        "wall-s": {
+          "vis": true,
+          "y": 0,
+          "sig": "288|-22501.3299"
+        },
+        "wall-n": {
+          "vis": true,
+          "y": 0,
+          "sig": "744|90568.9103"
+        },
+        "wall-w": {
+          "vis": true,
+          "y": 0,
+          "sig": "816|-31226.4303"
+        },
+        "wall-e": {
+          "vis": true,
+          "y": 0,
+          "sig": "816|24024.7699"
+        },
+        "arcade": {
+          "vis": true,
+          "y": 0,
+          "sig": "24288|-24778.4645"
+        },
+        "chamber": {
+          "vis": true,
+          "y": 0,
+          "sig": "72|-420.8800"
+        },
+        "hujurat": {
+          "vis": true,
+          "y": 0,
+          "sig": "600|16411.5499"
+        },
+        "suffah": {
+          "vis": true,
+          "y": 0,
+          "sig": "208|22645.4500"
+        },
+        "maqsura": {
+          "vis": true,
+          "y": 0,
+          "sig": "528|-18583.5700"
+        },
+        "palmtrunk": {
+          "vis": true,
+          "y": 0,
+          "sig": "364|-3452.8635"
+        },
+        "figures": {
+          "vis": true,
+          "y": 0,
+          "sig": "11712|1166629.4077"
+        },
+        "roof": {
+          "vis": true,
+          "y": 0,
+          "sig": "2808|54352.1403"
+        },
+        "misc": {
+          "vis": true,
+          "y": 0,
+          "sig": "96|-493.6200"
+        }
+      },
+      "labelsVisible": [
+        "29–30 AH / 649–650 · ʿUthmān’s stone",
+        "the chambers (ḥujurāt)",
+        "the burial chamber",
+        "the Rawḍah · marked floor, conventional extent",
+        "the earlier footprint, traced on the floor"
+      ],
+      "teardown": null,
+      "consoleErrors": [],
+      "issues": []
+    },
+    {
+      "era": 6,
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "phaseT": 0.45,
+      "matchedPlate": "mosque/expansion-era6-desktop.jpg",
+      "detailPlate": "mosque/expansion-era6-detail-desktop.jpg",
+      "camera": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          117.9,
+          67.9,
+          -132
+        ],
+        "l": [
+          -14,
+          11.8,
+          21.8
+        ],
+        "mode": "orbit",
+        "tgt": [
+          -14,
+          11.8,
+          21.8
+        ],
+        "r": 210,
+        "az": -0.86,
+        "pol": 1.3,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4,
+          "rMax": 210,
+          "pan": 160,
+          "yClear": 0.9
+        }
+      },
+      "cost": {
+        "calls": 21,
+        "tris": 174548,
+        "geoms": 66
+      },
+      "doors": {
+        "era": 6,
+        "total": 20,
+        "north": 5,
+        "east": 5,
+        "west": 5,
+        "south": 5
+      },
+      "massing": {
+        "id": "umayyad",
+        "extents": [
+          -59.75,
+          30.25,
+          -27.5,
+          72.5
+        ],
+        "area": 9000,
+        "note": "model grid 90 x 100; MAS-018 reports 6,440 or 8,672 m²; MAS-017 long side 101.76 m is not built because no second side or angle is recorded"
+      },
+      "chamber": {
+        "inside": false,
+        "at": [
+          117.94,
+          67.93,
+          -131.97
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          -14,
+          11.8,
+          21.8
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "detailChamber": {
+        "inside": false,
+        "at": [
+          82,
+          24,
+          -58
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          0,
+          8,
+          12
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "parts": {
+        "floor": {
+          "vis": true,
+          "y": 0,
+          "sig": "120|-1050.9500"
+        },
+        "court": {
+          "vis": true,
+          "y": 0,
+          "sig": "24|1119.1000"
+        },
+        "halls": {
+          "vis": true,
+          "y": 0,
+          "sig": "96|4378.4000"
+        },
+        "trace": {
+          "vis": true,
+          "y": 0,
+          "sig": "480|-450.3999"
+        },
+        "wall-s": {
+          "vis": true,
+          "y": 0,
+          "sig": "1632|-120839.9900"
+        },
+        "wall-n": {
+          "vis": true,
+          "y": 0,
+          "sig": "1584|256231.2895"
+        },
+        "wall-w": {
+          "vis": true,
+          "y": 0,
+          "sig": "1608|-9900.7606"
+        },
+        "wall-e": {
+          "vis": true,
+          "y": 0,
+          "sig": "1608|136835.2400"
+        },
+        "arcade": {
+          "vis": true,
+          "y": 0,
+          "sig": "102464|2852772.4844"
+        },
+        "chamber": {
+          "vis": true,
+          "y": 0,
+          "sig": "72|-376.8800"
+        },
+        "suffah": {
+          "vis": true,
+          "y": 0,
+          "sig": "208|32445.4497"
+        },
+        "roof": {
+          "vis": true,
+          "y": 0,
+          "sig": "3888|262899.6221"
+        },
+        "minarets": {
+          "vis": true,
+          "y": 0,
+          "sig": "2884|236665.6545"
+        },
+        "hujurat": {
+          "vis": true,
+          "y": 0,
+          "sig": "600|16411.5499"
+        }
+      },
+      "labelsVisible": [
+        "88–91 AH / 707–710 · the Umayyad mosque",
+        "the chambers (ḥujurāt)",
+        "the burial chamber",
+        "the earlier footprint, traced on the floor",
+        "the first minarets · four corner towers, about 30 m"
+      ],
+      "teardown": {
+        "open": true,
+        "amt": 0.997,
+        "chamber": {
+          "inside": false,
+          "at": [
+            117.79,
+            67.86,
+            -131.79
+          ],
+          "centre": [
+            17.5,
+            2,
+            -10
+          ],
+          "look": [
+            -14,
+            11.8,
+            21.8
+          ],
+          "mode": "orbit",
+          "keepOut": 5
+        },
+        "closed": true
+      },
+      "consoleErrors": [],
+      "issues": []
+    },
+    {
+      "era": 7,
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "phaseT": 0.45,
+      "matchedPlate": "mosque/expansion-era7-desktop.jpg",
+      "detailPlate": "mosque/expansion-era7-detail-desktop.jpg",
+      "camera": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          126.3,
+          55.6,
+          153.8
+        ],
+        "l": [
+          -2.5,
+          11.7,
+          45.1
+        ],
+        "mode": "orbit",
+        "tgt": [
+          -2.5,
+          11.7,
+          45.1
+        ],
+        "r": 174.2,
+        "az": 0.7,
+        "pol": 1.32,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4,
+          "rMax": 261,
+          "pan": 208,
+          "yClear": 0.9
+        }
+      },
+      "cost": {
+        "calls": 20,
+        "tris": 184276,
+        "geoms": 79
+      },
+      "doors": {
+        "era": 7,
+        "total": 24,
+        "north": 6,
+        "east": 6,
+        "west": 6,
+        "south": 6
+      },
+      "massing": {
+        "id": "abbasid",
+        "extents": [
+          -59.75,
+          30.25,
+          -27.5,
+          102.5
+        ],
+        "area": 11700,
+        "note": "model grid 90 x 130; the +30 m north extension is built; MAS-044 8,890 m² conflicts with 8,672 + 2,450 m², so no total is asserted"
+      },
+      "chamber": {
+        "inside": false,
+        "at": [
+          126.31,
+          55.62,
+          153.77
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          -2.5,
+          11.7,
+          45.1
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "detailChamber": {
+        "inside": false,
+        "at": [
+          88,
+          28,
+          155
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          0,
+          10,
+          82
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "parts": {
+        "floor": {
+          "vis": true,
+          "y": 0,
+          "sig": "120|-420.9500"
+        },
+        "court": {
+          "vis": true,
+          "y": 0,
+          "sig": "24|1119.1000"
+        },
+        "halls": {
+          "vis": true,
+          "y": 0,
+          "sig": "120|8717.5000"
+        },
+        "trace": {
+          "vis": true,
+          "y": 0,
+          "sig": "576|1785.1202"
+        },
+        "wall-s": {
+          "vis": true,
+          "y": 0,
+          "sig": "1872|-138602.9301"
+        },
+        "wall-n": {
+          "vis": true,
+          "y": 0,
+          "sig": "1824|422870.7494"
+        },
+        "wall-w": {
+          "vis": true,
+          "y": 0,
+          "sig": "1896|58786.8086"
+        },
+        "wall-e": {
+          "vis": true,
+          "y": 0,
+          "sig": "1896|231824.4094"
+        },
+        "arcade": {
+          "vis": true,
+          "y": 0,
+          "sig": "118144|6017837.0454"
+        },
+        "chamber": {
+          "vis": true,
+          "y": 0,
+          "sig": "72|-376.8800"
+        },
+        "suffah": {
+          "vis": true,
+          "y": 0,
+          "sig": "208|47145.4500"
+        },
+        "roof": {
+          "vis": true,
+          "y": 0,
+          "sig": "4848|459314.2617"
+        },
+        "minarets": {
+          "vis": true,
+          "y": 0,
+          "sig": "2884|337675.6545"
+        }
+      },
+      "labelsVisible": [
+        "161–165 AH / 779–782 · the ʿAbbāsid enlargement",
+        "the Rawḍah · marked floor, conventional extent",
+        "the ʿAbbāsid northward extension · 161–165 AH"
+      ],
+      "teardown": null,
+      "consoleErrors": [],
+      "issues": []
+    },
+    {
+      "era": 8,
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "phaseT": 0.45,
+      "matchedPlate": "mosque/expansion-era8-desktop.jpg",
+      "detailPlate": "mosque/expansion-era8-detail-desktop.jpg",
+      "camera": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          142.6,
+          74.2,
+          -130.5
+        ],
+        "l": [
+          2,
+          15,
+          33.9
+        ],
+        "mode": "orbit",
+        "tgt": [
+          2,
+          15,
+          33.9
+        ],
+        "r": 224.3,
+        "az": -0.86,
+        "pol": 1.3,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4,
+          "rMax": 261,
+          "pan": 208,
+          "yClear": 0.9
+        }
+      },
+      "cost": {
+        "calls": 23,
+        "tris": 202024,
+        "geoms": 95
+      },
+      "doors": {
+        "era": 8,
+        "total": 19,
+        "north": 5,
+        "east": 5,
+        "west": 5,
+        "south": 4
+      },
+      "massing": {
+        "id": "dome",
+        "extents": [
+          -59.75,
+          31.45,
+          -27.5,
+          102.5
+        ],
+        "area": 11856,
+        "note": null
+      },
+      "chamber": {
+        "inside": false,
+        "at": [
+          142.57,
+          74.22,
+          -130.48
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          2,
+          15,
+          33.9
+        ],
+        "mode": "orbit",
+        "keepOut": 6
+      },
+      "detailChamber": {
+        "inside": false,
+        "at": [
+          42,
+          22,
+          5
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          17.5,
+          14,
+          -10
+        ],
+        "mode": "orbit",
+        "keepOut": 6
+      },
+      "parts": {
+        "floor": {
+          "vis": true,
+          "y": 0,
+          "sig": "120|-406.5500"
+        },
+        "court": {
+          "vis": true,
+          "y": 0,
+          "sig": "24|1119.1000"
+        },
+        "halls": {
+          "vis": true,
+          "y": 0,
+          "sig": "120|8775.1000"
+        },
+        "trace": {
+          "vis": true,
+          "y": 0,
+          "sig": "672|6960.6402"
+        },
+        "wall-s": {
+          "vis": true,
+          "y": 0,
+          "sig": "1392|-102514.4503"
+        },
+        "wall-n": {
+          "vis": true,
+          "y": 0,
+          "sig": "1584|367610.8892"
+        },
+        "wall-w": {
+          "vis": true,
+          "y": 0,
+          "sig": "1656|50608.4000"
+        },
+        "wall-e": {
+          "vis": true,
+          "y": 0,
+          "sig": "1656|203723.6000"
+        },
+        "arcade": {
+          "vis": true,
+          "y": 0,
+          "sig": "118144|6056206.4371"
+        },
+        "chamber": {
+          "vis": true,
+          "y": 0,
+          "sig": "72|-376.8800"
+        },
+        "suffah": {
+          "vis": true,
+          "y": 0,
+          "sig": "208|47145.4500"
+        },
+        "minbar": {
+          "vis": true,
+          "y": 0,
+          "sig": "144|-6427.3000"
+        },
+        "figures": {
+          "vis": true,
+          "y": 0,
+          "sig": "21960|-315945.3094"
+        },
+        "roof": {
+          "vis": true,
+          "y": 0,
+          "sig": "4920|464011.7112"
+        },
+        "dome": {
+          "vis": true,
+          "y": 0,
+          "sig": "1137|21120.9120"
+        },
+        "minarets": {
+          "vis": true,
+          "y": 0,
+          "sig": "2884|339407.2539"
+        }
+      },
+      "labelsVisible": [
+        "654–888 AH / 1256–1483 · the dome",
+        "the Rawḍah · marked floor, conventional extent",
+        "the chamber dome · masonry end-state form",
+        "the ʿAbbāsid northward extension · 161–165 AH"
+      ],
+      "teardown": null,
+      "consoleErrors": [],
+      "issues": []
+    },
+    {
+      "era": 9,
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "phaseT": 0.45,
+      "matchedPlate": "mosque/expansion-era9-desktop.jpg",
+      "detailPlate": "mosque/expansion-era9-detail-desktop.jpg",
+      "camera": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          149.3,
+          72.9,
+          -100.3
+        ],
+        "l": [
+          -1.2,
+          15.6,
+          29.2
+        ],
+        "mode": "orbit",
+        "tgt": [
+          -1.2,
+          15.6,
+          29.2
+        ],
+        "r": 206.6,
+        "az": -0.71,
+        "pol": 1.29,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4,
+          "rMax": 261,
+          "pan": 208,
+          "yClear": 0.9
+        }
+      },
+      "cost": {
+        "calls": 23,
+        "tris": 284784,
+        "geoms": 111
+      },
+      "doors": {
+        "era": 9,
+        "total": 19,
+        "north": 5,
+        "east": 5,
+        "west": 5,
+        "south": 4
+      },
+      "massing": {
+        "id": "ottoman",
+        "extents": [
+          -59.75,
+          31.45,
+          -27.5,
+          102.5
+        ],
+        "area": 11856,
+        "note": null
+      },
+      "chamber": {
+        "inside": false,
+        "at": [
+          149.29,
+          72.89,
+          -100.32
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          -1.2,
+          15.6,
+          29.2
+        ],
+        "mode": "orbit",
+        "keepOut": 6
+      },
+      "detailChamber": {
+        "inside": false,
+        "at": [
+          60,
+          34,
+          5
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          18,
+          22,
+          -10
+        ],
+        "mode": "orbit",
+        "keepOut": 6
+      },
+      "parts": {
+        "floor": {
+          "vis": true,
+          "y": 0,
+          "sig": "120|-406.5500"
+        },
+        "court": {
+          "vis": true,
+          "y": 0,
+          "sig": "24|1119.1000"
+        },
+        "halls": {
+          "vis": true,
+          "y": 0,
+          "sig": "120|8775.1000"
+        },
+        "trace": {
+          "vis": true,
+          "y": 0,
+          "sig": "768|12193.7602"
+        },
+        "wall-s": {
+          "vis": true,
+          "y": 0,
+          "sig": "1392|-102514.4503"
+        },
+        "wall-n": {
+          "vis": true,
+          "y": 0,
+          "sig": "1584|367610.8892"
+        },
+        "wall-w": {
+          "vis": true,
+          "y": 0,
+          "sig": "1656|50608.4000"
+        },
+        "wall-e": {
+          "vis": true,
+          "y": 0,
+          "sig": "1656|203723.6000"
+        },
+        "arcade": {
+          "vis": true,
+          "y": 0,
+          "sig": "118144|6056206.4371"
+        },
+        "chamber": {
+          "vis": true,
+          "y": 0,
+          "sig": "528|-3748.8201"
+        },
+        "suffah": {
+          "vis": true,
+          "y": 0,
+          "sig": "208|47145.4500"
+        },
+        "minbar": {
+          "vis": true,
+          "y": 0,
+          "sig": "144|-6427.3000"
+        },
+        "roof": {
+          "vis": true,
+          "y": 0,
+          "sig": "4920|464011.7112"
+        },
+        "dome": {
+          "vis": true,
+          "y": 0,
+          "sig": "1344|26349.8077"
+        },
+        "domefield": {
+          "vis": true,
+          "y": 0,
+          "sig": "94010|1664473.5796"
+        },
+        "minarets": {
+          "vis": true,
+          "y": 0,
+          "sig": "4315|694270.9745"
+        }
+      },
+      "labelsVisible": [
+        "1265–1277 AH / 1849–1860 · the Ottoman mosque",
+        "the Rawḍah · marked floor, conventional extent",
+        "about 170 lead domes · the Majīdī roof",
+        "the green · 1837–38",
+        "five minarets · 47.5–60 m"
+      ],
+      "teardown": null,
+      "consoleErrors": [],
+      "issues": []
+    },
+    {
+      "era": 10,
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "phaseT": 0.45,
+      "matchedPlate": "mosque/expansion-era10-desktop.jpg",
+      "detailPlate": "mosque/expansion-era10-detail-desktop.jpg",
+      "camera": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          170.7,
+          116.6,
+          -145.7
+        ],
+        "l": [
+          0,
+          29.7,
+          41.7
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          29.7,
+          41.7
+        ],
+        "r": 264.4,
+        "az": -0.83,
+        "pol": 1.24,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4,
+          "rMax": 264.4,
+          "pan": 211.20000000000002,
+          "yClear": 0.9
+        }
+      },
+      "cost": {
+        "calls": 27,
+        "tris": 270258,
+        "geoms": 130
+      },
+      "doors": {
+        "era": 10,
+        "total": 19,
+        "north": 5,
+        "east": 5,
+        "west": 5,
+        "south": 4
+      },
+      "massing": {
+        "id": "saudi",
+        "extents": [
+          -62,
+          62,
+          -27.5,
+          104.5
+        ],
+        "area": 16368,
+        "note": null
+      },
+      "chamber": {
+        "inside": false,
+        "at": [
+          170.72,
+          116.56,
+          -145.71
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          0,
+          29.7,
+          41.7
+        ],
+        "mode": "orbit",
+        "keepOut": 6
+      },
+      "detailChamber": {
+        "inside": false,
+        "at": [
+          85,
+          48,
+          20
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          28,
+          20,
+          -10
+        ],
+        "mode": "orbit",
+        "keepOut": 6
+      },
+      "parts": {
+        "floor": {
+          "vis": true,
+          "y": 0,
+          "sig": "120|-24.9500"
+        },
+        "court": {
+          "vis": true,
+          "y": 0,
+          "sig": "24|1725.1000"
+        },
+        "halls": {
+          "vis": true,
+          "y": 0,
+          "sig": "144|9860.6000"
+        },
+        "trace": {
+          "vis": true,
+          "y": 0,
+          "sig": "864|17426.8802"
+        },
+        "wall-s": {
+          "vis": true,
+          "y": 0,
+          "sig": "1464|-84193.0701"
+        },
+        "wall-n": {
+          "vis": true,
+          "y": 0,
+          "sig": "1656|421036.0893"
+        },
+        "wall-w": {
+          "vis": true,
+          "y": 0,
+          "sig": "1680|56248.0990"
+        },
+        "wall-e": {
+          "vis": true,
+          "y": 0,
+          "sig": "1680|267364.1001"
+        },
+        "arcade": {
+          "vis": true,
+          "y": 0,
+          "sig": "128809|8092915.2603"
+        },
+        "chamber": {
+          "vis": true,
+          "y": 0,
+          "sig": "528|-3748.8201"
+        },
+        "suffah": {
+          "vis": true,
+          "y": 0,
+          "sig": "208|48125.4500"
+        },
+        "minbar": {
+          "vis": true,
+          "y": 0,
+          "sig": "144|-6427.3000"
+        },
+        "figures": {
+          "vis": true,
+          "y": 0,
+          "sig": "31720|-39170.9370"
+        },
+        "roof": {
+          "vis": true,
+          "y": 0,
+          "sig": "5856|649749.4222"
+        },
+        "dome": {
+          "vis": true,
+          "y": 0,
+          "sig": "1344|42029.8072"
+        },
+        "domefield": {
+          "vis": true,
+          "y": 0,
+          "sig": "35392|-860358.1383"
+        },
+        "minarets": {
+          "vis": true,
+          "y": 0,
+          "sig": "3076|519066.4008"
+        }
+      },
+      "labelsVisible": [
+        "1372–1375 AH / 1952–1955 · the first Saudi expansion",
+        "the Rawḍah · marked floor, conventional extent",
+        "the Ottoman prayer hall, kept"
+      ],
+      "teardown": null,
+      "consoleErrors": [],
+      "issues": []
+    },
+    {
+      "era": 4,
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "phaseT": 0.45,
+      "matchedPlate": "mosque/expansion-era4-portrait.jpg",
+      "detailPlate": "mosque/expansion-era4-detail-portrait.jpg",
+      "camera": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          -142.8,
+          48.3,
+          -44.5
+        ],
+        "l": [
+          -16.9,
+          3.4,
+          8.9
+        ],
+        "mode": "orbit",
+        "tgt": [
+          -16.9,
+          3.4,
+          8.9
+        ],
+        "r": 143.9,
+        "az": -2.74,
+        "pol": 1.25,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4,
+          "rMax": 159,
+          "pan": 160,
+          "yClear": 0.9
+        }
+      },
+      "cost": {
+        "calls": 24,
+        "tris": 134492,
+        "geoms": 35
+      },
+      "doors": {
+        "era": 4,
+        "total": 6,
+        "north": 2,
+        "east": 2,
+        "west": 2,
+        "south": 0
+      },
+      "massing": {
+        "id": "umar",
+        "extents": [
+          -44.75,
+          15.25,
+          -22.5,
+          47.5
+        ],
+        "area": 4200,
+        "note": null
+      },
+      "chamber": {
+        "inside": false,
+        "at": [
+          -142.79,
+          48.29,
+          -44.51
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          -16.9,
+          3.4,
+          8.9
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "detailChamber": {
+        "inside": false,
+        "at": [
+          42,
+          14,
+          -30
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          -8,
+          5,
+          8
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "parts": {
+        "floor": {
+          "vis": true,
+          "y": 0,
+          "sig": "120|-1400.9499"
+        },
+        "court": {
+          "vis": true,
+          "y": 0,
+          "sig": "24|486.6000"
+        },
+        "halls": {
+          "vis": true,
+          "y": 0,
+          "sig": "72|37.8000"
+        },
+        "trace": {
+          "vis": true,
+          "y": 0,
+          "sig": "288|-901.4399"
+        },
+        "wall-s": {
+          "vis": true,
+          "y": 0,
+          "sig": "120|-7332.9301"
+        },
+        "wall-n": {
+          "vis": true,
+          "y": 0,
+          "sig": "384|42461.5102"
+        },
+        "wall-w": {
+          "vis": true,
+          "y": 0,
+          "sig": "384|-15453.3300"
+        },
+        "wall-e": {
+          "vis": true,
+          "y": 0,
+          "sig": "384|8489.0700"
+        },
+        "arcade": {
+          "vis": true,
+          "y": 0,
+          "sig": "11984|-4305.8354"
+        },
+        "chamber": {
+          "vis": true,
+          "y": 0,
+          "sig": "72|-420.8800"
+        },
+        "hujurat": {
+          "vis": true,
+          "y": 0,
+          "sig": "600|16411.5499"
+        },
+        "suffah": {
+          "vis": true,
+          "y": 0,
+          "sig": "208|20195.4500"
+        },
+        "palmtrunk": {
+          "vis": true,
+          "y": 0,
+          "sig": "364|-4184.8635"
+        },
+        "roof": {
+          "vis": true,
+          "y": 0,
+          "sig": "4104|29691.2800"
+        },
+        "misc": {
+          "vis": true,
+          "y": 0,
+          "sig": "96|-493.6200"
+        }
+      },
+      "labelsVisible": [
+        "17 AH / 638 · ʿUmar’s expansion",
+        "the earlier footprint, traced on the floor"
+      ],
+      "teardown": null,
+      "consoleErrors": [],
+      "issues": []
+    },
+    {
+      "era": 5,
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "phaseT": 0.45,
+      "matchedPlate": "mosque/expansion-era5-portrait.jpg",
+      "detailPlate": "mosque/expansion-era5-detail-portrait.jpg",
+      "camera": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          118.5,
+          66.5,
+          -94.1
+        ],
+        "l": [
+          -13.1,
+          4.4,
+          -1.5
+        ],
+        "mode": "orbit",
+        "tgt": [
+          -13.1,
+          4.4,
+          -1.5
+        ],
+        "r": 172.5,
+        "az": -0.61,
+        "pol": 1.2,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4,
+          "rMax": 176,
+          "pan": 160,
+          "yClear": 0.9
+        }
+      },
+      "cost": {
+        "calls": 24,
+        "tris": 149892,
+        "geoms": 52
+      },
+      "doors": {
+        "era": 5,
+        "total": 6,
+        "north": 2,
+        "east": 2,
+        "west": 2,
+        "south": 0
+      },
+      "massing": {
+        "id": "uthman",
+        "extents": [
+          -49.75,
+          15.25,
+          -27.5,
+          52.5
+        ],
+        "area": 5200,
+        "note": null
+      },
+      "chamber": {
+        "inside": false,
+        "at": [
+          118.51,
+          66.5,
+          -94.11
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          -13.1,
+          4.4,
+          -1.5
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "detailChamber": {
+        "inside": false,
+        "at": [
+          55,
+          18,
+          -44
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          -8,
+          5,
+          10
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "parts": {
+        "floor": {
+          "vis": true,
+          "y": 0,
+          "sig": "120|-1530.9500"
+        },
+        "court": {
+          "vis": true,
+          "y": 0,
+          "sig": "24|424.6000"
+        },
+        "halls": {
+          "vis": true,
+          "y": 0,
+          "sig": "96|248.9000"
+        },
+        "trace": {
+          "vis": true,
+          "y": 0,
+          "sig": "384|-485.9199"
+        },
+        "wall-s": {
+          "vis": true,
+          "y": 0,
+          "sig": "288|-22501.3299"
+        },
+        "wall-n": {
+          "vis": true,
+          "y": 0,
+          "sig": "744|90568.9103"
+        },
+        "wall-w": {
+          "vis": true,
+          "y": 0,
+          "sig": "816|-31226.4303"
+        },
+        "wall-e": {
+          "vis": true,
+          "y": 0,
+          "sig": "816|24024.7699"
+        },
+        "arcade": {
+          "vis": true,
+          "y": 0,
+          "sig": "24288|-24778.4645"
+        },
+        "chamber": {
+          "vis": true,
+          "y": 0,
+          "sig": "72|-420.8800"
+        },
+        "hujurat": {
+          "vis": true,
+          "y": 0,
+          "sig": "600|16411.5499"
+        },
+        "suffah": {
+          "vis": true,
+          "y": 0,
+          "sig": "208|22645.4500"
+        },
+        "maqsura": {
+          "vis": true,
+          "y": 0,
+          "sig": "528|-18583.5700"
+        },
+        "palmtrunk": {
+          "vis": true,
+          "y": 0,
+          "sig": "364|-3452.8635"
+        },
+        "figures": {
+          "vis": true,
+          "y": 0,
+          "sig": "11712|1166629.4077"
+        },
+        "roof": {
+          "vis": true,
+          "y": 0,
+          "sig": "2808|54352.1403"
+        },
+        "misc": {
+          "vis": true,
+          "y": 0,
+          "sig": "96|-493.6200"
+        }
+      },
+      "labelsVisible": [
+        "29–30 AH / 649–650 · ʿUthmān’s stone",
+        "the chambers (ḥujurāt)",
+        "the burial chamber",
+        "the earlier footprint, traced on the floor"
+      ],
+      "teardown": null,
+      "consoleErrors": [],
+      "issues": []
+    },
+    {
+      "era": 6,
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "phaseT": 0.45,
+      "matchedPlate": "mosque/expansion-era6-portrait.jpg",
+      "detailPlate": "mosque/expansion-era6-detail-portrait.jpg",
+      "camera": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          77.2,
+          89.1,
+          -61
+        ],
+        "l": [
+          0,
+          2,
+          1.8
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          2,
+          1.8
+        ],
+        "r": 132.3,
+        "az": -0.68,
+        "pol": 0.85,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4,
+          "rMax": 210,
+          "pan": 160,
+          "yClear": 0.9
+        }
+      },
+      "cost": {
+        "calls": 20,
+        "tris": 174428,
+        "geoms": 66
+      },
+      "doors": {
+        "era": 6,
+        "total": 20,
+        "north": 5,
+        "east": 5,
+        "west": 5,
+        "south": 5
+      },
+      "massing": {
+        "id": "umayyad",
+        "extents": [
+          -59.75,
+          30.25,
+          -27.5,
+          72.5
+        ],
+        "area": 9000,
+        "note": "model grid 90 x 100; MAS-018 reports 6,440 or 8,672 m²; MAS-017 long side 101.76 m is not built because no second side or angle is recorded"
+      },
+      "chamber": {
+        "inside": false,
+        "at": [
+          77.2,
+          89.1,
+          -61
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          0,
+          2,
+          1.8
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "detailChamber": {
+        "inside": false,
+        "at": [
+          82,
+          26,
+          -60
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          0,
+          8,
+          12
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "parts": {
+        "floor": {
+          "vis": true,
+          "y": 0,
+          "sig": "120|-1050.9500"
+        },
+        "court": {
+          "vis": true,
+          "y": 0,
+          "sig": "24|1119.1000"
+        },
+        "halls": {
+          "vis": true,
+          "y": 0,
+          "sig": "96|4378.4000"
+        },
+        "trace": {
+          "vis": true,
+          "y": 0,
+          "sig": "480|-450.3999"
+        },
+        "wall-s": {
+          "vis": true,
+          "y": 0,
+          "sig": "1632|-120839.9900"
+        },
+        "wall-n": {
+          "vis": true,
+          "y": 0,
+          "sig": "1584|256231.2895"
+        },
+        "wall-w": {
+          "vis": true,
+          "y": 0,
+          "sig": "1608|-9900.7606"
+        },
+        "wall-e": {
+          "vis": true,
+          "y": 0,
+          "sig": "1608|136835.2400"
+        },
+        "arcade": {
+          "vis": true,
+          "y": 0,
+          "sig": "102464|2852772.4844"
+        },
+        "chamber": {
+          "vis": true,
+          "y": 0,
+          "sig": "72|-376.8800"
+        },
+        "suffah": {
+          "vis": true,
+          "y": 0,
+          "sig": "208|32445.4497"
+        },
+        "roof": {
+          "vis": true,
+          "y": 0,
+          "sig": "3888|262899.6221"
+        },
+        "minarets": {
+          "vis": true,
+          "y": 0,
+          "sig": "2884|236665.6545"
+        },
+        "hujurat": {
+          "vis": true,
+          "y": 0,
+          "sig": "600|16411.5499"
+        }
+      },
+      "labelsVisible": [
+        "88–91 AH / 707–710 · the Umayyad mosque",
+        "the chambers (ḥujurāt)",
+        "the burial chamber",
+        "the earlier footprint, traced on the floor"
+      ],
+      "teardown": {
+        "open": true,
+        "amt": 0.997,
+        "chamber": {
+          "inside": false,
+          "at": [
+            77.2,
+            89.1,
+            -61
+          ],
+          "centre": [
+            17.5,
+            2,
+            -10
+          ],
+          "look": [
+            0,
+            2,
+            1.8
+          ],
+          "mode": "orbit",
+          "keepOut": 5
+        },
+        "closed": true
+      },
+      "consoleErrors": [],
+      "issues": []
+    },
+    {
+      "era": 7,
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "phaseT": 0.45,
+      "matchedPlate": "mosque/expansion-era7-portrait.jpg",
+      "detailPlate": "mosque/expansion-era7-detail-portrait.jpg",
+      "camera": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          153.1,
+          80.2,
+          184.3
+        ],
+        "l": [
+          -2.5,
+          11.7,
+          45.1
+        ],
+        "mode": "orbit",
+        "tgt": [
+          -2.5,
+          11.7,
+          45.1
+        ],
+        "r": 219.8,
+        "az": 0.73,
+        "pol": 1.25,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4,
+          "rMax": 261,
+          "pan": 208,
+          "yClear": 0.9
+        }
+      },
+      "cost": {
+        "calls": 21,
+        "tris": 184278,
+        "geoms": 79
+      },
+      "doors": {
+        "era": 7,
+        "total": 24,
+        "north": 6,
+        "east": 6,
+        "west": 6,
+        "south": 6
+      },
+      "massing": {
+        "id": "abbasid",
+        "extents": [
+          -59.75,
+          30.25,
+          -27.5,
+          102.5
+        ],
+        "area": 11700,
+        "note": "model grid 90 x 130; the +30 m north extension is built; MAS-044 8,890 m² conflicts with 8,672 + 2,450 m², so no total is asserted"
+      },
+      "chamber": {
+        "inside": false,
+        "at": [
+          153.12,
+          80.15,
+          184.31
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          -2.5,
+          11.7,
+          45.1
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "detailChamber": {
+        "inside": false,
+        "at": [
+          88,
+          30,
+          160
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          0,
+          10,
+          84
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "parts": {
+        "floor": {
+          "vis": true,
+          "y": 0,
+          "sig": "120|-420.9500"
+        },
+        "court": {
+          "vis": true,
+          "y": 0,
+          "sig": "24|1119.1000"
+        },
+        "halls": {
+          "vis": true,
+          "y": 0,
+          "sig": "120|8717.5000"
+        },
+        "trace": {
+          "vis": true,
+          "y": 0,
+          "sig": "576|1785.1202"
+        },
+        "wall-s": {
+          "vis": true,
+          "y": 0,
+          "sig": "1872|-138602.9301"
+        },
+        "wall-n": {
+          "vis": true,
+          "y": 0,
+          "sig": "1824|422870.7494"
+        },
+        "wall-w": {
+          "vis": true,
+          "y": 0,
+          "sig": "1896|58786.8086"
+        },
+        "wall-e": {
+          "vis": true,
+          "y": 0,
+          "sig": "1896|231824.4094"
+        },
+        "arcade": {
+          "vis": true,
+          "y": 0,
+          "sig": "118144|6017837.0454"
+        },
+        "chamber": {
+          "vis": true,
+          "y": 0,
+          "sig": "72|-376.8800"
+        },
+        "suffah": {
+          "vis": true,
+          "y": 0,
+          "sig": "208|47145.4500"
+        },
+        "roof": {
+          "vis": true,
+          "y": 0,
+          "sig": "4848|459314.2617"
+        },
+        "minarets": {
+          "vis": true,
+          "y": 0,
+          "sig": "2884|337675.6545"
+        }
+      },
+      "labelsVisible": [
+        "161–165 AH / 779–782 · the ʿAbbāsid enlargement"
+      ],
+      "teardown": null,
+      "consoleErrors": [],
+      "issues": []
+    },
+    {
+      "era": 8,
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "phaseT": 0.45,
+      "matchedPlate": "mosque/expansion-era8-portrait.jpg",
+      "detailPlate": "mosque/expansion-era8-detail-portrait.jpg",
+      "camera": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          169.3,
+          91.1,
+          -151.9
+        ],
+        "l": [
+          2,
+          15,
+          33.9
+        ],
+        "mode": "orbit",
+        "tgt": [
+          2,
+          15,
+          33.9
+        ],
+        "r": 261,
+        "az": -0.84,
+        "pol": 1.28,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4,
+          "rMax": 261,
+          "pan": 208,
+          "yClear": 0.9
+        }
+      },
+      "cost": {
+        "calls": 24,
+        "tris": 202026,
+        "geoms": 95
+      },
+      "doors": {
+        "era": 8,
+        "total": 19,
+        "north": 5,
+        "east": 5,
+        "west": 5,
+        "south": 4
+      },
+      "massing": {
+        "id": "dome",
+        "extents": [
+          -59.75,
+          31.45,
+          -27.5,
+          102.5
+        ],
+        "area": 11856,
+        "note": null
+      },
+      "chamber": {
+        "inside": false,
+        "at": [
+          169.31,
+          91.11,
+          -151.92
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          2,
+          15,
+          33.9
+        ],
+        "mode": "orbit",
+        "keepOut": 6
+      },
+      "detailChamber": {
+        "inside": false,
+        "at": [
+          42,
+          24,
+          5
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          17.5,
+          14,
+          -10
+        ],
+        "mode": "orbit",
+        "keepOut": 6
+      },
+      "parts": {
+        "floor": {
+          "vis": true,
+          "y": 0,
+          "sig": "120|-406.5500"
+        },
+        "court": {
+          "vis": true,
+          "y": 0,
+          "sig": "24|1119.1000"
+        },
+        "halls": {
+          "vis": true,
+          "y": 0,
+          "sig": "120|8775.1000"
+        },
+        "trace": {
+          "vis": true,
+          "y": 0,
+          "sig": "672|6960.6402"
+        },
+        "wall-s": {
+          "vis": true,
+          "y": 0,
+          "sig": "1392|-102514.4503"
+        },
+        "wall-n": {
+          "vis": true,
+          "y": 0,
+          "sig": "1584|367610.8892"
+        },
+        "wall-w": {
+          "vis": true,
+          "y": 0,
+          "sig": "1656|50608.4000"
+        },
+        "wall-e": {
+          "vis": true,
+          "y": 0,
+          "sig": "1656|203723.6000"
+        },
+        "arcade": {
+          "vis": true,
+          "y": 0,
+          "sig": "118144|6056206.4371"
+        },
+        "chamber": {
+          "vis": true,
+          "y": 0,
+          "sig": "72|-376.8800"
+        },
+        "suffah": {
+          "vis": true,
+          "y": 0,
+          "sig": "208|47145.4500"
+        },
+        "minbar": {
+          "vis": true,
+          "y": 0,
+          "sig": "144|-6427.3000"
+        },
+        "figures": {
+          "vis": true,
+          "y": 0,
+          "sig": "21960|-315945.3094"
+        },
+        "roof": {
+          "vis": true,
+          "y": 0,
+          "sig": "4920|464011.7112"
+        },
+        "dome": {
+          "vis": true,
+          "y": 0,
+          "sig": "1137|21120.9120"
+        },
+        "minarets": {
+          "vis": true,
+          "y": 0,
+          "sig": "2884|339407.2539"
+        }
+      },
+      "labelsVisible": [
+        "654–888 AH / 1256–1483 · the dome",
+        "the Rawḍah · marked floor, conventional extent",
+        "the chamber dome · masonry end-state form"
+      ],
+      "teardown": null,
+      "consoleErrors": [],
+      "issues": []
+    },
+    {
+      "era": 9,
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "phaseT": 0.45,
+      "matchedPlate": "mosque/expansion-era9-portrait.jpg",
+      "detailPlate": "mosque/expansion-era9-detail-portrait.jpg",
+      "camera": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          190.5,
+          101.6,
+          -127.7
+        ],
+        "l": [
+          -1.2,
+          15.6,
+          29.2
+        ],
+        "mode": "orbit",
+        "tgt": [
+          -1.2,
+          15.6,
+          29.2
+        ],
+        "r": 261,
+        "az": -0.69,
+        "pol": 1.24,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4,
+          "rMax": 261,
+          "pan": 208,
+          "yClear": 0.9
+        }
+      },
+      "cost": {
+        "calls": 24,
+        "tris": 284786,
+        "geoms": 111
+      },
+      "doors": {
+        "era": 9,
+        "total": 19,
+        "north": 5,
+        "east": 5,
+        "west": 5,
+        "south": 4
+      },
+      "massing": {
+        "id": "ottoman",
+        "extents": [
+          -59.75,
+          31.45,
+          -27.5,
+          102.5
+        ],
+        "area": 11856,
+        "note": null
+      },
+      "chamber": {
+        "inside": false,
+        "at": [
+          190.47,
+          101.61,
+          -127.68
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          -1.2,
+          15.6,
+          29.2
+        ],
+        "mode": "orbit",
+        "keepOut": 6
+      },
+      "detailChamber": {
+        "inside": false,
+        "at": [
+          60,
+          37,
+          5
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          18,
+          22,
+          -10
+        ],
+        "mode": "orbit",
+        "keepOut": 6
+      },
+      "parts": {
+        "floor": {
+          "vis": true,
+          "y": 0,
+          "sig": "120|-406.5500"
+        },
+        "court": {
+          "vis": true,
+          "y": 0,
+          "sig": "24|1119.1000"
+        },
+        "halls": {
+          "vis": true,
+          "y": 0,
+          "sig": "120|8775.1000"
+        },
+        "trace": {
+          "vis": true,
+          "y": 0,
+          "sig": "768|12193.7602"
+        },
+        "wall-s": {
+          "vis": true,
+          "y": 0,
+          "sig": "1392|-102514.4503"
+        },
+        "wall-n": {
+          "vis": true,
+          "y": 0,
+          "sig": "1584|367610.8892"
+        },
+        "wall-w": {
+          "vis": true,
+          "y": 0,
+          "sig": "1656|50608.4000"
+        },
+        "wall-e": {
+          "vis": true,
+          "y": 0,
+          "sig": "1656|203723.6000"
+        },
+        "arcade": {
+          "vis": true,
+          "y": 0,
+          "sig": "118144|6056206.4371"
+        },
+        "chamber": {
+          "vis": true,
+          "y": 0,
+          "sig": "528|-3748.8201"
+        },
+        "suffah": {
+          "vis": true,
+          "y": 0,
+          "sig": "208|47145.4500"
+        },
+        "minbar": {
+          "vis": true,
+          "y": 0,
+          "sig": "144|-6427.3000"
+        },
+        "roof": {
+          "vis": true,
+          "y": 0,
+          "sig": "4920|464011.7112"
+        },
+        "dome": {
+          "vis": true,
+          "y": 0,
+          "sig": "1344|26349.8077"
+        },
+        "domefield": {
+          "vis": true,
+          "y": 0,
+          "sig": "94010|1664473.5796"
+        },
+        "minarets": {
+          "vis": true,
+          "y": 0,
+          "sig": "4315|694270.9745"
+        }
+      },
+      "labelsVisible": [
+        "1265–1277 AH / 1849–1860 · the Ottoman mosque",
+        "the Rawḍah · marked floor, conventional extent",
+        "the green · 1837–38",
+        "five minarets · 47.5–60 m"
+      ],
+      "teardown": null,
+      "consoleErrors": [],
+      "issues": []
+    },
+    {
+      "era": 10,
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "phaseT": 0.45,
+      "matchedPlate": "mosque/expansion-era10-portrait.jpg",
+      "detailPlate": "mosque/expansion-era10-detail-portrait.jpg",
+      "camera": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          171.5,
+          130.4,
+          -142.5
+        ],
+        "l": [
+          0,
+          29.7,
+          41.7
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          29.7,
+          41.7
+        ],
+        "r": 264.4,
+        "az": -0.82,
+        "pol": 1.19,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4,
+          "rMax": 264.4,
+          "pan": 211.20000000000002,
+          "yClear": 0.9
+        }
+      },
+      "cost": {
+        "calls": 27,
+        "tris": 260898,
+        "geoms": 130
+      },
+      "doors": {
+        "era": 10,
+        "total": 19,
+        "north": 5,
+        "east": 5,
+        "west": 5,
+        "south": 4
+      },
+      "massing": {
+        "id": "saudi",
+        "extents": [
+          -62,
+          62,
+          -27.5,
+          104.5
+        ],
+        "area": 16368,
+        "note": null
+      },
+      "chamber": {
+        "inside": false,
+        "at": [
+          171.5,
+          130.42,
+          -142.48
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          0,
+          29.7,
+          41.7
+        ],
+        "mode": "orbit",
+        "keepOut": 6
+      },
+      "detailChamber": {
+        "inside": false,
+        "at": [
+          85,
+          52,
+          20
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          28,
+          20,
+          -10
+        ],
+        "mode": "orbit",
+        "keepOut": 6
+      },
+      "parts": {
+        "floor": {
+          "vis": true,
+          "y": 0,
+          "sig": "120|-24.9500"
+        },
+        "court": {
+          "vis": true,
+          "y": 0,
+          "sig": "24|1725.1000"
+        },
+        "halls": {
+          "vis": true,
+          "y": 0,
+          "sig": "144|9860.6000"
+        },
+        "trace": {
+          "vis": true,
+          "y": 0,
+          "sig": "864|17426.8802"
+        },
+        "wall-s": {
+          "vis": true,
+          "y": 0,
+          "sig": "1464|-84193.0701"
+        },
+        "wall-n": {
+          "vis": true,
+          "y": 0,
+          "sig": "1656|421036.0893"
+        },
+        "wall-w": {
+          "vis": true,
+          "y": 0,
+          "sig": "1680|56248.0990"
+        },
+        "wall-e": {
+          "vis": true,
+          "y": 0,
+          "sig": "1680|267364.1001"
+        },
+        "arcade": {
+          "vis": true,
+          "y": 0,
+          "sig": "128809|8092915.2603"
+        },
+        "chamber": {
+          "vis": true,
+          "y": 0,
+          "sig": "528|-3748.8201"
+        },
+        "suffah": {
+          "vis": true,
+          "y": 0,
+          "sig": "208|48125.4500"
+        },
+        "minbar": {
+          "vis": true,
+          "y": 0,
+          "sig": "144|-6427.3000"
+        },
+        "figures": {
+          "vis": true,
+          "y": 0,
+          "sig": "31720|-39170.9370"
+        },
+        "roof": {
+          "vis": true,
+          "y": 0,
+          "sig": "5856|649749.4222"
+        },
+        "dome": {
+          "vis": true,
+          "y": 0,
+          "sig": "1344|42029.8072"
+        },
+        "domefield": {
+          "vis": true,
+          "y": 0,
+          "sig": "35392|-860358.1383"
+        },
+        "minarets": {
+          "vis": true,
+          "y": 0,
+          "sig": "3076|519066.4008"
+        }
+      },
+      "labelsVisible": [
+        "1372–1375 AH / 1952–1955 · the first Saudi expansion",
+        "the Rawḍah · marked floor, conventional extent",
+        "the Ottoman prayer hall, kept"
+      ],
+      "teardown": null,
+      "consoleErrors": [],
+      "issues": []
+    }
+  ],
+  "summary": {
+    "rows": 14,
+    "cleanRows": 14,
+    "issues": [],
+    "checked": [
+      "eras 4-10 desktop+portrait",
+      "matched phase plates",
+      "close detail plates",
+      "door counts",
+      "closed chamber",
+      "parts at rest",
+      "teardown era 6",
+      "massing notes eras 6-7",
+      "console errors"
+    ]
+  }
+}

@@ -1,0 +1,1123 @@
+{
+  "mode": "masjid-present",
+  "engineSha256": "f642a1421e77436d3615ccb259639b47a96a2b923e827efb5dd766e14cc59b85",
+  "sceneSha256": "2686b734e3a3a97f58bbffd9ed683fc1c7fdc31576ca14ee99b2e99da088d725",
+  "rows": [
+    {
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "u": 0.15,
+      "plate": "mosque/present-0_15-desktop.jpg",
+      "metrics": {
+        "info": {
+          "calls": 32,
+          "tris": 295606,
+          "geoms": 42
+        },
+        "chamber": {
+          "inside": false,
+          "at": [
+            200.26,
+            88.09,
+            -175.57
+          ],
+          "centre": [
+            17.5,
+            2,
+            -10
+          ],
+          "look": [
+            0,
+            25,
+            43.3
+          ],
+          "mode": "orbit",
+          "keepOut": 6
+        },
+        "parts": {
+          "floor": {
+            "vis": true,
+            "y": 0,
+            "sig": "120|605.0502"
+          },
+          "plaza": {
+            "vis": true,
+            "y": 0,
+            "sig": "120|8585.6003"
+          },
+          "court": {
+            "vis": true,
+            "y": 0,
+            "sig": "24|2285.1000"
+          },
+          "halls": {
+            "vis": true,
+            "y": 0,
+            "sig": "144|13598.6000"
+          },
+          "trace": {
+            "vis": true,
+            "y": 0,
+            "sig": "960|24214.4002"
+          },
+          "wall-s": {
+            "vis": true,
+            "y": 0,
+            "sig": "1828|-71899.1166"
+          },
+          "wall-n": {
+            "vis": true,
+            "y": 0,
+            "sig": "2057|701027.2945"
+          },
+          "wall-w": {
+            "vis": true,
+            "y": 0,
+            "sig": "1913|86384.5995"
+          },
+          "wall-e": {
+            "vis": true,
+            "y": 0,
+            "sig": "1913|489956.5988"
+          },
+          "arcade": {
+            "vis": true,
+            "y": 0,
+            "sig": "169425|16824285.7361"
+          },
+          "chamber": {
+            "vis": true,
+            "y": 0,
+            "sig": "528|-3748.8201"
+          },
+          "suffah": {
+            "vis": true,
+            "y": 0,
+            "sig": "208|62825.4503"
+          },
+          "minbar": {
+            "vis": true,
+            "y": 0,
+            "sig": "144|-6427.3000"
+          },
+          "figures": {
+            "vis": true,
+            "y": 0,
+            "sig": "46360|437603.2221"
+          },
+          "roof": {
+            "vis": true,
+            "y": 0,
+            "sig": "7536|1150267.8849"
+          },
+          "dome": {
+            "vis": true,
+            "y": 0,
+            "sig": "1096|46315.4494"
+          },
+          "slide": {
+            "vis": true,
+            "y": 0,
+            "sig": "15051|2441957.7627"
+          },
+          "minarets": {
+            "vis": true,
+            "y": 0,
+            "sig": "7690|1836857.7956"
+          },
+          "umbrellas": {
+            "vis": true,
+            "y": 0,
+            "sig": "1120|152914.2099"
+          },
+          "city": {
+            "vis": true,
+            "y": 0,
+            "sig": "465|-385113.0088"
+          }
+        },
+        "umbrellas": {
+          "built": true,
+          "visible": true,
+          "count": 8,
+          "open": 0,
+          "parent": "Group",
+          "first": [
+            -30,
+            20.899999618530273,
+            37
+          ],
+          "frustumCulled": false
+        },
+        "cam": {
+          "fov": 36,
+          "aspect": 1.6,
+          "p": [
+            200.3,
+            88.1,
+            -175.6
+          ],
+          "l": [
+            0,
+            25,
+            43.3
+          ],
+          "mode": "orbit",
+          "tgt": [
+            0,
+            25,
+            43.3
+          ],
+          "r": 303.3,
+          "az": -0.83,
+          "pol": 1.36,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4,
+            "rMax": 397,
+            "pan": 336,
+            "yClear": 0.9
+          }
+        }
+      },
+      "consoleErrors": []
+    },
+    {
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "u": 0.3,
+      "plate": "mosque/present-0_3-desktop.jpg",
+      "metrics": {
+        "info": {
+          "calls": 32,
+          "tris": 295606,
+          "geoms": 42
+        },
+        "chamber": {
+          "inside": false,
+          "at": [
+            188.52,
+            84.17,
+            -165.13
+          ],
+          "centre": [
+            17.5,
+            2,
+            -10
+          ],
+          "look": [
+            0,
+            26,
+            44.6
+          ],
+          "mode": "orbit",
+          "keepOut": 6
+        },
+        "parts": {
+          "floor": {
+            "vis": true,
+            "y": 0,
+            "sig": "120|605.0502"
+          },
+          "plaza": {
+            "vis": true,
+            "y": 0,
+            "sig": "120|8585.6003"
+          },
+          "court": {
+            "vis": true,
+            "y": 0,
+            "sig": "24|2285.1000"
+          },
+          "halls": {
+            "vis": true,
+            "y": 0,
+            "sig": "144|13598.6000"
+          },
+          "trace": {
+            "vis": true,
+            "y": 0,
+            "sig": "960|24214.4002"
+          },
+          "wall-s": {
+            "vis": true,
+            "y": 0,
+            "sig": "1828|-71899.1166"
+          },
+          "wall-n": {
+            "vis": true,
+            "y": 0,
+            "sig": "2057|701027.2945"
+          },
+          "wall-w": {
+            "vis": true,
+            "y": 0,
+            "sig": "1913|86384.5995"
+          },
+          "wall-e": {
+            "vis": true,
+            "y": 0,
+            "sig": "1913|489956.5988"
+          },
+          "arcade": {
+            "vis": true,
+            "y": 0,
+            "sig": "169425|16824285.7361"
+          },
+          "chamber": {
+            "vis": true,
+            "y": 0,
+            "sig": "528|-3748.8201"
+          },
+          "suffah": {
+            "vis": true,
+            "y": 0,
+            "sig": "208|62825.4503"
+          },
+          "minbar": {
+            "vis": true,
+            "y": 0,
+            "sig": "144|-6427.3000"
+          },
+          "figures": {
+            "vis": true,
+            "y": 0,
+            "sig": "46360|437603.2221"
+          },
+          "roof": {
+            "vis": true,
+            "y": 0,
+            "sig": "7536|1150267.8849"
+          },
+          "dome": {
+            "vis": true,
+            "y": 0,
+            "sig": "1096|46315.4494"
+          },
+          "slide": {
+            "vis": true,
+            "y": 0,
+            "sig": "15051|2441957.7627"
+          },
+          "minarets": {
+            "vis": true,
+            "y": 0,
+            "sig": "7690|1836857.7956"
+          },
+          "umbrellas": {
+            "vis": true,
+            "y": 0,
+            "sig": "1120|152914.2099"
+          },
+          "city": {
+            "vis": true,
+            "y": 0,
+            "sig": "465|-385113.0088"
+          }
+        },
+        "umbrellas": {
+          "built": true,
+          "visible": true,
+          "count": 8,
+          "open": 0.558,
+          "parent": "Group",
+          "first": [
+            -30,
+            17.305158615112305,
+            37
+          ],
+          "frustumCulled": false
+        },
+        "cam": {
+          "fov": 36,
+          "aspect": 1.6,
+          "p": [
+            188.5,
+            84.2,
+            -165.1
+          ],
+          "l": [
+            0,
+            26,
+            44.6
+          ],
+          "mode": "orbit",
+          "tgt": [
+            0,
+            26,
+            44.6
+          ],
+          "r": 288,
+          "az": -0.84,
+          "pol": 1.37,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4,
+            "rMax": 397,
+            "pan": 336,
+            "yClear": 0.9
+          }
+        }
+      },
+      "consoleErrors": []
+    },
+    {
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "u": 0.5,
+      "plate": "mosque/present-0_5-desktop.jpg",
+      "metrics": {
+        "info": {
+          "calls": 30,
+          "tris": 295270,
+          "geoms": 42
+        },
+        "chamber": {
+          "inside": false,
+          "at": [
+            37.63,
+            33.7,
+            -43.7
+          ],
+          "centre": [
+            17.5,
+            2,
+            -10
+          ],
+          "look": [
+            17.5,
+            27,
+            -9
+          ],
+          "mode": "orbit",
+          "keepOut": 6
+        },
+        "parts": {
+          "floor": {
+            "vis": true,
+            "y": 0,
+            "sig": "120|605.0502"
+          },
+          "plaza": {
+            "vis": true,
+            "y": 0,
+            "sig": "120|8585.6003"
+          },
+          "court": {
+            "vis": true,
+            "y": 0,
+            "sig": "24|2285.1000"
+          },
+          "halls": {
+            "vis": true,
+            "y": 0,
+            "sig": "144|13598.6000"
+          },
+          "trace": {
+            "vis": true,
+            "y": 0,
+            "sig": "960|24214.4002"
+          },
+          "wall-s": {
+            "vis": true,
+            "y": 0,
+            "sig": "1828|-71899.1166"
+          },
+          "wall-n": {
+            "vis": true,
+            "y": 0,
+            "sig": "2057|701027.2945"
+          },
+          "wall-w": {
+            "vis": true,
+            "y": 0,
+            "sig": "1913|86384.5995"
+          },
+          "wall-e": {
+            "vis": true,
+            "y": 0,
+            "sig": "1913|489956.5988"
+          },
+          "arcade": {
+            "vis": true,
+            "y": 0,
+            "sig": "169425|16824285.7361"
+          },
+          "chamber": {
+            "vis": true,
+            "y": 0,
+            "sig": "528|-3748.8201"
+          },
+          "suffah": {
+            "vis": true,
+            "y": 0,
+            "sig": "208|62825.4503"
+          },
+          "minbar": {
+            "vis": true,
+            "y": 0,
+            "sig": "144|-6427.3000"
+          },
+          "figures": {
+            "vis": true,
+            "y": 0,
+            "sig": "46360|437603.2221"
+          },
+          "roof": {
+            "vis": true,
+            "y": 0,
+            "sig": "7536|1150267.8849"
+          },
+          "dome": {
+            "vis": true,
+            "y": 0,
+            "sig": "1096|46315.4494"
+          },
+          "slide": {
+            "vis": true,
+            "y": 0,
+            "sig": "15051|2441957.7627"
+          },
+          "minarets": {
+            "vis": true,
+            "y": 0,
+            "sig": "7690|1836857.7956"
+          },
+          "umbrellas": {
+            "vis": true,
+            "y": 0,
+            "sig": "1120|152914.2099"
+          },
+          "city": {
+            "vis": true,
+            "y": 0,
+            "sig": "465|-385113.0088"
+          }
+        },
+        "umbrellas": {
+          "built": true,
+          "visible": true,
+          "count": 8,
+          "open": 1,
+          "parent": "Group",
+          "first": [
+            -30,
+            15.399999618530273,
+            37
+          ],
+          "frustumCulled": false
+        },
+        "cam": {
+          "fov": 36,
+          "aspect": 1.6,
+          "p": [
+            37.6,
+            33.7,
+            -43.7
+          ],
+          "l": [
+            17.5,
+            27,
+            -9
+          ],
+          "mode": "orbit",
+          "tgt": [
+            17.5,
+            27,
+            -9
+          ],
+          "r": 40.7,
+          "az": -1.05,
+          "pol": 1.41,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4,
+            "rMax": 397,
+            "pan": 336,
+            "yClear": 0.9
+          }
+        }
+      },
+      "consoleErrors": []
+    },
+    {
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "u": 0.15,
+      "plate": "mosque/present-0_15-portrait.jpg",
+      "metrics": {
+        "info": {
+          "calls": 31,
+          "tris": 286244,
+          "geoms": 42
+        },
+        "chamber": {
+          "inside": false,
+          "at": [
+            245.65,
+            120.83,
+            -217.61
+          ],
+          "centre": [
+            17.5,
+            2,
+            -10
+          ],
+          "look": [
+            0,
+            25,
+            43.3
+          ],
+          "mode": "orbit",
+          "keepOut": 6
+        },
+        "parts": {
+          "floor": {
+            "vis": true,
+            "y": 0,
+            "sig": "120|605.0502"
+          },
+          "plaza": {
+            "vis": true,
+            "y": 0,
+            "sig": "120|8585.6003"
+          },
+          "court": {
+            "vis": true,
+            "y": 0,
+            "sig": "24|2285.1000"
+          },
+          "halls": {
+            "vis": true,
+            "y": 0,
+            "sig": "144|13598.6000"
+          },
+          "trace": {
+            "vis": true,
+            "y": 0,
+            "sig": "960|24214.4002"
+          },
+          "wall-s": {
+            "vis": true,
+            "y": 0,
+            "sig": "1828|-71899.1166"
+          },
+          "wall-n": {
+            "vis": true,
+            "y": 0,
+            "sig": "2057|701027.2945"
+          },
+          "wall-w": {
+            "vis": true,
+            "y": 0,
+            "sig": "1913|86384.5995"
+          },
+          "wall-e": {
+            "vis": true,
+            "y": 0,
+            "sig": "1913|489956.5988"
+          },
+          "arcade": {
+            "vis": true,
+            "y": 0,
+            "sig": "169425|16824285.7361"
+          },
+          "chamber": {
+            "vis": true,
+            "y": 0,
+            "sig": "528|-3748.8201"
+          },
+          "suffah": {
+            "vis": true,
+            "y": 0,
+            "sig": "208|62825.4503"
+          },
+          "minbar": {
+            "vis": true,
+            "y": 0,
+            "sig": "144|-6427.3000"
+          },
+          "figures": {
+            "vis": true,
+            "y": 0,
+            "sig": "46360|437603.2221"
+          },
+          "roof": {
+            "vis": true,
+            "y": 0,
+            "sig": "7536|1150267.8849"
+          },
+          "dome": {
+            "vis": true,
+            "y": 0,
+            "sig": "1096|46315.4494"
+          },
+          "slide": {
+            "vis": true,
+            "y": 0,
+            "sig": "15051|2441957.7627"
+          },
+          "minarets": {
+            "vis": true,
+            "y": 0,
+            "sig": "7690|1836857.7956"
+          },
+          "umbrellas": {
+            "vis": true,
+            "y": 0,
+            "sig": "1120|152914.2099"
+          },
+          "city": {
+            "vis": true,
+            "y": 0,
+            "sig": "465|-385113.0088"
+          }
+        },
+        "umbrellas": {
+          "built": true,
+          "visible": true,
+          "count": 8,
+          "open": 0,
+          "parent": "Group",
+          "first": [
+            -30,
+            20.899999618530273,
+            37
+          ],
+          "frustumCulled": false
+        },
+        "cam": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            245.7,
+            120.8,
+            -217.6
+          ],
+          "l": [
+            0,
+            25,
+            43.3
+          ],
+          "mode": "orbit",
+          "tgt": [
+            0,
+            25,
+            43.3
+          ],
+          "r": 371,
+          "az": -0.82,
+          "pol": 1.31,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4,
+            "rMax": 397,
+            "pan": 336,
+            "yClear": 0.9
+          }
+        }
+      },
+      "consoleErrors": []
+    },
+    {
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "u": 0.3,
+      "plate": "mosque/present-0_3-portrait.jpg",
+      "metrics": {
+        "info": {
+          "calls": 31,
+          "tris": 286244,
+          "geoms": 42
+        },
+        "chamber": {
+          "inside": false,
+          "at": [
+            231.3,
+            113.65,
+            -205.22
+          ],
+          "centre": [
+            17.5,
+            2,
+            -10
+          ],
+          "look": [
+            0,
+            26,
+            44.6
+          ],
+          "mode": "orbit",
+          "keepOut": 6
+        },
+        "parts": {
+          "floor": {
+            "vis": true,
+            "y": 0,
+            "sig": "120|605.0502"
+          },
+          "plaza": {
+            "vis": true,
+            "y": 0,
+            "sig": "120|8585.6003"
+          },
+          "court": {
+            "vis": true,
+            "y": 0,
+            "sig": "24|2285.1000"
+          },
+          "halls": {
+            "vis": true,
+            "y": 0,
+            "sig": "144|13598.6000"
+          },
+          "trace": {
+            "vis": true,
+            "y": 0,
+            "sig": "960|24214.4002"
+          },
+          "wall-s": {
+            "vis": true,
+            "y": 0,
+            "sig": "1828|-71899.1166"
+          },
+          "wall-n": {
+            "vis": true,
+            "y": 0,
+            "sig": "2057|701027.2945"
+          },
+          "wall-w": {
+            "vis": true,
+            "y": 0,
+            "sig": "1913|86384.5995"
+          },
+          "wall-e": {
+            "vis": true,
+            "y": 0,
+            "sig": "1913|489956.5988"
+          },
+          "arcade": {
+            "vis": true,
+            "y": 0,
+            "sig": "169425|16824285.7361"
+          },
+          "chamber": {
+            "vis": true,
+            "y": 0,
+            "sig": "528|-3748.8201"
+          },
+          "suffah": {
+            "vis": true,
+            "y": 0,
+            "sig": "208|62825.4503"
+          },
+          "minbar": {
+            "vis": true,
+            "y": 0,
+            "sig": "144|-6427.3000"
+          },
+          "figures": {
+            "vis": true,
+            "y": 0,
+            "sig": "46360|437603.2221"
+          },
+          "roof": {
+            "vis": true,
+            "y": 0,
+            "sig": "7536|1150267.8849"
+          },
+          "dome": {
+            "vis": true,
+            "y": 0,
+            "sig": "1096|46315.4494"
+          },
+          "slide": {
+            "vis": true,
+            "y": 0,
+            "sig": "15051|2441957.7627"
+          },
+          "minarets": {
+            "vis": true,
+            "y": 0,
+            "sig": "7690|1836857.7956"
+          },
+          "umbrellas": {
+            "vis": true,
+            "y": 0,
+            "sig": "1120|152914.2099"
+          },
+          "city": {
+            "vis": true,
+            "y": 0,
+            "sig": "465|-385113.0088"
+          }
+        },
+        "umbrellas": {
+          "built": true,
+          "visible": true,
+          "count": 8,
+          "open": 0.558,
+          "parent": "Group",
+          "first": [
+            -30,
+            17.305158615112305,
+            37
+          ],
+          "frustumCulled": false
+        },
+        "cam": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            231.3,
+            113.7,
+            -205.2
+          ],
+          "l": [
+            0,
+            26,
+            44.6
+          ],
+          "mode": "orbit",
+          "tgt": [
+            0,
+            26,
+            44.6
+          ],
+          "r": 351.6,
+          "az": -0.82,
+          "pol": 1.32,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4,
+            "rMax": 397,
+            "pan": 336,
+            "yClear": 0.9
+          }
+        }
+      },
+      "consoleErrors": []
+    },
+    {
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "u": 0.5,
+      "plate": "mosque/present-0_5-portrait.jpg",
+      "metrics": {
+        "info": {
+          "calls": 28,
+          "tris": 284508,
+          "geoms": 42
+        },
+        "chamber": {
+          "inside": false,
+          "at": [
+            47.56,
+            41.63,
+            -55.56
+          ],
+          "centre": [
+            17.5,
+            2,
+            -10
+          ],
+          "look": [
+            17.5,
+            27,
+            -9
+          ],
+          "mode": "orbit",
+          "keepOut": 6
+        },
+        "parts": {
+          "floor": {
+            "vis": true,
+            "y": 0,
+            "sig": "120|605.0502"
+          },
+          "plaza": {
+            "vis": true,
+            "y": 0,
+            "sig": "120|8585.6003"
+          },
+          "court": {
+            "vis": true,
+            "y": 0,
+            "sig": "24|2285.1000"
+          },
+          "halls": {
+            "vis": true,
+            "y": 0,
+            "sig": "144|13598.6000"
+          },
+          "trace": {
+            "vis": true,
+            "y": 0,
+            "sig": "960|24214.4002"
+          },
+          "wall-s": {
+            "vis": true,
+            "y": 0,
+            "sig": "1828|-71899.1166"
+          },
+          "wall-n": {
+            "vis": true,
+            "y": 0,
+            "sig": "2057|701027.2945"
+          },
+          "wall-w": {
+            "vis": true,
+            "y": 0,
+            "sig": "1913|86384.5995"
+          },
+          "wall-e": {
+            "vis": true,
+            "y": 0,
+            "sig": "1913|489956.5988"
+          },
+          "arcade": {
+            "vis": true,
+            "y": 0,
+            "sig": "169425|16824285.7361"
+          },
+          "chamber": {
+            "vis": true,
+            "y": 0,
+            "sig": "528|-3748.8201"
+          },
+          "suffah": {
+            "vis": true,
+            "y": 0,
+            "sig": "208|62825.4503"
+          },
+          "minbar": {
+            "vis": true,
+            "y": 0,
+            "sig": "144|-6427.3000"
+          },
+          "figures": {
+            "vis": true,
+            "y": 0,
+            "sig": "46360|437603.2221"
+          },
+          "roof": {
+            "vis": true,
+            "y": 0,
+            "sig": "7536|1150267.8849"
+          },
+          "dome": {
+            "vis": true,
+            "y": 0,
+            "sig": "1096|46315.4494"
+          },
+          "slide": {
+            "vis": true,
+            "y": 0,
+            "sig": "15051|2441957.7627"
+          },
+          "minarets": {
+            "vis": true,
+            "y": 0,
+            "sig": "7690|1836857.7956"
+          },
+          "umbrellas": {
+            "vis": true,
+            "y": 0,
+            "sig": "1120|152914.2099"
+          },
+          "city": {
+            "vis": true,
+            "y": 0,
+            "sig": "465|-385113.0088"
+          }
+        },
+        "umbrellas": {
+          "built": true,
+          "visible": true,
+          "count": 8,
+          "open": 1,
+          "parent": "Group",
+          "first": [
+            -30,
+            15.399999618530273,
+            37
+          ],
+          "frustumCulled": false
+        },
+        "cam": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            47.6,
+            41.6,
+            -55.6
+          ],
+          "l": [
+            17.5,
+            27,
+            -9
+          ],
+          "mode": "orbit",
+          "tgt": [
+            17.5,
+            27,
+            -9
+          ],
+          "r": 57.3,
+          "az": -1,
+          "pol": 1.31,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4,
+            "rMax": 397,
+            "pan": 336,
+            "yClear": 0.9
+          }
+        }
+      },
+      "consoleErrors": []
+    }
+  ]
+}

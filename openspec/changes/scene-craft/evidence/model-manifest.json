@@ -322,7 +322,7 @@
       },
       "visualEvidence": "images/date-palm-comparison.png",
       "visualVerdict": "Each of the 70 frond cards was rebuilt from a 5x11 grid to 3x6, with sampled positions, normals, tangents and UVs retained. Trunk and relief were simplified more aggressively. Crown silhouette and field/portrait read remain intact; the 2,484-triangle alternative retains more trunk relief for only 19,036 extra bytes.",
-      "integration": "Private field-staged on Badr, the Hijrah and Khaybar with shared instancing; live adoption awaits owner/phone/regression gates.",
+      "integration": "Private field-staged on Badr, the Hijrah and Khaybar with shared instancing; the current candidate uses four static trunk/crown variants. Live adoption awaits owner/phone/regression gates.",
       "work": "third-party",
       "price": 0,
       "evaluated": {
@@ -356,8 +356,8 @@
         "attachmentNames": [
           "trunk-base"
         ],
-        "mergeTreatment": "Private field staging: four THREE.InstancedMesh batches for the four shared materials, keep=true, no dynamicRoot, no leaf animation and no alpha-foliage shadow casting. Staged counts and renderer costs are in the field evidence.",
-        "fieldEvidence": "landscape/review.md"
+        "mergeTreatment": "Private field staging: four deterministic static geometry variants, each with four THREE.InstancedMesh batches for the four shared materials (16 palm draws total), keep=true, no dynamicRoot, no leaf animation and no alpha-foliage shadow casting. Counts, variant distribution and renderer costs are in landscape/variant-review.md.",
+        "fieldEvidence": "landscape/variant-review.md"
       }
     }
   ],

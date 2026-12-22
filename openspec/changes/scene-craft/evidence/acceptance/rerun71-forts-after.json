@@ -1,0 +1,480 @@
+{
+  "sourceSha256": "b1df7c2c1f566353fbe198ab727e910c4ed946945745fb8aa4e6ebb95ab631dd",
+  "builderSha256": "cf9d14f4b0070693bf8480817d998a01a75e0828f73ec373c7c128b43dcc0001",
+  "probeSha256": "863d0595a804a16ce954c054a775e99e4ca90d77e7fd54fec9f03c12d200e986",
+  "head": "f184ffd394e73e06d184322331820478ea4e8393",
+  "rows": [
+    {
+      "fort": "naim",
+      "cameraKind": "close",
+      "viewport": {
+        "id": "desk",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "acceptance/rerun71-forts-after-naim-close-desk.jpg",
+      "camera": [
+        -74,
+        22.2,
+        44.05
+      ],
+      "target": [
+        -92,
+        13.2,
+        68.05
+      ],
+      "stats": {
+        "id": "naim",
+        "meshes": 13,
+        "triangles": 6960,
+        "vertices": 9367,
+        "position": [
+          -92,
+          10.2,
+          84
+        ]
+      },
+      "render": {
+        "calls": 112,
+        "tris": 1084034,
+        "geoms": 117
+      },
+      "consoleErrors": []
+    },
+    {
+      "fort": "zubair",
+      "cameraKind": "close",
+      "viewport": {
+        "id": "desk",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "acceptance/rerun71-forts-after-zubair-close-desk.jpg",
+      "camera": [
+        -26,
+        24.4,
+        49.875
+      ],
+      "target": [
+        -44,
+        15.4,
+        73.875
+      ],
+      "stats": {
+        "id": "zubair",
+        "meshes": 13,
+        "triangles": 5632,
+        "vertices": 7779,
+        "position": [
+          -44,
+          12.4,
+          92
+        ]
+      },
+      "render": {
+        "calls": 112,
+        "tris": 1084034,
+        "geoms": 117
+      },
+      "consoleErrors": []
+    },
+    {
+      "fort": "nizar",
+      "cameraKind": "close",
+      "viewport": {
+        "id": "desk",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "acceptance/rerun71-forts-after-nizar-close-desk.jpg",
+      "camera": [
+        62,
+        25.4,
+        50.599999999999994
+      ],
+      "target": [
+        44,
+        16.4,
+        74.6
+      ],
+      "stats": {
+        "id": "nizar",
+        "meshes": 13,
+        "triangles": 7008,
+        "vertices": 9463,
+        "position": [
+          44,
+          13.4,
+          92
+        ]
+      },
+      "render": {
+        "calls": 113,
+        "tris": 1084754,
+        "geoms": 117
+      },
+      "consoleErrors": []
+    },
+    {
+      "fort": "qamus",
+      "cameraKind": "close",
+      "viewport": {
+        "id": "desk",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "acceptance/rerun71-forts-after-qamus-close-desk.jpg",
+      "camera": [
+        112,
+        17.4,
+        20.25
+      ],
+      "target": [
+        94,
+        8.4,
+        44.25
+      ],
+      "stats": {
+        "id": "qamus",
+        "meshes": 13,
+        "triangles": 5776,
+        "vertices": 8067,
+        "position": [
+          94,
+          5.4,
+          66
+        ]
+      },
+      "render": {
+        "calls": 113,
+        "tris": 1084754,
+        "geoms": 117
+      },
+      "consoleErrors": []
+    },
+    {
+      "fort": "qamus",
+      "cameraKind": "capture-open",
+      "viewport": {
+        "id": "desk",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "acceptance/rerun71-forts-after-qamus-open-desk.jpg",
+      "qamus": {
+        "captured": false,
+        "gateOpen": true
+      },
+      "render": {
+        "calls": 135,
+        "tris": 1081530,
+        "geoms": 162
+      },
+      "consoleErrors": []
+    },
+    {
+      "fort": "chain",
+      "cameraKind": "authored-field",
+      "viewport": {
+        "id": "desk",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "acceptance/rerun71-forts-after-chain-desk.jpg",
+      "stats": [
+        {
+          "id": "naim",
+          "meshes": 13,
+          "triangles": 6960,
+          "vertices": 9367,
+          "position": [
+            -92,
+            10.2,
+            84
+          ]
+        },
+        {
+          "id": "zubair",
+          "meshes": 13,
+          "triangles": 5632,
+          "vertices": 7779,
+          "position": [
+            -44,
+            12.4,
+            92
+          ]
+        },
+        {
+          "id": "nizar",
+          "meshes": 13,
+          "triangles": 7008,
+          "vertices": 9463,
+          "position": [
+            44,
+            13.4,
+            92
+          ]
+        },
+        {
+          "id": "qamus",
+          "meshes": 13,
+          "triangles": 5776,
+          "vertices": 8067,
+          "position": [
+            94,
+            5.4,
+            66
+          ]
+        }
+      ],
+      "render": {
+        "calls": 110,
+        "tris": 1079024,
+        "geoms": 162
+      },
+      "consoleErrors": []
+    },
+    {
+      "fort": "naim",
+      "cameraKind": "close",
+      "viewport": {
+        "id": "phone",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "acceptance/rerun71-forts-after-naim-close-phone.jpg",
+      "camera": [
+        -74,
+        22.2,
+        44.05
+      ],
+      "target": [
+        -92,
+        13.2,
+        68.05
+      ],
+      "stats": {
+        "id": "naim",
+        "meshes": 13,
+        "triangles": 6960,
+        "vertices": 9367,
+        "position": [
+          -92,
+          10.2,
+          84
+        ]
+      },
+      "render": {
+        "calls": 112,
+        "tris": 1077314,
+        "geoms": 117
+      },
+      "consoleErrors": []
+    },
+    {
+      "fort": "zubair",
+      "cameraKind": "close",
+      "viewport": {
+        "id": "phone",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "acceptance/rerun71-forts-after-zubair-close-phone.jpg",
+      "camera": [
+        -26,
+        24.4,
+        49.875
+      ],
+      "target": [
+        -44,
+        15.4,
+        73.875
+      ],
+      "stats": {
+        "id": "zubair",
+        "meshes": 13,
+        "triangles": 5632,
+        "vertices": 7779,
+        "position": [
+          -44,
+          12.4,
+          92
+        ]
+      },
+      "render": {
+        "calls": 112,
+        "tris": 1077314,
+        "geoms": 117
+      },
+      "consoleErrors": []
+    },
+    {
+      "fort": "nizar",
+      "cameraKind": "close",
+      "viewport": {
+        "id": "phone",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "acceptance/rerun71-forts-after-nizar-close-phone.jpg",
+      "camera": [
+        62,
+        25.4,
+        50.599999999999994
+      ],
+      "target": [
+        44,
+        16.4,
+        74.6
+      ],
+      "stats": {
+        "id": "nizar",
+        "meshes": 13,
+        "triangles": 7008,
+        "vertices": 9463,
+        "position": [
+          44,
+          13.4,
+          92
+        ]
+      },
+      "render": {
+        "calls": 113,
+        "tris": 1078034,
+        "geoms": 117
+      },
+      "consoleErrors": []
+    },
+    {
+      "fort": "qamus",
+      "cameraKind": "close",
+      "viewport": {
+        "id": "phone",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "acceptance/rerun71-forts-after-qamus-close-phone.jpg",
+      "camera": [
+        112,
+        17.4,
+        20.25
+      ],
+      "target": [
+        94,
+        8.4,
+        44.25
+      ],
+      "stats": {
+        "id": "qamus",
+        "meshes": 13,
+        "triangles": 5776,
+        "vertices": 8067,
+        "position": [
+          94,
+          5.4,
+          66
+        ]
+      },
+      "render": {
+        "calls": 113,
+        "tris": 1078034,
+        "geoms": 117
+      },
+      "consoleErrors": []
+    },
+    {
+      "fort": "qamus",
+      "cameraKind": "capture-open",
+      "viewport": {
+        "id": "phone",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "acceptance/rerun71-forts-after-qamus-open-phone.jpg",
+      "qamus": {
+        "captured": false,
+        "gateOpen": true
+      },
+      "render": {
+        "calls": 134,
+        "tris": 1074090,
+        "geoms": 162
+      },
+      "consoleErrors": []
+    },
+    {
+      "fort": "chain",
+      "cameraKind": "authored-field",
+      "viewport": {
+        "id": "phone",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "acceptance/rerun71-forts-after-chain-phone.jpg",
+      "stats": [
+        {
+          "id": "naim",
+          "meshes": 13,
+          "triangles": 6960,
+          "vertices": 9367,
+          "position": [
+            -92,
+            10.2,
+            84
+          ]
+        },
+        {
+          "id": "zubair",
+          "meshes": 13,
+          "triangles": 5632,
+          "vertices": 7779,
+          "position": [
+            -44,
+            12.4,
+            92
+          ]
+        },
+        {
+          "id": "nizar",
+          "meshes": 13,
+          "triangles": 7008,
+          "vertices": 9463,
+          "position": [
+            44,
+            13.4,
+            92
+          ]
+        },
+        {
+          "id": "qamus",
+          "meshes": 13,
+          "triangles": 5776,
+          "vertices": 8067,
+          "position": [
+            94,
+            5.4,
+            66
+          ]
+        }
+      ],
+      "render": {
+        "calls": 112,
+        "tris": 1072496,
+        "geoms": 162
+      },
+      "consoleErrors": []
+    }
+  ]
+}

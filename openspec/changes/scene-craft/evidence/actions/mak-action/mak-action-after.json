@@ -1,0 +1,7181 @@
+{
+  "mode": "after",
+  "sourceSha256": "9d4b84303d6d85408c539179a0838c5043a047d3dd89d49a3408236742aacded",
+  "engineSha256": "89172848acfe91c7575f156366b93d24a441e3290c06665f81e51c16adc40a5e",
+  "candidate": "private copy-only candidate",
+  "rows": [
+    {
+      "beat": "entry-columns",
+      "ledger": "MAK-010/011/012",
+      "phase": 3,
+      "t": 0.1,
+      "pass": "field",
+      "viewport": "desktop",
+      "plate": "mak-action/mak-action-after-entry-columns-field-desktop.jpg",
+      "metrics": {
+        "m": {
+          "id": "entry-columns",
+          "ledger": "MAK-010/011/012",
+          "phase": 3,
+          "t": 0.1,
+          "label": "the columns take their roads at dawn"
+        },
+        "camera": {
+          "fov": 36,
+          "aspect": 1.6,
+          "p": [
+            -60.2,
+            9.7,
+            199.6
+          ],
+          "l": [
+            -33.3,
+            5.2,
+            171.1
+          ],
+          "mode": "orbit",
+          "tgt": [
+            -33.3,
+            5.2,
+            171.1
+          ],
+          "r": 39.5,
+          "az": 2.33,
+          "pol": 1.46,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "colUpper",
+          "p": [
+            -33.99696280806617,
+            0.0018452849642378976,
+            187.9544421209926
+          ],
+          "count": 680,
+          "visible": true,
+          "ndc": {
+            "x": 0.775,
+            "y": -0.743,
+            "z": 0.993
+          },
+          "screen": {
+            "x": 1277.9,
+            "y": 784.3
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "the columns take their roads at dawn",
+          "visibility": "visible",
+          "opacity": "1",
+          "left": "896.8px",
+          "top": "108.9px"
+        },
+        "phaseNow": {
+          "i": 3,
+          "t": 0.10000000000000009
+        },
+        "crowd": {
+          "ph": 3,
+          "frac": 0.3625,
+          "total": 112,
+          "fight": 0.04,
+          "disp": 0.3,
+          "marching": true,
+          "marchK": 0.10263689580866875,
+          "gaitHz": 1,
+          "gaitAmp": 0.42,
+          "leanRun": 0,
+          "lod": false
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 0,
+          "touched": 0,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 680,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 175,
+          "tris": 1654302,
+          "geoms": 207
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "entry-banner",
+      "ledger": "MAK-013",
+      "phase": 3,
+      "t": 0.32,
+      "pass": "field",
+      "viewport": "desktop",
+      "plate": "mak-action/mak-action-after-entry-banner-field-desktop.jpg",
+      "metrics": {
+        "m": {
+          "id": "entry-banner",
+          "ledger": "MAK-013",
+          "phase": 3,
+          "t": 0.32,
+          "label": "the white banner is fixed at al-Ḥajūn"
+        },
+        "camera": {
+          "fov": 36,
+          "aspect": 1.6,
+          "p": [
+            -65,
+            15.7,
+            207.6
+          ],
+          "l": [
+            -31.7,
+            5.6,
+            155.9
+          ],
+          "mode": "orbit",
+          "tgt": [
+            -31.7,
+            5.6,
+            155.9
+          ],
+          "r": 62.4,
+          "az": 2.14,
+          "pol": 1.41,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "stationStd",
+          "p": [
+            -28,
+            0.005442480022025036,
+            80
+          ],
+          "visible": true,
+          "ndc": {
+            "x": -0.57,
+            "y": 0.125,
+            "z": 0.999
+          },
+          "screen": {
+            "x": 309.6,
+            "y": 393.8
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "the white banner is fixed at al-Ḥajūn",
+          "visibility": "visible",
+          "opacity": "1",
+          "left": "302.7px",
+          "top": "252px"
+        },
+        "phaseNow": {
+          "i": 3,
+          "t": 0.31999999999999984
+        },
+        "crowd": {
+          "ph": 3,
+          "frac": 0.3939285714285714,
+          "total": 112,
+          "fight": 0.04,
+          "disp": 0.3,
+          "marching": true,
+          "marchK": 1,
+          "gaitHz": 1,
+          "gaitAmp": 0.42,
+          "leanRun": 0,
+          "lod": false
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 0,
+          "touched": 0,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 680,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 188,
+          "tris": 1655950,
+          "geoms": 211
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "entry-pass",
+      "ledger": "MAK-012",
+      "phase": 3,
+      "t": 0.78,
+      "pass": "field",
+      "viewport": "desktop",
+      "plate": "mak-action/mak-action-after-entry-pass-field-desktop.jpg",
+      "metrics": {
+        "m": {
+          "id": "entry-pass",
+          "ledger": "MAK-012",
+          "phase": 3,
+          "t": 0.78,
+          "label": "the upper pass · the Prophet (PBUH) enters on al-Qaṣwāʾ"
+        },
+        "camera": {
+          "fov": 36,
+          "aspect": 1.6,
+          "p": [
+            -18.1,
+            8.5,
+            109.9
+          ],
+          "l": [
+            -17.8,
+            4.5,
+            49.4
+          ],
+          "mode": "orbit",
+          "tgt": [
+            -17.8,
+            4.5,
+            49.4
+          ],
+          "r": 60.6,
+          "az": 1.58,
+          "pol": 1.5,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "colUpper",
+          "p": [
+            -30.06667243733134,
+            0.005639063841342996,
+            129.0000865599701
+          ],
+          "count": 680,
+          "visible": true,
+          "ndc": {
+            "x": 1.232,
+            "y": 1.616,
+            "z": 1.011
+          },
+          "screen": {
+            "x": 1607.3,
+            "y": -277.2
+          },
+          "inFrame": false
+        },
+        "label": {
+          "text": "the upper pass · the Prophet (PBUH) enters on al-Qaṣwāʾ",
+          "visibility": "hidden",
+          "opacity": "1",
+          "left": "1150.2px",
+          "top": "536.7px"
+        },
+        "phaseNow": {
+          "i": 3,
+          "t": 0.7800000000000002
+        },
+        "crowd": {
+          "ph": 3,
+          "frac": 0.4596428571428572,
+          "total": 112,
+          "fight": 0.04,
+          "disp": 0.3,
+          "marching": true,
+          "marchK": 0.2627504532701893,
+          "gaitHz": 1,
+          "gaitAmp": 0.42,
+          "leanRun": 0,
+          "lod": false
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 0,
+          "touched": 0,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 680,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 182,
+          "tris": 1654834,
+          "geoms": 214
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "khandama-diehards",
+      "ledger": "MAK-014",
+      "phase": 4,
+      "t": 0.1,
+      "pass": "field",
+      "viewport": "desktop",
+      "plate": "mak-action/mak-action-after-khandama-diehards-field-desktop.jpg",
+      "metrics": {
+        "m": {
+          "id": "khandama-diehards",
+          "ledger": "MAK-014",
+          "phase": 4,
+          "t": 0.1,
+          "label": "the die-hards stand at al-Khandamah"
+        },
+        "camera": {
+          "fov": 36,
+          "aspect": 1.6,
+          "p": [
+            11.5,
+            3.6,
+            -56.6
+          ],
+          "l": [
+            11.5,
+            1.5,
+            -80.2
+          ],
+          "mode": "orbit",
+          "tgt": [
+            11.5,
+            1.5,
+            -80.2
+          ],
+          "r": 23.7,
+          "az": 1.57,
+          "pol": 1.48,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "diehards",
+          "p": [
+            12,
+            0,
+            -78
+          ],
+          "count": 80,
+          "visible": true,
+          "ndc": {
+            "x": 0.044,
+            "y": -0.239,
+            "z": 0.991
+          },
+          "screen": {
+            "x": 752,
+            "y": 557.3
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "the die-hards stand at al-Khandamah",
+          "visibility": "visible",
+          "opacity": "1",
+          "left": "772.3px",
+          "top": "198.3px"
+        },
+        "phaseNow": {
+          "i": 4,
+          "t": 0.10000000000000024
+        },
+        "crowd": {
+          "ph": 4,
+          "frac": 0.5017857142857143,
+          "total": 112,
+          "fight": 0.1,
+          "disp": 0.56,
+          "marching": true,
+          "marchK": 1,
+          "gaitHz": 1,
+          "gaitAmp": 0.42,
+          "leanRun": 0,
+          "lod": false
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 0,
+          "touched": 0,
+          "diehards": 80,
+          "dieVisible": true,
+          "colUpper": 680,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 109,
+          "tris": 1697454,
+          "geoms": 227
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "khandama-martyrs",
+      "ledger": "MAK-014/015",
+      "phase": 4,
+      "t": 0.32,
+      "pass": "field",
+      "viewport": "desktop",
+      "plate": "mak-action/mak-action-after-khandama-martyrs-field-desktop.jpg",
+      "metrics": {
+        "m": {
+          "id": "khandama-martyrs",
+          "ledger": "MAK-014/015",
+          "phase": 4,
+          "t": 0.32,
+          "label": "two of Khālid’s horse are martyred"
+        },
+        "camera": {
+          "fov": 36,
+          "aspect": 1.6,
+          "p": [
+            11.5,
+            3.5,
+            -57.9
+          ],
+          "l": [
+            11.5,
+            1.5,
+            -80.6
+          ],
+          "mode": "orbit",
+          "tgt": [
+            11.5,
+            1.5,
+            -80.6
+          ],
+          "r": 22.8,
+          "az": 1.57,
+          "pol": 1.48,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "martyrsGroup",
+          "p": [
+            0,
+            0,
+            0
+          ],
+          "visible": true,
+          "ndc": {
+            "x": 0.385,
+            "y": 0.458,
+            "z": 1.004
+          },
+          "screen": {
+            "x": 997.5,
+            "y": 243.7
+          },
+          "inFrame": false
+        },
+        "label": {
+          "text": "two of Khālid’s horse are martyred",
+          "visibility": "visible",
+          "opacity": "1",
+          "left": "685.3px",
+          "top": "305px"
+        },
+        "phaseNow": {
+          "i": 4,
+          "t": 0.3200000000000003
+        },
+        "crowd": {
+          "ph": 4,
+          "frac": 0.5253571428571429,
+          "total": 112,
+          "fight": 0.66,
+          "disp": 0.56,
+          "marching": true,
+          "marchK": 1,
+          "gaitHz": 1,
+          "gaitAmp": 0.42,
+          "leanRun": 0,
+          "lod": false
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 0,
+          "touched": 0,
+          "diehards": 80,
+          "dieVisible": true,
+          "colUpper": 680,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 109,
+          "tris": 1697454,
+          "geoms": 227
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "khandama-differ",
+      "ledger": "MAK-015",
+      "phase": 4,
+      "t": 0.55,
+      "pass": "field",
+      "viewport": "desktop",
+      "plate": "mak-action/mak-action-after-khandama-differ-field-desktop.jpg",
+      "metrics": {
+        "m": {
+          "id": "khandama-differ",
+          "ledger": "MAK-015",
+          "phase": 4,
+          "t": 0.55,
+          "label": "reports differ on the dead"
+        },
+        "camera": {
+          "fov": 36,
+          "aspect": 1.6,
+          "p": [
+            11.5,
+            3.4,
+            -59.3
+          ],
+          "l": [
+            11.5,
+            1.4,
+            -81.1
+          ],
+          "mode": "orbit",
+          "tgt": [
+            11.5,
+            1.4,
+            -81.1
+          ],
+          "r": 21.9,
+          "az": 1.57,
+          "pol": 1.48,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "diehards",
+          "p": [
+            12,
+            0,
+            -78
+          ],
+          "count": 80,
+          "visible": true,
+          "ndc": {
+            "x": 0.051,
+            "y": -0.279,
+            "z": 0.99
+          },
+          "screen": {
+            "x": 756.6,
+            "y": 575.4
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "reports differ on the dead",
+          "visibility": "visible",
+          "opacity": "1",
+          "left": "627.7px",
+          "top": "251.7px"
+        },
+        "phaseNow": {
+          "i": 4,
+          "t": 0.5500000000000007
+        },
+        "crowd": {
+          "ph": 4,
+          "frac": 0.55,
+          "total": 112,
+          "fight": 0.66,
+          "disp": 0.56,
+          "marching": true,
+          "marchK": 1,
+          "gaitHz": 1,
+          "gaitAmp": 0.42,
+          "leanRun": 0,
+          "lod": false
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 0,
+          "touched": 0,
+          "diehards": 80,
+          "dieVisible": true,
+          "colUpper": 680,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 109,
+          "tris": 1697454,
+          "geoms": 227
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "khandama-selfdefence",
+      "ledger": "MAK-016",
+      "phase": 4,
+      "t": 0.72,
+      "pass": "field",
+      "viewport": "desktop",
+      "plate": "mak-action/mak-action-after-khandama-selfdefence-field-desktop.jpg",
+      "metrics": {
+        "m": {
+          "id": "khandama-selfdefence",
+          "ledger": "MAK-016",
+          "phase": 4,
+          "t": 0.72,
+          "label": "no one fights except in self-defence"
+        },
+        "camera": {
+          "fov": 36,
+          "aspect": 1.6,
+          "p": [
+            11.5,
+            3.3,
+            -60.3
+          ],
+          "l": [
+            11.5,
+            1.4,
+            -81.4
+          ],
+          "mode": "orbit",
+          "tgt": [
+            11.5,
+            1.4,
+            -81.4
+          ],
+          "r": 21.2,
+          "az": 1.57,
+          "pol": 1.48,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "diehards",
+          "p": [
+            12,
+            0,
+            -78
+          ],
+          "count": 80,
+          "visible": true,
+          "ndc": {
+            "x": 0.054,
+            "y": -0.297,
+            "z": 0.989
+          },
+          "screen": {
+            "x": 758.7,
+            "y": 583.6
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "no one fights except in self-defence",
+          "visibility": "visible",
+          "opacity": "1",
+          "left": "653.9px",
+          "top": "251.7px"
+        },
+        "phaseNow": {
+          "i": 4,
+          "t": 0.7199999999999994
+        },
+        "crowd": {
+          "ph": 4,
+          "frac": 0.5682142857142857,
+          "total": 112,
+          "fight": 0.1,
+          "disp": 0.56,
+          "marching": true,
+          "marchK": 0.9054985507551586,
+          "gaitHz": 1,
+          "gaitAmp": 0.42,
+          "leanRun": 0,
+          "lod": false
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 0,
+          "touched": 0,
+          "diehards": 80,
+          "dieVisible": true,
+          "colUpper": 680,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 109,
+          "tris": 1697454,
+          "geoms": 227
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "house-idols",
+      "ledger": "MAK-018",
+      "phase": 5,
+      "t": 0.18,
+      "pass": "field",
+      "viewport": "desktop",
+      "plate": "mak-action/mak-action-after-house-idols-field-desktop.jpg",
+      "metrics": {
+        "m": {
+          "id": "house-idols",
+          "ledger": "MAK-018",
+          "phase": 5,
+          "t": 0.18,
+          "label": "the House · the idols are brought down"
+        },
+        "camera": {
+          "fov": 36,
+          "aspect": 1.6,
+          "p": [
+            28.3,
+            15.8,
+            45.3
+          ],
+          "l": [
+            0,
+            6.2,
+            0
+          ],
+          "mode": "orbit",
+          "tgt": [
+            0,
+            6.2,
+            0
+          ],
+          "r": 54.3,
+          "az": 1.01,
+          "pol": 1.39,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "idols",
+          "p": [
+            0,
+            0,
+            0
+          ],
+          "visible": true,
+          "n": 24,
+          "fallen": 0,
+          "touched": 3,
+          "ndc": {
+            "x": 0,
+            "y": -0.338,
+            "z": 0.997
+          },
+          "screen": {
+            "x": 720,
+            "y": 602.1
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "the House · the idols are brought down",
+          "visibility": "visible",
+          "opacity": "1",
+          "left": "513.4px",
+          "top": "220.3px"
+        },
+        "phaseNow": {
+          "i": 5,
+          "t": 0.18000000000000013
+        },
+        "crowd": {
+          "ph": 5,
+          "frac": 0.6255357142857143,
+          "total": 112,
+          "fight": 0.02,
+          "disp": 0.26,
+          "marching": false,
+          "marchK": 0.3198136490374823,
+          "gaitHz": 1,
+          "gaitAmp": 0.06,
+          "leanRun": 0,
+          "lod": false
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 0,
+          "touched": 3,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 680,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 141,
+          "tris": 1651668,
+          "geoms": 227
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "house-count",
+      "ledger": "MAK-018",
+      "phase": 5,
+      "t": 0.35,
+      "pass": "field",
+      "viewport": "desktop",
+      "plate": "mak-action/mak-action-after-house-count-field-desktop.jpg",
+      "metrics": {
+        "m": {
+          "id": "house-count",
+          "ledger": "MAK-018",
+          "phase": 5,
+          "t": 0.35,
+          "label": "the sirah counts 360"
+        },
+        "camera": {
+          "fov": 36,
+          "aspect": 1.6,
+          "p": [
+            15.4,
+            17.5,
+            44.6
+          ],
+          "l": [
+            0,
+            6.3,
+            0
+          ],
+          "mode": "orbit",
+          "tgt": [
+            0,
+            6.3,
+            0
+          ],
+          "r": 48.5,
+          "az": 1.24,
+          "pol": 1.34,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "idols",
+          "p": [
+            0,
+            0,
+            0
+          ],
+          "visible": true,
+          "n": 24,
+          "fallen": 0,
+          "touched": 24,
+          "ndc": {
+            "x": 0,
+            "y": -0.381,
+            "z": 0.996
+          },
+          "screen": {
+            "x": 720,
+            "y": 621.3
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "the sirah counts 360",
+          "visibility": "visible",
+          "opacity": "1",
+          "left": "766.3px",
+          "top": "426.9px"
+        },
+        "phaseNow": {
+          "i": 5,
+          "t": 0.35000000000000014
+        },
+        "crowd": {
+          "ph": 5,
+          "frac": 0.6513392857142858,
+          "total": 112,
+          "fight": 0.02,
+          "disp": 0.26,
+          "marching": false,
+          "marchK": 1,
+          "gaitHz": 1,
+          "gaitAmp": 0.06,
+          "leanRun": 0,
+          "lod": false
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 0,
+          "touched": 24,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 680,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 143,
+          "tris": 1652308,
+          "geoms": 227
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "house-tawaf",
+      "ledger": "MAK-019",
+      "phase": 5,
+      "t": 0.68,
+      "pass": "field",
+      "viewport": "desktop",
+      "plate": "mak-action/mak-action-after-house-tawaf-field-desktop.jpg",
+      "metrics": {
+        "m": {
+          "id": "house-tawaf",
+          "ledger": "MAK-019",
+          "phase": 5,
+          "t": 0.68,
+          "label": "the tawāf · the corner is pointed to"
+        },
+        "camera": {
+          "fov": 36,
+          "aspect": 1.6,
+          "p": [
+            -9.6,
+            20.8,
+            43.3
+          ],
+          "l": [
+            0,
+            6.7,
+            0
+          ],
+          "mode": "orbit",
+          "tgt": [
+            0,
+            6.7,
+            0
+          ],
+          "r": 46.5,
+          "az": 1.79,
+          "pol": 1.26,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "kaabaCorner",
+          "p": [
+            5.7,
+            1.6,
+            6.2
+          ],
+          "visible": true,
+          "ndc": {
+            "x": 0.306,
+            "y": -0.446,
+            "z": 0.996
+          },
+          "screen": {
+            "x": 940.1,
+            "y": 650.7
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "the tawāf · the corner is pointed to",
+          "visibility": "visible",
+          "opacity": "1",
+          "left": "734.4px",
+          "top": "175.6px"
+        },
+        "phaseNow": {
+          "i": 5,
+          "t": 0.6800000000000002
+        },
+        "crowd": {
+          "ph": 5,
+          "frac": 0.7014285714285714,
+          "total": 112,
+          "fight": 0.02,
+          "disp": 0.26,
+          "marching": false,
+          "marchK": 0.7195807103343327,
+          "gaitHz": 1,
+          "gaitAmp": 0.06,
+          "leanRun": 0,
+          "lod": false
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 24,
+          "touched": 24,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 680,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 140,
+          "tris": 1652266,
+          "geoms": 227
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "call-adhan",
+      "ledger": "MAK-022",
+      "phase": 6,
+      "t": 0.08,
+      "pass": "field",
+      "viewport": "desktop",
+      "plate": "mak-action/mak-action-after-call-adhan-field-desktop.jpg",
+      "metrics": {
+        "m": {
+          "id": "call-adhan",
+          "ledger": "MAK-022",
+          "phase": 6,
+          "t": 0.08,
+          "label": "the adhān from the roof · reported"
+        },
+        "camera": {
+          "fov": 36,
+          "aspect": 1.6,
+          "p": [
+            15.3,
+            17.5,
+            20.2
+          ],
+          "l": [
+            3.7,
+            11.1,
+            1.6
+          ],
+          "mode": "orbit",
+          "tgt": [
+            3.7,
+            11.1,
+            1.6
+          ],
+          "r": 22.8,
+          "az": 1.01,
+          "pol": 1.28,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "callMarker",
+          "p": [
+            3.1920000000000006,
+            13.84,
+            0.744
+          ],
+          "visible": true,
+          "ndc": {
+            "x": 0.003,
+            "y": 0.389,
+            "z": 0.991
+          },
+          "screen": {
+            "x": 722,
+            "y": 274.9
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "the adhān from the roof · reported",
+          "visibility": "visible",
+          "opacity": "1",
+          "left": "593.6px",
+          "top": "190.1px"
+        },
+        "phaseNow": {
+          "i": 6,
+          "t": 0.0800000000000002
+        },
+        "crowd": {
+          "ph": 6,
+          "frac": 0.7607142857142858,
+          "total": 112,
+          "fight": 0.02,
+          "disp": 0.26,
+          "marching": false,
+          "marchK": 0,
+          "gaitHz": 1,
+          "gaitAmp": 0.06,
+          "leanRun": 0,
+          "lod": false
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 24,
+          "touched": 24,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 680,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 140,
+          "tris": 1824462,
+          "geoms": 235
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "call-key",
+      "ledger": "MAK-020",
+      "phase": 6,
+      "t": 0.27,
+      "pass": "field",
+      "viewport": "desktop",
+      "plate": "mak-action/mak-action-after-call-key-field-desktop.jpg",
+      "metrics": {
+        "m": {
+          "id": "call-key",
+          "ledger": "MAK-020",
+          "phase": 6,
+          "t": 0.27,
+          "label": "the key returns to ʿUthmān ibn Ṭalḥa (RA)"
+        },
+        "camera": {
+          "fov": 36,
+          "aspect": 1.6,
+          "p": [
+            13.8,
+            12.9,
+            18.3
+          ],
+          "l": [
+            4.9,
+            8,
+            3.8
+          ],
+          "mode": "orbit",
+          "tgt": [
+            4.9,
+            8,
+            3.8
+          ],
+          "r": 17.7,
+          "az": 1.02,
+          "pol": 1.29,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "keyGroup",
+          "p": [
+            7.4,
+            0.88,
+            8.4
+          ],
+          "visible": true,
+          "ndc": {
+            "x": -0.033,
+            "y": -1.741,
+            "z": 0.986
+          },
+          "screen": {
+            "x": 696.5,
+            "y": 1233.6
+          },
+          "inFrame": false
+        },
+        "label": {
+          "text": "the key returns to ʿUthmān ibn Ṭalḥa (RA)",
+          "visibility": "hidden",
+          "opacity": "1",
+          "left": "695.1px",
+          "top": "998.9px"
+        },
+        "phaseNow": {
+          "i": 6,
+          "t": 0.2699999999999998
+        },
+        "crowd": {
+          "ph": 6,
+          "frac": 0.7861607142857142,
+          "total": 112,
+          "fight": 0.02,
+          "disp": 0.26,
+          "marching": false,
+          "marchK": 0,
+          "gaitHz": 1,
+          "gaitAmp": 0.06,
+          "leanRun": 0,
+          "lod": false
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 24,
+          "touched": 24,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 680,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 144,
+          "tris": 1824358,
+          "geoms": 235
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "call-key-framed",
+      "ledger": "MAK-020",
+      "phase": 6,
+      "t": 0.66,
+      "pass": "field",
+      "viewport": "desktop",
+      "plate": "mak-action/mak-action-after-call-key-framed-field-desktop.jpg",
+      "metrics": {
+        "m": {
+          "id": "call-key-framed",
+          "ledger": "MAK-020",
+          "phase": 6,
+          "t": 0.66,
+          "label": "the camera reaches the key"
+        },
+        "camera": {
+          "fov": 36,
+          "aspect": 1.6,
+          "p": [
+            10,
+            15,
+            2
+          ],
+          "l": [
+            38,
+            7,
+            -28
+          ],
+          "mode": "orbit",
+          "tgt": [
+            38,
+            7,
+            -28
+          ],
+          "r": 41.8,
+          "az": 2.32,
+          "pol": 1.38,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "keyGroup",
+          "p": [
+            7.4,
+            0.88,
+            8.4
+          ],
+          "visible": true,
+          "ndc": {
+            "x": -1.306,
+            "y": 12.791,
+            "z": 1.055
+          },
+          "screen": {
+            "x": -220.4,
+            "y": -5306
+          },
+          "inFrame": false
+        },
+        "label": null,
+        "phaseNow": {
+          "i": 6,
+          "t": 0.6600000000000004
+        },
+        "crowd": {
+          "ph": 6,
+          "frac": 0.8383928571428572,
+          "total": 112,
+          "fight": 0.02,
+          "disp": 0.26,
+          "marching": false,
+          "marchK": 0,
+          "gaitHz": 1,
+          "gaitAmp": 0.06,
+          "leanRun": 0,
+          "lod": false
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 24,
+          "touched": 24,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 680,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 114,
+          "tris": 1824266,
+          "geoms": 235
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "call-pledge",
+      "ledger": "MAK-026",
+      "phase": 6,
+      "t": 0.8,
+      "pass": "field",
+      "viewport": "desktop",
+      "plate": "mak-action/mak-action-after-call-pledge-field-desktop.jpg",
+      "metrics": {
+        "m": {
+          "id": "call-pledge",
+          "ledger": "MAK-026",
+          "phase": 6,
+          "t": 0.8,
+          "label": "the pledge at Ṣafā · the men, then the women"
+        },
+        "camera": {
+          "fov": 36,
+          "aspect": 1.6,
+          "p": [
+            5.1,
+            17.5,
+            8.2
+          ],
+          "l": [
+            38.8,
+            7.2,
+            -28.8
+          ],
+          "mode": "orbit",
+          "tgt": [
+            38.8,
+            7.2,
+            -28.8
+          ],
+          "r": 51.1,
+          "az": 2.31,
+          "pol": 1.37,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "safaPeak",
+          "p": [
+            40.52034494818405,
+            10.37060135126114,
+            -30.807230093187528
+          ],
+          "visible": true,
+          "ndc": {
+            "x": -0.003,
+            "y": 0.21,
+            "z": 0.996
+          },
+          "screen": {
+            "x": 717.8,
+            "y": 355.3
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "the pledge at Ṣafā · the men, then the women",
+          "visibility": "visible",
+          "opacity": "1",
+          "left": "717.8px",
+          "top": "355.3px"
+        },
+        "phaseNow": {
+          "i": 6,
+          "t": 0.8
+        },
+        "crowd": {
+          "ph": 6,
+          "frac": 0.8571428571428571,
+          "total": 112,
+          "fight": 0.02,
+          "disp": 0.26,
+          "marching": false,
+          "marchK": 0,
+          "gaitHz": 1,
+          "gaitAmp": 0.06,
+          "leanRun": 0,
+          "lod": false
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 24,
+          "touched": 24,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 680,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 120,
+          "tris": 1824506,
+          "geoms": 235
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "entry-columns",
+      "ledger": "MAK-010/011/012",
+      "phase": 3,
+      "t": 0.1,
+      "pass": "close",
+      "viewport": "desktop",
+      "plate": "mak-action/mak-action-after-entry-columns-close-desktop.jpg",
+      "metrics": {
+        "m": {
+          "id": "entry-columns",
+          "ledger": "MAK-010/011/012",
+          "phase": 3,
+          "t": 0.1,
+          "label": "the columns take their roads at dawn"
+        },
+        "camera": {
+          "fov": 36,
+          "aspect": 1.6,
+          "p": [
+            -23,
+            3,
+            196
+          ],
+          "l": [
+            -34,
+            1.9,
+            188
+          ],
+          "mode": "orbit",
+          "tgt": [
+            -34,
+            1.9,
+            188
+          ],
+          "r": 13.6,
+          "az": 0.63,
+          "pol": 1.49,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "colUpper",
+          "p": [
+            -33.99696280806617,
+            0.0018452849642378976,
+            187.9544421209926
+          ],
+          "count": 680,
+          "visible": true,
+          "ndc": {
+            "x": 0,
+            "y": -0.422,
+            "z": 0.986
+          },
+          "screen": {
+            "x": 720,
+            "y": 639.9
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "the columns take their roads at dawn",
+          "visibility": "hidden",
+          "opacity": "1",
+          "left": "1322.3px",
+          "top": "-487.8px"
+        },
+        "phaseNow": {
+          "i": 3,
+          "t": 0.10000000000000009
+        },
+        "crowd": {
+          "ph": 3,
+          "frac": 0.3625,
+          "total": 112,
+          "fight": 0.04,
+          "disp": 0.3,
+          "marching": true,
+          "marchK": 0.10263689580866875,
+          "gaitHz": 1,
+          "gaitAmp": 0.42,
+          "leanRun": 0,
+          "lod": false
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 0,
+          "touched": 0,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 680,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 105,
+          "tris": 1650442,
+          "geoms": 235
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "entry-banner",
+      "ledger": "MAK-013",
+      "phase": 3,
+      "t": 0.32,
+      "pass": "close",
+      "viewport": "desktop",
+      "plate": "mak-action/mak-action-after-entry-banner-close-desktop.jpg",
+      "metrics": {
+        "m": {
+          "id": "entry-banner",
+          "ledger": "MAK-013",
+          "phase": 3,
+          "t": 0.32,
+          "label": "the white banner is fixed at al-Ḥajūn"
+        },
+        "camera": {
+          "fov": 36,
+          "aspect": 1.6,
+          "p": [
+            -9,
+            3.8,
+            94
+          ],
+          "l": [
+            -28,
+            4,
+            80
+          ],
+          "mode": "orbit",
+          "tgt": [
+            -28,
+            4,
+            80
+          ],
+          "r": 23.6,
+          "az": 0.64,
+          "pol": 1.54,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "stationStd",
+          "p": [
+            -28,
+            0.005442480022025036,
+            80
+          ],
+          "visible": true,
+          "ndc": {
+            "x": 0,
+            "y": -0.522,
+            "z": 0.992
+          },
+          "screen": {
+            "x": 720,
+            "y": 684.7
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "the white banner is fixed at al-Ḥajūn",
+          "visibility": "hidden",
+          "opacity": "1",
+          "left": "720px",
+          "top": "-25.9px"
+        },
+        "phaseNow": {
+          "i": 3,
+          "t": 0.31999999999999984
+        },
+        "crowd": {
+          "ph": 3,
+          "frac": 0.3939285714285714,
+          "total": 112,
+          "fight": 0.04,
+          "disp": 0.3,
+          "marching": true,
+          "marchK": 1,
+          "gaitHz": 1,
+          "gaitAmp": 0.42,
+          "leanRun": 0,
+          "lod": false
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 0,
+          "touched": 0,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 680,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 124,
+          "tris": 1652014,
+          "geoms": 235
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "entry-pass",
+      "ledger": "MAK-012",
+      "phase": 3,
+      "t": 0.78,
+      "pass": "close",
+      "viewport": "desktop",
+      "plate": "mak-action/mak-action-after-entry-pass-close-desktop.jpg",
+      "metrics": {
+        "m": {
+          "id": "entry-pass",
+          "ledger": "MAK-012",
+          "phase": 3,
+          "t": 0.78,
+          "label": "the upper pass · the Prophet (PBUH) enters on al-Qaṣwāʾ"
+        },
+        "camera": {
+          "fov": 36,
+          "aspect": 1.6,
+          "p": [
+            -21.1,
+            2.8,
+            138
+          ],
+          "l": [
+            -30.1,
+            1.9,
+            129
+          ],
+          "mode": "orbit",
+          "tgt": [
+            -30.1,
+            1.9,
+            129
+          ],
+          "r": 12.8,
+          "az": 0.79,
+          "pol": 1.5,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "colUpper",
+          "p": [
+            -30.06667243733134,
+            0.005639063841342996,
+            129.0000865599701
+          ],
+          "count": 680,
+          "visible": true,
+          "ndc": {
+            "x": 0,
+            "y": -0.451,
+            "z": 0.985
+          },
+          "screen": {
+            "x": 720,
+            "y": 653
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "the upper pass · the Prophet (PBUH) enters on al-Qaṣwāʾ",
+          "visibility": "hidden",
+          "opacity": "1",
+          "left": "5435.1px",
+          "top": "2686.6px"
+        },
+        "phaseNow": {
+          "i": 3,
+          "t": 0.7800000000000002
+        },
+        "crowd": {
+          "ph": 3,
+          "frac": 0.4596428571428572,
+          "total": 112,
+          "fight": 0.04,
+          "disp": 0.3,
+          "marching": true,
+          "marchK": 0.2627504532701893,
+          "gaitHz": 1,
+          "gaitAmp": 0.42,
+          "leanRun": 0,
+          "lod": false
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 0,
+          "touched": 0,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 680,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 110,
+          "tris": 1651562,
+          "geoms": 235
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "khandama-diehards",
+      "ledger": "MAK-014",
+      "phase": 4,
+      "t": 0.1,
+      "pass": "close",
+      "viewport": "desktop",
+      "plate": "mak-action/mak-action-after-khandama-diehards-close-desktop.jpg",
+      "metrics": {
+        "m": {
+          "id": "khandama-diehards",
+          "ledger": "MAK-014",
+          "phase": 4,
+          "t": 0.1,
+          "label": "the die-hards stand at al-Khandamah"
+        },
+        "camera": {
+          "fov": 36,
+          "aspect": 1.6,
+          "p": [
+            12,
+            2.6,
+            -58
+          ],
+          "l": [
+            12,
+            1.4,
+            -78
+          ],
+          "mode": "orbit",
+          "tgt": [
+            12,
+            1.4,
+            -78
+          ],
+          "r": 20,
+          "az": 1.57,
+          "pol": 1.51,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "diehards",
+          "p": [
+            12,
+            0,
+            -78
+          ],
+          "count": 80,
+          "visible": true,
+          "ndc": {
+            "x": 0,
+            "y": -0.214,
+            "z": 0.99
+          },
+          "screen": {
+            "x": 720,
+            "y": 546.2
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "the die-hards stand at al-Khandamah",
+          "visibility": "visible",
+          "opacity": "1",
+          "left": "720px",
+          "top": "109.2px"
+        },
+        "phaseNow": {
+          "i": 4,
+          "t": 0.10000000000000024
+        },
+        "crowd": {
+          "ph": 4,
+          "frac": 0.5017857142857143,
+          "total": 112,
+          "fight": 0.1,
+          "disp": 0.56,
+          "marching": true,
+          "marchK": 1,
+          "gaitHz": 1,
+          "gaitAmp": 0.42,
+          "leanRun": 0,
+          "lod": false
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 0,
+          "touched": 0,
+          "diehards": 80,
+          "dieVisible": true,
+          "colUpper": 680,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 109,
+          "tris": 1697454,
+          "geoms": 235
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "khandama-martyrs",
+      "ledger": "MAK-014/015",
+      "phase": 4,
+      "t": 0.32,
+      "pass": "close",
+      "viewport": "desktop",
+      "plate": "mak-action/mak-action-after-khandama-martyrs-close-desktop.jpg",
+      "metrics": {
+        "m": {
+          "id": "khandama-martyrs",
+          "ledger": "MAK-014/015",
+          "phase": 4,
+          "t": 0.32,
+          "label": "two of Khālid’s horse are martyred"
+        },
+        "camera": {
+          "fov": 36,
+          "aspect": 1.6,
+          "p": [
+            12,
+            2.4,
+            -64
+          ],
+          "l": [
+            11,
+            0.9,
+            -77
+          ],
+          "mode": "orbit",
+          "tgt": [
+            11,
+            0.9,
+            -77
+          ],
+          "r": 13.1,
+          "az": 1.49,
+          "pol": 1.46,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "martyrsGroup",
+          "p": [
+            0,
+            0,
+            0
+          ],
+          "visible": true,
+          "ndc": {
+            "x": 0.522,
+            "y": 0.474,
+            "z": 1.003
+          },
+          "screen": {
+            "x": 1095.7,
+            "y": 236.9
+          },
+          "inFrame": false
+        },
+        "label": {
+          "text": "two of Khālid’s horse are martyred",
+          "visibility": "visible",
+          "opacity": "1",
+          "left": "727.7px",
+          "top": "149.1px"
+        },
+        "phaseNow": {
+          "i": 4,
+          "t": 0.3200000000000003
+        },
+        "crowd": {
+          "ph": 4,
+          "frac": 0.5253571428571429,
+          "total": 112,
+          "fight": 0.66,
+          "disp": 0.56,
+          "marching": true,
+          "marchK": 1,
+          "gaitHz": 1,
+          "gaitAmp": 0.42,
+          "leanRun": 0,
+          "lod": false
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 0,
+          "touched": 0,
+          "diehards": 80,
+          "dieVisible": true,
+          "colUpper": 680,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 109,
+          "tris": 1697454,
+          "geoms": 235
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "khandama-differ",
+      "ledger": "MAK-015",
+      "phase": 4,
+      "t": 0.55,
+      "pass": "close",
+      "viewport": "desktop",
+      "plate": "mak-action/mak-action-after-khandama-differ-close-desktop.jpg",
+      "metrics": {
+        "m": {
+          "id": "khandama-differ",
+          "ledger": "MAK-015",
+          "phase": 4,
+          "t": 0.55,
+          "label": "reports differ on the dead"
+        },
+        "camera": {
+          "fov": 36,
+          "aspect": 1.6,
+          "p": [
+            8,
+            2.4,
+            -58
+          ],
+          "l": [
+            12,
+            1.1,
+            -78
+          ],
+          "mode": "orbit",
+          "tgt": [
+            12,
+            1.1,
+            -78
+          ],
+          "r": 20.4,
+          "az": 1.77,
+          "pol": 1.51,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "diehards",
+          "p": [
+            12,
+            0,
+            -78
+          ],
+          "count": 80,
+          "visible": true,
+          "ndc": {
+            "x": 0,
+            "y": -0.165,
+            "z": 0.99
+          },
+          "screen": {
+            "x": 720,
+            "y": 524.1
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "reports differ on the dead",
+          "visibility": "visible",
+          "opacity": "1",
+          "left": "559.8px",
+          "top": "233.1px"
+        },
+        "phaseNow": {
+          "i": 4,
+          "t": 0.5500000000000007
+        },
+        "crowd": {
+          "ph": 4,
+          "frac": 0.55,
+          "total": 112,
+          "fight": 0.66,
+          "disp": 0.56,
+          "marching": true,
+          "marchK": 1,
+          "gaitHz": 1,
+          "gaitAmp": 0.42,
+          "leanRun": 0,
+          "lod": false
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 0,
+          "touched": 0,
+          "diehards": 80,
+          "dieVisible": true,
+          "colUpper": 680,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 108,
+          "tris": 1696998,
+          "geoms": 235
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "khandama-selfdefence",
+      "ledger": "MAK-016",
+      "phase": 4,
+      "t": 0.72,
+      "pass": "close",
+      "viewport": "desktop",
+      "plate": "mak-action/mak-action-after-khandama-selfdefence-close-desktop.jpg",
+      "metrics": {
+        "m": {
+          "id": "khandama-selfdefence",
+          "ledger": "MAK-016",
+          "phase": 4,
+          "t": 0.72,
+          "label": "no one fights except in self-defence"
+        },
+        "camera": {
+          "fov": 36,
+          "aspect": 1.6,
+          "p": [
+            12,
+            2.6,
+            -54
+          ],
+          "l": [
+            12,
+            1.2,
+            -78
+          ],
+          "mode": "orbit",
+          "tgt": [
+            12,
+            1.2,
+            -78
+          ],
+          "r": 24,
+          "az": 1.57,
+          "pol": 1.51,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "diehards",
+          "p": [
+            12,
+            0,
+            -78
+          ],
+          "count": 80,
+          "visible": true,
+          "ndc": {
+            "x": 0,
+            "y": -0.153,
+            "z": 0.992
+          },
+          "screen": {
+            "x": 720,
+            "y": 518.8
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "no one fights except in self-defence",
+          "visibility": "visible",
+          "opacity": "1",
+          "left": "646.7px",
+          "top": "281.1px"
+        },
+        "phaseNow": {
+          "i": 4,
+          "t": 0.7199999999999994
+        },
+        "crowd": {
+          "ph": 4,
+          "frac": 0.5682142857142857,
+          "total": 112,
+          "fight": 0.1,
+          "disp": 0.56,
+          "marching": true,
+          "marchK": 0.9054985507551586,
+          "gaitHz": 1,
+          "gaitAmp": 0.42,
+          "leanRun": 0,
+          "lod": false
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 0,
+          "touched": 0,
+          "diehards": 80,
+          "dieVisible": true,
+          "colUpper": 680,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 109,
+          "tris": 1697454,
+          "geoms": 235
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "house-idols",
+      "ledger": "MAK-018",
+      "phase": 5,
+      "t": 0.18,
+      "pass": "close",
+      "viewport": "desktop",
+      "plate": "mak-action/mak-action-after-house-idols-close-desktop.jpg",
+      "metrics": {
+        "m": {
+          "id": "house-idols",
+          "ledger": "MAK-018",
+          "phase": 5,
+          "t": 0.18,
+          "label": "the House · the idols are brought down"
+        },
+        "camera": {
+          "fov": 36,
+          "aspect": 1.6,
+          "p": [
+            33,
+            3.4,
+            27
+          ],
+          "l": [
+            18,
+            1.6,
+            13
+          ],
+          "mode": "orbit",
+          "tgt": [
+            18,
+            1.6,
+            13
+          ],
+          "r": 20.6,
+          "az": 0.75,
+          "pol": 1.48,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "idols",
+          "p": [
+            0,
+            0,
+            0
+          ],
+          "visible": true,
+          "n": 24,
+          "fallen": 0,
+          "touched": 3,
+          "ndc": {
+            "x": -0.125,
+            "y": 0.024,
+            "z": 0.995
+          },
+          "screen": {
+            "x": 629.9,
+            "y": 439.3
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "the House · the idols are brought down",
+          "visibility": "hidden",
+          "opacity": "1",
+          "left": "238.1px",
+          "top": "-165.7px"
+        },
+        "phaseNow": {
+          "i": 5,
+          "t": 0.18000000000000013
+        },
+        "crowd": {
+          "ph": 5,
+          "frac": 0.6255357142857143,
+          "total": 112,
+          "fight": 0.02,
+          "disp": 0.26,
+          "marching": false,
+          "marchK": 0.3198136490374823,
+          "gaitHz": 1,
+          "gaitAmp": 0.06,
+          "leanRun": 0,
+          "lod": false
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 0,
+          "touched": 3,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 680,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 142,
+          "tris": 1651822,
+          "geoms": 235
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "house-count",
+      "ledger": "MAK-018",
+      "phase": 5,
+      "t": 0.35,
+      "pass": "close",
+      "viewport": "desktop",
+      "plate": "mak-action/mak-action-after-house-count-close-desktop.jpg",
+      "metrics": {
+        "m": {
+          "id": "house-count",
+          "ledger": "MAK-018",
+          "phase": 5,
+          "t": 0.35,
+          "label": "the sirah counts 360"
+        },
+        "camera": {
+          "fov": 36,
+          "aspect": 1.6,
+          "p": [
+            -33,
+            3.6,
+            28
+          ],
+          "l": [
+            -18,
+            1.7,
+            14
+          ],
+          "mode": "orbit",
+          "tgt": [
+            -18,
+            1.7,
+            14
+          ],
+          "r": 20.6,
+          "az": 2.39,
+          "pol": 1.48,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "idols",
+          "p": [
+            0,
+            0,
+            0
+          ],
+          "visible": true,
+          "n": 24,
+          "fallen": 0,
+          "touched": 24,
+          "ndc": {
+            "x": 0.091,
+            "y": 0.028,
+            "z": 0.996
+          },
+          "screen": {
+            "x": 785.4,
+            "y": 437.2
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "the sirah counts 360",
+          "visibility": "hidden",
+          "opacity": "1",
+          "left": "1328.6px",
+          "top": "64.2px"
+        },
+        "phaseNow": {
+          "i": 5,
+          "t": 0.35000000000000014
+        },
+        "crowd": {
+          "ph": 5,
+          "frac": 0.6513392857142858,
+          "total": 112,
+          "fight": 0.02,
+          "disp": 0.26,
+          "marching": false,
+          "marchK": 1,
+          "gaitHz": 1,
+          "gaitAmp": 0.06,
+          "leanRun": 0,
+          "lod": false
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 0,
+          "touched": 24,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 680,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 139,
+          "tris": 1651810,
+          "geoms": 235
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "house-tawaf",
+      "ledger": "MAK-019",
+      "phase": 5,
+      "t": 0.68,
+      "pass": "close",
+      "viewport": "desktop",
+      "plate": "mak-action/mak-action-after-house-tawaf-close-desktop.jpg",
+      "metrics": {
+        "m": {
+          "id": "house-tawaf",
+          "ledger": "MAK-019",
+          "phase": 5,
+          "t": 0.68,
+          "label": "the tawāf · the corner is pointed to"
+        },
+        "camera": {
+          "fov": 36,
+          "aspect": 1.6,
+          "p": [
+            13,
+            2.4,
+            11
+          ],
+          "l": [
+            5.7,
+            2,
+            6.2
+          ],
+          "mode": "orbit",
+          "tgt": [
+            5.7,
+            2,
+            6.2
+          ],
+          "r": 8.7,
+          "az": 0.58,
+          "pol": 1.53,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "kaabaCorner",
+          "p": [
+            5.7,
+            1.6,
+            6.2
+          ],
+          "visible": true,
+          "ndc": {
+            "x": 0,
+            "y": -0.14,
+            "z": 0.977
+          },
+          "screen": {
+            "x": 720,
+            "y": 513.1
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "the tawāf · the corner is pointed to",
+          "visibility": "hidden",
+          "opacity": "1",
+          "left": "754.5px",
+          "top": "-856.5px"
+        },
+        "phaseNow": {
+          "i": 5,
+          "t": 0.6800000000000002
+        },
+        "crowd": {
+          "ph": 5,
+          "frac": 0.7014285714285714,
+          "total": 112,
+          "fight": 0.02,
+          "disp": 0.26,
+          "marching": false,
+          "marchK": 0.7195807103343327,
+          "gaitHz": 1,
+          "gaitAmp": 0.06,
+          "leanRun": 0,
+          "lod": false
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 24,
+          "touched": 24,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 680,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 138,
+          "tris": 1651022,
+          "geoms": 235
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "call-adhan",
+      "ledger": "MAK-022",
+      "phase": 6,
+      "t": 0.08,
+      "pass": "close",
+      "viewport": "desktop",
+      "plate": "mak-action/mak-action-after-call-adhan-close-desktop.jpg",
+      "metrics": {
+        "m": {
+          "id": "call-adhan",
+          "ledger": "MAK-022",
+          "phase": 6,
+          "t": 0.08,
+          "label": "the adhān from the roof · reported"
+        },
+        "camera": {
+          "fov": 36,
+          "aspect": 1.6,
+          "p": [
+            13,
+            16.5,
+            10
+          ],
+          "l": [
+            3.9,
+            13.8,
+            0.7
+          ],
+          "mode": "orbit",
+          "tgt": [
+            3.9,
+            13.8,
+            0.7
+          ],
+          "r": 13.3,
+          "az": 0.8,
+          "pol": 1.37,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "callMarker",
+          "p": [
+            3.1920000000000006,
+            13.84,
+            0.744
+          ],
+          "visible": true,
+          "ndc": {
+            "x": -0.075,
+            "y": 0.03,
+            "z": 0.986
+          },
+          "screen": {
+            "x": 665.9,
+            "y": 436.6
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "the adhān from the roof · reported",
+          "visibility": "visible",
+          "opacity": "1",
+          "left": "523.6px",
+          "top": "293.5px"
+        },
+        "phaseNow": {
+          "i": 6,
+          "t": 0.0800000000000002
+        },
+        "crowd": {
+          "ph": 6,
+          "frac": 0.7607142857142858,
+          "total": 112,
+          "fight": 0.02,
+          "disp": 0.26,
+          "marching": false,
+          "marchK": 0,
+          "gaitHz": 1,
+          "gaitAmp": 0.06,
+          "leanRun": 0,
+          "lod": false
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 24,
+          "touched": 24,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 680,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 130,
+          "tris": 1824332,
+          "geoms": 235
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "call-key",
+      "ledger": "MAK-020",
+      "phase": 6,
+      "t": 0.27,
+      "pass": "close",
+      "viewport": "desktop",
+      "plate": "mak-action/mak-action-after-call-key-close-desktop.jpg",
+      "metrics": {
+        "m": {
+          "id": "call-key",
+          "ledger": "MAK-020",
+          "phase": 6,
+          "t": 0.27,
+          "label": "the key returns to ʿUthmān ibn Ṭalḥa (RA)"
+        },
+        "camera": {
+          "fov": 36,
+          "aspect": 1.6,
+          "p": [
+            11.8,
+            2.6,
+            13.6
+          ],
+          "l": [
+            7.4,
+            1.5,
+            8.4
+          ],
+          "mode": "orbit",
+          "tgt": [
+            7.4,
+            1.5,
+            8.4
+          ],
+          "r": 6.9,
+          "az": 0.87,
+          "pol": 1.41,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "keyGroup",
+          "p": [
+            7.4,
+            0.88,
+            8.4
+          ],
+          "visible": true,
+          "ndc": {
+            "x": 0,
+            "y": -0.269,
+            "z": 0.972
+          },
+          "screen": {
+            "x": 720,
+            "y": 571.1
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "the key returns to ʿUthmān ibn Ṭalḥa (RA)",
+          "visibility": "hidden",
+          "opacity": "1",
+          "left": "720px",
+          "top": "-31.3px"
+        },
+        "phaseNow": {
+          "i": 6,
+          "t": 0.2699999999999998
+        },
+        "crowd": {
+          "ph": 6,
+          "frac": 0.7861607142857142,
+          "total": 112,
+          "fight": 0.02,
+          "disp": 0.26,
+          "marching": false,
+          "marchK": 0,
+          "gaitHz": 1,
+          "gaitAmp": 0.06,
+          "leanRun": 0,
+          "lod": false
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 24,
+          "touched": 24,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 680,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 152,
+          "tris": 1824740,
+          "geoms": 235
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "call-key-framed",
+      "ledger": "MAK-020",
+      "phase": 6,
+      "t": 0.66,
+      "pass": "close",
+      "viewport": "desktop",
+      "plate": "mak-action/mak-action-after-call-key-framed-close-desktop.jpg",
+      "metrics": {
+        "m": {
+          "id": "call-key-framed",
+          "ledger": "MAK-020",
+          "phase": 6,
+          "t": 0.66,
+          "label": "the camera reaches the key"
+        },
+        "camera": {
+          "fov": 36,
+          "aspect": 1.6,
+          "p": [
+            11.8,
+            2.6,
+            13.6
+          ],
+          "l": [
+            7.4,
+            1.5,
+            8.4
+          ],
+          "mode": "orbit",
+          "tgt": [
+            7.4,
+            1.5,
+            8.4
+          ],
+          "r": 6.9,
+          "az": 0.87,
+          "pol": 1.41,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "keyGroup",
+          "p": [
+            7.4,
+            0.88,
+            8.4
+          ],
+          "visible": true,
+          "ndc": {
+            "x": 0,
+            "y": -0.269,
+            "z": 0.972
+          },
+          "screen": {
+            "x": 720,
+            "y": 571.1
+          },
+          "inFrame": true
+        },
+        "label": null,
+        "phaseNow": {
+          "i": 6,
+          "t": 0.6600000000000004
+        },
+        "crowd": {
+          "ph": 6,
+          "frac": 0.8383928571428572,
+          "total": 112,
+          "fight": 0.02,
+          "disp": 0.26,
+          "marching": false,
+          "marchK": 0,
+          "gaitHz": 1,
+          "gaitAmp": 0.06,
+          "leanRun": 0,
+          "lod": false
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 24,
+          "touched": 24,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 680,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 152,
+          "tris": 1824740,
+          "geoms": 235
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "call-pledge",
+      "ledger": "MAK-026",
+      "phase": 6,
+      "t": 0.8,
+      "pass": "close",
+      "viewport": "desktop",
+      "plate": "mak-action/mak-action-after-call-pledge-close-desktop.jpg",
+      "metrics": {
+        "m": {
+          "id": "call-pledge",
+          "ledger": "MAK-026",
+          "phase": 6,
+          "t": 0.8,
+          "label": "the pledge at Ṣafā · the men, then the women"
+        },
+        "camera": {
+          "fov": 36,
+          "aspect": 1.6,
+          "p": [
+            29,
+            8.3,
+            -9
+          ],
+          "l": [
+            40,
+            8.5,
+            -30
+          ],
+          "mode": "orbit",
+          "tgt": [
+            40,
+            8.5,
+            -30
+          ],
+          "r": 23.7,
+          "az": 2.05,
+          "pol": 1.54,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "safaPeak",
+          "p": [
+            40.52034494818405,
+            10.37060135126114,
+            -30.807230093187528
+          ],
+          "visible": true,
+          "ndc": {
+            "x": 0.007,
+            "y": 0.232,
+            "z": 0.992
+          },
+          "screen": {
+            "x": 724.8,
+            "y": 345.6
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "the pledge at Ṣafā · the men, then the women",
+          "visibility": "visible",
+          "opacity": "1",
+          "left": "724.8px",
+          "top": "389.9px"
+        },
+        "phaseNow": {
+          "i": 6,
+          "t": 0.8
+        },
+        "crowd": {
+          "ph": 6,
+          "frac": 0.8571428571428571,
+          "total": 112,
+          "fight": 0.02,
+          "disp": 0.26,
+          "marching": false,
+          "marchK": 0,
+          "gaitHz": 1,
+          "gaitAmp": 0.06,
+          "leanRun": 0,
+          "lod": false
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 24,
+          "touched": 24,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 680,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 110,
+          "tris": 1823798,
+          "geoms": 235
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "entry-columns",
+      "ledger": "MAK-010/011/012",
+      "phase": 3,
+      "t": 0.1,
+      "pass": "field",
+      "viewport": "portrait",
+      "plate": "mak-action/mak-action-after-entry-columns-field-portrait.jpg",
+      "metrics": {
+        "m": {
+          "id": "entry-columns",
+          "ledger": "MAK-010/011/012",
+          "phase": 3,
+          "t": 0.1,
+          "label": "the columns take their roads at dawn"
+        },
+        "camera": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            -38.2,
+            15.2,
+            214
+          ],
+          "l": [
+            -33.6,
+            5.2,
+            169.6
+          ],
+          "mode": "orbit",
+          "tgt": [
+            -33.6,
+            5.2,
+            169.6
+          ],
+          "r": 45.7,
+          "az": 1.67,
+          "pol": 1.35,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "colUpper",
+          "p": [
+            -33.99696280806617,
+            0.0018452849642378976,
+            187.9544421209926
+          ],
+          "count": 380,
+          "visible": true,
+          "ndc": {
+            "x": 0.231,
+            "y": -0.639,
+            "z": 0.993
+          },
+          "screen": {
+            "x": 240,
+            "y": 691.8
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "the columns take their roads at dawn",
+          "visibility": "hidden",
+          "opacity": "1",
+          "left": "206.9px",
+          "top": "257.4px"
+        },
+        "phaseNow": {
+          "i": 3,
+          "t": 0.10000000000000009
+        },
+        "crowd": {
+          "ph": 3,
+          "frac": 0.3625,
+          "total": 112,
+          "fight": 0.04,
+          "disp": 0.3,
+          "marching": true,
+          "marchK": 0.10263689580866875,
+          "gaitHz": 1,
+          "gaitAmp": 0.42,
+          "leanRun": 0,
+          "lod": true
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 0,
+          "touched": 0,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 380,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 185,
+          "tris": 1090910,
+          "geoms": 211
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "entry-banner",
+      "ledger": "MAK-013",
+      "phase": 3,
+      "t": 0.32,
+      "pass": "field",
+      "viewport": "portrait",
+      "plate": "mak-action/mak-action-after-entry-banner-field-portrait.jpg",
+      "metrics": {
+        "m": {
+          "id": "entry-banner",
+          "ledger": "MAK-013",
+          "phase": 3,
+          "t": 0.32,
+          "label": "the white banner is fixed at al-Ḥajūn"
+        },
+        "camera": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            -38.6,
+            24.4,
+            222.8
+          ],
+          "l": [
+            -32.8,
+            5.6,
+            160
+          ],
+          "mode": "orbit",
+          "tgt": [
+            -32.8,
+            5.6,
+            160
+          ],
+          "r": 65.8,
+          "az": 1.66,
+          "pol": 1.28,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "stationStd",
+          "p": [
+            -28,
+            0.005442480022025036,
+            80
+          ],
+          "visible": true,
+          "ndc": {
+            "x": -0.076,
+            "y": 0.25,
+            "z": 0.999
+          },
+          "screen": {
+            "x": 180.1,
+            "y": 316.6
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "the white banner is fixed at al-Ḥajūn",
+          "visibility": "visible",
+          "opacity": "1",
+          "left": "179.7px",
+          "top": "237.1px"
+        },
+        "phaseNow": {
+          "i": 3,
+          "t": 0.31999999999999984
+        },
+        "crowd": {
+          "ph": 3,
+          "frac": 0.3939285714285714,
+          "total": 112,
+          "fight": 0.04,
+          "disp": 0.3,
+          "marching": true,
+          "marchK": 1,
+          "gaitHz": 1,
+          "gaitAmp": 0.42,
+          "leanRun": 0,
+          "lod": true
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 0,
+          "touched": 0,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 380,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 185,
+          "tris": 1090910,
+          "geoms": 211
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "entry-pass",
+      "ledger": "MAK-012",
+      "phase": 3,
+      "t": 0.78,
+      "pass": "field",
+      "viewport": "portrait",
+      "plate": "mak-action/mak-action-after-entry-pass-field-portrait.jpg",
+      "metrics": {
+        "m": {
+          "id": "entry-pass",
+          "ledger": "MAK-012",
+          "phase": 3,
+          "t": 0.78,
+          "label": "the upper pass · the Prophet (PBUH) enters on al-Qaṣwāʾ"
+        },
+        "camera": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            -15.6,
+            10.5,
+            116.9
+          ],
+          "l": [
+            -17.8,
+            4.7,
+            51.4
+          ],
+          "mode": "orbit",
+          "tgt": [
+            -17.8,
+            4.7,
+            51.4
+          ],
+          "r": 65.8,
+          "az": 1.54,
+          "pol": 1.48,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "colUpper",
+          "p": [
+            -30.06667243733134,
+            0.005639063841342996,
+            129.0000865599701
+          ],
+          "count": 380,
+          "visible": true,
+          "ndc": {
+            "x": 6.222,
+            "y": 2.216,
+            "z": 1.019
+          },
+          "screen": {
+            "x": 1408.2,
+            "y": -513.3
+          },
+          "inFrame": false
+        },
+        "label": {
+          "text": "the upper pass · the Prophet (PBUH) enters on al-Qaṣwāʾ",
+          "visibility": "hidden",
+          "opacity": "1",
+          "left": "598.2px",
+          "top": "436.7px"
+        },
+        "phaseNow": {
+          "i": 3,
+          "t": 0.7800000000000002
+        },
+        "crowd": {
+          "ph": 3,
+          "frac": 0.4596428571428572,
+          "total": 112,
+          "fight": 0.04,
+          "disp": 0.3,
+          "marching": true,
+          "marchK": 0.2627504532701893,
+          "gaitHz": 1,
+          "gaitAmp": 0.42,
+          "leanRun": 0,
+          "lod": true
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 0,
+          "touched": 0,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 380,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 169,
+          "tris": 1087990,
+          "geoms": 211
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "khandama-diehards",
+      "ledger": "MAK-014",
+      "phase": 4,
+      "t": 0.1,
+      "pass": "field",
+      "viewport": "portrait",
+      "plate": "mak-action/mak-action-after-khandama-diehards-field-portrait.jpg",
+      "metrics": {
+        "m": {
+          "id": "khandama-diehards",
+          "ledger": "MAK-014",
+          "phase": 4,
+          "t": 0.1,
+          "label": "the die-hards stand at al-Khandamah"
+        },
+        "camera": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            11.5,
+            5.2,
+            -44.4
+          ],
+          "l": [
+            11.5,
+            1.8,
+            -80.2
+          ],
+          "mode": "orbit",
+          "tgt": [
+            11.5,
+            1.8,
+            -80.2
+          ],
+          "r": 36,
+          "az": 1.57,
+          "pol": 1.48,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "diehards",
+          "p": [
+            12,
+            0,
+            -78
+          ],
+          "count": 80,
+          "visible": true,
+          "ndc": {
+            "x": 0.065,
+            "y": -0.12,
+            "z": 0.994
+          },
+          "screen": {
+            "x": 207.7,
+            "y": 472.7
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "the die-hards stand at al-Khandamah",
+          "visibility": "hidden",
+          "opacity": "1",
+          "left": "212px",
+          "top": "352.8px"
+        },
+        "phaseNow": {
+          "i": 4,
+          "t": 0.10000000000000024
+        },
+        "crowd": {
+          "ph": 4,
+          "frac": 0.5017857142857143,
+          "total": 112,
+          "fight": 0.1,
+          "disp": 0.56,
+          "marching": true,
+          "marchK": 1,
+          "gaitHz": 1,
+          "gaitAmp": 0.42,
+          "leanRun": 0,
+          "lod": true
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 0,
+          "touched": 0,
+          "diehards": 80,
+          "dieVisible": true,
+          "colUpper": 380,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 108,
+          "tris": 1133182,
+          "geoms": 224
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "khandama-martyrs",
+      "ledger": "MAK-014/015",
+      "phase": 4,
+      "t": 0.32,
+      "pass": "field",
+      "viewport": "portrait",
+      "plate": "mak-action/mak-action-after-khandama-martyrs-field-portrait.jpg",
+      "metrics": {
+        "m": {
+          "id": "khandama-martyrs",
+          "ledger": "MAK-014/015",
+          "phase": 4,
+          "t": 0.32,
+          "label": "two of Khālid’s horse are martyred"
+        },
+        "camera": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            11.5,
+            5.1,
+            -45.3
+          ],
+          "l": [
+            11.5,
+            1.8,
+            -80.6
+          ],
+          "mode": "orbit",
+          "tgt": [
+            11.5,
+            1.8,
+            -80.6
+          ],
+          "r": 35.5,
+          "az": 1.57,
+          "pol": 1.48,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "martyrsGroup",
+          "p": [
+            0,
+            0,
+            0
+          ],
+          "visible": true,
+          "ndc": {
+            "x": 1.144,
+            "y": 0.426,
+            "z": 1.005
+          },
+          "screen": {
+            "x": 418,
+            "y": 242.3
+          },
+          "inFrame": false
+        },
+        "label": {
+          "text": "two of Khālid’s horse are martyred",
+          "visibility": "visible",
+          "opacity": "1",
+          "left": "181.8px",
+          "top": "375px"
+        },
+        "phaseNow": {
+          "i": 4,
+          "t": 0.3200000000000003
+        },
+        "crowd": {
+          "ph": 4,
+          "frac": 0.5253571428571429,
+          "total": 112,
+          "fight": 0.66,
+          "disp": 0.56,
+          "marching": true,
+          "marchK": 1,
+          "gaitHz": 1,
+          "gaitAmp": 0.42,
+          "leanRun": 0,
+          "lod": true
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 0,
+          "touched": 0,
+          "diehards": 80,
+          "dieVisible": true,
+          "colUpper": 380,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 108,
+          "tris": 1133182,
+          "geoms": 224
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "khandama-differ",
+      "ledger": "MAK-015",
+      "phase": 4,
+      "t": 0.55,
+      "pass": "field",
+      "viewport": "portrait",
+      "plate": "mak-action/mak-action-after-khandama-differ-field-portrait.jpg",
+      "metrics": {
+        "m": {
+          "id": "khandama-differ",
+          "ledger": "MAK-015",
+          "phase": 4,
+          "t": 0.55,
+          "label": "reports differ on the dead"
+        },
+        "camera": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            11.5,
+            5,
+            -46.2
+          ],
+          "l": [
+            11.5,
+            1.7,
+            -81.1
+          ],
+          "mode": "orbit",
+          "tgt": [
+            11.5,
+            1.7,
+            -81.1
+          ],
+          "r": 35.1,
+          "az": 1.57,
+          "pol": 1.48,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "diehards",
+          "p": [
+            12,
+            0,
+            -78
+          ],
+          "count": 80,
+          "visible": true,
+          "ndc": {
+            "x": 0.069,
+            "y": -0.129,
+            "z": 0.994
+          },
+          "screen": {
+            "x": 208.5,
+            "y": 476.5
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "reports differ on the dead",
+          "visibility": "visible",
+          "opacity": "1",
+          "left": "158.6px",
+          "top": "351.1px"
+        },
+        "phaseNow": {
+          "i": 4,
+          "t": 0.5500000000000007
+        },
+        "crowd": {
+          "ph": 4,
+          "frac": 0.55,
+          "total": 112,
+          "fight": 0.66,
+          "disp": 0.56,
+          "marching": true,
+          "marchK": 1,
+          "gaitHz": 1,
+          "gaitAmp": 0.42,
+          "leanRun": 0,
+          "lod": true
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 0,
+          "touched": 0,
+          "diehards": 80,
+          "dieVisible": true,
+          "colUpper": 380,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 108,
+          "tris": 1133182,
+          "geoms": 224
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "khandama-selfdefence",
+      "ledger": "MAK-016",
+      "phase": 4,
+      "t": 0.72,
+      "pass": "field",
+      "viewport": "portrait",
+      "plate": "mak-action/mak-action-after-khandama-selfdefence-field-portrait.jpg",
+      "metrics": {
+        "m": {
+          "id": "khandama-selfdefence",
+          "ledger": "MAK-016",
+          "phase": 4,
+          "t": 0.72,
+          "label": "no one fights except in self-defence"
+        },
+        "camera": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            11.5,
+            4.9,
+            -46.9
+          ],
+          "l": [
+            11.5,
+            1.7,
+            -81.4
+          ],
+          "mode": "orbit",
+          "tgt": [
+            11.5,
+            1.7,
+            -81.4
+          ],
+          "r": 34.7,
+          "az": 1.57,
+          "pol": 1.48,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "diehards",
+          "p": [
+            12,
+            0,
+            -78
+          ],
+          "count": 80,
+          "visible": true,
+          "ndc": {
+            "x": 0.071,
+            "y": -0.133,
+            "z": 0.994
+          },
+          "screen": {
+            "x": 208.8,
+            "y": 478
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "no one fights except in self-defence",
+          "visibility": "visible",
+          "opacity": "1",
+          "left": "166.1px",
+          "top": "340.6px"
+        },
+        "phaseNow": {
+          "i": 4,
+          "t": 0.7199999999999994
+        },
+        "crowd": {
+          "ph": 4,
+          "frac": 0.5682142857142857,
+          "total": 112,
+          "fight": 0.1,
+          "disp": 0.56,
+          "marching": true,
+          "marchK": 0.9054985507551586,
+          "gaitHz": 1,
+          "gaitAmp": 0.42,
+          "leanRun": 0,
+          "lod": true
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 0,
+          "touched": 0,
+          "diehards": 80,
+          "dieVisible": true,
+          "colUpper": 380,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 108,
+          "tris": 1133182,
+          "geoms": 224
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "house-idols",
+      "ledger": "MAK-018",
+      "phase": 5,
+      "t": 0.18,
+      "pass": "field",
+      "viewport": "portrait",
+      "plate": "mak-action/mak-action-after-house-idols-field-portrait.jpg",
+      "metrics": {
+        "m": {
+          "id": "house-idols",
+          "ledger": "MAK-018",
+          "phase": 5,
+          "t": 0.18,
+          "label": "the House · the idols are brought down"
+        },
+        "camera": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            38,
+            27.8,
+            68.6
+          ],
+          "l": [
+            0,
+            7,
+            0
+          ],
+          "mode": "orbit",
+          "tgt": [
+            0,
+            7,
+            0
+          ],
+          "r": 81.1,
+          "az": 1.06,
+          "pol": 1.31,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "idols",
+          "p": [
+            0,
+            0,
+            0
+          ],
+          "visible": true,
+          "n": 24,
+          "fallen": 0,
+          "touched": 3,
+          "ndc": {
+            "x": 0,
+            "y": -0.167,
+            "z": 0.998
+          },
+          "screen": {
+            "x": 195,
+            "y": 492.6
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "the House · the idols are brought down",
+          "visibility": "hidden",
+          "opacity": "1",
+          "left": "121.9px",
+          "top": "356.2px"
+        },
+        "phaseNow": {
+          "i": 5,
+          "t": 0.18000000000000013
+        },
+        "crowd": {
+          "ph": 5,
+          "frac": 0.6255357142857143,
+          "total": 112,
+          "fight": 0.02,
+          "disp": 0.26,
+          "marching": false,
+          "marchK": 0.3198136490374823,
+          "gaitHz": 1,
+          "gaitAmp": 0.06,
+          "leanRun": 0,
+          "lod": true
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 0,
+          "touched": 3,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 380,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 140,
+          "tris": 1087230,
+          "geoms": 227
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "house-count",
+      "ledger": "MAK-018",
+      "phase": 5,
+      "t": 0.35,
+      "pass": "field",
+      "viewport": "portrait",
+      "plate": "mak-action/mak-action-after-house-count-field-portrait.jpg",
+      "metrics": {
+        "m": {
+          "id": "house-count",
+          "ledger": "MAK-018",
+          "phase": 5,
+          "t": 0.35,
+          "label": "the sirah counts 360"
+        },
+        "camera": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            21,
+            29.5,
+            67.2
+          ],
+          "l": [
+            0,
+            7,
+            0
+          ],
+          "mode": "orbit",
+          "tgt": [
+            0,
+            7,
+            0
+          ],
+          "r": 73.9,
+          "az": 1.27,
+          "pol": 1.26,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "idols",
+          "p": [
+            0,
+            0,
+            0
+          ],
+          "visible": true,
+          "n": 24,
+          "fallen": 0,
+          "touched": 24,
+          "ndc": {
+            "x": 0,
+            "y": -0.18,
+            "z": 0.998
+          },
+          "screen": {
+            "x": 195,
+            "y": 497.9
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "the sirah counts 360",
+          "visibility": "visible",
+          "opacity": "1",
+          "left": "217.9px",
+          "top": "440.9px"
+        },
+        "phaseNow": {
+          "i": 5,
+          "t": 0.35000000000000014
+        },
+        "crowd": {
+          "ph": 5,
+          "frac": 0.6513392857142858,
+          "total": 112,
+          "fight": 0.02,
+          "disp": 0.26,
+          "marching": false,
+          "marchK": 1,
+          "gaitHz": 1,
+          "gaitAmp": 0.06,
+          "leanRun": 0,
+          "lod": true
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 0,
+          "touched": 24,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 380,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 136,
+          "tris": 1086844,
+          "geoms": 227
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "house-tawaf",
+      "ledger": "MAK-019",
+      "phase": 5,
+      "t": 0.68,
+      "pass": "field",
+      "viewport": "portrait",
+      "plate": "mak-action/mak-action-after-house-tawaf-field-portrait.jpg",
+      "metrics": {
+        "m": {
+          "id": "house-tawaf",
+          "ledger": "MAK-019",
+          "phase": 5,
+          "t": 0.68,
+          "label": "the tawāf · the corner is pointed to"
+        },
+        "camera": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            -11.9,
+            32.8,
+            64.6
+          ],
+          "l": [
+            0,
+            7,
+            0
+          ],
+          "mode": "orbit",
+          "tgt": [
+            0,
+            7,
+            0
+          ],
+          "r": 70.5,
+          "az": 1.75,
+          "pol": 1.2,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "kaabaCorner",
+          "p": [
+            5.7,
+            1.6,
+            6.2
+          ],
+          "visible": true,
+          "ndc": {
+            "x": 0.441,
+            "y": -0.208,
+            "z": 0.997
+          },
+          "screen": {
+            "x": 280.9,
+            "y": 509.7
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "the tawāf · the corner is pointed to",
+          "visibility": "visible",
+          "opacity": "1",
+          "left": "199.8px",
+          "top": "320.7px"
+        },
+        "phaseNow": {
+          "i": 5,
+          "t": 0.6800000000000002
+        },
+        "crowd": {
+          "ph": 5,
+          "frac": 0.7014285714285714,
+          "total": 112,
+          "fight": 0.02,
+          "disp": 0.26,
+          "marching": false,
+          "marchK": 0.7195807103343327,
+          "gaitHz": 1,
+          "gaitAmp": 0.06,
+          "leanRun": 0,
+          "lod": true
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 24,
+          "touched": 24,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 380,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 136,
+          "tris": 1087050,
+          "geoms": 227
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "call-adhan",
+      "ledger": "MAK-022",
+      "phase": 6,
+      "t": 0.08,
+      "pass": "field",
+      "viewport": "portrait",
+      "plate": "mak-action/mak-action-after-call-adhan-field-portrait.jpg",
+      "metrics": {
+        "m": {
+          "id": "call-adhan",
+          "ledger": "MAK-022",
+          "phase": 6,
+          "t": 0.08,
+          "label": "the adhān from the roof · reported"
+        },
+        "camera": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            16.3,
+            27,
+            32.2
+          ],
+          "l": [
+            3.7,
+            11.7,
+            1.6
+          ],
+          "mode": "orbit",
+          "tgt": [
+            3.7,
+            11.7,
+            1.6
+          ],
+          "r": 36.4,
+          "az": 1.18,
+          "pol": 1.14,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "callMarker",
+          "p": [
+            3.1920000000000006,
+            13.84,
+            0.744
+          ],
+          "visible": true,
+          "ndc": {
+            "x": -0.017,
+            "y": 0.134,
+            "z": 0.995
+          },
+          "screen": {
+            "x": 191.7,
+            "y": 365.5
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "the adhān from the roof · reported",
+          "visibility": "visible",
+          "opacity": "1",
+          "left": "130.6px",
+          "top": "324.8px"
+        },
+        "phaseNow": {
+          "i": 6,
+          "t": 0.0800000000000002
+        },
+        "crowd": {
+          "ph": 6,
+          "frac": 0.7607142857142858,
+          "total": 112,
+          "fight": 0.02,
+          "disp": 0.26,
+          "marching": false,
+          "marchK": 0,
+          "gaitHz": 1,
+          "gaitAmp": 0.06,
+          "leanRun": 0,
+          "lod": true
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 24,
+          "touched": 24,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 380,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 152,
+          "tris": 1191058,
+          "geoms": 235
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "call-key",
+      "ledger": "MAK-020",
+      "phase": 6,
+      "t": 0.27,
+      "pass": "field",
+      "viewport": "portrait",
+      "plate": "mak-action/mak-action-after-call-key-field-portrait.jpg",
+      "metrics": {
+        "m": {
+          "id": "call-key",
+          "ledger": "MAK-020",
+          "phase": 6,
+          "t": 0.27,
+          "label": "the key returns to ʿUthmān ibn Ṭalḥa (RA)"
+        },
+        "camera": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            14.8,
+            19.8,
+            27.9
+          ],
+          "l": [
+            4.9,
+            8.6,
+            3.8
+          ],
+          "mode": "orbit",
+          "tgt": [
+            4.9,
+            8.6,
+            3.8
+          ],
+          "r": 28.3,
+          "az": 1.18,
+          "pol": 1.16,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "keyGroup",
+          "p": [
+            7.4,
+            0.88,
+            8.4
+          ],
+          "visible": true,
+          "ndc": {
+            "x": 0.096,
+            "y": -0.703,
+            "z": 0.993
+          },
+          "screen": {
+            "x": 213.6,
+            "y": 718.6
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "the key returns to ʿUthmān ibn Ṭalḥa (RA)",
+          "visibility": "visible",
+          "opacity": "1",
+          "left": "214.5px",
+          "top": "640.9px"
+        },
+        "phaseNow": {
+          "i": 6,
+          "t": 0.2699999999999998
+        },
+        "crowd": {
+          "ph": 6,
+          "frac": 0.7861607142857142,
+          "total": 112,
+          "fight": 0.02,
+          "disp": 0.26,
+          "marching": false,
+          "marchK": 0,
+          "gaitHz": 1,
+          "gaitAmp": 0.06,
+          "leanRun": 0,
+          "lod": true
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 24,
+          "touched": 24,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 380,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 151,
+          "tris": 1191046,
+          "geoms": 235
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "call-key-framed",
+      "ledger": "MAK-020",
+      "phase": 6,
+      "t": 0.66,
+      "pass": "field",
+      "viewport": "portrait",
+      "plate": "mak-action/mak-action-after-call-key-framed-field-portrait.jpg",
+      "metrics": {
+        "m": {
+          "id": "call-key-framed",
+          "ledger": "MAK-020",
+          "phase": 6,
+          "t": 0.66,
+          "label": "the camera reaches the key"
+        },
+        "camera": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            8,
+            22,
+            6
+          ],
+          "l": [
+            38,
+            8,
+            -28
+          ],
+          "mode": "orbit",
+          "tgt": [
+            38,
+            8,
+            -28
+          ],
+          "r": 47.5,
+          "az": 2.29,
+          "pol": 1.27,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "keyGroup",
+          "p": [
+            7.4,
+            0.88,
+            8.4
+          ],
+          "visible": true,
+          "ndc": {
+            "x": 1.222,
+            "y": -10.335,
+            "z": 0.952
+          },
+          "screen": {
+            "x": 433.3,
+            "y": 4783.4
+          },
+          "inFrame": false
+        },
+        "label": null,
+        "phaseNow": {
+          "i": 6,
+          "t": 0.6600000000000004
+        },
+        "crowd": {
+          "ph": 6,
+          "frac": 0.8383928571428572,
+          "total": 112,
+          "fight": 0.02,
+          "disp": 0.26,
+          "marching": false,
+          "marchK": 0,
+          "gaitHz": 1,
+          "gaitAmp": 0.06,
+          "leanRun": 0,
+          "lod": true
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 24,
+          "touched": 24,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 380,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 114,
+          "tris": 1191290,
+          "geoms": 235
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "call-pledge",
+      "ledger": "MAK-026",
+      "phase": 6,
+      "t": 0.8,
+      "pass": "field",
+      "viewport": "portrait",
+      "plate": "mak-action/mak-action-after-call-pledge-field-portrait.jpg",
+      "metrics": {
+        "m": {
+          "id": "call-pledge",
+          "ledger": "MAK-026",
+          "phase": 6,
+          "t": 0.8,
+          "label": "the pledge at Ṣafā · the men, then the women"
+        },
+        "camera": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            3.1,
+            24.5,
+            11.7
+          ],
+          "l": [
+            38.8,
+            8.2,
+            -28.8
+          ],
+          "mode": "orbit",
+          "tgt": [
+            38.8,
+            8.2,
+            -28.8
+          ],
+          "r": 56.5,
+          "az": 2.29,
+          "pol": 1.28,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "safaPeak",
+          "p": [
+            40.52034494818405,
+            10.37060135126114,
+            -30.807230093187528
+          ],
+          "visible": true,
+          "ndc": {
+            "x": -0.003,
+            "y": 0.099,
+            "z": 0.997
+          },
+          "screen": {
+            "x": 194.4,
+            "y": 380.1
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "the pledge at Ṣafā · the men, then the women",
+          "visibility": "visible",
+          "opacity": "1",
+          "left": "194.4px",
+          "top": "380.1px"
+        },
+        "phaseNow": {
+          "i": 6,
+          "t": 0.8
+        },
+        "crowd": {
+          "ph": 6,
+          "frac": 0.8571428571428571,
+          "total": 112,
+          "fight": 0.02,
+          "disp": 0.26,
+          "marching": false,
+          "marchK": 0,
+          "gaitHz": 1,
+          "gaitAmp": 0.06,
+          "leanRun": 0,
+          "lod": true
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 24,
+          "touched": 24,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 380,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 118,
+          "tris": 1191338,
+          "geoms": 235
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "entry-columns",
+      "ledger": "MAK-010/011/012",
+      "phase": 3,
+      "t": 0.1,
+      "pass": "close",
+      "viewport": "portrait",
+      "plate": "mak-action/mak-action-after-entry-columns-close-portrait.jpg",
+      "metrics": {
+        "m": {
+          "id": "entry-columns",
+          "ledger": "MAK-010/011/012",
+          "phase": 3,
+          "t": 0.1,
+          "label": "the columns take their roads at dawn"
+        },
+        "camera": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            -23,
+            3,
+            196
+          ],
+          "l": [
+            -34,
+            1.9,
+            188
+          ],
+          "mode": "orbit",
+          "tgt": [
+            -34,
+            1.9,
+            188
+          ],
+          "r": 13.6,
+          "az": 0.63,
+          "pol": 1.49,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "colUpper",
+          "p": [
+            -33.99696280806617,
+            0.0018452849642378976,
+            187.9544421209926
+          ],
+          "count": 380,
+          "visible": true,
+          "ndc": {
+            "x": 0,
+            "y": -0.281,
+            "z": 0.986
+          },
+          "screen": {
+            "x": 195,
+            "y": 540.6
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "the columns take their roads at dawn",
+          "visibility": "hidden",
+          "opacity": "1",
+          "left": "571.3px",
+          "top": "-163.9px"
+        },
+        "phaseNow": {
+          "i": 3,
+          "t": 0.10000000000000009
+        },
+        "crowd": {
+          "ph": 3,
+          "frac": 0.3625,
+          "total": 112,
+          "fight": 0.04,
+          "disp": 0.3,
+          "marching": true,
+          "marchK": 0.10263689580866875,
+          "gaitHz": 1,
+          "gaitAmp": 0.42,
+          "leanRun": 0,
+          "lod": true
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 0,
+          "touched": 0,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 380,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 94,
+          "tris": 1085650,
+          "geoms": 235
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "entry-banner",
+      "ledger": "MAK-013",
+      "phase": 3,
+      "t": 0.32,
+      "pass": "close",
+      "viewport": "portrait",
+      "plate": "mak-action/mak-action-after-entry-banner-close-portrait.jpg",
+      "metrics": {
+        "m": {
+          "id": "entry-banner",
+          "ledger": "MAK-013",
+          "phase": 3,
+          "t": 0.32,
+          "label": "the white banner is fixed at al-Ḥajūn"
+        },
+        "camera": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            -9,
+            3.8,
+            94
+          ],
+          "l": [
+            -28,
+            4,
+            80
+          ],
+          "mode": "orbit",
+          "tgt": [
+            -28,
+            4,
+            80
+          ],
+          "r": 23.6,
+          "az": 0.64,
+          "pol": 1.54,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "stationStd",
+          "p": [
+            -28,
+            0.005442480022025036,
+            80
+          ],
+          "visible": true,
+          "ndc": {
+            "x": 0,
+            "y": -0.348,
+            "z": 0.992
+          },
+          "screen": {
+            "x": 195,
+            "y": 568.6
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "the white banner is fixed at al-Ḥajūn",
+          "visibility": "hidden",
+          "opacity": "1",
+          "left": "195px",
+          "top": "124.7px"
+        },
+        "phaseNow": {
+          "i": 3,
+          "t": 0.31999999999999984
+        },
+        "crowd": {
+          "ph": 3,
+          "frac": 0.3939285714285714,
+          "total": 112,
+          "fight": 0.04,
+          "disp": 0.3,
+          "marching": true,
+          "marchK": 1,
+          "gaitHz": 1,
+          "gaitAmp": 0.42,
+          "leanRun": 0,
+          "lod": true
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 0,
+          "touched": 0,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 380,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 101,
+          "tris": 1086994,
+          "geoms": 235
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "entry-pass",
+      "ledger": "MAK-012",
+      "phase": 3,
+      "t": 0.78,
+      "pass": "close",
+      "viewport": "portrait",
+      "plate": "mak-action/mak-action-after-entry-pass-close-portrait.jpg",
+      "metrics": {
+        "m": {
+          "id": "entry-pass",
+          "ledger": "MAK-012",
+          "phase": 3,
+          "t": 0.78,
+          "label": "the upper pass · the Prophet (PBUH) enters on al-Qaṣwāʾ"
+        },
+        "camera": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            -21.1,
+            2.8,
+            138
+          ],
+          "l": [
+            -30.1,
+            1.9,
+            129
+          ],
+          "mode": "orbit",
+          "tgt": [
+            -30.1,
+            1.9,
+            129
+          ],
+          "r": 12.8,
+          "az": 0.79,
+          "pol": 1.5,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "colUpper",
+          "p": [
+            -30.06667243733134,
+            0.005639063841342996,
+            129.0000865599701
+          ],
+          "count": 380,
+          "visible": true,
+          "ndc": {
+            "x": 0,
+            "y": -0.3,
+            "z": 0.985
+          },
+          "screen": {
+            "x": 195,
+            "y": 548.8
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "the upper pass · the Prophet (PBUH) enters on al-Qaṣwāʾ",
+          "visibility": "hidden",
+          "opacity": "1",
+          "left": "3140.7px",
+          "top": "1819.3px"
+        },
+        "phaseNow": {
+          "i": 3,
+          "t": 0.7800000000000002
+        },
+        "crowd": {
+          "ph": 3,
+          "frac": 0.4596428571428572,
+          "total": 112,
+          "fight": 0.04,
+          "disp": 0.3,
+          "marching": true,
+          "marchK": 0.2627504532701893,
+          "gaitHz": 1,
+          "gaitAmp": 0.42,
+          "leanRun": 0,
+          "lod": true
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 0,
+          "touched": 0,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 380,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 94,
+          "tris": 1085650,
+          "geoms": 235
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "khandama-diehards",
+      "ledger": "MAK-014",
+      "phase": 4,
+      "t": 0.1,
+      "pass": "close",
+      "viewport": "portrait",
+      "plate": "mak-action/mak-action-after-khandama-diehards-close-portrait.jpg",
+      "metrics": {
+        "m": {
+          "id": "khandama-diehards",
+          "ledger": "MAK-014",
+          "phase": 4,
+          "t": 0.1,
+          "label": "the die-hards stand at al-Khandamah"
+        },
+        "camera": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            12,
+            2.6,
+            -58
+          ],
+          "l": [
+            12,
+            1.4,
+            -78
+          ],
+          "mode": "orbit",
+          "tgt": [
+            12,
+            1.4,
+            -78
+          ],
+          "r": 20,
+          "az": 1.57,
+          "pol": 1.51,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "diehards",
+          "p": [
+            12,
+            0,
+            -78
+          ],
+          "count": 80,
+          "visible": true,
+          "ndc": {
+            "x": 0,
+            "y": -0.142,
+            "z": 0.99
+          },
+          "screen": {
+            "x": 195,
+            "y": 482.1
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "the die-hards stand at al-Khandamah",
+          "visibility": "visible",
+          "opacity": "1",
+          "left": "195px",
+          "top": "209.1px"
+        },
+        "phaseNow": {
+          "i": 4,
+          "t": 0.10000000000000024
+        },
+        "crowd": {
+          "ph": 4,
+          "frac": 0.5017857142857143,
+          "total": 112,
+          "fight": 0.1,
+          "disp": 0.56,
+          "marching": true,
+          "marchK": 1,
+          "gaitHz": 1,
+          "gaitAmp": 0.42,
+          "leanRun": 0,
+          "lod": true
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 0,
+          "touched": 0,
+          "diehards": 80,
+          "dieVisible": true,
+          "colUpper": 380,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 108,
+          "tris": 1133182,
+          "geoms": 235
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "khandama-martyrs",
+      "ledger": "MAK-014/015",
+      "phase": 4,
+      "t": 0.32,
+      "pass": "close",
+      "viewport": "portrait",
+      "plate": "mak-action/mak-action-after-khandama-martyrs-close-portrait.jpg",
+      "metrics": {
+        "m": {
+          "id": "khandama-martyrs",
+          "ledger": "MAK-014/015",
+          "phase": 4,
+          "t": 0.32,
+          "label": "two of Khālid’s horse are martyred"
+        },
+        "camera": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            12,
+            2.4,
+            -64
+          ],
+          "l": [
+            11,
+            0.9,
+            -77
+          ],
+          "mode": "orbit",
+          "tgt": [
+            11,
+            0.9,
+            -77
+          ],
+          "r": 13.1,
+          "az": 1.49,
+          "pol": 1.46,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "martyrsGroup",
+          "p": [
+            0,
+            0,
+            0
+          ],
+          "visible": true,
+          "ndc": {
+            "x": 1.204,
+            "y": 0.316,
+            "z": 1.003
+          },
+          "screen": {
+            "x": 429.7,
+            "y": 288.9
+          },
+          "inFrame": false
+        },
+        "label": {
+          "text": "two of Khālid’s horse are martyred",
+          "visibility": "visible",
+          "opacity": "1",
+          "left": "199.8px",
+          "top": "234px"
+        },
+        "phaseNow": {
+          "i": 4,
+          "t": 0.3200000000000003
+        },
+        "crowd": {
+          "ph": 4,
+          "frac": 0.5253571428571429,
+          "total": 112,
+          "fight": 0.66,
+          "disp": 0.56,
+          "marching": true,
+          "marchK": 1,
+          "gaitHz": 1,
+          "gaitAmp": 0.42,
+          "leanRun": 0,
+          "lod": true
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 0,
+          "touched": 0,
+          "diehards": 80,
+          "dieVisible": true,
+          "colUpper": 380,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 108,
+          "tris": 1133182,
+          "geoms": 235
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "khandama-differ",
+      "ledger": "MAK-015",
+      "phase": 4,
+      "t": 0.55,
+      "pass": "close",
+      "viewport": "portrait",
+      "plate": "mak-action/mak-action-after-khandama-differ-close-portrait.jpg",
+      "metrics": {
+        "m": {
+          "id": "khandama-differ",
+          "ledger": "MAK-015",
+          "phase": 4,
+          "t": 0.55,
+          "label": "reports differ on the dead"
+        },
+        "camera": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            8,
+            2.4,
+            -58
+          ],
+          "l": [
+            12,
+            1.1,
+            -78
+          ],
+          "mode": "orbit",
+          "tgt": [
+            12,
+            1.1,
+            -78
+          ],
+          "r": 20.4,
+          "az": 1.77,
+          "pol": 1.51,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "diehards",
+          "p": [
+            12,
+            0,
+            -78
+          ],
+          "count": 80,
+          "visible": true,
+          "ndc": {
+            "x": 0,
+            "y": -0.11,
+            "z": 0.99
+          },
+          "screen": {
+            "x": 195,
+            "y": 468.3
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "reports differ on the dead",
+          "visibility": "visible",
+          "opacity": "1",
+          "left": "94.9px",
+          "top": "286.5px"
+        },
+        "phaseNow": {
+          "i": 4,
+          "t": 0.5500000000000007
+        },
+        "crowd": {
+          "ph": 4,
+          "frac": 0.55,
+          "total": 112,
+          "fight": 0.66,
+          "disp": 0.56,
+          "marching": true,
+          "marchK": 1,
+          "gaitHz": 1,
+          "gaitAmp": 0.42,
+          "leanRun": 0,
+          "lod": true
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 0,
+          "touched": 0,
+          "diehards": 80,
+          "dieVisible": true,
+          "colUpper": 380,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 108,
+          "tris": 1133182,
+          "geoms": 235
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "khandama-selfdefence",
+      "ledger": "MAK-016",
+      "phase": 4,
+      "t": 0.72,
+      "pass": "close",
+      "viewport": "portrait",
+      "plate": "mak-action/mak-action-after-khandama-selfdefence-close-portrait.jpg",
+      "metrics": {
+        "m": {
+          "id": "khandama-selfdefence",
+          "ledger": "MAK-016",
+          "phase": 4,
+          "t": 0.72,
+          "label": "no one fights except in self-defence"
+        },
+        "camera": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            12,
+            2.6,
+            -54
+          ],
+          "l": [
+            12,
+            1.2,
+            -78
+          ],
+          "mode": "orbit",
+          "tgt": [
+            12,
+            1.2,
+            -78
+          ],
+          "r": 24,
+          "az": 1.57,
+          "pol": 1.51,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "diehards",
+          "p": [
+            12,
+            0,
+            -78
+          ],
+          "count": 80,
+          "visible": true,
+          "ndc": {
+            "x": 0,
+            "y": -0.102,
+            "z": 0.992
+          },
+          "screen": {
+            "x": 195,
+            "y": 465
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "no one fights except in self-defence",
+          "visibility": "visible",
+          "opacity": "1",
+          "left": "149.2px",
+          "top": "316.5px"
+        },
+        "phaseNow": {
+          "i": 4,
+          "t": 0.7199999999999994
+        },
+        "crowd": {
+          "ph": 4,
+          "frac": 0.5682142857142857,
+          "total": 112,
+          "fight": 0.1,
+          "disp": 0.56,
+          "marching": true,
+          "marchK": 0.9054985507551586,
+          "gaitHz": 1,
+          "gaitAmp": 0.42,
+          "leanRun": 0,
+          "lod": true
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 0,
+          "touched": 0,
+          "diehards": 80,
+          "dieVisible": true,
+          "colUpper": 380,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 108,
+          "tris": 1133182,
+          "geoms": 235
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "house-idols",
+      "ledger": "MAK-018",
+      "phase": 5,
+      "t": 0.18,
+      "pass": "close",
+      "viewport": "portrait",
+      "plate": "mak-action/mak-action-after-house-idols-close-portrait.jpg",
+      "metrics": {
+        "m": {
+          "id": "house-idols",
+          "ledger": "MAK-018",
+          "phase": 5,
+          "t": 0.18,
+          "label": "the House · the idols are brought down"
+        },
+        "camera": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            33,
+            3.4,
+            27
+          ],
+          "l": [
+            18,
+            1.6,
+            13
+          ],
+          "mode": "orbit",
+          "tgt": [
+            18,
+            1.6,
+            13
+          ],
+          "r": 20.6,
+          "az": 0.75,
+          "pol": 1.48,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "idols",
+          "p": [
+            0,
+            0,
+            0
+          ],
+          "visible": true,
+          "n": 24,
+          "fallen": 0,
+          "touched": 3,
+          "ndc": {
+            "x": -0.289,
+            "y": 0.016,
+            "z": 0.995
+          },
+          "screen": {
+            "x": 138.7,
+            "y": 415.3
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "the House · the idols are brought down",
+          "visibility": "hidden",
+          "opacity": "1",
+          "left": "-106.1px",
+          "top": "37.4px"
+        },
+        "phaseNow": {
+          "i": 5,
+          "t": 0.18000000000000013
+        },
+        "crowd": {
+          "ph": 5,
+          "frac": 0.6255357142857143,
+          "total": 112,
+          "fight": 0.02,
+          "disp": 0.26,
+          "marching": false,
+          "marchK": 0.3198136490374823,
+          "gaitHz": 1,
+          "gaitAmp": 0.06,
+          "leanRun": 0,
+          "lod": true
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 0,
+          "touched": 3,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 380,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 142,
+          "tris": 1087870,
+          "geoms": 235
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "house-count",
+      "ledger": "MAK-018",
+      "phase": 5,
+      "t": 0.35,
+      "pass": "close",
+      "viewport": "portrait",
+      "plate": "mak-action/mak-action-after-house-count-close-portrait.jpg",
+      "metrics": {
+        "m": {
+          "id": "house-count",
+          "ledger": "MAK-018",
+          "phase": 5,
+          "t": 0.35,
+          "label": "the sirah counts 360"
+        },
+        "camera": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            -33,
+            3.6,
+            28
+          ],
+          "l": [
+            -18,
+            1.7,
+            14
+          ],
+          "mode": "orbit",
+          "tgt": [
+            -18,
+            1.7,
+            14
+          ],
+          "r": 20.6,
+          "az": 2.39,
+          "pol": 1.48,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "idols",
+          "p": [
+            0,
+            0,
+            0
+          ],
+          "visible": true,
+          "n": 24,
+          "fallen": 0,
+          "touched": 24,
+          "ndc": {
+            "x": 0.209,
+            "y": 0.019,
+            "z": 0.996
+          },
+          "screen": {
+            "x": 235.8,
+            "y": 414
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "the sirah counts 360",
+          "visibility": "hidden",
+          "opacity": "1",
+          "left": "575.2px",
+          "top": "181px"
+        },
+        "phaseNow": {
+          "i": 5,
+          "t": 0.35000000000000014
+        },
+        "crowd": {
+          "ph": 5,
+          "frac": 0.6513392857142858,
+          "total": 112,
+          "fight": 0.02,
+          "disp": 0.26,
+          "marching": false,
+          "marchK": 1,
+          "gaitHz": 1,
+          "gaitAmp": 0.06,
+          "leanRun": 0,
+          "lod": true
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 0,
+          "touched": 24,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 380,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 135,
+          "tris": 1087766,
+          "geoms": 235
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "house-tawaf",
+      "ledger": "MAK-019",
+      "phase": 5,
+      "t": 0.68,
+      "pass": "close",
+      "viewport": "portrait",
+      "plate": "mak-action/mak-action-after-house-tawaf-close-portrait.jpg",
+      "metrics": {
+        "m": {
+          "id": "house-tawaf",
+          "ledger": "MAK-019",
+          "phase": 5,
+          "t": 0.68,
+          "label": "the tawāf · the corner is pointed to"
+        },
+        "camera": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            13,
+            2.4,
+            11
+          ],
+          "l": [
+            5.7,
+            2,
+            6.2
+          ],
+          "mode": "orbit",
+          "tgt": [
+            5.7,
+            2,
+            6.2
+          ],
+          "r": 8.7,
+          "az": 0.58,
+          "pol": 1.53,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "kaabaCorner",
+          "p": [
+            5.7,
+            1.6,
+            6.2
+          ],
+          "visible": true,
+          "ndc": {
+            "x": 0,
+            "y": -0.093,
+            "z": 0.977
+          },
+          "screen": {
+            "x": 195,
+            "y": 461.4
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "the tawāf · the corner is pointed to",
+          "visibility": "hidden",
+          "opacity": "1",
+          "left": "216.5px",
+          "top": "-394.2px"
+        },
+        "phaseNow": {
+          "i": 5,
+          "t": 0.6800000000000002
+        },
+        "crowd": {
+          "ph": 5,
+          "frac": 0.7014285714285714,
+          "total": 112,
+          "fight": 0.02,
+          "disp": 0.26,
+          "marching": false,
+          "marchK": 0.7195807103343327,
+          "gaitHz": 1,
+          "gaitAmp": 0.06,
+          "leanRun": 0,
+          "lod": true
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 24,
+          "touched": 24,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 380,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 135,
+          "tris": 1086866,
+          "geoms": 235
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "call-adhan",
+      "ledger": "MAK-022",
+      "phase": 6,
+      "t": 0.08,
+      "pass": "close",
+      "viewport": "portrait",
+      "plate": "mak-action/mak-action-after-call-adhan-close-portrait.jpg",
+      "metrics": {
+        "m": {
+          "id": "call-adhan",
+          "ledger": "MAK-022",
+          "phase": 6,
+          "t": 0.08,
+          "label": "the adhān from the roof · reported"
+        },
+        "camera": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            13,
+            16.5,
+            10
+          ],
+          "l": [
+            3.9,
+            13.8,
+            0.7
+          ],
+          "mode": "orbit",
+          "tgt": [
+            3.9,
+            13.8,
+            0.7
+          ],
+          "r": 13.3,
+          "az": 0.8,
+          "pol": 1.37,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "callMarker",
+          "p": [
+            3.1920000000000006,
+            13.84,
+            0.744
+          ],
+          "visible": true,
+          "ndc": {
+            "x": -0.173,
+            "y": 0.02,
+            "z": 0.986
+          },
+          "screen": {
+            "x": 161.2,
+            "y": 413.6
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "the adhān from the roof · reported",
+          "visibility": "hidden",
+          "opacity": "1",
+          "left": "72.3px",
+          "top": "324.3px"
+        },
+        "phaseNow": {
+          "i": 6,
+          "t": 0.0800000000000002
+        },
+        "crowd": {
+          "ph": 6,
+          "frac": 0.7607142857142858,
+          "total": 112,
+          "fight": 0.02,
+          "disp": 0.26,
+          "marching": false,
+          "marchK": 0,
+          "gaitHz": 1,
+          "gaitAmp": 0.06,
+          "leanRun": 0,
+          "lod": true
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 24,
+          "touched": 24,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 380,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 128,
+          "tris": 1190722,
+          "geoms": 235
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "call-key",
+      "ledger": "MAK-020",
+      "phase": 6,
+      "t": 0.27,
+      "pass": "close",
+      "viewport": "portrait",
+      "plate": "mak-action/mak-action-after-call-key-close-portrait.jpg",
+      "metrics": {
+        "m": {
+          "id": "call-key",
+          "ledger": "MAK-020",
+          "phase": 6,
+          "t": 0.27,
+          "label": "the key returns to ʿUthmān ibn Ṭalḥa (RA)"
+        },
+        "camera": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            11.8,
+            2.6,
+            13.6
+          ],
+          "l": [
+            7.4,
+            1.5,
+            8.4
+          ],
+          "mode": "orbit",
+          "tgt": [
+            7.4,
+            1.5,
+            8.4
+          ],
+          "r": 6.9,
+          "az": 0.87,
+          "pol": 1.41,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "keyGroup",
+          "p": [
+            7.4,
+            0.88,
+            8.4
+          ],
+          "visible": true,
+          "ndc": {
+            "x": 0,
+            "y": -0.179,
+            "z": 0.972
+          },
+          "screen": {
+            "x": 195,
+            "y": 497.7
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "the key returns to ʿUthmān ibn Ṭalḥa (RA)",
+          "visibility": "hidden",
+          "opacity": "1",
+          "left": "195px",
+          "top": "121.3px"
+        },
+        "phaseNow": {
+          "i": 6,
+          "t": 0.2699999999999998
+        },
+        "crowd": {
+          "ph": 6,
+          "frac": 0.7861607142857142,
+          "total": 112,
+          "fight": 0.02,
+          "disp": 0.26,
+          "marching": false,
+          "marchK": 0,
+          "gaitHz": 1,
+          "gaitAmp": 0.06,
+          "leanRun": 0,
+          "lod": true
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 24,
+          "touched": 24,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 380,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 151,
+          "tris": 1190698,
+          "geoms": 235
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "call-key-framed",
+      "ledger": "MAK-020",
+      "phase": 6,
+      "t": 0.66,
+      "pass": "close",
+      "viewport": "portrait",
+      "plate": "mak-action/mak-action-after-call-key-framed-close-portrait.jpg",
+      "metrics": {
+        "m": {
+          "id": "call-key-framed",
+          "ledger": "MAK-020",
+          "phase": 6,
+          "t": 0.66,
+          "label": "the camera reaches the key"
+        },
+        "camera": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            11.8,
+            2.6,
+            13.6
+          ],
+          "l": [
+            7.4,
+            1.5,
+            8.4
+          ],
+          "mode": "orbit",
+          "tgt": [
+            7.4,
+            1.5,
+            8.4
+          ],
+          "r": 6.9,
+          "az": 0.87,
+          "pol": 1.41,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "keyGroup",
+          "p": [
+            7.4,
+            0.88,
+            8.4
+          ],
+          "visible": true,
+          "ndc": {
+            "x": 0,
+            "y": -0.179,
+            "z": 0.972
+          },
+          "screen": {
+            "x": 195,
+            "y": 497.7
+          },
+          "inFrame": true
+        },
+        "label": null,
+        "phaseNow": {
+          "i": 6,
+          "t": 0.6600000000000004
+        },
+        "crowd": {
+          "ph": 6,
+          "frac": 0.8383928571428572,
+          "total": 112,
+          "fight": 0.02,
+          "disp": 0.26,
+          "marching": false,
+          "marchK": 0,
+          "gaitHz": 1,
+          "gaitAmp": 0.06,
+          "leanRun": 0,
+          "lod": true
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 24,
+          "touched": 24,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 380,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 151,
+          "tris": 1190698,
+          "geoms": 235
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "call-pledge",
+      "ledger": "MAK-026",
+      "phase": 6,
+      "t": 0.8,
+      "pass": "close",
+      "viewport": "portrait",
+      "plate": "mak-action/mak-action-after-call-pledge-close-portrait.jpg",
+      "metrics": {
+        "m": {
+          "id": "call-pledge",
+          "ledger": "MAK-026",
+          "phase": 6,
+          "t": 0.8,
+          "label": "the pledge at Ṣafā · the men, then the women"
+        },
+        "camera": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            29,
+            8.3,
+            -9
+          ],
+          "l": [
+            40,
+            8.5,
+            -30
+          ],
+          "mode": "orbit",
+          "tgt": [
+            40,
+            8.5,
+            -30
+          ],
+          "r": 23.7,
+          "az": 2.05,
+          "pol": 1.54,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "focal": {
+          "name": "safaPeak",
+          "p": [
+            40.52034494818405,
+            10.37060135126114,
+            -30.807230093187528
+          ],
+          "visible": true,
+          "ndc": {
+            "x": 0.016,
+            "y": 0.155,
+            "z": 0.992
+          },
+          "screen": {
+            "x": 198,
+            "y": 356.8
+          },
+          "inFrame": true
+        },
+        "label": {
+          "text": "the pledge at Ṣafā · the men, then the women",
+          "visibility": "visible",
+          "opacity": "1",
+          "left": "198px",
+          "top": "384.4px"
+        },
+        "phaseNow": {
+          "i": 6,
+          "t": 0.8
+        },
+        "crowd": {
+          "ph": 6,
+          "frac": 0.8571428571428571,
+          "total": 112,
+          "fight": 0.02,
+          "disp": 0.26,
+          "marching": false,
+          "marchK": 0,
+          "gaitHz": 1,
+          "gaitAmp": 0.06,
+          "leanRun": 0,
+          "lod": true
+        },
+        "counts": {
+          "idols": 24,
+          "fallen": 24,
+          "touched": 24,
+          "diehards": 80,
+          "dieVisible": false,
+          "colUpper": 380,
+          "markers": 2
+        },
+        "contacts": {
+          "kaaba": 0.08,
+          "key": 0.08,
+          "call": 11.24,
+          "station": 0.005,
+          "safa": 0,
+          "martyrs": 0,
+          "camel": -0.013
+        },
+        "render": {
+          "calls": 110,
+          "tris": 1190822,
+          "geoms": 235
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    }
+  ],
+  "checks": {
+    "desktop": {
+      "replay": {
+        "equal": true,
+        "aHash": 4449,
+        "bHash": 4449
+      },
+      "errors": []
+    },
+    "portrait": {
+      "replay": {
+        "equal": true,
+        "aHash": 4451,
+        "bHash": 4451
+      },
+      "errors": []
+    },
+    "reducedMotion": {
+      "a": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          11.5,
+          3.5,
+          -57.9
+        ],
+        "l": [
+          11.5,
+          1.5,
+          -80.6
+        ],
+        "mode": "orbit",
+        "tgt": [
+          11.5,
+          1.5,
+          -80.6
+        ],
+        "r": 22.8,
+        "az": 1.57,
+        "pol": 1.48,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "b": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          11.5,
+          3.5,
+          -57.9
+        ],
+        "l": [
+          11.5,
+          1.5,
+          -80.6
+        ],
+        "mode": "orbit",
+        "tgt": [
+          11.5,
+          1.5,
+          -80.6
+        ],
+        "r": 22.8,
+        "az": 1.57,
+        "pol": 1.48,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "held": true,
+      "errors": []
+    },
+    "speeds": {
+      "rows": [
+        {
+          "speed": 0.5,
+          "frac": 0.6513392857142858,
+          "cam": {
+            "fov": 36,
+            "aspect": 1.6,
+            "p": [
+              208,
+              86.7,
+              -193.7
+            ],
+            "l": [
+              0,
+              28,
+              16
+            ],
+            "mode": "orbit",
+            "tgt": [
+              0,
+              28,
+              16
+            ],
+            "r": 300,
+            "az": -0.78,
+            "pol": 1.37,
+            "goal": [
+              15.4,
+              17.5,
+              44.6
+            ],
+            "playing": false,
+            "limits": {
+              "polMin": 0.04,
+              "polMax": 1.545,
+              "rMin": 4.5,
+              "rMax": 300,
+              "pan": 120,
+              "yClear": 0.8
+            }
+          },
+          "phase": {
+            "i": 5,
+            "t": 0.35000000000000014
+          },
+          "held": {
+            "cam": {
+              "fov": 36,
+              "aspect": 1.6,
+              "p": [
+                182.8,
+                61.7,
+                -79.4
+              ],
+              "l": [
+                0,
+                22.6,
+                12
+              ],
+              "mode": "orbit",
+              "tgt": [
+                0,
+                16.4,
+                7.4
+              ],
+              "r": 160.9,
+              "az": 0.27,
+              "pol": 1.47,
+              "goal": [
+                15.4,
+                17.5,
+                44.6
+              ],
+              "playing": false,
+              "limits": {
+                "polMin": 0.04,
+                "polMax": 1.545,
+                "rMin": 4.5,
+                "rMax": 300,
+                "pan": 120,
+                "yClear": 0.8
+              }
+            },
+            "frac": 0.6513392857142858,
+            "phase": {
+              "i": 5,
+              "t": 0.35000000000000014
+            }
+          }
+        },
+        {
+          "speed": 1,
+          "frac": 0.6513392857142858,
+          "cam": {
+            "fov": 36,
+            "aspect": 1.6,
+            "p": [
+              129.8,
+              43.8,
+              -8.6
+            ],
+            "l": [
+              0,
+              17.2,
+              8
+            ],
+            "mode": "orbit",
+            "tgt": [
+              0,
+              11,
+              3.5
+            ],
+            "r": 98.5,
+            "az": 0.77,
+            "pol": 1.44,
+            "goal": [
+              15.4,
+              17.5,
+              44.6
+            ],
+            "playing": false,
+            "limits": {
+              "polMin": 0.04,
+              "polMax": 1.545,
+              "rMin": 4.5,
+              "rMax": 300,
+              "pan": 120,
+              "yClear": 0.8
+            }
+          },
+          "phase": {
+            "i": 5,
+            "t": 0.35000000000000014
+          },
+          "held": {
+            "cam": {
+              "fov": 36,
+              "aspect": 1.6,
+              "p": [
+                86.2,
+                32.7,
+                24
+              ],
+              "l": [
+                0,
+                13.1,
+                5
+              ],
+              "mode": "orbit",
+              "tgt": [
+                0,
+                8.5,
+                1.6
+              ],
+              "r": 70.7,
+              "az": 1.02,
+              "pol": 1.41,
+              "goal": [
+                15.4,
+                17.5,
+                44.6
+              ],
+              "playing": false,
+              "limits": {
+                "polMin": 0.04,
+                "polMax": 1.545,
+                "rMin": 4.5,
+                "rMax": 300,
+                "pan": 120,
+                "yClear": 0.8
+              }
+            },
+            "frac": 0.6513392857142858,
+            "phase": {
+              "i": 5,
+              "t": 0.35000000000000014
+            }
+          }
+        },
+        {
+          "speed": 1.5,
+          "frac": 0.6513392857142858,
+          "cam": {
+            "fov": 36,
+            "aspect": 1.6,
+            "p": [
+              86.2,
+              32.7,
+              24
+            ],
+            "l": [
+              0,
+              13.1,
+              5
+            ],
+            "mode": "orbit",
+            "tgt": [
+              0,
+              8.5,
+              1.6
+            ],
+            "r": 70.7,
+            "az": 1.02,
+            "pol": 1.41,
+            "goal": [
+              15.4,
+              17.5,
+              44.6
+            ],
+            "playing": false,
+            "limits": {
+              "polMin": 0.04,
+              "polMax": 1.545,
+              "rMin": 4.5,
+              "rMax": 300,
+              "pan": 120,
+              "yClear": 0.8
+            }
+          },
+          "phase": {
+            "i": 5,
+            "t": 0.35000000000000014
+          },
+          "held": {
+            "cam": {
+              "fov": 36,
+              "aspect": 1.6,
+              "p": [
+                57.2,
+                26,
+                37.4
+              ],
+              "l": [
+                0,
+                10.4,
+                3
+              ],
+              "mode": "orbit",
+              "tgt": [
+                0,
+                7.4,
+                0.7
+              ],
+              "r": 58.3,
+              "az": 1.13,
+              "pol": 1.38,
+              "goal": [
+                15.4,
+                17.5,
+                44.6
+              ],
+              "playing": false,
+              "limits": {
+                "polMin": 0.04,
+                "polMax": 1.545,
+                "rMin": 4.5,
+                "rMax": 300,
+                "pan": 120,
+                "yClear": 0.8
+              }
+            },
+            "frac": 0.6513392857142858,
+            "phase": {
+              "i": 5,
+              "t": 0.35000000000000014
+            }
+          }
+        },
+        {
+          "speed": 2,
+          "frac": 0.6513392857142858,
+          "cam": {
+            "fov": 36,
+            "aspect": 1.6,
+            "p": [
+              39.5,
+              22.1,
+              42.5
+            ],
+            "l": [
+              0,
+              8.7,
+              1.8
+            ],
+            "mode": "orbit",
+            "tgt": [
+              0,
+              6.8,
+              0.3
+            ],
+            "r": 52.8,
+            "az": 1.19,
+            "pol": 1.36,
+            "goal": [
+              15.4,
+              17.5,
+              44.6
+            ],
+            "playing": false,
+            "limits": {
+              "polMin": 0.04,
+              "polMax": 1.545,
+              "rMin": 4.5,
+              "rMax": 300,
+              "pan": 120,
+              "yClear": 0.8
+            }
+          },
+          "phase": {
+            "i": 5,
+            "t": 0.35000000000000014
+          },
+          "held": {
+            "cam": {
+              "fov": 36,
+              "aspect": 1.6,
+              "p": [
+                29,
+                20,
+                44.3
+              ],
+              "l": [
+                0,
+                7.7,
+                1
+              ],
+              "mode": "orbit",
+              "tgt": [
+                0,
+                6.6,
+                0.2
+              ],
+              "r": 50.4,
+              "az": 1.21,
+              "pol": 1.35,
+              "goal": [
+                15.4,
+                17.5,
+                44.6
+              ],
+              "playing": false,
+              "limits": {
+                "polMin": 0.04,
+                "polMax": 1.545,
+                "rMin": 4.5,
+                "rMax": 300,
+                "pan": 120,
+                "yClear": 0.8
+              }
+            },
+            "frac": 0.6513392857142858,
+            "phase": {
+              "i": 5,
+              "t": 0.35000000000000014
+            }
+          }
+        }
+      ],
+      "played": {
+        "frac": 0.6557142857142592,
+        "phase": {
+          "i": 5,
+          "t": 0.37882352941158987
+        },
+        "cam": {
+          "fov": 36,
+          "aspect": 1.6,
+          "p": [
+            17.3,
+            18.1,
+            44.6
+          ],
+          "l": [
+            0,
+            6.6,
+            0.2
+          ],
+          "mode": "orbit",
+          "tgt": [
+            0,
+            6.6,
+            0.2
+          ],
+          "r": 49,
+          "az": 1.2,
+          "pol": 1.34,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        }
+      },
+      "errors": []
+    }
+  }
+}

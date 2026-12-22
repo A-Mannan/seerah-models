@@ -1,0 +1,175 @@
+{
+  "validator": {
+    "name": "validator-validate.py — custom offline structural validator (Python stdlib only, no downloads)",
+    "version": "1.0.0",
+    "khronosValidatorSearch": {
+      "candidatesChecked": [
+        "gltf_validator",
+        "gltf-validator",
+        "gltf_validator_bin"
+      ],
+      "found": [],
+      "run": false,
+      "note": "No Khronos glTF Validator binary/package was found locally (also checked by the operator with `which` and global npm listing). Per brief, nothing was downloaded; the documented structural validator below was run instead. This does NOT satisfy the believable-mounts 1.4 Khronos gate."
+    },
+    "stlNote": "Khronos glTF Validator does not apply to STL files; goat/sheep received the structural STL checks documented in the script header.",
+    "severityPolicy": "error = container/schema/reference/bounds/non-finite/hash violation that would break conformance or a loader; warning = SHOULD-level, degenerate/redundant geometry, or a custom-validator downgrade (noted inline); info = informational. PASS means zero errors under THIS custom validator only."
+  },
+  "generatedAt": "2026-12-11T19:06:38.314458+05:00",
+  "unit": {
+    "id": "camel-source-gltf",
+    "family": "camel (dromedary)",
+    "kind": "glTF source set (scene.gltf + buffer + image)",
+    "path": ".taste-skill/assets/dromedary/scene.gltf",
+    "manifest": {
+      "source": "believable-mounts asset-manifest.md selected delivery + asset-inventory.json (source)",
+      "mainFile": {
+        "path": ".taste-skill/assets/dromedary/scene.gltf",
+        "exists": true,
+        "bytes": 310154,
+        "sha256": "35ee71f0448d845e21ea714218480aeba1cfd42d17c566aa780b5b94e8d39b0e",
+        "expectedBytes": 310154,
+        "bytesMatch": true,
+        "expectedSha256": "35ee71f0448d845e21ea714218480aeba1cfd42d17c566aa780b5b94e8d39b0e",
+        "hashMatch": true
+      },
+      "companionFiles": [
+        {
+          "path": ".taste-skill/assets/dromedary/scene.bin",
+          "exists": true,
+          "bytes": 428652,
+          "sha256": "9346b4bbd53b39853db164c24e9f4bcd266e3989ac5749b4d4b48ca5ac12ab33",
+          "expectedBytes": 428652,
+          "bytesMatch": true,
+          "expectedSha256": "9346b4bbd53b39853db164c24e9f4bcd266e3989ac5749b4d4b48ca5ac12ab33",
+          "hashMatch": true
+        },
+        {
+          "path": ".taste-skill/assets/dromedary/textures/camel1_baseColor.png",
+          "exists": true,
+          "bytes": 121461,
+          "sha256": "1f3f99f514fe83bd27058cb77acb28c7b2738bfea7fd76d6630c615d6bb2ec55",
+          "expectedBytes": 121461,
+          "bytesMatch": true,
+          "expectedSha256": "1f3f99f514fe83bd27058cb77acb28c7b2738bfea7fd76d6630c615d6bb2ec55",
+          "hashMatch": true
+        }
+      ],
+      "expectedTrianglesFromManifest": null
+    },
+    "rights": "CC BY 4.0 (publisher/supplied notice), planeta-elefante, Sketchfab Dromedary 3e1ddd35d0f045ab84177f6f68678ef3.",
+    "ownerAcceptanceClaimed": false,
+    "khronosValidatorApplicable": true,
+    "khronosValidatorRun": false,
+    "khronosGateSatisfied": false,
+    "structuralVerdict": "PASS",
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "errors": [],
+    "warnings": [
+      {
+        "severity": "warning",
+        "code": "IMAGE_MIMETYPE_MISSING_URI",
+        "path": "$.images[0]",
+        "message": "uri image without mimeType (inferred from extension)",
+        "count": 1,
+        "examples": [
+          "$.images[0]"
+        ]
+      }
+    ],
+    "infos": [],
+    "container": {
+      "containerKind": "glTF",
+      "externalBuffers": [
+        428652
+      ]
+    },
+    "stats": {
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "buffers": 1,
+      "bufferViews": 9,
+      "accessors": 691,
+      "meshes": 1,
+      "nodes": 47,
+      "skins": 1,
+      "materials": [
+        "camel1"
+      ],
+      "materialCount": 1,
+      "textures": 1,
+      "images": 1,
+      "animations": 5,
+      "scenes": 1,
+      "jointsPerSkin": [
+        39
+      ],
+      "vertexAccessorEntries": 2012,
+      "triangles": 3354,
+      "primitiveCounts": {
+        "points": 0,
+        "lines": 0,
+        "triangles": 3354
+      },
+      "degenerateTriangles": 0,
+      "positionBoundsComputed": {
+        "min": [
+          -0.4701455235481262,
+          -0.012263119220733643,
+          -1.3291910886764526
+        ],
+        "max": [
+          0.47016292810440063,
+          3.0322701930999756,
+          2.1283323764801025
+        ]
+      },
+      "nonUnitQuaternionNodes": 0,
+      "animationSummaries": [
+        {
+          "name": "Take 001",
+          "channels": 41,
+          "samplers": 41
+        },
+        {
+          "name": "Take 001_1",
+          "channels": 68,
+          "samplers": 68
+        },
+        {
+          "name": "Take 001_2",
+          "channels": 76,
+          "samplers": 76
+        },
+        {
+          "name": "Take 001_3",
+          "channels": 77,
+          "samplers": 77
+        },
+        {
+          "name": "Take 001_4",
+          "channels": 80,
+          "samplers": 80
+        }
+      ],
+      "animationChannels": 342,
+      "imagesDetail": [
+        {
+          "index": 0,
+          "name": null,
+          "mimeType": "image/png",
+          "sourceKind": "uri",
+          "uri": "textures/camel1_baseColor.png",
+          "bufferView": null,
+          "bytes": 121461,
+          "dimensions": [
+            512,
+            512
+          ]
+        }
+      ]
+    }
+  }
+}

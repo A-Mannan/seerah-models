@@ -1,0 +1,1111 @@
+{
+  "mode": "read16 khandaq portrait refix (after-phone + urdu only)",
+  "rows": [
+    {
+      "time": 0.16,
+      "id": "challenge",
+      "viewport": "phone",
+      "kind": "after",
+      "plate": "read16-khandaq-after-challenge-0_16-phone.jpg",
+      "metrics": {
+        "phase": {
+          "i": 3,
+          "t": 0.1599999999999998
+        },
+        "camera": {
+          "p": [
+            88.93,
+            9.23,
+            0.21
+          ],
+          "fov": 52,
+          "aspect": 0.462
+        },
+        "labels": [
+          {
+            "text": "the trench",
+            "x": 175,
+            "y": 259,
+            "w": 64,
+            "h": 22,
+            "cls": "hud-label is-tap is-event"
+          },
+          {
+            "text": "the narrow crossing",
+            "x": 155,
+            "y": 349,
+            "w": 111,
+            "h": 22,
+            "cls": "hud-label is-tap is-event"
+          },
+          {
+            "text": "the marsh between the trench and Sīlāʿ",
+            "x": 71,
+            "y": 1066,
+            "w": 293,
+            "h": 21,
+            "cls": "hud-label is-land"
+          },
+          {
+            "text": "the forts of Banū Qurayẓa",
+            "x": -70,
+            "y": -29,
+            "w": 140,
+            "h": 22,
+            "cls": "hud-label is-tap is-event"
+          },
+          {
+            "text": "the Confederate camps · al-Asyāl and Uḥud",
+            "x": 26,
+            "y": 432,
+            "w": 228,
+            "h": 22,
+            "cls": "hud-label is-land-name"
+          },
+          {
+            "text": "the guarded quarter",
+            "x": 200,
+            "y": 301,
+            "w": 164,
+            "h": 21,
+            "cls": "hud-label is-land"
+          },
+          {
+            "text": "the Prophet’s station (PBUH)",
+            "x": 207,
+            "y": 221,
+            "w": 157,
+            "h": 22,
+            "cls": "hud-label is-tap is-event"
+          },
+          {
+            "text": "forty yards to every ten",
+            "x": -65,
+            "y": -29,
+            "w": 131,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the trench holds · no way across",
+            "x": -89,
+            "y": -29,
+            "w": 178,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "Saʿd ibn Muʿādh (RA) is struck",
+            "x": -85,
+            "y": -29,
+            "w": 169,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "ʿAmr ibn ʿAbd Wudd challenges",
+            "x": 45,
+            "y": 317,
+            "w": 175,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "ʿAlī (RA) answers · ʿAmr falls",
+            "x": -80,
+            "y": -29,
+            "w": 161,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the pact of Banū Qurayẓa is broken",
+            "x": -96,
+            "y": -29,
+            "w": 192,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the four go to ask",
+            "x": -51,
+            "y": -29,
+            "w": 102,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the allies begin to distrust one another",
+            "x": -104,
+            "y": -29,
+            "w": 208,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "a wind, rain and cold",
+            "x": -59,
+            "y": -29,
+            "w": 119,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the tents come down",
+            "x": -60,
+            "y": -29,
+            "w": 120,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "Ḥudhayfah (RA) finds them leaving",
+            "x": -96,
+            "y": -29,
+            "w": 191,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the Confederates withdraw",
+            "x": -76,
+            "y": -29,
+            "w": 151,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "6 Muslims · 10 Confederates killed",
+            "x": -94,
+            "y": -29,
+            "w": 189,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the trench held · the initiative passes to Madinah",
+            "x": -129,
+            "y": -29,
+            "w": 258,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the horse at the crossing",
+            "x": 7833,
+            "y": -1565,
+            "w": 135,
+            "h": 22,
+            "cls": "hud-label  is-event"
+          },
+          {
+            "text": "ʿAmr’s standard",
+            "x": 24,
+            "y": 338,
+            "w": 93,
+            "h": 22,
+            "cls": "hud-label  is-event"
+          },
+          {
+            "text": "ʿAlī (RA)",
+            "x": -29,
+            "y": -29,
+            "w": 59,
+            "h": 22,
+            "cls": "hud-label is-side is-event"
+          },
+          {
+            "text": "Ḥudhayfah (RA) · the night patrol",
+            "x": -91,
+            "y": -29,
+            "w": 181,
+            "h": 22,
+            "cls": "hud-label is-side is-event"
+          }
+        ],
+        "info": {
+          "calls": 129,
+          "tris": 6176066,
+          "geoms": 177
+        },
+        "lang": "en",
+        "dir": "ltr",
+        "standards": {
+          "amr": [
+            56,
+            0,
+            5.4
+          ],
+          "ali": [
+            54.5,
+            -0.38,
+            -5.4
+          ],
+          "amrFall": 0
+        },
+        "project": {
+          "amr": {
+            "x": -0.63,
+            "y": -0.002,
+            "z": 0.994
+          },
+          "ali": {
+            "x": 0.759,
+            "y": -0.006,
+            "z": 0.994
+          },
+          "cross": {
+            "x": 0.08,
+            "y": -0.032,
+            "z": 0.994
+          }
+        },
+        "ground": {
+          "amr": 0,
+          "ali": -0.38,
+          "cam": -0.29
+        },
+        "cav": {
+          "pos": [
+            92.98,
+            0.07,
+            23.18
+          ]
+        }
+      },
+      "errors": []
+    },
+    {
+      "time": 0.58,
+      "id": "answer",
+      "viewport": "phone",
+      "kind": "after",
+      "plate": "read16-khandaq-after-answer-0_58-phone.jpg",
+      "metrics": {
+        "phase": {
+          "i": 3,
+          "t": 0.5800000000000002
+        },
+        "camera": {
+          "p": [
+            83.83,
+            7.18,
+            -2.97
+          ],
+          "fov": 52,
+          "aspect": 0.462
+        },
+        "labels": [
+          {
+            "text": "the trench",
+            "x": 298,
+            "y": 265,
+            "w": 64,
+            "h": 22,
+            "cls": "hud-label is-tap is-event"
+          },
+          {
+            "text": "the narrow crossing",
+            "x": 243,
+            "y": 333,
+            "w": 111,
+            "h": 22,
+            "cls": "hud-label is-tap is-event"
+          },
+          {
+            "text": "the marsh between the trench and Sīlāʿ",
+            "x": 71,
+            "y": 11648,
+            "w": 293,
+            "h": 21,
+            "cls": "hud-label is-land"
+          },
+          {
+            "text": "the forts of Banū Qurayẓa",
+            "x": -70,
+            "y": -29,
+            "w": 140,
+            "h": 22,
+            "cls": "hud-label is-tap is-event"
+          },
+          {
+            "text": "the Confederate camps · al-Asyāl and Uḥud",
+            "x": 26,
+            "y": 432,
+            "w": 228,
+            "h": 22,
+            "cls": "hud-label is-land-name"
+          },
+          {
+            "text": "the guarded quarter",
+            "x": 200,
+            "y": 315,
+            "w": 164,
+            "h": 21,
+            "cls": "hud-label is-land"
+          },
+          {
+            "text": "the Prophet’s station (PBUH)",
+            "x": 207,
+            "y": 226,
+            "w": 157,
+            "h": 22,
+            "cls": "hud-label is-tap is-event"
+          },
+          {
+            "text": "forty yards to every ten",
+            "x": -65,
+            "y": -29,
+            "w": 131,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the trench holds · no way across",
+            "x": -89,
+            "y": -29,
+            "w": 178,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "Saʿd ibn Muʿādh (RA) is struck",
+            "x": -85,
+            "y": -29,
+            "w": 169,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "ʿAmr ibn ʿAbd Wudd challenges",
+            "x": 45,
+            "y": 317,
+            "w": 175,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "ʿAlī (RA) answers · ʿAmr falls",
+            "x": 251,
+            "y": 297,
+            "w": 161,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the pact of Banū Qurayẓa is broken",
+            "x": -96,
+            "y": -29,
+            "w": 192,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the four go to ask",
+            "x": -51,
+            "y": -29,
+            "w": 102,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the allies begin to distrust one another",
+            "x": -104,
+            "y": -29,
+            "w": 208,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "a wind, rain and cold",
+            "x": -59,
+            "y": -29,
+            "w": 119,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the tents come down",
+            "x": -60,
+            "y": -29,
+            "w": 120,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "Ḥudhayfah (RA) finds them leaving",
+            "x": -96,
+            "y": -29,
+            "w": 191,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the Confederates withdraw",
+            "x": -76,
+            "y": -29,
+            "w": 151,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "6 Muslims · 10 Confederates killed",
+            "x": -94,
+            "y": -29,
+            "w": 189,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the trench held · the initiative passes to Madinah",
+            "x": -129,
+            "y": -29,
+            "w": 258,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the horse at the crossing",
+            "x": 563,
+            "y": 403,
+            "w": 135,
+            "h": 22,
+            "cls": "hud-label  is-event"
+          },
+          {
+            "text": "ʿAmr’s standard",
+            "x": 92,
+            "y": 330,
+            "w": 93,
+            "h": 22,
+            "cls": "hud-label  is-event"
+          },
+          {
+            "text": "ʿAlī (RA)",
+            "x": 287,
+            "y": 332,
+            "w": 59,
+            "h": 22,
+            "cls": "hud-label is-side is-event"
+          },
+          {
+            "text": "Ḥudhayfah (RA) · the night patrol",
+            "x": -91,
+            "y": -29,
+            "w": 181,
+            "h": 22,
+            "cls": "hud-label is-side is-event"
+          }
+        ],
+        "info": {
+          "calls": 128,
+          "tris": 6175682,
+          "geoms": 178
+        },
+        "lang": "en",
+        "dir": "ltr",
+        "standards": {
+          "amr": [
+            56,
+            0,
+            5.4
+          ],
+          "ali": [
+            56.18,
+            -0.31,
+            -0.57
+          ],
+          "amrFall": 0.21
+        },
+        "project": {
+          "amr": {
+            "x": -0.288,
+            "y": 0.027,
+            "z": 0.993
+          },
+          "ali": {
+            "x": 0.612,
+            "y": -0.015,
+            "z": 0.993
+          },
+          "cross": {
+            "x": 0.524,
+            "y": -0.024,
+            "z": 0.993
+          }
+        },
+        "ground": {
+          "amr": 0,
+          "ali": -0.38,
+          "cam": -0.94
+        },
+        "cav": {
+          "pos": [
+            61.11,
+            -1.07,
+            -8.74
+          ]
+        }
+      },
+      "errors": []
+    },
+    {
+      "time": 0.72,
+      "id": "fall",
+      "viewport": "phone",
+      "kind": "after",
+      "plate": "read16-khandaq-after-fall-0_72-phone.jpg",
+      "metrics": {
+        "phase": {
+          "i": 3,
+          "t": 0.7200000000000002
+        },
+        "camera": {
+          "p": [
+            83.22,
+            7.04,
+            -2.84
+          ],
+          "fov": 52,
+          "aspect": 0.462
+        },
+        "labels": [
+          {
+            "text": "the trench",
+            "x": 300,
+            "y": 266,
+            "w": 64,
+            "h": 22,
+            "cls": "hud-label is-tap is-event"
+          },
+          {
+            "text": "the narrow crossing",
+            "x": 249,
+            "y": 332,
+            "w": 111,
+            "h": 22,
+            "cls": "hud-label is-tap is-event"
+          },
+          {
+            "text": "the marsh between the trench and Sīlāʿ",
+            "x": 26,
+            "y": -22173,
+            "w": 293,
+            "h": 21,
+            "cls": "hud-label is-land"
+          },
+          {
+            "text": "the forts of Banū Qurayẓa",
+            "x": -70,
+            "y": -29,
+            "w": 140,
+            "h": 22,
+            "cls": "hud-label is-tap is-event"
+          },
+          {
+            "text": "the Confederate camps · al-Asyāl and Uḥud",
+            "x": 26,
+            "y": 432,
+            "w": 228,
+            "h": 22,
+            "cls": "hud-label is-land-name"
+          },
+          {
+            "text": "the guarded quarter",
+            "x": 200,
+            "y": 314,
+            "w": 164,
+            "h": 21,
+            "cls": "hud-label is-land"
+          },
+          {
+            "text": "the Prophet’s station (PBUH)",
+            "x": 207,
+            "y": 224,
+            "w": 157,
+            "h": 22,
+            "cls": "hud-label is-tap is-event"
+          },
+          {
+            "text": "forty yards to every ten",
+            "x": -65,
+            "y": -29,
+            "w": 131,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the trench holds · no way across",
+            "x": -89,
+            "y": -29,
+            "w": 178,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "Saʿd ibn Muʿādh (RA) is struck",
+            "x": -85,
+            "y": -29,
+            "w": 169,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "ʿAmr ibn ʿAbd Wudd challenges",
+            "x": 45,
+            "y": 317,
+            "w": 175,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "ʿAlī (RA) answers · ʿAmr falls",
+            "x": 258,
+            "y": 294,
+            "w": 161,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the pact of Banū Qurayẓa is broken",
+            "x": -96,
+            "y": -29,
+            "w": 192,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the four go to ask",
+            "x": -51,
+            "y": -29,
+            "w": 102,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the allies begin to distrust one another",
+            "x": -104,
+            "y": -29,
+            "w": 208,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "a wind, rain and cold",
+            "x": -59,
+            "y": -29,
+            "w": 119,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the tents come down",
+            "x": -60,
+            "y": -29,
+            "w": 120,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "Ḥudhayfah (RA) finds them leaving",
+            "x": -96,
+            "y": -29,
+            "w": 191,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the Confederates withdraw",
+            "x": -76,
+            "y": -29,
+            "w": 151,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "6 Muslims · 10 Confederates killed",
+            "x": -94,
+            "y": -29,
+            "w": 189,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the trench held · the initiative passes to Madinah",
+            "x": -129,
+            "y": -29,
+            "w": 258,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the horse at the crossing",
+            "x": 833,
+            "y": 469,
+            "w": 135,
+            "h": 22,
+            "cls": "hud-label  is-event"
+          },
+          {
+            "text": "ʿAmr’s standard",
+            "x": 92,
+            "y": 330,
+            "w": 93,
+            "h": 22,
+            "cls": "hud-label  is-event"
+          },
+          {
+            "text": "ʿAlī (RA)",
+            "x": 290,
+            "y": 330,
+            "w": 59,
+            "h": 22,
+            "cls": "hud-label is-side is-event"
+          },
+          {
+            "text": "Ḥudhayfah (RA) · the night patrol",
+            "x": -91,
+            "y": -29,
+            "w": 181,
+            "h": 22,
+            "cls": "hud-label is-side is-event"
+          }
+        ],
+        "info": {
+          "calls": 128,
+          "tris": 6175682,
+          "geoms": 178
+        },
+        "lang": "en",
+        "dir": "ltr",
+        "standards": {
+          "amr": [
+            56,
+            0.02,
+            5.4
+          ],
+          "ali": [
+            56.2,
+            -0.31,
+            -0.5
+          ],
+          "amrFall": 1.25
+        },
+        "project": {
+          "amr": {
+            "x": -0.275,
+            "y": 0.03,
+            "z": 0.993
+          },
+          "ali": {
+            "x": 0.634,
+            "y": -0.014,
+            "z": 0.993
+          },
+          "cross": {
+            "x": 0.556,
+            "y": -0.024,
+            "z": 0.993
+          }
+        },
+        "ground": {
+          "amr": 0,
+          "ali": -0.38,
+          "cam": -0.94
+        },
+        "cav": {
+          "pos": [
+            65.65,
+            -1.23,
+            -11.76
+          ]
+        }
+      },
+      "errors": []
+    }
+  ],
+  "urdu": [
+    {
+      "time": 0.58,
+      "viewport": "phone",
+      "plate": "read16-khandaq-after-answer-urdu-0_58-phone.jpg",
+      "metrics": {
+        "phase": {
+          "i": 3,
+          "t": 0.5800000000000002
+        },
+        "camera": {
+          "p": [
+            83.83,
+            7.18,
+            -2.97
+          ],
+          "fov": 52,
+          "aspect": 0.462
+        },
+        "labels": [
+          {
+            "text": "خندق",
+            "x": 319,
+            "y": 254,
+            "w": 45,
+            "h": 32,
+            "cls": "hud-label is-tap is-event"
+          },
+          {
+            "text": "تنگ گزرگاہ",
+            "x": 267,
+            "y": 321,
+            "w": 64,
+            "h": 32,
+            "cls": "hud-label is-tap is-event"
+          },
+          {
+            "text": "خندق اور سِلَع کے درمیان دلدل",
+            "x": 204,
+            "y": 11633,
+            "w": 160,
+            "h": 32,
+            "cls": "hud-label is-land"
+          },
+          {
+            "text": "بنی قریظہ کے قلعے",
+            "x": 251,
+            "y": -42,
+            "w": 93,
+            "h": 32,
+            "cls": "hud-label is-tap is-event"
+          },
+          {
+            "text": "احزاب کے کیمپ · الاصیال اور اُحد",
+            "x": 51,
+            "y": 419,
+            "w": 178,
+            "h": 32,
+            "cls": "hud-label is-land-name"
+          },
+          {
+            "text": "محفوظ محلہ",
+            "x": 303,
+            "y": 301,
+            "w": 61,
+            "h": 32,
+            "cls": "hud-label is-land"
+          },
+          {
+            "text": "مقامِ نبوی ﷺ",
+            "x": 267,
+            "y": 213,
+            "w": 97,
+            "h": 32,
+            "cls": "hud-label is-tap is-event"
+          },
+          {
+            "text": "ہر دس آدمیوں کے لیے چالیس گز",
+            "x": 150,
+            "y": -42,
+            "w": 160,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "خندق قائم رہی · کوئی راستہ نہیں",
+            "x": 155,
+            "y": -42,
+            "w": 156,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "سعد بن معاذ رضی اللہ عنہ زخمی ہوئے",
+            "x": 127,
+            "y": -42,
+            "w": 175,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "عمرو بن عبدود کا للکارنا",
+            "x": 76,
+            "y": 305,
+            "w": 113,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "علی رضی اللہ عنہ کا جواب · عمرو گرا",
+            "x": 247,
+            "y": 284,
+            "w": 169,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "بنی قریظہ کا عہد ٹوٹ گیا",
+            "x": 214,
+            "y": -42,
+            "w": 117,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "چار آدمی پوچھنے گئے",
+            "x": 238,
+            "y": -42,
+            "w": 101,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "حلیف ایک دوسرے پر شک کرنے لگے",
+            "x": 116,
+            "y": -42,
+            "w": 183,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "آندھی، بارش اور سردی",
+            "x": 209,
+            "y": -42,
+            "w": 121,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "خیمے گر گئے",
+            "x": 293,
+            "y": -42,
+            "w": 65,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "حذیفہ رضی اللہ عنہ نے انہیں جاتے پایا",
+            "x": 114,
+            "y": -42,
+            "w": 184,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "احزاب پیچھے ہٹ گئے",
+            "x": 220,
+            "y": -42,
+            "w": 113,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "۶ مسلمان · ۱۰ مشرک مارے گئے",
+            "x": 146,
+            "y": -42,
+            "w": 163,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "خندق قائم رہی · پہل مدینہ کو ملی",
+            "x": 158,
+            "y": -42,
+            "w": 155,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "گزرگاہ پر سوار",
+            "x": 593,
+            "y": 390,
+            "w": 76,
+            "h": 32,
+            "cls": "hud-label  is-event"
+          },
+          {
+            "text": "عمرو کا پرچم",
+            "x": 104,
+            "y": 318,
+            "w": 68,
+            "h": 32,
+            "cls": "hud-label  is-event"
+          },
+          {
+            "text": "علی رضی اللہ عنہ",
+            "x": 272,
+            "y": 318,
+            "w": 90,
+            "h": 32,
+            "cls": "hud-label is-side is-event"
+          },
+          {
+            "text": "حذیفہ رضی اللہ عنہ · رات کا گشت",
+            "x": 141,
+            "y": -42,
+            "w": 166,
+            "h": 32,
+            "cls": "hud-label is-side is-event"
+          }
+        ],
+        "info": {
+          "calls": 128,
+          "tris": 6175682,
+          "geoms": 178
+        },
+        "lang": "ur",
+        "dir": "rtl",
+        "standards": {
+          "amr": [
+            56,
+            0,
+            5.4
+          ],
+          "ali": [
+            56.18,
+            -0.31,
+            -0.57
+          ],
+          "amrFall": 0.21
+        },
+        "project": {
+          "amr": {
+            "x": -0.288,
+            "y": 0.027,
+            "z": 0.993
+          },
+          "ali": {
+            "x": 0.612,
+            "y": -0.015,
+            "z": 0.993
+          },
+          "cross": {
+            "x": 0.524,
+            "y": -0.024,
+            "z": 0.993
+          }
+        },
+        "ground": {
+          "amr": 0,
+          "ali": -0.38,
+          "cam": -0.94
+        },
+        "cav": {
+          "pos": [
+            61.11,
+            -1.07,
+            -8.74
+          ]
+        }
+      },
+      "errors": []
+    }
+  ],
+  "plateHashes": {
+    "read16-khandaq-after-challenge-0_16-phone.jpg": "0c78636c26a87e20243ef5e07322664ef2c695bd3f8a190b8ea1c6a084f535b5",
+    "read16-khandaq-after-answer-0_58-phone.jpg": "0f0ca0980646b9d6a986c116c03d2823365b40957b2b6889c8e09730a73557a3",
+    "read16-khandaq-after-fall-0_72-phone.jpg": "2cfa8778122c7db4d9e55dd9c5dafbe966e7f5abd741b429ec1b545c7bc35d34",
+    "read16-khandaq-after-answer-urdu-0_58-phone.jpg": "98949314cfc656bfb352be3de5d1dc50209d3b1126c2bb1ec4e2348f2067c366"
+  },
+  "pass": {
+    "console": true,
+    "urduRtl": true
+  }
+}

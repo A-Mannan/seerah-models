@@ -1,0 +1,1572 @@
+{
+  "tag": "mut-rest-v6-portrait",
+  "ledger": [
+    "MUT-011",
+    "MUT-012",
+    "MUT-013",
+    "MUT-014",
+    "MUT-016",
+    "MUT-017",
+    "MUT-018",
+    "MUT-023"
+  ],
+  "publicMutahSha256": "8bf0b1db864b9eb833b78c4c166fdbb1ab4644e0927e937ae4c840668c9d1107",
+  "publicEngineSha256": "89172848acfe91c7575f156366b93d24a441e3290c06665f81e51c16adc40a5e",
+  "candidateMutahSha256": "b045cf987561736572178985847f08cbdcbcd9d451bac2e90cd839b784fdd8ea",
+  "candidateEngineSha256": "10212f1b03c0c40e6c0f422811838acaff639c8ddfb1813535ef43774cfe2219",
+  "candidate": "retained seating/static-cloth/seek-reset + row-aware succession shots + phased MUT-017 band choreography + MUT-023 return beat + swords two-beat shot",
+  "rows": [
+    {
+      "kind": "field",
+      "phase": 4,
+      "t": 0.32,
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "actions/mut-rest-v6-portrait-4-0_32-portrait.jpg",
+      "metrics": {
+        "standards": [
+          {
+            "visible": true,
+            "position": [
+              -9,
+              0.375,
+              -13
+            ],
+            "fallen": 1,
+            "rotation": 1.34,
+            "contact": {
+              "minClearance": 0,
+              "support": [
+                -9.108769777621873,
+                -0.018494286807641758,
+                -12.796956405043602
+              ],
+              "vertices": 467
+            },
+            "projected": {
+              "minX": 2.413479112186429,
+              "maxX": 2.78077776678512,
+              "minY": 0.42967557449007737,
+              "maxY": 0.6760517402554345
+            }
+          },
+          {
+            "visible": true,
+            "position": [
+              0,
+              0.366,
+              -13
+            ],
+            "fallen": 1,
+            "rotation": 1.34,
+            "contact": {
+              "minClearance": -1.734723475976807e-17,
+              "support": [
+                -0.10876977762187301,
+                -0.027966053074498565,
+                -12.796956405043602
+              ],
+              "vertices": 467
+            },
+            "projected": {
+              "minX": 2.0970414802753106,
+              "maxX": 2.550534183318671,
+              "minY": 0.27994431762101624,
+              "maxY": 0.5855208834839277
+            }
+          },
+          {
+            "visible": true,
+            "position": [
+              9,
+              0.37,
+              -13
+            ],
+            "fallen": 1,
+            "rotation": 1.34,
+            "contact": {
+              "minClearance": -3.469446951953614e-18,
+              "support": [
+                8.891230222378127,
+                -0.023446746687109943,
+                -12.796956405043602
+              ],
+              "vertices": 467
+            },
+            "projected": {
+              "minX": 1.6158372250063657,
+              "maxX": 2.2069992281173514,
+              "minY": 0.051361081462361506,
+              "maxY": 0.45222429936339875
+            }
+          },
+          {
+            "visible": true,
+            "position": [
+              18,
+              -0.348,
+              -8
+            ],
+            "fallen": 0,
+            "rotation": 0,
+            "contact": {
+              "minClearance": 0,
+              "support": [
+                18,
+                -0.3475283425135971,
+                -8.219999998807907
+              ],
+              "vertices": 467
+            },
+            "projected": {
+              "minX": -0.4191065228959099,
+              "maxX": 0.15352128061462353,
+              "minY": -0.2044280850214737,
+              "maxY": 0.37912759025417175
+            }
+          }
+        ],
+        "swords": {
+          "visible": true,
+          "reportedCount": 9,
+          "siteCount": 9,
+          "sites": [
+            {
+              "position": [
+                19.433,
+                -0.488,
+                -7.557
+              ],
+              "clearance": 0.02,
+              "proj": {
+                "base": [
+                  -0.281,
+                  -0.182
+                ],
+                "top": [
+                  -0.287,
+                  -0.11
+                ],
+                "inFrame": true
+              }
+            },
+            {
+              "position": [
+                19.409,
+                -0.967,
+                -5.815
+              ],
+              "clearance": 0.02,
+              "proj": {
+                "base": [
+                  -0.559,
+                  -0.16
+                ],
+                "top": [
+                  -0.569,
+                  -0.092
+                ],
+                "inFrame": true
+              }
+            },
+            {
+              "position": [
+                17.537,
+                -1.415,
+                -4.329
+              ],
+              "clearance": 0.02,
+              "proj": {
+                "base": [
+                  -0.507,
+                  -0.076
+                ],
+                "top": [
+                  -0.516,
+                  -0.013
+                ],
+                "inFrame": true
+              }
+            },
+            {
+              "position": [
+                16.9,
+                -0.612,
+                -6.981
+              ],
+              "clearance": 0.02,
+              "proj": {
+                "base": [
+                  -0.027,
+                  -0.065
+                ],
+                "top": [
+                  -0.027,
+                  0.001
+                ],
+                "inFrame": true
+              }
+            },
+            {
+              "position": [
+                15.403,
+                -0.385,
+                -7.872
+              ],
+              "clearance": 0.02,
+              "proj": {
+                "base": [
+                  0.301,
+                  -0.017
+                ],
+                "top": [
+                  0.307,
+                  0.05
+                ],
+                "inFrame": true
+              }
+            },
+            {
+              "position": [
+                15.052,
+                -0.033,
+                -10.236
+              ],
+              "clearance": 0.02,
+              "proj": {
+                "base": [
+                  0.764,
+                  -0.043
+                ],
+                "top": [
+                  0.778,
+                  0.026
+                ],
+                "inFrame": true
+              }
+            },
+            {
+              "position": [
+                17.667,
+                -0.117,
+                -9.463
+              ],
+              "clearance": 0.02,
+              "proj": {
+                "base": [
+                  0.311,
+                  -0.136
+                ],
+                "top": [
+                  0.317,
+                  -0.063
+                ],
+                "inFrame": true
+              }
+            },
+            {
+              "position": [
+                19.188,
+                -0.041,
+                -10.313
+              ],
+              "clearance": 0.02,
+              "proj": {
+                "base": [
+                  0.273,
+                  -0.236
+                ],
+                "top": [
+                  0.279,
+                  -0.159
+                ],
+                "inFrame": true
+              }
+            },
+            {
+              "position": [
+                21.411,
+                -0.141,
+                -9.434
+              ],
+              "clearance": 0.02,
+              "proj": {
+                "base": [
+                  -0.252,
+                  -0.332
+                ],
+                "top": [
+                  -0.258,
+                  -0.253
+                ],
+                "inFrame": true
+              }
+            }
+          ],
+          "vertexClearance": -0.11977780106418856,
+          "projected": {
+            "minX": -1.2646103544528682,
+            "maxX": 0.8219556889444571,
+            "minY": -0.532173817032462,
+            "maxY": 0.1855491848350789
+          }
+        },
+        "bands": [
+          {
+            "idx": 0,
+            "side": 0,
+            "home": [
+              -30,
+              -112
+            ],
+            "pos": [
+              -30,
+              0,
+              -48
+            ]
+          },
+          {
+            "idx": 1,
+            "side": 0,
+            "home": [
+              0,
+              -112
+            ],
+            "pos": [
+              0,
+              0,
+              -48
+            ]
+          },
+          {
+            "idx": 2,
+            "side": 0,
+            "home": [
+              30,
+              -112
+            ],
+            "pos": [
+              30,
+              0,
+              -48
+            ]
+          },
+          {
+            "idx": 3,
+            "side": 1,
+            "home": [
+              -40,
+              36
+            ],
+            "pos": [
+              -40,
+              0,
+              19.75
+            ]
+          },
+          {
+            "idx": 4,
+            "side": 1,
+            "home": [
+              0,
+              36
+            ],
+            "pos": [
+              0,
+              0,
+              19.75
+            ]
+          },
+          {
+            "idx": 5,
+            "side": 1,
+            "home": [
+              40,
+              36
+            ],
+            "pos": [
+              40,
+              0,
+              19.75
+            ]
+          }
+        ],
+        "memorialVisible": false,
+        "camera": [
+          31.42,
+          10.42,
+          -18.42
+        ]
+      },
+      "consoleErrors": []
+    },
+    {
+      "kind": "field",
+      "phase": 4,
+      "t": 0.52,
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "actions/mut-rest-v6-portrait-4-0_52-portrait.jpg",
+      "metrics": {
+        "standards": [
+          {
+            "visible": true,
+            "position": [
+              -9,
+              0.375,
+              -13
+            ],
+            "fallen": 1,
+            "rotation": 1.34,
+            "contact": {
+              "minClearance": 0,
+              "support": [
+                -9.108769777621873,
+                -0.018494286807641758,
+                -12.796956405043602
+              ],
+              "vertices": 467
+            },
+            "projected": {
+              "minX": 2.4400851415992446,
+              "maxX": 2.807821114274754,
+              "minY": 0.4347494787843182,
+              "maxY": 0.6835022713410397
+            }
+          },
+          {
+            "visible": true,
+            "position": [
+              0,
+              0.366,
+              -13
+            ],
+            "fallen": 1,
+            "rotation": 1.34,
+            "contact": {
+              "minClearance": -1.734723475976807e-17,
+              "support": [
+                -0.10876977762187301,
+                -0.027966053074498565,
+                -12.796956405043602
+              ],
+              "vertices": 467
+            },
+            "projected": {
+              "minX": 2.130077623767003,
+              "maxX": 2.585976797877525,
+              "minY": 0.28463090802361535,
+              "maxY": 0.5944658169283791
+            }
+          },
+          {
+            "visible": true,
+            "position": [
+              9,
+              0.37,
+              -13
+            ],
+            "fallen": 1,
+            "rotation": 1.34,
+            "contact": {
+              "minClearance": -3.469446951953614e-18,
+              "support": [
+                8.891230222378127,
+                -0.023446746687109943,
+                -12.796956405043602
+              ],
+              "vertices": 467
+            },
+            "projected": {
+              "minX": 1.653720042701037,
+              "maxX": 2.251943564094724,
+              "minY": 0.05298667337738913,
+              "maxY": 0.46222565882116934
+            }
+          },
+          {
+            "visible": true,
+            "position": [
+              18,
+              -0.348,
+              -8
+            ],
+            "fallen": 0,
+            "rotation": 0,
+            "contact": {
+              "minClearance": 0,
+              "support": [
+                18,
+                -0.3475283425135971,
+                -8.219999998807907
+              ],
+              "vertices": 467
+            },
+            "projected": {
+              "minX": -0.4339847420847097,
+              "maxX": 0.15838884736027203,
+              "minY": -0.2114534423660082,
+              "maxY": 0.3921726494517503
+            }
+          }
+        ],
+        "swords": {
+          "visible": true,
+          "reportedCount": 9,
+          "siteCount": 9,
+          "sites": [
+            {
+              "position": [
+                19.433,
+                -0.488,
+                -7.557
+              ],
+              "clearance": 0.02,
+              "proj": {
+                "base": [
+                  -0.29,
+                  -0.188
+                ],
+                "top": [
+                  -0.296,
+                  -0.114
+                ],
+                "inFrame": true
+              }
+            },
+            {
+              "position": [
+                19.409,
+                -0.967,
+                -5.815
+              ],
+              "clearance": 0.02,
+              "proj": {
+                "base": [
+                  -0.577,
+                  -0.167
+                ],
+                "top": [
+                  -0.588,
+                  -0.096
+                ],
+                "inFrame": true
+              }
+            },
+            {
+              "position": [
+                17.537,
+                -1.415,
+                -4.329
+              ],
+              "clearance": 0.02,
+              "proj": {
+                "base": [
+                  -0.524,
+                  -0.079
+                ],
+                "top": [
+                  -0.533,
+                  -0.015
+                ],
+                "inFrame": true
+              }
+            },
+            {
+              "position": [
+                16.9,
+                -0.612,
+                -6.981
+              ],
+              "clearance": 0.02,
+              "proj": {
+                "base": [
+                  -0.029,
+                  -0.068
+                ],
+                "top": [
+                  -0.029,
+                  0.001
+                ],
+                "inFrame": true
+              }
+            },
+            {
+              "position": [
+                15.403,
+                -0.385,
+                -7.872
+              ],
+              "clearance": 0.02,
+              "proj": {
+                "base": [
+                  0.308,
+                  -0.018
+                ],
+                "top": [
+                  0.314,
+                  0.05
+                ],
+                "inFrame": true
+              }
+            },
+            {
+              "position": [
+                15.052,
+                -0.033,
+                -10.236
+              ],
+              "clearance": 0.02,
+              "proj": {
+                "base": [
+                  0.786,
+                  -0.045
+                ],
+                "top": [
+                  0.802,
+                  0.027
+                ],
+                "inFrame": true
+              }
+            },
+            {
+              "position": [
+                17.667,
+                -0.117,
+                -9.463
+              ],
+              "clearance": 0.02,
+              "proj": {
+                "base": [
+                  0.322,
+                  -0.14
+                ],
+                "top": [
+                  0.328,
+                  -0.065
+                ],
+                "inFrame": true
+              }
+            },
+            {
+              "position": [
+                19.188,
+                -0.041,
+                -10.313
+              ],
+              "clearance": 0.02,
+              "proj": {
+                "base": [
+                  0.285,
+                  -0.243
+                ],
+                "top": [
+                  0.291,
+                  -0.163
+                ],
+                "inFrame": true
+              }
+            },
+            {
+              "position": [
+                21.411,
+                -0.141,
+                -9.434
+              ],
+              "clearance": 0.02,
+              "proj": {
+                "base": [
+                  -0.258,
+                  -0.344
+                ],
+                "top": [
+                  -0.265,
+                  -0.262
+                ],
+                "inFrame": true
+              }
+            }
+          ],
+          "vertexClearance": -0.11977780106418856,
+          "projected": {
+            "minX": -1.308124352881595,
+            "maxX": 0.8464080137557128,
+            "minY": -0.5520839313159388,
+            "maxY": 0.18882210201874297
+          }
+        },
+        "bands": [
+          {
+            "idx": 0,
+            "side": 0,
+            "home": [
+              -30,
+              -112
+            ],
+            "pos": [
+              -30,
+              0,
+              -48
+            ]
+          },
+          {
+            "idx": 1,
+            "side": 0,
+            "home": [
+              0,
+              -112
+            ],
+            "pos": [
+              0,
+              0,
+              -48
+            ]
+          },
+          {
+            "idx": 2,
+            "side": 0,
+            "home": [
+              30,
+              -112
+            ],
+            "pos": [
+              30,
+              0,
+              -48
+            ]
+          },
+          {
+            "idx": 3,
+            "side": 1,
+            "home": [
+              -40,
+              36
+            ],
+            "pos": [
+              -40,
+              0.01,
+              18.6
+            ]
+          },
+          {
+            "idx": 4,
+            "side": 1,
+            "home": [
+              0,
+              36
+            ],
+            "pos": [
+              0,
+              0.01,
+              18.6
+            ]
+          },
+          {
+            "idx": 5,
+            "side": 1,
+            "home": [
+              40,
+              36
+            ],
+            "pos": [
+              40,
+              0,
+              18.6
+            ]
+          }
+        ],
+        "memorialVisible": false,
+        "camera": [
+          31.05,
+          10.05,
+          -18.05
+        ]
+      },
+      "consoleErrors": []
+    }
+  ],
+  "grids": [
+    {
+      "kind": "sword-grid",
+      "id": "A-se-high",
+      "phase": 4,
+      "t": 0.48,
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "actions/mut-rest-v6-portrait-swordgrid-A-se-high-portrait.jpg",
+      "sitesInFrame": 9,
+      "siteProj": [
+        {
+          "base": [
+            -0.379,
+            -0.162
+          ],
+          "top": [
+            -0.388,
+            -0.079
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            -0.576,
+            -0.114
+          ],
+          "top": [
+            -0.589,
+            -0.037
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            -0.356,
+            -0.029
+          ],
+          "top": [
+            -0.363,
+            0.041
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.084,
+            -0.056
+          ],
+          "top": [
+            0.086,
+            0.021
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.501,
+            -0.029
+          ],
+          "top": [
+            0.512,
+            0.049
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.975,
+            -0.102
+          ],
+          "top": [
+            0.999,
+            -0.018
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.299,
+            -0.166
+          ],
+          "top": [
+            0.307,
+            -0.08
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.088,
+            -0.279
+          ],
+          "top": [
+            0.091,
+            -0.187
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            -0.63,
+            -0.334
+          ],
+          "top": [
+            -0.648,
+            -0.242
+          ],
+          "inFrame": true
+        }
+      ],
+      "projected": {
+        "minX": -1.3324409050043704,
+        "maxX": 1.0533720836405658,
+        "minY": -0.5826607225238218,
+        "maxY": 0.2395533542788786
+      },
+      "camera": [
+        26,
+        9,
+        -20
+      ],
+      "consoleErrors": []
+    },
+    {
+      "kind": "sword-grid",
+      "id": "B-s-low",
+      "phase": 4,
+      "t": 0.48,
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "actions/mut-rest-v6-portrait-swordgrid-B-s-low-portrait.jpg",
+      "sitesInFrame": 8,
+      "siteProj": [
+        {
+          "base": [
+            -0.497,
+            -0.236
+          ],
+          "top": [
+            -0.505,
+            -0.118
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            -0.687,
+            -0.217
+          ],
+          "top": [
+            -0.698,
+            -0.111
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            -0.353,
+            -0.169
+          ],
+          "top": [
+            -0.358,
+            -0.077
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.143,
+            -0.162
+          ],
+          "top": [
+            0.145,
+            -0.056
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.67,
+            -0.135
+          ],
+          "top": [
+            0.68,
+            -0.028
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            1.273,
+            -0.184
+          ],
+          "top": [
+            1.294,
+            -0.061
+          ],
+          "inFrame": false
+        },
+        {
+          "base": [
+            0.36,
+            -0.231
+          ],
+          "top": [
+            0.367,
+            -0.104
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.027,
+            -0.323
+          ],
+          "top": [
+            0.027,
+            -0.181
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            -0.972,
+            -0.365
+          ],
+          "top": [
+            -0.992,
+            -0.22
+          ],
+          "inFrame": true
+        }
+      ],
+      "projected": {
+        "minX": -1.560385242112218,
+        "maxX": 1.3678739369783421,
+        "minY": -0.7197720082408922,
+        "maxY": 0.12696771816501656
+      },
+      "camera": [
+        24,
+        4.5,
+        -19
+      ],
+      "consoleErrors": []
+    },
+    {
+      "kind": "sword-grid",
+      "id": "D-sw-high",
+      "phase": 4,
+      "t": 0.48,
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "actions/mut-rest-v6-portrait-swordgrid-D-sw-high-portrait.jpg",
+      "sitesInFrame": 9,
+      "siteProj": [
+        {
+          "base": [
+            -0.243,
+            -0.11
+          ],
+          "top": [
+            -0.248,
+            -0.023
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.009,
+            -0.089
+          ],
+          "top": [
+            0.01,
+            -0.009
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.562,
+            -0.124
+          ],
+          "top": [
+            0.571,
+            -0.045
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.399,
+            -0.174
+          ],
+          "top": [
+            0.407,
+            -0.084
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.664,
+            -0.246
+          ],
+          "top": [
+            0.678,
+            -0.148
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.42,
+            -0.368
+          ],
+          "top": [
+            0.431,
+            -0.256
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            -0.161,
+            -0.218
+          ],
+          "top": [
+            -0.164,
+            -0.118
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            -0.679,
+            -0.2
+          ],
+          "top": [
+            -0.693,
+            -0.1
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            -0.965,
+            -0.096
+          ],
+          "top": [
+            -0.983,
+            -0.006
+          ],
+          "inFrame": true
+        }
+      ],
+      "projected": {
+        "minX": -1.244018200009836,
+        "maxX": 1.2317333847126364,
+        "minY": -0.5859024531383925,
+        "maxY": 0.18311739326734558
+      },
+      "camera": [
+        10,
+        7,
+        -20
+      ],
+      "consoleErrors": []
+    },
+    {
+      "kind": "sword-grid",
+      "id": "E-s-top",
+      "phase": 4,
+      "t": 0.48,
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "actions/mut-rest-v6-portrait-swordgrid-E-s-top-portrait.jpg",
+      "sitesInFrame": 9,
+      "siteProj": [
+        {
+          "base": [
+            -0.322,
+            -0.055
+          ],
+          "top": [
+            -0.331,
+            0.003
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            -0.344,
+            0.028
+          ],
+          "top": [
+            -0.353,
+            0.084
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            -0.011,
+            0.102
+          ],
+          "top": [
+            -0.012,
+            0.156
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.198,
+            0
+          ],
+          "top": [
+            0.203,
+            0.058
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.552,
+            -0.03
+          ],
+          "top": [
+            0.567,
+            0.029
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.771,
+            -0.179
+          ],
+          "top": [
+            0.794,
+            -0.119
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.125,
+            -0.153
+          ],
+          "top": [
+            0.129,
+            -0.093
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            -0.208,
+            -0.236
+          ],
+          "top": [
+            -0.214,
+            -0.176
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            -0.756,
+            -0.196
+          ],
+          "top": [
+            -0.779,
+            -0.136
+          ],
+          "inFrame": true
+        }
+      ],
+      "projected": {
+        "minX": -0.8625718339037122,
+        "maxX": 0.8342933467537594,
+        "minY": -0.3779587513217933,
+        "maxY": 0.2932205919988965
+      },
+      "camera": [
+        20,
+        14,
+        -22
+      ],
+      "consoleErrors": []
+    },
+    {
+      "kind": "sword-grid",
+      "id": "G-se-med",
+      "phase": 4,
+      "t": 0.48,
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "actions/mut-rest-v6-portrait-swordgrid-G-se-med-portrait.jpg",
+      "sitesInFrame": 9,
+      "siteProj": [
+        {
+          "base": [
+            -0.333,
+            -0.169
+          ],
+          "top": [
+            -0.339,
+            -0.096
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            -0.505,
+            -0.13
+          ],
+          "top": [
+            -0.514,
+            -0.061
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            -0.308,
+            -0.057
+          ],
+          "top": [
+            -0.313,
+            0.006
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.079,
+            -0.081
+          ],
+          "top": [
+            0.081,
+            -0.012
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.449,
+            -0.059
+          ],
+          "top": [
+            0.457,
+            0.011
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.854,
+            -0.121
+          ],
+          "top": [
+            0.872,
+            -0.047
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.257,
+            -0.174
+          ],
+          "top": [
+            0.262,
+            -0.097
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.065,
+            -0.266
+          ],
+          "top": [
+            0.067,
+            -0.186
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            -0.554,
+            -0.31
+          ],
+          "top": [
+            -0.567,
+            -0.229
+          ],
+          "inFrame": true
+        }
+      ],
+      "projected": {
+        "minX": -1.1618631778411275,
+        "maxX": 0.9191742620884115,
+        "minY": -0.5233409803355892,
+        "maxY": 0.18082907377553556
+      },
+      "camera": [
+        27,
+        10,
+        -22
+      ],
+      "consoleErrors": []
+    }
+  ],
+  "transport": [
+    {
+      "viewport": "portrait",
+      "deterministic": true,
+      "repeatOK": true,
+      "speedChecks": [
+        {
+          "rate": 0.5,
+          "repeat": true,
+          "sameStoryTime": true
+        },
+        {
+          "rate": 1,
+          "repeat": true,
+          "sameStoryTime": true
+        },
+        {
+          "rate": 1.5,
+          "repeat": true,
+          "sameStoryTime": true
+        },
+        {
+          "rate": 2,
+          "repeat": true,
+          "sameStoryTime": true
+        }
+      ],
+      "consoleErrors": [],
+      "reducedMotion": {
+        "reduce": true,
+        "noArrows": true,
+        "sameStoryTime": true,
+        "deterministic": true,
+        "speedChecks": [
+          {
+            "rate": 0.5,
+            "repeat": true,
+            "sameStoryTime": true
+          },
+          {
+            "rate": 1,
+            "repeat": true,
+            "sameStoryTime": true
+          },
+          {
+            "rate": 1.5,
+            "repeat": true,
+            "sameStoryTime": true
+          },
+          {
+            "rate": 2,
+            "repeat": true,
+            "sameStoryTime": true
+          }
+        ],
+        "plates": [
+          "actions/mut-rest-v6-portrait-reduced-5-0_38-portrait.jpg",
+          "actions/mut-rest-v6-portrait-reduced-6-0_71-portrait.jpg"
+        ],
+        "consoleErrors": []
+      }
+    }
+  ],
+  "denseContactWorst": {
+    "portrait": [
+      {
+        "phase": 4,
+        "t": 0.02,
+        "swords": true,
+        "clearance": -0.11977780106418856
+      },
+      {
+        "phase": 4,
+        "t": 0.2,
+        "swords": true,
+        "clearance": -0.11977780106418856
+      },
+      {
+        "phase": 4,
+        "t": 0.32,
+        "swords": true,
+        "clearance": -0.11977780106418856
+      },
+      {
+        "phase": 4,
+        "t": 0.52,
+        "swords": true,
+        "clearance": -0.11977780106418856
+      },
+      {
+        "phase": 4,
+        "t": 0.8,
+        "swords": true,
+        "clearance": -0.11977780106418856
+      },
+      {
+        "phase": 4,
+        "t": 0.95,
+        "swords": true,
+        "clearance": -0.11977780106418856
+      },
+      {
+        "phase": 3,
+        "t": 0.74,
+        "std": 1,
+        "clearance": -1.734723475976807e-17
+      },
+      {
+        "phase": 3,
+        "t": 0.82,
+        "std": 1,
+        "clearance": -1.734723475976807e-17
+      },
+      {
+        "phase": 3,
+        "t": 0.9,
+        "std": 1,
+        "clearance": -1.734723475976807e-17
+      },
+      {
+        "phase": 3,
+        "t": 0.98,
+        "std": 1,
+        "clearance": -1.734723475976807e-17
+      },
+      {
+        "phase": 4,
+        "t": 0.02,
+        "std": 1,
+        "clearance": -1.734723475976807e-17
+      },
+      {
+        "phase": 4,
+        "t": 0.2,
+        "std": 1,
+        "clearance": -1.734723475976807e-17
+      }
+    ]
+  }
+}

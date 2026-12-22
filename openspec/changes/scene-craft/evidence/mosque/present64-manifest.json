@@ -1,0 +1,76 @@
+{
+  "mode": "masjid-present64-manifest",
+  "date": "2026-12-09",
+  "files": [
+    {
+      "path": ".taste-skill/scene-craft-masjid-present.js",
+      "bytes": 130374,
+      "sha256": "b0ee0c2b47588bdb0e9fa016dd32028b8e3d9376cd1ec0f59e5f3734d0baf7bc"
+    },
+    {
+      "path": ".taste-skill/scene-craft-masjid-expansion.js",
+      "bytes": 127555,
+      "sha256": "6fc361ef4c2102787932d2084cc631cd3c7ac0d94517ffa2ebf54d30d20fc8db"
+    },
+    {
+      "path": ".taste-skill/scene-craft-current-engine.js",
+      "bytes": 203940,
+      "sha256": "f642a1421e77436d3615ccb259639b47a96a2b923e827efb5dd766e14cc59b85"
+    },
+    {
+      "path": ".taste-skill/probe-scene-craft-masjid-present64.mjs",
+      "bytes": 10736,
+      "sha256": "7fc17ecb3502f9ebcfbff00131b1b0ca5c806269af7cc0767cd4f3859002d516"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/present64-result.json",
+      "bytes": 24952,
+      "sha256": "5f36684b6354116fa9565df7fcd8c171ec7cde11157a648ffd0bc172aeb73e10"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/present64-review.md",
+      "bytes": 5198,
+      "sha256": "82b7bb6662cd1598163783d635b62d50d5d2efc88da7abee6650183d83b83cdd"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/present64-t045-desktop.jpg",
+      "bytes": 235026,
+      "sha256": "3956819d4671e6c6d206bf8923372e32c530f025277b58cef91c34a731dd87f7"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/present64-t045-portrait.jpg",
+      "bytes": 65903,
+      "sha256": "1f8bea23c085b7166a09c39aeb85a5fac7ad13027e5afba7e4b3d8f62c50ee4b"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/present64-t08-desktop.jpg",
+      "bytes": 180492,
+      "sha256": "77a00d4ae50816693b1054e40698d47529c5be95070207fd603f34c879c24fc4"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/present64-t08-portrait.jpg",
+      "bytes": 61179,
+      "sha256": "f4252cfc4ad7aae4d7d74071959238a63c044a52747fe830ea0f93ea73084179"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/present64-umbra-desktop.jpg",
+      "bytes": 206252,
+      "sha256": "75aa2aa5980c0ea00eb1703d7b9a1fb1bc343238be375bb242719a8857e37988"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/present64-umbra-portrait.jpg",
+      "bytes": 50530,
+      "sha256": "dee3655cbc1ebe23bfd4e95f2f8c37b8ae73678d6767cc46df369e1bfb702781"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/present64-umbra-under-desktop.jpg",
+      "bytes": 213155,
+      "sha256": "e40f6db57075168bbc878dbe0d03a459fb2104525f8c8e05135487fd0cbe8229"
+    },
+    {
+      "path": "openspec/changes/scene-craft/evidence/mosque/present64-umbra-under-portrait.jpg",
+      "bytes": 55396,
+      "sha256": "b1c3ce807ba73302f92fb2ed92e018c5840c24bd83623ba68a3bb315850ea113"
+    }
+  ]
+}

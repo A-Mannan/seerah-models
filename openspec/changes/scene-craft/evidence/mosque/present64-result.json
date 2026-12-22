@@ -1,0 +1,1248 @@
+{
+  "mode": "masjid-present-64",
+  "date": "2026-12-09",
+  "engineSha256": "f642a1421e77436d3615ccb259639b47a96a2b923e827efb5dd766e14cc59b85",
+  "candidateSha256": "b0ee0c2b47588bdb0e9fa016dd32028b8e3d9376cd1ec0f59e5f3734d0baf7bc",
+  "baselineSha256": "6fc361ef4c2102787932d2084cc631cd3c7ac0d94517ffa2ebf54d30d20fc8db",
+  "rows": [
+    {
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "u": 0.45,
+      "plate": "mosque/present64-t045-desktop.jpg",
+      "camera": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          0,
+          122.4,
+          329.9
+        ],
+        "l": [
+          0,
+          59.2,
+          61.6
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          59.2,
+          61.6
+        ],
+        "r": 275.6,
+        "az": 1.57,
+        "pol": 1.34,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4,
+          "rMax": 397,
+          "pan": 336,
+          "yClear": 0.9
+        }
+      },
+      "info": {
+        "calls": 34,
+        "tris": 298292,
+        "geoms": 43
+      },
+      "fixedInfo": {
+        "calls": 34,
+        "tris": 298292,
+        "geoms": 43
+      },
+      "umbrellas": {
+        "built": true,
+        "visible": true,
+        "count": 8,
+        "open": 1,
+        "parent": "Group",
+        "first": [
+          -30,
+          15.399999618530273,
+          37
+        ],
+        "frustumCulled": false
+      },
+      "audit": {
+        "umbrellas": {
+          "count": 8,
+          "visible": true,
+          "open": 1
+        },
+        "parts": {
+          "plaza": true,
+          "umbrellas": true,
+          "slide": true,
+          "minarets": true,
+          "dome": true,
+          "city": true,
+          "wallN": true
+        },
+        "slideCount": 27,
+        "minaretCount": 10,
+        "cityBox": {
+          "min": [
+            -66,
+            0,
+            -514
+          ],
+          "max": [
+            123,
+            243.5,
+            -422
+          ]
+        },
+        "cityTower": {
+          "x": 0.01,
+          "y": 1.228,
+          "z": 1,
+          "inFrame": false
+        },
+        "cityClock": {
+          "x": 0.01,
+          "y": 1.146,
+          "z": 1,
+          "inFrame": false
+        },
+        "cityShaft": {
+          "x": 0.01,
+          "y": 0.838,
+          "z": 1,
+          "inFrame": true
+        },
+        "cityMass": {
+          "x": 0.073,
+          "y": 0.554,
+          "z": 1,
+          "inFrame": true
+        },
+        "slideBox": {
+          "min": [
+            -103,
+            24,
+            93.5
+          ],
+          "max": [
+            103,
+            28.6,
+            133.1
+          ]
+        }
+      },
+      "chamber": {
+        "inside": false,
+        "at": [
+          0,
+          122.36,
+          329.91
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          0,
+          59.2,
+          61.6
+        ],
+        "mode": "orbit",
+        "keepOut": 6
+      },
+      "doorCount": 19,
+      "parts": {
+        "floor": {
+          "vis": true,
+          "y": 0,
+          "sig": "120|605.0502"
+        },
+        "plaza": {
+          "vis": true,
+          "y": 0,
+          "sig": "120|8585.6003"
+        },
+        "court": {
+          "vis": true,
+          "y": 0,
+          "sig": "24|2285.1000"
+        },
+        "halls": {
+          "vis": true,
+          "y": 0,
+          "sig": "144|13598.6000"
+        },
+        "trace": {
+          "vis": true,
+          "y": 0,
+          "sig": "960|24214.4002"
+        },
+        "wall-s": {
+          "vis": true,
+          "y": 0,
+          "sig": "1828|-71899.1166"
+        },
+        "wall-n": {
+          "vis": true,
+          "y": 0,
+          "sig": "2057|701027.2945"
+        },
+        "wall-w": {
+          "vis": true,
+          "y": 0,
+          "sig": "1913|86384.5995"
+        },
+        "wall-e": {
+          "vis": true,
+          "y": 0,
+          "sig": "1913|489956.5988"
+        },
+        "arcade": {
+          "vis": true,
+          "y": 0,
+          "sig": "169425|16824285.7361"
+        },
+        "chamber": {
+          "vis": true,
+          "y": 0,
+          "sig": "528|-3748.8201"
+        },
+        "suffah": {
+          "vis": true,
+          "y": 0,
+          "sig": "208|62825.4503"
+        },
+        "minbar": {
+          "vis": true,
+          "y": 0,
+          "sig": "144|-6427.3000"
+        },
+        "figures": {
+          "vis": true,
+          "y": 0,
+          "sig": "46360|437603.2221"
+        },
+        "roof": {
+          "vis": true,
+          "y": 0,
+          "sig": "7536|1150267.8849"
+        },
+        "dome": {
+          "vis": true,
+          "y": 0,
+          "sig": "1096|46315.4494"
+        },
+        "slide": {
+          "vis": true,
+          "y": 0,
+          "sig": "15051|4628297.2635"
+        },
+        "minarets": {
+          "vis": true,
+          "y": 0,
+          "sig": "7690|1836857.7956"
+        },
+        "umbrellas": {
+          "vis": true,
+          "y": 0,
+          "sig": "1120|152914.2099"
+        },
+        "city": {
+          "vis": true,
+          "y": 0,
+          "sig": "465|-385113.0088"
+        }
+      },
+      "labelsVisible": [
+        "1406–1414 AH / 1985–1994 · the present",
+        "the Rawḍah · marked floor, conventional extent",
+        "27 retractable domes · 1985–94",
+        "the courtyard umbrellas · open by day, folded at night"
+      ],
+      "issues": [],
+      "triDelta": 2340,
+      "partCompare": {
+        "equal": false,
+        "diffs": [
+          "slide"
+        ],
+        "count": 20
+      },
+      "consoleErrors": [],
+      "baselineInfo": {
+        "calls": 32,
+        "tris": 295952,
+        "geoms": 43
+      }
+    },
+    {
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "u": 0.8,
+      "plate": "mosque/present64-t08-desktop.jpg",
+      "camera": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          0,
+          106.6,
+          289.1
+        ],
+        "l": [
+          0,
+          80.9,
+          68.9
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          80.9,
+          68.9
+        ],
+        "r": 221.7,
+        "az": 1.57,
+        "pol": 1.45,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4,
+          "rMax": 397,
+          "pan": 336,
+          "yClear": 0.9
+        }
+      },
+      "info": {
+        "calls": 32,
+        "tris": 298170,
+        "geoms": 43
+      },
+      "fixedInfo": {
+        "calls": 34,
+        "tris": 298292,
+        "geoms": 43
+      },
+      "umbrellas": {
+        "built": true,
+        "visible": true,
+        "count": 8,
+        "open": 1,
+        "parent": "Group",
+        "first": [
+          -30,
+          15.399999618530273,
+          37
+        ],
+        "frustumCulled": false
+      },
+      "audit": {
+        "umbrellas": {
+          "count": 8,
+          "visible": true,
+          "open": 1
+        },
+        "parts": {
+          "plaza": true,
+          "umbrellas": true,
+          "slide": true,
+          "minarets": true,
+          "dome": true,
+          "city": true,
+          "wallN": true
+        },
+        "slideCount": 27,
+        "minaretCount": 10,
+        "cityBox": {
+          "min": [
+            -66,
+            0,
+            -514
+          ],
+          "max": [
+            123,
+            243.5,
+            -422
+          ]
+        },
+        "cityTower": {
+          "x": 0.01,
+          "y": 0.927,
+          "z": 1,
+          "inFrame": true
+        },
+        "cityClock": {
+          "x": 0.01,
+          "y": 0.846,
+          "z": 1,
+          "inFrame": true
+        },
+        "cityShaft": {
+          "x": 0.01,
+          "y": 0.538,
+          "z": 1,
+          "inFrame": true
+        },
+        "cityMass": {
+          "x": 0.076,
+          "y": 0.249,
+          "z": 1,
+          "inFrame": true
+        },
+        "slideBox": {
+          "min": [
+            -103,
+            24,
+            93.5
+          ],
+          "max": [
+            103,
+            28.6,
+            133.1
+          ]
+        }
+      },
+      "chamber": {
+        "inside": false,
+        "at": [
+          0,
+          106.56,
+          289.12
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          0,
+          80.9,
+          68.9
+        ],
+        "mode": "orbit",
+        "keepOut": 6
+      },
+      "doorCount": 19,
+      "parts": {
+        "floor": {
+          "vis": true,
+          "y": 0,
+          "sig": "120|605.0502"
+        },
+        "plaza": {
+          "vis": true,
+          "y": 0,
+          "sig": "120|8585.6003"
+        },
+        "court": {
+          "vis": true,
+          "y": 0,
+          "sig": "24|2285.1000"
+        },
+        "halls": {
+          "vis": true,
+          "y": 0,
+          "sig": "144|13598.6000"
+        },
+        "trace": {
+          "vis": true,
+          "y": 0,
+          "sig": "960|24214.4002"
+        },
+        "wall-s": {
+          "vis": true,
+          "y": 0,
+          "sig": "1828|-71899.1166"
+        },
+        "wall-n": {
+          "vis": true,
+          "y": 0,
+          "sig": "2057|701027.2945"
+        },
+        "wall-w": {
+          "vis": true,
+          "y": 0,
+          "sig": "1913|86384.5995"
+        },
+        "wall-e": {
+          "vis": true,
+          "y": 0,
+          "sig": "1913|489956.5988"
+        },
+        "arcade": {
+          "vis": true,
+          "y": 0,
+          "sig": "169425|16824285.7361"
+        },
+        "chamber": {
+          "vis": true,
+          "y": 0,
+          "sig": "528|-3748.8201"
+        },
+        "suffah": {
+          "vis": true,
+          "y": 0,
+          "sig": "208|62825.4503"
+        },
+        "minbar": {
+          "vis": true,
+          "y": 0,
+          "sig": "144|-6427.3000"
+        },
+        "figures": {
+          "vis": true,
+          "y": 0,
+          "sig": "46360|437603.2221"
+        },
+        "roof": {
+          "vis": true,
+          "y": 0,
+          "sig": "7536|1150267.8849"
+        },
+        "dome": {
+          "vis": true,
+          "y": 0,
+          "sig": "1096|46315.4494"
+        },
+        "slide": {
+          "vis": true,
+          "y": 0,
+          "sig": "15051|4628297.2635"
+        },
+        "minarets": {
+          "vis": true,
+          "y": 0,
+          "sig": "7690|1836857.7956"
+        },
+        "umbrellas": {
+          "vis": true,
+          "y": 0,
+          "sig": "1120|152914.2099"
+        },
+        "city": {
+          "vis": true,
+          "y": 0,
+          "sig": "465|-385113.0088"
+        }
+      },
+      "labelsVisible": [
+        "the Rawḍah · marked floor, conventional extent"
+      ],
+      "issues": [],
+      "triDelta": 2340,
+      "partCompare": {
+        "equal": false,
+        "diffs": [
+          "slide"
+        ],
+        "count": 20
+      },
+      "consoleErrors": [],
+      "baselineInfo": {
+        "calls": 32,
+        "tris": 295952,
+        "geoms": 43
+      }
+    },
+    {
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "kind": "umbrella-detail",
+      "plate": "mosque/present64-umbra-desktop.jpg",
+      "chamber": {
+        "inside": false,
+        "at": [
+          10,
+          22,
+          86
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          10,
+          15.5,
+          65
+        ],
+        "mode": "orbit",
+        "keepOut": 6
+      },
+      "consoleErrors": []
+    },
+    {
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "kind": "umbrella-under-detail",
+      "plate": "mosque/present64-umbra-under-desktop.jpg",
+      "chamber": {
+        "inside": false,
+        "at": [
+          10,
+          10.22,
+          88.04
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          10,
+          11,
+          65
+        ],
+        "mode": "orbit",
+        "keepOut": 6
+      },
+      "consoleErrors": []
+    },
+    {
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "u": 0.45,
+      "plate": "mosque/present64-t045-portrait.jpg",
+      "camera": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          0,
+          140.4,
+          324.9
+        ],
+        "l": [
+          0,
+          80.4,
+          61.6
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          80.4,
+          61.6
+        ],
+        "r": 270,
+        "az": 1.57,
+        "pol": 1.35,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4,
+          "rMax": 397,
+          "pan": 336,
+          "yClear": 0.9
+        }
+      },
+      "info": {
+        "calls": 30,
+        "tris": 288924,
+        "geoms": 43
+      },
+      "fixedInfo": {
+        "calls": 30,
+        "tris": 288924,
+        "geoms": 43
+      },
+      "umbrellas": {
+        "built": true,
+        "visible": true,
+        "count": 8,
+        "open": 1,
+        "parent": "Group",
+        "first": [
+          -30,
+          15.399999618530273,
+          37
+        ],
+        "frustumCulled": false
+      },
+      "audit": {
+        "umbrellas": {
+          "count": 8,
+          "visible": true,
+          "open": 1
+        },
+        "parts": {
+          "plaza": true,
+          "umbrellas": true,
+          "slide": true,
+          "minarets": true,
+          "dome": true,
+          "city": true,
+          "wallN": true
+        },
+        "slideCount": 27,
+        "minaretCount": 10,
+        "cityBox": {
+          "min": [
+            -66,
+            0,
+            -514
+          ],
+          "max": [
+            123,
+            243.5,
+            -422
+          ]
+        },
+        "cityTower": {
+          "x": 0.024,
+          "y": 0.751,
+          "z": 1,
+          "inFrame": true
+        },
+        "cityClock": {
+          "x": 0.023,
+          "y": 0.697,
+          "z": 1,
+          "inFrame": true
+        },
+        "cityShaft": {
+          "x": 0.023,
+          "y": 0.493,
+          "z": 1,
+          "inFrame": true
+        },
+        "cityMass": {
+          "x": 0.169,
+          "y": 0.306,
+          "z": 1,
+          "inFrame": true
+        },
+        "slideBox": {
+          "min": [
+            -103,
+            24,
+            93.5
+          ],
+          "max": [
+            103,
+            28.6,
+            133.1
+          ]
+        }
+      },
+      "chamber": {
+        "inside": false,
+        "at": [
+          0,
+          140.36,
+          324.91
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          0,
+          80.4,
+          61.6
+        ],
+        "mode": "orbit",
+        "keepOut": 6
+      },
+      "doorCount": 19,
+      "parts": {
+        "floor": {
+          "vis": true,
+          "y": 0,
+          "sig": "120|605.0502"
+        },
+        "plaza": {
+          "vis": true,
+          "y": 0,
+          "sig": "120|8585.6003"
+        },
+        "court": {
+          "vis": true,
+          "y": 0,
+          "sig": "24|2285.1000"
+        },
+        "halls": {
+          "vis": true,
+          "y": 0,
+          "sig": "144|13598.6000"
+        },
+        "trace": {
+          "vis": true,
+          "y": 0,
+          "sig": "960|24214.4002"
+        },
+        "wall-s": {
+          "vis": true,
+          "y": 0,
+          "sig": "1828|-71899.1166"
+        },
+        "wall-n": {
+          "vis": true,
+          "y": 0,
+          "sig": "2057|701027.2945"
+        },
+        "wall-w": {
+          "vis": true,
+          "y": 0,
+          "sig": "1913|86384.5995"
+        },
+        "wall-e": {
+          "vis": true,
+          "y": 0,
+          "sig": "1913|489956.5988"
+        },
+        "arcade": {
+          "vis": true,
+          "y": 0,
+          "sig": "169425|16824285.7361"
+        },
+        "chamber": {
+          "vis": true,
+          "y": 0,
+          "sig": "528|-3748.8201"
+        },
+        "suffah": {
+          "vis": true,
+          "y": 0,
+          "sig": "208|62825.4503"
+        },
+        "minbar": {
+          "vis": true,
+          "y": 0,
+          "sig": "144|-6427.3000"
+        },
+        "figures": {
+          "vis": true,
+          "y": 0,
+          "sig": "46360|437603.2221"
+        },
+        "roof": {
+          "vis": true,
+          "y": 0,
+          "sig": "7536|1150267.8849"
+        },
+        "dome": {
+          "vis": true,
+          "y": 0,
+          "sig": "1096|46315.4494"
+        },
+        "slide": {
+          "vis": true,
+          "y": 0,
+          "sig": "15051|4628297.2635"
+        },
+        "minarets": {
+          "vis": true,
+          "y": 0,
+          "sig": "7690|1836857.7956"
+        },
+        "umbrellas": {
+          "vis": true,
+          "y": 0,
+          "sig": "1120|152914.2099"
+        },
+        "city": {
+          "vis": true,
+          "y": 0,
+          "sig": "465|-385113.0088"
+        }
+      },
+      "labelsVisible": [
+        "1406–1414 AH / 1985–1994 · the present",
+        "27 retractable domes · 1985–94",
+        "the courtyard umbrellas · open by day, folded at night"
+      ],
+      "issues": [],
+      "triDelta": 2338,
+      "partCompare": {
+        "equal": false,
+        "diffs": [
+          "slide"
+        ],
+        "count": 20
+      },
+      "consoleErrors": [],
+      "baselineInfo": {
+        "calls": 29,
+        "tris": 286586,
+        "geoms": 43
+      }
+    },
+    {
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "u": 0.8,
+      "plate": "mosque/present64-t08-portrait.jpg",
+      "camera": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          0,
+          126.8,
+          316.4
+        ],
+        "l": [
+          0,
+          74.2,
+          68.9
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          74.2,
+          68.9
+        ],
+        "r": 253,
+        "az": 1.57,
+        "pol": 1.36,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4,
+          "rMax": 397,
+          "pan": 336,
+          "yClear": 0.9
+        }
+      },
+      "info": {
+        "calls": 30,
+        "tris": 288924,
+        "geoms": 43
+      },
+      "fixedInfo": {
+        "calls": 30,
+        "tris": 288924,
+        "geoms": 43
+      },
+      "umbrellas": {
+        "built": true,
+        "visible": true,
+        "count": 8,
+        "open": 1,
+        "parent": "Group",
+        "first": [
+          -30,
+          15.399999618530273,
+          37
+        ],
+        "frustumCulled": false
+      },
+      "audit": {
+        "umbrellas": {
+          "count": 8,
+          "visible": true,
+          "open": 1
+        },
+        "parts": {
+          "plaza": true,
+          "umbrellas": true,
+          "slide": true,
+          "minarets": true,
+          "dome": true,
+          "city": true,
+          "wallN": true
+        },
+        "slideCount": 27,
+        "minaretCount": 10,
+        "cityBox": {
+          "min": [
+            -66,
+            0,
+            -514
+          ],
+          "max": [
+            123,
+            243.5,
+            -422
+          ]
+        },
+        "cityTower": {
+          "x": 0.024,
+          "y": 0.76,
+          "z": 1,
+          "inFrame": true
+        },
+        "cityClock": {
+          "x": 0.024,
+          "y": 0.705,
+          "z": 1,
+          "inFrame": true
+        },
+        "cityShaft": {
+          "x": 0.023,
+          "y": 0.5,
+          "z": 1,
+          "inFrame": true
+        },
+        "cityMass": {
+          "x": 0.171,
+          "y": 0.31,
+          "z": 1,
+          "inFrame": true
+        },
+        "slideBox": {
+          "min": [
+            -103,
+            24,
+            93.5
+          ],
+          "max": [
+            103,
+            28.6,
+            133.1
+          ]
+        }
+      },
+      "chamber": {
+        "inside": false,
+        "at": [
+          0,
+          126.84,
+          316.39
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          0,
+          74.2,
+          68.9
+        ],
+        "mode": "orbit",
+        "keepOut": 6
+      },
+      "doorCount": 19,
+      "parts": {
+        "floor": {
+          "vis": true,
+          "y": 0,
+          "sig": "120|605.0502"
+        },
+        "plaza": {
+          "vis": true,
+          "y": 0,
+          "sig": "120|8585.6003"
+        },
+        "court": {
+          "vis": true,
+          "y": 0,
+          "sig": "24|2285.1000"
+        },
+        "halls": {
+          "vis": true,
+          "y": 0,
+          "sig": "144|13598.6000"
+        },
+        "trace": {
+          "vis": true,
+          "y": 0,
+          "sig": "960|24214.4002"
+        },
+        "wall-s": {
+          "vis": true,
+          "y": 0,
+          "sig": "1828|-71899.1166"
+        },
+        "wall-n": {
+          "vis": true,
+          "y": 0,
+          "sig": "2057|701027.2945"
+        },
+        "wall-w": {
+          "vis": true,
+          "y": 0,
+          "sig": "1913|86384.5995"
+        },
+        "wall-e": {
+          "vis": true,
+          "y": 0,
+          "sig": "1913|489956.5988"
+        },
+        "arcade": {
+          "vis": true,
+          "y": 0,
+          "sig": "169425|16824285.7361"
+        },
+        "chamber": {
+          "vis": true,
+          "y": 0,
+          "sig": "528|-3748.8201"
+        },
+        "suffah": {
+          "vis": true,
+          "y": 0,
+          "sig": "208|62825.4503"
+        },
+        "minbar": {
+          "vis": true,
+          "y": 0,
+          "sig": "144|-6427.3000"
+        },
+        "figures": {
+          "vis": true,
+          "y": 0,
+          "sig": "46360|437603.2221"
+        },
+        "roof": {
+          "vis": true,
+          "y": 0,
+          "sig": "7536|1150267.8849"
+        },
+        "dome": {
+          "vis": true,
+          "y": 0,
+          "sig": "1096|46315.4494"
+        },
+        "slide": {
+          "vis": true,
+          "y": 0,
+          "sig": "15051|4628297.2635"
+        },
+        "minarets": {
+          "vis": true,
+          "y": 0,
+          "sig": "7690|1836857.7956"
+        },
+        "umbrellas": {
+          "vis": true,
+          "y": 0,
+          "sig": "1120|152914.2099"
+        },
+        "city": {
+          "vis": true,
+          "y": 0,
+          "sig": "465|-385113.0088"
+        }
+      },
+      "labelsVisible": [
+        "the Rawḍah · marked floor, conventional extent"
+      ],
+      "issues": [],
+      "triDelta": 2338,
+      "partCompare": {
+        "equal": false,
+        "diffs": [
+          "slide"
+        ],
+        "count": 20
+      },
+      "consoleErrors": [],
+      "baselineInfo": {
+        "calls": 29,
+        "tris": 286586,
+        "geoms": 43
+      }
+    },
+    {
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "kind": "umbrella-detail",
+      "plate": "mosque/present64-umbra-portrait.jpg",
+      "chamber": {
+        "inside": false,
+        "at": [
+          10,
+          22,
+          88
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          10,
+          15.5,
+          65
+        ],
+        "mode": "orbit",
+        "keepOut": 6
+      },
+      "consoleErrors": []
+    },
+    {
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "kind": "umbrella-under-detail",
+      "plate": "mosque/present64-umbra-under-portrait.jpg",
+      "chamber": {
+        "inside": false,
+        "at": [
+          10,
+          11.25,
+          90.06
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          10,
+          11,
+          65
+        ],
+        "mode": "orbit",
+        "keepOut": 6
+      },
+      "consoleErrors": []
+    }
+  ],
+  "summary": {
+    "rows": 4,
+    "cleanRows": 4,
+    "issues": [],
+    "checked": [
+      "desktop+portrait",
+      "eight umbrellas open/instanced",
+      "city mass/tower in authored frame",
+      "plaza/slide/minarets/dome/city parts",
+      "door count",
+      "chamber",
+      "parts at rest",
+      "part signatures vs 6.3 baseline",
+      "draw calls",
+      "tri delta",
+      "console errors"
+    ]
+  }
+}

@@ -1,0 +1,1702 @@
+{
+  "generatedFor": "scene-craft 8.4 fallback motion and attachments",
+  "kind": "camel",
+  "cases": [
+    {
+      "id": "idle",
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "mount-camel-fallback-idle-desktop.png",
+      "turnedHeadingOnly": false,
+      "metrics": {
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "camel",
+          "mesh": "CamelGeneratedSkin",
+          "vertices": 3091,
+          "triangles": 6034,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "kneel",
+            "rest"
+          ],
+          "active": "idle",
+          "time": 0,
+          "distance": 0,
+          "speed": 0,
+          "terrainPitch": 0.05891,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 0.047,
+              "z": 0.636,
+              "ground": 0.059,
+              "footY": 0.0588,
+              "err": -0.0001,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": 0.424,
+              "z": 0.477,
+              "ground": 0.053,
+              "footY": 0.053,
+              "err": -0.0001,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": -0.461,
+              "z": -0.564,
+              "ground": -0.015,
+              "footY": -0.0123,
+              "err": 0.0028,
+              "reached": true,
+              "extend": 0.0166
+            },
+            {
+              "leg": "HR",
+              "x": -0.084,
+              "z": -0.723,
+              "ground": -0.013,
+              "footY": -0.0098,
+              "err": 0.0028,
+              "reached": true,
+              "extend": 0.0067
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.0028,
+          "rest": false,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "staticMergeSafe": true
+        },
+        "rider": null
+      },
+      "consoleErrors": []
+    },
+    {
+      "id": "walk",
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "mount-camel-fallback-walk-desktop.png",
+      "turnedHeadingOnly": false,
+      "metrics": {
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "camel",
+          "mesh": "CamelGeneratedSkin",
+          "vertices": 3091,
+          "triangles": 6034,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "kneel",
+            "rest"
+          ],
+          "active": "walk",
+          "time": 0.8395,
+          "distance": 0.8395,
+          "speed": 1.15,
+          "terrainPitch": 0.09904,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": -0.005,
+              "z": 1.352,
+              "ground": 0.138,
+              "footY": 0.1886,
+              "err": 0.0505,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": 0.454,
+              "z": 1.383,
+              "ground": 0.151,
+              "footY": 0.1511,
+              "err": -0.0001,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": -0.533,
+              "z": 0.109,
+              "ground": 0.011,
+              "footY": 0.0534,
+              "err": 0.0423,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HR",
+              "x": -0.043,
+              "z": 0.213,
+              "ground": 0.026,
+              "footY": 0.0263,
+              "err": -0.0001,
+              "reached": true,
+              "extend": 0
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.0505,
+          "rest": false,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "staticMergeSafe": true
+        },
+        "rider": null
+      },
+      "consoleErrors": []
+    },
+    {
+      "id": "gallop",
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "mount-camel-fallback-gallop-desktop.png",
+      "turnedHeadingOnly": false,
+      "metrics": {
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "camel",
+          "mesh": "CamelGeneratedSkin",
+          "vertices": 3091,
+          "triangles": 6034,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "kneel",
+            "rest"
+          ],
+          "active": "gallop",
+          "time": 1.4235,
+          "distance": 1.4235,
+          "speed": 2.4,
+          "terrainPitch": 0.11914,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 0.075,
+              "z": 2.121,
+              "ground": 0.248,
+              "footY": 0.383,
+              "err": 0.1349,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": 0.383,
+              "z": 1.799,
+              "ground": 0.209,
+              "footY": 0.2102,
+              "err": 0.0012,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": -0.446,
+              "z": 0.898,
+              "ground": 0.075,
+              "footY": 0.2139,
+              "err": 0.139,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HR",
+              "x": -0.107,
+              "z": 0.651,
+              "ground": 0.057,
+              "footY": 0.0586,
+              "err": 0.0013,
+              "reached": true,
+              "extend": 0
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.139,
+          "rest": false,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "staticMergeSafe": true
+        },
+        "rider": null
+      },
+      "consoleErrors": []
+    },
+    {
+      "id": "turn",
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "mount-camel-fallback-turn-desktop.png",
+      "turnedHeadingOnly": true,
+      "metrics": {
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "camel",
+          "mesh": "CamelGeneratedSkin",
+          "vertices": 3091,
+          "triangles": 6034,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "kneel",
+            "rest"
+          ],
+          "active": "walk",
+          "time": 0.8395,
+          "distance": 0.8395,
+          "speed": 1.15,
+          "terrainPitch": 0.08048,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 0.219,
+              "z": 1.304,
+              "ground": 0.136,
+              "footY": 0.1862,
+              "err": 0.0501,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": 0.646,
+              "z": 1.133,
+              "ground": 0.122,
+              "footY": 0.1221,
+              "err": -0.0003,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": -0.799,
+              "z": 0.411,
+              "ground": 0.025,
+              "footY": 0.0675,
+              "err": 0.0421,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HR",
+              "x": -0.313,
+              "z": 0.294,
+              "ground": 0.026,
+              "footY": 0.029,
+              "err": 0.0028,
+              "reached": true,
+              "extend": 0.0139
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.0501,
+          "rest": false,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "staticMergeSafe": true
+        },
+        "rider": null
+      },
+      "consoleErrors": []
+    },
+    {
+      "id": "gallop-turn",
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "mount-camel-fallback-gallop-turn-desktop.png",
+      "turnedHeadingOnly": true,
+      "metrics": {
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "camel",
+          "mesh": "CamelGeneratedSkin",
+          "vertices": 3091,
+          "triangles": 6034,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "kneel",
+            "rest"
+          ],
+          "active": "gallop",
+          "time": 1.4235,
+          "distance": 1.4235,
+          "speed": 2.4,
+          "terrainPitch": 0.08041,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": -0.611,
+              "z": 1.778,
+              "ground": 0.187,
+              "footY": 0.3201,
+              "err": 0.1331,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": -0.189,
+              "z": 1.926,
+              "ground": 0.216,
+              "footY": 0.2152,
+              "err": -0.001,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": 0.301,
+              "z": 0.802,
+              "ground": 0.079,
+              "footY": 0.2164,
+              "err": 0.1371,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HR",
+              "x": 0.667,
+              "z": 1.01,
+              "ground": 0.108,
+              "footY": 0.1072,
+              "err": -0.001,
+              "reached": true,
+              "extend": 0
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.1371,
+          "rest": false,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "staticMergeSafe": true
+        },
+        "rider": null
+      },
+      "consoleErrors": []
+    },
+    {
+      "id": "reduced",
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "mount-camel-fallback-reduced-desktop.png",
+      "turnedHeadingOnly": false,
+      "metrics": {
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "camel",
+          "mesh": "CamelGeneratedSkin",
+          "vertices": 3091,
+          "triangles": 6034,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "kneel",
+            "rest"
+          ],
+          "active": "idle",
+          "time": 1.4235,
+          "distance": 1.4235,
+          "speed": 2.4,
+          "terrainPitch": 0.11914,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 0.047,
+              "z": 2.056,
+              "ground": 0.239,
+              "footY": 0.2386,
+              "err": -0.0003,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": 0.424,
+              "z": 1.898,
+              "ground": 0.224,
+              "footY": 0.2236,
+              "err": -0.0003,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": -0.461,
+              "z": 0.863,
+              "ground": 0.071,
+              "footY": 0.0736,
+              "err": 0.0028,
+              "reached": true,
+              "extend": 0.0259
+            },
+            {
+              "leg": "HR",
+              "x": -0.084,
+              "z": 0.704,
+              "ground": 0.063,
+              "footY": 0.0653,
+              "err": 0.0027,
+              "reached": true,
+              "extend": 0.0159
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.0028,
+          "rest": false,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "staticMergeSafe": true
+        },
+        "rider": null
+      },
+      "consoleErrors": []
+    },
+    {
+      "id": "idle",
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "mount-camel-fallback-idle-portrait.png",
+      "turnedHeadingOnly": false,
+      "metrics": {
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "camel",
+          "mesh": "CamelGeneratedSkin",
+          "vertices": 3091,
+          "triangles": 6034,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "kneel",
+            "rest"
+          ],
+          "active": "idle",
+          "time": 0,
+          "distance": 0,
+          "speed": 0,
+          "terrainPitch": 0.05891,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 0.047,
+              "z": 0.636,
+              "ground": 0.059,
+              "footY": 0.0588,
+              "err": -0.0001,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": 0.424,
+              "z": 0.477,
+              "ground": 0.053,
+              "footY": 0.053,
+              "err": -0.0001,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": -0.461,
+              "z": -0.564,
+              "ground": -0.015,
+              "footY": -0.0123,
+              "err": 0.0028,
+              "reached": true,
+              "extend": 0.0166
+            },
+            {
+              "leg": "HR",
+              "x": -0.084,
+              "z": -0.723,
+              "ground": -0.013,
+              "footY": -0.0098,
+              "err": 0.0028,
+              "reached": true,
+              "extend": 0.0067
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.0028,
+          "rest": false,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "staticMergeSafe": true
+        },
+        "rider": null
+      },
+      "consoleErrors": []
+    },
+    {
+      "id": "walk",
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "mount-camel-fallback-walk-portrait.png",
+      "turnedHeadingOnly": false,
+      "metrics": {
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "camel",
+          "mesh": "CamelGeneratedSkin",
+          "vertices": 3091,
+          "triangles": 6034,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "kneel",
+            "rest"
+          ],
+          "active": "walk",
+          "time": 0.8395,
+          "distance": 0.8395,
+          "speed": 1.15,
+          "terrainPitch": 0.09904,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": -0.005,
+              "z": 1.352,
+              "ground": 0.138,
+              "footY": 0.1886,
+              "err": 0.0505,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": 0.454,
+              "z": 1.383,
+              "ground": 0.151,
+              "footY": 0.1511,
+              "err": -0.0001,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": -0.533,
+              "z": 0.109,
+              "ground": 0.011,
+              "footY": 0.0534,
+              "err": 0.0423,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HR",
+              "x": -0.043,
+              "z": 0.213,
+              "ground": 0.026,
+              "footY": 0.0263,
+              "err": -0.0001,
+              "reached": true,
+              "extend": 0
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.0505,
+          "rest": false,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "staticMergeSafe": true
+        },
+        "rider": null
+      },
+      "consoleErrors": []
+    },
+    {
+      "id": "gallop",
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "mount-camel-fallback-gallop-portrait.png",
+      "turnedHeadingOnly": false,
+      "metrics": {
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "camel",
+          "mesh": "CamelGeneratedSkin",
+          "vertices": 3091,
+          "triangles": 6034,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "kneel",
+            "rest"
+          ],
+          "active": "gallop",
+          "time": 1.4235,
+          "distance": 1.4235,
+          "speed": 2.4,
+          "terrainPitch": 0.11914,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 0.075,
+              "z": 2.121,
+              "ground": 0.248,
+              "footY": 0.383,
+              "err": 0.1349,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": 0.383,
+              "z": 1.799,
+              "ground": 0.209,
+              "footY": 0.2102,
+              "err": 0.0012,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": -0.446,
+              "z": 0.898,
+              "ground": 0.075,
+              "footY": 0.2139,
+              "err": 0.139,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HR",
+              "x": -0.107,
+              "z": 0.651,
+              "ground": 0.057,
+              "footY": 0.0586,
+              "err": 0.0013,
+              "reached": true,
+              "extend": 0
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.139,
+          "rest": false,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "staticMergeSafe": true
+        },
+        "rider": null
+      },
+      "consoleErrors": []
+    },
+    {
+      "id": "turn",
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "mount-camel-fallback-turn-portrait.png",
+      "turnedHeadingOnly": true,
+      "metrics": {
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "camel",
+          "mesh": "CamelGeneratedSkin",
+          "vertices": 3091,
+          "triangles": 6034,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "kneel",
+            "rest"
+          ],
+          "active": "walk",
+          "time": 0.8395,
+          "distance": 0.8395,
+          "speed": 1.15,
+          "terrainPitch": 0.08048,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 0.219,
+              "z": 1.304,
+              "ground": 0.136,
+              "footY": 0.1862,
+              "err": 0.0501,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": 0.646,
+              "z": 1.133,
+              "ground": 0.122,
+              "footY": 0.1221,
+              "err": -0.0003,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": -0.799,
+              "z": 0.411,
+              "ground": 0.025,
+              "footY": 0.0675,
+              "err": 0.0421,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HR",
+              "x": -0.313,
+              "z": 0.294,
+              "ground": 0.026,
+              "footY": 0.029,
+              "err": 0.0028,
+              "reached": true,
+              "extend": 0.0139
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.0501,
+          "rest": false,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "staticMergeSafe": true
+        },
+        "rider": null
+      },
+      "consoleErrors": []
+    },
+    {
+      "id": "gallop-turn",
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "mount-camel-fallback-gallop-turn-portrait.png",
+      "turnedHeadingOnly": true,
+      "metrics": {
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "camel",
+          "mesh": "CamelGeneratedSkin",
+          "vertices": 3091,
+          "triangles": 6034,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "kneel",
+            "rest"
+          ],
+          "active": "gallop",
+          "time": 1.4235,
+          "distance": 1.4235,
+          "speed": 2.4,
+          "terrainPitch": 0.08041,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": -0.611,
+              "z": 1.778,
+              "ground": 0.187,
+              "footY": 0.3201,
+              "err": 0.1331,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": -0.189,
+              "z": 1.926,
+              "ground": 0.216,
+              "footY": 0.2152,
+              "err": -0.001,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": 0.301,
+              "z": 0.802,
+              "ground": 0.079,
+              "footY": 0.2164,
+              "err": 0.1371,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HR",
+              "x": 0.667,
+              "z": 1.01,
+              "ground": 0.108,
+              "footY": 0.1072,
+              "err": -0.001,
+              "reached": true,
+              "extend": 0
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.1371,
+          "rest": false,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "staticMergeSafe": true
+        },
+        "rider": null
+      },
+      "consoleErrors": []
+    },
+    {
+      "id": "reduced",
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "mount-camel-fallback-reduced-portrait.png",
+      "turnedHeadingOnly": false,
+      "metrics": {
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "camel",
+          "mesh": "CamelGeneratedSkin",
+          "vertices": 3091,
+          "triangles": 6034,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "kneel",
+            "rest"
+          ],
+          "active": "idle",
+          "time": 1.4235,
+          "distance": 1.4235,
+          "speed": 2.4,
+          "terrainPitch": 0.11914,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 0.047,
+              "z": 2.056,
+              "ground": 0.239,
+              "footY": 0.2386,
+              "err": -0.0003,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": 0.424,
+              "z": 1.898,
+              "ground": 0.224,
+              "footY": 0.2236,
+              "err": -0.0003,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": -0.461,
+              "z": 0.863,
+              "ground": 0.071,
+              "footY": 0.0736,
+              "err": 0.0028,
+              "reached": true,
+              "extend": 0.0259
+            },
+            {
+              "leg": "HR",
+              "x": -0.084,
+              "z": 0.704,
+              "ground": 0.063,
+              "footY": 0.0653,
+              "err": 0.0027,
+              "reached": true,
+              "extend": 0.0159
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.0028,
+          "rest": false,
+          "rider": false,
+          "tack": true,
+          "reins": 0,
+          "staticMergeSafe": true
+        },
+        "rider": null
+      },
+      "consoleErrors": []
+    }
+  ],
+  "speedChecks": [
+    {
+      "gait": "walk",
+      "rate": 0.5,
+      "repeat": true,
+      "info": {
+        "source": "generated",
+        "version": "original-mount-v2",
+        "kind": "camel",
+        "mesh": "CamelGeneratedSkin",
+        "vertices": 3091,
+        "triangles": 6034,
+        "bones": 18,
+        "clips": [
+          "idle",
+          "walk",
+          "gallop",
+          "kneel",
+          "rest"
+        ],
+        "active": "walk",
+        "time": 0.8395,
+        "distance": 0.8395,
+        "speed": 0.575,
+        "terrainPitch": 0.09904,
+        "contacts": [
+          {
+            "leg": "FL",
+            "x": 0.047,
+            "z": 1.473,
+            "ground": 0.156,
+            "footY": 0.1556,
+            "err": -0.0003,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "FR",
+            "x": 0.424,
+            "z": 1.315,
+            "ground": 0.141,
+            "footY": 0.1411,
+            "err": -0.0003,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "HL",
+            "x": -0.461,
+            "z": 0.277,
+            "ground": 0.022,
+            "footY": 0.0251,
+            "err": 0.0027,
+            "reached": true,
+            "extend": 0.0057
+          },
+          {
+            "leg": "HR",
+            "x": -0.084,
+            "z": 0.118,
+            "ground": 0.02,
+            "footY": 0.0199,
+            "err": -0.0003,
+            "reached": true,
+            "extend": 0
+          }
+        ],
+        "reachedAll": true,
+        "maxContactErr": 0.0027,
+        "rest": false,
+        "rider": false,
+        "tack": true,
+        "reins": 0,
+        "staticMergeSafe": true
+      }
+    },
+    {
+      "gait": "walk",
+      "rate": 1,
+      "repeat": true,
+      "info": {
+        "source": "generated",
+        "version": "original-mount-v2",
+        "kind": "camel",
+        "mesh": "CamelGeneratedSkin",
+        "vertices": 3091,
+        "triangles": 6034,
+        "bones": 18,
+        "clips": [
+          "idle",
+          "walk",
+          "gallop",
+          "kneel",
+          "rest"
+        ],
+        "active": "walk",
+        "time": 0.8395,
+        "distance": 0.8395,
+        "speed": 1.15,
+        "terrainPitch": 0.09904,
+        "contacts": [
+          {
+            "leg": "FL",
+            "x": 0.047,
+            "z": 1.473,
+            "ground": 0.156,
+            "footY": 0.1556,
+            "err": -0.0003,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "FR",
+            "x": 0.424,
+            "z": 1.315,
+            "ground": 0.141,
+            "footY": 0.1411,
+            "err": -0.0003,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "HL",
+            "x": -0.461,
+            "z": 0.277,
+            "ground": 0.022,
+            "footY": 0.0251,
+            "err": 0.0027,
+            "reached": true,
+            "extend": 0.0057
+          },
+          {
+            "leg": "HR",
+            "x": -0.084,
+            "z": 0.118,
+            "ground": 0.02,
+            "footY": 0.0199,
+            "err": -0.0003,
+            "reached": true,
+            "extend": 0
+          }
+        ],
+        "reachedAll": true,
+        "maxContactErr": 0.0027,
+        "rest": false,
+        "rider": false,
+        "tack": true,
+        "reins": 0,
+        "staticMergeSafe": true
+      }
+    },
+    {
+      "gait": "walk",
+      "rate": 1.5,
+      "repeat": true,
+      "info": {
+        "source": "generated",
+        "version": "original-mount-v2",
+        "kind": "camel",
+        "mesh": "CamelGeneratedSkin",
+        "vertices": 3091,
+        "triangles": 6034,
+        "bones": 18,
+        "clips": [
+          "idle",
+          "walk",
+          "gallop",
+          "kneel",
+          "rest"
+        ],
+        "active": "walk",
+        "time": 0.8395,
+        "distance": 0.8395,
+        "speed": 1.725,
+        "terrainPitch": 0.09904,
+        "contacts": [
+          {
+            "leg": "FL",
+            "x": 0.047,
+            "z": 1.473,
+            "ground": 0.156,
+            "footY": 0.1556,
+            "err": -0.0003,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "FR",
+            "x": 0.424,
+            "z": 1.315,
+            "ground": 0.141,
+            "footY": 0.1411,
+            "err": -0.0003,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "HL",
+            "x": -0.461,
+            "z": 0.277,
+            "ground": 0.022,
+            "footY": 0.0251,
+            "err": 0.0027,
+            "reached": true,
+            "extend": 0.0057
+          },
+          {
+            "leg": "HR",
+            "x": -0.084,
+            "z": 0.118,
+            "ground": 0.02,
+            "footY": 0.0199,
+            "err": -0.0003,
+            "reached": true,
+            "extend": 0
+          }
+        ],
+        "reachedAll": true,
+        "maxContactErr": 0.0027,
+        "rest": false,
+        "rider": false,
+        "tack": true,
+        "reins": 0,
+        "staticMergeSafe": true
+      }
+    },
+    {
+      "gait": "walk",
+      "rate": 2,
+      "repeat": true,
+      "info": {
+        "source": "generated",
+        "version": "original-mount-v2",
+        "kind": "camel",
+        "mesh": "CamelGeneratedSkin",
+        "vertices": 3091,
+        "triangles": 6034,
+        "bones": 18,
+        "clips": [
+          "idle",
+          "walk",
+          "gallop",
+          "kneel",
+          "rest"
+        ],
+        "active": "walk",
+        "time": 0.8395,
+        "distance": 0.8395,
+        "speed": 2.3,
+        "terrainPitch": 0.09904,
+        "contacts": [
+          {
+            "leg": "FL",
+            "x": 0.047,
+            "z": 1.473,
+            "ground": 0.156,
+            "footY": 0.1556,
+            "err": -0.0003,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "FR",
+            "x": 0.424,
+            "z": 1.315,
+            "ground": 0.141,
+            "footY": 0.1411,
+            "err": -0.0003,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "HL",
+            "x": -0.461,
+            "z": 0.277,
+            "ground": 0.022,
+            "footY": 0.0251,
+            "err": 0.0027,
+            "reached": true,
+            "extend": 0.0057
+          },
+          {
+            "leg": "HR",
+            "x": -0.084,
+            "z": 0.118,
+            "ground": 0.02,
+            "footY": 0.0199,
+            "err": -0.0003,
+            "reached": true,
+            "extend": 0
+          }
+        ],
+        "reachedAll": true,
+        "maxContactErr": 0.0027,
+        "rest": false,
+        "rider": false,
+        "tack": true,
+        "reins": 0,
+        "staticMergeSafe": true
+      }
+    },
+    {
+      "gait": "gallop",
+      "rate": 0.5,
+      "repeat": true,
+      "info": {
+        "source": "generated",
+        "version": "original-mount-v2",
+        "kind": "camel",
+        "mesh": "CamelGeneratedSkin",
+        "vertices": 3091,
+        "triangles": 6034,
+        "bones": 18,
+        "clips": [
+          "idle",
+          "walk",
+          "gallop",
+          "kneel",
+          "rest"
+        ],
+        "active": "gallop",
+        "time": 1.4235,
+        "distance": 1.4235,
+        "speed": 1.2,
+        "terrainPitch": 0.11914,
+        "contacts": [
+          {
+            "leg": "FL",
+            "x": 0.047,
+            "z": 2.056,
+            "ground": 0.239,
+            "footY": 0.2381,
+            "err": -0.0007,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "FR",
+            "x": 0.424,
+            "z": 1.898,
+            "ground": 0.224,
+            "footY": 0.2232,
+            "err": -0.0007,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "HL",
+            "x": -0.461,
+            "z": 0.863,
+            "ground": 0.071,
+            "footY": 0.0702,
+            "err": -0.0007,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "HR",
+            "x": -0.084,
+            "z": 0.704,
+            "ground": 0.063,
+            "footY": 0.0619,
+            "err": -0.0007,
+            "reached": true,
+            "extend": 0
+          }
+        ],
+        "reachedAll": true,
+        "maxContactErr": 0.0007,
+        "rest": false,
+        "rider": false,
+        "tack": true,
+        "reins": 0,
+        "staticMergeSafe": true
+      }
+    },
+    {
+      "gait": "gallop",
+      "rate": 1,
+      "repeat": true,
+      "info": {
+        "source": "generated",
+        "version": "original-mount-v2",
+        "kind": "camel",
+        "mesh": "CamelGeneratedSkin",
+        "vertices": 3091,
+        "triangles": 6034,
+        "bones": 18,
+        "clips": [
+          "idle",
+          "walk",
+          "gallop",
+          "kneel",
+          "rest"
+        ],
+        "active": "gallop",
+        "time": 1.4235,
+        "distance": 1.4235,
+        "speed": 2.4,
+        "terrainPitch": 0.11914,
+        "contacts": [
+          {
+            "leg": "FL",
+            "x": 0.047,
+            "z": 2.056,
+            "ground": 0.239,
+            "footY": 0.2381,
+            "err": -0.0007,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "FR",
+            "x": 0.424,
+            "z": 1.898,
+            "ground": 0.224,
+            "footY": 0.2232,
+            "err": -0.0007,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "HL",
+            "x": -0.461,
+            "z": 0.863,
+            "ground": 0.071,
+            "footY": 0.0702,
+            "err": -0.0007,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "HR",
+            "x": -0.084,
+            "z": 0.704,
+            "ground": 0.063,
+            "footY": 0.0619,
+            "err": -0.0007,
+            "reached": true,
+            "extend": 0
+          }
+        ],
+        "reachedAll": true,
+        "maxContactErr": 0.0007,
+        "rest": false,
+        "rider": false,
+        "tack": true,
+        "reins": 0,
+        "staticMergeSafe": true
+      }
+    },
+    {
+      "gait": "gallop",
+      "rate": 1.5,
+      "repeat": true,
+      "info": {
+        "source": "generated",
+        "version": "original-mount-v2",
+        "kind": "camel",
+        "mesh": "CamelGeneratedSkin",
+        "vertices": 3091,
+        "triangles": 6034,
+        "bones": 18,
+        "clips": [
+          "idle",
+          "walk",
+          "gallop",
+          "kneel",
+          "rest"
+        ],
+        "active": "gallop",
+        "time": 1.4235,
+        "distance": 1.4235,
+        "speed": 3.6,
+        "terrainPitch": 0.11914,
+        "contacts": [
+          {
+            "leg": "FL",
+            "x": 0.047,
+            "z": 2.056,
+            "ground": 0.239,
+            "footY": 0.2381,
+            "err": -0.0007,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "FR",
+            "x": 0.424,
+            "z": 1.898,
+            "ground": 0.224,
+            "footY": 0.2232,
+            "err": -0.0007,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "HL",
+            "x": -0.461,
+            "z": 0.863,
+            "ground": 0.071,
+            "footY": 0.0702,
+            "err": -0.0007,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "HR",
+            "x": -0.084,
+            "z": 0.704,
+            "ground": 0.063,
+            "footY": 0.0619,
+            "err": -0.0007,
+            "reached": true,
+            "extend": 0
+          }
+        ],
+        "reachedAll": true,
+        "maxContactErr": 0.0007,
+        "rest": false,
+        "rider": false,
+        "tack": true,
+        "reins": 0,
+        "staticMergeSafe": true
+      }
+    },
+    {
+      "gait": "gallop",
+      "rate": 2,
+      "repeat": true,
+      "info": {
+        "source": "generated",
+        "version": "original-mount-v2",
+        "kind": "camel",
+        "mesh": "CamelGeneratedSkin",
+        "vertices": 3091,
+        "triangles": 6034,
+        "bones": 18,
+        "clips": [
+          "idle",
+          "walk",
+          "gallop",
+          "kneel",
+          "rest"
+        ],
+        "active": "gallop",
+        "time": 1.4235,
+        "distance": 1.4235,
+        "speed": 4.8,
+        "terrainPitch": 0.11914,
+        "contacts": [
+          {
+            "leg": "FL",
+            "x": 0.047,
+            "z": 2.056,
+            "ground": 0.239,
+            "footY": 0.2381,
+            "err": -0.0007,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "FR",
+            "x": 0.424,
+            "z": 1.898,
+            "ground": 0.224,
+            "footY": 0.2232,
+            "err": -0.0007,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "HL",
+            "x": -0.461,
+            "z": 0.863,
+            "ground": 0.071,
+            "footY": 0.0702,
+            "err": -0.0007,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "HR",
+            "x": -0.084,
+            "z": 0.704,
+            "ground": 0.063,
+            "footY": 0.0619,
+            "err": -0.0007,
+            "reached": true,
+            "extend": 0
+          }
+        ],
+        "reachedAll": true,
+        "maxContactErr": 0.0007,
+        "rest": false,
+        "rider": false,
+        "tack": true,
+        "reins": 0,
+        "staticMergeSafe": true
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "reducedMotion": {
+    "same": true,
+    "info": {
+      "source": "generated",
+      "version": "original-mount-v2",
+      "kind": "camel",
+      "mesh": "CamelGeneratedSkin",
+      "vertices": 3091,
+      "triangles": 6034,
+      "bones": 18,
+      "clips": [
+        "idle",
+        "walk",
+        "gallop",
+        "kneel",
+        "rest"
+      ],
+      "active": "idle",
+      "time": 4,
+      "distance": 1.4235,
+      "speed": 2.4,
+      "terrainPitch": 0.11914,
+      "contacts": [
+        {
+          "leg": "FL",
+          "x": 0.047,
+          "z": 2.056,
+          "ground": 0.239,
+          "footY": 0.2386,
+          "err": -0.0003,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "FR",
+          "x": 0.424,
+          "z": 1.898,
+          "ground": 0.224,
+          "footY": 0.2236,
+          "err": -0.0003,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HL",
+          "x": -0.461,
+          "z": 0.863,
+          "ground": 0.071,
+          "footY": 0.0736,
+          "err": 0.0028,
+          "reached": true,
+          "extend": 0.0259
+        },
+        {
+          "leg": "HR",
+          "x": -0.084,
+          "z": 0.704,
+          "ground": 0.063,
+          "footY": 0.0653,
+          "err": 0.0027,
+          "reached": true,
+          "extend": 0.0159
+        }
+      ],
+      "reachedAll": true,
+      "maxContactErr": 0.0028,
+      "rest": false,
+      "rider": false,
+      "tack": true,
+      "reins": 0,
+      "staticMergeSafe": true
+    }
+  }
+}

@@ -1,0 +1,3634 @@
+{
+  "mode": "read16 hunayn missing top-up 3 (eval-only + desk rally recapture + reduced)",
+  "beat": "hunayn",
+  "rows": [
+    {
+      "time": 0.61,
+      "id": "call",
+      "viewport": "phone",
+      "kind": "after",
+      "plate": "read16-hunayn-after-call-0_61-phone.jpg",
+      "note": "plate from top-up 2; metrics eval-only here",
+      "metrics": {
+        "phase": {
+          "i": 3,
+          "t": 0.6099999999999999
+        },
+        "camera": {
+          "p": [
+            17.73,
+            9.92,
+            -65.47
+          ],
+          "fov": 52,
+          "aspect": 0.462
+        },
+        "masses": [
+          {
+            "side": 0,
+            "count": 12000,
+            "x0": -45,
+            "x1": 46.2,
+            "z0": -132.7,
+            "z1": -79.1
+          },
+          {
+            "side": 1,
+            "count": 5000,
+            "x0": -38.1,
+            "x1": 39,
+            "z0": -4.9,
+            "z1": 66
+          },
+          {
+            "side": 0,
+            "count": 100,
+            "x0": -6.1,
+            "x1": 6.2,
+            "z0": -24.7,
+            "z1": -22.2
+          }
+        ],
+        "labels": [
+          {
+            "text": "the army · ten thousand and the freed",
+            "x": -126,
+            "y": 357,
+            "w": 203,
+            "h": 22,
+            "cls": "hud-label is-side"
+          },
+          {
+            "text": "Hawāzin and Thaqīf · no count",
+            "x": 20,
+            "y": 300,
+            "w": 164,
+            "h": 22,
+            "cls": "hud-label"
+          },
+          {
+            "text": "the white standard · the station",
+            "x": -85,
+            "y": -29,
+            "w": 170,
+            "h": 22,
+            "cls": "hud-label is-side is-event"
+          },
+          {
+            "text": "the standard of the Anṣār",
+            "x": -71,
+            "y": -29,
+            "w": 143,
+            "h": 22,
+            "cls": "hud-label is-side is-event"
+          },
+          {
+            "text": "Mālik’s banner · reported",
+            "x": -68,
+            "y": -29,
+            "w": 136,
+            "h": 22,
+            "cls": "hud-label  is-event"
+          },
+          {
+            "text": "the standard at Jiʿrānah",
+            "x": -68,
+            "y": -29,
+            "w": 135,
+            "h": 22,
+            "cls": "hud-label is-side is-event"
+          },
+          {
+            "text": "about a hundred answer first · reported",
+            "x": -106,
+            "y": -29,
+            "w": 211,
+            "h": 22,
+            "cls": "hud-label is-side is-event"
+          },
+          {
+            "text": "Shawwāl 8 AH · the valley of Ḥunayn",
+            "x": -99,
+            "y": -29,
+            "w": 198,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "Hawāzin and Thaqīf gather · reported",
+            "x": -101,
+            "y": -29,
+            "w": 202,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "Duraid’s warning · reported",
+            "x": -76,
+            "y": -29,
+            "w": 153,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the enemy hides in the slopes · reported",
+            "x": -108,
+            "y": -29,
+            "w": 217,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the army marches from Makkah · reported",
+            "x": -113,
+            "y": -29,
+            "w": 226,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "a hundred borrowed armours · reported",
+            "x": -107,
+            "y": -29,
+            "w": 214,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "9:25 · “your numbers availed you nothing”",
+            "x": -114,
+            "y": -29,
+            "w": 229,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "Dhāt Anwāṭ · the hanging tree · reported",
+            "x": -108,
+            "y": -29,
+            "w": 216,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "some ask for a tree like it · reported",
+            "x": -95,
+            "y": -29,
+            "w": 190,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the army descends before dawn · reported",
+            "x": -114,
+            "y": -29,
+            "w": 228,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the enemy lies hidden · reported",
+            "x": -89,
+            "y": -29,
+            "w": 177,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the enemy springs from the slopes",
+            "x": -95,
+            "y": -29,
+            "w": 189,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "arrows shower on the Muslims · 9:25",
+            "x": -100,
+            "y": -29,
+            "w": 200,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "9:25 · “then you turned back in retreat”",
+            "x": -105,
+            "y": -29,
+            "w": 210,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the Prophet (PBUH) does not flee",
+            "x": -92,
+            "y": -29,
+            "w": 183,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "“I am the Prophet, no lie”",
+            "x": -71,
+            "y": -29,
+            "w": 141,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the mule is held · the reins hang",
+            "x": -87,
+            "y": -29,
+            "w": 174,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "al-ʿAbbās (RA) calls the samurah",
+            "x": -91,
+            "y": -29,
+            "w": 182,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "“Here we are, here we are”",
+            "x": -75,
+            "y": -29,
+            "w": 150,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "“O group of the Anṣār!”",
+            "x": -67,
+            "y": -29,
+            "w": 134,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "“Labbayk, O Messenger of Allah”",
+            "x": -92,
+            "y": -29,
+            "w": 184,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "“the battle has grown hot”",
+            "x": -74,
+            "y": -29,
+            "w": 147,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "a handful of dust · “deformed faces”",
+            "x": 27,
+            "y": 390,
+            "w": 197,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "“Allah’s slave and His Messenger”",
+            "x": -94,
+            "y": -29,
+            "w": 189,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the enemy breaks · reported",
+            "x": -78,
+            "y": -29,
+            "w": 157,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "9:26 · “tranquillity on His Messenger”",
+            "x": -102,
+            "y": -29,
+            "w": 205,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "a force is sent to Awtas",
+            "x": -66,
+            "y": -29,
+            "w": 132,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "Duraid is killed at Awtas",
+            "x": -68,
+            "y": -29,
+            "w": 136,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "Abū ʿĀmir (RA) is struck at Awtas",
+            "x": -92,
+            "y": -29,
+            "w": 183,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the pursuit · the families · reported",
+            "x": -94,
+            "y": -29,
+            "w": 188,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the army moves on Ṭā’if · reported",
+            "x": -94,
+            "y": -29,
+            "w": 187,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the camp below Ṭā’if · reported",
+            "x": -86,
+            "y": -29,
+            "w": 171,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the siege · ten to twenty days · disputed",
+            "x": -107,
+            "y": -29,
+            "w": 214,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "Abū Bakrah (RA) comes down the wall",
+            "x": -105,
+            "y": -29,
+            "w": 209,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "twenty-three come down · reported",
+            "x": -96,
+            "y": -29,
+            "w": 192,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "“O Allah, guide Thaqīf…” · reported",
+            "x": -97,
+            "y": -29,
+            "w": 194,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the siege is lifted · reported",
+            "x": -76,
+            "y": -29,
+            "w": 152,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the spoils at Jiʿrānah · reported",
+            "x": -86,
+            "y": -29,
+            "w": 173,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the shares are counted · reported",
+            "x": -92,
+            "y": -29,
+            "w": 183,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the Anṣār are hurt · no share",
+            "x": -79,
+            "y": -29,
+            "w": 158,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the leather tent · reported",
+            "x": -71,
+            "y": -29,
+            "w": 143,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "“you go with the Messenger of Allah”",
+            "x": -101,
+            "y": -29,
+            "w": 202,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the Hawāzin delegation · reported",
+            "x": -93,
+            "y": -29,
+            "w": 185,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "“We prefer to have our captives”",
+            "x": -89,
+            "y": -29,
+            "w": 178,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the captives go home · reported",
+            "x": -88,
+            "y": -29,
+            "w": 175,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "9:27 · “then Allah turns to whom He wills”",
+            "x": -112,
+            "y": -29,
+            "w": 224,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the ʿumrah from Jiʿrānah · reported",
+            "x": -96,
+            "y": -29,
+            "w": 192,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the army leaves Jiʿrānah · reported",
+            "x": -96,
+            "y": -29,
+            "w": 191,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the return to Madinah · reported",
+            "x": -87,
+            "y": -29,
+            "w": 175,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          }
+        ],
+        "info": {
+          "calls": 98,
+          "tris": 7635484,
+          "geoms": 224
+        },
+        "lang": "en",
+        "dir": "ltr",
+        "rally": {
+          "pos": [
+            10,
+            0,
+            -24
+          ],
+          "boxMin": [
+            9.04,
+            0,
+            -24.65
+          ],
+          "boxMax": [
+            11.81,
+            3.76,
+            -23.25
+          ],
+          "vis": true,
+          "massVis": true
+        },
+        "station": {
+          "whiteStd": [
+            8.5,
+            0,
+            -33.5
+          ],
+          "ansarStd": [
+            16.5,
+            0.08,
+            -29.5
+          ],
+          "mule": [
+            12.4,
+            -0.01,
+            -35.6
+          ]
+        },
+        "project": {
+          "whiteStd": {
+            "x": -0.468,
+            "y": -0.189,
+            "z": 0.994
+          },
+          "ansarStd": {
+            "x": -1.606,
+            "y": -0.175,
+            "z": 0.994
+          },
+          "mule": {
+            "x": -0.925,
+            "y": -0.308,
+            "z": 0.994
+          },
+          "rally": {
+            "x": -0.903,
+            "y": -0.119,
+            "z": 0.995
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "time": 0.86,
+      "id": "rally",
+      "viewport": "phone",
+      "kind": "after",
+      "plate": "read16-hunayn-after-rally-0_86-phone.jpg",
+      "note": "plate from top-up 2; metrics eval-only here",
+      "metrics": {
+        "phase": {
+          "i": 3,
+          "t": 0.8599999999999999
+        },
+        "camera": {
+          "p": [
+            16.63,
+            9.59,
+            -63.25
+          ],
+          "fov": 52,
+          "aspect": 0.462
+        },
+        "masses": [
+          {
+            "side": 0,
+            "count": 12000,
+            "x0": -45,
+            "x1": 46.2,
+            "z0": -132.7,
+            "z1": -69.4
+          },
+          {
+            "side": 1,
+            "count": 5000,
+            "x0": -38.1,
+            "x1": 39,
+            "z0": -6.7,
+            "z1": 21.9
+          },
+          {
+            "side": 0,
+            "count": 100,
+            "x0": -6.4,
+            "x1": 6.2,
+            "z0": -24.7,
+            "z1": -22.2
+          }
+        ],
+        "labels": [
+          {
+            "text": "the army · ten thousand and the freed",
+            "x": -609,
+            "y": 210,
+            "w": 203,
+            "h": 22,
+            "cls": "hud-label is-side"
+          },
+          {
+            "text": "Hawāzin and Thaqīf · no count",
+            "x": 30,
+            "y": 295,
+            "w": 164,
+            "h": 22,
+            "cls": "hud-label"
+          },
+          {
+            "text": "the white standard · the station",
+            "x": -85,
+            "y": -29,
+            "w": 170,
+            "h": 22,
+            "cls": "hud-label is-side is-event"
+          },
+          {
+            "text": "the standard of the Anṣār",
+            "x": -214,
+            "y": 357,
+            "w": 143,
+            "h": 22,
+            "cls": "hud-label is-side is-event"
+          },
+          {
+            "text": "Mālik’s banner · reported",
+            "x": -68,
+            "y": -29,
+            "w": 136,
+            "h": 22,
+            "cls": "hud-label  is-event"
+          },
+          {
+            "text": "the standard at Jiʿrānah",
+            "x": -68,
+            "y": -29,
+            "w": 135,
+            "h": 22,
+            "cls": "hud-label is-side is-event"
+          },
+          {
+            "text": "about a hundred answer first · reported",
+            "x": 105,
+            "y": 354,
+            "w": 211,
+            "h": 22,
+            "cls": "hud-label is-side is-event"
+          },
+          {
+            "text": "Shawwāl 8 AH · the valley of Ḥunayn",
+            "x": -99,
+            "y": -29,
+            "w": 198,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "Hawāzin and Thaqīf gather · reported",
+            "x": -101,
+            "y": -29,
+            "w": 202,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "Duraid’s warning · reported",
+            "x": -76,
+            "y": -29,
+            "w": 153,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the enemy hides in the slopes · reported",
+            "x": -108,
+            "y": -29,
+            "w": 217,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the army marches from Makkah · reported",
+            "x": -113,
+            "y": -29,
+            "w": 226,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "a hundred borrowed armours · reported",
+            "x": -107,
+            "y": -29,
+            "w": 214,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "9:25 · “your numbers availed you nothing”",
+            "x": -114,
+            "y": -29,
+            "w": 229,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "Dhāt Anwāṭ · the hanging tree · reported",
+            "x": -108,
+            "y": -29,
+            "w": 216,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "some ask for a tree like it · reported",
+            "x": -95,
+            "y": -29,
+            "w": 190,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the army descends before dawn · reported",
+            "x": -114,
+            "y": -29,
+            "w": 228,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the enemy lies hidden · reported",
+            "x": -89,
+            "y": -29,
+            "w": 177,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the enemy springs from the slopes",
+            "x": -95,
+            "y": -29,
+            "w": 189,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "arrows shower on the Muslims · 9:25",
+            "x": -100,
+            "y": -29,
+            "w": 200,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "9:25 · “then you turned back in retreat”",
+            "x": -105,
+            "y": -29,
+            "w": 210,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the Prophet (PBUH) does not flee",
+            "x": -92,
+            "y": -29,
+            "w": 183,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "“I am the Prophet, no lie”",
+            "x": -71,
+            "y": -29,
+            "w": 141,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the mule is held · the reins hang",
+            "x": -87,
+            "y": -29,
+            "w": 174,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "al-ʿAbbās (RA) calls the samurah",
+            "x": -91,
+            "y": -29,
+            "w": 182,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "“Here we are, here we are”",
+            "x": -75,
+            "y": -29,
+            "w": 150,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "“O group of the Anṣār!”",
+            "x": -67,
+            "y": -29,
+            "w": 134,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "“Labbayk, O Messenger of Allah”",
+            "x": -92,
+            "y": -29,
+            "w": 184,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "“the battle has grown hot”",
+            "x": -74,
+            "y": -29,
+            "w": 147,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "a handful of dust · “deformed faces”",
+            "x": 27,
+            "y": 390,
+            "w": 197,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "“Allah’s slave and His Messenger”",
+            "x": 66,
+            "y": 336,
+            "w": 189,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the enemy breaks · reported",
+            "x": -78,
+            "y": -29,
+            "w": 157,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "9:26 · “tranquillity on His Messenger”",
+            "x": -102,
+            "y": -29,
+            "w": 205,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "a force is sent to Awtas",
+            "x": -66,
+            "y": -29,
+            "w": 132,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "Duraid is killed at Awtas",
+            "x": -68,
+            "y": -29,
+            "w": 136,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "Abū ʿĀmir (RA) is struck at Awtas",
+            "x": -92,
+            "y": -29,
+            "w": 183,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the pursuit · the families · reported",
+            "x": -94,
+            "y": -29,
+            "w": 188,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the army moves on Ṭā’if · reported",
+            "x": -94,
+            "y": -29,
+            "w": 187,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the camp below Ṭā’if · reported",
+            "x": -86,
+            "y": -29,
+            "w": 171,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the siege · ten to twenty days · disputed",
+            "x": -107,
+            "y": -29,
+            "w": 214,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "Abū Bakrah (RA) comes down the wall",
+            "x": -105,
+            "y": -29,
+            "w": 209,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "twenty-three come down · reported",
+            "x": -96,
+            "y": -29,
+            "w": 192,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "“O Allah, guide Thaqīf…” · reported",
+            "x": -97,
+            "y": -29,
+            "w": 194,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the siege is lifted · reported",
+            "x": -76,
+            "y": -29,
+            "w": 152,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the spoils at Jiʿrānah · reported",
+            "x": -86,
+            "y": -29,
+            "w": 173,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the shares are counted · reported",
+            "x": -92,
+            "y": -29,
+            "w": 183,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the Anṣār are hurt · no share",
+            "x": -79,
+            "y": -29,
+            "w": 158,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the leather tent · reported",
+            "x": -71,
+            "y": -29,
+            "w": 143,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "“you go with the Messenger of Allah”",
+            "x": -101,
+            "y": -29,
+            "w": 202,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the Hawāzin delegation · reported",
+            "x": -93,
+            "y": -29,
+            "w": 185,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "“We prefer to have our captives”",
+            "x": -89,
+            "y": -29,
+            "w": 178,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the captives go home · reported",
+            "x": -88,
+            "y": -29,
+            "w": 175,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "9:27 · “then Allah turns to whom He wills”",
+            "x": -112,
+            "y": -29,
+            "w": 224,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the ʿumrah from Jiʿrānah · reported",
+            "x": -96,
+            "y": -29,
+            "w": 192,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the army leaves Jiʿrānah · reported",
+            "x": -96,
+            "y": -29,
+            "w": 191,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the return to Madinah · reported",
+            "x": -87,
+            "y": -29,
+            "w": 175,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          }
+        ],
+        "info": {
+          "calls": 97,
+          "tris": 7635404,
+          "geoms": 224
+        },
+        "lang": "en",
+        "dir": "ltr",
+        "rally": {
+          "pos": [
+            10,
+            0,
+            -24
+          ],
+          "boxMin": [
+            9.04,
+            0,
+            -24.65
+          ],
+          "boxMax": [
+            11.81,
+            3.76,
+            -23.25
+          ],
+          "vis": true,
+          "massVis": true
+        },
+        "station": {
+          "whiteStd": [
+            8.5,
+            0,
+            -33.5
+          ],
+          "ansarStd": [
+            16.5,
+            0.08,
+            -29.5
+          ],
+          "mule": [
+            12.4,
+            -0.01,
+            -35.6
+          ]
+        },
+        "project": {
+          "whiteStd": {
+            "x": -0.483,
+            "y": -0.197,
+            "z": 0.994
+          },
+          "ansarStd": {
+            "x": -1.701,
+            "y": -0.18,
+            "z": 0.994
+          },
+          "mule": {
+            "x": -0.986,
+            "y": -0.328,
+            "z": 0.993
+          },
+          "rally": {
+            "x": -0.93,
+            "y": -0.119,
+            "z": 0.995
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "time": 0.86,
+      "id": "rally",
+      "viewport": "desk",
+      "kind": "after",
+      "plate": "read16-hunayn-after-rally-0_86-desk.jpg",
+      "note": "recaptured after anchor-wrapper fix",
+      "metrics": {
+        "phase": {
+          "i": 3,
+          "t": 0.8599999999999999
+        },
+        "camera": {
+          "p": [
+            19.26,
+            6.33,
+            -51.25
+          ],
+          "fov": 36,
+          "aspect": 1.6
+        },
+        "masses": [
+          {
+            "side": 0,
+            "count": 12000,
+            "x0": -42.4,
+            "x1": 43.1,
+            "z0": -124.7,
+            "z1": -69.4
+          },
+          {
+            "side": 1,
+            "count": 5000,
+            "x0": -38,
+            "x1": 38.4,
+            "z0": -6.7,
+            "z1": 20.2
+          },
+          {
+            "side": 0,
+            "count": 100,
+            "x0": -6.5,
+            "x1": 6.2,
+            "z0": -24.7,
+            "z1": -22.2
+          }
+        ],
+        "labels": [
+          {
+            "text": "the valley of Ḥunayn",
+            "x": 669,
+            "y": 385,
+            "w": 126,
+            "h": 26,
+            "cls": "hud-label is-land-name is-far"
+          },
+          {
+            "text": "the road to Makkah",
+            "x": -60,
+            "y": -33,
+            "w": 120,
+            "h": 26,
+            "cls": "hud-label is-land-name is-far"
+          },
+          {
+            "text": "the road to Ṭā’if",
+            "x": 421,
+            "y": 353,
+            "w": 101,
+            "h": 26,
+            "cls": "hud-label is-land-name is-far"
+          },
+          {
+            "text": "Awtas · the families · reported",
+            "x": 26,
+            "y": 366,
+            "w": 176,
+            "h": 26,
+            "cls": "hud-label is-land-name is-far"
+          },
+          {
+            "text": "Ṭā’if · the walled town",
+            "x": 114,
+            "y": 234,
+            "w": 133,
+            "h": 26,
+            "cls": "hud-label is-land-name is-far"
+          },
+          {
+            "text": "the narrow places of the valley",
+            "x": 1169,
+            "y": 327,
+            "w": 178,
+            "h": 26,
+            "cls": "hud-label is-land-name is-far"
+          },
+          {
+            "text": "Jiʿrānah · the spoils",
+            "x": -62,
+            "y": -33,
+            "w": 123,
+            "h": 26,
+            "cls": "hud-label is-land-name is-far"
+          },
+          {
+            "text": "the pass · south to Makkah",
+            "x": -81,
+            "y": -33,
+            "w": 161,
+            "h": 26,
+            "cls": "hud-label is-land-name is-far"
+          },
+          {
+            "text": "the army · ten thousand and the freed",
+            "x": -721,
+            "y": 259,
+            "w": 223,
+            "h": 26,
+            "cls": "hud-label is-side"
+          },
+          {
+            "text": "Hawāzin and Thaqīf · no count",
+            "x": 520,
+            "y": 209,
+            "w": 180,
+            "h": 26,
+            "cls": "hud-label"
+          },
+          {
+            "text": "the white standard · the station",
+            "x": -94,
+            "y": -33,
+            "w": 188,
+            "h": 26,
+            "cls": "hud-label is-side is-event"
+          },
+          {
+            "text": "the standard of the Anṣār",
+            "x": 125,
+            "y": 249,
+            "w": 157,
+            "h": 26,
+            "cls": "hud-label is-side is-event"
+          },
+          {
+            "text": "Mālik’s banner · reported",
+            "x": -75,
+            "y": -33,
+            "w": 150,
+            "h": 26,
+            "cls": "hud-label  is-event"
+          },
+          {
+            "text": "the standard at Jiʿrānah",
+            "x": -75,
+            "y": -33,
+            "w": 149,
+            "h": 26,
+            "cls": "hud-label is-side is-event"
+          },
+          {
+            "text": "about a hundred answer first · reported",
+            "x": 778,
+            "y": 293,
+            "w": 232,
+            "h": 26,
+            "cls": "hud-label is-side is-event"
+          },
+          {
+            "text": "Shawwāl 8 AH · the valley of Ḥunayn",
+            "x": -109,
+            "y": -33,
+            "w": 218,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "Hawāzin and Thaqīf gather · reported",
+            "x": -111,
+            "y": -33,
+            "w": 222,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "Duraid’s warning · reported",
+            "x": -84,
+            "y": -33,
+            "w": 168,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the enemy hides in the slopes · reported",
+            "x": -119,
+            "y": -33,
+            "w": 238,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the army marches from Makkah · reported",
+            "x": -124,
+            "y": -33,
+            "w": 248,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "a hundred borrowed armours · reported",
+            "x": -118,
+            "y": -33,
+            "w": 236,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "9:25 · “your numbers availed you nothing”",
+            "x": -125,
+            "y": -33,
+            "w": 251,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "Dhāt Anwāṭ · the hanging tree · reported",
+            "x": -119,
+            "y": -33,
+            "w": 238,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "some ask for a tree like it · reported",
+            "x": -105,
+            "y": -33,
+            "w": 209,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the army descends before dawn · reported",
+            "x": -125,
+            "y": -33,
+            "w": 251,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the enemy lies hidden · reported",
+            "x": -98,
+            "y": -33,
+            "w": 195,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the enemy springs from the slopes",
+            "x": -104,
+            "y": -33,
+            "w": 208,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "arrows shower on the Muslims · 9:25",
+            "x": -110,
+            "y": -33,
+            "w": 220,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "9:25 · “then you turned back in retreat”",
+            "x": -116,
+            "y": -33,
+            "w": 231,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the Prophet (PBUH) does not flee",
+            "x": -101,
+            "y": -33,
+            "w": 202,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "“I am the Prophet, no lie”",
+            "x": -78,
+            "y": -33,
+            "w": 156,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the mule is held · the reins hang",
+            "x": -96,
+            "y": -33,
+            "w": 192,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "al-ʿAbbās (RA) calls the samurah",
+            "x": -100,
+            "y": -33,
+            "w": 200,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "“Here we are, here we are”",
+            "x": -82,
+            "y": -33,
+            "w": 165,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "“O group of the Anṣār!”",
+            "x": -74,
+            "y": -33,
+            "w": 148,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "“Labbayk, O Messenger of Allah”",
+            "x": -101,
+            "y": -33,
+            "w": 202,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "“the battle has grown hot”",
+            "x": -81,
+            "y": -33,
+            "w": 162,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "a handful of dust · “deformed faces”",
+            "x": -108,
+            "y": -33,
+            "w": 217,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "“Allah’s slave and His Messenger”",
+            "x": 824,
+            "y": 203,
+            "w": 207,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the enemy breaks · reported",
+            "x": -86,
+            "y": -33,
+            "w": 172,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "9:26 · “tranquillity on His Messenger”",
+            "x": -112,
+            "y": -33,
+            "w": 225,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "a force is sent to Awtas",
+            "x": -73,
+            "y": -33,
+            "w": 145,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "Duraid is killed at Awtas",
+            "x": -75,
+            "y": -33,
+            "w": 150,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "Abū ʿĀmir (RA) is struck at Awtas",
+            "x": -101,
+            "y": -33,
+            "w": 202,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the pursuit · the families · reported",
+            "x": -103,
+            "y": -33,
+            "w": 206,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the army moves on Ṭā’if · reported",
+            "x": -103,
+            "y": -33,
+            "w": 206,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the camp below Ṭā’if · reported",
+            "x": -94,
+            "y": -33,
+            "w": 188,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the siege · ten to twenty days · disputed",
+            "x": -118,
+            "y": -33,
+            "w": 235,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "Abū Bakrah (RA) comes down the wall",
+            "x": -115,
+            "y": -33,
+            "w": 230,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "twenty-three come down · reported",
+            "x": -106,
+            "y": -33,
+            "w": 211,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "“O Allah, guide Thaqīf…” · reported",
+            "x": -107,
+            "y": -33,
+            "w": 213,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the siege is lifted · reported",
+            "x": -84,
+            "y": -33,
+            "w": 167,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the spoils at Jiʿrānah · reported",
+            "x": -95,
+            "y": -33,
+            "w": 190,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the shares are counted · reported",
+            "x": -101,
+            "y": -33,
+            "w": 201,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the Anṣār are hurt · no share",
+            "x": -87,
+            "y": -33,
+            "w": 174,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the leather tent · reported",
+            "x": -79,
+            "y": -33,
+            "w": 157,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "“you go with the Messenger of Allah”",
+            "x": -111,
+            "y": -33,
+            "w": 222,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the Hawāzin delegation · reported",
+            "x": -102,
+            "y": -33,
+            "w": 204,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "“We prefer to have our captives”",
+            "x": -98,
+            "y": -33,
+            "w": 196,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the captives go home · reported",
+            "x": -96,
+            "y": -33,
+            "w": 193,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "9:27 · “then Allah turns to whom He wills”",
+            "x": -123,
+            "y": -33,
+            "w": 246,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the ʿumrah from Jiʿrānah · reported",
+            "x": -106,
+            "y": -33,
+            "w": 211,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the army leaves Jiʿrānah · reported",
+            "x": -105,
+            "y": -33,
+            "w": 210,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the return to Madinah · reported",
+            "x": -96,
+            "y": -33,
+            "w": 192,
+            "h": 26,
+            "cls": "hud-label is-event is-side"
+          }
+        ],
+        "info": {
+          "calls": 102,
+          "tris": 7642011,
+          "geoms": 264
+        },
+        "lang": "en",
+        "dir": "ltr",
+        "rally": {
+          "pos": [
+            10,
+            0,
+            -24
+          ],
+          "boxMin": [
+            9.04,
+            0,
+            -24.65
+          ],
+          "boxMax": [
+            11.81,
+            3.76,
+            -23.25
+          ],
+          "vis": true,
+          "massVis": true
+        },
+        "station": {
+          "whiteStd": [
+            8.5,
+            0,
+            -33.5
+          ],
+          "ansarStd": [
+            16.5,
+            0.08,
+            -29.5
+          ],
+          "mule": [
+            12.4,
+            -0.01,
+            -35.6
+          ]
+        },
+        "project": {
+          "whiteStd": {
+            "x": 0.121,
+            "y": -0.257,
+            "z": 0.991
+          },
+          "ansarStd": {
+            "x": -0.7,
+            "y": -0.249,
+            "z": 0.991
+          },
+          "mule": {
+            "x": -0.126,
+            "y": -0.561,
+            "z": 0.989
+          },
+          "rally": {
+            "x": -0.293,
+            "y": -0.139,
+            "z": 0.993
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "time": 0.86,
+      "id": "rally",
+      "viewport": "phone",
+      "kind": "before",
+      "plate": "read16-hunayn-before-rally-0_86-phone.jpg",
+      "note": "plate from top-up 2; metrics eval-only here",
+      "metrics": {
+        "phase": {
+          "i": 3,
+          "t": 0.8599999999999999
+        },
+        "camera": {
+          "p": [
+            24.63,
+            4.79,
+            -27.37
+          ],
+          "fov": 52,
+          "aspect": 0.462
+        },
+        "masses": [
+          {
+            "side": 0,
+            "count": 12000,
+            "x0": -42,
+            "x1": 43.1,
+            "z0": -128.6,
+            "z1": -69.4
+          },
+          {
+            "side": 1,
+            "count": 5000,
+            "x0": -37.5,
+            "x1": 38.3,
+            "z0": -6.8,
+            "z1": 66
+          },
+          {
+            "side": 0,
+            "count": 100,
+            "x0": -6.1,
+            "x1": 6.1,
+            "z0": -24.6,
+            "z1": -22.2
+          }
+        ],
+        "labels": [
+          {
+            "text": "the army · ten thousand and the freed",
+            "x": 354,
+            "y": 359,
+            "w": 203,
+            "h": 22,
+            "cls": "hud-label is-side"
+          },
+          {
+            "text": "Hawāzin and Thaqīf · no count",
+            "x": -2390,
+            "y": 16,
+            "w": 164,
+            "h": 22,
+            "cls": "hud-label"
+          },
+          {
+            "text": "the white standard · the station",
+            "x": -85,
+            "y": -29,
+            "w": 170,
+            "h": 22,
+            "cls": "hud-label is-side is-event"
+          },
+          {
+            "text": "the standard of the Anṣār",
+            "x": -107,
+            "y": 80,
+            "w": 143,
+            "h": 22,
+            "cls": "hud-label is-side is-event"
+          },
+          {
+            "text": "Mālik’s banner · reported",
+            "x": -68,
+            "y": -29,
+            "w": 136,
+            "h": 22,
+            "cls": "hud-label  is-event"
+          },
+          {
+            "text": "the standard at Jiʿrānah",
+            "x": -68,
+            "y": -29,
+            "w": 135,
+            "h": 22,
+            "cls": "hud-label is-side is-event"
+          },
+          {
+            "text": "about a hundred answer first · reported",
+            "x": -704,
+            "y": 216,
+            "w": 211,
+            "h": 22,
+            "cls": "hud-label is-side is-event"
+          },
+          {
+            "text": "Shawwāl 8 AH · the valley of Ḥunayn",
+            "x": -99,
+            "y": -29,
+            "w": 198,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "Hawāzin and Thaqīf gather · reported",
+            "x": -101,
+            "y": -29,
+            "w": 202,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "Duraid’s warning · reported",
+            "x": -76,
+            "y": -29,
+            "w": 153,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the enemy hides in the slopes · reported",
+            "x": -108,
+            "y": -29,
+            "w": 217,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the army marches from Makkah · reported",
+            "x": -113,
+            "y": -29,
+            "w": 226,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "a hundred borrowed armours · reported",
+            "x": -107,
+            "y": -29,
+            "w": 214,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "9:25 · “your numbers availed you nothing”",
+            "x": -114,
+            "y": -29,
+            "w": 229,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "Dhāt Anwāṭ · the hanging tree · reported",
+            "x": -108,
+            "y": -29,
+            "w": 216,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "some ask for a tree like it · reported",
+            "x": -95,
+            "y": -29,
+            "w": 190,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the army descends before dawn · reported",
+            "x": -114,
+            "y": -29,
+            "w": 228,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the enemy lies hidden · reported",
+            "x": -89,
+            "y": -29,
+            "w": 177,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the enemy springs from the slopes",
+            "x": -95,
+            "y": -29,
+            "w": 189,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "arrows shower on the Muslims · 9:25",
+            "x": -100,
+            "y": -29,
+            "w": 200,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "9:25 · “then you turned back in retreat”",
+            "x": -105,
+            "y": -29,
+            "w": 210,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the Prophet (PBUH) does not flee",
+            "x": -92,
+            "y": -29,
+            "w": 183,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "“I am the Prophet, no lie”",
+            "x": -71,
+            "y": -29,
+            "w": 141,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the mule is held · the reins hang",
+            "x": -87,
+            "y": -29,
+            "w": 174,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "al-ʿAbbās (RA) calls the samurah",
+            "x": -91,
+            "y": -29,
+            "w": 182,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "“Here we are, here we are”",
+            "x": -75,
+            "y": -29,
+            "w": 150,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "“O group of the Anṣār!”",
+            "x": -67,
+            "y": -29,
+            "w": 134,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "“Labbayk, O Messenger of Allah”",
+            "x": -92,
+            "y": -29,
+            "w": 184,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "“the battle has grown hot”",
+            "x": -74,
+            "y": -29,
+            "w": 147,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "a handful of dust · “deformed faces”",
+            "x": -99,
+            "y": -29,
+            "w": 197,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "“Allah’s slave and His Messenger”",
+            "x": -92,
+            "y": 143,
+            "w": 189,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the enemy breaks · reported",
+            "x": -78,
+            "y": -29,
+            "w": 157,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "9:26 · “tranquillity on His Messenger”",
+            "x": -102,
+            "y": -29,
+            "w": 205,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "a force is sent to Awtas",
+            "x": -66,
+            "y": -29,
+            "w": 132,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "Duraid is killed at Awtas",
+            "x": -68,
+            "y": -29,
+            "w": 136,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "Abū ʿĀmir (RA) is struck at Awtas",
+            "x": -92,
+            "y": -29,
+            "w": 183,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the pursuit · the families · reported",
+            "x": -94,
+            "y": -29,
+            "w": 188,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the army moves on Ṭā’if · reported",
+            "x": -94,
+            "y": -29,
+            "w": 187,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the camp below Ṭā’if · reported",
+            "x": -86,
+            "y": -29,
+            "w": 171,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the siege · ten to twenty days · disputed",
+            "x": -107,
+            "y": -29,
+            "w": 214,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "Abū Bakrah (RA) comes down the wall",
+            "x": -105,
+            "y": -29,
+            "w": 209,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "twenty-three come down · reported",
+            "x": -96,
+            "y": -29,
+            "w": 192,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "“O Allah, guide Thaqīf…” · reported",
+            "x": -97,
+            "y": -29,
+            "w": 194,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the siege is lifted · reported",
+            "x": -76,
+            "y": -29,
+            "w": 152,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the spoils at Jiʿrānah · reported",
+            "x": -86,
+            "y": -29,
+            "w": 173,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the shares are counted · reported",
+            "x": -92,
+            "y": -29,
+            "w": 183,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the Anṣār are hurt · no share",
+            "x": -79,
+            "y": -29,
+            "w": 158,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the leather tent · reported",
+            "x": -71,
+            "y": -29,
+            "w": 143,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "“you go with the Messenger of Allah”",
+            "x": -101,
+            "y": -29,
+            "w": 202,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the Hawāzin delegation · reported",
+            "x": -93,
+            "y": -29,
+            "w": 185,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "“We prefer to have our captives”",
+            "x": -89,
+            "y": -29,
+            "w": 178,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the captives go home · reported",
+            "x": -88,
+            "y": -29,
+            "w": 175,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "9:27 · “then Allah turns to whom He wills”",
+            "x": -112,
+            "y": -29,
+            "w": 224,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the ʿumrah from Jiʿrānah · reported",
+            "x": -96,
+            "y": -29,
+            "w": 192,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the army leaves Jiʿrānah · reported",
+            "x": -96,
+            "y": -29,
+            "w": 191,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "the return to Madinah · reported",
+            "x": -87,
+            "y": -29,
+            "w": 175,
+            "h": 22,
+            "cls": "hud-label is-event is-side"
+          }
+        ],
+        "info": {
+          "calls": 72,
+          "tris": 7634299,
+          "geoms": 223
+        },
+        "lang": "en",
+        "dir": "ltr",
+        "rally": {
+          "pos": [
+            10,
+            0,
+            -24
+          ],
+          "boxMin": [
+            9.04,
+            0,
+            -24.65
+          ],
+          "boxMax": [
+            11.81,
+            3.76,
+            -23.25
+          ],
+          "vis": true,
+          "massVis": true
+        },
+        "station": {
+          "whiteStd": [
+            8.5,
+            0,
+            -33.5
+          ],
+          "ansarStd": [
+            16.5,
+            0.08,
+            -29.5
+          ],
+          "mule": [
+            12.4,
+            -0.01,
+            -35.6
+          ]
+        },
+        "project": {
+          "whiteStd": {
+            "x": -0.628,
+            "y": 0.006,
+            "z": 0.989
+          },
+          "ansarStd": {
+            "x": -1.086,
+            "y": -0.322,
+            "z": 0.977
+          },
+          "mule": {
+            "x": 0.376,
+            "y": -0.181,
+            "z": 0.987
+          },
+          "rally": {
+            "x": -3.854,
+            "y": -0.25,
+            "z": 0.983
+          }
+        }
+      },
+      "errors": []
+    }
+  ],
+  "transport": [
+    {
+      "viewport": "phone",
+      "signature": {
+        "deterministic": true,
+        "diffs": [],
+        "checks": [
+          {
+            "rate": 0.5,
+            "repeat": true,
+            "sameStoryTime": true,
+            "bad": []
+          },
+          {
+            "rate": 1,
+            "repeat": true,
+            "sameStoryTime": true,
+            "bad": []
+          },
+          {
+            "rate": 1.5,
+            "repeat": true,
+            "sameStoryTime": true,
+            "bad": []
+          },
+          {
+            "rate": 2,
+            "repeat": true,
+            "sameStoryTime": true,
+            "bad": []
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "viewport": "desk",
+      "signature": {
+        "deterministic": true,
+        "diffs": [],
+        "checks": [
+          {
+            "rate": 0.5,
+            "repeat": true,
+            "sameStoryTime": true,
+            "bad": []
+          },
+          {
+            "rate": 1,
+            "repeat": true,
+            "sameStoryTime": true,
+            "bad": []
+          },
+          {
+            "rate": 1.5,
+            "repeat": true,
+            "sameStoryTime": true,
+            "bad": []
+          },
+          {
+            "rate": 2,
+            "repeat": true,
+            "sameStoryTime": true,
+            "bad": []
+          }
+        ]
+      },
+      "errors": [],
+      "reduced": {
+        "reduce": true,
+        "plate": "read16-hunayn-after-call-reduced-0_61-desk.jpg",
+        "signature": {
+          "deterministic": true,
+          "diffs": [],
+          "checks": [
+            {
+              "rate": 0.5,
+              "repeat": true,
+              "sameStoryTime": true,
+              "bad": []
+            },
+            {
+              "rate": 1,
+              "repeat": true,
+              "sameStoryTime": true,
+              "bad": []
+            },
+            {
+              "rate": 1.5,
+              "repeat": true,
+              "sameStoryTime": true,
+              "bad": []
+            },
+            {
+              "rate": 2,
+              "repeat": true,
+              "sameStoryTime": true,
+              "bad": []
+            }
+          ]
+        },
+        "metrics": {
+          "phase": {
+            "i": 3,
+            "t": 0.6099999999999999
+          },
+          "camera": {
+            "p": [
+              20.26,
+              6.55,
+              -53.47
+            ],
+            "fov": 36,
+            "aspect": 1.6
+          },
+          "masses": [
+            {
+              "side": 0,
+              "count": 12000,
+              "x0": -45.6,
+              "x1": 46.1,
+              "z0": -132.7,
+              "z1": -79.1
+            },
+            {
+              "side": 1,
+              "count": 5000,
+              "x0": -38.6,
+              "x1": 39,
+              "z0": -4.9,
+              "z1": 22
+            },
+            {
+              "side": 0,
+              "count": 100,
+              "x0": -6.5,
+              "x1": 6.1,
+              "z0": -24.7,
+              "z1": -22.2
+            }
+          ],
+          "labels": [
+            {
+              "text": "the valley of Ḥunayn",
+              "x": 657,
+              "y": 385,
+              "w": 126,
+              "h": 26,
+              "cls": "hud-label is-land-name is-far"
+            },
+            {
+              "text": "the road to Makkah",
+              "x": -60,
+              "y": -33,
+              "w": 120,
+              "h": 26,
+              "cls": "hud-label is-land-name is-far"
+            },
+            {
+              "text": "the road to Ṭā’if",
+              "x": 422,
+              "y": 353,
+              "w": 101,
+              "h": 26,
+              "cls": "hud-label is-land-name is-far"
+            },
+            {
+              "text": "Awtas · the families · reported",
+              "x": 26,
+              "y": 379,
+              "w": 176,
+              "h": 26,
+              "cls": "hud-label is-land-name is-far"
+            },
+            {
+              "text": "Ṭā’if · the walled town",
+              "x": 119,
+              "y": 234,
+              "w": 133,
+              "h": 26,
+              "cls": "hud-label is-land-name is-far"
+            },
+            {
+              "text": "the narrow places of the valley",
+              "x": 1169,
+              "y": 327,
+              "w": 178,
+              "h": 26,
+              "cls": "hud-label is-land-name is-far"
+            },
+            {
+              "text": "Jiʿrānah · the spoils",
+              "x": -62,
+              "y": -33,
+              "w": 123,
+              "h": 26,
+              "cls": "hud-label is-land-name is-far"
+            },
+            {
+              "text": "the pass · south to Makkah",
+              "x": -81,
+              "y": -33,
+              "w": 161,
+              "h": 26,
+              "cls": "hud-label is-land-name is-far"
+            },
+            {
+              "text": "the army · ten thousand and the freed",
+              "x": -679,
+              "y": 258,
+              "w": 223,
+              "h": 26,
+              "cls": "hud-label is-side"
+            },
+            {
+              "text": "Hawāzin and Thaqīf · no count",
+              "x": 501,
+              "y": 222,
+              "w": 180,
+              "h": 26,
+              "cls": "hud-label"
+            },
+            {
+              "text": "the white standard · the station",
+              "x": -94,
+              "y": -33,
+              "w": 188,
+              "h": 26,
+              "cls": "hud-label is-side is-event"
+            },
+            {
+              "text": "the standard of the Anṣār",
+              "x": -79,
+              "y": -33,
+              "w": 157,
+              "h": 26,
+              "cls": "hud-label is-side is-event"
+            },
+            {
+              "text": "Mālik’s banner · reported",
+              "x": -75,
+              "y": -33,
+              "w": 150,
+              "h": 26,
+              "cls": "hud-label  is-event"
+            },
+            {
+              "text": "the standard at Jiʿrānah",
+              "x": -75,
+              "y": -33,
+              "w": 149,
+              "h": 26,
+              "cls": "hud-label is-side is-event"
+            },
+            {
+              "text": "about a hundred answer first · reported",
+              "x": -116,
+              "y": -33,
+              "w": 232,
+              "h": 26,
+              "cls": "hud-label is-side is-event"
+            },
+            {
+              "text": "Shawwāl 8 AH · the valley of Ḥunayn",
+              "x": -109,
+              "y": -33,
+              "w": 218,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "Hawāzin and Thaqīf gather · reported",
+              "x": -111,
+              "y": -33,
+              "w": 222,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "Duraid’s warning · reported",
+              "x": -84,
+              "y": -33,
+              "w": 168,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "the enemy hides in the slopes · reported",
+              "x": -119,
+              "y": -33,
+              "w": 238,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "the army marches from Makkah · reported",
+              "x": -124,
+              "y": -33,
+              "w": 248,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "a hundred borrowed armours · reported",
+              "x": -118,
+              "y": -33,
+              "w": 236,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "9:25 · “your numbers availed you nothing”",
+              "x": -125,
+              "y": -33,
+              "w": 251,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "Dhāt Anwāṭ · the hanging tree · reported",
+              "x": -119,
+              "y": -33,
+              "w": 238,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "some ask for a tree like it · reported",
+              "x": -105,
+              "y": -33,
+              "w": 209,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "the army descends before dawn · reported",
+              "x": -125,
+              "y": -33,
+              "w": 251,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "the enemy lies hidden · reported",
+              "x": -98,
+              "y": -33,
+              "w": 195,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "the enemy springs from the slopes",
+              "x": -104,
+              "y": -33,
+              "w": 208,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "arrows shower on the Muslims · 9:25",
+              "x": -110,
+              "y": -33,
+              "w": 220,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "9:25 · “then you turned back in retreat”",
+              "x": -116,
+              "y": -33,
+              "w": 231,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "the Prophet (PBUH) does not flee",
+              "x": -101,
+              "y": -33,
+              "w": 202,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "“I am the Prophet, no lie”",
+              "x": -78,
+              "y": -33,
+              "w": 156,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "the mule is held · the reins hang",
+              "x": -96,
+              "y": -33,
+              "w": 192,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "al-ʿAbbās (RA) calls the samurah",
+              "x": -100,
+              "y": -33,
+              "w": 200,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "“Here we are, here we are”",
+              "x": -82,
+              "y": -33,
+              "w": 165,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "“O group of the Anṣār!”",
+              "x": -74,
+              "y": -33,
+              "w": 148,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "“Labbayk, O Messenger of Allah”",
+              "x": -101,
+              "y": -33,
+              "w": 202,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "“the battle has grown hot”",
+              "x": -81,
+              "y": -33,
+              "w": 162,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "a handful of dust · “deformed faces”",
+              "x": 663,
+              "y": 350,
+              "w": 217,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "“Allah’s slave and His Messenger”",
+              "x": -104,
+              "y": -33,
+              "w": 207,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "the enemy breaks · reported",
+              "x": -86,
+              "y": -33,
+              "w": 172,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "9:26 · “tranquillity on His Messenger”",
+              "x": 508,
+              "y": 417,
+              "w": 225,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "a force is sent to Awtas",
+              "x": -73,
+              "y": -33,
+              "w": 145,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "Duraid is killed at Awtas",
+              "x": -75,
+              "y": -33,
+              "w": 150,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "Abū ʿĀmir (RA) is struck at Awtas",
+              "x": -101,
+              "y": -33,
+              "w": 202,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "the pursuit · the families · reported",
+              "x": -103,
+              "y": -33,
+              "w": 206,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "the army moves on Ṭā’if · reported",
+              "x": -103,
+              "y": -33,
+              "w": 206,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "the camp below Ṭā’if · reported",
+              "x": -94,
+              "y": -33,
+              "w": 188,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "the siege · ten to twenty days · disputed",
+              "x": -118,
+              "y": -33,
+              "w": 235,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "Abū Bakrah (RA) comes down the wall",
+              "x": -115,
+              "y": -33,
+              "w": 230,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "twenty-three come down · reported",
+              "x": -106,
+              "y": -33,
+              "w": 211,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "“O Allah, guide Thaqīf…” · reported",
+              "x": -107,
+              "y": -33,
+              "w": 213,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "the siege is lifted · reported",
+              "x": -84,
+              "y": -33,
+              "w": 167,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "the spoils at Jiʿrānah · reported",
+              "x": -95,
+              "y": -33,
+              "w": 190,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "the shares are counted · reported",
+              "x": -101,
+              "y": -33,
+              "w": 201,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "the Anṣār are hurt · no share",
+              "x": -87,
+              "y": -33,
+              "w": 174,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "the leather tent · reported",
+              "x": -79,
+              "y": -33,
+              "w": 157,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "“you go with the Messenger of Allah”",
+              "x": -111,
+              "y": -33,
+              "w": 222,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "the Hawāzin delegation · reported",
+              "x": -102,
+              "y": -33,
+              "w": 204,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "“We prefer to have our captives”",
+              "x": -98,
+              "y": -33,
+              "w": 196,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "the captives go home · reported",
+              "x": -96,
+              "y": -33,
+              "w": 193,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "9:27 · “then Allah turns to whom He wills”",
+              "x": -123,
+              "y": -33,
+              "w": 246,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "the ʿumrah from Jiʿrānah · reported",
+              "x": -106,
+              "y": -33,
+              "w": 211,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "the army leaves Jiʿrānah · reported",
+              "x": -105,
+              "y": -33,
+              "w": 210,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            },
+            {
+              "text": "the return to Madinah · reported",
+              "x": -96,
+              "y": -33,
+              "w": 192,
+              "h": 26,
+              "cls": "hud-label is-event is-side"
+            }
+          ],
+          "info": {
+            "calls": 102,
+            "tris": 7642011,
+            "geoms": 267
+          },
+          "lang": "en",
+          "dir": "ltr",
+          "rally": {
+            "pos": [
+              10,
+              0,
+              -24
+            ],
+            "boxMin": [
+              9.04,
+              0,
+              -24.65
+            ],
+            "boxMax": [
+              11.81,
+              3.76,
+              -23.25
+            ],
+            "vis": true,
+            "massVis": true
+          },
+          "station": {
+            "whiteStd": [
+              8.5,
+              0,
+              -33.5
+            ],
+            "ansarStd": [
+              16.5,
+              0.08,
+              -29.5
+            ],
+            "mule": [
+              12.4,
+              -0.01,
+              -35.6
+            ]
+          },
+          "project": {
+            "whiteStd": {
+              "x": 0.095,
+              "y": -0.23,
+              "z": 0.992
+            },
+            "ansarStd": {
+              "x": -0.641,
+              "y": -0.224,
+              "z": 0.992
+            },
+            "mule": {
+              "x": -0.127,
+              "y": -0.492,
+              "z": 0.99
+            },
+            "rally": {
+              "x": -0.281,
+              "y": -0.131,
+              "z": 0.994
+            }
+          }
+        },
+        "errors": []
+      }
+    }
+  ],
+  "urdu": [
+    {
+      "time": 0.61,
+      "viewport": "phone",
+      "plate": "read16-hunayn-after-call-urdu-0_61-phone.jpg",
+      "note": "plate from top-up 2; metrics eval-only here",
+      "metrics": {
+        "phase": {
+          "i": 3,
+          "t": 0.6099999999999999
+        },
+        "camera": {
+          "p": [
+            17.73,
+            9.92,
+            -65.47
+          ],
+          "fov": 52,
+          "aspect": 0.462
+        },
+        "masses": [
+          {
+            "side": 0,
+            "count": 12000,
+            "x0": -45.1,
+            "x1": 46.2,
+            "z0": -132.7,
+            "z1": -69.4
+          },
+          {
+            "side": 1,
+            "count": 5000,
+            "x0": -38.2,
+            "x1": 39,
+            "z0": -6.7,
+            "z1": 21.9
+          },
+          {
+            "side": 0,
+            "count": 100,
+            "x0": -6.4,
+            "x1": 6.1,
+            "z0": -24.7,
+            "z1": -22.2
+          }
+        ],
+        "labels": [
+          {
+            "text": "لشکر · دس ہزار اور نومسلم",
+            "x": -559,
+            "y": 202,
+            "w": 131,
+            "h": 32,
+            "cls": "hud-label is-side"
+          },
+          {
+            "text": "ہوازن اور ثقیف · تعداد نامعلوم",
+            "x": 31,
+            "y": 283,
+            "w": 155,
+            "h": 32,
+            "cls": "hud-label"
+          },
+          {
+            "text": "سفید پرچم · مقام",
+            "x": 253,
+            "y": -42,
+            "w": 92,
+            "h": 32,
+            "cls": "hud-label is-side is-event"
+          },
+          {
+            "text": "انصار کا پرچم",
+            "x": -181,
+            "y": 344,
+            "w": 76,
+            "h": 32,
+            "cls": "hud-label is-side is-event"
+          },
+          {
+            "text": "مالک کا پرچم · روایت میں ہے",
+            "x": 168,
+            "y": -42,
+            "w": 148,
+            "h": 32,
+            "cls": "hud-label  is-event"
+          },
+          {
+            "text": "جعرانہ کا پرچم",
+            "x": 277,
+            "y": -42,
+            "w": 75,
+            "h": 32,
+            "cls": "hud-label is-side is-event"
+          },
+          {
+            "text": "تقریباً سو پہلے · روایت میں ہے",
+            "x": 135,
+            "y": 341,
+            "w": 149,
+            "h": 32,
+            "cls": "hud-label is-side is-event"
+          },
+          {
+            "text": "شوال ۸ ہجری · وادیٔ حنین",
+            "x": 183,
+            "y": -42,
+            "w": 138,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "ہوازن اور ثقیف جمع · روایت میں ہے",
+            "x": 113,
+            "y": -42,
+            "w": 185,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "درید کی تنبیہ · روایت میں ہے",
+            "x": 182,
+            "y": -42,
+            "w": 139,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "دشمن تنگ گھاٹیوں میں چھپا · روایت میں ہے",
+            "x": 80,
+            "y": -42,
+            "w": 207,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "لشکر مکہ سے روانہ · روایت میں ہے",
+            "x": 143,
+            "y": -42,
+            "w": 165,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "سو زرہیں مستعار · روایت میں ہے",
+            "x": 147,
+            "y": -42,
+            "w": 162,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "۹:۲۵ · «فَلَمْ تُغْنِ عَنْكُمْ شَيْئًا»",
+            "x": 182,
+            "y": -42,
+            "w": 139,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "ذات انواط کا درخت · روایت میں ہے",
+            "x": 119,
+            "y": -42,
+            "w": 181,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "ویسا ہی درخت مانگا · روایت میں ہے",
+            "x": 125,
+            "y": -42,
+            "w": 176,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "لشکر صبح سے پہلے اترا · روایت میں ہے",
+            "x": 112,
+            "y": -42,
+            "w": 185,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "دشمن چھپا ہوا · روایت میں ہے",
+            "x": 158,
+            "y": -42,
+            "w": 154,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "دشمن گھاٹیوں سے نکلا",
+            "x": 224,
+            "y": -42,
+            "w": 111,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "مسلمانوں پر تیر برسے · ۹:۲۵",
+            "x": 183,
+            "y": -42,
+            "w": 138,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "۹:۲۵ · «ثُمَّ وَلَّيْتُمْ مُدْبِرِينَ»",
+            "x": 191,
+            "y": -42,
+            "w": 133,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "نبی ﷺ نہیں بھاگے",
+            "x": 212,
+            "y": -42,
+            "w": 119,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "«أَنَا النَّبِيُّ لَا كَذِب»",
+            "x": 237,
+            "y": -42,
+            "w": 102,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "خچر کا سر تھاما · لگام لٹکی",
+            "x": 209,
+            "y": -42,
+            "w": 121,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "عباس (رضی اللہ عنہ) نے پکارا",
+            "x": 164,
+            "y": -42,
+            "w": 151,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "«ہم حاضر ہیں، ہم حاضر ہیں»",
+            "x": 173,
+            "y": -42,
+            "w": 144,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "«يَا مَعْشَرَ الْأَنْصَارِ»",
+            "x": 248,
+            "y": -42,
+            "w": 95,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "«لَبَّيْكَ يَا رَسُولَ اللَّهِ»",
+            "x": 221,
+            "y": -42,
+            "w": 113,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "«الْآنَ حَمِيَ الْوَطِيسُ»",
+            "x": 226,
+            "y": -42,
+            "w": 109,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "مٹی کی مٹھی · «شَاهَتِ الْوُجُوهُ»",
+            "x": 48,
+            "y": 377,
+            "w": 155,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "«أَنَا عَبْدُ اللَّهِ وَرَسُولُهُ»",
+            "x": 105,
+            "y": 323,
+            "w": 110,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "دشمن ٹوٹ گیا · روایت میں ہے",
+            "x": 159,
+            "y": -42,
+            "w": 154,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "۹:۲۶ · «سَكِينَتَهُ عَلَىٰ رَسُولِهِ»",
+            "x": 188,
+            "y": -42,
+            "w": 135,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "اوطاس لشکر بھیجا گیا",
+            "x": 233,
+            "y": -42,
+            "w": 105,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "درید اوطاس میں قتل ہوا",
+            "x": 205,
+            "y": -42,
+            "w": 123,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "ابو عامر (رضی اللہ عنہ) زخمی ہوئے",
+            "x": 145,
+            "y": -42,
+            "w": 163,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "تعاقب · خاندان پیچھے · روایت میں ہے",
+            "x": 120,
+            "y": -42,
+            "w": 180,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "لشکر طائف کی طرف · روایت میں ہے",
+            "x": 117,
+            "y": -42,
+            "w": 182,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "طائف کے نیچے کیمپ · روایت میں ہے",
+            "x": 111,
+            "y": -42,
+            "w": 186,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "محاصرہ · دس تا بیس دن · اختلاف",
+            "x": 149,
+            "y": -42,
+            "w": 161,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "ابوبکرہ (رضی اللہ عنہ) دیوار سے اترے",
+            "x": 120,
+            "y": -42,
+            "w": 180,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "تئیس اترے · روایت میں ہے",
+            "x": 173,
+            "y": -42,
+            "w": 145,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "«اللَّهُمَّ اهْدِ ثَقِيفًا» · روایت میں ہے",
+            "x": 138,
+            "y": -42,
+            "w": 168,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "محاصرہ اٹھا · روایت میں ہے",
+            "x": 180,
+            "y": -42,
+            "w": 140,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "غنیمت جعرانہ میں · روایت میں ہے",
+            "x": 140,
+            "y": -42,
+            "w": 167,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "حصے گنے گئے · روایت میں ہے",
+            "x": 166,
+            "y": -42,
+            "w": 149,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "انصار کو کچھ نہ ملا",
+            "x": 254,
+            "y": -42,
+            "w": 91,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "چمڑے کا خیمہ · روایت میں ہے",
+            "x": 165,
+            "y": -42,
+            "w": 150,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "«تم اللہ کے رسول کے ساتھ جاؤ»",
+            "x": 139,
+            "y": -42,
+            "w": 167,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "ہوازن کا وفد · روایت میں ہے",
+            "x": 168,
+            "y": -42,
+            "w": 148,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "«ہمیں اپنے قیدی عزیز ہیں»",
+            "x": 184,
+            "y": -42,
+            "w": 137,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "قیدی گھر لوٹے · روایت میں ہے",
+            "x": 155,
+            "y": -42,
+            "w": 157,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "۹:۲۷ · «ثُمَّ يَتُوبُ اللَّهُ مِن بَعْدِ ذَٰلِكَ»",
+            "x": 128,
+            "y": -42,
+            "w": 175,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "جعرانہ سے عمرہ · روایت میں ہے",
+            "x": 158,
+            "y": -42,
+            "w": 155,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "لشکر جعرانہ سے روانہ · روایت میں ہے",
+            "x": 121,
+            "y": -42,
+            "w": 179,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          },
+          {
+            "text": "مدینہ واپسی · روایت میں ہے",
+            "x": 180,
+            "y": -42,
+            "w": 140,
+            "h": 32,
+            "cls": "hud-label is-event is-side"
+          }
+        ],
+        "info": {
+          "calls": 98,
+          "tris": 7635484,
+          "geoms": 224
+        },
+        "lang": "ur",
+        "dir": "rtl",
+        "rally": {
+          "pos": [
+            10,
+            0,
+            -24
+          ],
+          "boxMin": [
+            9.04,
+            0,
+            -24.65
+          ],
+          "boxMax": [
+            11.81,
+            3.76,
+            -23.25
+          ],
+          "vis": true,
+          "massVis": true
+        },
+        "station": {
+          "whiteStd": [
+            8.5,
+            0,
+            -33.5
+          ],
+          "ansarStd": [
+            16.5,
+            0.08,
+            -29.5
+          ],
+          "mule": [
+            12.4,
+            -0.01,
+            -35.6
+          ]
+        },
+        "project": {
+          "whiteStd": {
+            "x": -0.468,
+            "y": -0.189,
+            "z": 0.994
+          },
+          "ansarStd": {
+            "x": -1.606,
+            "y": -0.175,
+            "z": 0.994
+          },
+          "mule": {
+            "x": -0.925,
+            "y": -0.308,
+            "z": 0.994
+          },
+          "rally": {
+            "x": -0.903,
+            "y": -0.119,
+            "z": 0.995
+          }
+        }
+      },
+      "errors": []
+    }
+  ],
+  "plateHashes": {
+    "read16-hunayn-after-call-0_61-phone.jpg": "c0b5f03c840fecfbea2dc7a536147b6d07fba5a32e16d17641e0b31e4aec8d78",
+    "read16-hunayn-after-rally-0_86-phone.jpg": "bc02bb97430e8f98b834b7d7b44ee739bd94b5da251879b2d271356936e04c24",
+    "read16-hunayn-after-rally-0_86-desk.jpg": "cae7e10378080a0f891702474eea4f58649e2df8b15284097a1dcdbfabf84cee",
+    "read16-hunayn-before-rally-0_86-phone.jpg": "5cafa65ee6836d6c65eed4095918f459160baf6bf629176e919bd30f36f992ca",
+    "read16-hunayn-after-call-urdu-0_61-phone.jpg": "a9a553a114d8d01f3f6755617d2236c4f8f2da6d76c9abdeac7eb350f9d58039",
+    "read16-hunayn-after-call-reduced-0_61-desk.jpg": "8133e4babfee6f9700191f5377d910b18d6bbf18ebec2ec15dc6565ff4044c2e"
+  },
+  "pass": {
+    "console": true,
+    "deterministic": true,
+    "reduced": true,
+    "urduRtl": true
+  }
+}

@@ -71,8 +71,8 @@
       ' data-en="' + en + '" data-ur="' + ur + '">' + en + '</text>';
   }
 
-  /* every field but Badr, Hijrah and the Kaaba is locked while the lane is rebuilt */
-  var LOCKED_FIELDS = ['uhud', 'khandaq', 'khaybar', 'mutah', 'makkah', 'hunayn', 'masjid'];
+  /* every field but Badr and the Kaaba is locked while the lane is rebuilt */
+  var LOCKED_FIELDS = ['hijrah', 'uhud', 'khandaq', 'khaybar', 'mutah', 'makkah', 'hunayn', 'masjid'];
   FIELDS.forEach(function (f) { f.locked = LOCKED_FIELDS.indexOf(f.key) >= 0; });
 
   function fieldMarker(f, link) {

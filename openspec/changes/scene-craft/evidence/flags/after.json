@@ -1,0 +1,1716 @@
+{
+  "mode": "after",
+  "sourceSha256": "e06c6ab543b681e5052c82f49dadb11388f92735d5dc50cf8334b3a8050b91f7",
+  "rows": [
+    {
+      "shot": "fort",
+      "viewport": {
+        "id": "desk",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "flags/after-khandaq-fort-desk.jpg",
+      "audit": {
+        "decoratives": [],
+        "station": {
+          "position": [
+            0,
+            0.42,
+            0
+          ],
+          "visible": true,
+          "label": null,
+          "entry": null
+        },
+        "amr": {
+          "position": [
+            56,
+            0.18,
+            5.4
+          ],
+          "visible": true,
+          "label": null,
+          "entry": null
+        },
+        "ali": {
+          "position": [
+            54.62612456747405,
+            0.02,
+            -5.03646448198656
+          ],
+          "visible": true,
+          "label": null,
+          "entry": null
+        },
+        "patrol": {
+          "position": [
+            30,
+            0,
+            -18
+          ],
+          "visible": false,
+          "label": null,
+          "entry": null
+        },
+        "muslim": [
+          {
+            "position": [
+              -74.12301355882782,
+              0.00563335600625228,
+              -20.184520338241725
+            ],
+            "visible": true,
+            "label": null,
+            "entry": null
+          },
+          {
+            "position": [
+              -18.061506779413907,
+              0.0030916706509488004,
+              -19.576883474267387
+            ],
+            "visible": true,
+            "label": "the Muslim line · about 3,000",
+            "entry": "KHANDAQ-008"
+          },
+          {
+            "position": [
+              37.876986441172185,
+              0.00030880878272426365,
+              -20.184520338241725
+            ],
+            "visible": true,
+            "label": null,
+            "entry": null
+          }
+        ],
+        "quraysh": [
+          {
+            "position": [
+              -84.43054745589735,
+              0.014152132996402358,
+              18.184520338241725
+            ],
+            "visible": true,
+            "label": "Kinanāh and the Tihāmah allies",
+            "entry": "KHANDAQ-034"
+          },
+          {
+            "position": [
+              -18,
+              0.0028012870688349017,
+              18.775599065500685
+            ],
+            "visible": true,
+            "label": "Quraysh · about 4,000 · Abū Sufyān",
+            "entry": "KHANDAQ-002"
+          },
+          {
+            "position": [
+              48.06108792998168,
+              0.0009679389100459749,
+              19.42007174842255
+            ],
+            "visible": true,
+            "label": "Ghaṭafān and the eastern tribes",
+            "entry": "KHANDAQ-034"
+          }
+        ],
+        "labels": [
+          {
+            "text": "Sīlāʿ · the mountain at the Muslim rear",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the trench",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the northern approach",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the narrow crossing",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the marsh between the trench and Sīlāʿ",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the forts of Banū Qurayẓa",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Madinah · behind the line",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the Confederate camps · al-Asyāl and Uḥud",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the guarded quarter",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the Prophet’s station (PBUH)",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "forty yards to every ten",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the trench holds · no way across",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Saʿd ibn Muʿādh (RA) is struck",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "ʿAmr ibn ʿAbd Wudd challenges",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "ʿAlī (RA) answers · ʿAmr falls",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the pact of Banū Qurayẓa is broken",
+            "display": "",
+            "visibility": "visible"
+          },
+          {
+            "text": "the four go to ask",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the allies begin to distrust one another",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "a wind, rain and cold",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the tents come down",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Ḥudhayfah (RA) finds them leaving",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the Confederates withdraw",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "6 Muslims · 10 Confederates killed",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the trench held · the initiative passes to Madinah",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the Muslim line · about 3,000",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Quraysh · about 4,000 · Abū Sufyān",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Kinanāh and the Tihāmah allies",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Ghaṭafān and the eastern tribes",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the horse at the crossing",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "ʿAmr’s standard",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "ʿAlī (RA)",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Ḥudhayfah (RA) · the night patrol",
+            "display": "",
+            "visibility": "hidden"
+          }
+        ],
+        "render": {
+          "calls": 107,
+          "tris": 6162042,
+          "geoms": 181
+        }
+      },
+      "consoleErrors": []
+    },
+    {
+      "shot": "crossing",
+      "viewport": {
+        "id": "desk",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "flags/after-khandaq-crossing-desk.jpg",
+      "audit": {
+        "decoratives": [],
+        "station": {
+          "position": [
+            0,
+            0.42,
+            0
+          ],
+          "visible": true,
+          "label": null,
+          "entry": null
+        },
+        "amr": {
+          "position": [
+            56,
+            0,
+            5.4
+          ],
+          "visible": true,
+          "label": null,
+          "entry": null
+        },
+        "ali": {
+          "position": [
+            56.0672963131543,
+            0.02,
+            -0.882498862084665
+          ],
+          "visible": true,
+          "label": null,
+          "entry": null
+        },
+        "patrol": {
+          "position": [
+            30,
+            0,
+            -18
+          ],
+          "visible": false,
+          "label": null,
+          "entry": null
+        },
+        "muslim": [
+          {
+            "position": [
+              -74,
+              0.002407844704937466,
+              -20.135729515964428
+            ],
+            "visible": true,
+            "label": null,
+            "entry": null
+          },
+          {
+            "position": [
+              -18,
+              0,
+              -19.5
+            ],
+            "visible": true,
+            "label": "the Muslim line · about 3,000",
+            "entry": "KHANDAQ-008"
+          },
+          {
+            "position": [
+              38,
+              0.0018475205317453687,
+              -20.135729515964428
+            ],
+            "visible": true,
+            "label": null,
+            "entry": null
+          }
+        ],
+        "quraysh": [
+          {
+            "position": [
+              -82.91416387228459,
+              0.01841515823640853,
+              17.728540968071147
+            ],
+            "visible": true,
+            "label": "Kinanāh and the Tihāmah allies",
+            "entry": "KHANDAQ-034"
+          },
+          {
+            "position": [
+              -18,
+              0.00015028681241763476,
+              18.348811514060355
+            ],
+            "visible": true,
+            "label": "Quraysh · about 4,000 · Abū Sufyān",
+            "entry": "KHANDAQ-002"
+          },
+          {
+            "position": [
+              46.48407286790148,
+              0.025461896178550367,
+              18.945221860370445
+            ],
+            "visible": true,
+            "label": "Ghaṭafān and the eastern tribes",
+            "entry": "KHANDAQ-034"
+          }
+        ],
+        "labels": [
+          {
+            "text": "Sīlāʿ · the mountain at the Muslim rear",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the trench",
+            "display": "",
+            "visibility": "visible"
+          },
+          {
+            "text": "the northern approach",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the narrow crossing",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the marsh between the trench and Sīlāʿ",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the forts of Banū Qurayẓa",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Madinah · behind the line",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the Confederate camps · al-Asyāl and Uḥud",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the guarded quarter",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the Prophet’s station (PBUH)",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "forty yards to every ten",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the trench holds · no way across",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Saʿd ibn Muʿādh (RA) is struck",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "ʿAmr ibn ʿAbd Wudd challenges",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "ʿAlī (RA) answers · ʿAmr falls",
+            "display": "",
+            "visibility": "visible"
+          },
+          {
+            "text": "the pact of Banū Qurayẓa is broken",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the four go to ask",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the allies begin to distrust one another",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "a wind, rain and cold",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the tents come down",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Ḥudhayfah (RA) finds them leaving",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the Confederates withdraw",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "6 Muslims · 10 Confederates killed",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the trench held · the initiative passes to Madinah",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the Muslim line · about 3,000",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Quraysh · about 4,000 · Abū Sufyān",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Kinanāh and the Tihāmah allies",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Ghaṭafān and the eastern tribes",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the horse at the crossing",
+            "display": "",
+            "visibility": "visible"
+          },
+          {
+            "text": "ʿAmr’s standard",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "ʿAlī (RA)",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Ḥudhayfah (RA) · the night patrol",
+            "display": "",
+            "visibility": "hidden"
+          }
+        ],
+        "render": {
+          "calls": 169,
+          "tris": 6180062,
+          "geoms": 181
+        }
+      },
+      "consoleErrors": []
+    },
+    {
+      "shot": "station",
+      "viewport": {
+        "id": "desk",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "flags/after-khandaq-station-desk.jpg",
+      "audit": {
+        "decoratives": [],
+        "station": {
+          "position": [
+            0,
+            0.42,
+            0
+          ],
+          "visible": true,
+          "label": null,
+          "entry": null
+        },
+        "amr": {
+          "position": [
+            56,
+            0,
+            5.4
+          ],
+          "visible": true,
+          "label": null,
+          "entry": null
+        },
+        "ali": {
+          "position": [
+            54.5,
+            0.02,
+            -5.4
+          ],
+          "visible": true,
+          "label": null,
+          "entry": null
+        },
+        "patrol": {
+          "position": [
+            30,
+            0,
+            -18
+          ],
+          "visible": false,
+          "label": null,
+          "entry": null
+        },
+        "muslim": [
+          {
+            "position": [
+              -74,
+              0.0009360413727522414,
+              -20.07118840209943
+            ],
+            "visible": true,
+            "label": null,
+            "entry": null
+          },
+          {
+            "position": [
+              -18,
+              0.0002543556068253583,
+              -19.585762319580116
+            ],
+            "visible": true,
+            "label": "the Muslim line · about 3,000",
+            "entry": "KHANDAQ-008"
+          },
+          {
+            "position": [
+              38,
+              0.00014919177078841385,
+              -20.07118840209943
+            ],
+            "visible": true,
+            "label": null,
+            "entry": null
+          }
+        ],
+        "quraysh": [
+          {
+            "position": [
+              -79.90010586581602,
+              0.03831597381609699,
+              33.25849051443344
+            ],
+            "visible": true,
+            "label": "Kinanāh and the Tihāmah allies",
+            "entry": "KHANDAQ-034"
+          },
+          {
+            "position": [
+              -18.017432678122297,
+              0.03438010280991191,
+              34.14055500763287
+            ],
+            "visible": true,
+            "label": "Quraysh · about 4,000 · Abū Sufyān",
+            "entry": "KHANDAQ-002"
+          },
+          {
+            "position": [
+              43.904598075009794,
+              0.004224282877027696,
+              34.95746042098507
+            ],
+            "visible": true,
+            "label": "Ghaṭafān and the eastern tribes",
+            "entry": "KHANDAQ-034"
+          }
+        ],
+        "labels": [
+          {
+            "text": "Sīlāʿ · the mountain at the Muslim rear",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the trench",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the northern approach",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the narrow crossing",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the marsh between the trench and Sīlāʿ",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the forts of Banū Qurayẓa",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Madinah · behind the line",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the Confederate camps · al-Asyāl and Uḥud",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the guarded quarter",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the Prophet’s station (PBUH)",
+            "display": "",
+            "visibility": "visible"
+          },
+          {
+            "text": "forty yards to every ten",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the trench holds · no way across",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Saʿd ibn Muʿādh (RA) is struck",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "ʿAmr ibn ʿAbd Wudd challenges",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "ʿAlī (RA) answers · ʿAmr falls",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the pact of Banū Qurayẓa is broken",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the four go to ask",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the allies begin to distrust one another",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "a wind, rain and cold",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the tents come down",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Ḥudhayfah (RA) finds them leaving",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the Confederates withdraw",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "6 Muslims · 10 Confederates killed",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the trench held · the initiative passes to Madinah",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the Muslim line · about 3,000",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Quraysh · about 4,000 · Abū Sufyān",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Kinanāh and the Tihāmah allies",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Ghaṭafān and the eastern tribes",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the horse at the crossing",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "ʿAmr’s standard",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "ʿAlī (RA)",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Ḥudhayfah (RA) · the night patrol",
+            "display": "",
+            "visibility": "hidden"
+          }
+        ],
+        "render": {
+          "calls": 127,
+          "tris": 6175698,
+          "geoms": 187
+        }
+      },
+      "consoleErrors": []
+    },
+    {
+      "shot": "fort",
+      "viewport": {
+        "id": "phone",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "flags/after-khandaq-fort-phone.jpg",
+      "audit": {
+        "decoratives": [],
+        "station": {
+          "position": [
+            0,
+            0.42,
+            0
+          ],
+          "visible": true,
+          "label": null,
+          "entry": null
+        },
+        "amr": {
+          "position": [
+            56,
+            0.18,
+            5.4
+          ],
+          "visible": true,
+          "label": null,
+          "entry": null
+        },
+        "ali": {
+          "position": [
+            54.62612456747405,
+            0.02,
+            -5.03646448198656
+          ],
+          "visible": true,
+          "label": null,
+          "entry": null
+        },
+        "patrol": {
+          "position": [
+            30,
+            0,
+            -18
+          ],
+          "visible": false,
+          "label": null,
+          "entry": null
+        },
+        "muslim": [
+          {
+            "position": [
+              -74.12301355882782,
+              0.00563335600625228,
+              -20.184520338241725
+            ],
+            "visible": true,
+            "label": null,
+            "entry": null
+          },
+          {
+            "position": [
+              -18.061506779413907,
+              0.0030916706509488004,
+              -19.576883474267387
+            ],
+            "visible": true,
+            "label": "the Muslim line · about 3,000",
+            "entry": "KHANDAQ-008"
+          },
+          {
+            "position": [
+              37.876986441172185,
+              0.00030880878272426365,
+              -20.184520338241725
+            ],
+            "visible": true,
+            "label": null,
+            "entry": null
+          }
+        ],
+        "quraysh": [
+          {
+            "position": [
+              -84.43054745589735,
+              0.014152132996402358,
+              18.184520338241725
+            ],
+            "visible": true,
+            "label": "Kinanāh and the Tihāmah allies",
+            "entry": "KHANDAQ-034"
+          },
+          {
+            "position": [
+              -18,
+              0.0028012870688349017,
+              18.775599065500685
+            ],
+            "visible": true,
+            "label": "Quraysh · about 4,000 · Abū Sufyān",
+            "entry": "KHANDAQ-002"
+          },
+          {
+            "position": [
+              48.06108792998168,
+              0.0009679389100459749,
+              19.42007174842255
+            ],
+            "visible": true,
+            "label": "Ghaṭafān and the eastern tribes",
+            "entry": "KHANDAQ-034"
+          }
+        ],
+        "labels": [
+          {
+            "text": "Sīlāʿ · the mountain at the Muslim rear",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the trench",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the northern approach",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the narrow crossing",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the marsh between the trench and Sīlāʿ",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the forts of Banū Qurayẓa",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Madinah · behind the line",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the Confederate camps · al-Asyāl and Uḥud",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the guarded quarter",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the Prophet’s station (PBUH)",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "forty yards to every ten",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the trench holds · no way across",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Saʿd ibn Muʿādh (RA) is struck",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "ʿAmr ibn ʿAbd Wudd challenges",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "ʿAlī (RA) answers · ʿAmr falls",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the pact of Banū Qurayẓa is broken",
+            "display": "",
+            "visibility": "visible"
+          },
+          {
+            "text": "the four go to ask",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the allies begin to distrust one another",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "a wind, rain and cold",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the tents come down",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Ḥudhayfah (RA) finds them leaving",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the Confederates withdraw",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "6 Muslims · 10 Confederates killed",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the trench held · the initiative passes to Madinah",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the Muslim line · about 3,000",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Quraysh · about 4,000 · Abū Sufyān",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Kinanāh and the Tihāmah allies",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Ghaṭafān and the eastern tribes",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the horse at the crossing",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "ʿAmr’s standard",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "ʿAlī (RA)",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Ḥudhayfah (RA) · the night patrol",
+            "display": "",
+            "visibility": "hidden"
+          }
+        ],
+        "render": {
+          "calls": 107,
+          "tris": 6162042,
+          "geoms": 180
+        }
+      },
+      "consoleErrors": []
+    },
+    {
+      "shot": "crossing",
+      "viewport": {
+        "id": "phone",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "flags/after-khandaq-crossing-phone.jpg",
+      "audit": {
+        "decoratives": [],
+        "station": {
+          "position": [
+            0,
+            0.42,
+            0
+          ],
+          "visible": true,
+          "label": null,
+          "entry": null
+        },
+        "amr": {
+          "position": [
+            56,
+            0,
+            5.4
+          ],
+          "visible": true,
+          "label": null,
+          "entry": null
+        },
+        "ali": {
+          "position": [
+            56.0672963131543,
+            0.02,
+            -0.882498862084665
+          ],
+          "visible": true,
+          "label": null,
+          "entry": null
+        },
+        "patrol": {
+          "position": [
+            30,
+            0,
+            -18
+          ],
+          "visible": false,
+          "label": null,
+          "entry": null
+        },
+        "muslim": [
+          {
+            "position": [
+              -74,
+              0.002407844704937466,
+              -20.135729515964428
+            ],
+            "visible": true,
+            "label": null,
+            "entry": null
+          },
+          {
+            "position": [
+              -18,
+              0,
+              -19.5
+            ],
+            "visible": true,
+            "label": "the Muslim line · about 3,000",
+            "entry": "KHANDAQ-008"
+          },
+          {
+            "position": [
+              38,
+              0.0018475205317453687,
+              -20.135729515964428
+            ],
+            "visible": true,
+            "label": null,
+            "entry": null
+          }
+        ],
+        "quraysh": [
+          {
+            "position": [
+              -82.91416387228459,
+              0.01841515823640853,
+              17.728540968071147
+            ],
+            "visible": true,
+            "label": "Kinanāh and the Tihāmah allies",
+            "entry": "KHANDAQ-034"
+          },
+          {
+            "position": [
+              -18,
+              0.00015028681241763476,
+              18.348811514060355
+            ],
+            "visible": true,
+            "label": "Quraysh · about 4,000 · Abū Sufyān",
+            "entry": "KHANDAQ-002"
+          },
+          {
+            "position": [
+              46.48407286790148,
+              0.025461896178550367,
+              18.945221860370445
+            ],
+            "visible": true,
+            "label": "Ghaṭafān and the eastern tribes",
+            "entry": "KHANDAQ-034"
+          }
+        ],
+        "labels": [
+          {
+            "text": "Sīlāʿ · the mountain at the Muslim rear",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the trench",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the northern approach",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the narrow crossing",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the marsh between the trench and Sīlāʿ",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the forts of Banū Qurayẓa",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Madinah · behind the line",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the Confederate camps · al-Asyāl and Uḥud",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the guarded quarter",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the Prophet’s station (PBUH)",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "forty yards to every ten",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the trench holds · no way across",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Saʿd ibn Muʿādh (RA) is struck",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "ʿAmr ibn ʿAbd Wudd challenges",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "ʿAlī (RA) answers · ʿAmr falls",
+            "display": "",
+            "visibility": "visible"
+          },
+          {
+            "text": "the pact of Banū Qurayẓa is broken",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the four go to ask",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the allies begin to distrust one another",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "a wind, rain and cold",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the tents come down",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Ḥudhayfah (RA) finds them leaving",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the Confederates withdraw",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "6 Muslims · 10 Confederates killed",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the trench held · the initiative passes to Madinah",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the Muslim line · about 3,000",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Quraysh · about 4,000 · Abū Sufyān",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Kinanāh and the Tihāmah allies",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Ghaṭafān and the eastern tribes",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the horse at the crossing",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "ʿAmr’s standard",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "ʿAlī (RA)",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Ḥudhayfah (RA) · the night patrol",
+            "display": "",
+            "visibility": "hidden"
+          }
+        ],
+        "render": {
+          "calls": 124,
+          "tris": 6175294,
+          "geoms": 181
+        }
+      },
+      "consoleErrors": []
+    },
+    {
+      "shot": "station",
+      "viewport": {
+        "id": "phone",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "flags/after-khandaq-station-phone.jpg",
+      "audit": {
+        "decoratives": [],
+        "station": {
+          "position": [
+            0,
+            0.42,
+            0
+          ],
+          "visible": true,
+          "label": null,
+          "entry": null
+        },
+        "amr": {
+          "position": [
+            56,
+            0,
+            5.4
+          ],
+          "visible": true,
+          "label": null,
+          "entry": null
+        },
+        "ali": {
+          "position": [
+            54.5,
+            0.02,
+            -5.4
+          ],
+          "visible": true,
+          "label": null,
+          "entry": null
+        },
+        "patrol": {
+          "position": [
+            30,
+            0,
+            -18
+          ],
+          "visible": false,
+          "label": null,
+          "entry": null
+        },
+        "muslim": [
+          {
+            "position": [
+              -74,
+              0.0009360413727522414,
+              -20.07118840209943
+            ],
+            "visible": true,
+            "label": null,
+            "entry": null
+          },
+          {
+            "position": [
+              -18,
+              0.0002543556068253583,
+              -19.585762319580116
+            ],
+            "visible": true,
+            "label": "the Muslim line · about 3,000",
+            "entry": "KHANDAQ-008"
+          },
+          {
+            "position": [
+              38,
+              0.00014919177078841385,
+              -20.07118840209943
+            ],
+            "visible": true,
+            "label": null,
+            "entry": null
+          }
+        ],
+        "quraysh": [
+          {
+            "position": [
+              -79.90010586581602,
+              0.03831597381609699,
+              33.25849051443344
+            ],
+            "visible": true,
+            "label": "Kinanāh and the Tihāmah allies",
+            "entry": "KHANDAQ-034"
+          },
+          {
+            "position": [
+              -18.017432678122297,
+              0.03438010280991191,
+              34.14055500763287
+            ],
+            "visible": true,
+            "label": "Quraysh · about 4,000 · Abū Sufyān",
+            "entry": "KHANDAQ-002"
+          },
+          {
+            "position": [
+              43.904598075009794,
+              0.004224282877027696,
+              34.95746042098507
+            ],
+            "visible": true,
+            "label": "Ghaṭafān and the eastern tribes",
+            "entry": "KHANDAQ-034"
+          }
+        ],
+        "labels": [
+          {
+            "text": "Sīlāʿ · the mountain at the Muslim rear",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the trench",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the northern approach",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the narrow crossing",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the marsh between the trench and Sīlāʿ",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the forts of Banū Qurayẓa",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Madinah · behind the line",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the Confederate camps · al-Asyāl and Uḥud",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the guarded quarter",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the Prophet’s station (PBUH)",
+            "display": "",
+            "visibility": "visible"
+          },
+          {
+            "text": "forty yards to every ten",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the trench holds · no way across",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Saʿd ibn Muʿādh (RA) is struck",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "ʿAmr ibn ʿAbd Wudd challenges",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "ʿAlī (RA) answers · ʿAmr falls",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the pact of Banū Qurayẓa is broken",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the four go to ask",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the allies begin to distrust one another",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "a wind, rain and cold",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the tents come down",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Ḥudhayfah (RA) finds them leaving",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the Confederates withdraw",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "6 Muslims · 10 Confederates killed",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the trench held · the initiative passes to Madinah",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the Muslim line · about 3,000",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Quraysh · about 4,000 · Abū Sufyān",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Kinanāh and the Tihāmah allies",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Ghaṭafān and the eastern tribes",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "the horse at the crossing",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "ʿAmr’s standard",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "ʿAlī (RA)",
+            "display": "",
+            "visibility": "hidden"
+          },
+          {
+            "text": "Ḥudhayfah (RA) · the night patrol",
+            "display": "",
+            "visibility": "hidden"
+          }
+        ],
+        "render": {
+          "calls": 127,
+          "tris": 6175698,
+          "geoms": 187
+        }
+      },
+      "consoleErrors": []
+    }
+  ]
+}

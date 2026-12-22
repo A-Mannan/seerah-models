@@ -1,0 +1,1081 @@
+{
+  "mode": "after",
+  "sourceSha256": "4f65ea6b46f64aa34f906cb8e20713838d0bb894d35c6780373eae7473a1ce75",
+  "engineSha256": "89172848acfe91c7575f156366b93d24a441e3290c06665f81e51c16adc40a5e",
+  "view": "portrait",
+  "candidate": "private copy-only candidate",
+  "rows": [
+    {
+      "beat": "ambush-arrows",
+      "ledger": "HUN-012",
+      "phase": 2,
+      "t": 0.22,
+      "pass": "field",
+      "viewport": "portrait",
+      "plate": "hun-action/hun-action-after-ambush-arrows-field-portrait.jpg",
+      "metrics": {
+        "m": {
+          "id": "ambush-arrows",
+          "ledger": "HUN-012",
+          "phase": 2,
+          "t": 0.22,
+          "label": "arrows shower on the Muslims"
+        },
+        "camera": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            0.8,
+            5,
+            0.8
+          ],
+          "l": [
+            0.8,
+            3.5,
+            12.8
+          ],
+          "mode": "orbit",
+          "tgt": [
+            0.8,
+            3.5,
+            12.8
+          ],
+          "r": 12.1,
+          "az": -1.57,
+          "pol": 1.44,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "dist": 12.32,
+        "focal": {
+          "name": "arrows",
+          "p": [
+            -0.7335469028713426,
+            5.514049082048212,
+            -11.399228116850193
+          ],
+          "live": 26,
+          "from": [
+            -20.167125232688704,
+            9.667431533720446,
+            18.917400235543028
+          ],
+          "to": [
+            -24.722845189604413,
+            1.35,
+            -64.52583257330116
+          ],
+          "ndc": {
+            "x": -0.564,
+            "y": 0.182,
+            "z": 1.017
+          },
+          "screen": {
+            "x": 85,
+            "y": 345.4
+          },
+          "inFrame": false
+        },
+        "labels": [
+          {
+            "text": "arrows shower on the Muslims · 9:25",
+            "vis": "visible",
+            "op": "1",
+            "left": "164.1px",
+            "top": "266.7px"
+          }
+        ],
+        "phaseNow": {
+          "i": 2,
+          "t": 0.21999999999999995
+        },
+        "counts": {
+          "muslims": 12000,
+          "enemyStaged": 5000,
+          "rally": 100,
+          "arrowsLive": 26
+        },
+        "paths": {
+          "m": [
+            [
+              -22.8,
+              0.04,
+              -86.8
+            ],
+            [
+              0.05,
+              0,
+              -87.05
+            ],
+            [
+              22.8,
+              0.04,
+              -86.7
+            ]
+          ],
+          "e": [
+            [
+              -22.35,
+              0.02,
+              39.25
+            ],
+            [
+              0,
+              0,
+              39.25
+            ],
+            [
+              22.35,
+              0.02,
+              39.25
+            ]
+          ],
+          "rally": [
+            10,
+            0,
+            -24
+          ],
+          "mule": [
+            12.4,
+            -0.01,
+            -35.6
+          ],
+          "white": [
+            8.5,
+            0,
+            -33.5
+          ],
+          "ansar": [
+            16.5,
+            0.7,
+            -29.5
+          ],
+          "malik": [
+            6,
+            -0.05,
+            35.25
+          ]
+        },
+        "contacts": {
+          "mule": -0.0026,
+          "white": 0.0035,
+          "ansar": -0.0015,
+          "malik": -0.0027,
+          "rallyBand": 0.0131,
+          "cairn": 1.4831,
+          "depot": -0.0669,
+          "mFoot": {
+            "min": -0.0542,
+            "max": 0.0357,
+            "n": 24
+          },
+          "eFoot": {
+            "min": -0.003,
+            "max": 0.063,
+            "n": 24
+          },
+          "rFoot": {
+            "min": -0.0242,
+            "max": 0.0417,
+            "n": 24
+          }
+        },
+        "station": {
+          "muleVisible": true,
+          "whiteVisible": true,
+          "muleBBox": null,
+          "ridden": false,
+          "reinsHang": true
+        },
+        "visible": {
+          "depot": false,
+          "siege": false,
+          "awtas": true,
+          "cairn": false,
+          "armour": false,
+          "dust": false
+        },
+        "render": {
+          "calls": 90,
+          "tris": 7581171,
+          "geoms": 215
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "station-mule",
+      "ledger": "HUN-013",
+      "phase": 2,
+      "t": 0.66,
+      "pass": "field",
+      "viewport": "portrait",
+      "plate": "hun-action/hun-action-after-station-mule-field-portrait.jpg",
+      "metrics": {
+        "m": {
+          "id": "station-mule",
+          "ledger": "HUN-013",
+          "phase": 2,
+          "t": 0.66,
+          "label": "the mule is held · the reins hang"
+        },
+        "camera": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            22.5,
+            5.4,
+            -25.5
+          ],
+          "l": [
+            10.6,
+            2.3,
+            -35
+          ],
+          "mode": "orbit",
+          "tgt": [
+            10.6,
+            2.3,
+            -35
+          ],
+          "r": 15.5,
+          "az": 0.67,
+          "pol": 1.37,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "dist": 15.48,
+        "focal": {
+          "name": "station",
+          "p": [
+            10.45,
+            1.7,
+            -34.55
+          ],
+          "mule": true,
+          "standard": true,
+          "figure": false,
+          "ndc": {
+            "x": -0.133,
+            "y": -0.088,
+            "z": 0.987
+          },
+          "screen": {
+            "x": 169,
+            "y": 459.1
+          },
+          "inFrame": true
+        },
+        "labels": [
+          {
+            "text": "the mule is held · the reins hang",
+            "vis": "visible",
+            "op": "1",
+            "left": "235.5px",
+            "top": "247.9px"
+          }
+        ],
+        "phaseNow": {
+          "i": 2,
+          "t": 0.6599999999999999
+        },
+        "counts": {
+          "muslims": 12000,
+          "enemyStaged": 5000,
+          "rally": 100,
+          "arrowsLive": 0
+        },
+        "paths": {
+          "m": [
+            [
+              -52.3,
+              0.04,
+              -190.05
+            ],
+            [
+              1.89,
+              0.03,
+              -199.52
+            ],
+            [
+              52.3,
+              0.01,
+              -186.26
+            ]
+          ],
+          "e": [
+            [
+              -35.26,
+              0.04,
+              11.59
+            ],
+            [
+              0,
+              0.03,
+              11.59
+            ],
+            [
+              35.26,
+              0.01,
+              11.59
+            ]
+          ],
+          "rally": [
+            10,
+            0,
+            -24
+          ],
+          "mule": [
+            12.4,
+            -0.01,
+            -35.6
+          ],
+          "white": [
+            8.5,
+            0,
+            -33.5
+          ],
+          "ansar": [
+            16.5,
+            0.7,
+            -29.5
+          ],
+          "malik": [
+            6,
+            -0.05,
+            7.59
+          ]
+        },
+        "contacts": {
+          "mule": -0.0026,
+          "white": 0.0035,
+          "ansar": -0.0015,
+          "malik": -0.0023,
+          "rallyBand": 0.0131,
+          "cairn": 1.4831,
+          "depot": -0.0669,
+          "mFoot": {
+            "min": -0.0183,
+            "max": 0.0357,
+            "n": 24
+          },
+          "eFoot": {
+            "min": 0.021,
+            "max": 0.063,
+            "n": 24
+          },
+          "rFoot": {
+            "min": 0.0106,
+            "max": 0.0479,
+            "n": 24
+          }
+        },
+        "station": {
+          "muleVisible": true,
+          "whiteVisible": true,
+          "muleBBox": {
+            "min": [
+              12.05,
+              -0.01,
+              -36.85
+            ],
+            "max": [
+              12.75,
+              2.73,
+              -33.28
+            ]
+          },
+          "ridden": false,
+          "reinsHang": true
+        },
+        "visible": {
+          "depot": false,
+          "siege": false,
+          "awtas": true,
+          "cairn": false,
+          "armour": false,
+          "dust": false
+        },
+        "render": {
+          "calls": 64,
+          "tris": 7579437,
+          "geoms": 216
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "dust-throw",
+      "ledger": "HUN-018",
+      "phase": 3,
+      "t": 0.66,
+      "pass": "field",
+      "viewport": "portrait",
+      "plate": "hun-action/hun-action-after-dust-throw-field-portrait.jpg",
+      "metrics": {
+        "m": {
+          "id": "dust-throw",
+          "ledger": "HUN-018",
+          "phase": 3,
+          "t": 0.66,
+          "label": "a handful of dust"
+        },
+        "camera": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            18.8,
+            6.1,
+            -18.3
+          ],
+          "l": [
+            7.9,
+            3.2,
+            -28.9
+          ],
+          "mode": "orbit",
+          "tgt": [
+            7.9,
+            3.2,
+            -28.9
+          ],
+          "r": 15.5,
+          "az": 0.77,
+          "pol": 1.38,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "dist": 13.65,
+        "focal": {
+          "name": "dust",
+          "p": [
+            9.046914339065552,
+            1.5937522649765015,
+            -26.663000106811523
+          ],
+          "visible": true,
+          "opacity": 0.264,
+          "ndc": {
+            "x": -0.273,
+            "y": -0.305,
+            "z": 0.985
+          },
+          "screen": {
+            "x": 141.8,
+            "y": 550.8
+          },
+          "inFrame": true
+        },
+        "labels": [],
+        "phaseNow": {
+          "i": 3,
+          "t": 0.6600000000000001
+        },
+        "counts": {
+          "muslims": 12000,
+          "enemyStaged": 5000,
+          "rally": 100,
+          "arrowsLive": 0
+        },
+        "paths": {
+          "m": [
+            [
+              -27.49,
+              0.03,
+              -127.83
+            ],
+            [
+              0.11,
+              0.01,
+              -122.68
+            ],
+            [
+              27.49,
+              0.04,
+              -127.61
+            ]
+          ],
+          "e": [
+            [
+              -30.32,
+              0.02,
+              -5.15
+            ],
+            [
+              0,
+              0.01,
+              -5.15
+            ],
+            [
+              30.32,
+              0.02,
+              -5.15
+            ]
+          ],
+          "rally": [
+            10,
+            0,
+            -24
+          ],
+          "mule": [
+            12.4,
+            -0.01,
+            -35.6
+          ],
+          "white": [
+            8.5,
+            0,
+            -33.5
+          ],
+          "ansar": [
+            16.5,
+            0.08,
+            -29.5
+          ],
+          "malik": [
+            6,
+            -0.03,
+            -9.15
+          ]
+        },
+        "contacts": {
+          "mule": -0.0026,
+          "white": 0.0035,
+          "ansar": 0.0985,
+          "malik": -0.0017,
+          "rallyBand": 0.0131,
+          "cairn": 1.4831,
+          "depot": -0.0669,
+          "mFoot": {
+            "min": -0.0575,
+            "max": 0.0158,
+            "n": 24
+          },
+          "eFoot": {
+            "min": 0.0138,
+            "max": 0.0589,
+            "n": 24
+          },
+          "rFoot": {
+            "min": -0.0226,
+            "max": 0.0479,
+            "n": 24
+          }
+        },
+        "station": {
+          "muleVisible": true,
+          "whiteVisible": true,
+          "muleBBox": null,
+          "ridden": false,
+          "reinsHang": true
+        },
+        "visible": {
+          "depot": false,
+          "siege": false,
+          "awtas": true,
+          "cairn": false,
+          "armour": false,
+          "dust": true
+        },
+        "render": {
+          "calls": 98,
+          "tris": 7635215,
+          "geoms": 252
+        },
+        "errors": []
+      },
+      "consoleErrors": []
+    }
+  ],
+  "checks": {
+    "portrait": {
+      "replay": {
+        "equalAB": true,
+        "equalCD": false,
+        "aLen": 1421,
+        "bLen": 1421
+      },
+      "errors": []
+    },
+    "reducedMotion": {
+      "a": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          18.7,
+          3.7,
+          -29.5
+        ],
+        "l": [
+          11.1,
+          2,
+          -35
+        ],
+        "mode": "orbit",
+        "tgt": [
+          11.1,
+          2,
+          -35
+        ],
+        "r": 9.6,
+        "az": 0.62,
+        "pol": 1.39,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "b": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          18.7,
+          3.7,
+          -29.5
+        ],
+        "l": [
+          11.1,
+          2,
+          -35
+        ],
+        "mode": "orbit",
+        "tgt": [
+          11.1,
+          2,
+          -35
+        ],
+        "r": 9.6,
+        "az": 0.62,
+        "pol": 1.39,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "held": true,
+      "ambush": {
+        "reduce": true,
+        "arrows": 0,
+        "phase": {
+          "i": 2,
+          "t": 0.21999999999999995
+        }
+      },
+      "ambushHeld": {
+        "arrows": 0,
+        "phase": {
+          "i": 2,
+          "t": 0.21999999999999995
+        }
+      },
+      "errors": []
+    },
+    "speeds": {
+      "rows": [
+        {
+          "speed": 0.5,
+          "frac": 0.8165137614678899,
+          "cam": {
+            "fov": 36,
+            "aspect": 1.6,
+            "p": [
+              -29,
+              21,
+              -208
+            ],
+            "l": [
+              -3,
+              3.7,
+              -152
+            ],
+            "mode": "phase",
+            "tgt": [
+              0,
+              6,
+              -60
+            ],
+            "r": 181.1,
+            "az": -1.53,
+            "pol": 1.46,
+            "goal": null,
+            "playing": false,
+            "limits": {
+              "polMin": 0.04,
+              "polMax": 1.545,
+              "rMin": 4.5,
+              "rMax": 300,
+              "pan": 120,
+              "yClear": 0.8
+            }
+          },
+          "phase": {
+            "i": 6,
+            "t": 0.5
+          },
+          "held": {
+            "cam": {
+              "fov": 36,
+              "aspect": 1.6,
+              "p": [
+                -29,
+                21,
+                -208
+              ],
+              "l": [
+                -3,
+                3.7,
+                -152
+              ],
+              "mode": "orbit",
+              "tgt": [
+                -3,
+                3.7,
+                -152
+              ],
+              "r": 64.1,
+              "az": -2.01,
+              "pol": 1.3,
+              "goal": null,
+              "playing": false,
+              "limits": {
+                "polMin": 0.04,
+                "polMax": 1.545,
+                "rMin": 4.5,
+                "rMax": 300,
+                "pan": 120,
+                "yClear": 0.8
+              }
+            },
+            "frac": 0.8165137614678899,
+            "phase": {
+              "i": 6,
+              "t": 0.5
+            }
+          }
+        },
+        {
+          "speed": 1,
+          "frac": 0.8165137614678899,
+          "cam": {
+            "fov": 36,
+            "aspect": 1.6,
+            "p": [
+              -29,
+              21,
+              -208
+            ],
+            "l": [
+              -3,
+              3.7,
+              -152
+            ],
+            "mode": "phase",
+            "tgt": [
+              -3,
+              3.7,
+              -152
+            ],
+            "r": 64.1,
+            "az": -2.01,
+            "pol": 1.3,
+            "goal": null,
+            "playing": false,
+            "limits": {
+              "polMin": 0.04,
+              "polMax": 1.545,
+              "rMin": 4.5,
+              "rMax": 300,
+              "pan": 120,
+              "yClear": 0.8
+            }
+          },
+          "phase": {
+            "i": 6,
+            "t": 0.5
+          },
+          "held": {
+            "cam": {
+              "fov": 36,
+              "aspect": 1.6,
+              "p": [
+                -29,
+                21,
+                -208
+              ],
+              "l": [
+                -3,
+                3.7,
+                -152
+              ],
+              "mode": "orbit",
+              "tgt": [
+                -3,
+                3.7,
+                -152
+              ],
+              "r": 64.1,
+              "az": -2.01,
+              "pol": 1.3,
+              "goal": null,
+              "playing": false,
+              "limits": {
+                "polMin": 0.04,
+                "polMax": 1.545,
+                "rMin": 4.5,
+                "rMax": 300,
+                "pan": 120,
+                "yClear": 0.8
+              }
+            },
+            "frac": 0.8165137614678899,
+            "phase": {
+              "i": 6,
+              "t": 0.5
+            }
+          }
+        },
+        {
+          "speed": 1.5,
+          "frac": 0.8165137614678899,
+          "cam": {
+            "fov": 36,
+            "aspect": 1.6,
+            "p": [
+              -29,
+              21,
+              -208
+            ],
+            "l": [
+              -3,
+              3.7,
+              -152
+            ],
+            "mode": "phase",
+            "tgt": [
+              -3,
+              3.7,
+              -152
+            ],
+            "r": 64.1,
+            "az": -2.01,
+            "pol": 1.3,
+            "goal": null,
+            "playing": false,
+            "limits": {
+              "polMin": 0.04,
+              "polMax": 1.545,
+              "rMin": 4.5,
+              "rMax": 300,
+              "pan": 120,
+              "yClear": 0.8
+            }
+          },
+          "phase": {
+            "i": 6,
+            "t": 0.5
+          },
+          "held": {
+            "cam": {
+              "fov": 36,
+              "aspect": 1.6,
+              "p": [
+                -29,
+                21,
+                -208
+              ],
+              "l": [
+                -3,
+                3.7,
+                -152
+              ],
+              "mode": "orbit",
+              "tgt": [
+                -3,
+                3.7,
+                -152
+              ],
+              "r": 64.1,
+              "az": -2.01,
+              "pol": 1.3,
+              "goal": null,
+              "playing": false,
+              "limits": {
+                "polMin": 0.04,
+                "polMax": 1.545,
+                "rMin": 4.5,
+                "rMax": 300,
+                "pan": 120,
+                "yClear": 0.8
+              }
+            },
+            "frac": 0.8165137614678899,
+            "phase": {
+              "i": 6,
+              "t": 0.5
+            }
+          }
+        },
+        {
+          "speed": 2,
+          "frac": 0.8165137614678899,
+          "cam": {
+            "fov": 36,
+            "aspect": 1.6,
+            "p": [
+              -29,
+              21,
+              -208
+            ],
+            "l": [
+              -3,
+              3.7,
+              -152
+            ],
+            "mode": "phase",
+            "tgt": [
+              -3,
+              3.7,
+              -152
+            ],
+            "r": 64.1,
+            "az": -2.01,
+            "pol": 1.3,
+            "goal": null,
+            "playing": false,
+            "limits": {
+              "polMin": 0.04,
+              "polMax": 1.545,
+              "rMin": 4.5,
+              "rMax": 300,
+              "pan": 120,
+              "yClear": 0.8
+            }
+          },
+          "phase": {
+            "i": 6,
+            "t": 0.5
+          },
+          "held": {
+            "cam": {
+              "fov": 36,
+              "aspect": 1.6,
+              "p": [
+                -29,
+                21,
+                -208
+              ],
+              "l": [
+                -3,
+                3.7,
+                -152
+              ],
+              "mode": "orbit",
+              "tgt": [
+                -3,
+                3.7,
+                -152
+              ],
+              "r": 64.1,
+              "az": -2.01,
+              "pol": 1.3,
+              "goal": null,
+              "playing": false,
+              "limits": {
+                "polMin": 0.04,
+                "polMax": 1.545,
+                "rMin": 4.5,
+                "rMax": 300,
+                "pan": 120,
+                "yClear": 0.8
+              }
+            },
+            "frac": 0.8165137614678899,
+            "phase": {
+              "i": 6,
+              "t": 0.5
+            }
+          }
+        }
+      ],
+      "played": {
+        "frac": 0.8209467889908256,
+        "phase": {
+          "i": 6,
+          "t": 0.5301999999999998
+        },
+        "cam": {
+          "fov": 36,
+          "aspect": 1.6,
+          "p": [
+            -28.9,
+            20.9,
+            -207.7
+          ],
+          "l": [
+            -3,
+            3.7,
+            -152
+          ],
+          "mode": "orbit",
+          "tgt": [
+            -3,
+            3.7,
+            -152
+          ],
+          "r": 63.8,
+          "az": -2,
+          "pol": 1.3,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        }
+      },
+      "errors": []
+    }
+  }
+}

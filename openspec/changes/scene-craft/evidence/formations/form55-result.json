@@ -1,0 +1,409 @@
+{
+  "scope": "form55 private feasibility bench; nonhistorical 6+6; not a field, not adoption, not a count claim. Walk inherits the known rejected cloth defect (trouser +0.25078m vs .112m cloth front, battle-figure self-review).",
+  "skinAudit": {
+    "definitions": [
+      "0xa98268"
+    ],
+    "singleSkinForBothKits": true,
+    "note": "kit branches: none=turbanWrap, mailed=mailCoat+ironHelmet (figure-craft.js make()); skin const is kit-independent"
+  },
+  "perManWalkTriangles": 3036,
+  "walkTrisByKit": {
+    "turban": 3036,
+    "mailed": 2756
+  },
+  "scaling": [
+    {
+      "field": "Badr",
+      "men": 1313,
+      "verbatimTriangles": 3986268
+    },
+    {
+      "field": "Uhud",
+      "men": 3700,
+      "verbatimTriangles": 11233200
+    },
+    {
+      "field": "Khandaq",
+      "men": 13000,
+      "verbatimTriangles": 39468000
+    },
+    {
+      "field": "Khaybar (Muslim mass)",
+      "men": 1400,
+      "verbatimTriangles": 4250400
+    },
+    {
+      "field": "Mutah",
+      "men": 9000,
+      "verbatimTriangles": 27324000
+    },
+    {
+      "field": "Hunayn",
+      "men": 17100,
+      "verbatimTriangles": 51915600
+    }
+  ],
+  "liveBadrWholeSceneTriangles_reference": 935826,
+  "liveBadrReferenceNote": "existing-controls.json: whole Badr turn-phase scene at close camera, 192 calls / 935,826 tris (all geometry, not crowd alone)",
+  "results": [
+    {
+      "id": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dsf": 1,
+      "mobile": false,
+      "bootError": null,
+      "consoleErrors": [],
+      "pass": true,
+      "info": {
+        "A": {
+          "action": "walk",
+          "count": 6,
+          "countClaim": "nonhistorical representative squad",
+          "batches": 6,
+          "mixers": 0,
+          "clipSteps": 24,
+          "clipIndices": [
+            11,
+            18,
+            1,
+            8,
+            15,
+            22
+          ],
+          "perFigureClipIndices": [
+            11,
+            18,
+            1,
+            8,
+            15,
+            22
+          ],
+          "triangleCount": 18216,
+          "evaluatedBodyTriangles": [
+            {
+              "index": 11,
+              "triangles": 3036,
+              "figures": 1
+            },
+            {
+              "index": 18,
+              "triangles": 3036,
+              "figures": 1
+            },
+            {
+              "index": 1,
+              "triangles": 3036,
+              "figures": 1
+            },
+            {
+              "index": 8,
+              "triangles": 3036,
+              "figures": 1
+            },
+            {
+              "index": 15,
+              "triangles": 3036,
+              "figures": 1
+            },
+            {
+              "index": 22,
+              "triangles": 3036,
+              "figures": 1
+            }
+          ],
+          "matrixElements": 96,
+          "instanceMatrixUpdates": 6,
+          "bakedFromSameActions": true
+        },
+        "B": {
+          "action": "walk",
+          "count": 6,
+          "countClaim": "nonhistorical representative squad",
+          "batches": 6,
+          "mixers": 0,
+          "clipSteps": 24,
+          "clipIndices": [
+            11,
+            18,
+            1,
+            8,
+            15,
+            22
+          ],
+          "perFigureClipIndices": [
+            11,
+            18,
+            1,
+            8,
+            15,
+            22
+          ],
+          "triangleCount": 16536,
+          "evaluatedBodyTriangles": [
+            {
+              "index": 11,
+              "triangles": 2756,
+              "figures": 1
+            },
+            {
+              "index": 18,
+              "triangles": 2756,
+              "figures": 1
+            },
+            {
+              "index": 1,
+              "triangles": 2756,
+              "figures": 1
+            },
+            {
+              "index": 8,
+              "triangles": 2756,
+              "figures": 1
+            },
+            {
+              "index": 15,
+              "triangles": 2756,
+              "figures": 1
+            },
+            {
+              "index": 22,
+              "triangles": 2756,
+              "figures": 1
+            }
+          ],
+          "matrixElements": 96,
+          "instanceMatrixUpdates": 6,
+          "bakedFromSameActions": true
+        },
+        "standards": [
+          "form55 standard",
+          "form55 standard"
+        ],
+        "labels": [
+          "squad A · turban kit · nonhistorical 6",
+          "squad B · mailed kit · nonhistorical 6"
+        ]
+      },
+      "render": {
+        "calls": 19,
+        "triangles": 34974
+      },
+      "deterministicRepeat": true,
+      "compareWalk": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "compareSword": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "perFigureTris": {
+        "idle": {
+          "A": 3036,
+          "B": 2756
+        },
+        "walk": {
+          "A": 3036,
+          "B": 2756
+        },
+        "sword": {
+          "A": 3372,
+          "B": 3092
+        },
+        "spear": {
+          "A": 3140,
+          "B": 2860
+        },
+        "bow": {
+          "A": 3274,
+          "B": 2994
+        }
+      }
+    },
+    {
+      "id": "portrait",
+      "width": 390,
+      "height": 844,
+      "dsf": 1,
+      "mobile": false,
+      "bootError": null,
+      "consoleErrors": [],
+      "pass": true,
+      "info": {
+        "A": {
+          "action": "walk",
+          "count": 6,
+          "countClaim": "nonhistorical representative squad",
+          "batches": 6,
+          "mixers": 0,
+          "clipSteps": 24,
+          "clipIndices": [
+            11,
+            18,
+            1,
+            8,
+            15,
+            22
+          ],
+          "perFigureClipIndices": [
+            11,
+            18,
+            1,
+            8,
+            15,
+            22
+          ],
+          "triangleCount": 18216,
+          "evaluatedBodyTriangles": [
+            {
+              "index": 11,
+              "triangles": 3036,
+              "figures": 1
+            },
+            {
+              "index": 18,
+              "triangles": 3036,
+              "figures": 1
+            },
+            {
+              "index": 1,
+              "triangles": 3036,
+              "figures": 1
+            },
+            {
+              "index": 8,
+              "triangles": 3036,
+              "figures": 1
+            },
+            {
+              "index": 15,
+              "triangles": 3036,
+              "figures": 1
+            },
+            {
+              "index": 22,
+              "triangles": 3036,
+              "figures": 1
+            }
+          ],
+          "matrixElements": 96,
+          "instanceMatrixUpdates": 6,
+          "bakedFromSameActions": true
+        },
+        "B": {
+          "action": "walk",
+          "count": 6,
+          "countClaim": "nonhistorical representative squad",
+          "batches": 6,
+          "mixers": 0,
+          "clipSteps": 24,
+          "clipIndices": [
+            11,
+            18,
+            1,
+            8,
+            15,
+            22
+          ],
+          "perFigureClipIndices": [
+            11,
+            18,
+            1,
+            8,
+            15,
+            22
+          ],
+          "triangleCount": 16536,
+          "evaluatedBodyTriangles": [
+            {
+              "index": 11,
+              "triangles": 2756,
+              "figures": 1
+            },
+            {
+              "index": 18,
+              "triangles": 2756,
+              "figures": 1
+            },
+            {
+              "index": 1,
+              "triangles": 2756,
+              "figures": 1
+            },
+            {
+              "index": 8,
+              "triangles": 2756,
+              "figures": 1
+            },
+            {
+              "index": 15,
+              "triangles": 2756,
+              "figures": 1
+            },
+            {
+              "index": 22,
+              "triangles": 2756,
+              "figures": 1
+            }
+          ],
+          "matrixElements": 96,
+          "instanceMatrixUpdates": 6,
+          "bakedFromSameActions": true
+        },
+        "standards": [
+          "form55 standard",
+          "form55 standard"
+        ],
+        "labels": [
+          "squad A · turban kit · nonhistorical 6",
+          "squad B · mailed kit · nonhistorical 6"
+        ]
+      },
+      "render": {
+        "calls": 19,
+        "triangles": 34974
+      },
+      "deterministicRepeat": true,
+      "compareWalk": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "compareSword": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "perFigureTris": {
+        "idle": {
+          "A": 3036,
+          "B": 2756
+        },
+        "walk": {
+          "A": 3036,
+          "B": 2756
+        },
+        "sword": {
+          "A": 3372,
+          "B": 3092
+        },
+        "spear": {
+          "A": 3140,
+          "B": 2860
+        },
+        "bow": {
+          "A": 3274,
+          "B": 2994
+        }
+      }
+    }
+  ]
+}

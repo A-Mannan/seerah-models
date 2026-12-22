@@ -1,0 +1,261 @@
+{
+  "mode": "rerun71-camp-before",
+  "builderSha256": "341e311db9e64f7bb920a7ce49a3ef19d6346f201606b68dc221fc3dbe72ca04",
+  "probeSha256": "f42cd06f467640b731914fc63e70f45f5e76dca382782c3750ffd15e0e90c152",
+  "head": "f184ffd394e73e06d184322331820478ea4e8393",
+  "routes": {
+    "badr": {
+      "sourceSha256": "c1e84df87fb30814a1d4eda3891066dc79196649ef1651699dd58d8c0de4432d",
+      "rows": [
+        {
+          "shot": "tent",
+          "viewport": {
+            "id": "desk",
+            "width": 1440,
+            "height": 900,
+            "mobile": false
+          },
+          "plate": "acceptance/rerun71-camp-before-badr-tent-desk.jpg",
+          "consoleErrors": [],
+          "render": {
+            "calls": 167,
+            "tris": 929608,
+            "geoms": 202
+          },
+          "contacts": []
+        },
+        {
+          "shot": "well",
+          "viewport": {
+            "id": "desk",
+            "width": 1440,
+            "height": 900,
+            "mobile": false
+          },
+          "plate": "acceptance/rerun71-camp-before-badr-well-desk.jpg",
+          "consoleErrors": [],
+          "render": {
+            "calls": 183,
+            "tris": 932486,
+            "geoms": 202
+          },
+          "contacts": []
+        },
+        {
+          "shot": "clutter",
+          "viewport": {
+            "id": "desk",
+            "width": 1440,
+            "height": 900,
+            "mobile": false
+          },
+          "plate": "acceptance/rerun71-camp-before-badr-clutter-desk.jpg",
+          "consoleErrors": [],
+          "render": {
+            "calls": 163,
+            "tris": 927446,
+            "geoms": 202
+          },
+          "contacts": []
+        },
+        {
+          "shot": "tent",
+          "viewport": {
+            "id": "phone",
+            "width": 390,
+            "height": 844,
+            "mobile": true
+          },
+          "plate": "acceptance/rerun71-camp-before-badr-tent-phone.jpg",
+          "consoleErrors": [],
+          "render": {
+            "calls": 167,
+            "tris": 929608,
+            "geoms": 201
+          },
+          "contacts": []
+        },
+        {
+          "shot": "well",
+          "viewport": {
+            "id": "phone",
+            "width": 390,
+            "height": 844,
+            "mobile": true
+          },
+          "plate": "acceptance/rerun71-camp-before-badr-well-phone.jpg",
+          "consoleErrors": [],
+          "render": {
+            "calls": 179,
+            "tris": 931000,
+            "geoms": 201
+          },
+          "contacts": []
+        },
+        {
+          "shot": "clutter",
+          "viewport": {
+            "id": "phone",
+            "width": 390,
+            "height": 844,
+            "mobile": true
+          },
+          "plate": "acceptance/rerun71-camp-before-badr-clutter-phone.jpg",
+          "consoleErrors": [],
+          "render": {
+            "calls": 163,
+            "tris": 927446,
+            "geoms": 201
+          },
+          "contacts": []
+        }
+      ]
+    },
+    "hijrah": {
+      "sourceSha256": "80cfe7f3005fa8a073a1bea855514ef92fe27ba425be94987ad705173db73817",
+      "rows": [
+        {
+          "shot": "tent",
+          "viewport": {
+            "id": "desk",
+            "width": 1440,
+            "height": 900,
+            "mobile": false
+          },
+          "plate": "acceptance/rerun71-camp-before-hijrah-tent-desk.jpg",
+          "consoleErrors": [],
+          "render": {
+            "calls": 24,
+            "tris": 543572,
+            "geoms": 32
+          },
+          "contacts": []
+        },
+        {
+          "shot": "tent",
+          "viewport": {
+            "id": "phone",
+            "width": 390,
+            "height": 844,
+            "mobile": true
+          },
+          "plate": "acceptance/rerun71-camp-before-hijrah-tent-phone.jpg",
+          "consoleErrors": [],
+          "render": {
+            "calls": 22,
+            "tris": 355854,
+            "geoms": 30
+          },
+          "contacts": []
+        }
+      ]
+    },
+    "khaybar": {
+      "sourceSha256": "b1df7c2c1f566353fbe198ab727e910c4ed946945745fb8aa4e6ebb95ab631dd",
+      "rows": [
+        {
+          "shot": "well",
+          "viewport": {
+            "id": "desk",
+            "width": 1440,
+            "height": 900,
+            "mobile": false
+          },
+          "plate": "acceptance/rerun71-camp-before-khaybar-well-desk.jpg",
+          "consoleErrors": [],
+          "render": {
+            "calls": 110,
+            "tris": 1080674,
+            "geoms": 117
+          },
+          "contacts": []
+        },
+        {
+          "shot": "clutter",
+          "viewport": {
+            "id": "desk",
+            "width": 1440,
+            "height": 900,
+            "mobile": false
+          },
+          "plate": "acceptance/rerun71-camp-before-khaybar-clutter-desk.jpg",
+          "consoleErrors": [],
+          "render": {
+            "calls": 111,
+            "tris": 1080674,
+            "geoms": 117
+          },
+          "contacts": []
+        },
+        {
+          "shot": "palm",
+          "viewport": {
+            "id": "desk",
+            "width": 1440,
+            "height": 900,
+            "mobile": false
+          },
+          "plate": "acceptance/rerun71-camp-before-khaybar-palm-desk.jpg",
+          "consoleErrors": [],
+          "render": {
+            "calls": 114,
+            "tris": 1080866,
+            "geoms": 118
+          },
+          "contacts": []
+        },
+        {
+          "shot": "well",
+          "viewport": {
+            "id": "phone",
+            "width": 390,
+            "height": 844,
+            "mobile": true
+          },
+          "plate": "acceptance/rerun71-camp-before-khaybar-well-phone.jpg",
+          "consoleErrors": [],
+          "render": {
+            "calls": 110,
+            "tris": 1073954,
+            "geoms": 117
+          },
+          "contacts": []
+        },
+        {
+          "shot": "clutter",
+          "viewport": {
+            "id": "phone",
+            "width": 390,
+            "height": 844,
+            "mobile": true
+          },
+          "plate": "acceptance/rerun71-camp-before-khaybar-clutter-phone.jpg",
+          "consoleErrors": [],
+          "render": {
+            "calls": 111,
+            "tris": 1073954,
+            "geoms": 117
+          },
+          "contacts": []
+        },
+        {
+          "shot": "palm",
+          "viewport": {
+            "id": "phone",
+            "width": 390,
+            "height": 844,
+            "mobile": true
+          },
+          "plate": "acceptance/rerun71-camp-before-khaybar-palm-phone.jpg",
+          "consoleErrors": [],
+          "render": {
+            "calls": 113,
+            "tris": 1074146,
+            "geoms": 118
+          },
+          "contacts": []
+        }
+      ]
+    }
+  }
+}

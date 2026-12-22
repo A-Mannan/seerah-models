@@ -1,0 +1,289 @@
+{
+  "validator": {
+    "name": "validator-validate.py — custom offline structural validator (Python stdlib only, no downloads)",
+    "version": "1.0.0",
+    "khronosValidatorSearch": {
+      "candidatesChecked": [
+        "gltf_validator",
+        "gltf-validator",
+        "gltf_validator_bin"
+      ],
+      "found": [],
+      "run": false,
+      "note": "No Khronos glTF Validator binary/package was found locally (also checked by the operator with `which` and global npm listing). Per brief, nothing was downloaded; the documented structural validator below was run instead. This does NOT satisfy the believable-mounts 1.4 Khronos gate."
+    },
+    "stlNote": "Khronos glTF Validator does not apply to STL files; goat/sheep received the structural STL checks documented in the script header.",
+    "severityPolicy": "error = container/schema/reference/bounds/non-finite/hash violation that would break conformance or a loader; warning = SHOULD-level, degenerate/redundant geometry, or a custom-validator downgrade (noted inline); info = informational. PASS means zero errors under THIS custom validator only."
+  },
+  "generatedAt": "2026-12-11T19:06:38.314458+05:00",
+  "unit": {
+    "id": "date-palm-2049-glb",
+    "family": "date palm",
+    "kind": "GLB",
+    "path": "openspec/changes/scene-craft/evidence/models/date-palm-2049.glb",
+    "manifest": {
+      "source": "openspec/changes/scene-craft/evidence/model-manifest.json id=date-palm-2049 (final)",
+      "mainFile": {
+        "path": "openspec/changes/scene-craft/evidence/models/date-palm-2049.glb",
+        "exists": true,
+        "bytes": 665832,
+        "sha256": "2a3c8590dde1a17c55ab578e17fbffc62cc3935413bc1f830af35a934a70c158",
+        "expectedBytes": 665832,
+        "bytesMatch": true,
+        "expectedSha256": "2a3c8590dde1a17c55ab578e17fbffc62cc3935413bc1f830af35a934a70c158",
+        "hashMatch": true
+      },
+      "companionFiles": [],
+      "expectedTrianglesFromManifest": 2049
+    },
+    "rights": "Creative Commons Attribution 4.0 per manifest; credit evolveduk (Sketchfab Date Palm 11acf710e6c149daa8d6fb8cdc5d087f).",
+    "ownerAcceptanceClaimed": false,
+    "khronosValidatorApplicable": true,
+    "khronosValidatorRun": false,
+    "khronosGateSatisfied": false,
+    "structuralVerdict": "PASS",
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "errors": [],
+    "warnings": [
+      {
+        "severity": "warning",
+        "code": "EXTENSION_REQUIRED_LOADER_SUPPORT",
+        "path": "$.extensionsRequired",
+        "message": "extensionsRequired present: conforming loaders without support must reject; project-loader support for required extensions was not proven by this structural validator",
+        "count": 1,
+        "examples": [
+          "EXT_texture_webp"
+        ]
+      }
+    ],
+    "infos": [],
+    "container": {
+      "fileBytes": 665832,
+      "magic": "glTF",
+      "containerVersion": 2,
+      "headerLength": 665832,
+      "chunks": [
+        {
+          "offset": 12,
+          "type": "JSON",
+          "length": 7012
+        },
+        {
+          "offset": 7032,
+          "type": "BIN\u0000",
+          "length": 658792
+        }
+      ],
+      "binChunkBytes": 658792,
+      "containerKind": "GLB"
+    },
+    "stats": {
+      "extensionsUsed": [
+        "EXT_texture_webp"
+      ],
+      "extensionsRequired": [
+        "EXT_texture_webp"
+      ],
+      "buffers": 1,
+      "bufferViews": 17,
+      "accessors": 20,
+      "meshes": 4,
+      "nodes": 11,
+      "skins": 0,
+      "materials": [
+        "Tree_0Mat",
+        "Tree_1Mat",
+        "Tree_2Mat",
+        "Tree_3Mat"
+      ],
+      "materialCount": 4,
+      "textures": 12,
+      "images": 12,
+      "animations": 0,
+      "scenes": 1,
+      "jointsPerSkin": [],
+      "vertexAccessorEntries": 2048,
+      "triangles": 2049,
+      "primitiveCounts": {
+        "points": 0,
+        "lines": 0,
+        "triangles": 2049
+      },
+      "degenerateTriangles": 0,
+      "positionBoundsComputed": {
+        "min": [
+          -264.4289855957031,
+          0.0,
+          -248.9746856689453
+        ],
+        "max": [
+          281.4211730957031,
+          733.8759155273438,
+          272.36517333984375
+        ]
+      },
+      "nonUnitQuaternionNodes": 0,
+      "animationChannels": 0,
+      "imagesDetail": [
+        {
+          "index": 0,
+          "name": null,
+          "mimeType": "image/webp",
+          "sourceKind": "bufferView",
+          "uri": null,
+          "bufferView": 0,
+          "bytes": 116352,
+          "dimensions": [
+            512,
+            512
+          ]
+        },
+        {
+          "index": 1,
+          "name": null,
+          "mimeType": "image/webp",
+          "sourceKind": "bufferView",
+          "uri": null,
+          "bufferView": 1,
+          "bytes": 96308,
+          "dimensions": [
+            512,
+            512
+          ]
+        },
+        {
+          "index": 2,
+          "name": null,
+          "mimeType": "image/webp",
+          "sourceKind": "bufferView",
+          "uri": null,
+          "bufferView": 2,
+          "bytes": 47262,
+          "dimensions": [
+            512,
+            512
+          ]
+        },
+        {
+          "index": 3,
+          "name": null,
+          "mimeType": "image/webp",
+          "sourceKind": "bufferView",
+          "uri": null,
+          "bufferView": 3,
+          "bytes": 83714,
+          "dimensions": [
+            512,
+            512
+          ]
+        },
+        {
+          "index": 4,
+          "name": null,
+          "mimeType": "image/webp",
+          "sourceKind": "bufferView",
+          "uri": null,
+          "bufferView": 4,
+          "bytes": 15718,
+          "dimensions": [
+            512,
+            512
+          ]
+        },
+        {
+          "index": 5,
+          "name": null,
+          "mimeType": "image/webp",
+          "sourceKind": "bufferView",
+          "uri": null,
+          "bufferView": 5,
+          "bytes": 32398,
+          "dimensions": [
+            512,
+            512
+          ]
+        },
+        {
+          "index": 6,
+          "name": null,
+          "mimeType": "image/webp",
+          "sourceKind": "bufferView",
+          "uri": null,
+          "bufferView": 6,
+          "bytes": 60670,
+          "dimensions": [
+            512,
+            512
+          ]
+        },
+        {
+          "index": 7,
+          "name": null,
+          "mimeType": "image/webp",
+          "sourceKind": "bufferView",
+          "uri": null,
+          "bufferView": 7,
+          "bytes": 47720,
+          "dimensions": [
+            512,
+            512
+          ]
+        },
+        {
+          "index": 8,
+          "name": null,
+          "mimeType": "image/webp",
+          "sourceKind": "bufferView",
+          "uri": null,
+          "bufferView": 8,
+          "bytes": 34640,
+          "dimensions": [
+            512,
+            512
+          ]
+        },
+        {
+          "index": 9,
+          "name": null,
+          "mimeType": "image/webp",
+          "sourceKind": "bufferView",
+          "uri": null,
+          "bufferView": 9,
+          "bytes": 1884,
+          "dimensions": [
+            32,
+            512
+          ]
+        },
+        {
+          "index": 10,
+          "name": null,
+          "mimeType": "image/webp",
+          "sourceKind": "bufferView",
+          "uri": null,
+          "bufferView": 10,
+          "bytes": 1832,
+          "dimensions": [
+            32,
+            512
+          ]
+        },
+        {
+          "index": 11,
+          "name": null,
+          "mimeType": "image/webp",
+          "sourceKind": "bufferView",
+          "uri": null,
+          "bufferView": 11,
+          "bytes": 1270,
+          "dimensions": [
+            32,
+            512
+          ]
+        }
+      ]
+    }
+  }
+}

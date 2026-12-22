@@ -1,0 +1,881 @@
+{
+  "generatedFor": "scene-craft 8.4 procedural gait",
+  "kind": "horse",
+  "cases": [
+    {
+      "gait": "walk",
+      "cycle": 1.18,
+      "legs": {
+        "FL": {
+          "stanceSamples": 100,
+          "slip": 0.55452,
+          "anchorSlip": 0.62853,
+          "stanceYMin": 0.24045,
+          "stanceYMax": 0.36303,
+          "minClearance": 0.04668,
+          "maxError": 0.2079,
+          "failed": 280,
+          "maxOverreach": 0.2293,
+          "maxReachRatio": 1.24608,
+          "worstOverreach": {
+            "i": 280,
+            "distance": 2.065,
+            "runtimeDistance": 2.065,
+            "clipTime": 0.775,
+            "runtimeCycle": 1.18,
+            "mode": "stance",
+            "phase": 0,
+            "world": [
+              0.18413,
+              0.45087,
+              2.71992
+            ],
+            "groundRelative": [
+              0.18413,
+              0.6549200000000002,
+              0.45087
+            ],
+            "soleRelative": [
+              0.22885695837324882,
+              0.7313362450802656,
+              0.5042972018412583
+            ],
+            "clearance": 0.13923,
+            "error": 0.2079,
+            "overreach": 0.2293,
+            "targetDistance": 1.1616,
+            "reachLength": 0.9322,
+            "target": [
+              0.224,
+              0.321,
+              2.895
+            ]
+          },
+          "worstError": {
+            "i": 280,
+            "distance": 2.065,
+            "runtimeDistance": 2.065,
+            "clipTime": 0.775,
+            "runtimeCycle": 1.18,
+            "mode": "stance",
+            "phase": 0,
+            "world": [
+              0.18413,
+              0.45087,
+              2.71992
+            ],
+            "groundRelative": [
+              0.18413,
+              0.6549200000000002,
+              0.45087
+            ],
+            "soleRelative": [
+              0.22885695837324882,
+              0.7313362450802656,
+              0.5042972018412583
+            ],
+            "clearance": 0.13923,
+            "error": 0.2079,
+            "overreach": 0.2293,
+            "targetDistance": 1.1616,
+            "reachLength": 0.9322,
+            "target": [
+              0.224,
+              0.321,
+              2.895
+            ]
+          }
+        },
+        "FR": {
+          "stanceSamples": 100,
+          "slip": 0.5655,
+          "anchorSlip": 0.65018,
+          "stanceYMin": 0.09221,
+          "stanceYMax": 0.3899,
+          "minClearance": 0.01545,
+          "maxError": 0.339,
+          "failed": 275,
+          "maxOverreach": 0.2713,
+          "maxReachRatio": 1.29103,
+          "worstOverreach": {
+            "i": 299,
+            "distance": 2.205125,
+            "runtimeDistance": 2.205125,
+            "clipTime": 0.897708,
+            "runtimeCycle": 1.18,
+            "mode": "stance",
+            "phase": 0.6187,
+            "world": [
+              -0.14355,
+              0.41938,
+              2.08906
+            ],
+            "groundRelative": [
+              -0.14355,
+              -0.11606499999999986,
+              0.41938
+            ],
+            "soleRelative": [
+              -0.1442098207169287,
+              -0.11050886167772767,
+              0.4192798841934976
+            ],
+            "clearance": 0.17974,
+            "error": 0.2014,
+            "overreach": 0.2713,
+            "targetDistance": 1.2035,
+            "reachLength": 0.9322,
+            "target": [
+              -0.136,
+              0.231,
+              2.024
+            ]
+          },
+          "worstError": {
+            "i": 108,
+            "distance": 0.7965,
+            "runtimeDistance": 0.7965,
+            "clipTime": 0.6975,
+            "runtimeCycle": 1.18,
+            "mode": "stance",
+            "phase": 0.425,
+            "world": [
+              -0.13945,
+              0.3899,
+              1.06814
+            ],
+            "groundRelative": [
+              -0.13945,
+              0.2716400000000001,
+              0.3899
+            ],
+            "soleRelative": [
+              -0.15426914069165001,
+              0.09636871969532324,
+              0.41004489693903046
+            ],
+            "clearance": 0.29022,
+            "error": 0.339,
+            "overreach": 0.2522,
+            "targetDistance": 1.1844,
+            "reachLength": 0.9322,
+            "target": [
+              -0.136,
+              0.075,
+              0.844
+            ]
+          }
+        },
+        "BL": {
+          "stanceSamples": 100,
+          "slip": 0.67575,
+          "anchorSlip": 0.72067,
+          "stanceYMin": -0.03893,
+          "stanceYMax": 0.02764,
+          "minClearance": -0.04385,
+          "maxError": 0.0653,
+          "failed": 105,
+          "maxOverreach": 0.1388,
+          "maxReachRatio": 1.16599,
+          "worstOverreach": {
+            "i": 259,
+            "distance": 1.910125,
+            "runtimeDistance": 1.910125,
+            "clipTime": 0.639375,
+            "runtimeCycle": 1.18,
+            "mode": "stance",
+            "phase": 0.6188,
+            "world": [
+              0.21469,
+              0.14165,
+              0.85387
+            ],
+            "groundRelative": [
+              0.21469,
+              -1.0562550000000002,
+              0.14165
+            ],
+            "soleRelative": [
+              0.2146943850985238,
+              -1.0562573014846448,
+              0.14164864603250027
+            ],
+            "clearance": 0.05881,
+            "error": 0.0653,
+            "overreach": 0.1388,
+            "targetDistance": 0.9743,
+            "reachLength": 0.8356,
+            "target": [
+              0.217,
+              0.081,
+              0.831
+            ]
+          },
+          "worstError": {
+            "i": 259,
+            "distance": 1.910125,
+            "runtimeDistance": 1.910125,
+            "clipTime": 0.639375,
+            "runtimeCycle": 1.18,
+            "mode": "stance",
+            "phase": 0.6188,
+            "world": [
+              0.21469,
+              0.14165,
+              0.85387
+            ],
+            "groundRelative": [
+              0.21469,
+              -1.0562550000000002,
+              0.14165
+            ],
+            "soleRelative": [
+              0.2146943850985238,
+              -1.0562573014846448,
+              0.14164864603250027
+            ],
+            "clearance": 0.05881,
+            "error": 0.0653,
+            "overreach": 0.1388,
+            "targetDistance": 0.9743,
+            "reachLength": 0.8356,
+            "target": [
+              0.217,
+              0.081,
+              0.831
+            ]
+          }
+        },
+        "BR": {
+          "stanceSamples": 100,
+          "slip": 0.72207,
+          "anchorSlip": 0.71868,
+          "stanceYMin": -0.02932,
+          "stanceYMax": 0.07311,
+          "minClearance": -0.04989,
+          "maxError": 0.0652,
+          "failed": 122,
+          "maxOverreach": 0.1481,
+          "maxReachRatio": 1.17724,
+          "worstOverreach": {
+            "i": 320,
+            "distance": 2.36,
+            "runtimeDistance": 2.36,
+            "clipTime": 0,
+            "runtimeCycle": 1.18,
+            "mode": "stance",
+            "phase": 0.5,
+            "world": [
+              -0.19643,
+              0.18066,
+              1.36739
+            ],
+            "groundRelative": [
+              -0.19643,
+              -0.9926099999999998,
+              0.18066
+            ],
+            "soleRelative": [
+              -0.19643094700102695,
+              -0.9926070164863889,
+              0.18066077584672321
+            ],
+            "clearance": 0.04405,
+            "error": 0.0495,
+            "overreach": 0.1481,
+            "targetDistance": 0.9837,
+            "reachLength": 0.8356,
+            "target": [
+              -0.197,
+              0.134,
+              1.35
+            ]
+          },
+          "worstError": {
+            "i": 240,
+            "distance": 1.77,
+            "runtimeDistance": 1.77,
+            "clipTime": 0.516667,
+            "runtimeCycle": 1.18,
+            "mode": "stance",
+            "phase": 0,
+            "world": [
+              -0.19747,
+              0.19952,
+              1.35042
+            ],
+            "groundRelative": [
+              -0.19747,
+              -0.41958000000000006,
+              0.19952
+            ],
+            "soleRelative": [
+              -0.19747299587000336,
+              -0.4195765148890289,
+              0.19952162988188415
+            ],
+            "clearance": 0.06522,
+            "error": 0.0652,
+            "overreach": 0.139,
+            "targetDistance": 0.9746,
+            "reachLength": 0.8356,
+            "target": [
+              -0.197,
+              0.134,
+              1.35
+            ]
+          }
+        }
+      },
+      "debug": [
+        {
+          "i": 0,
+          "distance": 0,
+          "runtimeDistance": 0,
+          "clipTime": 0,
+          "runtimeCycle": 1.18,
+          "phase": 0.25,
+          "mode": "stance"
+        },
+        {
+          "i": 1,
+          "distance": 0.007375,
+          "runtimeDistance": 0.007375,
+          "clipTime": 0.006458,
+          "runtimeCycle": 1.18,
+          "phase": 0.2562,
+          "mode": "stance"
+        },
+        {
+          "i": 2,
+          "distance": 0.01475,
+          "runtimeDistance": 0.01475,
+          "clipTime": 0.012917,
+          "runtimeCycle": 1.18,
+          "phase": 0.2625,
+          "mode": "stance"
+        },
+        {
+          "i": 3,
+          "distance": 0.022125,
+          "runtimeDistance": 0.022125,
+          "clipTime": 0.019375,
+          "runtimeCycle": 1.18,
+          "phase": 0.2687,
+          "mode": "stance"
+        },
+        {
+          "i": 4,
+          "distance": 0.0295,
+          "runtimeDistance": 0.0295,
+          "clipTime": 0.025833,
+          "runtimeCycle": 1.18,
+          "phase": 0.275,
+          "mode": "stance"
+        },
+        {
+          "i": 5,
+          "distance": 0.036875,
+          "runtimeDistance": 0.036875,
+          "clipTime": 0.032292,
+          "runtimeCycle": 1.18,
+          "phase": 0.2813,
+          "mode": "stance"
+        },
+        {
+          "i": 6,
+          "distance": 0.04425,
+          "runtimeDistance": 0.04425,
+          "clipTime": 0.03875,
+          "runtimeCycle": 1.18,
+          "phase": 0.2875,
+          "mode": "stance"
+        },
+        {
+          "i": 7,
+          "distance": 0.051625,
+          "runtimeDistance": 0.051625,
+          "clipTime": 0.045208,
+          "runtimeCycle": 1.18,
+          "phase": 0.2938,
+          "mode": "stance"
+        },
+        {
+          "i": 8,
+          "distance": 0.059,
+          "runtimeDistance": 0.059,
+          "clipTime": 0.051667,
+          "runtimeCycle": 1.18,
+          "phase": 0.3,
+          "mode": "stance"
+        },
+        {
+          "i": 9,
+          "distance": 0.06637499999999999,
+          "runtimeDistance": 0.06637499999999999,
+          "clipTime": 0.058125,
+          "runtimeCycle": 1.18,
+          "phase": 0.3063,
+          "mode": "stance"
+        },
+        {
+          "i": 10,
+          "distance": 0.07375,
+          "runtimeDistance": 0.07375,
+          "clipTime": 0.064583,
+          "runtimeCycle": 1.18,
+          "phase": 0.3125,
+          "mode": "stance"
+        },
+        {
+          "i": 11,
+          "distance": 0.08112499999999999,
+          "runtimeDistance": 0.08112499999999999,
+          "clipTime": 0.071042,
+          "runtimeCycle": 1.18,
+          "phase": 0.3187,
+          "mode": "stance"
+        }
+      ],
+      "deterministic": true
+    },
+    {
+      "gait": "gallop",
+      "cycle": 2.1,
+      "legs": {
+        "FL": {
+          "stanceSamples": 61,
+          "slip": 0.62365,
+          "anchorSlip": 0.61204,
+          "stanceYMin": 0.37497,
+          "stanceYMax": 0.49277,
+          "minClearance": 0.08857,
+          "maxError": 0.3683,
+          "failed": 305,
+          "maxOverreach": 0.3987,
+          "maxReachRatio": 1.4277,
+          "worstOverreach": {
+            "i": 240,
+            "distance": 3.15,
+            "runtimeDistance": 3.15,
+            "clipTime": 0.516667,
+            "runtimeCycle": 2.1,
+            "mode": "stance",
+            "phase": 0,
+            "world": [
+              0.22024,
+              0.5963,
+              3.88933
+            ],
+            "groundRelative": [
+              0.22024,
+              0.7393300000000003,
+              0.5963
+            ],
+            "soleRelative": [
+              0.2537173617567665,
+              0.7267099932859304,
+              0.6140421300004637
+            ],
+            "clearance": 0.31122,
+            "error": 0.3683,
+            "overreach": 0.3987,
+            "targetDistance": 1.3309,
+            "reachLength": 0.9322,
+            "target": [
+              0.224,
+              0.273,
+              4.013
+            ]
+          },
+          "worstError": {
+            "i": 240,
+            "distance": 3.15,
+            "runtimeDistance": 3.15,
+            "clipTime": 0.516667,
+            "runtimeCycle": 2.1,
+            "mode": "stance",
+            "phase": 0,
+            "world": [
+              0.22024,
+              0.5963,
+              3.88933
+            ],
+            "groundRelative": [
+              0.22024,
+              0.7393300000000003,
+              0.5963
+            ],
+            "soleRelative": [
+              0.2537173617567665,
+              0.7267099932859304,
+              0.6140421300004637
+            ],
+            "clearance": 0.31122,
+            "error": 0.3683,
+            "overreach": 0.3987,
+            "targetDistance": 1.3309,
+            "reachLength": 0.9322,
+            "target": [
+              0.224,
+              0.273,
+              4.013
+            ]
+          }
+        },
+        "FR": {
+          "stanceSamples": 61,
+          "slip": 0.39981,
+          "anchorSlip": 0.49746,
+          "stanceYMin": 0.15143,
+          "stanceYMax": 0.82051,
+          "minClearance": 0.01495,
+          "maxError": 0.7868,
+          "failed": 300,
+          "maxOverreach": 0.6287,
+          "maxReachRatio": 1.67453,
+          "worstOverreach": {
+            "i": 122,
+            "distance": 1.6012499999999998,
+            "runtimeDistance": 1.6012499999999998,
+            "clipTime": 0.787917,
+            "runtimeCycle": 2.1,
+            "mode": "swing",
+            "phase": 0.3825,
+            "world": [
+              -0.20287,
+              0.83189,
+              1.70935
+            ],
+            "groundRelative": [
+              -0.20287,
+              0.10810000000000008,
+              0.83189
+            ],
+            "soleRelative": [
+              -0.1634742520254242,
+              0.1082874281203825,
+              0.8323296858056027
+            ],
+            "clearance": 0.64711,
+            "error": 0.7638,
+            "overreach": 0.6287,
+            "targetDistance": 1.561,
+            "reachLength": 0.9322,
+            "target": [
+              -0.136,
+              0.144,
+              1.38
+            ]
+          },
+          "worstError": {
+            "i": 289,
+            "distance": 3.793125,
+            "runtimeDistance": 3.793125,
+            "clipTime": 0.833125,
+            "runtimeCycle": 2.1,
+            "mode": "swing",
+            "phase": 0.4263,
+            "world": [
+              -0.12424,
+              1.00207,
+              4.19506
+            ],
+            "groundRelative": [
+              -0.12424,
+              0.40193499999999993,
+              1.00207
+            ],
+            "soleRelative": [
+              -0.1565963797342686,
+              0.2319989253617658,
+              0.9832905184323271
+            ],
+            "clearance": 0.75416,
+            "error": 0.7868,
+            "overreach": 0.5886,
+            "targetDistance": 1.5208,
+            "reachLength": 0.9322,
+            "target": [
+              -0.136,
+              0.386,
+              3.513
+            ]
+          }
+        },
+        "BL": {
+          "stanceSamples": 61,
+          "slip": 0.62588,
+          "anchorSlip": 0.66511,
+          "stanceYMin": 0.16026,
+          "stanceYMax": 0.47766,
+          "minClearance": 0.00162,
+          "maxError": 0.5364,
+          "failed": 302,
+          "maxOverreach": 0.3686,
+          "maxReachRatio": 1.441,
+          "worstOverreach": {
+            "i": 237,
+            "distance": 3.110625,
+            "runtimeDistance": 3.110625,
+            "clipTime": 0.497292,
+            "runtimeCycle": 2.1,
+            "mode": "swing",
+            "phase": 0.4812,
+            "world": [
+              0.20394,
+              0.75926,
+              2.2647
+            ],
+            "groundRelative": [
+              0.20394,
+              -0.8459250000000003,
+              0.75926
+            ],
+            "soleRelative": [
+              0.20652973175807615,
+              -0.9727190534002088,
+              0.6505570609690088
+            ],
+            "clearance": 0.49047,
+            "error": 0.3296,
+            "overreach": 0.3686,
+            "targetDistance": 1.2041,
+            "reachLength": 0.8356,
+            "target": [
+              0.217,
+              0.392,
+              1.934
+            ]
+          },
+          "worstError": {
+            "i": 202,
+            "distance": 2.65125,
+            "runtimeDistance": 2.65125,
+            "clipTime": 0.27125,
+            "runtimeCycle": 2.1,
+            "mode": "stance",
+            "phase": 0.2625,
+            "world": [
+              0.29177,
+              0.75251,
+              1.63137
+            ],
+            "groundRelative": [
+              0.29177,
+              -1.0198800000000001,
+              0.75251
+            ],
+            "soleRelative": [
+              0.2016932702082537,
+              -0.9263390883191531,
+              0.7365147576297568
+            ],
+            "clearance": 0.56949,
+            "error": 0.5364,
+            "overreach": 0.3275,
+            "targetDistance": 1.163,
+            "reachLength": 0.8356,
+            "target": [
+              0.217,
+              0.204,
+              1.784
+            ]
+          }
+        },
+        "BR": {
+          "stanceSamples": 61,
+          "slip": 0.73037,
+          "anchorSlip": 0.68516,
+          "stanceYMin": 0.16732,
+          "stanceYMax": 0.61888,
+          "minClearance": -0.00303,
+          "maxError": 0.4799,
+          "failed": 277,
+          "maxOverreach": 0.3631,
+          "maxReachRatio": 1.43442,
+          "worstOverreach": {
+            "i": 201,
+            "distance": 2.638125,
+            "runtimeDistance": 2.638125,
+            "clipTime": 0.264792,
+            "runtimeCycle": 2.1,
+            "mode": "stance",
+            "phase": 0.3762,
+            "world": [
+              -0.19311,
+              0.61888,
+              1.56153
+            ],
+            "groundRelative": [
+              -0.19311,
+              -1.076595,
+              0.61888
+            ],
+            "soleRelative": [
+              -0.19311458487713384,
+              -1.0765917168388892,
+              0.6188795487559309
+            ],
+            "clearance": 0.45517,
+            "error": 0.4799,
+            "overreach": 0.3631,
+            "targetDistance": 1.1986,
+            "reachLength": 0.8356,
+            "target": [
+              -0.197,
+              0.15,
+              1.461
+            ]
+          },
+          "worstError": {
+            "i": 201,
+            "distance": 2.638125,
+            "runtimeDistance": 2.638125,
+            "clipTime": 0.264792,
+            "runtimeCycle": 2.1,
+            "mode": "stance",
+            "phase": 0.3762,
+            "world": [
+              -0.19311,
+              0.61888,
+              1.56153
+            ],
+            "groundRelative": [
+              -0.19311,
+              -1.076595,
+              0.61888
+            ],
+            "soleRelative": [
+              -0.19311458487713384,
+              -1.0765917168388892,
+              0.6188795487559309
+            ],
+            "clearance": 0.45517,
+            "error": 0.4799,
+            "overreach": 0.3631,
+            "targetDistance": 1.1986,
+            "reachLength": 0.8356,
+            "target": [
+              -0.197,
+              0.15,
+              1.461
+            ]
+          }
+        }
+      },
+      "debug": [
+        {
+          "i": 0,
+          "distance": 0,
+          "runtimeDistance": 0,
+          "clipTime": 0,
+          "runtimeCycle": 2.1,
+          "phase": 0.5,
+          "mode": "swing"
+        },
+        {
+          "i": 1,
+          "distance": 0.013125000000000001,
+          "runtimeDistance": 0.013125000000000001,
+          "clipTime": 0.006458,
+          "runtimeCycle": 2.1,
+          "phase": 0.5062,
+          "mode": "swing"
+        },
+        {
+          "i": 2,
+          "distance": 0.026250000000000002,
+          "runtimeDistance": 0.026250000000000002,
+          "clipTime": 0.012917,
+          "runtimeCycle": 2.1,
+          "phase": 0.5125,
+          "mode": "swing"
+        },
+        {
+          "i": 3,
+          "distance": 0.03937500000000001,
+          "runtimeDistance": 0.03937500000000001,
+          "clipTime": 0.019375,
+          "runtimeCycle": 2.1,
+          "phase": 0.5188,
+          "mode": "swing"
+        },
+        {
+          "i": 4,
+          "distance": 0.052500000000000005,
+          "runtimeDistance": 0.052500000000000005,
+          "clipTime": 0.025833,
+          "runtimeCycle": 2.1,
+          "phase": 0.525,
+          "mode": "swing"
+        },
+        {
+          "i": 5,
+          "distance": 0.065625,
+          "runtimeDistance": 0.065625,
+          "clipTime": 0.032292,
+          "runtimeCycle": 2.1,
+          "phase": 0.5313,
+          "mode": "swing"
+        },
+        {
+          "i": 6,
+          "distance": 0.07875000000000001,
+          "runtimeDistance": 0.07875000000000001,
+          "clipTime": 0.03875,
+          "runtimeCycle": 2.1,
+          "phase": 0.5375,
+          "mode": "swing"
+        },
+        {
+          "i": 7,
+          "distance": 0.09187500000000001,
+          "runtimeDistance": 0.09187500000000001,
+          "clipTime": 0.045208,
+          "runtimeCycle": 2.1,
+          "phase": 0.5437,
+          "mode": "swing"
+        },
+        {
+          "i": 8,
+          "distance": 0.10500000000000001,
+          "runtimeDistance": 0.10500000000000001,
+          "clipTime": 0.051667,
+          "runtimeCycle": 2.1,
+          "phase": 0.55,
+          "mode": "swing"
+        },
+        {
+          "i": 9,
+          "distance": 0.11812500000000001,
+          "runtimeDistance": 0.11812500000000001,
+          "clipTime": 0.058125,
+          "runtimeCycle": 2.1,
+          "phase": 0.5563,
+          "mode": "swing"
+        },
+        {
+          "i": 10,
+          "distance": 0.13125,
+          "runtimeDistance": 0.13125,
+          "clipTime": 0.064583,
+          "runtimeCycle": 2.1,
+          "phase": 0.5625,
+          "mode": "swing"
+        },
+        {
+          "i": 11,
+          "distance": 0.144375,
+          "runtimeDistance": 0.144375,
+          "clipTime": 0.071042,
+          "runtimeCycle": 2.1,
+          "phase": 0.5687,
+          "mode": "swing"
+        }
+      ],
+      "deterministic": true
+    }
+  ],
+  "consoleErrors": []
+}

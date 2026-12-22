@@ -1,0 +1,96 @@
+{
+  "mode": "masjid-doors",
+  "engineSha256": "f642a1421e77436d3615ccb259639b47a96a2b923e827efb5dd766e14cc59b85",
+  "sceneSha256": "2d6ebcc8590b08120327b5f7873ae8ae0b2f057d30cc871886e9c42429f0eb4b",
+  "counts": [
+    {
+      "era": 1,
+      "total": 3,
+      "north": 0,
+      "east": 1,
+      "west": 1,
+      "south": 1
+    },
+    {
+      "era": 2,
+      "total": 3,
+      "north": 1,
+      "east": 1,
+      "west": 1,
+      "south": 0
+    },
+    {
+      "era": 3,
+      "total": 3,
+      "north": 1,
+      "east": 1,
+      "west": 1,
+      "south": 0
+    },
+    {
+      "era": 4,
+      "total": 6,
+      "north": 2,
+      "east": 2,
+      "west": 2,
+      "south": 0
+    },
+    {
+      "era": 5,
+      "total": 6,
+      "north": 2,
+      "east": 2,
+      "west": 2,
+      "south": 0
+    },
+    {
+      "era": 6,
+      "total": 20,
+      "north": 5,
+      "east": 5,
+      "west": 5,
+      "south": 5
+    },
+    {
+      "era": 7,
+      "total": 24,
+      "north": 6,
+      "east": 6,
+      "west": 6,
+      "south": 6
+    },
+    {
+      "era": 8,
+      "total": 19,
+      "north": 5,
+      "east": 5,
+      "west": 5,
+      "south": 4
+    },
+    {
+      "era": 9,
+      "total": 19,
+      "north": 5,
+      "east": 5,
+      "west": 5,
+      "south": 4
+    },
+    {
+      "era": 10,
+      "total": 19,
+      "north": 5,
+      "east": 5,
+      "west": 5,
+      "south": 4
+    },
+    {
+      "era": 11,
+      "total": 19,
+      "north": 5,
+      "east": 5,
+      "west": 5,
+      "south": 4
+    }
+  ],
+  "consoleErrors": []
+}

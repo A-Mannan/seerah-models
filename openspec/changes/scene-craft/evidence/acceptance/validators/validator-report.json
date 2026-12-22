@@ -1,0 +1,1253 @@
+{
+  "generatedAt": "2026-12-11T19:06:38.314458+05:00",
+  "validator": {
+    "name": "validator-validate.py — custom offline structural validator (Python stdlib only, no downloads)",
+    "version": "1.0.0",
+    "khronosValidatorSearch": {
+      "candidatesChecked": [
+        "gltf_validator",
+        "gltf-validator",
+        "gltf_validator_bin"
+      ],
+      "found": [],
+      "run": false,
+      "note": "No Khronos glTF Validator binary/package was found locally (also checked by the operator with `which` and global npm listing). Per brief, nothing was downloaded; the documented structural validator below was run instead. This does NOT satisfy the believable-mounts 1.4 Khronos gate."
+    },
+    "stlNote": "Khronos glTF Validator does not apply to STL files; goat/sheep received the structural STL checks documented in the script header.",
+    "severityPolicy": "error = container/schema/reference/bounds/non-finite/hash violation that would break conformance or a loader; warning = SHOULD-level, degenerate/redundant geometry, or a custom-validator downgrade (noted inline); info = informational. PASS means zero errors under THIS custom validator only."
+  },
+  "scope": {
+    "requests": [
+      "believable-mounts task 1.4 (Khronos glTF Validator on each horse/camel source and web export)",
+      "scene-craft task 7.1 family evidence (rights/hash inventory, geometry counts) insofar as it concerns palm/acacia/goat/sheep validation"
+    ],
+    "unitsValidated": 8,
+    "pass": 8,
+    "fail": 0,
+    "totalErrors": 0,
+    "totalWarnings": 3,
+    "missingSourceOriginals": [
+      {
+        "family": "date palm",
+        "manifestLocalFile": "date_palm.glb",
+        "manifestBytes": 7300460,
+        "manifestSha256": "0e7b711aa530489a3ae580f2bcd43843ca95abf11668041874708a6dedc9b8d6",
+        "manifestSource": "scene-craft model-manifest.json date-palm-2049.source",
+        "status": "NOT_FOUND_IN_TREE",
+        "validatorVerdict": "NOT VALIDATED (file absent; no download performed)"
+      },
+      {
+        "family": "acacia",
+        "manifestLocalFile": "Acacia by Poly by Google - 0j86RMO4kQC.glb",
+        "manifestBytes": 3726676,
+        "manifestSha256": "735aa1b5cd9911359f4f85241c80d99134bed72d4f66603afe737526f2084b83",
+        "manifestSource": "scene-craft model-manifest.json acacia-optimized.source",
+        "status": "NOT_FOUND_IN_TREE",
+        "validatorVerdict": "NOT VALIDATED (file absent; no download performed)"
+      },
+      {
+        "family": "goat",
+        "manifestLocalFile": "1e5ffcc5b6e5e17347422bd35bdcf5d3.stl",
+        "manifestBytes": 2500084,
+        "manifestSha256": "0c19fd2b99da60c1f277634b2a42cefeaf953c543337362b94658a0a8912cd48",
+        "manifestSource": "scene-craft model-manifest.json goat-1804830-2000.source",
+        "status": "NOT_FOUND_IN_TREE",
+        "validatorVerdict": "NOT VALIDATED (file absent; no download performed)"
+      },
+      {
+        "family": "sheep",
+        "manifestLocalFile": "6d7133879670a742214360d3048d74b8.stl",
+        "manifestBytes": 2500084,
+        "manifestSha256": "4912a4831e62d7d0e23a69336ad901a9a24425f17efc85ec40a88a09b1da9934",
+        "manifestSource": "scene-craft model-manifest.json sheep-1804831-2000.source",
+        "status": "NOT_FOUND_IN_TREE",
+        "validatorVerdict": "NOT VALIDATED (file absent; no download performed)"
+      }
+    ],
+    "gateConclusion": "NOT SATISFIED for task 1.4: the official Khronos glTF Validator was not run (not available locally, no download per brief), and the palm/acacia/goat/sheep source originals listed in the scene-craft manifest are absent from the tree, so neither they nor a Khronos source-leg pass can be claimed. Structural PASS below must not be transcribed as 'Khronos validated' or owner acceptance.",
+    "ownerAcceptanceClaimed": false
+  },
+  "units": [
+    {
+      "id": "horse-runtime-glb",
+      "family": "horse",
+      "kind": "GLB",
+      "path": ".taste-skill/assets/runtime/horse.glb",
+      "manifest": {
+        "source": "openspec/changes/believable-mounts/asset-manifest.md 'Selected delivery and private runtime derivatives' + evidence/assets/asset-inventory.json (derivative)",
+        "mainFile": {
+          "path": ".taste-skill/assets/runtime/horse.glb",
+          "exists": true,
+          "bytes": 884424,
+          "sha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+          "expectedBytes": 884424,
+          "bytesMatch": true,
+          "expectedSha256": "bb335c5e0a0c56808fd56934c3e73e71414bfda2d48dc29cff1a9182e0db2473",
+          "hashMatch": true
+        },
+        "companionFiles": [],
+        "expectedTrianglesFromManifest": null
+      },
+      "rights": "CC BY 4.0 (publisher/supplied notice), antemeossa, Sketchfab Low-Poly Horse d1ca14c1befe47c8a4686d2f64c82f45. Upstream authorship beyond supplied notice not independently reconstructed.",
+      "ownerAcceptanceClaimed": false,
+      "khronosValidatorApplicable": true,
+      "khronosValidatorRun": false,
+      "khronosGateSatisfied": false,
+      "structuralVerdict": "PASS",
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "errors": [],
+      "warnings": [],
+      "infos": [],
+      "container": {
+        "fileBytes": 884424,
+        "magic": "glTF",
+        "containerVersion": 2,
+        "headerLength": 884424,
+        "chunks": [
+          {
+            "offset": 12,
+            "type": "JSON",
+            "length": 204216
+          },
+          {
+            "offset": 204236,
+            "type": "BIN\u0000",
+            "length": 680180
+          }
+        ],
+        "binChunkBytes": 680180,
+        "containerKind": "GLB"
+      },
+      "stats": {
+        "extensionsUsed": [],
+        "extensionsRequired": [],
+        "buffers": 1,
+        "bufferViews": 9,
+        "accessors": 791,
+        "meshes": 7,
+        "nodes": 87,
+        "skins": 1,
+        "materials": [
+          "Horse_Skin",
+          "Black",
+          "Saddle",
+          "DarkLeather",
+          "Metal",
+          "Mask"
+        ],
+        "materialCount": 6,
+        "textures": 0,
+        "images": 0,
+        "animations": 8,
+        "scenes": 1,
+        "jointsPerSkin": [
+          66
+        ],
+        "vertexAccessorEntries": 7828,
+        "triangles": 3902,
+        "primitiveCounts": {
+          "points": 0,
+          "lines": 0,
+          "triangles": 3902
+        },
+        "degenerateTriangles": 0,
+        "positionBoundsComputed": {
+          "min": [
+            -1.5443223714828491,
+            -0.019275782629847527,
+            -3.5909855365753174
+          ],
+          "max": [
+            1.5443223714828491,
+            5.3604912757873535,
+            6.125214099884033
+          ]
+        },
+        "nonUnitQuaternionNodes": 0,
+        "animationSummaries": [
+          {
+            "name": "Armature|ArmatureAction",
+            "channels": 23,
+            "samplers": 23
+          },
+          {
+            "name": "Armature|Run",
+            "channels": 47,
+            "samplers": 47
+          },
+          {
+            "name": "Armature|Run_Left",
+            "channels": 45,
+            "samplers": 45
+          },
+          {
+            "name": "Armature|Run_Right",
+            "channels": 45,
+            "samplers": 45
+          },
+          {
+            "name": "Armature|Run_To_Stop",
+            "channels": 80,
+            "samplers": 80
+          },
+          {
+            "name": "Armature|Walk",
+            "channels": 44,
+            "samplers": 44
+          },
+          {
+            "name": "Armature|Walk_Left",
+            "channels": 46,
+            "samplers": 46
+          },
+          {
+            "name": "Armature|Walk_Right",
+            "channels": 44,
+            "samplers": 44
+          }
+        ],
+        "animationChannels": 374,
+        "imagesDetail": []
+      }
+    },
+    {
+      "id": "camel-runtime-glb",
+      "family": "camel (dromedary)",
+      "kind": "GLB",
+      "path": ".taste-skill/assets/runtime/camel.glb",
+      "manifest": {
+        "source": "believable-mounts asset-manifest.md selected delivery + asset-inventory.json (derivative)",
+        "mainFile": {
+          "path": ".taste-skill/assets/runtime/camel.glb",
+          "exists": true,
+          "bytes": 720956,
+          "sha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+          "expectedBytes": 720956,
+          "bytesMatch": true,
+          "expectedSha256": "3aab2b44c86a228b2d8ad7fe75170735e133fd828cb3e6615b2e0a9949d4282b",
+          "hashMatch": true
+        },
+        "companionFiles": [],
+        "expectedTrianglesFromManifest": null
+      },
+      "rights": "CC BY 4.0 (publisher/supplied notice), planeta-elefante, Sketchfab Dromedary 3e1ddd35d0f045ab84177f6f68678ef3. Upstream authorship beyond supplied notice not independently reconstructed.",
+      "ownerAcceptanceClaimed": false,
+      "khronosValidatorApplicable": true,
+      "khronosValidatorRun": false,
+      "khronosGateSatisfied": false,
+      "structuralVerdict": "PASS",
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "errors": [],
+      "warnings": [],
+      "infos": [],
+      "container": {
+        "fileBytes": 720956,
+        "magic": "glTF",
+        "containerVersion": 2,
+        "headerLength": 720956,
+        "chunks": [
+          {
+            "offset": 12,
+            "type": "JSON",
+            "length": 170812
+          },
+          {
+            "offset": 170832,
+            "type": "BIN\u0000",
+            "length": 550116
+          }
+        ],
+        "binChunkBytes": 550116,
+        "containerKind": "GLB"
+      },
+      "stats": {
+        "extensionsUsed": [],
+        "extensionsRequired": [],
+        "buffers": 1,
+        "bufferViews": 10,
+        "accessors": 691,
+        "meshes": 1,
+        "nodes": 47,
+        "skins": 1,
+        "materials": [
+          "camel1"
+        ],
+        "materialCount": 1,
+        "textures": 1,
+        "images": 1,
+        "animations": 5,
+        "scenes": 1,
+        "jointsPerSkin": [
+          39
+        ],
+        "vertexAccessorEntries": 2012,
+        "triangles": 3354,
+        "primitiveCounts": {
+          "points": 0,
+          "lines": 0,
+          "triangles": 3354
+        },
+        "degenerateTriangles": 0,
+        "positionBoundsComputed": {
+          "min": [
+            -0.4701455235481262,
+            -0.012263119220733643,
+            -1.3291910886764526
+          ],
+          "max": [
+            0.47016292810440063,
+            3.0322701930999756,
+            2.1283323764801025
+          ]
+        },
+        "nonUnitQuaternionNodes": 0,
+        "animationSummaries": [
+          {
+            "name": "Take 001",
+            "channels": 41,
+            "samplers": 41
+          },
+          {
+            "name": "Take 001_1",
+            "channels": 68,
+            "samplers": 68
+          },
+          {
+            "name": "Take 001_2",
+            "channels": 76,
+            "samplers": 76
+          },
+          {
+            "name": "Take 001_3",
+            "channels": 77,
+            "samplers": 77
+          },
+          {
+            "name": "Take 001_4",
+            "channels": 80,
+            "samplers": 80
+          }
+        ],
+        "animationChannels": 342,
+        "imagesDetail": [
+          {
+            "index": 0,
+            "name": null,
+            "mimeType": "image/png",
+            "sourceKind": "bufferView",
+            "uri": null,
+            "bufferView": 9,
+            "bytes": 121461,
+            "dimensions": [
+              512,
+              512
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "horse-source-gltf",
+      "family": "horse",
+      "kind": "glTF source set (scene.gltf + external buffer)",
+      "path": ".taste-skill/assets/animated-horse/scene.gltf",
+      "manifest": {
+        "source": "believable-mounts asset-manifest.md selected delivery + asset-inventory.json (source)",
+        "mainFile": {
+          "path": ".taste-skill/assets/animated-horse/scene.gltf",
+          "exists": true,
+          "bytes": 367740,
+          "sha256": "5be2338f89bac0fc29a3c234868a1165105274637cc40ac7830aaaaabc59d9c2",
+          "expectedBytes": 367740,
+          "bytesMatch": true,
+          "expectedSha256": "5be2338f89bac0fc29a3c234868a1165105274637cc40ac7830aaaaabc59d9c2",
+          "hashMatch": true
+        },
+        "companionFiles": [
+          {
+            "path": ".taste-skill/assets/animated-horse/ltf.bin",
+            "exists": true,
+            "bytes": 680180,
+            "sha256": "fb386f7e7a643efd504e3716168693c91eae0717d085efb3d46f73a9b6fb1910",
+            "expectedBytes": 680180,
+            "bytesMatch": true,
+            "expectedSha256": "fb386f7e7a643efd504e3716168693c91eae0717d085efb3d46f73a9b6fb1910",
+            "hashMatch": true
+          }
+        ],
+        "expectedTrianglesFromManifest": null
+      },
+      "rights": "CC BY 4.0 (publisher/supplied notice), antemeossa, Sketchfab Low-Poly Horse d1ca14c1befe47c8a4686d2f64c82f45.",
+      "ownerAcceptanceClaimed": false,
+      "khronosValidatorApplicable": true,
+      "khronosValidatorRun": false,
+      "khronosGateSatisfied": false,
+      "structuralVerdict": "PASS",
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "errors": [],
+      "warnings": [],
+      "infos": [],
+      "container": {
+        "containerKind": "glTF",
+        "externalBuffers": [
+          680180
+        ]
+      },
+      "stats": {
+        "extensionsUsed": [],
+        "extensionsRequired": [],
+        "buffers": 1,
+        "bufferViews": 9,
+        "accessors": 791,
+        "meshes": 7,
+        "nodes": 87,
+        "skins": 1,
+        "materials": [
+          "Horse_Skin",
+          "Black",
+          "Saddle",
+          "DarkLeather",
+          "Metal",
+          "Mask"
+        ],
+        "materialCount": 6,
+        "textures": 0,
+        "images": 0,
+        "animations": 8,
+        "scenes": 1,
+        "jointsPerSkin": [
+          66
+        ],
+        "vertexAccessorEntries": 7828,
+        "triangles": 3902,
+        "primitiveCounts": {
+          "points": 0,
+          "lines": 0,
+          "triangles": 3902
+        },
+        "degenerateTriangles": 0,
+        "positionBoundsComputed": {
+          "min": [
+            -1.5443223714828491,
+            -0.019275782629847527,
+            -3.5909855365753174
+          ],
+          "max": [
+            1.5443223714828491,
+            5.3604912757873535,
+            6.125214099884033
+          ]
+        },
+        "nonUnitQuaternionNodes": 0,
+        "animationSummaries": [
+          {
+            "name": "Armature|ArmatureAction",
+            "channels": 23,
+            "samplers": 23
+          },
+          {
+            "name": "Armature|Run",
+            "channels": 47,
+            "samplers": 47
+          },
+          {
+            "name": "Armature|Run_Left",
+            "channels": 45,
+            "samplers": 45
+          },
+          {
+            "name": "Armature|Run_Right",
+            "channels": 45,
+            "samplers": 45
+          },
+          {
+            "name": "Armature|Run_To_Stop",
+            "channels": 80,
+            "samplers": 80
+          },
+          {
+            "name": "Armature|Walk",
+            "channels": 44,
+            "samplers": 44
+          },
+          {
+            "name": "Armature|Walk_Left",
+            "channels": 46,
+            "samplers": 46
+          },
+          {
+            "name": "Armature|Walk_Right",
+            "channels": 44,
+            "samplers": 44
+          }
+        ],
+        "animationChannels": 374,
+        "imagesDetail": []
+      }
+    },
+    {
+      "id": "camel-source-gltf",
+      "family": "camel (dromedary)",
+      "kind": "glTF source set (scene.gltf + buffer + image)",
+      "path": ".taste-skill/assets/dromedary/scene.gltf",
+      "manifest": {
+        "source": "believable-mounts asset-manifest.md selected delivery + asset-inventory.json (source)",
+        "mainFile": {
+          "path": ".taste-skill/assets/dromedary/scene.gltf",
+          "exists": true,
+          "bytes": 310154,
+          "sha256": "35ee71f0448d845e21ea714218480aeba1cfd42d17c566aa780b5b94e8d39b0e",
+          "expectedBytes": 310154,
+          "bytesMatch": true,
+          "expectedSha256": "35ee71f0448d845e21ea714218480aeba1cfd42d17c566aa780b5b94e8d39b0e",
+          "hashMatch": true
+        },
+        "companionFiles": [
+          {
+            "path": ".taste-skill/assets/dromedary/scene.bin",
+            "exists": true,
+            "bytes": 428652,
+            "sha256": "9346b4bbd53b39853db164c24e9f4bcd266e3989ac5749b4d4b48ca5ac12ab33",
+            "expectedBytes": 428652,
+            "bytesMatch": true,
+            "expectedSha256": "9346b4bbd53b39853db164c24e9f4bcd266e3989ac5749b4d4b48ca5ac12ab33",
+            "hashMatch": true
+          },
+          {
+            "path": ".taste-skill/assets/dromedary/textures/camel1_baseColor.png",
+            "exists": true,
+            "bytes": 121461,
+            "sha256": "1f3f99f514fe83bd27058cb77acb28c7b2738bfea7fd76d6630c615d6bb2ec55",
+            "expectedBytes": 121461,
+            "bytesMatch": true,
+            "expectedSha256": "1f3f99f514fe83bd27058cb77acb28c7b2738bfea7fd76d6630c615d6bb2ec55",
+            "hashMatch": true
+          }
+        ],
+        "expectedTrianglesFromManifest": null
+      },
+      "rights": "CC BY 4.0 (publisher/supplied notice), planeta-elefante, Sketchfab Dromedary 3e1ddd35d0f045ab84177f6f68678ef3.",
+      "ownerAcceptanceClaimed": false,
+      "khronosValidatorApplicable": true,
+      "khronosValidatorRun": false,
+      "khronosGateSatisfied": false,
+      "structuralVerdict": "PASS",
+      "errorCount": 0,
+      "warningCount": 1,
+      "infoCount": 0,
+      "errors": [],
+      "warnings": [
+        {
+          "severity": "warning",
+          "code": "IMAGE_MIMETYPE_MISSING_URI",
+          "path": "$.images[0]",
+          "message": "uri image without mimeType (inferred from extension)",
+          "count": 1,
+          "examples": [
+            "$.images[0]"
+          ]
+        }
+      ],
+      "infos": [],
+      "container": {
+        "containerKind": "glTF",
+        "externalBuffers": [
+          428652
+        ]
+      },
+      "stats": {
+        "extensionsUsed": [],
+        "extensionsRequired": [],
+        "buffers": 1,
+        "bufferViews": 9,
+        "accessors": 691,
+        "meshes": 1,
+        "nodes": 47,
+        "skins": 1,
+        "materials": [
+          "camel1"
+        ],
+        "materialCount": 1,
+        "textures": 1,
+        "images": 1,
+        "animations": 5,
+        "scenes": 1,
+        "jointsPerSkin": [
+          39
+        ],
+        "vertexAccessorEntries": 2012,
+        "triangles": 3354,
+        "primitiveCounts": {
+          "points": 0,
+          "lines": 0,
+          "triangles": 3354
+        },
+        "degenerateTriangles": 0,
+        "positionBoundsComputed": {
+          "min": [
+            -0.4701455235481262,
+            -0.012263119220733643,
+            -1.3291910886764526
+          ],
+          "max": [
+            0.47016292810440063,
+            3.0322701930999756,
+            2.1283323764801025
+          ]
+        },
+        "nonUnitQuaternionNodes": 0,
+        "animationSummaries": [
+          {
+            "name": "Take 001",
+            "channels": 41,
+            "samplers": 41
+          },
+          {
+            "name": "Take 001_1",
+            "channels": 68,
+            "samplers": 68
+          },
+          {
+            "name": "Take 001_2",
+            "channels": 76,
+            "samplers": 76
+          },
+          {
+            "name": "Take 001_3",
+            "channels": 77,
+            "samplers": 77
+          },
+          {
+            "name": "Take 001_4",
+            "channels": 80,
+            "samplers": 80
+          }
+        ],
+        "animationChannels": 342,
+        "imagesDetail": [
+          {
+            "index": 0,
+            "name": null,
+            "mimeType": "image/png",
+            "sourceKind": "uri",
+            "uri": "textures/camel1_baseColor.png",
+            "bufferView": null,
+            "bytes": 121461,
+            "dimensions": [
+              512,
+              512
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "date-palm-2049-glb",
+      "family": "date palm",
+      "kind": "GLB",
+      "path": "openspec/changes/scene-craft/evidence/models/date-palm-2049.glb",
+      "manifest": {
+        "source": "openspec/changes/scene-craft/evidence/model-manifest.json id=date-palm-2049 (final)",
+        "mainFile": {
+          "path": "openspec/changes/scene-craft/evidence/models/date-palm-2049.glb",
+          "exists": true,
+          "bytes": 665832,
+          "sha256": "2a3c8590dde1a17c55ab578e17fbffc62cc3935413bc1f830af35a934a70c158",
+          "expectedBytes": 665832,
+          "bytesMatch": true,
+          "expectedSha256": "2a3c8590dde1a17c55ab578e17fbffc62cc3935413bc1f830af35a934a70c158",
+          "hashMatch": true
+        },
+        "companionFiles": [],
+        "expectedTrianglesFromManifest": 2049
+      },
+      "rights": "Creative Commons Attribution 4.0 per manifest; credit evolveduk (Sketchfab Date Palm 11acf710e6c149daa8d6fb8cdc5d087f).",
+      "ownerAcceptanceClaimed": false,
+      "khronosValidatorApplicable": true,
+      "khronosValidatorRun": false,
+      "khronosGateSatisfied": false,
+      "structuralVerdict": "PASS",
+      "errorCount": 0,
+      "warningCount": 1,
+      "infoCount": 0,
+      "errors": [],
+      "warnings": [
+        {
+          "severity": "warning",
+          "code": "EXTENSION_REQUIRED_LOADER_SUPPORT",
+          "path": "$.extensionsRequired",
+          "message": "extensionsRequired present: conforming loaders without support must reject; project-loader support for required extensions was not proven by this structural validator",
+          "count": 1,
+          "examples": [
+            "EXT_texture_webp"
+          ]
+        }
+      ],
+      "infos": [],
+      "container": {
+        "fileBytes": 665832,
+        "magic": "glTF",
+        "containerVersion": 2,
+        "headerLength": 665832,
+        "chunks": [
+          {
+            "offset": 12,
+            "type": "JSON",
+            "length": 7012
+          },
+          {
+            "offset": 7032,
+            "type": "BIN\u0000",
+            "length": 658792
+          }
+        ],
+        "binChunkBytes": 658792,
+        "containerKind": "GLB"
+      },
+      "stats": {
+        "extensionsUsed": [
+          "EXT_texture_webp"
+        ],
+        "extensionsRequired": [
+          "EXT_texture_webp"
+        ],
+        "buffers": 1,
+        "bufferViews": 17,
+        "accessors": 20,
+        "meshes": 4,
+        "nodes": 11,
+        "skins": 0,
+        "materials": [
+          "Tree_0Mat",
+          "Tree_1Mat",
+          "Tree_2Mat",
+          "Tree_3Mat"
+        ],
+        "materialCount": 4,
+        "textures": 12,
+        "images": 12,
+        "animations": 0,
+        "scenes": 1,
+        "jointsPerSkin": [],
+        "vertexAccessorEntries": 2048,
+        "triangles": 2049,
+        "primitiveCounts": {
+          "points": 0,
+          "lines": 0,
+          "triangles": 2049
+        },
+        "degenerateTriangles": 0,
+        "positionBoundsComputed": {
+          "min": [
+            -264.4289855957031,
+            0.0,
+            -248.9746856689453
+          ],
+          "max": [
+            281.4211730957031,
+            733.8759155273438,
+            272.36517333984375
+          ]
+        },
+        "nonUnitQuaternionNodes": 0,
+        "animationChannels": 0,
+        "imagesDetail": [
+          {
+            "index": 0,
+            "name": null,
+            "mimeType": "image/webp",
+            "sourceKind": "bufferView",
+            "uri": null,
+            "bufferView": 0,
+            "bytes": 116352,
+            "dimensions": [
+              512,
+              512
+            ]
+          },
+          {
+            "index": 1,
+            "name": null,
+            "mimeType": "image/webp",
+            "sourceKind": "bufferView",
+            "uri": null,
+            "bufferView": 1,
+            "bytes": 96308,
+            "dimensions": [
+              512,
+              512
+            ]
+          },
+          {
+            "index": 2,
+            "name": null,
+            "mimeType": "image/webp",
+            "sourceKind": "bufferView",
+            "uri": null,
+            "bufferView": 2,
+            "bytes": 47262,
+            "dimensions": [
+              512,
+              512
+            ]
+          },
+          {
+            "index": 3,
+            "name": null,
+            "mimeType": "image/webp",
+            "sourceKind": "bufferView",
+            "uri": null,
+            "bufferView": 3,
+            "bytes": 83714,
+            "dimensions": [
+              512,
+              512
+            ]
+          },
+          {
+            "index": 4,
+            "name": null,
+            "mimeType": "image/webp",
+            "sourceKind": "bufferView",
+            "uri": null,
+            "bufferView": 4,
+            "bytes": 15718,
+            "dimensions": [
+              512,
+              512
+            ]
+          },
+          {
+            "index": 5,
+            "name": null,
+            "mimeType": "image/webp",
+            "sourceKind": "bufferView",
+            "uri": null,
+            "bufferView": 5,
+            "bytes": 32398,
+            "dimensions": [
+              512,
+              512
+            ]
+          },
+          {
+            "index": 6,
+            "name": null,
+            "mimeType": "image/webp",
+            "sourceKind": "bufferView",
+            "uri": null,
+            "bufferView": 6,
+            "bytes": 60670,
+            "dimensions": [
+              512,
+              512
+            ]
+          },
+          {
+            "index": 7,
+            "name": null,
+            "mimeType": "image/webp",
+            "sourceKind": "bufferView",
+            "uri": null,
+            "bufferView": 7,
+            "bytes": 47720,
+            "dimensions": [
+              512,
+              512
+            ]
+          },
+          {
+            "index": 8,
+            "name": null,
+            "mimeType": "image/webp",
+            "sourceKind": "bufferView",
+            "uri": null,
+            "bufferView": 8,
+            "bytes": 34640,
+            "dimensions": [
+              512,
+              512
+            ]
+          },
+          {
+            "index": 9,
+            "name": null,
+            "mimeType": "image/webp",
+            "sourceKind": "bufferView",
+            "uri": null,
+            "bufferView": 9,
+            "bytes": 1884,
+            "dimensions": [
+              32,
+              512
+            ]
+          },
+          {
+            "index": 10,
+            "name": null,
+            "mimeType": "image/webp",
+            "sourceKind": "bufferView",
+            "uri": null,
+            "bufferView": 10,
+            "bytes": 1832,
+            "dimensions": [
+              32,
+              512
+            ]
+          },
+          {
+            "index": 11,
+            "name": null,
+            "mimeType": "image/webp",
+            "sourceKind": "bufferView",
+            "uri": null,
+            "bufferView": 11,
+            "bytes": 1270,
+            "dimensions": [
+              32,
+              512
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "acacia-optimized-glb",
+      "family": "acacia",
+      "kind": "GLB",
+      "path": "openspec/changes/scene-craft/evidence/models/acacia-optimized.glb",
+      "manifest": {
+        "source": "openspec/changes/scene-craft/evidence/model-manifest.json id=acacia-optimized (final)",
+        "mainFile": {
+          "path": "openspec/changes/scene-craft/evidence/models/acacia-optimized.glb",
+          "exists": true,
+          "bytes": 199448,
+          "sha256": "38d3610deeb14c4a1e2652b55150d833e9b8cde8efd1ba9c67e66cc0cf8eb3ef",
+          "expectedBytes": 199448,
+          "bytesMatch": true,
+          "expectedSha256": "38d3610deeb14c4a1e2652b55150d833e9b8cde8efd1ba9c67e66cc0cf8eb3ef",
+          "hashMatch": true
+        },
+        "companionFiles": [],
+        "expectedTrianglesFromManifest": 1644
+      },
+      "rights": "Creative Commons Attribution per manifest (version not stated there); credit Poly by Google (poly.pizza/m/0j86RMO4kQC).",
+      "ownerAcceptanceClaimed": false,
+      "khronosValidatorApplicable": true,
+      "khronosValidatorRun": false,
+      "khronosGateSatisfied": false,
+      "structuralVerdict": "PASS",
+      "errorCount": 0,
+      "warningCount": 1,
+      "infoCount": 0,
+      "errors": [],
+      "warnings": [
+        {
+          "severity": "warning",
+          "code": "EXTENSION_REQUIRED_LOADER_SUPPORT",
+          "path": "$.extensionsRequired",
+          "message": "extensionsRequired present: conforming loaders without support must reject; project-loader support for required extensions was not proven by this structural validator",
+          "count": 1,
+          "examples": [
+            "EXT_texture_webp"
+          ]
+        }
+      ],
+      "infos": [],
+      "container": {
+        "fileBytes": 199448,
+        "magic": "glTF",
+        "containerVersion": 2,
+        "headerLength": 199448,
+        "chunks": [
+          {
+            "offset": 12,
+            "type": "JSON",
+            "length": 1572
+          },
+          {
+            "offset": 1592,
+            "type": "BIN\u0000",
+            "length": 197848
+          }
+        ],
+        "binChunkBytes": 197848,
+        "containerKind": "GLB"
+      },
+      "stats": {
+        "extensionsUsed": [
+          "EXT_texture_webp"
+        ],
+        "extensionsRequired": [
+          "EXT_texture_webp"
+        ],
+        "buffers": 1,
+        "bufferViews": 3,
+        "accessors": 4,
+        "meshes": 1,
+        "nodes": 1,
+        "skins": 0,
+        "materials": [
+          "Acacia_Mat"
+        ],
+        "materialCount": 1,
+        "textures": 1,
+        "images": 1,
+        "animations": 0,
+        "scenes": 1,
+        "jointsPerSkin": [],
+        "vertexAccessorEntries": 3687,
+        "triangles": 1644,
+        "primitiveCounts": {
+          "points": 0,
+          "lines": 0,
+          "triangles": 1644
+        },
+        "degenerateTriangles": 0,
+        "positionBoundsComputed": {
+          "min": [
+            -11.658644676208496,
+            -0.0077749998308718204,
+            -6.379499912261963
+          ],
+          "max": [
+            11.658644676208496,
+            10.195924758911133,
+            6.379499912261963
+          ]
+        },
+        "nonUnitQuaternionNodes": 0,
+        "animationChannels": 0,
+        "imagesDetail": [
+          {
+            "index": 0,
+            "name": "Acacia_BaseColor",
+            "mimeType": "image/webp",
+            "sourceKind": "bufferView",
+            "uri": null,
+            "bufferView": 0,
+            "bytes": 70000,
+            "dimensions": [
+              1024,
+              1024
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "goat-1804830-2000-stl",
+      "family": "goat",
+      "kind": "STL (binary)",
+      "path": "openspec/changes/scene-craft/evidence/models/goat-1804830-2000.stl",
+      "manifest": {
+        "source": "scene-craft evidence/model-manifest.json id=goat-1804830-2000 (final)",
+        "mainFile": {
+          "path": "openspec/changes/scene-craft/evidence/models/goat-1804830-2000.stl",
+          "exists": true,
+          "bytes": 100084,
+          "sha256": "c7cdce9a8ef39167bf64548a84c2cb39de028833731bf283540fa555d782b457",
+          "expectedBytes": 100084,
+          "bytesMatch": true,
+          "expectedSha256": "c7cdce9a8ef39167bf64548a84c2cb39de028833731bf283540fa555d782b457",
+          "hashMatch": true
+        },
+        "companionFiles": [],
+        "expectedTrianglesFromManifest": 2000
+      },
+      "rights": "Owner approved personal/non-commercial project use per manifest. Listing https://www.printables.com/model/1804830-low-poly-goat could not be re-fetched in that pass (HTTP 403); re-check licence before any public distribution. NOT cleared by this validator.",
+      "ownerAcceptanceClaimed": false,
+      "khronosValidatorApplicable": false,
+      "khronosValidatorRun": false,
+      "khronosGateSatisfied": false,
+      "structuralVerdict": "PASS",
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "errors": [],
+      "warnings": [],
+      "infos": [],
+      "container": {
+        "containerKind": "STL",
+        "fileBytes": 100084,
+        "declaredTriangleCount": 2000,
+        "format": "binary",
+        "triangles": 2000,
+        "header80AsciiPreview": "Private scene-craft livestock decimation bench",
+        "attributeByteValues": [
+          0
+        ],
+        "weldedVertices": 1002,
+        "bounds": {
+          "min": [
+            -0.14098100364208221,
+            -0.5110679268836975,
+            0.00022097103646956384
+          ],
+          "max": [
+            0.1394670009613037,
+            0.4723120331764221,
+            0.8750410079956055
+          ]
+        },
+        "signedVolume": 0.04757846758331958,
+        "watertightByEdgeCount": true,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "directedInconsistentEdges": 0,
+        "connectedComponentsBySharedEdge": 1,
+        "degenerateTriangles": 0,
+        "zeroStoredNormals": 0,
+        "storedNormalLengthDeviations": 0,
+        "storedNormalDirectionMismatches": 0,
+        "nonFiniteVertexCoordinates": 0,
+        "nonFiniteStoredNormals": 0
+      },
+      "stats": {
+        "fileBytes": 100084,
+        "declaredTriangleCount": 2000,
+        "format": "binary",
+        "triangles": 2000,
+        "header80AsciiPreview": "Private scene-craft livestock decimation bench",
+        "attributeByteValues": [
+          0
+        ],
+        "weldedVertices": 1002,
+        "bounds": {
+          "min": [
+            -0.14098100364208221,
+            -0.5110679268836975,
+            0.00022097103646956384
+          ],
+          "max": [
+            0.1394670009613037,
+            0.4723120331764221,
+            0.8750410079956055
+          ]
+        },
+        "signedVolume": 0.04757846758331958,
+        "watertightByEdgeCount": true,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "directedInconsistentEdges": 0,
+        "connectedComponentsBySharedEdge": 1,
+        "degenerateTriangles": 0,
+        "zeroStoredNormals": 0,
+        "storedNormalLengthDeviations": 0,
+        "storedNormalDirectionMismatches": 0,
+        "nonFiniteVertexCoordinates": 0,
+        "nonFiniteStoredNormals": 0
+      }
+    },
+    {
+      "id": "sheep-1804831-2000-stl",
+      "family": "sheep",
+      "kind": "STL (binary)",
+      "path": "openspec/changes/scene-craft/evidence/models/sheep-1804831-2000.stl",
+      "manifest": {
+        "source": "scene-craft evidence/model-manifest.json id=sheep-1804831-2000 (final)",
+        "mainFile": {
+          "path": "openspec/changes/scene-craft/evidence/models/sheep-1804831-2000.stl",
+          "exists": true,
+          "bytes": 100084,
+          "sha256": "ed8ecb2d84f733c77cf2b52098dd01041cf42f61c1e79c770a3bfd3ea6fc77e9",
+          "expectedBytes": 100084,
+          "bytesMatch": true,
+          "expectedSha256": "ed8ecb2d84f733c77cf2b52098dd01041cf42f61c1e79c770a3bfd3ea6fc77e9",
+          "hashMatch": true
+        },
+        "companionFiles": [],
+        "expectedTrianglesFromManifest": 2000
+      },
+      "rights": "Owner approved personal/non-commercial project use per manifest. Listing https://www.printables.com/model/1804831-low-poly-sheep could not be re-fetched in that pass (HTTP 403); re-check licence before any public distribution. NOT cleared by this validator.",
+      "ownerAcceptanceClaimed": false,
+      "khronosValidatorApplicable": false,
+      "khronosValidatorRun": false,
+      "khronosGateSatisfied": false,
+      "structuralVerdict": "PASS",
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "errors": [],
+      "warnings": [],
+      "infos": [],
+      "container": {
+        "containerKind": "STL",
+        "fileBytes": 100084,
+        "declaredTriangleCount": 2000,
+        "format": "binary",
+        "triangles": 2000,
+        "header80AsciiPreview": "Private scene-craft livestock decimation bench",
+        "attributeByteValues": [
+          0
+        ],
+        "weldedVertices": 1002,
+        "bounds": {
+          "min": [
+            -0.20111900568008423,
+            -0.5577439665794373,
+            0.00017401434888597578
+          ],
+          "max": [
+            0.20013800263404846,
+            0.5632350444793701,
+            0.8434180021286011
+          ]
+        },
+        "signedVolume": 0.12081283298457346,
+        "watertightByEdgeCount": true,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "directedInconsistentEdges": 0,
+        "connectedComponentsBySharedEdge": 1,
+        "degenerateTriangles": 0,
+        "zeroStoredNormals": 0,
+        "storedNormalLengthDeviations": 0,
+        "storedNormalDirectionMismatches": 0,
+        "nonFiniteVertexCoordinates": 0,
+        "nonFiniteStoredNormals": 0
+      },
+      "stats": {
+        "fileBytes": 100084,
+        "declaredTriangleCount": 2000,
+        "format": "binary",
+        "triangles": 2000,
+        "header80AsciiPreview": "Private scene-craft livestock decimation bench",
+        "attributeByteValues": [
+          0
+        ],
+        "weldedVertices": 1002,
+        "bounds": {
+          "min": [
+            -0.20111900568008423,
+            -0.5577439665794373,
+            0.00017401434888597578
+          ],
+          "max": [
+            0.20013800263404846,
+            0.5632350444793701,
+            0.8434180021286011
+          ]
+        },
+        "signedVolume": 0.12081283298457346,
+        "watertightByEdgeCount": true,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "directedInconsistentEdges": 0,
+        "connectedComponentsBySharedEdge": 1,
+        "degenerateTriangles": 0,
+        "zeroStoredNormals": 0,
+        "storedNormalLengthDeviations": 0,
+        "storedNormalDirectionMismatches": 0,
+        "nonFiniteVertexCoordinates": 0,
+        "nonFiniteStoredNormals": 0
+      }
+    }
+  ]
+}

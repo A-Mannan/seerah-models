@@ -1,0 +1,129 @@
+{
+  "mode": "masjid-expansion-arch",
+  "rows": [
+    {
+      "era": 6,
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "mosque/expansion-era6-arch-desktop.jpg",
+      "chamber": {
+        "inside": false,
+        "at": [
+          -10,
+          6,
+          20
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          -10,
+          5,
+          4.5
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "errors": []
+    },
+    {
+      "era": 9,
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "mosque/expansion-era9-arch-desktop.jpg",
+      "chamber": {
+        "inside": false,
+        "at": [
+          -10,
+          6,
+          20
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          -10,
+          5,
+          4.5
+        ],
+        "mode": "orbit",
+        "keepOut": 6
+      },
+      "errors": []
+    },
+    {
+      "era": 6,
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "mosque/expansion-era6-arch-portrait.jpg",
+      "chamber": {
+        "inside": false,
+        "at": [
+          -10,
+          6,
+          18
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          -10,
+          5,
+          4.5
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "errors": []
+    },
+    {
+      "era": 9,
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "mosque/expansion-era9-arch-portrait.jpg",
+      "chamber": {
+        "inside": false,
+        "at": [
+          -10,
+          6,
+          18
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          -10,
+          5,
+          4.5
+        ],
+        "mode": "orbit",
+        "keepOut": 6
+      },
+      "errors": []
+    }
+  ]
+}

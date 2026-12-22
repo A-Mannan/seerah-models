@@ -1,0 +1,22 @@
+[
+ {
+  "route": "khandaq",
+  "view": "desk",
+  "over": false,
+  "bar": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 64
+  },
+  "deck": {
+   "x": 0,
+   "y": 810,
+   "w": 1440,
+   "h": 90
+  },
+  "clippingLabels": 0,
+  "title": "\n    \n      \n      khandaq الخندق· the battle\n    \n  ",
+  "errors": 0
+ }
+]

@@ -1,0 +1,218 @@
+{
+  "mode": "rerun71-terrain-before",
+  "builderSha256": "68522b2a0be0acad05e233c63047e41217c5c4a7549d2867401f6074d7aff491",
+  "probeSha256": "3a43820d034121261defe4ec5355711816d29a62121b230ed2d922c17b87e7d7",
+  "head": "f184ffd394e73e06d184322331820478ea4e8393",
+  "engineSha256": "89172848acfe91c7575f156366b93d24a441e3290c06665f81e51c16adc40a5e",
+  "routes": {
+    "hijrah": {
+      "sourceSha256": "80cfe7f3005fa8a073a1bea855514ef92fe27ba425be94987ad705173db73817",
+      "rows": [
+        {
+          "shot": "thawr",
+          "viewport": {
+            "id": "desk",
+            "width": 1440,
+            "height": 900,
+            "mobile": false
+          },
+          "plate": "acceptance/rerun71-terrain-before-hijrah-thawr-desk.jpg",
+          "camera": {
+            "p": [
+              90,
+              31.17032884730525,
+              340
+            ],
+            "l": [
+              172,
+              118.97485460162414,
+              418
+            ]
+          },
+          "render": {
+            "calls": 22,
+            "tris": 537482,
+            "geoms": 31
+          },
+          "trees": null,
+          "stones": [],
+          "ridges": {
+            "meshes": 4,
+            "uniqueTris": [
+              720
+            ],
+            "samples": [
+              {
+                "pos": [
+                  150,
+                  68.69339254438503,
+                  424
+                ],
+                "scale": [
+                  62,
+                  50,
+                  34.1
+                ],
+                "tris": 720,
+                "geoVerts": 2160,
+                "geoUuid": "A34759CF-2FD8-4F77-B4EE-4FB691393C96"
+              },
+              {
+                "pos": [
+                  190,
+                  73.57990897835593,
+                  428
+                ],
+                "scale": [
+                  56,
+                  56,
+                  30.800000000000004
+                ],
+                "tris": 720,
+                "geoVerts": 2160,
+                "geoUuid": "A34759CF-2FD8-4F77-B4EE-4FB691393C96"
+              },
+              {
+                "pos": [
+                  198,
+                  71.34332646230757,
+                  404
+                ],
+                "scale": [
+                  42,
+                  34,
+                  23.1
+                ],
+                "tris": 720,
+                "geoVerts": 2160,
+                "geoUuid": "A34759CF-2FD8-4F77-B4EE-4FB691393C96"
+              },
+              {
+                "pos": [
+                  132,
+                  37.44428466089802,
+                  398
+                ],
+                "scale": [
+                  36,
+                  26,
+                  19.8
+                ],
+                "tris": 720,
+                "geoVerts": 2160,
+                "geoUuid": "A34759CF-2FD8-4F77-B4EE-4FB691393C96"
+              }
+            ]
+          },
+          "placements": {
+            "scrub": [],
+            "reeds": []
+          },
+          "consoleErrors": []
+        },
+        {
+          "shot": "thawr",
+          "viewport": {
+            "id": "phone",
+            "width": 390,
+            "height": 844,
+            "mobile": true
+          },
+          "plate": "acceptance/rerun71-terrain-before-hijrah-thawr-phone.jpg",
+          "camera": {
+            "p": [
+              90,
+              31.17032884730525,
+              340
+            ],
+            "l": [
+              172,
+              118.97485460162414,
+              418
+            ]
+          },
+          "render": {
+            "calls": 23,
+            "tris": 350484,
+            "geoms": 29
+          },
+          "trees": null,
+          "stones": [],
+          "ridges": {
+            "meshes": 4,
+            "uniqueTris": [
+              720
+            ],
+            "samples": [
+              {
+                "pos": [
+                  150,
+                  68.69339254438503,
+                  424
+                ],
+                "scale": [
+                  62,
+                  50,
+                  34.1
+                ],
+                "tris": 720,
+                "geoVerts": 2160,
+                "geoUuid": "F1B5D765-BCEC-4FB0-83CA-C24F5FD4F47F"
+              },
+              {
+                "pos": [
+                  190,
+                  73.57990897835593,
+                  428
+                ],
+                "scale": [
+                  56,
+                  56,
+                  30.800000000000004
+                ],
+                "tris": 720,
+                "geoVerts": 2160,
+                "geoUuid": "F1B5D765-BCEC-4FB0-83CA-C24F5FD4F47F"
+              },
+              {
+                "pos": [
+                  198,
+                  71.34332646230757,
+                  404
+                ],
+                "scale": [
+                  42,
+                  34,
+                  23.1
+                ],
+                "tris": 720,
+                "geoVerts": 2160,
+                "geoUuid": "F1B5D765-BCEC-4FB0-83CA-C24F5FD4F47F"
+              },
+              {
+                "pos": [
+                  132,
+                  37.44428466089802,
+                  398
+                ],
+                "scale": [
+                  36,
+                  26,
+                  19.8
+                ],
+                "tris": 720,
+                "geoVerts": 2160,
+                "geoUuid": "F1B5D765-BCEC-4FB0-83CA-C24F5FD4F47F"
+              }
+            ]
+          },
+          "placements": {
+            "scrub": [],
+            "reeds": []
+          },
+          "consoleErrors": []
+        }
+      ]
+    }
+  }
+}

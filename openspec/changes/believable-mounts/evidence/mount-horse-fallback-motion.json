@@ -1,0 +1,1873 @@
+{
+  "generatedFor": "scene-craft 8.4 fallback motion and attachments",
+  "kind": "horse",
+  "cases": [
+    {
+      "id": "idle",
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "mount-horse-fallback-idle-desktop.png",
+      "turnedHeadingOnly": false,
+      "metrics": {
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "horse",
+          "mesh": "HorseGeneratedSkin",
+          "vertices": 3089,
+          "triangles": 6030,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "sink"
+          ],
+          "active": "idle",
+          "time": 0,
+          "distance": 0,
+          "speed": 0,
+          "terrainPitch": 0.05891,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 0.047,
+              "z": 0.636,
+              "ground": 0.059,
+              "footY": 0.0588,
+              "err": -0.0001,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": 0.424,
+              "z": 0.477,
+              "ground": 0.053,
+              "footY": 0.053,
+              "err": -0.0001,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": -0.458,
+              "z": -0.555,
+              "ground": -0.015,
+              "footY": -0.0119,
+              "err": 0.0029,
+              "reached": true,
+              "extend": 0.0168
+            },
+            {
+              "leg": "HR",
+              "x": -0.08,
+              "z": -0.714,
+              "ground": -0.012,
+              "footY": -0.0095,
+              "err": 0.0029,
+              "reached": true,
+              "extend": 0.007
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.0029,
+          "rest": false,
+          "rider": true,
+          "tack": true,
+          "reins": 2,
+          "staticMergeSafe": true
+        },
+        "rider": {
+          "parent": "horseSeat",
+          "seatGap": 0,
+          "reins": [
+            {
+              "side": "L",
+              "bit": 2.4670771007465903e-8,
+              "hand": 5.023019224065535e-8
+            },
+            {
+              "side": "R",
+              "bit": 6.771534888522116e-8,
+              "hand": 3.9021310542596325e-8
+            }
+          ],
+          "faceless": true
+        }
+      },
+      "consoleErrors": []
+    },
+    {
+      "id": "walk",
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "mount-horse-fallback-walk-desktop.png",
+      "turnedHeadingOnly": false,
+      "metrics": {
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "horse",
+          "mesh": "HorseGeneratedSkin",
+          "vertices": 3089,
+          "triangles": 6030,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "sink"
+          ],
+          "active": "walk",
+          "time": 0.8614,
+          "distance": 0.8614,
+          "speed": 1.15,
+          "terrainPitch": 0.10007,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 0.174,
+              "z": 1.795,
+              "ground": 0.204,
+              "footY": 0.2142,
+              "err": 0.0097,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": 0.346,
+              "z": 1.153,
+              "ground": 0.119,
+              "footY": 0.1191,
+              "err": -0.0001,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": -0.517,
+              "z": 0.167,
+              "ground": 0.015,
+              "footY": 0.0619,
+              "err": 0.0472,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HR",
+              "x": -0.043,
+              "z": 0.236,
+              "ground": 0.028,
+              "footY": 0.0277,
+              "err": -0.0001,
+              "reached": true,
+              "extend": 0
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.0472,
+          "rest": false,
+          "rider": true,
+          "tack": true,
+          "reins": 2,
+          "staticMergeSafe": true
+        },
+        "rider": {
+          "parent": "horseSeat",
+          "seatGap": 0,
+          "reins": [
+            {
+              "side": "L",
+              "bit": 1.0129276034435308e-8,
+              "hand": 2.354543107745198e-8
+            },
+            {
+              "side": "R",
+              "bit": 4.0012062577366265e-8,
+              "hand": 5.267225353949106e-8
+            }
+          ],
+          "faceless": true
+        }
+      },
+      "consoleErrors": []
+    },
+    {
+      "id": "gallop",
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "mount-horse-fallback-gallop-desktop.png",
+      "turnedHeadingOnly": false,
+      "metrics": {
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "horse",
+          "mesh": "HorseGeneratedSkin",
+          "vertices": 3089,
+          "triangles": 6030,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "sink"
+          ],
+          "active": "gallop",
+          "time": 1.533,
+          "distance": 1.533,
+          "speed": 2.4,
+          "terrainPitch": 0.12034,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 0.047,
+              "z": 2.165,
+              "ground": 0.253,
+              "footY": 0.2543,
+              "err": 0.0009,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": 0.326,
+              "z": 1.777,
+              "ground": 0.205,
+              "footY": 0.2056,
+              "err": 0.0009,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": -0.435,
+              "z": 1.035,
+              "ground": 0.09,
+              "footY": 0.2265,
+              "err": 0.1363,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HR",
+              "x": -0.002,
+              "z": 1.006,
+              "ground": 0.095,
+              "footY": 0.1898,
+              "err": 0.0946,
+              "reached": true,
+              "extend": 0
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.1363,
+          "rest": false,
+          "rider": true,
+          "tack": true,
+          "reins": 2,
+          "staticMergeSafe": true
+        },
+        "rider": {
+          "parent": "horseSeat",
+          "seatGap": 0,
+          "reins": [
+            {
+              "side": "L",
+              "bit": 9.087944245937593e-9,
+              "hand": 4.662048385278601e-9
+            },
+            {
+              "side": "R",
+              "bit": 1.549539758857113e-8,
+              "hand": 5.34151441346971e-9
+            }
+          ],
+          "faceless": true
+        }
+      },
+      "consoleErrors": []
+    },
+    {
+      "id": "turn",
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "mount-horse-fallback-turn-desktop.png",
+      "turnedHeadingOnly": true,
+      "metrics": {
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "horse",
+          "mesh": "HorseGeneratedSkin",
+          "vertices": 3089,
+          "triangles": 6030,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "sink"
+          ],
+          "active": "walk",
+          "time": 0.8614,
+          "distance": 0.8614,
+          "speed": 1.15,
+          "terrainPitch": 0.08136,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 0.565,
+              "z": 1.628,
+              "ground": 0.188,
+              "footY": 0.1971,
+              "err": 0.0094,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": 0.439,
+              "z": 0.974,
+              "ground": 0.1,
+              "footY": 0.0997,
+              "err": -0.0003,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": -0.769,
+              "z": 0.46,
+              "ground": 0.029,
+              "footY": 0.0764,
+              "err": 0.047,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HR",
+              "x": -0.312,
+              "z": 0.316,
+              "ground": 0.028,
+              "footY": 0.0305,
+              "err": 0.0028,
+              "reached": true,
+              "extend": 0.014
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.047,
+          "rest": false,
+          "rider": true,
+          "tack": true,
+          "reins": 2,
+          "staticMergeSafe": true
+        },
+        "rider": {
+          "parent": "horseSeat",
+          "seatGap": 0,
+          "reins": [
+            {
+              "side": "L",
+              "bit": 1.0129275889973697e-8,
+              "hand": 2.354543094625491e-8
+            },
+            {
+              "side": "R",
+              "bit": 4.001206300419259e-8,
+              "hand": 5.2672253552813057e-8
+            }
+          ],
+          "faceless": true
+        }
+      },
+      "consoleErrors": []
+    },
+    {
+      "id": "gallop-turn",
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "mount-horse-fallback-gallop-turn-desktop.png",
+      "turnedHeadingOnly": true,
+      "metrics": {
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "horse",
+          "mesh": "HorseGeneratedSkin",
+          "vertices": 3089,
+          "triangles": 6030,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "sink"
+          ],
+          "active": "gallop",
+          "time": 1.533,
+          "distance": 1.533,
+          "speed": 2.4,
+          "terrainPitch": 0.08197,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": -0.562,
+              "z": 1.835,
+              "ground": 0.196,
+              "footY": 0.1953,
+              "err": -0.0009,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": -0.091,
+              "z": 1.93,
+              "ground": 0.219,
+              "footY": 0.2177,
+              "err": -0.0009,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": 0.28,
+              "z": 0.934,
+              "ground": 0.093,
+              "footY": 0.2273,
+              "err": 0.1348,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HR",
+              "x": 0.483,
+              "z": 1.316,
+              "ground": 0.143,
+              "footY": 0.2356,
+              "err": 0.093,
+              "reached": true,
+              "extend": 0
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.1348,
+          "rest": false,
+          "rider": true,
+          "tack": true,
+          "reins": 2,
+          "staticMergeSafe": true
+        },
+        "rider": {
+          "parent": "horseSeat",
+          "seatGap": 0,
+          "reins": [
+            {
+              "side": "L",
+              "bit": 9.087944621487536e-9,
+              "hand": 4.662048470825751e-9
+            },
+            {
+              "side": "R",
+              "bit": 1.54953971379612e-8,
+              "hand": 5.341514147494279e-9
+            }
+          ],
+          "faceless": true
+        }
+      },
+      "consoleErrors": []
+    },
+    {
+      "id": "reduced",
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "mount-horse-fallback-reduced-desktop.png",
+      "turnedHeadingOnly": false,
+      "metrics": {
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "horse",
+          "mesh": "HorseGeneratedSkin",
+          "vertices": 3089,
+          "triangles": 6030,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "sink"
+          ],
+          "active": "idle",
+          "time": 1.533,
+          "distance": 1.533,
+          "speed": 2.4,
+          "terrainPitch": 0.12034,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 0.047,
+              "z": 2.165,
+              "ground": 0.253,
+              "footY": 0.2531,
+              "err": -0.0003,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": 0.424,
+              "z": 2.007,
+              "ground": 0.239,
+              "footY": 0.239,
+              "err": -0.0003,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": -0.458,
+              "z": 0.981,
+              "ground": 0.084,
+              "footY": 0.0864,
+              "err": 0.0028,
+              "reached": true,
+              "extend": 0.0289
+            },
+            {
+              "leg": "HR",
+              "x": -0.08,
+              "z": 0.823,
+              "ground": 0.074,
+              "footY": 0.0768,
+              "err": 0.0027,
+              "reached": true,
+              "extend": 0.02
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.0028,
+          "rest": false,
+          "rider": true,
+          "tack": true,
+          "reins": 2,
+          "staticMergeSafe": true
+        },
+        "rider": {
+          "parent": "horseSeat",
+          "seatGap": 0,
+          "reins": [
+            {
+              "side": "L",
+              "bit": 6.571311287974935e-8,
+              "hand": 2.941393160412944e-8
+            },
+            {
+              "side": "R",
+              "bit": 5.7434954052169265e-8,
+              "hand": 1.4091798189069162e-8
+            }
+          ],
+          "faceless": true
+        }
+      },
+      "consoleErrors": []
+    },
+    {
+      "id": "idle",
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "mount-horse-fallback-idle-portrait.png",
+      "turnedHeadingOnly": false,
+      "metrics": {
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "horse",
+          "mesh": "HorseGeneratedSkin",
+          "vertices": 3089,
+          "triangles": 6030,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "sink"
+          ],
+          "active": "idle",
+          "time": 0,
+          "distance": 0,
+          "speed": 0,
+          "terrainPitch": 0.05891,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 0.047,
+              "z": 0.636,
+              "ground": 0.059,
+              "footY": 0.0588,
+              "err": -0.0001,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": 0.424,
+              "z": 0.477,
+              "ground": 0.053,
+              "footY": 0.053,
+              "err": -0.0001,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": -0.458,
+              "z": -0.555,
+              "ground": -0.015,
+              "footY": -0.0119,
+              "err": 0.0029,
+              "reached": true,
+              "extend": 0.0168
+            },
+            {
+              "leg": "HR",
+              "x": -0.08,
+              "z": -0.714,
+              "ground": -0.012,
+              "footY": -0.0095,
+              "err": 0.0029,
+              "reached": true,
+              "extend": 0.007
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.0029,
+          "rest": false,
+          "rider": true,
+          "tack": true,
+          "reins": 2,
+          "staticMergeSafe": true
+        },
+        "rider": {
+          "parent": "horseSeat",
+          "seatGap": 0,
+          "reins": [
+            {
+              "side": "L",
+              "bit": 2.4670771007465903e-8,
+              "hand": 5.023019224065535e-8
+            },
+            {
+              "side": "R",
+              "bit": 6.771534888522116e-8,
+              "hand": 3.9021310542596325e-8
+            }
+          ],
+          "faceless": true
+        }
+      },
+      "consoleErrors": []
+    },
+    {
+      "id": "walk",
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "mount-horse-fallback-walk-portrait.png",
+      "turnedHeadingOnly": false,
+      "metrics": {
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "horse",
+          "mesh": "HorseGeneratedSkin",
+          "vertices": 3089,
+          "triangles": 6030,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "sink"
+          ],
+          "active": "walk",
+          "time": 0.8614,
+          "distance": 0.8614,
+          "speed": 1.15,
+          "terrainPitch": 0.10007,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 0.174,
+              "z": 1.795,
+              "ground": 0.204,
+              "footY": 0.2142,
+              "err": 0.0097,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": 0.346,
+              "z": 1.153,
+              "ground": 0.119,
+              "footY": 0.1191,
+              "err": -0.0001,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": -0.517,
+              "z": 0.167,
+              "ground": 0.015,
+              "footY": 0.0619,
+              "err": 0.0472,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HR",
+              "x": -0.043,
+              "z": 0.236,
+              "ground": 0.028,
+              "footY": 0.0277,
+              "err": -0.0001,
+              "reached": true,
+              "extend": 0
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.0472,
+          "rest": false,
+          "rider": true,
+          "tack": true,
+          "reins": 2,
+          "staticMergeSafe": true
+        },
+        "rider": {
+          "parent": "horseSeat",
+          "seatGap": 0,
+          "reins": [
+            {
+              "side": "L",
+              "bit": 1.0129276034435308e-8,
+              "hand": 2.354543107745198e-8
+            },
+            {
+              "side": "R",
+              "bit": 4.0012062577366265e-8,
+              "hand": 5.267225353949106e-8
+            }
+          ],
+          "faceless": true
+        }
+      },
+      "consoleErrors": []
+    },
+    {
+      "id": "gallop",
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "mount-horse-fallback-gallop-portrait.png",
+      "turnedHeadingOnly": false,
+      "metrics": {
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "horse",
+          "mesh": "HorseGeneratedSkin",
+          "vertices": 3089,
+          "triangles": 6030,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "sink"
+          ],
+          "active": "gallop",
+          "time": 1.533,
+          "distance": 1.533,
+          "speed": 2.4,
+          "terrainPitch": 0.12034,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 0.047,
+              "z": 2.165,
+              "ground": 0.253,
+              "footY": 0.2543,
+              "err": 0.0009,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": 0.326,
+              "z": 1.777,
+              "ground": 0.205,
+              "footY": 0.2056,
+              "err": 0.0009,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": -0.435,
+              "z": 1.035,
+              "ground": 0.09,
+              "footY": 0.2265,
+              "err": 0.1363,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HR",
+              "x": -0.002,
+              "z": 1.006,
+              "ground": 0.095,
+              "footY": 0.1898,
+              "err": 0.0946,
+              "reached": true,
+              "extend": 0
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.1363,
+          "rest": false,
+          "rider": true,
+          "tack": true,
+          "reins": 2,
+          "staticMergeSafe": true
+        },
+        "rider": {
+          "parent": "horseSeat",
+          "seatGap": 0,
+          "reins": [
+            {
+              "side": "L",
+              "bit": 9.087944245937593e-9,
+              "hand": 4.662048385278601e-9
+            },
+            {
+              "side": "R",
+              "bit": 1.549539758857113e-8,
+              "hand": 5.34151441346971e-9
+            }
+          ],
+          "faceless": true
+        }
+      },
+      "consoleErrors": []
+    },
+    {
+      "id": "turn",
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "mount-horse-fallback-turn-portrait.png",
+      "turnedHeadingOnly": true,
+      "metrics": {
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "horse",
+          "mesh": "HorseGeneratedSkin",
+          "vertices": 3089,
+          "triangles": 6030,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "sink"
+          ],
+          "active": "walk",
+          "time": 0.8614,
+          "distance": 0.8614,
+          "speed": 1.15,
+          "terrainPitch": 0.08136,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 0.565,
+              "z": 1.628,
+              "ground": 0.188,
+              "footY": 0.1971,
+              "err": 0.0094,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": 0.439,
+              "z": 0.974,
+              "ground": 0.1,
+              "footY": 0.0997,
+              "err": -0.0003,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": -0.769,
+              "z": 0.46,
+              "ground": 0.029,
+              "footY": 0.0764,
+              "err": 0.047,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HR",
+              "x": -0.312,
+              "z": 0.316,
+              "ground": 0.028,
+              "footY": 0.0305,
+              "err": 0.0028,
+              "reached": true,
+              "extend": 0.014
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.047,
+          "rest": false,
+          "rider": true,
+          "tack": true,
+          "reins": 2,
+          "staticMergeSafe": true
+        },
+        "rider": {
+          "parent": "horseSeat",
+          "seatGap": 0,
+          "reins": [
+            {
+              "side": "L",
+              "bit": 1.0129275889973697e-8,
+              "hand": 2.354543094625491e-8
+            },
+            {
+              "side": "R",
+              "bit": 4.001206300419259e-8,
+              "hand": 5.2672253552813057e-8
+            }
+          ],
+          "faceless": true
+        }
+      },
+      "consoleErrors": []
+    },
+    {
+      "id": "gallop-turn",
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "mount-horse-fallback-gallop-turn-portrait.png",
+      "turnedHeadingOnly": true,
+      "metrics": {
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "horse",
+          "mesh": "HorseGeneratedSkin",
+          "vertices": 3089,
+          "triangles": 6030,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "sink"
+          ],
+          "active": "gallop",
+          "time": 1.533,
+          "distance": 1.533,
+          "speed": 2.4,
+          "terrainPitch": 0.08197,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": -0.562,
+              "z": 1.835,
+              "ground": 0.196,
+              "footY": 0.1953,
+              "err": -0.0009,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": -0.091,
+              "z": 1.93,
+              "ground": 0.219,
+              "footY": 0.2177,
+              "err": -0.0009,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": 0.28,
+              "z": 0.934,
+              "ground": 0.093,
+              "footY": 0.2273,
+              "err": 0.1348,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HR",
+              "x": 0.483,
+              "z": 1.316,
+              "ground": 0.143,
+              "footY": 0.2356,
+              "err": 0.093,
+              "reached": true,
+              "extend": 0
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.1348,
+          "rest": false,
+          "rider": true,
+          "tack": true,
+          "reins": 2,
+          "staticMergeSafe": true
+        },
+        "rider": {
+          "parent": "horseSeat",
+          "seatGap": 0,
+          "reins": [
+            {
+              "side": "L",
+              "bit": 9.087944621487536e-9,
+              "hand": 4.662048470825751e-9
+            },
+            {
+              "side": "R",
+              "bit": 1.54953971379612e-8,
+              "hand": 5.341514147494279e-9
+            }
+          ],
+          "faceless": true
+        }
+      },
+      "consoleErrors": []
+    },
+    {
+      "id": "reduced",
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "mount-horse-fallback-reduced-portrait.png",
+      "turnedHeadingOnly": false,
+      "metrics": {
+        "info": {
+          "source": "generated",
+          "version": "original-mount-v2",
+          "kind": "horse",
+          "mesh": "HorseGeneratedSkin",
+          "vertices": 3089,
+          "triangles": 6030,
+          "bones": 18,
+          "clips": [
+            "idle",
+            "walk",
+            "gallop",
+            "sink"
+          ],
+          "active": "idle",
+          "time": 1.533,
+          "distance": 1.533,
+          "speed": 2.4,
+          "terrainPitch": 0.12034,
+          "contacts": [
+            {
+              "leg": "FL",
+              "x": 0.047,
+              "z": 2.165,
+              "ground": 0.253,
+              "footY": 0.2531,
+              "err": -0.0003,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "FR",
+              "x": 0.424,
+              "z": 2.007,
+              "ground": 0.239,
+              "footY": 0.239,
+              "err": -0.0003,
+              "reached": true,
+              "extend": 0
+            },
+            {
+              "leg": "HL",
+              "x": -0.458,
+              "z": 0.981,
+              "ground": 0.084,
+              "footY": 0.0864,
+              "err": 0.0028,
+              "reached": true,
+              "extend": 0.0289
+            },
+            {
+              "leg": "HR",
+              "x": -0.08,
+              "z": 0.823,
+              "ground": 0.074,
+              "footY": 0.0768,
+              "err": 0.0027,
+              "reached": true,
+              "extend": 0.02
+            }
+          ],
+          "reachedAll": true,
+          "maxContactErr": 0.0028,
+          "rest": false,
+          "rider": true,
+          "tack": true,
+          "reins": 2,
+          "staticMergeSafe": true
+        },
+        "rider": {
+          "parent": "horseSeat",
+          "seatGap": 0,
+          "reins": [
+            {
+              "side": "L",
+              "bit": 6.571311287974935e-8,
+              "hand": 2.941393160412944e-8
+            },
+            {
+              "side": "R",
+              "bit": 5.7434954052169265e-8,
+              "hand": 1.4091798189069162e-8
+            }
+          ],
+          "faceless": true
+        }
+      },
+      "consoleErrors": []
+    }
+  ],
+  "speedChecks": [
+    {
+      "gait": "walk",
+      "rate": 0.5,
+      "repeat": true,
+      "info": {
+        "source": "generated",
+        "version": "original-mount-v2",
+        "kind": "horse",
+        "mesh": "HorseGeneratedSkin",
+        "vertices": 3089,
+        "triangles": 6030,
+        "bones": 18,
+        "clips": [
+          "idle",
+          "walk",
+          "gallop",
+          "sink"
+        ],
+        "active": "walk",
+        "time": 0.8614,
+        "distance": 0.8614,
+        "speed": 0.575,
+        "terrainPitch": 0.10007,
+        "contacts": [
+          {
+            "leg": "FL",
+            "x": 0.047,
+            "z": 1.495,
+            "ground": 0.159,
+            "footY": 0.1587,
+            "err": -0.0003,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "FR",
+            "x": 0.424,
+            "z": 1.336,
+            "ground": 0.144,
+            "footY": 0.1441,
+            "err": -0.0003,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "HL",
+            "x": -0.458,
+            "z": 0.308,
+            "ground": 0.024,
+            "footY": 0.0272,
+            "err": 0.0027,
+            "reached": true,
+            "extend": 0.0063
+          },
+          {
+            "leg": "HR",
+            "x": -0.08,
+            "z": 0.15,
+            "ground": 0.022,
+            "footY": 0.0217,
+            "err": -0.0003,
+            "reached": true,
+            "extend": 0
+          }
+        ],
+        "reachedAll": true,
+        "maxContactErr": 0.0027,
+        "rest": false,
+        "rider": true,
+        "tack": true,
+        "reins": 2,
+        "staticMergeSafe": true
+      }
+    },
+    {
+      "gait": "walk",
+      "rate": 1,
+      "repeat": true,
+      "info": {
+        "source": "generated",
+        "version": "original-mount-v2",
+        "kind": "horse",
+        "mesh": "HorseGeneratedSkin",
+        "vertices": 3089,
+        "triangles": 6030,
+        "bones": 18,
+        "clips": [
+          "idle",
+          "walk",
+          "gallop",
+          "sink"
+        ],
+        "active": "walk",
+        "time": 0.8614,
+        "distance": 0.8614,
+        "speed": 1.15,
+        "terrainPitch": 0.10007,
+        "contacts": [
+          {
+            "leg": "FL",
+            "x": 0.047,
+            "z": 1.495,
+            "ground": 0.159,
+            "footY": 0.1587,
+            "err": -0.0003,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "FR",
+            "x": 0.424,
+            "z": 1.336,
+            "ground": 0.144,
+            "footY": 0.1441,
+            "err": -0.0003,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "HL",
+            "x": -0.458,
+            "z": 0.308,
+            "ground": 0.024,
+            "footY": 0.0272,
+            "err": 0.0027,
+            "reached": true,
+            "extend": 0.0063
+          },
+          {
+            "leg": "HR",
+            "x": -0.08,
+            "z": 0.15,
+            "ground": 0.022,
+            "footY": 0.0217,
+            "err": -0.0003,
+            "reached": true,
+            "extend": 0
+          }
+        ],
+        "reachedAll": true,
+        "maxContactErr": 0.0027,
+        "rest": false,
+        "rider": true,
+        "tack": true,
+        "reins": 2,
+        "staticMergeSafe": true
+      }
+    },
+    {
+      "gait": "walk",
+      "rate": 1.5,
+      "repeat": true,
+      "info": {
+        "source": "generated",
+        "version": "original-mount-v2",
+        "kind": "horse",
+        "mesh": "HorseGeneratedSkin",
+        "vertices": 3089,
+        "triangles": 6030,
+        "bones": 18,
+        "clips": [
+          "idle",
+          "walk",
+          "gallop",
+          "sink"
+        ],
+        "active": "walk",
+        "time": 0.8614,
+        "distance": 0.8614,
+        "speed": 1.725,
+        "terrainPitch": 0.10007,
+        "contacts": [
+          {
+            "leg": "FL",
+            "x": 0.047,
+            "z": 1.495,
+            "ground": 0.159,
+            "footY": 0.1587,
+            "err": -0.0003,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "FR",
+            "x": 0.424,
+            "z": 1.336,
+            "ground": 0.144,
+            "footY": 0.1441,
+            "err": -0.0003,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "HL",
+            "x": -0.458,
+            "z": 0.308,
+            "ground": 0.024,
+            "footY": 0.0272,
+            "err": 0.0027,
+            "reached": true,
+            "extend": 0.0063
+          },
+          {
+            "leg": "HR",
+            "x": -0.08,
+            "z": 0.15,
+            "ground": 0.022,
+            "footY": 0.0217,
+            "err": -0.0003,
+            "reached": true,
+            "extend": 0
+          }
+        ],
+        "reachedAll": true,
+        "maxContactErr": 0.0027,
+        "rest": false,
+        "rider": true,
+        "tack": true,
+        "reins": 2,
+        "staticMergeSafe": true
+      }
+    },
+    {
+      "gait": "walk",
+      "rate": 2,
+      "repeat": true,
+      "info": {
+        "source": "generated",
+        "version": "original-mount-v2",
+        "kind": "horse",
+        "mesh": "HorseGeneratedSkin",
+        "vertices": 3089,
+        "triangles": 6030,
+        "bones": 18,
+        "clips": [
+          "idle",
+          "walk",
+          "gallop",
+          "sink"
+        ],
+        "active": "walk",
+        "time": 0.8614,
+        "distance": 0.8614,
+        "speed": 2.3,
+        "terrainPitch": 0.10007,
+        "contacts": [
+          {
+            "leg": "FL",
+            "x": 0.047,
+            "z": 1.495,
+            "ground": 0.159,
+            "footY": 0.1587,
+            "err": -0.0003,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "FR",
+            "x": 0.424,
+            "z": 1.336,
+            "ground": 0.144,
+            "footY": 0.1441,
+            "err": -0.0003,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "HL",
+            "x": -0.458,
+            "z": 0.308,
+            "ground": 0.024,
+            "footY": 0.0272,
+            "err": 0.0027,
+            "reached": true,
+            "extend": 0.0063
+          },
+          {
+            "leg": "HR",
+            "x": -0.08,
+            "z": 0.15,
+            "ground": 0.022,
+            "footY": 0.0217,
+            "err": -0.0003,
+            "reached": true,
+            "extend": 0
+          }
+        ],
+        "reachedAll": true,
+        "maxContactErr": 0.0027,
+        "rest": false,
+        "rider": true,
+        "tack": true,
+        "reins": 2,
+        "staticMergeSafe": true
+      }
+    },
+    {
+      "gait": "gallop",
+      "rate": 0.5,
+      "repeat": true,
+      "info": {
+        "source": "generated",
+        "version": "original-mount-v2",
+        "kind": "horse",
+        "mesh": "HorseGeneratedSkin",
+        "vertices": 3089,
+        "triangles": 6030,
+        "bones": 18,
+        "clips": [
+          "idle",
+          "walk",
+          "gallop",
+          "sink"
+        ],
+        "active": "gallop",
+        "time": 1.533,
+        "distance": 1.533,
+        "speed": 1.2,
+        "terrainPitch": 0.12034,
+        "contacts": [
+          {
+            "leg": "FL",
+            "x": 0.047,
+            "z": 2.165,
+            "ground": 0.253,
+            "footY": 0.2527,
+            "err": -0.0006,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "FR",
+            "x": 0.424,
+            "z": 2.007,
+            "ground": 0.239,
+            "footY": 0.2387,
+            "err": -0.0006,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "HL",
+            "x": -0.458,
+            "z": 0.981,
+            "ground": 0.084,
+            "footY": 0.0831,
+            "err": -0.0006,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "HR",
+            "x": -0.08,
+            "z": 0.823,
+            "ground": 0.074,
+            "footY": 0.0734,
+            "err": -0.0006,
+            "reached": true,
+            "extend": 0
+          }
+        ],
+        "reachedAll": true,
+        "maxContactErr": 0.0006,
+        "rest": false,
+        "rider": true,
+        "tack": true,
+        "reins": 2,
+        "staticMergeSafe": true
+      }
+    },
+    {
+      "gait": "gallop",
+      "rate": 1,
+      "repeat": true,
+      "info": {
+        "source": "generated",
+        "version": "original-mount-v2",
+        "kind": "horse",
+        "mesh": "HorseGeneratedSkin",
+        "vertices": 3089,
+        "triangles": 6030,
+        "bones": 18,
+        "clips": [
+          "idle",
+          "walk",
+          "gallop",
+          "sink"
+        ],
+        "active": "gallop",
+        "time": 1.533,
+        "distance": 1.533,
+        "speed": 2.4,
+        "terrainPitch": 0.12034,
+        "contacts": [
+          {
+            "leg": "FL",
+            "x": 0.047,
+            "z": 2.165,
+            "ground": 0.253,
+            "footY": 0.2527,
+            "err": -0.0006,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "FR",
+            "x": 0.424,
+            "z": 2.007,
+            "ground": 0.239,
+            "footY": 0.2387,
+            "err": -0.0006,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "HL",
+            "x": -0.458,
+            "z": 0.981,
+            "ground": 0.084,
+            "footY": 0.0831,
+            "err": -0.0006,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "HR",
+            "x": -0.08,
+            "z": 0.823,
+            "ground": 0.074,
+            "footY": 0.0734,
+            "err": -0.0006,
+            "reached": true,
+            "extend": 0
+          }
+        ],
+        "reachedAll": true,
+        "maxContactErr": 0.0006,
+        "rest": false,
+        "rider": true,
+        "tack": true,
+        "reins": 2,
+        "staticMergeSafe": true
+      }
+    },
+    {
+      "gait": "gallop",
+      "rate": 1.5,
+      "repeat": true,
+      "info": {
+        "source": "generated",
+        "version": "original-mount-v2",
+        "kind": "horse",
+        "mesh": "HorseGeneratedSkin",
+        "vertices": 3089,
+        "triangles": 6030,
+        "bones": 18,
+        "clips": [
+          "idle",
+          "walk",
+          "gallop",
+          "sink"
+        ],
+        "active": "gallop",
+        "time": 1.533,
+        "distance": 1.533,
+        "speed": 3.6,
+        "terrainPitch": 0.12034,
+        "contacts": [
+          {
+            "leg": "FL",
+            "x": 0.047,
+            "z": 2.165,
+            "ground": 0.253,
+            "footY": 0.2527,
+            "err": -0.0006,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "FR",
+            "x": 0.424,
+            "z": 2.007,
+            "ground": 0.239,
+            "footY": 0.2387,
+            "err": -0.0006,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "HL",
+            "x": -0.458,
+            "z": 0.981,
+            "ground": 0.084,
+            "footY": 0.0831,
+            "err": -0.0006,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "HR",
+            "x": -0.08,
+            "z": 0.823,
+            "ground": 0.074,
+            "footY": 0.0734,
+            "err": -0.0006,
+            "reached": true,
+            "extend": 0
+          }
+        ],
+        "reachedAll": true,
+        "maxContactErr": 0.0006,
+        "rest": false,
+        "rider": true,
+        "tack": true,
+        "reins": 2,
+        "staticMergeSafe": true
+      }
+    },
+    {
+      "gait": "gallop",
+      "rate": 2,
+      "repeat": true,
+      "info": {
+        "source": "generated",
+        "version": "original-mount-v2",
+        "kind": "horse",
+        "mesh": "HorseGeneratedSkin",
+        "vertices": 3089,
+        "triangles": 6030,
+        "bones": 18,
+        "clips": [
+          "idle",
+          "walk",
+          "gallop",
+          "sink"
+        ],
+        "active": "gallop",
+        "time": 1.533,
+        "distance": 1.533,
+        "speed": 4.8,
+        "terrainPitch": 0.12034,
+        "contacts": [
+          {
+            "leg": "FL",
+            "x": 0.047,
+            "z": 2.165,
+            "ground": 0.253,
+            "footY": 0.2527,
+            "err": -0.0006,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "FR",
+            "x": 0.424,
+            "z": 2.007,
+            "ground": 0.239,
+            "footY": 0.2387,
+            "err": -0.0006,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "HL",
+            "x": -0.458,
+            "z": 0.981,
+            "ground": 0.084,
+            "footY": 0.0831,
+            "err": -0.0006,
+            "reached": true,
+            "extend": 0
+          },
+          {
+            "leg": "HR",
+            "x": -0.08,
+            "z": 0.823,
+            "ground": 0.074,
+            "footY": 0.0734,
+            "err": -0.0006,
+            "reached": true,
+            "extend": 0
+          }
+        ],
+        "reachedAll": true,
+        "maxContactErr": 0.0006,
+        "rest": false,
+        "rider": true,
+        "tack": true,
+        "reins": 2,
+        "staticMergeSafe": true
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "reducedMotion": {
+    "same": true,
+    "info": {
+      "source": "generated",
+      "version": "original-mount-v2",
+      "kind": "horse",
+      "mesh": "HorseGeneratedSkin",
+      "vertices": 3089,
+      "triangles": 6030,
+      "bones": 18,
+      "clips": [
+        "idle",
+        "walk",
+        "gallop",
+        "sink"
+      ],
+      "active": "idle",
+      "time": 4,
+      "distance": 1.533,
+      "speed": 2.4,
+      "terrainPitch": 0.12034,
+      "contacts": [
+        {
+          "leg": "FL",
+          "x": 0.047,
+          "z": 2.165,
+          "ground": 0.253,
+          "footY": 0.2531,
+          "err": -0.0003,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "FR",
+          "x": 0.424,
+          "z": 2.007,
+          "ground": 0.239,
+          "footY": 0.239,
+          "err": -0.0003,
+          "reached": true,
+          "extend": 0
+        },
+        {
+          "leg": "HL",
+          "x": -0.458,
+          "z": 0.981,
+          "ground": 0.084,
+          "footY": 0.0864,
+          "err": 0.0028,
+          "reached": true,
+          "extend": 0.0289
+        },
+        {
+          "leg": "HR",
+          "x": -0.08,
+          "z": 0.823,
+          "ground": 0.074,
+          "footY": 0.0768,
+          "err": 0.0027,
+          "reached": true,
+          "extend": 0.02
+        }
+      ],
+      "reachedAll": true,
+      "maxContactErr": 0.0028,
+      "rest": false,
+      "rider": true,
+      "tack": true,
+      "reins": 2,
+      "staticMergeSafe": true
+    }
+  }
+}

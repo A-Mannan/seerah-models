@@ -1,0 +1,3669 @@
+{
+  "mode": "before",
+  "sourceSha256": "90f07cc169ff6322d35796fe567c4785c13a2ed4c719c03158f3fb0d3e9788a1",
+  "engineSha256": "89172848acfe91c7575f156366b93d24a441e3290c06665f81e51c16adc40a5e",
+  "candidate": false,
+  "rows": [
+    {
+      "tSec": 15,
+      "beat": "bow",
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "actions/uhud-rest-before-bow-15-desktop.jpg",
+      "totalArchers": 50,
+      "arrived": 0,
+      "held": 10,
+      "sq4Min": 0.4949,
+      "sq4MinMenLegs": 0.4949,
+      "descentSupportMax": 0.6737,
+      "bow": {
+        "drawn": 15,
+        "handGrip": {
+          "min": 0.43818517770773924,
+          "max": 0.46473579200487597,
+          "mean": 0.4506080473347619
+        },
+        "justReleased": 0,
+        "justReleasedFromBow": null,
+        "liveArrows": 13
+      },
+      "khalid": {
+        "pos": [
+          78,
+          -0.002,
+          6
+        ],
+        "yaw": 3.1416,
+        "groundGap": 0.0089,
+        "legMin": -0.2753
+      },
+      "ikrimah": {
+        "pos": [
+          -56,
+          -0.001,
+          18
+        ],
+        "yaw": 3.1416,
+        "groundGap": 0.0081,
+        "legMin": -0.2468
+      },
+      "abdDar": {
+        "rotZ": 0,
+        "pos": [
+          -10,
+          0,
+          21.6
+        ],
+        "min": 0.0056
+      },
+      "assault": {
+        "pos": [
+          16,
+          0,
+          -4
+        ]
+      },
+      "prophetVisible": false,
+      "ring": [
+        {
+          "idx": 0,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 1,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 2,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 3,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 4,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 5,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 6,
+          "rotX": 0,
+          "min": null
+        }
+      ],
+      "raised": {
+        "visible": false,
+        "scaleY": 1,
+        "pos": [
+          17.6,
+          0.178,
+          -38.2
+        ],
+        "min": null
+      },
+      "musabPos": [
+        -26,
+        0,
+        -27.2
+      ],
+      "musabRotX": 0,
+      "calls": 112,
+      "tris": 2353590,
+      "labelSample": [
+        "Mount Uḥud",
+        "the archers’ hill",
+        "the Prophet’s station (PBUH)",
+        "al-Mihras · the water at the defile",
+        "the Quraysh camp",
+        "the Muslim camp",
+        "the graves of the martyrs · 70",
+        "Madinah · beyond the pass",
+        "the archers · 50 · ʻAbdullāh ibn Jubayr (RA)",
+        "hold the hill, whatever happens",
+        "40 leave the hill · 9 stay",
+        "Khalid wheels the empty hill"
+      ],
+      "honorificLabels": 9,
+      "labelCount": 26,
+      "consoleErrors": []
+    },
+    {
+      "tSec": 17,
+      "beat": "bow",
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "actions/uhud-rest-before-bow-17-desktop.jpg",
+      "totalArchers": 50,
+      "arrived": 0,
+      "held": 10,
+      "sq4Min": 0.4864,
+      "sq4MinMenLegs": 0.4864,
+      "descentSupportMax": 0.6556,
+      "bow": {
+        "drawn": 0,
+        "handGrip": null,
+        "justReleased": 5,
+        "justReleasedFromBow": {
+          "min": 0.618506198867011,
+          "max": 1.8617020153725974,
+          "mean": 1.3164057145420816
+        },
+        "liveArrows": 13
+      },
+      "khalid": {
+        "pos": [
+          78,
+          -0.002,
+          6
+        ],
+        "yaw": 3.1416,
+        "groundGap": 0.0085,
+        "legMin": -0.198
+      },
+      "ikrimah": {
+        "pos": [
+          -56,
+          0.001,
+          18
+        ],
+        "yaw": 3.1416,
+        "groundGap": 0.0108,
+        "legMin": -0.2712
+      },
+      "abdDar": {
+        "rotZ": 0,
+        "pos": [
+          -10,
+          0,
+          21.6
+        ],
+        "min": 0.0056
+      },
+      "assault": {
+        "pos": [
+          16,
+          0,
+          -4
+        ]
+      },
+      "prophetVisible": false,
+      "ring": [
+        {
+          "idx": 0,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 1,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 2,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 3,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 4,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 5,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 6,
+          "rotX": 0,
+          "min": null
+        }
+      ],
+      "raised": {
+        "visible": false,
+        "scaleY": 1,
+        "pos": [
+          17.6,
+          0.178,
+          -38.2
+        ],
+        "min": null
+      },
+      "musabPos": [
+        -26,
+        0,
+        -27.2
+      ],
+      "musabRotX": 0,
+      "calls": 121,
+      "tris": 2353846,
+      "labelSample": [
+        "Mount Uḥud",
+        "the archers’ hill",
+        "the Prophet’s station (PBUH)",
+        "al-Mihras · the water at the defile",
+        "the Quraysh camp",
+        "the Muslim camp",
+        "the graves of the martyrs · 70",
+        "Madinah · beyond the pass",
+        "the archers · 50 · ʻAbdullāh ibn Jubayr (RA)",
+        "hold the hill, whatever happens",
+        "40 leave the hill · 9 stay",
+        "Khalid wheels the empty hill"
+      ],
+      "honorificLabels": 9,
+      "labelCount": 26,
+      "consoleErrors": []
+    },
+    {
+      "tSec": 22,
+      "beat": "bowcharge",
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "actions/uhud-rest-before-bowcharge-22-desktop.jpg",
+      "totalArchers": 50,
+      "arrived": 0,
+      "held": 10,
+      "sq4Min": 0.4984,
+      "sq4MinMenLegs": 0.4984,
+      "descentSupportMax": 0.6615,
+      "bow": {
+        "drawn": 0,
+        "handGrip": null,
+        "justReleased": 0,
+        "justReleasedFromBow": null,
+        "liveArrows": 13
+      },
+      "khalid": {
+        "pos": [
+          73.325,
+          0.418,
+          11.61
+        ],
+        "yaw": 2.7676,
+        "groundGap": 0.0885,
+        "legMin": 0.0244
+      },
+      "ikrimah": {
+        "pos": [
+          -56,
+          -0.006,
+          18
+        ],
+        "yaw": 3.1416,
+        "groundGap": 0.0037,
+        "legMin": -0.2421
+      },
+      "abdDar": {
+        "rotZ": 0,
+        "pos": [
+          -9.953,
+          0,
+          19.54
+        ],
+        "min": -0.0359
+      },
+      "assault": {
+        "pos": [
+          16.03,
+          0,
+          -3.96
+        ]
+      },
+      "prophetVisible": false,
+      "ring": [
+        {
+          "idx": 0,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 1,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 2,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 3,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 4,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 5,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 6,
+          "rotX": 0,
+          "min": null
+        }
+      ],
+      "raised": {
+        "visible": false,
+        "scaleY": 1,
+        "pos": [
+          17.6,
+          0.178,
+          -38.2
+        ],
+        "min": null
+      },
+      "musabPos": [
+        -25.89,
+        0,
+        -26.09
+      ],
+      "musabRotX": 0.029,
+      "calls": 113,
+      "tris": 2352886,
+      "labelSample": [
+        "Mount Uḥud",
+        "the archers’ hill",
+        "the Prophet’s station (PBUH)",
+        "al-Mihras · the water at the defile",
+        "the Quraysh camp",
+        "the Muslim camp",
+        "the graves of the martyrs · 70",
+        "Madinah · beyond the pass",
+        "the archers · 50 · ʻAbdullāh ibn Jubayr (RA)",
+        "hold the hill, whatever happens",
+        "40 leave the hill · 9 stay",
+        "Khalid wheels the empty hill"
+      ],
+      "honorificLabels": 9,
+      "labelCount": 26,
+      "consoleErrors": []
+    },
+    {
+      "tSec": 44,
+      "beat": "wheel",
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "actions/uhud-rest-before-wheel-44-desktop.jpg",
+      "totalArchers": 50,
+      "arrived": 0,
+      "held": 10,
+      "sq4Min": 0.5041,
+      "sq4MinMenLegs": 0.5041,
+      "descentSupportMax": 0.7701,
+      "bow": {
+        "drawn": 15,
+        "handGrip": {
+          "min": 0.4511545068254343,
+          "max": 0.5739171963344174,
+          "mean": 0.5360888293898748
+        },
+        "justReleased": 0,
+        "justReleasedFromBow": null,
+        "liveArrows": 0
+      },
+      "khalid": {
+        "pos": [
+          76.128,
+          0.063,
+          -1.488
+        ],
+        "yaw": 1.8158,
+        "groundGap": 0.0666,
+        "legMin": -0.1285
+      },
+      "ikrimah": {
+        "pos": [
+          -55.706,
+          0.013,
+          17.632
+        ],
+        "yaw": 0.8961,
+        "groundGap": 0.0216,
+        "legMin": -0.4675
+      },
+      "abdDar": {
+        "rotZ": 1.22,
+        "pos": [
+          -9.929,
+          0.16,
+          27.852
+        ],
+        "min": -0.5871
+      },
+      "assault": {
+        "pos": [
+          17.97,
+          0.04,
+          12.28
+        ]
+      },
+      "prophetVisible": false,
+      "ring": [
+        {
+          "idx": 0,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 1,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 2,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 3,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 4,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 5,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 6,
+          "rotX": 0,
+          "min": null
+        }
+      ],
+      "raised": {
+        "visible": false,
+        "scaleY": 1,
+        "pos": [
+          17.6,
+          0.178,
+          -38.2
+        ],
+        "min": null
+      },
+      "musabPos": [
+        -26.94,
+        0.01,
+        -3.38
+      ],
+      "musabRotX": 0.071,
+      "calls": 120,
+      "tris": 2354406,
+      "labelSample": [
+        "Mount Uḥud",
+        "the archers’ hill",
+        "the Prophet’s station (PBUH)",
+        "al-Mihras · the water at the defile",
+        "the Quraysh camp",
+        "the Muslim camp",
+        "the graves of the martyrs · 70",
+        "Madinah · beyond the pass",
+        "the archers · 50 · ʻAbdullāh ibn Jubayr (RA)",
+        "hold the hill, whatever happens",
+        "40 leave the hill · 9 stay",
+        "Khalid wheels the empty hill"
+      ],
+      "honorificLabels": 9,
+      "labelCount": 26,
+      "consoleErrors": []
+    },
+    {
+      "tSec": 46.8,
+      "beat": "fallstart",
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "actions/uhud-rest-before-fallstart-46_8-desktop.jpg",
+      "totalArchers": 50,
+      "arrived": 0,
+      "held": 10,
+      "sq4Min": 0.5036,
+      "sq4MinMenLegs": 0.5036,
+      "descentSupportMax": 0.687,
+      "bow": {
+        "drawn": 0,
+        "handGrip": null,
+        "justReleased": 0,
+        "justReleasedFromBow": null,
+        "liveArrows": 0
+      },
+      "khalid": {
+        "pos": [
+          42.907,
+          0.322,
+          -33.909
+        ],
+        "yaw": 3.0419,
+        "groundGap": 0.0985,
+        "legMin": -0.0507
+      },
+      "ikrimah": {
+        "pos": [
+          -47.358,
+          0.281,
+          7.572
+        ],
+        "yaw": 0.588,
+        "groundGap": 0.1095,
+        "legMin": -0.0098
+      },
+      "abdDar": {
+        "rotZ": 0.181,
+        "pos": [
+          -9.952,
+          0.024,
+          16.081
+        ],
+        "min": -0.0654
+      },
+      "assault": {
+        "pos": [
+          16.47,
+          0.03,
+          -5.67
+        ]
+      },
+      "prophetVisible": true,
+      "ring": [
+        {
+          "idx": 0,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 1,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 2,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 3,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 4,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 5,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 6,
+          "rotX": 0,
+          "min": null
+        }
+      ],
+      "raised": {
+        "visible": false,
+        "scaleY": 1,
+        "pos": [
+          17.6,
+          0.178,
+          -38.2
+        ],
+        "min": null
+      },
+      "musabPos": [
+        -23.67,
+        0.03,
+        -16.46
+      ],
+      "musabRotX": 0.018,
+      "calls": 101,
+      "tris": 2352614,
+      "labelSample": [
+        "Mount Uḥud",
+        "the archers’ hill",
+        "the Prophet’s station (PBUH)",
+        "al-Mihras · the water at the defile",
+        "the Quraysh camp",
+        "the Muslim camp",
+        "the graves of the martyrs · 70",
+        "Madinah · beyond the pass",
+        "the archers · 50 · ʻAbdullāh ibn Jubayr (RA)",
+        "hold the hill, whatever happens",
+        "40 leave the hill · 9 stay",
+        "Khalid wheels the empty hill"
+      ],
+      "honorificLabels": 9,
+      "labelCount": 26,
+      "consoleErrors": []
+    },
+    {
+      "tSec": 48,
+      "beat": "fallmid",
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "actions/uhud-rest-before-fallmid-48-desktop.jpg",
+      "totalArchers": 50,
+      "arrived": 8,
+      "held": 10,
+      "sq4Min": 0.0692,
+      "sq4MinMenLegs": 0.0692,
+      "descentSupportMax": 0.6983,
+      "bow": {
+        "drawn": 5,
+        "handGrip": {
+          "min": 0.5715750414967103,
+          "max": 0.6105444222899018,
+          "mean": 0.6014553253544765
+        },
+        "justReleased": 5,
+        "justReleasedFromBow": null,
+        "liveArrows": 0
+      },
+      "khalid": {
+        "pos": [
+          28.24,
+          0.213,
+          -33.872
+        ],
+        "yaw": 3.433,
+        "groundGap": 0.0493,
+        "legMin": -0.2804
+      },
+      "ikrimah": {
+        "pos": [
+          -35.366,
+          0.024,
+          -0.254
+        ],
+        "yaw": 0.3805,
+        "groundGap": -0.0122,
+        "legMin": -0.0865
+      },
+      "abdDar": {
+        "rotZ": 0,
+        "pos": [
+          -10.057,
+          0,
+          13.184
+        ],
+        "min": -0.0678
+      },
+      "assault": {
+        "pos": [
+          16.07,
+          0.04,
+          -11.56
+        ]
+      },
+      "prophetVisible": true,
+      "ring": [
+        {
+          "idx": 0,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 1,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 2,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 3,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 4,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 5,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 6,
+          "rotX": 0,
+          "min": null
+        }
+      ],
+      "raised": {
+        "visible": false,
+        "scaleY": 1,
+        "pos": [
+          17.6,
+          0.178,
+          -38.2
+        ],
+        "min": null
+      },
+      "musabPos": [
+        -22.74,
+        0.01,
+        -19.69
+      ],
+      "musabRotX": -0.005,
+      "calls": 114,
+      "tris": 2362002,
+      "labelSample": [
+        "Mount Uḥud",
+        "the archers’ hill",
+        "the Prophet’s station (PBUH)",
+        "al-Mihras · the water at the defile",
+        "the Quraysh camp",
+        "the Muslim camp",
+        "the graves of the martyrs · 70",
+        "Madinah · beyond the pass",
+        "the archers · 50 · ʻAbdullāh ibn Jubayr (RA)",
+        "hold the hill, whatever happens",
+        "40 leave the hill · 9 stay",
+        "Khalid wheels the empty hill"
+      ],
+      "honorificLabels": 9,
+      "labelCount": 26,
+      "consoleErrors": []
+    },
+    {
+      "tSec": 50,
+      "beat": "falllate",
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "actions/uhud-rest-before-falllate-50-desktop.jpg",
+      "totalArchers": 50,
+      "arrived": 40,
+      "held": 10,
+      "sq4Min": -0.3583,
+      "sq4MinMenLegs": -0.3583,
+      "descentSupportMax": 0.6564,
+      "bow": {
+        "drawn": 0,
+        "handGrip": null,
+        "justReleased": 0,
+        "justReleasedFromBow": null,
+        "liveArrows": 0
+      },
+      "khalid": {
+        "pos": [
+          22.436,
+          0.324,
+          -32.131
+        ],
+        "yaw": -2.8501,
+        "groundGap": 0.1888,
+        "legMin": -0.3216
+      },
+      "ikrimah": {
+        "pos": [
+          -27.171,
+          0.649,
+          -3.532
+        ],
+        "yaw": 0.3805,
+        "groundGap": 0.2604,
+        "legMin": 0.2095
+      },
+      "abdDar": {
+        "rotZ": 0,
+        "pos": [
+          -10.11,
+          0,
+          12.085
+        ],
+        "min": -0.0684
+      },
+      "assault": {
+        "pos": [
+          16.06,
+          0,
+          -14
+        ]
+      },
+      "prophetVisible": true,
+      "ring": [
+        {
+          "idx": 0,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 1,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 2,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 3,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 4,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 5,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 6,
+          "rotX": 0,
+          "min": null
+        }
+      ],
+      "raised": {
+        "visible": false,
+        "scaleY": 1,
+        "pos": [
+          17.6,
+          0.178,
+          -38.2
+        ],
+        "min": null
+      },
+      "musabPos": [
+        -22.25,
+        0,
+        -20.92
+      ],
+      "musabRotX": -0.049,
+      "calls": 115,
+      "tris": 2362194,
+      "labelSample": [
+        "Mount Uḥud",
+        "the archers’ hill",
+        "the Prophet’s station (PBUH)",
+        "al-Mihras · the water at the defile",
+        "the Quraysh camp",
+        "the Muslim camp",
+        "the graves of the martyrs · 70",
+        "Madinah · beyond the pass",
+        "the archers · 50 · ʻAbdullāh ibn Jubayr (RA)",
+        "hold the hill, whatever happens",
+        "40 leave the hill · 9 stay",
+        "Khalid wheels the empty hill"
+      ],
+      "honorificLabels": 9,
+      "labelCount": 26,
+      "consoleErrors": []
+    },
+    {
+      "tSec": 54,
+      "beat": "station",
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "actions/uhud-rest-before-station-54-desktop.jpg",
+      "totalArchers": 50,
+      "arrived": 40,
+      "held": 10,
+      "sq4Min": -0.3875,
+      "sq4MinMenLegs": -0.3875,
+      "descentSupportMax": 0.6748,
+      "bow": {
+        "drawn": 0,
+        "handGrip": null,
+        "justReleased": 0,
+        "justReleasedFromBow": null,
+        "liveArrows": 0
+      },
+      "khalid": {
+        "pos": [
+          19.808,
+          0.161,
+          -31.663
+        ],
+        "yaw": -2.0899,
+        "groundGap": -0.0197,
+        "legMin": -0.6254
+      },
+      "ikrimah": {
+        "pos": [
+          -26.096,
+          0.515,
+          -4.385
+        ],
+        "yaw": 1.8158,
+        "groundGap": 0.1007,
+        "legMin": 0.0643
+      },
+      "abdDar": {
+        "rotZ": 0,
+        "pos": [
+          -10.08,
+          0,
+          11.959
+        ],
+        "min": -0.0614
+      },
+      "assault": {
+        "pos": [
+          16.1,
+          0,
+          -14.09
+        ]
+      },
+      "prophetVisible": true,
+      "ring": [
+        {
+          "idx": 0,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 1,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 2,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 3,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 4,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 5,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 6,
+          "rotX": 0,
+          "min": null
+        }
+      ],
+      "raised": {
+        "visible": false,
+        "scaleY": 0.01,
+        "pos": [
+          17.6,
+          0.178,
+          -38.2
+        ],
+        "min": null
+      },
+      "musabPos": [
+        -22.21,
+        -0.07,
+        -21.05
+      ],
+      "musabRotX": -1.012,
+      "calls": 115,
+      "tris": 2362194,
+      "labelSample": [
+        "Mount Uḥud",
+        "the archers’ hill",
+        "the Prophet’s station (PBUH)",
+        "al-Mihras · the water at the defile",
+        "the Quraysh camp",
+        "the Muslim camp",
+        "the graves of the martyrs · 70",
+        "Madinah · beyond the pass",
+        "the archers · 50 · ʻAbdullāh ibn Jubayr (RA)",
+        "hold the hill, whatever happens",
+        "40 leave the hill · 9 stay",
+        "Khalid wheels the empty hill"
+      ],
+      "honorificLabels": 9,
+      "labelCount": 26,
+      "consoleErrors": []
+    },
+    {
+      "tSec": 57,
+      "beat": "stationfall",
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "actions/uhud-rest-before-stationfall-57-desktop.jpg",
+      "totalArchers": 50,
+      "arrived": 40,
+      "held": 10,
+      "sq4Min": -0.3874,
+      "sq4MinMenLegs": -0.3874,
+      "descentSupportMax": 0.6739,
+      "bow": {
+        "drawn": 0,
+        "handGrip": null,
+        "justReleased": 0,
+        "justReleasedFromBow": null,
+        "liveArrows": 0
+      },
+      "khalid": {
+        "pos": [
+          16.995,
+          0.059,
+          -26.741
+        ],
+        "yaw": -2.0899,
+        "groundGap": 0.0291,
+        "legMin": -0.2581
+      },
+      "ikrimah": {
+        "pos": [
+          -27.503,
+          -0.006,
+          -10.011
+        ],
+        "yaw": 1.8158,
+        "groundGap": 0.0026,
+        "legMin": -0.4364
+      },
+      "abdDar": {
+        "rotZ": 0,
+        "pos": [
+          -9.881,
+          0,
+          6.631
+        ],
+        "min": -0.0496
+      },
+      "assault": {
+        "pos": [
+          16.71,
+          0.04,
+          -19.16
+        ]
+      },
+      "prophetVisible": true,
+      "ring": [
+        {
+          "idx": 0,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 1,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 2,
+          "rotX": -1.386,
+          "min": null
+        },
+        {
+          "idx": 3,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 4,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 5,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 6,
+          "rotX": 0,
+          "min": null
+        }
+      ],
+      "raised": {
+        "visible": false,
+        "scaleY": 0.01,
+        "pos": [
+          17.6,
+          0.178,
+          -38.2
+        ],
+        "min": null
+      },
+      "musabPos": [
+        -19.92,
+        -0.1,
+        -26.94
+      ],
+      "musabRotX": -1.42,
+      "calls": 110,
+      "tris": 2361810,
+      "labelSample": [
+        "Mount Uḥud",
+        "the archers’ hill",
+        "the Prophet’s station (PBUH)",
+        "al-Mihras · the water at the defile",
+        "the Quraysh camp",
+        "the Muslim camp",
+        "the graves of the martyrs · 70",
+        "Madinah · beyond the pass",
+        "the archers · 50 · ʻAbdullāh ibn Jubayr (RA)",
+        "hold the hill, whatever happens",
+        "40 leave the hill · 9 stay",
+        "Khalid wheels the empty hill"
+      ],
+      "honorificLabels": 9,
+      "labelCount": 26,
+      "consoleErrors": []
+    },
+    {
+      "tSec": 60,
+      "beat": "rally",
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "actions/uhud-rest-before-rally-60-desktop.jpg",
+      "totalArchers": 50,
+      "arrived": 40,
+      "held": 10,
+      "sq4Min": -0.3844,
+      "sq4MinMenLegs": -0.3844,
+      "descentSupportMax": 0.6696,
+      "bow": {
+        "drawn": 5,
+        "handGrip": {
+          "min": 0.4244542208209017,
+          "max": 0.6720839333370804,
+          "mean": 0.4817669958133434
+        },
+        "justReleased": 0,
+        "justReleasedFromBow": null,
+        "liveArrows": 0
+      },
+      "khalid": {
+        "pos": [
+          12.649,
+          0.542,
+          -19.136
+        ],
+        "yaw": -2.0899,
+        "groundGap": 0.0605,
+        "legMin": 0.0247
+      },
+      "ikrimah": {
+        "pos": [
+          -29.675,
+          0.059,
+          -17.026
+        ],
+        "yaw": 1.8925,
+        "groundGap": 0.0589,
+        "legMin": -0.2706
+      },
+      "abdDar": {
+        "rotZ": 0,
+        "pos": [
+          -10.103,
+          0,
+          -0.687
+        ],
+        "min": -0.4304
+      },
+      "assault": {
+        "pos": [
+          18.38,
+          0.01,
+          -30.97
+        ]
+      },
+      "prophetVisible": true,
+      "ring": [
+        {
+          "idx": 0,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 1,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 2,
+          "rotX": -1.42,
+          "min": null
+        },
+        {
+          "idx": 3,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 4,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 5,
+          "rotX": -1.42,
+          "min": null
+        },
+        {
+          "idx": 6,
+          "rotX": 0,
+          "min": null
+        }
+      ],
+      "raised": {
+        "visible": true,
+        "scaleY": 0.949,
+        "pos": [
+          17.6,
+          0.178,
+          -38.2
+        ],
+        "min": null
+      },
+      "musabPos": [
+        -16.22,
+        -0.1,
+        -35.06
+      ],
+      "musabRotX": -1.42,
+      "calls": 110,
+      "tris": 2361810,
+      "labelSample": [
+        "Mount Uḥud",
+        "the archers’ hill",
+        "the Prophet’s station (PBUH)",
+        "al-Mihras · the water at the defile",
+        "the Quraysh camp",
+        "the Muslim camp",
+        "the graves of the martyrs · 70",
+        "Madinah · beyond the pass",
+        "the archers · 50 · ʻAbdullāh ibn Jubayr (RA)",
+        "hold the hill, whatever happens",
+        "40 leave the hill · 9 stay",
+        "Khalid wheels the empty hill"
+      ],
+      "honorificLabels": 9,
+      "labelCount": 26,
+      "consoleErrors": []
+    },
+    {
+      "tSec": 61.5,
+      "beat": "raised",
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "actions/uhud-rest-before-raised-61_5-desktop.jpg",
+      "totalArchers": 50,
+      "arrived": 40,
+      "held": 10,
+      "sq4Min": -0.3696,
+      "sq4MinMenLegs": -0.3696,
+      "descentSupportMax": 0.6569,
+      "bow": {
+        "drawn": 0,
+        "handGrip": null,
+        "justReleased": 0,
+        "justReleasedFromBow": null,
+        "liveArrows": 0
+      },
+      "khalid": {
+        "pos": [
+          12.081,
+          0.293,
+          -18.142
+        ],
+        "yaw": -2.0899,
+        "groundGap": 0.1203,
+        "legMin": -0.178
+      },
+      "ikrimah": {
+        "pos": [
+          -29.959,
+          0.01,
+          -17.878
+        ],
+        "yaw": 1.8925,
+        "groundGap": 0.0121,
+        "legMin": -0.3883
+      },
+      "abdDar": {
+        "rotZ": 0,
+        "pos": [
+          -10.092,
+          0,
+          -0.912
+        ],
+        "min": -0.4503
+      },
+      "assault": {
+        "pos": [
+          18.59,
+          0,
+          -31.53
+        ]
+      },
+      "prophetVisible": true,
+      "ring": [
+        {
+          "idx": 0,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 1,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 2,
+          "rotX": -1.42,
+          "min": null
+        },
+        {
+          "idx": 3,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 4,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 5,
+          "rotX": -1.42,
+          "min": null
+        },
+        {
+          "idx": 6,
+          "rotX": 0,
+          "min": null
+        }
+      ],
+      "raised": {
+        "visible": true,
+        "scaleY": 1,
+        "pos": [
+          17.6,
+          0.178,
+          -38.2
+        ],
+        "min": null
+      },
+      "musabPos": [
+        -16,
+        -0.1,
+        -35.31
+      ],
+      "musabRotX": -1.42,
+      "calls": 110,
+      "tris": 2361618,
+      "labelSample": [
+        "Mount Uḥud",
+        "the archers’ hill",
+        "the Prophet’s station (PBUH)",
+        "al-Mihras · the water at the defile",
+        "the Quraysh camp",
+        "the Muslim camp",
+        "the graves of the martyrs · 70",
+        "Madinah · beyond the pass",
+        "the archers · 50 · ʻAbdullāh ibn Jubayr (RA)",
+        "hold the hill, whatever happens",
+        "40 leave the hill · 9 stay",
+        "Khalid wheels the empty hill"
+      ],
+      "honorificLabels": 9,
+      "labelCount": 26,
+      "consoleErrors": []
+    },
+    {
+      "tSec": 66,
+      "beat": "reckoning",
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "actions/uhud-rest-before-reckoning-66-desktop.jpg",
+      "totalArchers": 50,
+      "arrived": 40,
+      "held": 10,
+      "sq4Min": -0.3734,
+      "sq4MinMenLegs": -0.3734,
+      "descentSupportMax": 0.6608,
+      "bow": {
+        "drawn": 5,
+        "handGrip": {
+          "min": 0.4379965001582435,
+          "max": 0.6736176583431916,
+          "mean": 0.49100910948223875
+        },
+        "justReleased": 5,
+        "justReleasedFromBow": null,
+        "liveArrows": 0
+      },
+      "khalid": {
+        "pos": [
+          14.272,
+          0.054,
+          -15.079
+        ],
+        "yaw": -0.9098,
+        "groundGap": 0.0546,
+        "legMin": -0.2361
+      },
+      "ikrimah": {
+        "pos": [
+          -30.649,
+          0.022,
+          -14.105
+        ],
+        "yaw": 4.5472,
+        "groundGap": 0.0231,
+        "legMin": -0.4055
+      },
+      "abdDar": {
+        "rotZ": 0,
+        "pos": [
+          -10,
+          0,
+          0.456
+        ],
+        "min": -0.2988
+      },
+      "assault": {
+        "pos": [
+          18.59,
+          0.04,
+          -30.74
+        ]
+      },
+      "prophetVisible": true,
+      "ring": [
+        {
+          "idx": 0,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 1,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 2,
+          "rotX": -1.42,
+          "min": null
+        },
+        {
+          "idx": 3,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 4,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 5,
+          "rotX": -1.42,
+          "min": null
+        },
+        {
+          "idx": 6,
+          "rotX": 0,
+          "min": null
+        }
+      ],
+      "raised": {
+        "visible": true,
+        "scaleY": 1,
+        "pos": [
+          17.6,
+          0.178,
+          -38.2
+        ],
+        "min": null
+      },
+      "musabPos": [
+        -16.12,
+        -0.1,
+        -35.44
+      ],
+      "musabRotX": -1.42,
+      "calls": 112,
+      "tris": 2362002,
+      "labelSample": [
+        "Mount Uḥud",
+        "the archers’ hill",
+        "the Prophet’s station (PBUH)",
+        "al-Mihras · the water at the defile",
+        "the Quraysh camp",
+        "the Muslim camp",
+        "the graves of the martyrs · 70",
+        "Madinah · beyond the pass",
+        "the archers · 50 · ʻAbdullāh ibn Jubayr (RA)",
+        "hold the hill, whatever happens",
+        "40 leave the hill · 9 stay",
+        "Khalid wheels the empty hill"
+      ],
+      "honorificLabels": 9,
+      "labelCount": 26,
+      "consoleErrors": []
+    },
+    {
+      "tSec": 15,
+      "beat": "bowclose-close",
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "actions/uhud-rest-before-bowclose-15-close-desktop.jpg",
+      "closeOnly": true,
+      "consoleErrors": []
+    },
+    {
+      "tSec": 48,
+      "beat": "fallclose-close",
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "actions/uhud-rest-before-fallclose-48-close-desktop.jpg",
+      "closeOnly": true,
+      "consoleErrors": []
+    },
+    {
+      "tSec": 50,
+      "beat": "fallclosed-close",
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "actions/uhud-rest-before-fallclosed-50-close-desktop.jpg",
+      "closeOnly": true,
+      "consoleErrors": []
+    },
+    {
+      "tSec": 46,
+      "beat": "wheelclose-close",
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "actions/uhud-rest-before-wheelclose-46-close-desktop.jpg",
+      "closeOnly": true,
+      "consoleErrors": []
+    },
+    {
+      "tSec": 57,
+      "beat": "stationclose-close",
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "actions/uhud-rest-before-stationclose-57-close-desktop.jpg",
+      "closeOnly": true,
+      "consoleErrors": []
+    },
+    {
+      "tSec": 61.5,
+      "beat": "raisedclose-close",
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "actions/uhud-rest-before-raisedclose-61_5-close-desktop.jpg",
+      "closeOnly": true,
+      "consoleErrors": [],
+      "replay": {
+        "t16": {
+          "deterministic": false,
+          "checks": [
+            {
+              "rate": 0.5,
+              "repeat": false,
+              "sameStoryTime": false
+            },
+            {
+              "rate": 1,
+              "repeat": false,
+              "sameStoryTime": false
+            },
+            {
+              "rate": 1.5,
+              "repeat": false,
+              "sameStoryTime": false
+            },
+            {
+              "rate": 2,
+              "repeat": false,
+              "sameStoryTime": false
+            }
+          ]
+        },
+        "t46": {
+          "deterministic": true,
+          "checks": [
+            {
+              "rate": 0.5,
+              "repeat": false,
+              "sameStoryTime": false
+            },
+            {
+              "rate": 1,
+              "repeat": false,
+              "sameStoryTime": false
+            },
+            {
+              "rate": 1.5,
+              "repeat": false,
+              "sameStoryTime": false
+            },
+            {
+              "rate": 2,
+              "repeat": false,
+              "sameStoryTime": false
+            }
+          ]
+        },
+        "t57": {
+          "deterministic": true,
+          "checks": [
+            {
+              "rate": 0.5,
+              "repeat": true,
+              "sameStoryTime": false
+            },
+            {
+              "rate": 1,
+              "repeat": true,
+              "sameStoryTime": false
+            },
+            {
+              "rate": 1.5,
+              "repeat": true,
+              "sameStoryTime": false
+            },
+            {
+              "rate": 2,
+              "repeat": true,
+              "sameStoryTime": false
+            }
+          ]
+        },
+        "t61": {
+          "deterministic": true,
+          "checks": [
+            {
+              "rate": 0.5,
+              "repeat": true,
+              "sameStoryTime": true
+            },
+            {
+              "rate": 1,
+              "repeat": true,
+              "sameStoryTime": true
+            },
+            {
+              "rate": 1.5,
+              "repeat": true,
+              "sameStoryTime": true
+            },
+            {
+              "rate": 2,
+              "repeat": true,
+              "sameStoryTime": true
+            }
+          ]
+        },
+        "signature16": "0.96106,0,0.27636,0,0,0.95,0,0,-0.27636,0,0.96106,0,46.92714,8.89242,-13.38328,1,0.99729,0,0.0736,0,0,0.96783,0,0,-0.0736,0,0.99729,0,47.84237,8.9916,-13.09776,1,0.96834,0,0.24965,0,0,1.00102,0,0,-0.24965,0,0.96834,0,48.86253,9.01192,-12.9861,1,0.96137,0,0.27527,0,0,1.0488,0,0,-0.27527,0,0.96137,0,49.70414,9.01185,-12.85935,1,0.99668,0,0.08139,0,0,0.97836,0,0,-0.08139,0,0.99668,0,50.55751,9.01819,-12.68352,1,0.9646,0,0.26371,0,0,0.99951,0,0,-0.26371,0,0.9646,0,46.87242,8.92732,-12.43842,1,0.96906,0,0.24682,0,0,1.00689,0,0,-0.24682,0,0.96906,0,47.80447,9.00053,-12.31107,1,0.98903,0,0.1477,0,0,1.02803,0,0,-0.1477,0,0.98903,0,48.71429,9.01565,-12.127,1,0.99034,0,0.13868,0,0,0.9998,0,0,-0.13868,0,0.99034,0,49.54162,9.01899,-12.04535,1,0.98171,0,0.1904,0,0,0.95757,0,0,-0.1904,0,0.98171,0,50.47744,9.02898,-11.81578,1|0.96106,-0.00734,0.27626,0,0,0.94967,0.02522,0,-0.27636,-0.02551,0.96072,0,46.83584,9.48142,-13.40953,1,0.99729,0.00325,0.07352,0,0,0.96688,-0.04277,0,-0.0736,0.04407,0.99631,0,47.74763,9.59165,-13.10475,1,0.96834,-0.00656,0.24957,0,0,1.00068,0.02632,0,-0.24965,-0.02546,0.968,0,48.77054,9.63255,-13.00982,1,0.96137,-0.01102,0.27505,0,0,1.04796,0.042,0,-0.27527,-0.0385,0.9606,0,49.6128,9.6621,-12.8855,1,0.99668,0.00325,0.08133,0,0,0.97759,-0.03901,0,-0.08139,0.03974,0.99589,0,50.46283,9.62477,-12.69125,1,0.9646,0.01095,0.26348,0,0,0.99865,-0.04149,0,-0.26371,0.04004,0.96377,0,46.78078,9.54702,-12.46348,1,0.96906,-0.00736,0.24671,0,0,1.00644,0.03001,0,-0.24682,-0.02888,0.96863,0,47.7124,9.6248,-12.33451,1,0.98903,0.00658,0.14755,0,0,1.02701,-0.04577,0,-0.1477,0.04403,0.98805,0,48.62033,9.65302,-12.14104,1,0.99034,0.00586,0.13856,0,0,0.9989,-0.04225,0,-0.13868,0.04185,0.98945,0,49.44754,9.63886,-12.05852,1,0.98171,0.00182,0.19039,0,0,0.95753,-0.00916,0,-0.1904,0.00939,0.98166,0,50.38417,9.62267,-11.83387,1|0.96106,0.00734,0.27626,0,0,0.94967,-0.02522,0,-0.27636,0.02551,0.96072,0,47.01844,9.48142,-13.35702,1,0.99729,-0.00325,0.07352,0,0,0.96688,0.04277,0,-0.0736,-0.04407,0.99631,0,47.93711,9.59165,-13.09076,1,0.96834,0.00656,0.24957,0,0,1.00068,-0.02632,0,-0.24965,0.02546,0.968,0,48.95452,9.63255,-12.96238,1,0.96137,0.01102,0.27505,0,0,1.04796,-0.042,0,-0.27527,0.0385,0.9606,0,49.79546,9.6621,-12.8332,1,0.99668,-0.00325,0.08133,0,0,0.97759,0.03901,0,-0.08139,-0.03974,0.99589,0,50.6522,9.62477,-12.67579,1,0.9646,-0.01095,0.26348,0,0,0.99865,0.04149,0,-0.26371,-0.04004,0.96377,0,46.96406,9.54702,-12.41337,1,0.96906,0.00736,0.24671,0,0,1.00644,-0.03001,0,-0.24682,0.02888,0.96863,0,47.89653,9.6248,-12.28762,1,0.98903,-0.00658,0.14755,0,0,1.02701,0.04577,0,-0.1477,-0.04403,0.98805,0,48.80825,9.65302,-12.11297,1,0.99034,-0.00586,0.13856,0,0,0.9989,0.04225,0,-0.13868,-0.04185,0.98945,0,49.6357,9.63886,-12.03217,1,0.98171,-0.00182,0.19039,0,0,0.95753,0.00916,0,-0.1904,-0.00939,0.98166,0,50.5707,9.62267,-11.7977,1|0.96106,0,0.27636,0,0,0.95,0,0,-0.27636,0,0.96106,0,46.69649,9.93742,-13.11695,1,0.99729,0,0.0736,0,0,0.96783,0,0,-0.0736,0,0.99729,0,47.60302,10.05621,-12.88009,1,0.96834,0,0.24965,0,0,1.00102,0,0,-0.24965,0,0.96834,0,48.63013,10.11304,-12.72618,1,0.96137,0,0.27527,0,0,1.0488,0,0,-0.27527,0,0.96137,0,49.47341,10.16553,-12.59329,1,0.99668,0,0.08139,0,0,0.97836,0,0,-0.08139,0,0.99668,0,50.31831,10.09439,-12.46399,1,0.9646,0,0.26371,0,0,0.99951,0,0,-0.26371,0,0.9646,0,46.64091,10.02678,-12.17513,1,0.96906,0,0.24682,0,0,1.00689,0,0,-0.24682,0,0.96906,0,47.57189,10.10811,-12.05183,1,0.98903,0,0.1477,0,0,1.02803,0,0,-0.1477,0,0.98903,0,48.47692,10.14648,-11.89156,1,0.99034,0,0.13868,0,0,0.9998,0,0,-0.13868,0,0.99034,0,49.30394,10.11876,-11.81207,1,0.98171,0,0.1904,0,0,0.95757,0,0,-0.1904,0,0.98171,0,50.24183,10.0823,-11.57009,1|0.96106,0.2696,0.06072,0,0,0.20873,-0.92679,0,-0.27636,0.93757,0.21116,0,47.09052,9.99442,-13.3063,1,0.99729,0.07223,0.01411,0,0,0.1856,-0.94986,0,-0.0736,0.97878,0.19125,0,48.01191,10.11428,-13.05524,1,0.96834,0.07948,0.23666,0,0,0.94894,-0.31869,0,-0.24965,0.30828,0.91795,0,49.02715,10.1731,-12.91366,1,0.96137,0.04222,0.27201,0,0,1.03639,-0.16087,0,-0.27527,0.14746,0.94999,0,49.86757,10.22846,-12.78255,1,0.99668,0.07983,0.01587,0,0,0.1908,-0.95958,0,-0.08139,0.97754,0.19437,0,50.72695,10.15309,-12.63968,1,0.9646,0.25869,0.05119,0,0,0.19401,-0.9805,0,-0.26371,0.94626,0.18723,0,47.0364,10.08675,-12.36359,1,0.96906,0.07194,0.23611,0,0,0.96317,-0.29348,0,-0.24682,0.28246,0.92698,0,47.9692,10.16852,-12.23911,1,0.98903,0.14497,0.02825,0,0,0.19661,-1.00905,0,-0.1477,0.97078,0.18915,0,48.88242,10.20816,-12.07189,1,0.99034,0.13606,0.02685,0,0,0.19356,-0.98088,0,-0.13868,0.9716,0.19173,0,49.70998,10.17875,-11.99177,1,0.98171,0.07739,0.17397,0,0,0.87491,-0.3892,0,-0.1904,0.39901,0.89696,0,50.64433,10.13976,-11.75342,1|0.98007,0,0.19867,0,0,0.95,0,0,-0.19867,0,0.98007,0,51.5025,8.99736,-14.63238,1,0.99998,0,-0.00634,0,0,0.96783,0,0,0.00634,0,0.99998,0,52.43762,9.02178,-14.42091,1,0.98519,0,0.17147,0,0,1.00102,0,0,-0.17147,0,0.98519,0,53.46344,9.02584,-14.39114,1,0.98029,0,0.19756,0,0,1.0488,0,0,-0.19756,0,0.98029,0,54.31248,9.03227,-14.33205,1,1,0,0.00149,0,0,0.97836,0,0,-0.00149,0,1,0,55.17719,9.05081,-14.22499,1,0.98259,0,0.18578,0,0,0.99951,0,0,-0.18578,0,0.98259,0,51.52346,9.01737,-13.68618,1,0.98569,0,0.16859,0,0,1.00689,0,0,-0.16859,0,0.98569,0,52.4627,9.02265,-13.63371,1,0.99767,0,0.06819,0,0,1.02803,0,0,-0.06819,0,0.99767,0,53.38433,9.03446,-13.52295,1,0.99825,0,0.0591,0,0,0.9998,0,0,-0.0591,0,0.99825,0,54.21554,9.04636,-13.50767,1,0.99378,0,0.11134,0,0,0.95757,0,0,-0.11134,0,0.99378,0,55.16671,9.07154,-13.35362,1|0.98007,-0.00527,0.1986,0,0,0.94967,0.02522,0,-0.19867,-0.02602,0.97972,0,51.4094,9.58636,-14.65125,1,0.99998,-0.00028,-0.00633,0,0,0.96688,-0.04277,0,0.00634,0.04419,0.999,0,52.34262,9.62183,-14.42031,1,0.98519,-0.00451,0.17141,0,0,1.00068,0.02632,0,-0.17147,-0.0259,0.98485,0,53.36985,9.64647,-14.40743,1,0.98029,-0.00791,0.1974,0,0,1.04796,0.042,0,-0.19756,-0.03926,0.9795,0,54.21936,9.68253,-14.35082,1,1,0.00006,0.00148,0,0,0.97759,-0.03901,0,-0.00149,0.03987,0.9992,0,55.08219,9.65739,-14.22513,1,0.98259,0.00771,0.18562,0,0,0.99865,-0.04149,0,-0.18578,0.04079,0.98174,0,51.43012,9.63706,-13.70383,1,0.98569,-0.00502,0.16852,0,0,1.00644,0.03001,0,-0.16859,-0.02937,0.98525,0,52.36906,9.64693,-13.64973,1,0.99767,0.00304,0.06812,0,0,1.02701,-0.04577,0,-0.06819,0.04441,0.99668,0,53.28955,9.67184,-13.52942,1,0.99825,0.0025,0.05904,0,0,0.9989,-0.04225,0,-0.0591,0.04219,0.99736,0,54.1207,9.66623,-13.51328,1,0.99378,0.00106,0.11133,0,0,0.95753,-0.00916,0,-0.11134,0.0095,0.99374,0,55.0723,9.66523,-13.3642,1|0.98007,0.00527,0.1986,0,0,0.94967,-0.02522,0,-0.19867,0.02602,0.97972,0,51.59561,9.58636,-14.61351,1,0.99998,0.00028,-0.00633,0,0,0.96688,0.04277,0,0.00634,-0.04419,0.999,0,52.53262,9.62183,-14.42152,1,0.98519,0.00451,0.17141,0,0,1.00068,-0.02632,0,-0.17147,0.0259,0.98485,0,53.55704,9.64647,-14.37485,1,0.98029,0.00791,0.1974,0,0,1.04796,-0.042,0,-0.19756,0.03926,0.9795,0,54.40561,9.68253,-14.31328,1,1,-0.00006,0.00148,0,0,0.97759,0.03901,0,-0.00149,-0.03987,0.9992,0,55.27219,9.65739,-14.22484,1,0.98259,-0.00771,0.18562,0,0,0.99865,0.04149,0,-0.18578,-0.04079,0.98174,0,51.61681,9.63706,-13.66853,1,0.98569,0.00502,0.16852,0,0,1.00644,-0.03001,0,-0.16859,0.02937,0.98525,0,52.55634,9.64693,-13.61769,1,0.99767,-0.00304,0.06812,0,0,1.02701,0.04577,0,-0.06819,-0.04441,0.99668,0,53.47911,9.67184,-13.51647,1,0.99825,-0.0025,0.05904,0,0,0.9989,0.04225,0,-0.0591,-0.04219,0.99736,0,54.31038,9.66623,-13.50205,1,0.99378,-0.00106,0.11133,0,0,0.95753,0.00916,0,-0.11134,-0.0095,0.99374,0,55.26112,9.66523,-13.34305,1|0.98007,0,0.19867,0,0,0.95,0,0,-0.19867,0,0.98007,0,51.26728,10.04235,-14.3847,1,0.99998,0,-0.00634,0,0,0.96783,0,0,0.00634,0,0.99998,0,52.19763,10.08639,-14.22243,1,0.98519,0,0.17147,0,0,1.00102,0,0,-0.17147,0,0.98519,0,53.227,10.12696,-14.14999,1,0.98029,0,0.19756,0,0,1.0488,0,0,-0.19756,0,0.98029,0,54.07721,10.18595,-14.08464,1,1,0,0.00149,0,0,0.97836,0,0,-0.00149,0,1,0,54.93719,10.12701,-14.02463,1,0.98259,0,0.18578,0,0,0.99951,0,0,-0.18578,0,0.98259,0,51.28764,10.11683,-13.44159,1,0.98569,0,0.16859,0,0,1.00689,0,0,-0.16859,0,0.98569,0,52.22614,10.13023,-13.39325,1,0.99767,0,0.06819,0,0,1.02803,0,0,-0.06819,0,0.99767,0,53.14489,10.16529,-13.30658,1,0.99825,0,0.0591,0,0,0.9998,0,0,-0.0591,0,0.99825,0,53.97596,10.14613,-13.29349,1,0.99378,0,0.11134,0,0,0.95757,0,0,-0.11134,0,0.99378,0,54.9282,10.12487,-13.1269,1|0.98007,0.19381,0.04365,0,0,0.20873,-0.92679,0,-0.19867,0.95612,0.21533,0,51.66911,10.09935,-14.56861,1,0.99998,-0.00622,-0.00122,0,0,0.1856,-0.94986,0,0.00634,0.98142,0.19176,0,52.60762,10.14445,-14.39199,1,0.98519,0.05459,0.16255,0,0,0.94894,-0.31869,0,-0.17147,0.31365,0.93393,0,53.63092,10.18702,-14.33199,1,0.98029,0.0303,0.19522,0,0,1.03639,-0.16087,0,-0.19756,0.15037,0.96869,0,54.47913,10.24888,-14.26847,1,1,0.00146,0.00029,0,0,0.1908,-0.95958,0,-0.00149,0.9808,0.19502,0,55.34719,10.18571,-14.19473,1,0.98259,0.18225,0.03606,0,0,0.19401,-0.9805,0,-0.18578,0.9639,0.19072,0,51.69051,10.1768,-13.6246,1,0.98569,0.04914,0.16127,0,0,0.96317,-0.29348,0,-0.16859,0.2873,0.94289,0,52.63027,10.19065,-13.57505,1,0.99767,0.06693,0.01304,0,0,0.19661,-1.00905,0,-0.06819,0.97926,0.19081,0,53.55393,10.22697,-13.48135,1,0.99825,0.05798,0.01144,0,0,0.19356,-0.98088,0,-0.0591,0.97937,0.19326,0,54.38524,10.20612,-13.46762,1,0.99378,0.04525,0.10173,0,0,0.87491,-0.3892,0,-0.11134,0.40392,0.90799,0,55.33565,10.18232,-13.3047,1|0.995,0,0.09983,0,0,0.95,0,0,-0.09983,0,0.995,0,56.08878,9.03615,-15.04179,1,0.99435,0,-0.10614,0,0,0.96783,0,0,0.10614,0,0.99435,0,57.04034,9.06795,-14.92473,1,0.99739,0,0.07226,0,0,1.00102,0,0,-0.07226,0,0.99739,0,58.06401,9.07948,-14.99752,1,0.99512,0,0.09871,0,0,1.0488,0,0,-0.09871,0,0.99512,0,58.91471,9.0872,-15.02349,1,0.99515,0,-0.09836,0,0,0.97836,0,0,0.09836,0,0.99515,0,59.78578,9.11019,-15.00328,1,0.99623,0,0.08676,0,0,0.99951,0,0,-0.08676,0,0.99623,0,56.2041,9.07388,-14.1024,1,0.99759,0,0.06934,0,0,1.00689,0,0,-0.06934,0,0.99759,0,57.14389,9.09202,-14.14397,1,0.9995,0,-0.03175,0,0,1.02803,0,0,0.03175,0,0.9995,0,58.07196,9.12019,-14.12576,1,0.99916,0,-0.04086,0,0,0.9998,0,0,0.04086,0,0.99916,0,58.90055,9.13821,-14.19354,1,0.99993,0,0.01157,0,0,0.95757,0,0,-0.01157,0,0.99993,0,59.86235,9.16674,-14.13523,1|0.995,-0.00265,0.0998,0,0,0.94967,0.02522,0,-0.09983,-0.02641,0.99465,0,55.99426,9.62515,-15.05127,1,0.99435,-0.00469,-0.10603,0,0,0.96688,-0.04277,0,0.10614,0.04394,0.99338,0,56.94588,9.668,-14.91465,1,0.99739,-0.0019,0.07223,0,0,1.00068,0.02632,0,-0.07226,-0.02622,0.99704,0,57.96926,9.70011,-15.00438,1,0.99512,-0.00395,0.09863,0,0,1.04796,0.042,0,-0.09871,-0.03985,0.99432,0,58.82017,9.73746,-15.03287,1,0.99515,-0.00392,-0.09828,0,0,0.97759,-0.03901,0,0.09836,0.03968,0.99436,0,59.69124,9.71677,-14.99394,1,0.99623,0.0036,0.08668,0,0,0.99865,-0.04149,0,-0.08676,0.04136,0.99537,0,56.10946,9.69358,-14.11065,1,0.99759,-0.00207,0.06931,0,0,1.00644,0.03001,0,-0.06934,-0.02973,0.99715,0,57.04912,9.7163,-14.15055,1,0.9995,-0.00141,-0.03172,0,0,1.02701,-0.04577,0,0.03175,0.04449,0.9985,0,57.97701,9.75757,-14.12275,1,0.99916,-0.00173,-0.04082,0,0,0.9989,-0.04225,0,0.04086,0.04223,0.99827,0,58.80563,9.75808,-14.18966,1,0.99993,0.00011,0.01157,0,0,0.95753,-0.00916,0,-0.01157,0.00956,0.99989,0,59.76735,9.76043,-14.13633,1|0.995,0.00265,0.0998,0,0,0.94967,-0.02522,0,-0.09983,0.02641,0.99465,0,56.18331,9.62515,-15.0323,1,0.99435,0.00469,-0.10603,0,0,0.96688,0.04277,0,0.10614,-0.04394,0.99338,0,57.1348,9.668,-14.93482,1,0.99739,0.0019,0.07223,0,0,1.00068,-0.02632,0,-0.07226,0.02622,0.99704,0,58.15876,9.70011,-14.99065,1,0.99512,0.00395,0.09863,0,0,1.04796,-0.042,0,-0.09871,0.03985,0.99432,0,59.00924,9.73746,-15.01411,1,0.99515,0.00392,-0.09828,0,0,0.97759,0.03901,0,0.09836,-0.03968,0.99436,0,59.88032,9.71677,-15.01263,1,0.99623,-0.0036,0.08668,0,0,0.99865,0.04149,0,-0.08676,-0.04136,0.99537,0,56.29874,9.69358,-14.09416,1,0.99759,0.00207,0.06931,0,0,1.00644,-0.03001,0,-0.06934,0.02973,0.99715,0,57.23866,9.7163,-14.13738,1,0.9995,0.00141,-0.03172,0,0,1.02701,0.04577,0,0.03175,-0.04449,0.9985,0,58.16692,9.75757,-14.12878,1,0.99916,0.00173,-0.04082,0,0,0.9989,0.04225,0,0.04086,-0.04223,0.99827,0,58.99547,9.75808,-14.19743,1,0.99993,-0.00011,0.01157,0,0,0.95753,0.00916,0,-0.01157,-0.00956,0.99989,0,59.95734,9.76043,-14.13413,1|0.995,0,0.09983,0,0,0.95,0,0,-0.09983,0,0.995,0,55.84998,10.08115,-14.81783,1,0.99435,0,-0.10614,0,0,0.96783,0,0,0.10614,0,0.99435,0,56.8017,10.13256,-14.75021,1,0.99739,0,0.07226,0,0,1.00102,0,0,-0.07226,0,0.99739,0,57.82464,10.1806,-14.78018,1,0.99512,0,0.09871,0,0,1.0488,0,0,-0.09871,0,0.99512,0,58.67588,10.24088,-14.7998,1,0.99515,0,-0.09836,0,0,0.97836,0,0,0.09836,0,0.99515,0,59.54694,10.18639,-14.82689,1,0.99623,0,0.08676,0,0,0.99951,0,0,-0.08676,0,0.99623,0,55.96501,10.17335,-13.88158,1,0.99759,0,0.06934,0,0,1.00689,0,0,-0.06934,0,0.99759,0,56.90446,10.1996,-13.92732,1,0.9995,0,-0.03175,0,0,1.02803,0,0,0.03175,0,0.9995,0,57.83208,10.25103,-13.93338,1,0.99916,0,-0.04086,0,0,0.9998,0,0,0.04086,0,0.99916,0,58.66075,10.23798,-14.00335,1,0.99993,0,0.01157,0,0,0.95757,0,0,-0.01157,0,0.99993,0,59.62236,10.22006,-13.93245,1|0.995,0.09739,0.02193,0,0,0.20873,-0.92679,0,-0.09983,0.97069,0.21861,0,56.25793,10.13815,-14.99481,1,0.99435,-0.10417,-0.02035,0,0,0.1856,-0.94986,0,0.10614,0.9759,0.19068,0,57.20938,10.19063,-14.91278,1,0.99739,0.023,0.0685,0,0,0.94894,-0.31869,0,-0.07226,0.31753,0.94549,0,58.23357,10.24066,-14.95523,1,0.99512,0.01514,0.09754,0,0,1.03639,-0.16087,0,-0.09871,0.15264,0.98334,0,59.08388,10.30381,-14.97671,1,0.99515,-0.09647,-0.01918,0,0,0.1908,-0.95958,0,0.09836,0.97604,0.19407,0,59.95496,10.24509,-14.99,1,0.99623,0.08511,0.01684,0,0,0.19401,-0.9805,0,-0.08676,0.97728,0.19337,0,56.37346,10.23332,-14.05765,1,0.99759,0.02021,0.06633,0,0,0.96317,-0.29348,0,-0.06934,0.29077,0.95428,0,57.31348,10.26002,-14.10218,1,0.9995,-0.03117,-0.00607,0,0,0.19661,-1.00905,0,0.03175,0.98105,0.19116,0,58.24188,10.31271,-14.10116,1,0.99916,-0.04009,-0.00791,0,0,0.19356,-0.98088,0,0.04086,0.98026,0.19344,0,59.07041,10.29797,-14.17049,1,0.99993,0.0047,0.01057,0,0,0.87491,-0.3892,0,-0.01157,0.40642,0.91361,0,60.03234,10.27752,-14.10326,1|0.97134,0,0.2377,0,0,0.95,0,0,-0.2377,0,0.97134,0,48.71331,9.00077,-10.10808,1,0.99943,0,0.03366,0,0,0.96783,0,0,-0.03366,0,0.99943,0,49.63923,9.02438,-9.85938,1,0.97754,0,0.21073,0,0,1.00102,0,0,-0.21073,0,0.97754,0,50.66304,9.03007,-9.78861,1,0.97161,0,0.2366,0,0,1.0488,0,0,-0.2366,0,0.97161,0,51.50904,9.03469,-9.69562,1,0.99914,0,0.04147,0,0,0.97836,0,0,-0.04147,0,0.99914,0,52.36877,9.0587,-9.55406,1,0.97438,0,0.22492,0,0,0.99951,0,0,-0.22492,0,0.97438,0,48.69642,9.01764,-9.16179,1,0.97816,0,0.20787,0,0,1.00689,0,0,-0.20787,0,0.97816,0,49.63281,9.02228,-9.07181,1,0.99415,0,0.10803,0,0,1.02803,0,0,-0.10803,0,0.99415,0,50.54927,9.03603,-8.92427,1,0.99509,0,0.09897,0,0,0.9998,0,0,-0.09897,0,0.99509,0,51.3792,9.04371,-8.87577,1,0.98854,0,0.15099,0,0,0.95757,0,0,-0.15099,0,0.98854,0,52.32345,9.07485,-8.68381,1|0.97134,-0.00631,0.23762,0,0,0.94967,0.02522,0,-0.2377,-0.02578,0.971,0,48.62104,9.58977,-10.13066,1,0.99943,0.00149,0.03362,0,0,0.96688,-0.04277,0,-0.03366,0.04416,0.99846,0,49.54428,9.62443,-9.86258,1,0.97754,-0.00554,0.21066,0,0,1.00068,0.02632,0,-0.21073,-0.0257,0.97721,0,50.57017,9.6507,-9.80863,1,0.97161,-0.00948,0.23641,0,0,1.04796,0.042,0,-0.2366,-0.03891,0.97083,0,51.41673,9.68494,-9.71809,1,0.99914,0.00165,0.04144,0,0,0.97759,-0.03901,0,-0.04147,0.03984,0.99835,0,52.27385,9.66529,-9.558,1,0.97438,0.00934,0.22473,0,0,0.99865,-0.04149,0,-0.22492,0.04045,0.97354,0,48.60386,9.63734,-9.18316,1,0.97816,-0.00619,0.20778,0,0,1.00644,0.03001,0,-0.20787,-0.02915,0.97772,0,49.53989,9.64655,-9.09155,1,0.99415,0.00481,0.10792,0,0,1.02701,-0.04577,0,-0.10803,0.04426,0.99316,0,50.45482,9.67341,-8.93454,1,0.99509,0.00418,0.09888,0,0,0.9989,-0.04225,0,-0.09897,0.04205,0.9942,0,51.28467,9.66358,-8.88517,1,0.98854,0.00144,0.15098,0,0,0.95753,-0.00916,0,-0.15099,0.00945,0.98849,0,52.22954,9.66854,-8.69815,1|0.97134,0.00631,0.23762,0,0,0.94967,-0.02522,0,-0.2377,0.02578,0.971,0,48.80559,9.58977,-10.08549,1,0.99943,-0.00149,0.03362,0,0,0.96688,0.04277,0,-0.03366,-0.04416,0.99846,0,49.73417,9.62443,-9.85618,1,0.97754,0.00554,0.21066,0,0,1.00068,-0.02632,0,-0.21073,0.0257,0.97721,0,50.75591,9.6507,-9.76859,1,0.97161,0.00948,0.23641,0,0,1.04796,-0.042,0,-0.2366,0.03891,0.97083,0,51.60134,9.68494,-9.67314,1,0.99914,-0.00165,0.04144,0,0,0.97759,0.03901,0,-0.04147,-0.03984,0.99835,0,52.46368,9.66529,-9.55012,1,0.97438,-0.00934,0.22473,0,0,0.99865,0.04149,0,-0.22492,-0.04045,0.97354,0,48.78899,9.63734,-9.14042,1,0.97816,0.00619,0.20778,0,0,1.00644,-0.03001,0,-0.20787,0.02915,0.97772,0,49.72573,9.64655,-9.05206,1,0.99415,-0.00481,0.10792,0,0,1.02701,0.04577,0,-0.10803,-0.04426,0.99316,0,50.64371,9.67341,-8.91401,1,0.99509,-0.00418,0.09888,0,0,0.9989,0.04225,0,-0.09897,-0.04205,0.9942,0,51.47374,9.66358,-8.86637,1,0.98854,-0.00144,0.15098,0,0,0.95753,0.00916,0,-0.15099,-0.00945,0.98849,0,52.41736,9.66854,-8.66947,1|0.97134,0,0.2377,0,0,0.95,0,0,-0.2377,0,0.97134,0,48.48019,10.04577,-9.85103,1,0.99943,0,0.03366,0,0,0.96783,0,0,-0.03366,0,0.99943,0,49.39936,10.08899,-9.65131,1,0.97754,0,0.21073,0,0,1.00102,0,0,-0.21073,0,0.97754,0,50.42843,10.13119,-9.53804,1,0.97161,0,0.2366,0,0,1.0488,0,0,-0.2366,0,0.97161,0,51.27585,10.18837,-9.43883,1,0.99914,0,0.04147,0,0,0.97836,0,0,-0.04147,0,0.99914,0,52.12897,10.1349,-9.3441,1,0.97438,0,0.22492,0,0,0.99951,0,0,-0.22492,0,0.97438,0,48.46257,10.1171,-8.90781,1,0.97816,0,0.20787,0,0,1.00689,0,0,-0.20787,0,0.97816,0,49.39805,10.12986,-8.82192,1,0.99415,0,0.10803,0,0,1.02803,0,0,-0.10803,0,0.99415,0,50.31067,10.16686,-8.69835,1,0.99509,0,0.09897,0,0,0.9998,0,0,-0.09897,0,0.99509,0,51.14038,10.14349,-8.65202,1,0.98854,0,0.15099,0,0,0.95757,0,0,-0.15099,0,0.98854,0,52.0862,10.12818,-8.44757,1|0.97134,0.23189,0.05223,0,0,0.20873,-0.92679,0,-0.2377,0.9476,0.21341,0,48.87844,10.10277,-10.03767,1,0.99943,0.03303,0.00645,0,0,0.1856,-0.94986,0,-0.03366,0.98088,0.19166,0,49.80913,10.14706,-9.82366,1,0.97754,0.06709,0.19977,0,0,0.94894,-0.31869,0,-0.21073,0.31122,0.92668,0,50.82922,10.19125,-9.72279,1,0.97161,0.03629,0.2338,0,0,1.03639,-0.16087,0,-0.2366,0.14903,0.96011,0,51.67421,10.2513,-9.6254,1,0.99914,0.04068,0.00809,0,0,0.1908,-0.95958,0,-0.04147,0.97996,0.19485,0,52.53862,10.1936,-9.51701,1,0.97438,0.22065,0.04366,0,0,0.19401,-0.9805,0,-0.22492,0.95585,0.18913,0,48.86206,10.17708,-9.09355,1,0.97816,0.06059,0.19885,0,0,0.96317,-0.29348,0,-0.20787,0.28511,0.93568,0,49.7991,10.19027,-9.00647,1,0.99415,0.10603,0.02066,0,0,0.19661,-1.00905,0,-0.10803,0.9758,0.19013,0,50.71827,10.22854,-8.87591,1,0.99509,0.0971,0.01916,0,0,0.19356,-0.98088,0,-0.09897,0.97626,0.19265,0,51.54837,10.20347,-8.82894,1,0.98854,0.06137,0.13796,0,0,0.87491,-0.3892,0,-0.15099,0.40178,0.9032,0,52.4915,10.18563,-8.62814,1|0.98723,0,0.15932,0,0,0.95,0,0,-0.15932,0,0.98723,0,53.49473,9.05107,-10.75632,1,0.99893,0,-0.04632,0,0,0.96783,0,0,0.04632,0,0.99893,0,54.43756,9.10817,-10.58241,1,0.99126,0,0.13194,0,0,1.00102,0,0,-0.13194,0,0.99126,0,55.46375,9.14483,-10.59369,1,0.98741,0,0.1582,0,0,1.0488,0,0,-0.1582,0,0.98741,0,56.31447,9.20654,-10.5686,1,0.99926,0,-0.03851,0,0,0.97836,0,0,0.03851,0,0.99926,0,57.18276,9.28919,-10.49619,1,0.98923,0,0.14634,0,0,0.99951,0,0,-0.14634,0,0.98923,0,53.55351,9.08471,-9.81171,1,0.99164,0,0.12904,0,0,1.00689,0,0,-0.12904,0,0.99164,0,54.4941,9.13041,-9.79684,1,0.9996,0,0.02824,0,0,1.02803,0,0,-0.02824,0,0.9996,0,55.41941,9.1844,-9.72302,1,0.99982,0,0.01913,0,0,0.9998,0,0,-0.01913,0,0.99982,0,56.25057,9.26062,-9.74099,1,0.99744,0,0.07151,0,0,0.95757,0,0,-0.07151,0,0.99744,0,57.20714,9.37625,-9.62511,1|0.98723,-0.00423,0.15926,0,0,0.94967,0.02522,0,-0.15932,-0.02621,0.98688,0,53.40094,9.64007,-10.77145,1,0.99893,-0.00205,-0.04628,0,0,0.96688,-0.04277,0,0.04632,0.04414,0.99795,0,54.34266,9.70822,-10.57801,1,0.99126,-0.00347,0.13189,0,0,1.00068,0.02632,0,-0.13194,-0.02606,0.99092,0,55.36958,9.76546,-10.60622,1,0.98741,-0.00634,0.15807,0,0,1.04796,0.042,0,-0.1582,-0.03954,0.98662,0,56.22066,9.8568,-10.58363,1,0.99926,-0.00154,-0.03847,0,0,0.97759,-0.03901,0,0.03851,0.03984,0.99846,0,57.08783,9.89577,-10.49254,1,0.98923,0.00607,0.14621,0,0,0.99865,-0.04149,0,-0.14634,0.04107,0.98838,0,53.45953,9.70441,-9.82561,1,0.99164,-0.00385,0.12898,0,0,1.00644,0.03001,0,-0.12904,-0.02955,0.9912,0,54.39989,9.75468,-9.8091,1,0.9996,0.00126,0.02821,0,0,1.02701,-0.04577,0,-0.02824,0.0445,0.99861,0,55.32445,9.82178,-9.7257,1,0.99982,0.00081,0.01911,0,0,0.9989,-0.04225,0,-0.01913,0.04225,0.99892,0,56.15559,9.88049,-9.74281,1,0.99744,0.00068,0.07151,0,0,0.95753,-0.00916,0,-0.07151,0.00954,0.99739,0,57.11238,9.96994,-9.6319,1|0.98723,0.00423,0.15926,0,0,0.94967,-0.02522,0,-0.15932,0.02621,0.98688,0,53.58851,9.64007,-10.74118,1,0.99893,0.00205,-0.04628,0,0,0.96688,0.04277,0,0.04632,-0.04414,0.99795,0,54.53245,9.70822,-10.58681,1,0.99126,0.00347,0.13189,0,0,1.00068,-0.02632,0,-0.13194,0.02606,0.99092,0,55.55791,9.76546,-10.58115,1,0.98741,0.00634,0.15807,0,0,1.04796,-0.042,0,-0.1582,0.03954,0.98662,0,56.40828,9.8568,-10.55357,1,0.99926,0.00154,-0.03847,0,0,0.97759,0.03901,0,0.03851,-0.03984,0.99846,0,57.27769,9.89577,-10.49985,1,0.98923,-0.00607,0.14621,0,0,0.99865,0.04149,0,-0.14634,-0.04107,0.98838,0,53.64749,9.70441,-9.79781,1,0.99164,0.00385,0.12898,0,0,1.00644,-0.03001,0,-0.12904,0.02955,0.9912,0,54.5883,9.75468,-9.78458,1,0.9996,-0.00126,0.02821,0,0,1.02701,0.04577,0,-0.02824,-0.0445,0.99861,0,55.51437,9.82178,-9.72034,1,0.99982,-0.00081,0.01911,0,0,0.9989,0.04225,0,-0.01913,-0.04225,0.99892,0,56.34555,9.88049,-9.73918,1,0.99744,-0.00068,0.07151,0,0,0.95753,0.00916,0,-0.07151,-0.00954,0.99739,0,57.3019,9.96994,-9.61832,1|0.98723,0,0.15932,0,0,0.95,0,0,-0.15932,0,0.98723,0,53.25779,10.09607,-10.51808,1,0.99893,0,-0.04632,0,0,0.96783,0,0,0.04632,0,0.99893,0,54.19781,10.17278,-10.39353,1,0.99126,0,0.13194,0,0,1.00102,0,0,-0.13194,0,0.99126,0,55.22585,10.24595,-10.36202,1,0.98741,0,0.1582,0,0,1.0488,0,0,-0.1582,0,0.98741,0,56.07749,10.36022,-10.33063,1,0.99926,0,-0.03851,0,0,0.97836,0,0,0.03851,0,0.99926,0,56.94294,10.36539,-10.30544,1,0.98923,0,0.14634,0,0,0.99951,0,0,-0.14634,0,0.98923,0,53.31609,10.18418,-9.57659,1,0.99164,0,0.12904,0,0,1.00689,0,0,-0.12904,0,0.99164,0,54.2561,10.23799,-9.56587,1,0.9996,0,0.02824,0,0,1.02803,0,0,-0.02824,0,0.9996,0,55.17951,10.31523,-9.51624,1,0.99982,0,0.01913,0,0,0.9998,0,0,-0.01913,0,0.99982,0,56.01062,10.36039,-9.5364,1,0.99744,0,0.07151,0,0,0.95757,0,0,-0.07151,0,0.99744,0,56.96775,10.42957,-9.40795,1|0.98723,0.15543,0.035,0,0,0.20873,-0.92679,0,-0.15932,0.9631,0.21691,0,53.66256,10.15307,-10.69923,1,0.99893,-0.04546,-0.00888,0,0,0.1856,-0.94986,0,0.04632,0.98039,0.19156,0,54.60737,10.23085,-10.56029,1,0.99126,0.042,0.12507,0,0,0.94894,-0.31869,0,-0.13194,0.31558,0.93968,0,55.63226,10.30601,-10.54126,1,0.98741,0.02427,0.15633,0,0,1.03639,-0.16087,0,-0.1582,0.15146,0.97572,0,56.48233,10.42315,-10.5117,1,0.99926,-0.03777,-0.00751,0,0,0.1908,-0.95958,0,0.03851,0.98007,0.19488,0,57.35264,10.42409,-10.47274,1,0.98923,0.14355,0.0284,0,0,0.19401,-0.9805,0,-0.14634,0.97042,0.19201,0,53.72168,10.24415,-9.75683,1,0.99164,0.03761,0.12344,0,0,0.96317,-0.29348,0,-0.12904,0.28904,0.94858,0,54.66268,10.2984,-9.74491,1,0.9996,0.02771,0.0054,0,0,0.19661,-1.00905,0,-0.02824,0.98115,0.19118,0,55.58934,10.37691,-9.68822,1,0.99982,0.01877,0.0037,0,0,0.19356,-0.98088,0,-0.01913,0.9809,0.19356,0,56.42054,10.42038,-9.70774,1,0.99744,0.02906,0.06534,0,0,0.87491,-0.3892,0,-0.07151,0.4054,0.91134,0,57.37671,10.48703,-9.58295,1|78,-0.012583922544650725,6|0.002446670432504763,-3.141592653589793,0,XYZ|0.9154,0,0.09185,0,-0.00564,0.91826,0.05625,0,-0.09167,-0.05653,0.91367,0,-3.46684,1.1592,-0.34867,1,0.9154,0,0.09185,0,-0.00596,0.91806,0.05943,0,-0.09165,-0.05973,0.91347,0,-3.49806,1.1592,-0.03744,1,0.9154,0,0.09185,0,0.00522,0.91852,-0.05198,0,-0.0917,0.05224,0.91393,0,-4.60194,1.1592,-0.46256,1,0.9154,0,0.09185,0,0.00622,0.91789,-0.06195,0,-0.09164,0.06226,0.91331,0,-4.63316,1.1592,-0.15133,1,1.05505,0,0.0643,0,0.00437,1.05457,-0.07163,0,-0.06415,0.07176,1.05262,0,-0.99085,1.33183,0.1313,1,1.05505,0,0.0643,0,0.00195,1.05652,-0.032,0,-0.06427,0.03206,1.05457,0,-1.01271,1.33183,0.49002,1,1.05505,0,0.0643,0,-0.00447,1.05446,0.07329,0,-0.06415,-0.07342,1.0525,0,-2.29912,1.33183,0.05156,1,1.05505,0,0.0643,0,-0.00244,1.05625,0.04008,0,-0.06426,-0.04015,1.05429,0,-2.32098,1.33183,0.41028,1,0.92299,0,-0.0274,0,0.00106,0.9227,0.03574,0,0.02738,-0.03575,0.9223,0,0.46915,1.16348,-0.38235,1,0.92299,0,-0.0274,0,-0.00055,0.92321,-0.01868,0,0.0274,0.01869,0.9228,0,0.47847,1.16348,-0.06854,1,0.92299,0,-0.0274,0,-0.00125,0.92243,-0.04219,0,0.02738,0.04221,0.92202,0,-0.67535,1.16348,-0.34837,1,0.92299,0,-0.0274,0,0.00032,0.92333,0.01079,0,0.0274,-0.01079,0.92293,0,-0.66604,1.16348,-0.03456,1,0.97157,0,-0.07245,0,0.00078,0.97421,0.0105,0,0.07245,-0.01053,0.97151,0,2.68765,1.22757,0.10214,1,0.97157,0,-0.07245,0,0.00436,0.9725,0.05843,0,0.07232,-0.05859,0.96981,0,2.71228,1.22757,0.43247,1,0.97157,0,-0.07245,0,-0.00015,0.97426,-0.002,0,0.07245,0.00201,0.97157,0,1.48291,1.22757,0.19198,1,0.97157,0,-0.07245,0,-0.004,0.97278,-0.05363,0,0.07234,0.05378,0.97009,0,1.50754,1.22757,0.52231,1,0.9796,0,-0.0722,0,-0.00395,0.98079,-0.05354,0,0.0721,0.05368,0.97814,0,4.43393,1.23764,-0.3785,1,0.9796,0,-0.0722,0,-0.00494,0.97995,-0.06708,0,0.07203,0.06726,0.9773,0,4.45848,1.23764,-0.04543,1,0.9796,0,-0.0722,0,0.00352,0.98109,0.04776,0,0.07212,-0.04789,0.97843,0,3.21923,1.23764,-0.28896,1,0.9796,0,-0.0722,0,0.00503,0.97987,0.0683,0,0.07203,-0.06848,0.97722,0,3.24378,1.23764,0.0441,1,0.94399,0,0.05769,0,-0.00403,0.94344,0.06588,0,-0.05755,-0.066,0.94169,0,-3.09593,1.19164,2.42852,1,0.94399,0,0.05769,0,-0.00236,0.94496,0.0386,0,-0.05764,-0.03867,0.9432,0,-3.11555,1.19164,2.74948,1,0.94399,0,0.05769,0,0.00403,0.94344,-0.06591,0,-0.05755,0.06604,0.94168,0,-4.26648,1.19164,2.35699,1,0.94399,0,0.05769,0,0.00275,0.94467,-0.045,0,-0.05762,0.04509,0.94291,0,-4.28609,1.19164,2.67794,1,1.0463,0,0.03099,0,0.0015,1.04553,-0.05056,0,-0.03096,0.05058,1.04508,0,-1.09705,1.31891,2.91483,1,1.0463,0,0.03099,0,-0.00025,1.04672,0.00857,0,-0.03099,-0.00857,1.04626,0,-1.10759,1.31891,3.27057,1,1.0463,0,0.03099,0,-0.00168,1.04521,0.05679,0,-0.03095,-0.05681,1.04476,0,-2.39446,1.31891,2.8764,1,1.0463,0,0.03099,0,-0.00002,1.04676,0.00061,0,-0.03099,-0.00061,1.0463,0,-2.405,1.31891,3.23214,1,1.0466,0,-0.04635,0,0.00007,1.04762,0.00153,0,0.04635,-0.00153,1.0466,0,0.62761,1.32001,2.38687,1,1.0466,0,-0.04635,0,-0.00246,1.04615,-0.05544,0,0.04629,0.05549,1.04513,0,0.64337,1.32001,2.74271,1,1.0466,0,-0.04635,0,-0.00047,1.04757,-0.01069,0,0.04635,0.0107,1.04655,0,-0.67017,1.32001,2.44434,1,1.0466,0,-0.04635,0,0.00217,1.04648,0.04901,0,0.0463,-0.04906,1.04545,0,-0.65441,1.32001,2.80019,1,1.0547,0,-0.093,0,0.00429,1.05766,0.04869,0,0.0929,-0.04888,1.05358,0,2.75966,1.33408,2.87636,1,1.0547,0,-0.093,0,0.0065,1.0562,0.07374,0,0.09277,-0.07402,1.05212,0,2.79128,1.33408,3.23496,1,1.0547,0,-0.093,0,-0.00365,1.05798,-0.04136,0,0.09293,0.04152,1.05389,0,1.45183,1.33408,2.99168,1,1.0547,0,-0.093,0,-0.00647,1.05622,-0.07343,0,0.09278,0.07371,1.05214,0,1.48345,1.33408,3.35028,1,0.95659,0,0.04175,0,0.0029,0.95518,-0.06651,0,-0.04164,0.06657,0.95427,0,4.24213,1.20644,2.49609,1,0.95659,0,0.04175,0,0.0021,0.95629,-0.04802,0,-0.04169,0.04806,0.95538,0,4.22794,1.20644,2.82133,1,0.95659,0,0.04175,0,-0.00284,0.95528,0.06508,0,-0.04165,-0.06514,0.95437,0,3.05597,1.20644,2.44432,1,0.95659,0,0.04175,0,-0.00233,0.956,0.05347,0,-0.04168,-0.05352,0.95509,0,3.04177,1.20644,2.76956,1|-56,0.0025958467390189604,18|-0.011438715761399043,3.141592653589793,0,XYZ|0.9154,0,0.09185,0,0.00544,0.91838,-0.05426,0,-0.09169,0.05453,0.91379,0,-3.46684,1.1592,-0.34867,1,0.9154,0,0.09185,0,0.00084,0.91996,-0.00837,0,-0.09184,0.00842,0.91537,0,-3.49806,1.1592,-0.03744,1,0.9154,0,0.09185,0,-0.00583,0.91815,0.05808,0,-0.09166,-0.05838,0.91356,0,-4.60194,1.1592,-0.46256,1,0.9154,0,0.09185,0,-0.00163,0.91985,0.01626,0,-0.09183,-0.01635,0.91526,0,-4.63316,1.1592,-0.15133,1,1.05505,0,0.0643,0,-0.0012,1.05683,0.01965,0,-0.06429,-0.01969,1.05487,0,-0.99085,1.33183,0.1313,1,1.05505,0,0.0643,0,0.00258,1.05616,-0.04231,0,-0.06425,0.04239,1.0542,0,-1.01271,1.33183,0.49002,1,1.05505,0,0.0643,0,0.00173,1.05663,-0.02841,0,-0.06428,0.02847,1.05467,0,-2.29912,1.33183,0.05156,1,1.05505,0,0.0643,0,-0.0021,1.05645,0.0344,0,-0.06427,-0.03447,1.05449,0,-2.32098,1.33183,0.41028,1,0.92299,0,-0.0274,0,0.00087,0.92293,0.02938,0,0.02739,-0.02939,0.92252,0,0.46915,1.16348,-0.38235,1,0.92299,0,-0.0274,0,0.00187,0.92124,0.06302,0,0.02734,-0.06304,0.92084,0,0.47847,1.16348,-0.06854,1,0.92299,0,-0.0274,0,-0.00065,0.92314,-0.02194,0,0.0274,0.02195,0.92273,0,-0.67535,1.16348,-0.34837,1,0.92299,0,-0.0274,0,-0.0018,0.92139,-0.06077,0,0.02734,0.06079,0.92099,0,-0.66604,1.16348,-0.03456,1,0.97157,0,-0.07245,0,-0.00475,0.97217,-0.06367,0,0.0723,0.06384,0.96948,0,2.68765,1.22757,0.10214,1,0.97157,0,-0.07245,0,-0.00439,0.97247,-0.05891,0,0.07232,0.05907,0.96978,0,2.71228,1.22757,0.43247,1,0.97157,0,-0.07245,0,0.00449,0.97239,0.06019,0,0.07231,-0.06036,0.9697,0,1.48291,1.22757,0.19198,1,0.97157,0,-0.07245,0,0.00467,0.97224,0.06269,0,0.0723,-0.06286,0.96954,0,1.50754,1.22757,0.52231,1,0.9796,0,-0.0722,0,0.00468,0.98019,0.06353,0,0.07205,-0.0637,0.97754,0,4.43393,1.23764,-0.3785,1,0.9796,0,-0.0722,0,0.00153,0.98204,0.02073,0,0.07219,-0.02078,0.97938,0,4.45848,1.23764,-0.04543,1,0.9796,0,-0.0722,0,-0.00488,0.98001,-0.06624,0,0.07204,0.06642,0.97736,0,3.21923,1.23764,-0.28896,1,0.9796,0,-0.0722,0,-0.00212,0.98183,-0.02875,0,0.07217,0.02883,0.97918,0,3.24378,1.23764,0.0441,1,0.94399,0,0.05769,0,0.00174,0.94532,-0.02845,0,-0.05766,0.02851,0.94356,0,-3.09593,1.19164,2.42852,1,0.94399,0,0.05769,0,-0.0017,0.94534,0.02781,0,-0.05767,-0.02786,0.94358,0,-3.11555,1.19164,2.74948,1,0.94399,0,0.05769,0,-0.00218,0.94507,0.03569,0,-0.05765,-0.03576,0.94331,0,-4.26648,1.19164,2.35699,1,0.94399,0,0.05769,0,0.00123,0.94554,-0.02008,0,-0.05768,0.02012,0.94377,0,-4.28609,1.19164,2.67794,1,1.0463,0,0.03099,0,0.00063,1.04654,-0.02137,0,-0.03099,0.02138,1.04608,0,-1.09705,1.31891,2.91483,1,1.0463,0,0.03099,0,0.002,1.04457,-0.06755,0,-0.03093,0.06758,1.04411,0,-1.10759,1.31891,3.27057,1,1.0463,0,0.03099,0,-0.00037,1.04668,0.01243,0,-0.03099,-0.01243,1.04622,0,-2.39446,1.31891,2.8764,1,1.0463,0,0.03099,0,-0.00188,1.04483,0.0635,0,-0.03093,-0.06352,1.04437,0,-2.405,1.31891,3.23214,1,1.0466,0,-0.04635,0,0.00279,1.04572,0.06305,0,0.04627,-0.06311,1.0447,0,0.62761,1.32001,2.38687,1,1.0466,0,-0.04635,0,0.00305,1.04536,0.06886,0,0.04625,-0.06893,1.04433,0,0.64337,1.32001,2.74271,1,1.0466,0,-0.04635,0,-0.00256,1.04602,-0.0579,0,0.04628,0.05796,1.045,0,-0.67017,1.32001,2.44434,1,1.0466,0,-0.04635,0,-0.00316,1.04518,-0.07143,0,0.04625,0.0715,1.04416,0,-0.65441,1.32001,2.80019,1,1.0547,0,-0.093,0,-0.00636,1.05631,-0.07218,0,0.09278,0.07246,1.05223,0,2.75966,1.33408,2.87636,1,1.0547,0,-0.093,0,-0.00302,1.05823,-0.03429,0,0.09295,0.03442,1.05414,0,2.79128,1.33408,3.23496,1,1.0547,0,-0.093,0,0.00648,1.05622,0.07352,0,0.09278,-0.0738,1.05214,0,1.45183,1.33408,2.99168,1,1.0547,0,-0.093,0,0.00372,1.05795,0.0422,0,0.09293,-0.04237,1.05386,0,1.48345,1.33408,3.35028,1,0.95659,0,0.04175,0,-0.0017,0.9567,0.03896,0,-0.04171,-0.039,0.95579,0,4.24213,1.20644,2.49609,1,0.95659,0,0.04175,0,0.00075,0.95734,-0.01711,0,-0.04174,0.01712,0.95643,0,4.22794,1.20644,2.82133,1,0.95659,0,0.04175,0,0.00198,0.95641,-0.04547,0,-0.0417,0.04551,0.9555,0,3.05597,1.20644,2.44432,1,0.95659,0,0.04175,0,-0.00039,0.95745,0.00887,0,-0.04174,-0.00888,0.95654,0,3.04177,1.20644,2.76956,1|-26,0,-27.2|0,0,0,XYZ|0,0,-27.2|0,0,0,XYZ|26,0,-27.2|0,0,0,XYZ|-42,0,26|0,0,0,XYZ|0,0,26|0,0,0,XYZ|42,0,26|0,0,0,XYZ|-10,0,21.6|0,0,0,XYZ|16,0,-4|0,0,0,XYZ|2.9426297960555665,-0.009498528644144886,0.9751563379099651|0.00000|-0.30000|1.0722917431800476,-0.0008038351782354134,2.9086406477094924|0.00000|-0.30000|-1.6055038630753982,0.03269479923625219,2.6518592243273345|0.00000|-0.30000|-3.074322314124671,0.1521244884627458,0.3981737169567175|0.00000|-0.30000|-2.2281133578915506,0.01832909867743443,-2.155344720545936|0.00000|-0.30000|0.2959104020634718,-0.004122195268893959,-3.085844622457624|0.00000|-0.30000|2.597107593792534,-0.009492748048672388,-1.6926405838999474|0.00000|-0.30000|17.6,0.1779772917229092,-38.2|1,1,1|false|0|1/58.7293/6.5292/3.7861;1/46.0205/6.5025/6.0325;1/49.0025/6.5258/5.0751;1/59.0688/6.5542/-2.3620;1/63.1489/6.5623/3.3080;1/46.8954/6.5108/2.4192;1/54.3317/6.5710/1.9702;1/46.5500/6.5180/7.5095;1/59.4939/6.5499/2.8123;1/48.2304/6.5110/4.0397;1/47.2790/6.5121/1.7105;1/49.5421/6.5368/4.9096;1/61.6700/6.5257/6.2000;0/52.0591/6.5121/4.7130;0/45.0583/6.5110/8.3648;0/44.9912/6.5101/2.0661;0/50.0786/6.5180/-6.5341;0/58.6374/6.5710/5.5135;0/52.1362/6.5180/-0.7450;0/51.0469/6.5101/-1.4104;0/60.0672/6.5499/-1.8344;0/51.2470/6.5368/5.1289;0/55.1620/6.6377/2.8559;0/41.0137/6.4993/1.4042;0/46.2019/6.5108/2.6616;0/56.6330/6.5710/10.2082;0/56.2605/6.5257/-1.5012;0/60.0124/6.5342/0.1623;0/49.7838/6.5148/5.0314;0/59.5478/6.6097/4.2654;0/60.3379/6.5413/4.6990;0/53.6111/6.5307/4.4438;0/58.4328/6.5296/7.9538;0/54.7110/6.5148/-1.3304;0/51.8560/6.5148/-2.7676;0/55.3648/6.5456/4.8044;0/46.9961/6.5108/0.7944;0/60.0335/6.5413/-1.8897;0/53.1657/6.5400/7.2874;0/50.9028/6.5226/1.3540;0/59.1477/6.5413/-2.9194;0/54.1201/6.5400/4.1066;0/58.2654/6.5999/1.3815;0/52.9271/6.5210/4.5095;0/55.6887/6.5571/5.1640;0/57.9100/6.5542/-1.4307;0/56.4266/6.6097/0.0709;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000"
+      },
+      "reducedMotion": {
+        "reduce": true,
+        "liveArrowsAt16": 0,
+        "noArrowsOutsideVolley": true,
+        "deterministic46": true,
+        "checks": [
+          {
+            "rate": 0.5,
+            "repeat": false,
+            "sameStoryTime": false
+          },
+          {
+            "rate": 1,
+            "repeat": false,
+            "sameStoryTime": false
+          },
+          {
+            "rate": 1.5,
+            "repeat": false,
+            "sameStoryTime": false
+          },
+          {
+            "rate": 2,
+            "repeat": false,
+            "sameStoryTime": false
+          }
+        ],
+        "consoleErrors": []
+      }
+    },
+    {
+      "tSec": 15,
+      "beat": "bow",
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "actions/uhud-rest-before-bow-15-portrait.jpg",
+      "totalArchers": 50,
+      "arrived": 0,
+      "held": 10,
+      "sq4Min": 0.4949,
+      "sq4MinMenLegs": 0.4949,
+      "descentSupportMax": 0.6737,
+      "bow": {
+        "drawn": 15,
+        "handGrip": {
+          "min": 0.43818517770773924,
+          "max": 0.46473579200487597,
+          "mean": 0.4506080473347619
+        },
+        "justReleased": 0,
+        "justReleasedFromBow": null,
+        "liveArrows": 13
+      },
+      "khalid": {
+        "pos": [
+          78,
+          -0.002,
+          6
+        ],
+        "yaw": 3.1416,
+        "groundGap": 0.0089,
+        "legMin": -0.2753
+      },
+      "ikrimah": {
+        "pos": [
+          -56,
+          -0.001,
+          18
+        ],
+        "yaw": 3.1416,
+        "groundGap": 0.0081,
+        "legMin": -0.2468
+      },
+      "abdDar": {
+        "rotZ": 0,
+        "pos": [
+          -10,
+          0,
+          21.6
+        ],
+        "min": 0.0056
+      },
+      "assault": {
+        "pos": [
+          16,
+          0,
+          -4
+        ]
+      },
+      "prophetVisible": false,
+      "ring": [
+        {
+          "idx": 0,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 1,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 2,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 3,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 4,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 5,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 6,
+          "rotX": 0,
+          "min": null
+        }
+      ],
+      "raised": {
+        "visible": false,
+        "scaleY": 1,
+        "pos": [
+          17.6,
+          0.178,
+          -38.2
+        ],
+        "min": null
+      },
+      "musabPos": [
+        -26,
+        0,
+        -27.2
+      ],
+      "musabRotX": 0,
+      "calls": 107,
+      "tris": 2353206,
+      "labelSample": [
+        "Mount Uḥud",
+        "the archers’ hill",
+        "the Prophet’s station (PBUH)",
+        "al-Mihras · the water at the defile",
+        "the Quraysh camp",
+        "the Muslim camp",
+        "the graves of the martyrs · 70",
+        "Madinah · beyond the pass",
+        "the archers · 50 · ʻAbdullāh ibn Jubayr (RA)",
+        "hold the hill, whatever happens",
+        "40 leave the hill · 9 stay",
+        "Khalid wheels the empty hill"
+      ],
+      "honorificLabels": 9,
+      "labelCount": 26,
+      "consoleErrors": []
+    },
+    {
+      "tSec": 17,
+      "beat": "bow",
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "actions/uhud-rest-before-bow-17-portrait.jpg",
+      "totalArchers": 50,
+      "arrived": 0,
+      "held": 10,
+      "sq4Min": 0.4864,
+      "sq4MinMenLegs": 0.4864,
+      "descentSupportMax": 0.6556,
+      "bow": {
+        "drawn": 0,
+        "handGrip": null,
+        "justReleased": 5,
+        "justReleasedFromBow": {
+          "min": 0.6530748605840133,
+          "max": 2.202183106960436,
+          "mean": 1.398803790144105
+        },
+        "liveArrows": 13
+      },
+      "khalid": {
+        "pos": [
+          78,
+          -0.002,
+          6
+        ],
+        "yaw": 3.1416,
+        "groundGap": 0.0085,
+        "legMin": -0.198
+      },
+      "ikrimah": {
+        "pos": [
+          -56,
+          0.001,
+          18
+        ],
+        "yaw": 3.1416,
+        "groundGap": 0.0108,
+        "legMin": -0.2712
+      },
+      "abdDar": {
+        "rotZ": 0,
+        "pos": [
+          -10,
+          0,
+          21.6
+        ],
+        "min": 0.0056
+      },
+      "assault": {
+        "pos": [
+          16,
+          0,
+          -4
+        ]
+      },
+      "prophetVisible": false,
+      "ring": [
+        {
+          "idx": 0,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 1,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 2,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 3,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 4,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 5,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 6,
+          "rotX": 0,
+          "min": null
+        }
+      ],
+      "raised": {
+        "visible": false,
+        "scaleY": 1,
+        "pos": [
+          17.6,
+          0.178,
+          -38.2
+        ],
+        "min": null
+      },
+      "musabPos": [
+        -26,
+        0,
+        -27.2
+      ],
+      "musabRotX": 0,
+      "calls": 114,
+      "tris": 2353078,
+      "labelSample": [
+        "Mount Uḥud",
+        "the archers’ hill",
+        "the Prophet’s station (PBUH)",
+        "al-Mihras · the water at the defile",
+        "the Quraysh camp",
+        "the Muslim camp",
+        "the graves of the martyrs · 70",
+        "Madinah · beyond the pass",
+        "the archers · 50 · ʻAbdullāh ibn Jubayr (RA)",
+        "hold the hill, whatever happens",
+        "40 leave the hill · 9 stay",
+        "Khalid wheels the empty hill"
+      ],
+      "honorificLabels": 9,
+      "labelCount": 26,
+      "consoleErrors": []
+    },
+    {
+      "tSec": 22,
+      "beat": "bowcharge",
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "actions/uhud-rest-before-bowcharge-22-portrait.jpg",
+      "totalArchers": 50,
+      "arrived": 0,
+      "held": 10,
+      "sq4Min": 0.4984,
+      "sq4MinMenLegs": 0.4984,
+      "descentSupportMax": 0.6615,
+      "bow": {
+        "drawn": 0,
+        "handGrip": null,
+        "justReleased": 0,
+        "justReleasedFromBow": null,
+        "liveArrows": 13
+      },
+      "khalid": {
+        "pos": [
+          73.325,
+          0.418,
+          11.61
+        ],
+        "yaw": 2.7676,
+        "groundGap": 0.0885,
+        "legMin": 0.0244
+      },
+      "ikrimah": {
+        "pos": [
+          -56,
+          -0.006,
+          18
+        ],
+        "yaw": 3.1416,
+        "groundGap": 0.0037,
+        "legMin": -0.2421
+      },
+      "abdDar": {
+        "rotZ": 0,
+        "pos": [
+          -9.953,
+          0,
+          19.54
+        ],
+        "min": -0.0359
+      },
+      "assault": {
+        "pos": [
+          16.03,
+          0,
+          -3.96
+        ]
+      },
+      "prophetVisible": false,
+      "ring": [
+        {
+          "idx": 0,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 1,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 2,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 3,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 4,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 5,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 6,
+          "rotX": 0,
+          "min": null
+        }
+      ],
+      "raised": {
+        "visible": false,
+        "scaleY": 1,
+        "pos": [
+          17.6,
+          0.178,
+          -38.2
+        ],
+        "min": null
+      },
+      "musabPos": [
+        -25.89,
+        0,
+        -26.09
+      ],
+      "musabRotX": 0.029,
+      "calls": 113,
+      "tris": 2352886,
+      "labelSample": [
+        "Mount Uḥud",
+        "the archers’ hill",
+        "the Prophet’s station (PBUH)",
+        "al-Mihras · the water at the defile",
+        "the Quraysh camp",
+        "the Muslim camp",
+        "the graves of the martyrs · 70",
+        "Madinah · beyond the pass",
+        "the archers · 50 · ʻAbdullāh ibn Jubayr (RA)",
+        "hold the hill, whatever happens",
+        "40 leave the hill · 9 stay",
+        "Khalid wheels the empty hill"
+      ],
+      "honorificLabels": 9,
+      "labelCount": 26,
+      "consoleErrors": []
+    },
+    {
+      "tSec": 44,
+      "beat": "wheel",
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "actions/uhud-rest-before-wheel-44-portrait.jpg",
+      "totalArchers": 50,
+      "arrived": 0,
+      "held": 10,
+      "sq4Min": 0.5041,
+      "sq4MinMenLegs": 0.5041,
+      "descentSupportMax": 0.7701,
+      "bow": {
+        "drawn": 15,
+        "handGrip": {
+          "min": 0.4511545068254343,
+          "max": 0.5739171963344174,
+          "mean": 0.5360888293898748
+        },
+        "justReleased": 0,
+        "justReleasedFromBow": null,
+        "liveArrows": 0
+      },
+      "khalid": {
+        "pos": [
+          76.128,
+          0.063,
+          -1.488
+        ],
+        "yaw": 1.8158,
+        "groundGap": 0.0666,
+        "legMin": -0.1285
+      },
+      "ikrimah": {
+        "pos": [
+          -55.706,
+          0.013,
+          17.632
+        ],
+        "yaw": 0.8961,
+        "groundGap": 0.0216,
+        "legMin": -0.4675
+      },
+      "abdDar": {
+        "rotZ": 1.22,
+        "pos": [
+          -9.929,
+          0.16,
+          27.852
+        ],
+        "min": -0.5871
+      },
+      "assault": {
+        "pos": [
+          17.97,
+          0.04,
+          12.28
+        ]
+      },
+      "prophetVisible": false,
+      "ring": [
+        {
+          "idx": 0,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 1,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 2,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 3,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 4,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 5,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 6,
+          "rotX": 0,
+          "min": null
+        }
+      ],
+      "raised": {
+        "visible": false,
+        "scaleY": 1,
+        "pos": [
+          17.6,
+          0.178,
+          -38.2
+        ],
+        "min": null
+      },
+      "musabPos": [
+        -26.94,
+        0.01,
+        -3.38
+      ],
+      "musabRotX": 0.071,
+      "calls": 118,
+      "tris": 2354022,
+      "labelSample": [
+        "Mount Uḥud",
+        "the archers’ hill",
+        "the Prophet’s station (PBUH)",
+        "al-Mihras · the water at the defile",
+        "the Quraysh camp",
+        "the Muslim camp",
+        "the graves of the martyrs · 70",
+        "Madinah · beyond the pass",
+        "the archers · 50 · ʻAbdullāh ibn Jubayr (RA)",
+        "hold the hill, whatever happens",
+        "40 leave the hill · 9 stay",
+        "Khalid wheels the empty hill"
+      ],
+      "honorificLabels": 9,
+      "labelCount": 26,
+      "consoleErrors": []
+    },
+    {
+      "tSec": 46.8,
+      "beat": "fallstart",
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "actions/uhud-rest-before-fallstart-46_8-portrait.jpg",
+      "totalArchers": 50,
+      "arrived": 0,
+      "held": 10,
+      "sq4Min": 0.5036,
+      "sq4MinMenLegs": 0.5036,
+      "descentSupportMax": 0.687,
+      "bow": {
+        "drawn": 0,
+        "handGrip": null,
+        "justReleased": 0,
+        "justReleasedFromBow": null,
+        "liveArrows": 0
+      },
+      "khalid": {
+        "pos": [
+          42.907,
+          0.322,
+          -33.909
+        ],
+        "yaw": 3.0419,
+        "groundGap": 0.0985,
+        "legMin": -0.0507
+      },
+      "ikrimah": {
+        "pos": [
+          -47.358,
+          0.281,
+          7.572
+        ],
+        "yaw": 0.588,
+        "groundGap": 0.1095,
+        "legMin": -0.0098
+      },
+      "abdDar": {
+        "rotZ": 0.181,
+        "pos": [
+          -9.952,
+          0.024,
+          16.081
+        ],
+        "min": -0.0654
+      },
+      "assault": {
+        "pos": [
+          16.47,
+          0.03,
+          -5.67
+        ]
+      },
+      "prophetVisible": true,
+      "ring": [
+        {
+          "idx": 0,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 1,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 2,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 3,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 4,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 5,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 6,
+          "rotX": 0,
+          "min": null
+        }
+      ],
+      "raised": {
+        "visible": false,
+        "scaleY": 1,
+        "pos": [
+          17.6,
+          0.178,
+          -38.2
+        ],
+        "min": null
+      },
+      "musabPos": [
+        -23.67,
+        0.03,
+        -16.46
+      ],
+      "musabRotX": 0.018,
+      "calls": 101,
+      "tris": 2352614,
+      "labelSample": [
+        "Mount Uḥud",
+        "the archers’ hill",
+        "the Prophet’s station (PBUH)",
+        "al-Mihras · the water at the defile",
+        "the Quraysh camp",
+        "the Muslim camp",
+        "the graves of the martyrs · 70",
+        "Madinah · beyond the pass",
+        "the archers · 50 · ʻAbdullāh ibn Jubayr (RA)",
+        "hold the hill, whatever happens",
+        "40 leave the hill · 9 stay",
+        "Khalid wheels the empty hill"
+      ],
+      "honorificLabels": 9,
+      "labelCount": 26,
+      "consoleErrors": []
+    },
+    {
+      "tSec": 48,
+      "beat": "fallmid",
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "actions/uhud-rest-before-fallmid-48-portrait.jpg",
+      "totalArchers": 50,
+      "arrived": 8,
+      "held": 10,
+      "sq4Min": 0.0692,
+      "sq4MinMenLegs": 0.0692,
+      "descentSupportMax": 0.6983,
+      "bow": {
+        "drawn": 5,
+        "handGrip": {
+          "min": 0.5715750414967103,
+          "max": 0.6105444222899018,
+          "mean": 0.6014553253544765
+        },
+        "justReleased": 5,
+        "justReleasedFromBow": null,
+        "liveArrows": 0
+      },
+      "khalid": {
+        "pos": [
+          28.24,
+          0.213,
+          -33.872
+        ],
+        "yaw": 3.433,
+        "groundGap": 0.0493,
+        "legMin": -0.2804
+      },
+      "ikrimah": {
+        "pos": [
+          -35.366,
+          0.024,
+          -0.254
+        ],
+        "yaw": 0.3805,
+        "groundGap": -0.0122,
+        "legMin": -0.0865
+      },
+      "abdDar": {
+        "rotZ": 0,
+        "pos": [
+          -10.057,
+          0,
+          13.184
+        ],
+        "min": -0.0678
+      },
+      "assault": {
+        "pos": [
+          16.07,
+          0.04,
+          -11.56
+        ]
+      },
+      "prophetVisible": true,
+      "ring": [
+        {
+          "idx": 0,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 1,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 2,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 3,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 4,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 5,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 6,
+          "rotX": 0,
+          "min": null
+        }
+      ],
+      "raised": {
+        "visible": false,
+        "scaleY": 1,
+        "pos": [
+          17.6,
+          0.178,
+          -38.2
+        ],
+        "min": null
+      },
+      "musabPos": [
+        -22.74,
+        0.01,
+        -19.69
+      ],
+      "musabRotX": -0.005,
+      "calls": 111,
+      "tris": 2361810,
+      "labelSample": [
+        "Mount Uḥud",
+        "the archers’ hill",
+        "the Prophet’s station (PBUH)",
+        "al-Mihras · the water at the defile",
+        "the Quraysh camp",
+        "the Muslim camp",
+        "the graves of the martyrs · 70",
+        "Madinah · beyond the pass",
+        "the archers · 50 · ʻAbdullāh ibn Jubayr (RA)",
+        "hold the hill, whatever happens",
+        "40 leave the hill · 9 stay",
+        "Khalid wheels the empty hill"
+      ],
+      "honorificLabels": 9,
+      "labelCount": 26,
+      "consoleErrors": []
+    },
+    {
+      "tSec": 50,
+      "beat": "falllate",
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "actions/uhud-rest-before-falllate-50-portrait.jpg",
+      "totalArchers": 50,
+      "arrived": 40,
+      "held": 10,
+      "sq4Min": -0.3583,
+      "sq4MinMenLegs": -0.3583,
+      "descentSupportMax": 0.6564,
+      "bow": {
+        "drawn": 0,
+        "handGrip": null,
+        "justReleased": 0,
+        "justReleasedFromBow": null,
+        "liveArrows": 0
+      },
+      "khalid": {
+        "pos": [
+          22.436,
+          0.324,
+          -32.131
+        ],
+        "yaw": -2.8501,
+        "groundGap": 0.1888,
+        "legMin": -0.3216
+      },
+      "ikrimah": {
+        "pos": [
+          -27.171,
+          0.649,
+          -3.532
+        ],
+        "yaw": 0.3805,
+        "groundGap": 0.2604,
+        "legMin": 0.2095
+      },
+      "abdDar": {
+        "rotZ": 0,
+        "pos": [
+          -10.11,
+          0,
+          12.085
+        ],
+        "min": -0.0684
+      },
+      "assault": {
+        "pos": [
+          16.06,
+          0,
+          -14
+        ]
+      },
+      "prophetVisible": true,
+      "ring": [
+        {
+          "idx": 0,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 1,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 2,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 3,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 4,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 5,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 6,
+          "rotX": 0,
+          "min": null
+        }
+      ],
+      "raised": {
+        "visible": false,
+        "scaleY": 1,
+        "pos": [
+          17.6,
+          0.178,
+          -38.2
+        ],
+        "min": null
+      },
+      "musabPos": [
+        -22.25,
+        0,
+        -20.92
+      ],
+      "musabRotX": -0.049,
+      "calls": 111,
+      "tris": 2361618,
+      "labelSample": [
+        "Mount Uḥud",
+        "the archers’ hill",
+        "the Prophet’s station (PBUH)",
+        "al-Mihras · the water at the defile",
+        "the Quraysh camp",
+        "the Muslim camp",
+        "the graves of the martyrs · 70",
+        "Madinah · beyond the pass",
+        "the archers · 50 · ʻAbdullāh ibn Jubayr (RA)",
+        "hold the hill, whatever happens",
+        "40 leave the hill · 9 stay",
+        "Khalid wheels the empty hill"
+      ],
+      "honorificLabels": 9,
+      "labelCount": 26,
+      "consoleErrors": []
+    },
+    {
+      "tSec": 54,
+      "beat": "station",
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "actions/uhud-rest-before-station-54-portrait.jpg",
+      "totalArchers": 50,
+      "arrived": 40,
+      "held": 10,
+      "sq4Min": -0.3875,
+      "sq4MinMenLegs": -0.3875,
+      "descentSupportMax": 0.6748,
+      "bow": {
+        "drawn": 0,
+        "handGrip": null,
+        "justReleased": 0,
+        "justReleasedFromBow": null,
+        "liveArrows": 0
+      },
+      "khalid": {
+        "pos": [
+          19.808,
+          0.161,
+          -31.663
+        ],
+        "yaw": -2.0899,
+        "groundGap": -0.0197,
+        "legMin": -0.6254
+      },
+      "ikrimah": {
+        "pos": [
+          -26.096,
+          0.515,
+          -4.385
+        ],
+        "yaw": 1.8158,
+        "groundGap": 0.1007,
+        "legMin": 0.0643
+      },
+      "abdDar": {
+        "rotZ": 0,
+        "pos": [
+          -10.08,
+          0,
+          11.959
+        ],
+        "min": -0.0614
+      },
+      "assault": {
+        "pos": [
+          16.1,
+          0,
+          -14.09
+        ]
+      },
+      "prophetVisible": true,
+      "ring": [
+        {
+          "idx": 0,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 1,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 2,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 3,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 4,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 5,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 6,
+          "rotX": 0,
+          "min": null
+        }
+      ],
+      "raised": {
+        "visible": false,
+        "scaleY": 0.01,
+        "pos": [
+          17.6,
+          0.178,
+          -38.2
+        ],
+        "min": null
+      },
+      "musabPos": [
+        -22.21,
+        -0.07,
+        -21.05
+      ],
+      "musabRotX": -1.012,
+      "calls": 111,
+      "tris": 2361618,
+      "labelSample": [
+        "Mount Uḥud",
+        "the archers’ hill",
+        "the Prophet’s station (PBUH)",
+        "al-Mihras · the water at the defile",
+        "the Quraysh camp",
+        "the Muslim camp",
+        "the graves of the martyrs · 70",
+        "Madinah · beyond the pass",
+        "the archers · 50 · ʻAbdullāh ibn Jubayr (RA)",
+        "hold the hill, whatever happens",
+        "40 leave the hill · 9 stay",
+        "Khalid wheels the empty hill"
+      ],
+      "honorificLabels": 9,
+      "labelCount": 26,
+      "consoleErrors": []
+    },
+    {
+      "tSec": 57,
+      "beat": "stationfall",
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "actions/uhud-rest-before-stationfall-57-portrait.jpg",
+      "totalArchers": 50,
+      "arrived": 40,
+      "held": 10,
+      "sq4Min": -0.3874,
+      "sq4MinMenLegs": -0.3874,
+      "descentSupportMax": 0.6739,
+      "bow": {
+        "drawn": 0,
+        "handGrip": null,
+        "justReleased": 0,
+        "justReleasedFromBow": null,
+        "liveArrows": 0
+      },
+      "khalid": {
+        "pos": [
+          16.995,
+          0.059,
+          -26.741
+        ],
+        "yaw": -2.0899,
+        "groundGap": 0.0291,
+        "legMin": -0.2581
+      },
+      "ikrimah": {
+        "pos": [
+          -27.503,
+          -0.006,
+          -10.011
+        ],
+        "yaw": 1.8158,
+        "groundGap": 0.0026,
+        "legMin": -0.4364
+      },
+      "abdDar": {
+        "rotZ": 0,
+        "pos": [
+          -9.881,
+          0,
+          6.631
+        ],
+        "min": -0.0496
+      },
+      "assault": {
+        "pos": [
+          16.71,
+          0.04,
+          -19.16
+        ]
+      },
+      "prophetVisible": true,
+      "ring": [
+        {
+          "idx": 0,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 1,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 2,
+          "rotX": -1.386,
+          "min": null
+        },
+        {
+          "idx": 3,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 4,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 5,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 6,
+          "rotX": 0,
+          "min": null
+        }
+      ],
+      "raised": {
+        "visible": false,
+        "scaleY": 0.01,
+        "pos": [
+          17.6,
+          0.178,
+          -38.2
+        ],
+        "min": null
+      },
+      "musabPos": [
+        -19.92,
+        -0.1,
+        -26.94
+      ],
+      "musabRotX": -1.42,
+      "calls": 108,
+      "tris": 2361426,
+      "labelSample": [
+        "Mount Uḥud",
+        "the archers’ hill",
+        "the Prophet’s station (PBUH)",
+        "al-Mihras · the water at the defile",
+        "the Quraysh camp",
+        "the Muslim camp",
+        "the graves of the martyrs · 70",
+        "Madinah · beyond the pass",
+        "the archers · 50 · ʻAbdullāh ibn Jubayr (RA)",
+        "hold the hill, whatever happens",
+        "40 leave the hill · 9 stay",
+        "Khalid wheels the empty hill"
+      ],
+      "honorificLabels": 9,
+      "labelCount": 26,
+      "consoleErrors": []
+    },
+    {
+      "tSec": 60,
+      "beat": "rally",
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "actions/uhud-rest-before-rally-60-portrait.jpg",
+      "totalArchers": 50,
+      "arrived": 40,
+      "held": 10,
+      "sq4Min": -0.3844,
+      "sq4MinMenLegs": -0.3844,
+      "descentSupportMax": 0.6696,
+      "bow": {
+        "drawn": 5,
+        "handGrip": {
+          "min": 0.4244542208209017,
+          "max": 0.6720839333370804,
+          "mean": 0.4817669958133434
+        },
+        "justReleased": 0,
+        "justReleasedFromBow": null,
+        "liveArrows": 0
+      },
+      "khalid": {
+        "pos": [
+          12.649,
+          0.542,
+          -19.136
+        ],
+        "yaw": -2.0899,
+        "groundGap": 0.0605,
+        "legMin": 0.0247
+      },
+      "ikrimah": {
+        "pos": [
+          -29.675,
+          0.059,
+          -17.026
+        ],
+        "yaw": 1.8925,
+        "groundGap": 0.0589,
+        "legMin": -0.2706
+      },
+      "abdDar": {
+        "rotZ": 0,
+        "pos": [
+          -10.103,
+          0,
+          -0.687
+        ],
+        "min": -0.4304
+      },
+      "assault": {
+        "pos": [
+          18.38,
+          0.01,
+          -30.97
+        ]
+      },
+      "prophetVisible": true,
+      "ring": [
+        {
+          "idx": 0,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 1,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 2,
+          "rotX": -1.42,
+          "min": null
+        },
+        {
+          "idx": 3,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 4,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 5,
+          "rotX": -1.42,
+          "min": null
+        },
+        {
+          "idx": 6,
+          "rotX": 0,
+          "min": null
+        }
+      ],
+      "raised": {
+        "visible": true,
+        "scaleY": 0.949,
+        "pos": [
+          17.6,
+          0.178,
+          -38.2
+        ],
+        "min": null
+      },
+      "musabPos": [
+        -16.22,
+        -0.1,
+        -35.06
+      ],
+      "musabRotX": -1.42,
+      "calls": 110,
+      "tris": 2361810,
+      "labelSample": [
+        "Mount Uḥud",
+        "the archers’ hill",
+        "the Prophet’s station (PBUH)",
+        "al-Mihras · the water at the defile",
+        "the Quraysh camp",
+        "the Muslim camp",
+        "the graves of the martyrs · 70",
+        "Madinah · beyond the pass",
+        "the archers · 50 · ʻAbdullāh ibn Jubayr (RA)",
+        "hold the hill, whatever happens",
+        "40 leave the hill · 9 stay",
+        "Khalid wheels the empty hill"
+      ],
+      "honorificLabels": 9,
+      "labelCount": 26,
+      "consoleErrors": []
+    },
+    {
+      "tSec": 61.5,
+      "beat": "raised",
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "actions/uhud-rest-before-raised-61_5-portrait.jpg",
+      "totalArchers": 50,
+      "arrived": 40,
+      "held": 10,
+      "sq4Min": -0.3696,
+      "sq4MinMenLegs": -0.3696,
+      "descentSupportMax": 0.6569,
+      "bow": {
+        "drawn": 0,
+        "handGrip": null,
+        "justReleased": 0,
+        "justReleasedFromBow": null,
+        "liveArrows": 0
+      },
+      "khalid": {
+        "pos": [
+          12.081,
+          0.293,
+          -18.142
+        ],
+        "yaw": -2.0899,
+        "groundGap": 0.1203,
+        "legMin": -0.178
+      },
+      "ikrimah": {
+        "pos": [
+          -29.959,
+          0.01,
+          -17.878
+        ],
+        "yaw": 1.8925,
+        "groundGap": 0.0121,
+        "legMin": -0.3883
+      },
+      "abdDar": {
+        "rotZ": 0,
+        "pos": [
+          -10.092,
+          0,
+          -0.912
+        ],
+        "min": -0.4503
+      },
+      "assault": {
+        "pos": [
+          18.59,
+          0,
+          -31.53
+        ]
+      },
+      "prophetVisible": true,
+      "ring": [
+        {
+          "idx": 0,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 1,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 2,
+          "rotX": -1.42,
+          "min": null
+        },
+        {
+          "idx": 3,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 4,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 5,
+          "rotX": -1.42,
+          "min": null
+        },
+        {
+          "idx": 6,
+          "rotX": 0,
+          "min": null
+        }
+      ],
+      "raised": {
+        "visible": true,
+        "scaleY": 1,
+        "pos": [
+          17.6,
+          0.178,
+          -38.2
+        ],
+        "min": null
+      },
+      "musabPos": [
+        -16,
+        -0.1,
+        -35.31
+      ],
+      "musabRotX": -1.42,
+      "calls": 107,
+      "tris": 2361234,
+      "labelSample": [
+        "Mount Uḥud",
+        "the archers’ hill",
+        "the Prophet’s station (PBUH)",
+        "al-Mihras · the water at the defile",
+        "the Quraysh camp",
+        "the Muslim camp",
+        "the graves of the martyrs · 70",
+        "Madinah · beyond the pass",
+        "the archers · 50 · ʻAbdullāh ibn Jubayr (RA)",
+        "hold the hill, whatever happens",
+        "40 leave the hill · 9 stay",
+        "Khalid wheels the empty hill"
+      ],
+      "honorificLabels": 9,
+      "labelCount": 26,
+      "consoleErrors": []
+    },
+    {
+      "tSec": 66,
+      "beat": "reckoning",
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "actions/uhud-rest-before-reckoning-66-portrait.jpg",
+      "totalArchers": 50,
+      "arrived": 40,
+      "held": 10,
+      "sq4Min": -0.3734,
+      "sq4MinMenLegs": -0.3734,
+      "descentSupportMax": 0.6608,
+      "bow": {
+        "drawn": 5,
+        "handGrip": {
+          "min": 0.4379965001582435,
+          "max": 0.6736176583431916,
+          "mean": 0.49100910948223875
+        },
+        "justReleased": 5,
+        "justReleasedFromBow": null,
+        "liveArrows": 0
+      },
+      "khalid": {
+        "pos": [
+          14.272,
+          0.054,
+          -15.079
+        ],
+        "yaw": -0.9098,
+        "groundGap": 0.0546,
+        "legMin": -0.2361
+      },
+      "ikrimah": {
+        "pos": [
+          -30.649,
+          0.022,
+          -14.105
+        ],
+        "yaw": 4.5472,
+        "groundGap": 0.0231,
+        "legMin": -0.4055
+      },
+      "abdDar": {
+        "rotZ": 0,
+        "pos": [
+          -10,
+          0,
+          0.456
+        ],
+        "min": -0.2988
+      },
+      "assault": {
+        "pos": [
+          18.59,
+          0.04,
+          -30.74
+        ]
+      },
+      "prophetVisible": true,
+      "ring": [
+        {
+          "idx": 0,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 1,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 2,
+          "rotX": -1.42,
+          "min": null
+        },
+        {
+          "idx": 3,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 4,
+          "rotX": 0,
+          "min": null
+        },
+        {
+          "idx": 5,
+          "rotX": -1.42,
+          "min": null
+        },
+        {
+          "idx": 6,
+          "rotX": 0,
+          "min": null
+        }
+      ],
+      "raised": {
+        "visible": true,
+        "scaleY": 1,
+        "pos": [
+          17.6,
+          0.178,
+          -38.2
+        ],
+        "min": null
+      },
+      "musabPos": [
+        -16.12,
+        -0.1,
+        -35.44
+      ],
+      "musabRotX": -1.42,
+      "calls": 110,
+      "tris": 2361618,
+      "labelSample": [
+        "Mount Uḥud",
+        "the archers’ hill",
+        "the Prophet’s station (PBUH)",
+        "al-Mihras · the water at the defile",
+        "the Quraysh camp",
+        "the Muslim camp",
+        "the graves of the martyrs · 70",
+        "Madinah · beyond the pass",
+        "the archers · 50 · ʻAbdullāh ibn Jubayr (RA)",
+        "hold the hill, whatever happens",
+        "40 leave the hill · 9 stay",
+        "Khalid wheels the empty hill"
+      ],
+      "honorificLabels": 9,
+      "labelCount": 26,
+      "consoleErrors": []
+    },
+    {
+      "tSec": 15,
+      "beat": "bowclose-close",
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "actions/uhud-rest-before-bowclose-15-close-portrait.jpg",
+      "closeOnly": true,
+      "consoleErrors": []
+    },
+    {
+      "tSec": 48,
+      "beat": "fallclose-close",
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "actions/uhud-rest-before-fallclose-48-close-portrait.jpg",
+      "closeOnly": true,
+      "consoleErrors": []
+    },
+    {
+      "tSec": 50,
+      "beat": "fallclosed-close",
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "actions/uhud-rest-before-fallclosed-50-close-portrait.jpg",
+      "closeOnly": true,
+      "consoleErrors": []
+    },
+    {
+      "tSec": 46,
+      "beat": "wheelclose-close",
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "actions/uhud-rest-before-wheelclose-46-close-portrait.jpg",
+      "closeOnly": true,
+      "consoleErrors": []
+    },
+    {
+      "tSec": 57,
+      "beat": "stationclose-close",
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "actions/uhud-rest-before-stationclose-57-close-portrait.jpg",
+      "closeOnly": true,
+      "consoleErrors": []
+    },
+    {
+      "tSec": 61.5,
+      "beat": "raisedclose-close",
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "plate": "actions/uhud-rest-before-raisedclose-61_5-close-portrait.jpg",
+      "closeOnly": true,
+      "consoleErrors": [],
+      "replay": {
+        "t16": {
+          "deterministic": false,
+          "checks": [
+            {
+              "rate": 0.5,
+              "repeat": false,
+              "sameStoryTime": false
+            },
+            {
+              "rate": 1,
+              "repeat": false,
+              "sameStoryTime": false
+            },
+            {
+              "rate": 1.5,
+              "repeat": false,
+              "sameStoryTime": false
+            },
+            {
+              "rate": 2,
+              "repeat": false,
+              "sameStoryTime": false
+            }
+          ]
+        },
+        "t46": {
+          "deterministic": true,
+          "checks": [
+            {
+              "rate": 0.5,
+              "repeat": false,
+              "sameStoryTime": false
+            },
+            {
+              "rate": 1,
+              "repeat": false,
+              "sameStoryTime": false
+            },
+            {
+              "rate": 1.5,
+              "repeat": false,
+              "sameStoryTime": false
+            },
+            {
+              "rate": 2,
+              "repeat": false,
+              "sameStoryTime": false
+            }
+          ]
+        },
+        "t57": {
+          "deterministic": true,
+          "checks": [
+            {
+              "rate": 0.5,
+              "repeat": true,
+              "sameStoryTime": false
+            },
+            {
+              "rate": 1,
+              "repeat": true,
+              "sameStoryTime": false
+            },
+            {
+              "rate": 1.5,
+              "repeat": true,
+              "sameStoryTime": false
+            },
+            {
+              "rate": 2,
+              "repeat": true,
+              "sameStoryTime": false
+            }
+          ]
+        },
+        "t61": {
+          "deterministic": true,
+          "checks": [
+            {
+              "rate": 0.5,
+              "repeat": true,
+              "sameStoryTime": true
+            },
+            {
+              "rate": 1,
+              "repeat": true,
+              "sameStoryTime": true
+            },
+            {
+              "rate": 1.5,
+              "repeat": true,
+              "sameStoryTime": true
+            },
+            {
+              "rate": 2,
+              "repeat": true,
+              "sameStoryTime": true
+            }
+          ]
+        },
+        "signature16": "0.96106,0,0.27636,0,0,0.95,0,0,-0.27636,0,0.96106,0,46.92714,8.89242,-13.38328,1,0.99729,0,0.0736,0,0,0.96783,0,0,-0.0736,0,0.99729,0,47.84237,8.9916,-13.09776,1,0.96834,0,0.24965,0,0,1.00102,0,0,-0.24965,0,0.96834,0,48.86253,9.01192,-12.9861,1,0.96137,0,0.27527,0,0,1.0488,0,0,-0.27527,0,0.96137,0,49.70414,9.01185,-12.85935,1,0.99668,0,0.08139,0,0,0.97836,0,0,-0.08139,0,0.99668,0,50.55751,9.01819,-12.68352,1,0.9646,0,0.26371,0,0,0.99951,0,0,-0.26371,0,0.9646,0,46.87242,8.92732,-12.43842,1,0.96906,0,0.24682,0,0,1.00689,0,0,-0.24682,0,0.96906,0,47.80447,9.00053,-12.31107,1,0.98903,0,0.1477,0,0,1.02803,0,0,-0.1477,0,0.98903,0,48.71429,9.01565,-12.127,1,0.99034,0,0.13868,0,0,0.9998,0,0,-0.13868,0,0.99034,0,49.54162,9.01899,-12.04535,1,0.98171,0,0.1904,0,0,0.95757,0,0,-0.1904,0,0.98171,0,50.47744,9.02898,-11.81578,1|0.96106,-0.00734,0.27626,0,0,0.94967,0.02522,0,-0.27636,-0.02551,0.96072,0,46.83584,9.48142,-13.40953,1,0.99729,0.00325,0.07352,0,0,0.96688,-0.04277,0,-0.0736,0.04407,0.99631,0,47.74763,9.59165,-13.10475,1,0.96834,-0.00656,0.24957,0,0,1.00068,0.02632,0,-0.24965,-0.02546,0.968,0,48.77054,9.63255,-13.00982,1,0.96137,-0.01102,0.27505,0,0,1.04796,0.042,0,-0.27527,-0.0385,0.9606,0,49.6128,9.6621,-12.8855,1,0.99668,0.00325,0.08133,0,0,0.97759,-0.03901,0,-0.08139,0.03974,0.99589,0,50.46283,9.62477,-12.69125,1,0.9646,0.01095,0.26348,0,0,0.99865,-0.04149,0,-0.26371,0.04004,0.96377,0,46.78078,9.54702,-12.46348,1,0.96906,-0.00736,0.24671,0,0,1.00644,0.03001,0,-0.24682,-0.02888,0.96863,0,47.7124,9.6248,-12.33451,1,0.98903,0.00658,0.14755,0,0,1.02701,-0.04577,0,-0.1477,0.04403,0.98805,0,48.62033,9.65302,-12.14104,1,0.99034,0.00586,0.13856,0,0,0.9989,-0.04225,0,-0.13868,0.04185,0.98945,0,49.44754,9.63886,-12.05852,1,0.98171,0.00182,0.19039,0,0,0.95753,-0.00916,0,-0.1904,0.00939,0.98166,0,50.38417,9.62267,-11.83387,1|0.96106,0.00734,0.27626,0,0,0.94967,-0.02522,0,-0.27636,0.02551,0.96072,0,47.01844,9.48142,-13.35702,1,0.99729,-0.00325,0.07352,0,0,0.96688,0.04277,0,-0.0736,-0.04407,0.99631,0,47.93711,9.59165,-13.09076,1,0.96834,0.00656,0.24957,0,0,1.00068,-0.02632,0,-0.24965,0.02546,0.968,0,48.95452,9.63255,-12.96238,1,0.96137,0.01102,0.27505,0,0,1.04796,-0.042,0,-0.27527,0.0385,0.9606,0,49.79546,9.6621,-12.8332,1,0.99668,-0.00325,0.08133,0,0,0.97759,0.03901,0,-0.08139,-0.03974,0.99589,0,50.6522,9.62477,-12.67579,1,0.9646,-0.01095,0.26348,0,0,0.99865,0.04149,0,-0.26371,-0.04004,0.96377,0,46.96406,9.54702,-12.41337,1,0.96906,0.00736,0.24671,0,0,1.00644,-0.03001,0,-0.24682,0.02888,0.96863,0,47.89653,9.6248,-12.28762,1,0.98903,-0.00658,0.14755,0,0,1.02701,0.04577,0,-0.1477,-0.04403,0.98805,0,48.80825,9.65302,-12.11297,1,0.99034,-0.00586,0.13856,0,0,0.9989,0.04225,0,-0.13868,-0.04185,0.98945,0,49.6357,9.63886,-12.03217,1,0.98171,-0.00182,0.19039,0,0,0.95753,0.00916,0,-0.1904,-0.00939,0.98166,0,50.5707,9.62267,-11.7977,1|0.96106,0,0.27636,0,0,0.95,0,0,-0.27636,0,0.96106,0,46.69649,9.93742,-13.11695,1,0.99729,0,0.0736,0,0,0.96783,0,0,-0.0736,0,0.99729,0,47.60302,10.05621,-12.88009,1,0.96834,0,0.24965,0,0,1.00102,0,0,-0.24965,0,0.96834,0,48.63013,10.11304,-12.72618,1,0.96137,0,0.27527,0,0,1.0488,0,0,-0.27527,0,0.96137,0,49.47341,10.16553,-12.59329,1,0.99668,0,0.08139,0,0,0.97836,0,0,-0.08139,0,0.99668,0,50.31831,10.09439,-12.46399,1,0.9646,0,0.26371,0,0,0.99951,0,0,-0.26371,0,0.9646,0,46.64091,10.02678,-12.17513,1,0.96906,0,0.24682,0,0,1.00689,0,0,-0.24682,0,0.96906,0,47.57189,10.10811,-12.05183,1,0.98903,0,0.1477,0,0,1.02803,0,0,-0.1477,0,0.98903,0,48.47692,10.14648,-11.89156,1,0.99034,0,0.13868,0,0,0.9998,0,0,-0.13868,0,0.99034,0,49.30394,10.11876,-11.81207,1,0.98171,0,0.1904,0,0,0.95757,0,0,-0.1904,0,0.98171,0,50.24183,10.0823,-11.57009,1|0.96106,0.2696,0.06072,0,0,0.20873,-0.92679,0,-0.27636,0.93757,0.21116,0,47.09052,9.99442,-13.3063,1,0.99729,0.07223,0.01411,0,0,0.1856,-0.94986,0,-0.0736,0.97878,0.19125,0,48.01191,10.11428,-13.05524,1,0.96834,0.07948,0.23666,0,0,0.94894,-0.31869,0,-0.24965,0.30828,0.91795,0,49.02715,10.1731,-12.91366,1,0.96137,0.04222,0.27201,0,0,1.03639,-0.16087,0,-0.27527,0.14746,0.94999,0,49.86757,10.22846,-12.78255,1,0.99668,0.07983,0.01587,0,0,0.1908,-0.95958,0,-0.08139,0.97754,0.19437,0,50.72695,10.15309,-12.63968,1,0.9646,0.25869,0.05119,0,0,0.19401,-0.9805,0,-0.26371,0.94626,0.18723,0,47.0364,10.08675,-12.36359,1,0.96906,0.07194,0.23611,0,0,0.96317,-0.29348,0,-0.24682,0.28246,0.92698,0,47.9692,10.16852,-12.23911,1,0.98903,0.14497,0.02825,0,0,0.19661,-1.00905,0,-0.1477,0.97078,0.18915,0,48.88242,10.20816,-12.07189,1,0.99034,0.13606,0.02685,0,0,0.19356,-0.98088,0,-0.13868,0.9716,0.19173,0,49.70998,10.17875,-11.99177,1,0.98171,0.07739,0.17397,0,0,0.87491,-0.3892,0,-0.1904,0.39901,0.89696,0,50.64433,10.13976,-11.75342,1|0.98007,0,0.19867,0,0,0.95,0,0,-0.19867,0,0.98007,0,51.5025,8.99736,-14.63238,1,0.99998,0,-0.00634,0,0,0.96783,0,0,0.00634,0,0.99998,0,52.43762,9.02178,-14.42091,1,0.98519,0,0.17147,0,0,1.00102,0,0,-0.17147,0,0.98519,0,53.46344,9.02584,-14.39114,1,0.98029,0,0.19756,0,0,1.0488,0,0,-0.19756,0,0.98029,0,54.31248,9.03227,-14.33205,1,1,0,0.00149,0,0,0.97836,0,0,-0.00149,0,1,0,55.17719,9.05081,-14.22499,1,0.98259,0,0.18578,0,0,0.99951,0,0,-0.18578,0,0.98259,0,51.52346,9.01737,-13.68618,1,0.98569,0,0.16859,0,0,1.00689,0,0,-0.16859,0,0.98569,0,52.4627,9.02265,-13.63371,1,0.99767,0,0.06819,0,0,1.02803,0,0,-0.06819,0,0.99767,0,53.38433,9.03446,-13.52295,1,0.99825,0,0.0591,0,0,0.9998,0,0,-0.0591,0,0.99825,0,54.21554,9.04636,-13.50767,1,0.99378,0,0.11134,0,0,0.95757,0,0,-0.11134,0,0.99378,0,55.16671,9.07154,-13.35362,1|0.98007,-0.00527,0.1986,0,0,0.94967,0.02522,0,-0.19867,-0.02602,0.97972,0,51.4094,9.58636,-14.65125,1,0.99998,-0.00028,-0.00633,0,0,0.96688,-0.04277,0,0.00634,0.04419,0.999,0,52.34262,9.62183,-14.42031,1,0.98519,-0.00451,0.17141,0,0,1.00068,0.02632,0,-0.17147,-0.0259,0.98485,0,53.36985,9.64647,-14.40743,1,0.98029,-0.00791,0.1974,0,0,1.04796,0.042,0,-0.19756,-0.03926,0.9795,0,54.21936,9.68253,-14.35082,1,1,0.00006,0.00148,0,0,0.97759,-0.03901,0,-0.00149,0.03987,0.9992,0,55.08219,9.65739,-14.22513,1,0.98259,0.00771,0.18562,0,0,0.99865,-0.04149,0,-0.18578,0.04079,0.98174,0,51.43012,9.63706,-13.70383,1,0.98569,-0.00502,0.16852,0,0,1.00644,0.03001,0,-0.16859,-0.02937,0.98525,0,52.36906,9.64693,-13.64973,1,0.99767,0.00304,0.06812,0,0,1.02701,-0.04577,0,-0.06819,0.04441,0.99668,0,53.28955,9.67184,-13.52942,1,0.99825,0.0025,0.05904,0,0,0.9989,-0.04225,0,-0.0591,0.04219,0.99736,0,54.1207,9.66623,-13.51328,1,0.99378,0.00106,0.11133,0,0,0.95753,-0.00916,0,-0.11134,0.0095,0.99374,0,55.0723,9.66523,-13.3642,1|0.98007,0.00527,0.1986,0,0,0.94967,-0.02522,0,-0.19867,0.02602,0.97972,0,51.59561,9.58636,-14.61351,1,0.99998,0.00028,-0.00633,0,0,0.96688,0.04277,0,0.00634,-0.04419,0.999,0,52.53262,9.62183,-14.42152,1,0.98519,0.00451,0.17141,0,0,1.00068,-0.02632,0,-0.17147,0.0259,0.98485,0,53.55704,9.64647,-14.37485,1,0.98029,0.00791,0.1974,0,0,1.04796,-0.042,0,-0.19756,0.03926,0.9795,0,54.40561,9.68253,-14.31328,1,1,-0.00006,0.00148,0,0,0.97759,0.03901,0,-0.00149,-0.03987,0.9992,0,55.27219,9.65739,-14.22484,1,0.98259,-0.00771,0.18562,0,0,0.99865,0.04149,0,-0.18578,-0.04079,0.98174,0,51.61681,9.63706,-13.66853,1,0.98569,0.00502,0.16852,0,0,1.00644,-0.03001,0,-0.16859,0.02937,0.98525,0,52.55634,9.64693,-13.61769,1,0.99767,-0.00304,0.06812,0,0,1.02701,0.04577,0,-0.06819,-0.04441,0.99668,0,53.47911,9.67184,-13.51647,1,0.99825,-0.0025,0.05904,0,0,0.9989,0.04225,0,-0.0591,-0.04219,0.99736,0,54.31038,9.66623,-13.50205,1,0.99378,-0.00106,0.11133,0,0,0.95753,0.00916,0,-0.11134,-0.0095,0.99374,0,55.26112,9.66523,-13.34305,1|0.98007,0,0.19867,0,0,0.95,0,0,-0.19867,0,0.98007,0,51.26728,10.04235,-14.3847,1,0.99998,0,-0.00634,0,0,0.96783,0,0,0.00634,0,0.99998,0,52.19763,10.08639,-14.22243,1,0.98519,0,0.17147,0,0,1.00102,0,0,-0.17147,0,0.98519,0,53.227,10.12696,-14.14999,1,0.98029,0,0.19756,0,0,1.0488,0,0,-0.19756,0,0.98029,0,54.07721,10.18595,-14.08464,1,1,0,0.00149,0,0,0.97836,0,0,-0.00149,0,1,0,54.93719,10.12701,-14.02463,1,0.98259,0,0.18578,0,0,0.99951,0,0,-0.18578,0,0.98259,0,51.28764,10.11683,-13.44159,1,0.98569,0,0.16859,0,0,1.00689,0,0,-0.16859,0,0.98569,0,52.22614,10.13023,-13.39325,1,0.99767,0,0.06819,0,0,1.02803,0,0,-0.06819,0,0.99767,0,53.14489,10.16529,-13.30658,1,0.99825,0,0.0591,0,0,0.9998,0,0,-0.0591,0,0.99825,0,53.97596,10.14613,-13.29349,1,0.99378,0,0.11134,0,0,0.95757,0,0,-0.11134,0,0.99378,0,54.9282,10.12487,-13.1269,1|0.98007,0.19381,0.04365,0,0,0.20873,-0.92679,0,-0.19867,0.95612,0.21533,0,51.66911,10.09935,-14.56861,1,0.99998,-0.00622,-0.00122,0,0,0.1856,-0.94986,0,0.00634,0.98142,0.19176,0,52.60762,10.14445,-14.39199,1,0.98519,0.05459,0.16255,0,0,0.94894,-0.31869,0,-0.17147,0.31365,0.93393,0,53.63092,10.18702,-14.33199,1,0.98029,0.0303,0.19522,0,0,1.03639,-0.16087,0,-0.19756,0.15037,0.96869,0,54.47913,10.24888,-14.26847,1,1,0.00146,0.00029,0,0,0.1908,-0.95958,0,-0.00149,0.9808,0.19502,0,55.34719,10.18571,-14.19473,1,0.98259,0.18225,0.03606,0,0,0.19401,-0.9805,0,-0.18578,0.9639,0.19072,0,51.69051,10.1768,-13.6246,1,0.98569,0.04914,0.16127,0,0,0.96317,-0.29348,0,-0.16859,0.2873,0.94289,0,52.63027,10.19065,-13.57505,1,0.99767,0.06693,0.01304,0,0,0.19661,-1.00905,0,-0.06819,0.97926,0.19081,0,53.55393,10.22697,-13.48135,1,0.99825,0.05798,0.01144,0,0,0.19356,-0.98088,0,-0.0591,0.97937,0.19326,0,54.38524,10.20612,-13.46762,1,0.99378,0.04525,0.10173,0,0,0.87491,-0.3892,0,-0.11134,0.40392,0.90799,0,55.33565,10.18232,-13.3047,1|0.995,0,0.09983,0,0,0.95,0,0,-0.09983,0,0.995,0,56.08878,9.03615,-15.04179,1,0.99435,0,-0.10614,0,0,0.96783,0,0,0.10614,0,0.99435,0,57.04034,9.06795,-14.92473,1,0.99739,0,0.07226,0,0,1.00102,0,0,-0.07226,0,0.99739,0,58.06401,9.07948,-14.99752,1,0.99512,0,0.09871,0,0,1.0488,0,0,-0.09871,0,0.99512,0,58.91471,9.0872,-15.02349,1,0.99515,0,-0.09836,0,0,0.97836,0,0,0.09836,0,0.99515,0,59.78578,9.11019,-15.00328,1,0.99623,0,0.08676,0,0,0.99951,0,0,-0.08676,0,0.99623,0,56.2041,9.07388,-14.1024,1,0.99759,0,0.06934,0,0,1.00689,0,0,-0.06934,0,0.99759,0,57.14389,9.09202,-14.14397,1,0.9995,0,-0.03175,0,0,1.02803,0,0,0.03175,0,0.9995,0,58.07196,9.12019,-14.12576,1,0.99916,0,-0.04086,0,0,0.9998,0,0,0.04086,0,0.99916,0,58.90055,9.13821,-14.19354,1,0.99993,0,0.01157,0,0,0.95757,0,0,-0.01157,0,0.99993,0,59.86235,9.16674,-14.13523,1|0.995,-0.00265,0.0998,0,0,0.94967,0.02522,0,-0.09983,-0.02641,0.99465,0,55.99426,9.62515,-15.05127,1,0.99435,-0.00469,-0.10603,0,0,0.96688,-0.04277,0,0.10614,0.04394,0.99338,0,56.94588,9.668,-14.91465,1,0.99739,-0.0019,0.07223,0,0,1.00068,0.02632,0,-0.07226,-0.02622,0.99704,0,57.96926,9.70011,-15.00438,1,0.99512,-0.00395,0.09863,0,0,1.04796,0.042,0,-0.09871,-0.03985,0.99432,0,58.82017,9.73746,-15.03287,1,0.99515,-0.00392,-0.09828,0,0,0.97759,-0.03901,0,0.09836,0.03968,0.99436,0,59.69124,9.71677,-14.99394,1,0.99623,0.0036,0.08668,0,0,0.99865,-0.04149,0,-0.08676,0.04136,0.99537,0,56.10946,9.69358,-14.11065,1,0.99759,-0.00207,0.06931,0,0,1.00644,0.03001,0,-0.06934,-0.02973,0.99715,0,57.04912,9.7163,-14.15055,1,0.9995,-0.00141,-0.03172,0,0,1.02701,-0.04577,0,0.03175,0.04449,0.9985,0,57.97701,9.75757,-14.12275,1,0.99916,-0.00173,-0.04082,0,0,0.9989,-0.04225,0,0.04086,0.04223,0.99827,0,58.80563,9.75808,-14.18966,1,0.99993,0.00011,0.01157,0,0,0.95753,-0.00916,0,-0.01157,0.00956,0.99989,0,59.76735,9.76043,-14.13633,1|0.995,0.00265,0.0998,0,0,0.94967,-0.02522,0,-0.09983,0.02641,0.99465,0,56.18331,9.62515,-15.0323,1,0.99435,0.00469,-0.10603,0,0,0.96688,0.04277,0,0.10614,-0.04394,0.99338,0,57.1348,9.668,-14.93482,1,0.99739,0.0019,0.07223,0,0,1.00068,-0.02632,0,-0.07226,0.02622,0.99704,0,58.15876,9.70011,-14.99065,1,0.99512,0.00395,0.09863,0,0,1.04796,-0.042,0,-0.09871,0.03985,0.99432,0,59.00924,9.73746,-15.01411,1,0.99515,0.00392,-0.09828,0,0,0.97759,0.03901,0,0.09836,-0.03968,0.99436,0,59.88032,9.71677,-15.01263,1,0.99623,-0.0036,0.08668,0,0,0.99865,0.04149,0,-0.08676,-0.04136,0.99537,0,56.29874,9.69358,-14.09416,1,0.99759,0.00207,0.06931,0,0,1.00644,-0.03001,0,-0.06934,0.02973,0.99715,0,57.23866,9.7163,-14.13738,1,0.9995,0.00141,-0.03172,0,0,1.02701,0.04577,0,0.03175,-0.04449,0.9985,0,58.16692,9.75757,-14.12878,1,0.99916,0.00173,-0.04082,0,0,0.9989,0.04225,0,0.04086,-0.04223,0.99827,0,58.99547,9.75808,-14.19743,1,0.99993,-0.00011,0.01157,0,0,0.95753,0.00916,0,-0.01157,-0.00956,0.99989,0,59.95734,9.76043,-14.13413,1|0.995,0,0.09983,0,0,0.95,0,0,-0.09983,0,0.995,0,55.84998,10.08115,-14.81783,1,0.99435,0,-0.10614,0,0,0.96783,0,0,0.10614,0,0.99435,0,56.8017,10.13256,-14.75021,1,0.99739,0,0.07226,0,0,1.00102,0,0,-0.07226,0,0.99739,0,57.82464,10.1806,-14.78018,1,0.99512,0,0.09871,0,0,1.0488,0,0,-0.09871,0,0.99512,0,58.67588,10.24088,-14.7998,1,0.99515,0,-0.09836,0,0,0.97836,0,0,0.09836,0,0.99515,0,59.54694,10.18639,-14.82689,1,0.99623,0,0.08676,0,0,0.99951,0,0,-0.08676,0,0.99623,0,55.96501,10.17335,-13.88158,1,0.99759,0,0.06934,0,0,1.00689,0,0,-0.06934,0,0.99759,0,56.90446,10.1996,-13.92732,1,0.9995,0,-0.03175,0,0,1.02803,0,0,0.03175,0,0.9995,0,57.83208,10.25103,-13.93338,1,0.99916,0,-0.04086,0,0,0.9998,0,0,0.04086,0,0.99916,0,58.66075,10.23798,-14.00335,1,0.99993,0,0.01157,0,0,0.95757,0,0,-0.01157,0,0.99993,0,59.62236,10.22006,-13.93245,1|0.995,0.09739,0.02193,0,0,0.20873,-0.92679,0,-0.09983,0.97069,0.21861,0,56.25793,10.13815,-14.99481,1,0.99435,-0.10417,-0.02035,0,0,0.1856,-0.94986,0,0.10614,0.9759,0.19068,0,57.20938,10.19063,-14.91278,1,0.99739,0.023,0.0685,0,0,0.94894,-0.31869,0,-0.07226,0.31753,0.94549,0,58.23357,10.24066,-14.95523,1,0.99512,0.01514,0.09754,0,0,1.03639,-0.16087,0,-0.09871,0.15264,0.98334,0,59.08388,10.30381,-14.97671,1,0.99515,-0.09647,-0.01918,0,0,0.1908,-0.95958,0,0.09836,0.97604,0.19407,0,59.95496,10.24509,-14.99,1,0.99623,0.08511,0.01684,0,0,0.19401,-0.9805,0,-0.08676,0.97728,0.19337,0,56.37346,10.23332,-14.05765,1,0.99759,0.02021,0.06633,0,0,0.96317,-0.29348,0,-0.06934,0.29077,0.95428,0,57.31348,10.26002,-14.10218,1,0.9995,-0.03117,-0.00607,0,0,0.19661,-1.00905,0,0.03175,0.98105,0.19116,0,58.24188,10.31271,-14.10116,1,0.99916,-0.04009,-0.00791,0,0,0.19356,-0.98088,0,0.04086,0.98026,0.19344,0,59.07041,10.29797,-14.17049,1,0.99993,0.0047,0.01057,0,0,0.87491,-0.3892,0,-0.01157,0.40642,0.91361,0,60.03234,10.27752,-14.10326,1|0.97134,0,0.2377,0,0,0.95,0,0,-0.2377,0,0.97134,0,48.71331,9.00077,-10.10808,1,0.99943,0,0.03366,0,0,0.96783,0,0,-0.03366,0,0.99943,0,49.63923,9.02438,-9.85938,1,0.97754,0,0.21073,0,0,1.00102,0,0,-0.21073,0,0.97754,0,50.66304,9.03007,-9.78861,1,0.97161,0,0.2366,0,0,1.0488,0,0,-0.2366,0,0.97161,0,51.50904,9.03469,-9.69562,1,0.99914,0,0.04147,0,0,0.97836,0,0,-0.04147,0,0.99914,0,52.36877,9.0587,-9.55406,1,0.97438,0,0.22492,0,0,0.99951,0,0,-0.22492,0,0.97438,0,48.69642,9.01764,-9.16179,1,0.97816,0,0.20787,0,0,1.00689,0,0,-0.20787,0,0.97816,0,49.63281,9.02228,-9.07181,1,0.99415,0,0.10803,0,0,1.02803,0,0,-0.10803,0,0.99415,0,50.54927,9.03603,-8.92427,1,0.99509,0,0.09897,0,0,0.9998,0,0,-0.09897,0,0.99509,0,51.3792,9.04371,-8.87577,1,0.98854,0,0.15099,0,0,0.95757,0,0,-0.15099,0,0.98854,0,52.32345,9.07485,-8.68381,1|0.97134,-0.00631,0.23762,0,0,0.94967,0.02522,0,-0.2377,-0.02578,0.971,0,48.62104,9.58977,-10.13066,1,0.99943,0.00149,0.03362,0,0,0.96688,-0.04277,0,-0.03366,0.04416,0.99846,0,49.54428,9.62443,-9.86258,1,0.97754,-0.00554,0.21066,0,0,1.00068,0.02632,0,-0.21073,-0.0257,0.97721,0,50.57017,9.6507,-9.80863,1,0.97161,-0.00948,0.23641,0,0,1.04796,0.042,0,-0.2366,-0.03891,0.97083,0,51.41673,9.68494,-9.71809,1,0.99914,0.00165,0.04144,0,0,0.97759,-0.03901,0,-0.04147,0.03984,0.99835,0,52.27385,9.66529,-9.558,1,0.97438,0.00934,0.22473,0,0,0.99865,-0.04149,0,-0.22492,0.04045,0.97354,0,48.60386,9.63734,-9.18316,1,0.97816,-0.00619,0.20778,0,0,1.00644,0.03001,0,-0.20787,-0.02915,0.97772,0,49.53989,9.64655,-9.09155,1,0.99415,0.00481,0.10792,0,0,1.02701,-0.04577,0,-0.10803,0.04426,0.99316,0,50.45482,9.67341,-8.93454,1,0.99509,0.00418,0.09888,0,0,0.9989,-0.04225,0,-0.09897,0.04205,0.9942,0,51.28467,9.66358,-8.88517,1,0.98854,0.00144,0.15098,0,0,0.95753,-0.00916,0,-0.15099,0.00945,0.98849,0,52.22954,9.66854,-8.69815,1|0.97134,0.00631,0.23762,0,0,0.94967,-0.02522,0,-0.2377,0.02578,0.971,0,48.80559,9.58977,-10.08549,1,0.99943,-0.00149,0.03362,0,0,0.96688,0.04277,0,-0.03366,-0.04416,0.99846,0,49.73417,9.62443,-9.85618,1,0.97754,0.00554,0.21066,0,0,1.00068,-0.02632,0,-0.21073,0.0257,0.97721,0,50.75591,9.6507,-9.76859,1,0.97161,0.00948,0.23641,0,0,1.04796,-0.042,0,-0.2366,0.03891,0.97083,0,51.60134,9.68494,-9.67314,1,0.99914,-0.00165,0.04144,0,0,0.97759,0.03901,0,-0.04147,-0.03984,0.99835,0,52.46368,9.66529,-9.55012,1,0.97438,-0.00934,0.22473,0,0,0.99865,0.04149,0,-0.22492,-0.04045,0.97354,0,48.78899,9.63734,-9.14042,1,0.97816,0.00619,0.20778,0,0,1.00644,-0.03001,0,-0.20787,0.02915,0.97772,0,49.72573,9.64655,-9.05206,1,0.99415,-0.00481,0.10792,0,0,1.02701,0.04577,0,-0.10803,-0.04426,0.99316,0,50.64371,9.67341,-8.91401,1,0.99509,-0.00418,0.09888,0,0,0.9989,0.04225,0,-0.09897,-0.04205,0.9942,0,51.47374,9.66358,-8.86637,1,0.98854,-0.00144,0.15098,0,0,0.95753,0.00916,0,-0.15099,-0.00945,0.98849,0,52.41736,9.66854,-8.66947,1|0.97134,0,0.2377,0,0,0.95,0,0,-0.2377,0,0.97134,0,48.48019,10.04577,-9.85103,1,0.99943,0,0.03366,0,0,0.96783,0,0,-0.03366,0,0.99943,0,49.39936,10.08899,-9.65131,1,0.97754,0,0.21073,0,0,1.00102,0,0,-0.21073,0,0.97754,0,50.42843,10.13119,-9.53804,1,0.97161,0,0.2366,0,0,1.0488,0,0,-0.2366,0,0.97161,0,51.27585,10.18837,-9.43883,1,0.99914,0,0.04147,0,0,0.97836,0,0,-0.04147,0,0.99914,0,52.12897,10.1349,-9.3441,1,0.97438,0,0.22492,0,0,0.99951,0,0,-0.22492,0,0.97438,0,48.46257,10.1171,-8.90781,1,0.97816,0,0.20787,0,0,1.00689,0,0,-0.20787,0,0.97816,0,49.39805,10.12986,-8.82192,1,0.99415,0,0.10803,0,0,1.02803,0,0,-0.10803,0,0.99415,0,50.31067,10.16686,-8.69835,1,0.99509,0,0.09897,0,0,0.9998,0,0,-0.09897,0,0.99509,0,51.14038,10.14349,-8.65202,1,0.98854,0,0.15099,0,0,0.95757,0,0,-0.15099,0,0.98854,0,52.0862,10.12818,-8.44757,1|0.97134,0.23189,0.05223,0,0,0.20873,-0.92679,0,-0.2377,0.9476,0.21341,0,48.87844,10.10277,-10.03767,1,0.99943,0.03303,0.00645,0,0,0.1856,-0.94986,0,-0.03366,0.98088,0.19166,0,49.80913,10.14706,-9.82366,1,0.97754,0.06709,0.19977,0,0,0.94894,-0.31869,0,-0.21073,0.31122,0.92668,0,50.82922,10.19125,-9.72279,1,0.97161,0.03629,0.2338,0,0,1.03639,-0.16087,0,-0.2366,0.14903,0.96011,0,51.67421,10.2513,-9.6254,1,0.99914,0.04068,0.00809,0,0,0.1908,-0.95958,0,-0.04147,0.97996,0.19485,0,52.53862,10.1936,-9.51701,1,0.97438,0.22065,0.04366,0,0,0.19401,-0.9805,0,-0.22492,0.95585,0.18913,0,48.86206,10.17708,-9.09355,1,0.97816,0.06059,0.19885,0,0,0.96317,-0.29348,0,-0.20787,0.28511,0.93568,0,49.7991,10.19027,-9.00647,1,0.99415,0.10603,0.02066,0,0,0.19661,-1.00905,0,-0.10803,0.9758,0.19013,0,50.71827,10.22854,-8.87591,1,0.99509,0.0971,0.01916,0,0,0.19356,-0.98088,0,-0.09897,0.97626,0.19265,0,51.54837,10.20347,-8.82894,1,0.98854,0.06137,0.13796,0,0,0.87491,-0.3892,0,-0.15099,0.40178,0.9032,0,52.4915,10.18563,-8.62814,1|0.98723,0,0.15932,0,0,0.95,0,0,-0.15932,0,0.98723,0,53.49473,9.05107,-10.75632,1,0.99893,0,-0.04632,0,0,0.96783,0,0,0.04632,0,0.99893,0,54.43756,9.10817,-10.58241,1,0.99126,0,0.13194,0,0,1.00102,0,0,-0.13194,0,0.99126,0,55.46375,9.14483,-10.59369,1,0.98741,0,0.1582,0,0,1.0488,0,0,-0.1582,0,0.98741,0,56.31447,9.20654,-10.5686,1,0.99926,0,-0.03851,0,0,0.97836,0,0,0.03851,0,0.99926,0,57.18276,9.28919,-10.49619,1,0.98923,0,0.14634,0,0,0.99951,0,0,-0.14634,0,0.98923,0,53.55351,9.08471,-9.81171,1,0.99164,0,0.12904,0,0,1.00689,0,0,-0.12904,0,0.99164,0,54.4941,9.13041,-9.79684,1,0.9996,0,0.02824,0,0,1.02803,0,0,-0.02824,0,0.9996,0,55.41941,9.1844,-9.72302,1,0.99982,0,0.01913,0,0,0.9998,0,0,-0.01913,0,0.99982,0,56.25057,9.26062,-9.74099,1,0.99744,0,0.07151,0,0,0.95757,0,0,-0.07151,0,0.99744,0,57.20714,9.37625,-9.62511,1|0.98723,-0.00423,0.15926,0,0,0.94967,0.02522,0,-0.15932,-0.02621,0.98688,0,53.40094,9.64007,-10.77145,1,0.99893,-0.00205,-0.04628,0,0,0.96688,-0.04277,0,0.04632,0.04414,0.99795,0,54.34266,9.70822,-10.57801,1,0.99126,-0.00347,0.13189,0,0,1.00068,0.02632,0,-0.13194,-0.02606,0.99092,0,55.36958,9.76546,-10.60622,1,0.98741,-0.00634,0.15807,0,0,1.04796,0.042,0,-0.1582,-0.03954,0.98662,0,56.22066,9.8568,-10.58363,1,0.99926,-0.00154,-0.03847,0,0,0.97759,-0.03901,0,0.03851,0.03984,0.99846,0,57.08783,9.89577,-10.49254,1,0.98923,0.00607,0.14621,0,0,0.99865,-0.04149,0,-0.14634,0.04107,0.98838,0,53.45953,9.70441,-9.82561,1,0.99164,-0.00385,0.12898,0,0,1.00644,0.03001,0,-0.12904,-0.02955,0.9912,0,54.39989,9.75468,-9.8091,1,0.9996,0.00126,0.02821,0,0,1.02701,-0.04577,0,-0.02824,0.0445,0.99861,0,55.32445,9.82178,-9.7257,1,0.99982,0.00081,0.01911,0,0,0.9989,-0.04225,0,-0.01913,0.04225,0.99892,0,56.15559,9.88049,-9.74281,1,0.99744,0.00068,0.07151,0,0,0.95753,-0.00916,0,-0.07151,0.00954,0.99739,0,57.11238,9.96994,-9.6319,1|0.98723,0.00423,0.15926,0,0,0.94967,-0.02522,0,-0.15932,0.02621,0.98688,0,53.58851,9.64007,-10.74118,1,0.99893,0.00205,-0.04628,0,0,0.96688,0.04277,0,0.04632,-0.04414,0.99795,0,54.53245,9.70822,-10.58681,1,0.99126,0.00347,0.13189,0,0,1.00068,-0.02632,0,-0.13194,0.02606,0.99092,0,55.55791,9.76546,-10.58115,1,0.98741,0.00634,0.15807,0,0,1.04796,-0.042,0,-0.1582,0.03954,0.98662,0,56.40828,9.8568,-10.55357,1,0.99926,0.00154,-0.03847,0,0,0.97759,0.03901,0,0.03851,-0.03984,0.99846,0,57.27769,9.89577,-10.49985,1,0.98923,-0.00607,0.14621,0,0,0.99865,0.04149,0,-0.14634,-0.04107,0.98838,0,53.64749,9.70441,-9.79781,1,0.99164,0.00385,0.12898,0,0,1.00644,-0.03001,0,-0.12904,0.02955,0.9912,0,54.5883,9.75468,-9.78458,1,0.9996,-0.00126,0.02821,0,0,1.02701,0.04577,0,-0.02824,-0.0445,0.99861,0,55.51437,9.82178,-9.72034,1,0.99982,-0.00081,0.01911,0,0,0.9989,0.04225,0,-0.01913,-0.04225,0.99892,0,56.34555,9.88049,-9.73918,1,0.99744,-0.00068,0.07151,0,0,0.95753,0.00916,0,-0.07151,-0.00954,0.99739,0,57.3019,9.96994,-9.61832,1|0.98723,0,0.15932,0,0,0.95,0,0,-0.15932,0,0.98723,0,53.25779,10.09607,-10.51808,1,0.99893,0,-0.04632,0,0,0.96783,0,0,0.04632,0,0.99893,0,54.19781,10.17278,-10.39353,1,0.99126,0,0.13194,0,0,1.00102,0,0,-0.13194,0,0.99126,0,55.22585,10.24595,-10.36202,1,0.98741,0,0.1582,0,0,1.0488,0,0,-0.1582,0,0.98741,0,56.07749,10.36022,-10.33063,1,0.99926,0,-0.03851,0,0,0.97836,0,0,0.03851,0,0.99926,0,56.94294,10.36539,-10.30544,1,0.98923,0,0.14634,0,0,0.99951,0,0,-0.14634,0,0.98923,0,53.31609,10.18418,-9.57659,1,0.99164,0,0.12904,0,0,1.00689,0,0,-0.12904,0,0.99164,0,54.2561,10.23799,-9.56587,1,0.9996,0,0.02824,0,0,1.02803,0,0,-0.02824,0,0.9996,0,55.17951,10.31523,-9.51624,1,0.99982,0,0.01913,0,0,0.9998,0,0,-0.01913,0,0.99982,0,56.01062,10.36039,-9.5364,1,0.99744,0,0.07151,0,0,0.95757,0,0,-0.07151,0,0.99744,0,56.96775,10.42957,-9.40795,1|0.98723,0.15543,0.035,0,0,0.20873,-0.92679,0,-0.15932,0.9631,0.21691,0,53.66256,10.15307,-10.69923,1,0.99893,-0.04546,-0.00888,0,0,0.1856,-0.94986,0,0.04632,0.98039,0.19156,0,54.60737,10.23085,-10.56029,1,0.99126,0.042,0.12507,0,0,0.94894,-0.31869,0,-0.13194,0.31558,0.93968,0,55.63226,10.30601,-10.54126,1,0.98741,0.02427,0.15633,0,0,1.03639,-0.16087,0,-0.1582,0.15146,0.97572,0,56.48233,10.42315,-10.5117,1,0.99926,-0.03777,-0.00751,0,0,0.1908,-0.95958,0,0.03851,0.98007,0.19488,0,57.35264,10.42409,-10.47274,1,0.98923,0.14355,0.0284,0,0,0.19401,-0.9805,0,-0.14634,0.97042,0.19201,0,53.72168,10.24415,-9.75683,1,0.99164,0.03761,0.12344,0,0,0.96317,-0.29348,0,-0.12904,0.28904,0.94858,0,54.66268,10.2984,-9.74491,1,0.9996,0.02771,0.0054,0,0,0.19661,-1.00905,0,-0.02824,0.98115,0.19118,0,55.58934,10.37691,-9.68822,1,0.99982,0.01877,0.0037,0,0,0.19356,-0.98088,0,-0.01913,0.9809,0.19356,0,56.42054,10.42038,-9.70774,1,0.99744,0.02906,0.06534,0,0,0.87491,-0.3892,0,-0.07151,0.4054,0.91134,0,57.37671,10.48703,-9.58295,1|78,-0.012583922544650725,6|0.002446670432504763,-3.141592653589793,0,XYZ|0.9154,0,0.09185,0,-0.00564,0.91826,0.05625,0,-0.09167,-0.05653,0.91367,0,-3.46684,1.1592,-0.34867,1,0.9154,0,0.09185,0,-0.00596,0.91806,0.05943,0,-0.09165,-0.05973,0.91347,0,-3.49806,1.1592,-0.03744,1,0.9154,0,0.09185,0,0.00522,0.91852,-0.05198,0,-0.0917,0.05224,0.91393,0,-4.60194,1.1592,-0.46256,1,0.9154,0,0.09185,0,0.00622,0.91789,-0.06195,0,-0.09164,0.06226,0.91331,0,-4.63316,1.1592,-0.15133,1,1.05505,0,0.0643,0,0.00437,1.05457,-0.07163,0,-0.06415,0.07176,1.05262,0,-0.99085,1.33183,0.1313,1,1.05505,0,0.0643,0,0.00195,1.05652,-0.032,0,-0.06427,0.03206,1.05457,0,-1.01271,1.33183,0.49002,1,1.05505,0,0.0643,0,-0.00447,1.05446,0.07329,0,-0.06415,-0.07342,1.0525,0,-2.29912,1.33183,0.05156,1,1.05505,0,0.0643,0,-0.00244,1.05625,0.04008,0,-0.06426,-0.04015,1.05429,0,-2.32098,1.33183,0.41028,1,0.92299,0,-0.0274,0,0.00106,0.9227,0.03574,0,0.02738,-0.03575,0.9223,0,0.46915,1.16348,-0.38235,1,0.92299,0,-0.0274,0,-0.00055,0.92321,-0.01868,0,0.0274,0.01869,0.9228,0,0.47847,1.16348,-0.06854,1,0.92299,0,-0.0274,0,-0.00125,0.92243,-0.04219,0,0.02738,0.04221,0.92202,0,-0.67535,1.16348,-0.34837,1,0.92299,0,-0.0274,0,0.00032,0.92333,0.01079,0,0.0274,-0.01079,0.92293,0,-0.66604,1.16348,-0.03456,1,0.97157,0,-0.07245,0,0.00078,0.97421,0.0105,0,0.07245,-0.01053,0.97151,0,2.68765,1.22757,0.10214,1,0.97157,0,-0.07245,0,0.00436,0.9725,0.05843,0,0.07232,-0.05859,0.96981,0,2.71228,1.22757,0.43247,1,0.97157,0,-0.07245,0,-0.00015,0.97426,-0.002,0,0.07245,0.00201,0.97157,0,1.48291,1.22757,0.19198,1,0.97157,0,-0.07245,0,-0.004,0.97278,-0.05363,0,0.07234,0.05378,0.97009,0,1.50754,1.22757,0.52231,1,0.9796,0,-0.0722,0,-0.00395,0.98079,-0.05354,0,0.0721,0.05368,0.97814,0,4.43393,1.23764,-0.3785,1,0.9796,0,-0.0722,0,-0.00494,0.97995,-0.06708,0,0.07203,0.06726,0.9773,0,4.45848,1.23764,-0.04543,1,0.9796,0,-0.0722,0,0.00352,0.98109,0.04776,0,0.07212,-0.04789,0.97843,0,3.21923,1.23764,-0.28896,1,0.9796,0,-0.0722,0,0.00503,0.97987,0.0683,0,0.07203,-0.06848,0.97722,0,3.24378,1.23764,0.0441,1,0.94399,0,0.05769,0,-0.00403,0.94344,0.06588,0,-0.05755,-0.066,0.94169,0,-3.09593,1.19164,2.42852,1,0.94399,0,0.05769,0,-0.00236,0.94496,0.0386,0,-0.05764,-0.03867,0.9432,0,-3.11555,1.19164,2.74948,1,0.94399,0,0.05769,0,0.00403,0.94344,-0.06591,0,-0.05755,0.06604,0.94168,0,-4.26648,1.19164,2.35699,1,0.94399,0,0.05769,0,0.00275,0.94467,-0.045,0,-0.05762,0.04509,0.94291,0,-4.28609,1.19164,2.67794,1,1.0463,0,0.03099,0,0.0015,1.04553,-0.05056,0,-0.03096,0.05058,1.04508,0,-1.09705,1.31891,2.91483,1,1.0463,0,0.03099,0,-0.00025,1.04672,0.00857,0,-0.03099,-0.00857,1.04626,0,-1.10759,1.31891,3.27057,1,1.0463,0,0.03099,0,-0.00168,1.04521,0.05679,0,-0.03095,-0.05681,1.04476,0,-2.39446,1.31891,2.8764,1,1.0463,0,0.03099,0,-0.00002,1.04676,0.00061,0,-0.03099,-0.00061,1.0463,0,-2.405,1.31891,3.23214,1,1.0466,0,-0.04635,0,0.00007,1.04762,0.00153,0,0.04635,-0.00153,1.0466,0,0.62761,1.32001,2.38687,1,1.0466,0,-0.04635,0,-0.00246,1.04615,-0.05544,0,0.04629,0.05549,1.04513,0,0.64337,1.32001,2.74271,1,1.0466,0,-0.04635,0,-0.00047,1.04757,-0.01069,0,0.04635,0.0107,1.04655,0,-0.67017,1.32001,2.44434,1,1.0466,0,-0.04635,0,0.00217,1.04648,0.04901,0,0.0463,-0.04906,1.04545,0,-0.65441,1.32001,2.80019,1,1.0547,0,-0.093,0,0.00429,1.05766,0.04869,0,0.0929,-0.04888,1.05358,0,2.75966,1.33408,2.87636,1,1.0547,0,-0.093,0,0.0065,1.0562,0.07374,0,0.09277,-0.07402,1.05212,0,2.79128,1.33408,3.23496,1,1.0547,0,-0.093,0,-0.00365,1.05798,-0.04136,0,0.09293,0.04152,1.05389,0,1.45183,1.33408,2.99168,1,1.0547,0,-0.093,0,-0.00647,1.05622,-0.07343,0,0.09278,0.07371,1.05214,0,1.48345,1.33408,3.35028,1,0.95659,0,0.04175,0,0.0029,0.95518,-0.06651,0,-0.04164,0.06657,0.95427,0,4.24213,1.20644,2.49609,1,0.95659,0,0.04175,0,0.0021,0.95629,-0.04802,0,-0.04169,0.04806,0.95538,0,4.22794,1.20644,2.82133,1,0.95659,0,0.04175,0,-0.00284,0.95528,0.06508,0,-0.04165,-0.06514,0.95437,0,3.05597,1.20644,2.44432,1,0.95659,0,0.04175,0,-0.00233,0.956,0.05347,0,-0.04168,-0.05352,0.95509,0,3.04177,1.20644,2.76956,1|-56,0.0025958467390189604,18|-0.011438715761399043,3.141592653589793,0,XYZ|0.9154,0,0.09185,0,0.00544,0.91838,-0.05426,0,-0.09169,0.05453,0.91379,0,-3.46684,1.1592,-0.34867,1,0.9154,0,0.09185,0,0.00084,0.91996,-0.00837,0,-0.09184,0.00842,0.91537,0,-3.49806,1.1592,-0.03744,1,0.9154,0,0.09185,0,-0.00583,0.91815,0.05808,0,-0.09166,-0.05838,0.91356,0,-4.60194,1.1592,-0.46256,1,0.9154,0,0.09185,0,-0.00163,0.91985,0.01626,0,-0.09183,-0.01635,0.91526,0,-4.63316,1.1592,-0.15133,1,1.05505,0,0.0643,0,-0.0012,1.05683,0.01965,0,-0.06429,-0.01969,1.05487,0,-0.99085,1.33183,0.1313,1,1.05505,0,0.0643,0,0.00258,1.05616,-0.04231,0,-0.06425,0.04239,1.0542,0,-1.01271,1.33183,0.49002,1,1.05505,0,0.0643,0,0.00173,1.05663,-0.02841,0,-0.06428,0.02847,1.05467,0,-2.29912,1.33183,0.05156,1,1.05505,0,0.0643,0,-0.0021,1.05645,0.0344,0,-0.06427,-0.03447,1.05449,0,-2.32098,1.33183,0.41028,1,0.92299,0,-0.0274,0,0.00087,0.92293,0.02938,0,0.02739,-0.02939,0.92252,0,0.46915,1.16348,-0.38235,1,0.92299,0,-0.0274,0,0.00187,0.92124,0.06302,0,0.02734,-0.06304,0.92084,0,0.47847,1.16348,-0.06854,1,0.92299,0,-0.0274,0,-0.00065,0.92314,-0.02194,0,0.0274,0.02195,0.92273,0,-0.67535,1.16348,-0.34837,1,0.92299,0,-0.0274,0,-0.0018,0.92139,-0.06077,0,0.02734,0.06079,0.92099,0,-0.66604,1.16348,-0.03456,1,0.97157,0,-0.07245,0,-0.00475,0.97217,-0.06367,0,0.0723,0.06384,0.96948,0,2.68765,1.22757,0.10214,1,0.97157,0,-0.07245,0,-0.00439,0.97247,-0.05891,0,0.07232,0.05907,0.96978,0,2.71228,1.22757,0.43247,1,0.97157,0,-0.07245,0,0.00449,0.97239,0.06019,0,0.07231,-0.06036,0.9697,0,1.48291,1.22757,0.19198,1,0.97157,0,-0.07245,0,0.00467,0.97224,0.06269,0,0.0723,-0.06286,0.96954,0,1.50754,1.22757,0.52231,1,0.9796,0,-0.0722,0,0.00468,0.98019,0.06353,0,0.07205,-0.0637,0.97754,0,4.43393,1.23764,-0.3785,1,0.9796,0,-0.0722,0,0.00153,0.98204,0.02073,0,0.07219,-0.02078,0.97938,0,4.45848,1.23764,-0.04543,1,0.9796,0,-0.0722,0,-0.00488,0.98001,-0.06624,0,0.07204,0.06642,0.97736,0,3.21923,1.23764,-0.28896,1,0.9796,0,-0.0722,0,-0.00212,0.98183,-0.02875,0,0.07217,0.02883,0.97918,0,3.24378,1.23764,0.0441,1,0.94399,0,0.05769,0,0.00174,0.94532,-0.02845,0,-0.05766,0.02851,0.94356,0,-3.09593,1.19164,2.42852,1,0.94399,0,0.05769,0,-0.0017,0.94534,0.02781,0,-0.05767,-0.02786,0.94358,0,-3.11555,1.19164,2.74948,1,0.94399,0,0.05769,0,-0.00218,0.94507,0.03569,0,-0.05765,-0.03576,0.94331,0,-4.26648,1.19164,2.35699,1,0.94399,0,0.05769,0,0.00123,0.94554,-0.02008,0,-0.05768,0.02012,0.94377,0,-4.28609,1.19164,2.67794,1,1.0463,0,0.03099,0,0.00063,1.04654,-0.02137,0,-0.03099,0.02138,1.04608,0,-1.09705,1.31891,2.91483,1,1.0463,0,0.03099,0,0.002,1.04457,-0.06755,0,-0.03093,0.06758,1.04411,0,-1.10759,1.31891,3.27057,1,1.0463,0,0.03099,0,-0.00037,1.04668,0.01243,0,-0.03099,-0.01243,1.04622,0,-2.39446,1.31891,2.8764,1,1.0463,0,0.03099,0,-0.00188,1.04483,0.0635,0,-0.03093,-0.06352,1.04437,0,-2.405,1.31891,3.23214,1,1.0466,0,-0.04635,0,0.00279,1.04572,0.06305,0,0.04627,-0.06311,1.0447,0,0.62761,1.32001,2.38687,1,1.0466,0,-0.04635,0,0.00305,1.04536,0.06886,0,0.04625,-0.06893,1.04433,0,0.64337,1.32001,2.74271,1,1.0466,0,-0.04635,0,-0.00256,1.04602,-0.0579,0,0.04628,0.05796,1.045,0,-0.67017,1.32001,2.44434,1,1.0466,0,-0.04635,0,-0.00316,1.04518,-0.07143,0,0.04625,0.0715,1.04416,0,-0.65441,1.32001,2.80019,1,1.0547,0,-0.093,0,-0.00636,1.05631,-0.07218,0,0.09278,0.07246,1.05223,0,2.75966,1.33408,2.87636,1,1.0547,0,-0.093,0,-0.00302,1.05823,-0.03429,0,0.09295,0.03442,1.05414,0,2.79128,1.33408,3.23496,1,1.0547,0,-0.093,0,0.00648,1.05622,0.07352,0,0.09278,-0.0738,1.05214,0,1.45183,1.33408,2.99168,1,1.0547,0,-0.093,0,0.00372,1.05795,0.0422,0,0.09293,-0.04237,1.05386,0,1.48345,1.33408,3.35028,1,0.95659,0,0.04175,0,-0.0017,0.9567,0.03896,0,-0.04171,-0.039,0.95579,0,4.24213,1.20644,2.49609,1,0.95659,0,0.04175,0,0.00075,0.95734,-0.01711,0,-0.04174,0.01712,0.95643,0,4.22794,1.20644,2.82133,1,0.95659,0,0.04175,0,0.00198,0.95641,-0.04547,0,-0.0417,0.04551,0.9555,0,3.05597,1.20644,2.44432,1,0.95659,0,0.04175,0,-0.00039,0.95745,0.00887,0,-0.04174,-0.00888,0.95654,0,3.04177,1.20644,2.76956,1|-26,0,-27.2|0,0,0,XYZ|0,0,-27.2|0,0,0,XYZ|26,0,-27.2|0,0,0,XYZ|-42,0,26|0,0,0,XYZ|0,0,26|0,0,0,XYZ|42,0,26|0,0,0,XYZ|-10,0,21.6|0,0,0,XYZ|16,0,-4|0,0,0,XYZ|2.9426297960555665,-0.009498528644144886,0.9751563379099651|0.00000|-0.30000|1.0722917431800476,-0.0008038351782354134,2.9086406477094924|0.00000|-0.30000|-1.6055038630753982,0.03269479923625219,2.6518592243273345|0.00000|-0.30000|-3.074322314124671,0.1521244884627458,0.3981737169567175|0.00000|-0.30000|-2.2281133578915506,0.01832909867743443,-2.155344720545936|0.00000|-0.30000|0.2959104020634718,-0.004122195268893959,-3.085844622457624|0.00000|-0.30000|2.597107593792534,-0.009492748048672388,-1.6926405838999474|0.00000|-0.30000|17.6,0.1779772917229092,-38.2|1,1,1|false|0|1/53.2340/6.5257/3.9651;1/58.8525/6.5342/-4.3200;1/53.5616/6.5221/-2.0605;1/48.8846/6.5108/3.1468;1/43.6153/6.5025/4.7568;1/57.6722/6.5571/-2.3837;1/51.9416/6.5710/-0.0375;1/56.3501/6.5413/2.2505;1/48.7105/6.5110/7.8595;1/46.8276/6.5125/1.5808;1/56.7776/6.6097/4.9882;1/52.3201/6.5221/1.3927;1/47.2925/6.5144/-0.6699;0/50.0265/6.5258/3.0557;0/52.3975/6.5307/9.1266;0/58.8663/6.5710/11.6102;0/45.7635/6.5196/6.4956;0/56.1550/6.6097/7.8177;0/51.7950/6.5101/-5.7197;0/45.7601/6.5108/5.0069;0/47.6600/6.5121/-5.0960;0/59.8781/6.5413/-0.6331;0/49.7793/6.5288/5.6192;0/44.3241/6.4993/1.7010;0/51.9982/6.5368/9.0608;0/53.0094/6.5101/-4.2472;0/46.8164/6.5114/2.5506;0/48.7303/6.5288/0.6923;0/45.3681/6.5144/1.6969;0/53.6179/6.5101/0.1087;0/44.1454/6.5025/4.8894;0/62.3199/6.5623/-2.5066;0/47.8256/6.5180/6.7984;0/54.3079/6.5400/1.3941;0/50.0603/6.5101/2.2236;0/51.3424/6.5496/2.3569;0/55.5913/6.5368/5.2766;0/59.7450/6.5542/1.0052;0/46.2597/6.5110/0.7924;0/54.5537/6.5571/0.6773;0/53.1353/6.5144/-1.6508;0/47.5951/6.5114/-0.9058;0/54.7378/6.5373/5.7067;0/53.2682/6.5296/-1.1451;0/44.6828/6.5117/4.0044;0/54.4836/6.5272/-3.6509;0/53.3930/6.5373/2.0873;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000;0/0.0000/0.0000/0.0000"
+      },
+      "reducedMotion": {
+        "reduce": true,
+        "liveArrowsAt16": 0,
+        "noArrowsOutsideVolley": true,
+        "deterministic46": true,
+        "checks": [
+          {
+            "rate": 0.5,
+            "repeat": false,
+            "sameStoryTime": false
+          },
+          {
+            "rate": 1,
+            "repeat": false,
+            "sameStoryTime": false
+          },
+          {
+            "rate": 1.5,
+            "repeat": false,
+            "sameStoryTime": false
+          },
+          {
+            "rate": 2,
+            "repeat": false,
+            "sameStoryTime": false
+          }
+        ],
+        "consoleErrors": []
+      }
+    }
+  ],
+  "notes": "private uhud-rest probe; no public file edited"
+}

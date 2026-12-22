@@ -1,0 +1,45 @@
+{
+  "count": 8,
+  "plates": [
+    {
+      "file": "landscape/veg2b-before-hijrah-acacia-desk.jpg",
+      "bytes": 133743,
+      "sha256": "ebdbd19b1b02165b822191d7ecc52631c96b068bf0c5287a416fd0dc661a40e2"
+    },
+    {
+      "file": "landscape/veg2b-before-hijrah-acacia-field-desk.jpg",
+      "bytes": 149585,
+      "sha256": "33be7467ecd9f5fa97577387e50244d3fe96f6719b30edbd733db8c44d21979d"
+    },
+    {
+      "file": "landscape/veg2b-before-hijrah-palms-desk.jpg",
+      "bytes": 157215,
+      "sha256": "a041332cd1921a8199d068a4a7dd94209dd3548da9bd710ea5e2afaacf64b676"
+    },
+    {
+      "file": "landscape/veg2b-before-hijrah-quba-grove-desk.jpg",
+      "bytes": 207327,
+      "sha256": "ac59d13168d4b4d97a37e84b6cca1b3583bea4ee290aebde47dea57d13bc74a3"
+    },
+    {
+      "file": "landscape/veg2b-before-hijrah-acacia-phone.jpg",
+      "bytes": 39864,
+      "sha256": "f8bbb6f9fba107e433079e5850b17c55ca8a6c4a4d9ac74973ea9ac25a68cb6d"
+    },
+    {
+      "file": "landscape/veg2b-before-hijrah-acacia-field-phone.jpg",
+      "bytes": 38653,
+      "sha256": "de7e329c788cfbe0aa2925b243733850ef4e03a5133d19c15f2a92b9fbb4f2ef"
+    },
+    {
+      "file": "landscape/veg2b-before-hijrah-palms-phone.jpg",
+      "bytes": 54518,
+      "sha256": "ac93d856abea169b7580233c51c2bda8940474a04551095aa8ad4a6ab01ba7e8"
+    },
+    {
+      "file": "landscape/veg2b-before-hijrah-quba-grove-phone.jpg",
+      "bytes": 52406,
+      "sha256": "9609131ce1c630dfe8ba8f7aaf09ffb3b7029c618adb14e192eb4f9fe720755e"
+    }
+  ]
+}

@@ -1,0 +1,2348 @@
+[
+ {
+  "beat": "ambush-spring",
+  "ledger": "HUN-004/012",
+  "phase": 2,
+  "t": 0.08,
+  "desktopField": {
+   "cam": [
+    0.2,
+    4.5,
+    -1.8
+   ],
+   "look": [
+    0.2,
+    3.5,
+    12.2
+   ],
+   "dist": 47.41,
+   "inFrame": true,
+   "ndc": {
+    "x": -0.999,
+    "y": -0.112,
+    "z": 0.995
+   }
+  },
+  "portraitField": {
+   "inFrame": false,
+   "ndc": {
+    "x": -2.411,
+    "y": 0.02,
+    "z": 0.995
+   },
+   "dist": 45.73
+  },
+  "desktopClose": {
+   "inFrame": true,
+   "dist": 13.7
+  },
+  "counts": {
+   "muslims": 12000,
+   "enemyStaged": 5000,
+   "rally": 100,
+   "arrowsLive": 7
+  },
+  "contacts": {
+   "mule": -0.0026,
+   "white": 0.0035,
+   "ansar": -0.7215,
+   "malik": -0.0028,
+   "rallyBand": 0.0131,
+   "cairn": 1.4831,
+   "depot": -0.0669,
+   "mFoot": {
+    "min": -0.028,
+    "max": -0.0208,
+    "n": 24
+   },
+   "eFoot": {
+    "min": -0.0016,
+    "max": 0.0063,
+    "n": 24
+   },
+   "rFoot": {
+    "min": -0.0223,
+    "max": -0.0156,
+    "n": 24
+   }
+  },
+  "paths": {
+   "m": [
+    [
+     -22,
+     0,
+     -84
+    ],
+    [
+     0,
+     0,
+     -84
+    ],
+    [
+     22,
+     0,
+     -84
+    ]
+   ],
+   "e": [
+    [
+     -22,
+     0,
+     40
+    ],
+    [
+     0,
+     0,
+     40
+    ],
+    [
+     22,
+     0,
+     40
+    ]
+   ],
+   "rally": [
+    10,
+    0,
+    -24
+   ],
+   "mule": [
+    12.4,
+    -0.01,
+    -35.6
+   ],
+   "white": [
+    8.5,
+    0,
+    -33.5
+   ],
+   "ansar": [
+    16.5,
+    -0.02,
+    -29.5
+   ],
+   "malik": [
+    6,
+    -0.05,
+    36
+   ]
+  },
+  "visible": {
+   "depot": false,
+   "siege": false,
+   "awtas": true,
+   "cairn": false,
+   "armour": false,
+   "dust": false
+  },
+  "errors": 0
+ },
+ {
+  "beat": "ambush-arrows",
+  "ledger": "HUN-012",
+  "phase": 2,
+  "t": 0.22,
+  "desktopField": {
+   "cam": [
+    0.4,
+    4.4,
+    -1.6
+   ],
+   "look": [
+    0.4,
+    3.5,
+    12.4
+   ],
+   "dist": 20.71,
+   "inFrame": false,
+   "ndc": {
+    "x": -0.004,
+    "y": 0.011,
+    "z": 1.01
+   }
+  },
+  "portraitField": {
+   "inFrame": false,
+   "ndc": {
+    "x": 0.197,
+    "y": 0.217,
+    "z": 1.009
+   },
+   "dist": 23.97
+  },
+  "desktopClose": {
+   "inFrame": false,
+   "dist": 23.05
+  },
+  "counts": {
+   "muslims": 12000,
+   "enemyStaged": 5000,
+   "rally": 100,
+   "arrowsLive": 8
+  },
+  "contacts": {
+   "mule": -0.0026,
+   "white": 0.0035,
+   "ansar": -0.7215,
+   "malik": -0.0027,
+   "rallyBand": 0.0131,
+   "cairn": 1.4831,
+   "depot": -0.0669,
+   "mFoot": {
+    "min": 0.0069,
+    "max": 0.0341,
+    "n": 24
+   },
+   "eFoot": {
+    "min": 0.0335,
+    "max": 0.0616,
+    "n": 24
+   },
+   "rFoot": {
+    "min": 0.0131,
+    "max": 0.04,
+    "n": 24
+   }
+  },
+  "paths": {
+   "m": [
+    [
+     -22.8,
+     0.04,
+     -86.8
+    ],
+    [
+     0.05,
+     0,
+     -87.05
+    ],
+    [
+     22.8,
+     0.04,
+     -86.7
+    ]
+   ],
+   "e": [
+    [
+     -22.35,
+     0.02,
+     39.25
+    ],
+    [
+     0,
+     0,
+     39.25
+    ],
+    [
+     22.35,
+     0.02,
+     39.25
+    ]
+   ],
+   "rally": [
+    10,
+    0,
+    -24
+   ],
+   "mule": [
+    12.4,
+    -0.01,
+    -35.6
+   ],
+   "white": [
+    8.5,
+    0,
+    -33.5
+   ],
+   "ansar": [
+    16.5,
+    -0.02,
+    -29.5
+   ],
+   "malik": [
+    6,
+    -0.05,
+    35.25
+   ]
+  },
+  "visible": {
+   "depot": false,
+   "siege": false,
+   "awtas": true,
+   "cairn": false,
+   "armour": false,
+   "dust": false
+  },
+  "errors": 0
+ },
+ {
+  "beat": "station-mule",
+  "ledger": "HUN-013",
+  "phase": 2,
+  "t": 0.66,
+  "desktopField": {
+   "cam": [
+    1.3,
+    4.3,
+    -0.7
+   ],
+   "look": [
+    1.3,
+    3.5,
+    13.3
+   ],
+   "dist": 35.17,
+   "inFrame": false,
+   "ndc": {
+    "x": 0.522,
+    "y": 0.415,
+    "z": 1.006
+   }
+  },
+  "portraitField": {
+   "inFrame": false,
+   "ndc": {
+    "x": 1.15,
+    "y": 0.435,
+    "z": 1.006
+   },
+   "dist": 37.15
+  },
+  "desktopClose": {
+   "inFrame": true,
+   "dist": 9.26
+  },
+  "counts": {
+   "muslims": 12000,
+   "enemyStaged": 5000,
+   "rally": 100,
+   "arrowsLive": 0
+  },
+  "contacts": {
+   "mule": -0.0026,
+   "white": 0.0035,
+   "ansar": -0.7215,
+   "malik": -0.0023,
+   "rallyBand": 0.0131,
+   "cairn": 1.4831,
+   "depot": -0.0669,
+   "mFoot": {
+    "min": -0.0207,
+    "max": 0.0156,
+    "n": 24
+   },
+   "eFoot": {
+    "min": 0.0205,
+    "max": 0.0623,
+    "n": 24
+   },
+   "rFoot": {
+    "min": 0.0097,
+    "max": 0.0477,
+    "n": 24
+   }
+  },
+  "paths": {
+   "m": [
+    [
+     -52.3,
+     0.04,
+     -190.05
+    ],
+    [
+     1.89,
+     0.03,
+     -199.52
+    ],
+    [
+     52.3,
+     0.01,
+     -186.26
+    ]
+   ],
+   "e": [
+    [
+     -35.26,
+     0.04,
+     11.59
+    ],
+    [
+     0,
+     0.03,
+     11.59
+    ],
+    [
+     35.26,
+     0.01,
+     11.59
+    ]
+   ],
+   "rally": [
+    10,
+    0,
+    -24
+   ],
+   "mule": [
+    12.4,
+    -0.01,
+    -35.6
+   ],
+   "white": [
+    8.5,
+    0,
+    -33.5
+   ],
+   "ansar": [
+    16.5,
+    -0.02,
+    -29.5
+   ],
+   "malik": [
+    6,
+    -0.05,
+    7.59
+   ]
+  },
+  "visible": {
+   "depot": false,
+   "siege": false,
+   "awtas": true,
+   "cairn": false,
+   "armour": false,
+   "dust": false
+  },
+  "errors": 0
+ },
+ {
+  "beat": "rally-call",
+  "ledger": "HUN-014",
+  "phase": 3,
+  "t": 0.08,
+  "desktopField": {
+   "cam": [
+    15.4,
+    9.7,
+    -60.5
+   ],
+   "look": [
+    8,
+    3.9,
+    -29.4
+   ],
+   "dist": 37.96,
+   "inFrame": true,
+   "ndc": {
+    "x": -0.163,
+    "y": -0.166,
+    "z": 0.995
+   }
+  },
+  "portraitField": {
+   "inFrame": true,
+   "ndc": {
+    "x": -0.473,
+    "y": -0.145,
+    "z": 0.995
+   },
+   "dist": 37.81
+  },
+  "desktopClose": {
+   "inFrame": true,
+   "dist": 20.37
+  },
+  "counts": {
+   "muslims": 12000,
+   "enemyStaged": 5000,
+   "rally": 100,
+   "arrowsLive": 0
+  },
+  "contacts": {
+   "mule": -0.0026,
+   "white": 0.0035,
+   "ansar": -0.7215,
+   "malik": -0.0014,
+   "rallyBand": 0.0131,
+   "cairn": 1.4831,
+   "depot": -0.0669,
+   "mFoot": {
+    "min": -0.0493,
+    "max": -0.0228,
+    "n": 24
+   },
+   "eFoot": {
+    "min": -0.0093,
+    "max": 0.0191,
+    "n": 24
+   },
+   "rFoot": {
+    "min": -0.0226,
+    "max": 0.0037,
+    "n": 24
+   }
+  },
+  "paths": {
+   "m": [
+    [
+     -54,
+     0,
+     -196
+    ],
+    [
+     2,
+     0,
+     -206
+    ],
+    [
+     54,
+     0,
+     -192
+    ]
+   ],
+   "e": [
+    [
+     -36,
+     0,
+     10
+    ],
+    [
+     0,
+     0,
+     10
+    ],
+    [
+     36,
+     0,
+     10
+    ]
+   ],
+   "rally": [
+    10,
+    0,
+    -24
+   ],
+   "mule": [
+    12.4,
+    -0.01,
+    -35.6
+   ],
+   "white": [
+    8.5,
+    0,
+    -33.5
+   ],
+   "ansar": [
+    16.5,
+    -0.02,
+    -29.5
+   ],
+   "malik": [
+    6,
+    -0.05,
+    6
+   ]
+  },
+  "visible": {
+   "depot": false,
+   "siege": false,
+   "awtas": true,
+   "cairn": false,
+   "armour": false,
+   "dust": false
+  },
+  "errors": 0
+ },
+ {
+  "beat": "rally-answer",
+  "ledger": "HUN-014/015",
+  "phase": 3,
+  "t": 0.24,
+  "desktopField": {
+   "cam": [
+    14.3,
+    9.1,
+    -57.6
+   ],
+   "look": [
+    8,
+    3.8,
+    -28.3
+   ],
+   "dist": 34.86,
+   "inFrame": true,
+   "ndc": {
+    "x": -0.158,
+    "y": -0.189,
+    "z": 0.994
+   }
+  },
+  "portraitField": {
+   "inFrame": true,
+   "ndc": {
+    "x": -0.513,
+    "y": -0.16,
+    "z": 0.994
+   },
+   "dist": 34.94
+  },
+  "desktopClose": {
+   "inFrame": true,
+   "dist": 19.37
+  },
+  "counts": {
+   "muslims": 12000,
+   "enemyStaged": 5000,
+   "rally": 100,
+   "arrowsLive": 0
+  },
+  "contacts": {
+   "mule": -0.0026,
+   "white": 0.0035,
+   "ansar": -0.5415,
+   "malik": -0.0011,
+   "rallyBand": 0.0131,
+   "cairn": 1.4831,
+   "depot": -0.0669,
+   "mFoot": {
+    "min": -0.0508,
+    "max": -0.0194,
+    "n": 24
+   },
+   "eFoot": {
+    "min": -0.0054,
+    "max": 0.0227,
+    "n": 24
+   },
+   "rFoot": {
+    "min": -0.0201,
+    "max": 0.0089,
+    "n": 24
+   }
+  },
+  "paths": {
+   "m": [
+    [
+     -52.95,
+     0.03,
+     -193.31
+    ],
+    [
+     1.93,
+     0.02,
+     -202.72
+    ],
+    [
+     52.95,
+     0.04,
+     -189.46
+    ]
+   ],
+   "e": [
+    [
+     -35.78,
+     0.01,
+     9.4
+    ],
+    [
+     0,
+     0.01,
+     9.4
+    ],
+    [
+     35.78,
+     0.01,
+     9.4
+    ]
+   ],
+   "rally": [
+    10,
+    0,
+    -24
+   ],
+   "mule": [
+    12.4,
+    -0.01,
+    -35.6
+   ],
+   "white": [
+    8.5,
+    0,
+    -33.5
+   ],
+   "ansar": [
+    16.5,
+    0.01,
+    -29.5
+   ],
+   "malik": [
+    6,
+    -0.05,
+    5.4
+   ]
+  },
+  "visible": {
+   "depot": false,
+   "siege": false,
+   "awtas": true,
+   "cairn": false,
+   "armour": false,
+   "dust": false
+  },
+  "errors": 0
+ },
+ {
+  "beat": "rally-ring",
+  "ledger": "HUN-016",
+  "phase": 3,
+  "t": 0.38,
+  "desktopField": {
+   "cam": [
+    13.2,
+    8.6,
+    -55.1
+   ],
+   "look": [
+    8,
+    3.7,
+    -27.2
+   ],
+   "dist": 32.17,
+   "inFrame": true,
+   "ndc": {
+    "x": -0.154,
+    "y": -0.212,
+    "z": 0.994
+   }
+  },
+  "portraitField": {
+   "inFrame": true,
+   "ndc": {
+    "x": -0.554,
+    "y": -0.176,
+    "z": 0.994
+   },
+   "dist": 32.43
+  },
+  "desktopClose": {
+   "inFrame": true,
+   "dist": 20.81
+  },
+  "counts": {
+   "muslims": 12000,
+   "enemyStaged": 5000,
+   "rally": 100,
+   "arrowsLive": 0
+  },
+  "contacts": {
+   "mule": -0.0026,
+   "white": 0.0035,
+   "ansar": 0.0985,
+   "malik": -0.0011,
+   "rallyBand": 0.0131,
+   "cairn": 1.4831,
+   "depot": -0.0669,
+   "mFoot": {
+    "min": -0.0655,
+    "max": -0.026,
+    "n": 24
+   },
+   "eFoot": {
+    "min": -0.0095,
+    "max": 0.03,
+    "n": 24
+   },
+   "rFoot": {
+    "min": -0.0298,
+    "max": 0.0073,
+    "n": 24
+   }
+  },
+  "paths": {
+   "m": [
+    [
+     -47.11,
+     0.03,
+     -178.29
+    ],
+    [
+     1.51,
+     0.02,
+     -184.35
+    ],
+    [
+     47.11,
+     0.04,
+     -175.27
+    ]
+   ],
+   "e": [
+    [
+     -34.52,
+     0.03,
+     6.06
+    ],
+    [
+     0,
+     0.02,
+     6.06
+    ],
+    [
+     34.52,
+     0.04,
+     6.06
+    ]
+   ],
+   "rally": [
+    10,
+    0,
+    -24
+   ],
+   "mule": [
+    12.4,
+    -0.01,
+    -35.6
+   ],
+   "white": [
+    8.5,
+    0,
+    -33.5
+   ],
+   "ansar": [
+    16.5,
+    0.08,
+    -29.5
+   ],
+   "malik": [
+    6,
+    -0.05,
+    2.06
+   ]
+  },
+  "visible": {
+   "depot": false,
+   "siege": false,
+   "awtas": true,
+   "cairn": false,
+   "armour": false,
+   "dust": false
+  },
+  "errors": 0
+ },
+ {
+  "beat": "dust-throw",
+  "ledger": "HUN-018",
+  "phase": 3,
+  "t": 0.66,
+  "desktopField": {
+   "cam": [
+    21.5,
+    3.3,
+    -31.5
+   ],
+   "look": [
+    11.1,
+    1.9,
+    -35
+   ],
+   "dist": 13.27,
+   "inFrame": false,
+   "ndc": {
+    "x": -1.617,
+    "y": -0.066,
+    "z": 0.98
+   }
+  },
+  "portraitField": {
+   "inFrame": false,
+   "ndc": {
+    "x": -2.2,
+    "y": -0.151,
+    "z": 0.987
+   },
+   "dist": 17.02
+  },
+  "desktopClose": {
+   "inFrame": true,
+   "dist": 9
+  },
+  "counts": {
+   "muslims": 12000,
+   "enemyStaged": 5000,
+   "rally": 100,
+   "arrowsLive": 0
+  },
+  "contacts": {
+   "mule": -0.0026,
+   "white": 0.0035,
+   "ansar": 0.0985,
+   "malik": -0.0017,
+   "rallyBand": 0.0131,
+   "cairn": 1.4831,
+   "depot": -0.0669,
+   "mFoot": {
+    "min": -0.0578,
+    "max": -0.0295,
+    "n": 24
+   },
+   "eFoot": {
+    "min": 0.0169,
+    "max": 0.0389,
+    "n": 24
+   },
+   "rFoot": {
+    "min": -0.024,
+    "max": 0.004,
+    "n": 24
+   }
+  },
+  "paths": {
+   "m": [
+    [
+     -27.49,
+     0.03,
+     -127.83
+    ],
+    [
+     0.11,
+     0.01,
+     -122.68
+    ],
+    [
+     27.49,
+     0.04,
+     -127.61
+    ]
+   ],
+   "e": [
+    [
+     -30.32,
+     0.02,
+     -5.15
+    ],
+    [
+     0,
+     0.01,
+     -5.15
+    ],
+    [
+     30.32,
+     0.02,
+     -5.15
+    ]
+   ],
+   "rally": [
+    10,
+    0,
+    -24
+   ],
+   "mule": [
+    12.4,
+    -0.01,
+    -35.6
+   ],
+   "white": [
+    8.5,
+    0,
+    -33.5
+   ],
+   "ansar": [
+    16.5,
+    0.08,
+    -29.5
+   ],
+   "malik": [
+    6,
+    -0.03,
+    -9.15
+   ]
+  },
+  "visible": {
+   "depot": false,
+   "siege": false,
+   "awtas": true,
+   "cairn": false,
+   "armour": false,
+   "dust": true
+  },
+  "errors": 0
+ },
+ {
+  "beat": "enemy-break",
+  "ledger": "HUN-019",
+  "phase": 4,
+  "t": 0.1,
+  "desktopField": {
+   "cam": [
+    14,
+    18.3,
+    -50.7
+   ],
+   "look": [
+    27.3,
+    5.7,
+    21.3
+   ],
+   "dist": 50.27,
+   "inFrame": true,
+   "ndc": {
+    "x": 0.96,
+    "y": -0.772,
+    "z": 0.996
+   }
+  },
+  "portraitField": {
+   "inFrame": false,
+   "ndc": {
+    "x": 14.717,
+    "y": -5.054,
+    "z": 0.961
+   },
+   "dist": 21.84
+  },
+  "desktopClose": {
+   "inFrame": true,
+   "dist": 18.22
+  },
+  "counts": {
+   "muslims": 12000,
+   "enemyStaged": 5000,
+   "rally": 100,
+   "arrowsLive": 0
+  },
+  "contacts": {
+   "mule": -0.0026,
+   "white": 0.0035,
+   "ansar": 0.0985,
+   "malik": -0.0032,
+   "rallyBand": 0.0131,
+   "cairn": 1.4831,
+   "depot": -0.0669,
+   "mFoot": {
+    "min": -0.0562,
+    "max": -0.0402,
+    "n": 24
+   },
+   "eFoot": {
+    "min": 0.0098,
+    "max": 0.0278,
+    "n": 24
+   },
+   "rFoot": {
+    "min": -0.0257,
+    "max": -0.0095,
+    "n": 24
+   }
+  },
+  "paths": {
+   "m": [
+    [
+     -26,
+     0,
+     -124
+    ],
+    [
+     0,
+     0,
+     -118
+    ],
+    [
+     26,
+     0,
+     -124
+    ]
+   ],
+   "e": [
+    [
+     -30,
+     0,
+     -6
+    ],
+    [
+     0,
+     0,
+     -6
+    ],
+    [
+     30,
+     0,
+     -6
+    ]
+   ],
+   "rally": [
+    10,
+    0,
+    -24
+   ],
+   "mule": [
+    12.4,
+    -0.01,
+    -35.6
+   ],
+   "white": [
+    8.5,
+    0,
+    -33.5
+   ],
+   "ansar": [
+    16.5,
+    0.08,
+    -29.5
+   ],
+   "malik": [
+    6,
+    -0.03,
+    -10
+   ]
+  },
+  "visible": {
+   "depot": false,
+   "siege": false,
+   "awtas": true,
+   "cairn": true,
+   "armour": false,
+   "dust": false
+  },
+  "errors": 0
+ },
+ {
+  "beat": "awtas-force",
+  "ledger": "HUN-021",
+  "phase": 4,
+  "t": 0.56,
+  "desktopField": {
+   "cam": [
+    58.6,
+    13.8,
+    -3.1
+   ],
+   "look": [
+    100.9,
+    8.6,
+    14.7
+   ],
+   "dist": 52.55,
+   "inFrame": true,
+   "ndc": {
+    "x": -0.539,
+    "y": -0.214,
+    "z": 0.996
+   }
+  },
+  "portraitField": {
+   "inFrame": false,
+   "ndc": {
+    "x": -2.457,
+    "y": -0.118,
+    "z": 0.994
+   },
+   "dist": 38.97
+  },
+  "desktopClose": {
+   "inFrame": false,
+   "dist": 28.22
+  },
+  "counts": {
+   "muslims": 12000,
+   "enemyStaged": 5000,
+   "rally": 100,
+   "arrowsLive": 0
+  },
+  "contacts": {
+   "mule": -0.0026,
+   "white": 0.0035,
+   "ansar": 0.0985,
+   "malik": -0.0001,
+   "rallyBand": 0.0131,
+   "cairn": 1.4831,
+   "depot": -0.0669,
+   "mFoot": {
+    "min": -0.027,
+    "max": 0.0138,
+    "n": 24
+   },
+   "eFoot": {
+    "min": -0.0049,
+    "max": 0.0349,
+    "n": 24
+   },
+   "rFoot": {
+    "min": -0.0091,
+    "max": 0.0308,
+    "n": 24
+   }
+  },
+  "paths": {
+   "m": [
+    [
+     -29.2,
+     0.04,
+     -108
+    ],
+    [
+     0,
+     0.04,
+     -102
+    ],
+    [
+     29.2,
+     0.01,
+     -108
+    ]
+   ],
+   "e": [
+    [
+     -34.8,
+     0.04,
+     19.6
+    ],
+    [
+     0,
+     0.04,
+     22.8
+    ],
+    [
+     38,
+     0.01,
+     16.4
+    ]
+   ],
+   "rally": [
+    10,
+    0,
+    -24
+   ],
+   "mule": [
+    12.4,
+    -0.01,
+    -35.6
+   ],
+   "white": [
+    8.5,
+    0,
+    -33.5
+   ],
+   "ansar": [
+    16.5,
+    0.08,
+    -29.5
+   ],
+   "malik": [
+    6,
+    -0.04,
+    18.8
+   ]
+  },
+  "visible": {
+   "depot": false,
+   "siege": false,
+   "awtas": true,
+   "cairn": true,
+   "armour": false,
+   "dust": false
+  },
+  "errors": 0
+ },
+ {
+  "beat": "taif-siege",
+  "ledger": "HUN-023",
+  "phase": 5,
+  "t": 0.24,
+  "desktopField": {
+   "cam": [
+    69.3,
+    29,
+    48.3
+   ],
+   "look": [
+    129.4,
+    25.8,
+    133.4
+   ],
+   "dist": 131.44,
+   "inFrame": true,
+   "ndc": {
+    "x": -0.089,
+    "y": 0.026,
+    "z": 0.999
+   }
+  },
+  "portraitField": {
+   "inFrame": true,
+   "ndc": {
+    "x": -0.019,
+    "y": 0.121,
+    "z": 0.998
+   },
+   "dist": 121.35
+  },
+  "desktopClose": {
+   "inFrame": true,
+   "dist": 62.46
+  },
+  "counts": {
+   "muslims": 12000,
+   "enemyStaged": 5000,
+   "rally": 100,
+   "arrowsLive": 0
+  },
+  "contacts": {
+   "mule": -0.0026,
+   "white": 0.0035,
+   "ansar": 0.0985,
+   "malik": -0.0001,
+   "rallyBand": 0.0131,
+   "cairn": 1.4831,
+   "depot": -0.0669,
+   "mFoot": {
+    "min": -0.0396,
+    "max": 0.008,
+    "n": 24
+   },
+   "eFoot": {
+    "min": -0.0149,
+    "max": 0.0327,
+    "n": 24
+   },
+   "rFoot": {
+    "min": -0.0239,
+    "max": 0.0231,
+    "n": 24
+   }
+  },
+  "paths": {
+   "m": [
+    [
+     -29.63,
+     0.01,
+     -101.61
+    ],
+    [
+     0,
+     0.04,
+     -95.61
+    ],
+    [
+     29.63,
+     0.03,
+     -101.61
+    ]
+   ],
+   "e": [
+    [
+     -36.3,
+     0.01,
+     27.05
+    ],
+    [
+     0,
+     0.02,
+     30.9
+    ],
+    [
+     40.15,
+     0.02,
+     23.19
+    ]
+   ],
+   "rally": [
+    10,
+    0,
+    -24
+   ],
+   "mule": [
+    12.4,
+    -0.01,
+    -35.6
+   ],
+   "white": [
+    8.5,
+    0,
+    -33.5
+   ],
+   "ansar": [
+    16.5,
+    0.08,
+    -29.5
+   ],
+   "malik": [
+    6,
+    -0.04,
+    18.8
+   ]
+  },
+  "visible": {
+   "depot": false,
+   "siege": true,
+   "awtas": true,
+   "cairn": true,
+   "armour": false,
+   "dust": false
+  },
+  "errors": 0
+ },
+ {
+  "beat": "taif-rope",
+  "ledger": "HUN-024",
+  "phase": 5,
+  "t": 0.37,
+  "desktopField": {
+   "cam": [
+    72.1,
+    28.5,
+    50.7
+   ],
+   "look": [
+    130.2,
+    25.6,
+    134.2
+   ],
+   "dist": 105.96,
+   "inFrame": true,
+   "ndc": {
+    "x": 0.272,
+    "y": 0.012,
+    "z": 0.998
+   }
+  },
+  "portraitField": {
+   "inFrame": true,
+   "ndc": {
+    "x": 0.771,
+    "y": 0.156,
+    "z": 0.998
+   },
+   "dist": 93.46
+  },
+  "desktopClose": {
+   "inFrame": true,
+   "dist": 18.19
+  },
+  "counts": {
+   "muslims": 12000,
+   "enemyStaged": 5000,
+   "rally": 100,
+   "arrowsLive": 0
+  },
+  "contacts": {
+   "mule": -0.0026,
+   "white": 0.0035,
+   "ansar": 0.0985,
+   "malik": -0.0001,
+   "rallyBand": 0.0131,
+   "cairn": 1.4831,
+   "depot": -0.0669,
+   "mFoot": {
+    "min": -0.0399,
+    "max": 0.0104,
+    "n": 24
+   },
+   "eFoot": {
+    "min": -0.0222,
+    "max": 0.0286,
+    "n": 24
+   },
+   "rFoot": {
+    "min": -0.0296,
+    "max": 0.0204,
+    "n": 24
+   }
+  },
+  "paths": {
+   "m": [
+    [
+     -27.78,
+     0.04,
+     -89.78
+    ],
+    [
+     0,
+     0.03,
+     -83.78
+    ],
+    [
+     27.78,
+     0.02,
+     -89.78
+    ]
+   ],
+   "e": [
+    [
+     -37.78,
+     0.04,
+     32.22
+    ],
+    [
+     0,
+     0.03,
+     35.33
+    ],
+    [
+     40.89,
+     0.02,
+     29.11
+    ]
+   ],
+   "rally": [
+    10,
+    0,
+    -24
+   ],
+   "mule": [
+    12.4,
+    -0.01,
+    -35.6
+   ],
+   "white": [
+    8.5,
+    0,
+    -33.5
+   ],
+   "ansar": [
+    16.5,
+    0.08,
+    -29.5
+   ],
+   "malik": [
+    6,
+    -0.04,
+    18.8
+   ]
+  },
+  "visible": {
+   "depot": false,
+   "siege": true,
+   "awtas": true,
+   "cairn": true,
+   "armour": false,
+   "dust": false
+  },
+  "errors": 0
+ },
+ {
+  "beat": "taif-gate",
+  "ledger": "HUN-025",
+  "phase": 5,
+  "t": 0.52,
+  "desktopField": {
+   "cam": [
+    75.4,
+    28,
+    53.4
+   ],
+   "look": [
+    131.1,
+    25.5,
+    135.1
+   ],
+   "dist": 97.3,
+   "inFrame": true,
+   "ndc": {
+    "x": 0.051,
+    "y": -0.048,
+    "z": 0.998
+   }
+  },
+  "portraitField": {
+   "inFrame": true,
+   "ndc": {
+    "x": 0.143,
+    "y": 0.119,
+    "z": 0.998
+   },
+   "dist": 86.78
+  },
+  "desktopClose": {
+   "inFrame": true,
+   "dist": 20.22
+  },
+  "counts": {
+   "muslims": 12000,
+   "enemyStaged": 5000,
+   "rally": 100,
+   "arrowsLive": 0
+  },
+  "contacts": {
+   "mule": -0.0026,
+   "white": 0.0035,
+   "ansar": 0.0985,
+   "malik": -0.0001,
+   "rallyBand": 0.0131,
+   "cairn": 1.4831,
+   "depot": -0.0669,
+   "mFoot": {
+    "min": -0.0034,
+    "max": 0.0418,
+    "n": 24
+   },
+   "eFoot": {
+    "min": -0.0015,
+    "max": 0.0373,
+    "n": 24
+   },
+   "rFoot": {
+    "min": -0.0165,
+    "max": 0.0227,
+    "n": 24
+   }
+  },
+  "paths": {
+   "m": [
+    [
+     -22.99,
+     0.04,
+     -59.11
+    ],
+    [
+     0,
+     0.03,
+     -53.11
+    ],
+    [
+     22.99,
+     0.02,
+     -59.11
+    ]
+   ],
+   "e": [
+    [
+     -41.61,
+     0.04,
+     45.64
+    ],
+    [
+     0,
+     0.03,
+     46.83
+    ],
+    [
+     42.81,
+     0.02,
+     44.45
+    ]
+   ],
+   "rally": [
+    10,
+    0,
+    -24
+   ],
+   "mule": [
+    12.4,
+    -0.01,
+    -35.6
+   ],
+   "white": [
+    8.5,
+    0,
+    -33.5
+   ],
+   "ansar": [
+    16.5,
+    0.08,
+    -29.5
+   ],
+   "malik": [
+    6,
+    -0.04,
+    18.8
+   ]
+  },
+  "visible": {
+   "depot": false,
+   "siege": true,
+   "awtas": true,
+   "cairn": true,
+   "armour": false,
+   "dust": false
+  },
+  "errors": 0
+ },
+ {
+  "beat": "taif-lift",
+  "ledger": "HUN-026",
+  "phase": 5,
+  "t": 0.86,
+  "desktopField": {
+   "cam": [
+    82.9,
+    27,
+    59.5
+   ],
+   "look": [
+    133.2,
+    25.1,
+    137.2
+   ],
+   "dist": 114.3,
+   "inFrame": true,
+   "ndc": {
+    "x": -0.102,
+    "y": 0.035,
+    "z": 0.998
+   }
+  },
+  "portraitField": {
+   "inFrame": true,
+   "ndc": {
+    "x": -0.075,
+    "y": 0.135,
+    "z": 0.998
+   },
+   "dist": 105.65
+  },
+  "desktopClose": {
+   "inFrame": true,
+   "dist": 73.19
+  },
+  "counts": {
+   "muslims": 12000,
+   "enemyStaged": 5000,
+   "rally": 100,
+   "arrowsLive": 0
+  },
+  "contacts": {
+   "mule": -0.0026,
+   "white": 0.0035,
+   "ansar": 0.0985,
+   "malik": -0.0001,
+   "rallyBand": 0.0131,
+   "cairn": 1.4831,
+   "depot": -0.0669,
+   "mFoot": {
+    "min": -0.0127,
+    "max": -0.0047,
+    "n": 24
+   },
+   "eFoot": {
+    "min": -0.0048,
+    "max": 0.0012,
+    "n": 24
+   },
+   "rFoot": {
+    "min": -0.0254,
+    "max": -0.02,
+    "n": 24
+   }
+  },
+  "paths": {
+   "m": [
+    [
+     -20,
+     0,
+     -40
+    ],
+    [
+     0,
+     0,
+     -34
+    ],
+    [
+     20,
+     0,
+     -40
+    ]
+   ],
+   "e": [
+    [
+     -44,
+     0,
+     54
+    ],
+    [
+     0,
+     0,
+     54
+    ],
+    [
+     44,
+     0,
+     54
+    ]
+   ],
+   "rally": [
+    10,
+    0,
+    -24
+   ],
+   "mule": [
+    12.4,
+    -0.01,
+    -35.6
+   ],
+   "white": [
+    8.5,
+    0,
+    -33.5
+   ],
+   "ansar": [
+    16.5,
+    0.08,
+    -29.5
+   ],
+   "malik": [
+    6,
+    -0.04,
+    18.8
+   ]
+  },
+  "visible": {
+   "depot": false,
+   "siege": true,
+   "awtas": true,
+   "cairn": true,
+   "armour": false,
+   "dust": false
+  },
+  "errors": 0
+ },
+ {
+  "beat": "spoils-depot",
+  "ledger": "HUN-022",
+  "phase": 6,
+  "t": 0.1,
+  "desktopField": {
+   "cam": [
+    -33,
+    23.4,
+    -217.6
+   ],
+   "look": [
+    -2.2,
+    3.9,
+    -153.6
+   ],
+   "dist": 131.94,
+   "inFrame": true,
+   "ndc": {
+    "x": 0.506,
+    "y": 0.313,
+    "z": 0.999
+   }
+  },
+  "portraitField": {
+   "inFrame": true,
+   "ndc": {
+    "x": 0.601,
+    "y": 0.207,
+    "z": 0.998
+   },
+   "dist": 108.6
+  },
+  "desktopClose": {
+   "inFrame": false,
+   "dist": 55.79
+  },
+  "counts": {
+   "muslims": 12000,
+   "enemyStaged": 5000,
+   "rally": 100,
+   "arrowsLive": 0
+  },
+  "contacts": {
+   "mule": -0.0026,
+   "white": 0.0035,
+   "ansar": 0.0985,
+   "malik": -0.0001,
+   "rallyBand": 0.0131,
+   "cairn": 1.4831,
+   "depot": -0.0669,
+   "mFoot": {
+    "min": -0.0132,
+    "max": -0.0048,
+    "n": 24
+   },
+   "eFoot": {
+    "min": -0.0046,
+    "max": 0.0009,
+    "n": 24
+   },
+   "rFoot": {
+    "min": -0.0251,
+    "max": -0.0203,
+    "n": 24
+   }
+  },
+  "paths": {
+   "m": [
+    [
+     -20,
+     0,
+     -40.01
+    ],
+    [
+     0,
+     0,
+     -34.01
+    ],
+    [
+     20,
+     0,
+     -40.01
+    ]
+   ],
+   "e": [
+    [
+     -44,
+     0,
+     54
+    ],
+    [
+     0,
+     0,
+     54
+    ],
+    [
+     44,
+     0,
+     54
+    ]
+   ],
+   "rally": [
+    10,
+    0,
+    -24
+   ],
+   "mule": [
+    12.4,
+    -0.01,
+    -35.6
+   ],
+   "white": [
+    8.5,
+    0,
+    -33.5
+   ],
+   "ansar": [
+    16.5,
+    0.08,
+    -29.5
+   ],
+   "malik": [
+    6,
+    -0.04,
+    18.8
+   ]
+  },
+  "visible": {
+   "depot": true,
+   "siege": false,
+   "awtas": false,
+   "cairn": true,
+   "armour": false,
+   "dust": false
+  },
+  "errors": 0
+ },
+ {
+  "beat": "tent-speech",
+  "ledger": "HUN-027/028",
+  "phase": 6,
+  "t": 0.5,
+  "desktopField": {
+   "cam": [
+    -29,
+    21,
+    -208
+   ],
+   "look": [
+    -3,
+    3.7,
+    -152
+   ],
+   "dist": 60.23,
+   "inFrame": true,
+   "ndc": {
+    "x": -0.255,
+    "y": -0.156,
+    "z": 0.997
+   }
+  },
+  "portraitField": {
+   "inFrame": true,
+   "ndc": {
+    "x": 0.532,
+    "y": -0.205,
+    "z": 0.994
+   },
+   "dist": 33.77
+  },
+  "desktopClose": {
+   "inFrame": true,
+   "dist": 14.38
+  },
+  "counts": {
+   "muslims": 12000,
+   "enemyStaged": 5000,
+   "rally": 100,
+   "arrowsLive": 0
+  },
+  "contacts": {
+   "mule": -0.0026,
+   "white": 0.0035,
+   "ansar": 0.0985,
+   "malik": -0.0001,
+   "rallyBand": 0.0131,
+   "cairn": 1.4831,
+   "depot": -0.0669,
+   "mFoot": {
+    "min": -0.0294,
+    "max": 0.0175,
+    "n": 24
+   },
+   "eFoot": {
+    "min": -0.003,
+    "max": 0.0434,
+    "n": 24
+   },
+   "rFoot": {
+    "min": -0.0236,
+    "max": 0.023,
+    "n": 24
+   }
+  },
+  "paths": {
+   "m": [
+    [
+     -21.28,
+     0.04,
+     -90.06
+    ],
+    [
+     0,
+     0.04,
+     -87.92
+    ],
+    [
+     21.28,
+     0,
+     -90.06
+    ]
+   ],
+   "e": [
+    [
+     -44,
+     0,
+     54
+    ],
+    [
+     0,
+     0,
+     54
+    ],
+    [
+     44,
+     0,
+     54
+    ]
+   ],
+   "rally": [
+    10,
+    0,
+    -24
+   ],
+   "mule": [
+    12.4,
+    -0.01,
+    -35.6
+   ],
+   "white": [
+    8.5,
+    0,
+    -33.5
+   ],
+   "ansar": [
+    16.5,
+    0.08,
+    -29.5
+   ],
+   "malik": [
+    6,
+    -0.04,
+    18.8
+   ]
+  },
+  "visible": {
+   "depot": true,
+   "siege": false,
+   "awtas": false,
+   "cairn": true,
+   "armour": false,
+   "dust": false
+  },
+  "errors": 0
+ },
+ {
+  "beat": "delegation",
+  "ledger": "HUN-029",
+  "phase": 6,
+  "t": 0.74,
+  "desktopField": {
+   "cam": [
+    -26.6,
+    19.6,
+    -202.3
+   ],
+   "look": [
+    -3.5,
+    3.6,
+    -151
+   ],
+   "dist": 115.32,
+   "inFrame": true,
+   "ndc": {
+    "x": 0.519,
+    "y": 0.378,
+    "z": 0.998
+   }
+  },
+  "portraitField": {
+   "inFrame": true,
+   "ndc": {
+    "x": 0.648,
+    "y": 0.235,
+    "z": 0.998
+   },
+   "dist": 100.92
+  },
+  "desktopClose": {
+   "inFrame": false,
+   "dist": 56.06
+  },
+  "counts": {
+   "muslims": 12000,
+   "enemyStaged": 5000,
+   "rally": 100,
+   "arrowsLive": 0
+  },
+  "contacts": {
+   "mule": -0.0026,
+   "white": 0.0035,
+   "ansar": 0.0985,
+   "malik": -0.0001,
+   "rallyBand": 0.0131,
+   "cairn": 1.4831,
+   "depot": -0.0669,
+   "mFoot": {
+    "min": -0.0527,
+    "max": -0.009,
+    "n": 24
+   },
+   "eFoot": {
+    "min": 0.0005,
+    "max": 0.0432,
+    "n": 24
+   },
+   "rFoot": {
+    "min": -0.0218,
+    "max": 0.0212,
+    "n": 24
+   }
+  },
+  "paths": {
+   "m": [
+    [
+     -21.98,
+     0.02,
+     -117.29
+    ],
+    [
+     0,
+     0.03,
+     -117.23
+    ],
+    [
+     21.98,
+     0.04,
+     -117.29
+    ]
+   ],
+   "e": [
+    [
+     -44,
+     0,
+     54
+    ],
+    [
+     0,
+     0,
+     54
+    ],
+    [
+     44,
+     0,
+     54
+    ]
+   ],
+   "rally": [
+    10,
+    0,
+    -24
+   ],
+   "mule": [
+    12.4,
+    -0.01,
+    -35.6
+   ],
+   "white": [
+    8.5,
+    0,
+    -33.5
+   ],
+   "ansar": [
+    16.5,
+    0.08,
+    -29.5
+   ],
+   "malik": [
+    6,
+    -0.04,
+    18.8
+   ]
+  },
+  "visible": {
+   "depot": true,
+   "siege": false,
+   "awtas": false,
+   "cairn": true,
+   "armour": false,
+   "dust": false
+  },
+  "errors": 0
+ },
+ {
+  "beat": "return-road",
+  "ledger": "HUN-031",
+  "phase": 7,
+  "t": 0.44,
+  "desktopField": {
+   "cam": [
+    -6.6,
+    35.8,
+    -132.2
+   ],
+   "look": [
+    -23.8,
+    2.4,
+    -199.7
+   ],
+   "dist": 51.76,
+   "inFrame": false,
+   "ndc": {
+    "x": 0.645,
+    "y": -1.167,
+    "z": 0.996
+   }
+  },
+  "portraitField": {
+   "inFrame": true,
+   "ndc": {
+    "x": 0.4,
+    "y": -0.686,
+    "z": 0.993
+   },
+   "dist": 29.78
+  },
+  "desktopClose": {
+   "inFrame": true,
+   "dist": 24.31
+  },
+  "counts": {
+   "muslims": 12000,
+   "enemyStaged": 5000,
+   "rally": 100,
+   "arrowsLive": 0
+  },
+  "contacts": {
+   "mule": -0.0026,
+   "white": 0.0035,
+   "ansar": 0.0985,
+   "malik": -0.0001,
+   "rallyBand": 0.0131,
+   "cairn": 1.4831,
+   "depot": -0.0669,
+   "mFoot": {
+    "min": -0.0541,
+    "max": -0.0087,
+    "n": 24
+   },
+   "eFoot": {
+    "min": -0.0006,
+    "max": 0.0434,
+    "n": 24
+   },
+   "rFoot": {
+    "min": -0.0207,
+    "max": 0.0228,
+    "n": 24
+   }
+  },
+  "paths": {
+   "m": [
+    [
+     -25.4,
+     0.01,
+     -164.76
+    ],
+    [
+     0,
+     0.03,
+     -169.02
+    ],
+    [
+     25.4,
+     0.04,
+     -164.76
+    ]
+   ],
+   "e": [
+    [
+     -44,
+     0,
+     54
+    ],
+    [
+     0,
+     0,
+     54
+    ],
+    [
+     44,
+     0,
+     54
+    ]
+   ],
+   "rally": [
+    10,
+    0,
+    -24
+   ],
+   "mule": [
+    12.4,
+    -0.01,
+    -35.6
+   ],
+   "white": [
+    8.5,
+    0,
+    -33.5
+   ],
+   "ansar": [
+    16.5,
+    0.08,
+    -29.5
+   ],
+   "malik": [
+    6,
+    -0.04,
+    18.8
+   ]
+  },
+  "visible": {
+   "depot": true,
+   "siege": false,
+   "awtas": false,
+   "cairn": false,
+   "armour": false,
+   "dust": false
+  },
+  "errors": 0
+ }
+]

@@ -257,6 +257,15 @@ body.is-ur .hmap-foot p { font-family: var(--urdu); line-height: 1.9; }
 .hmap-field.is-here .hmap-en { fill: var(--brass); }
 .hmap-field.is-here .hmap-ar { fill: var(--brass); }
 .hmap-field.is-here .hmap-city-name { fill: var(--brass); }
+/* a field under rebuild: a hollow ring instead of a filled diamond, muted
+   type, and a small bar under the name. It still opens its page, which says
+   plainly why it is not running. */
+.hmap-field.is-locked .hmap-g {
+  fill: transparent; stroke: rgba(22, 21, 15, 0.4); stroke-width: 1.2; stroke-dasharray: 2.4 2.2;
+}
+.hmap-field.is-locked .hmap-en { fill: rgba(22, 21, 15, 0.5); }
+.hmap-field.is-locked .hmap-ar { fill: rgba(22, 21, 15, 0.42); }
+.hmap-field.is-locked .hmap-leader { stroke: rgba(22, 21, 15, 0.25); }
 
 /* a cropped camera hides a mark whose name had to be culled: an unlabeled
    brass diamond is noise, not context. The current field and the road keep

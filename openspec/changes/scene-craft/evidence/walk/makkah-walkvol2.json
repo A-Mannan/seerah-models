@@ -1,0 +1,124 @@
+{
+  "mode": "makkah-walkvol2",
+  "engineSha256": "f642a1421e77436d3615ccb259639b47a96a2b923e827efb5dd766e14cc59b85",
+  "sceneSha256": "d9a52d5a8bffd9c806cd2c6b914da514fe0e87af338474eafbf46d78fa5d5170",
+  "candidate": "private engine walk-volume registry + rotated instanced-house footprints",
+  "rows": [
+    {
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "metrics": {
+        "volumes": 160,
+        "neighbours": 1,
+        "house": {
+          "center": [
+            -6.8430652736719315,
+            0.7999901526458056,
+            -59.13519693369185
+          ],
+          "box": {
+            "x0": -11.649329291155844,
+            "x1": -2.036801256188019,
+            "z0": -64.1130306055424,
+            "z1": -54.1573632618413,
+            "y0": -0.20000984735419433,
+            "y1": 6.93293344980431
+          },
+          "inside": true
+        },
+        "before": {
+          "collisions": 160,
+          "cells": 9623
+        },
+        "pushed": [
+          -1.866801256188019,
+          1.620026923397236,
+          -59.13519693369185
+        ],
+        "after": {
+          "p": [
+            -1.867,
+            1.62,
+            -59.135
+          ],
+          "collisions": 160
+        },
+        "afterInside": false,
+        "clear": {
+          "x": -70,
+          "z": 27
+        },
+        "clearInside": false,
+        "render": {
+          "calls": 75,
+          "tris": 518011,
+          "geoms": 119
+        }
+      },
+      "plate": "walk/makkah-walkvol2-desktop.jpg",
+      "consoleErrors": []
+    },
+    {
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "metrics": {
+        "volumes": 160,
+        "neighbours": 1,
+        "house": {
+          "center": [
+            -6.8430652736719315,
+            0.7999901526458056,
+            -59.13519693369185
+          ],
+          "box": {
+            "x0": -11.649329291155844,
+            "x1": -2.036801256188019,
+            "z0": -64.1130306055424,
+            "z1": -54.1573632618413,
+            "y0": -0.20000984735419433,
+            "y1": 6.93293344980431
+          },
+          "inside": true
+        },
+        "before": {
+          "collisions": 160,
+          "cells": 9623
+        },
+        "pushed": [
+          -1.866801256188019,
+          1.620026923397236,
+          -59.13519693369185
+        ],
+        "after": {
+          "p": [
+            -1.867,
+            1.62,
+            -59.135
+          ],
+          "collisions": 160
+        },
+        "afterInside": false,
+        "clear": {
+          "x": -70,
+          "z": 27
+        },
+        "clearInside": false,
+        "render": {
+          "calls": 69,
+          "tris": 443139,
+          "geoms": 119
+        }
+      },
+      "plate": "walk/makkah-walkvol2-portrait.jpg",
+      "consoleErrors": []
+    }
+  ]
+}

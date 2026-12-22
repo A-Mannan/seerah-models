@@ -1,0 +1,223 @@
+{
+  "mode": "before",
+  "date": "2026-12-10T09:28:03.219Z",
+  "builderSha256": "db980fd1accab83cc339f28633be7485d72e0faff094d1a90b68a0d5a8112924",
+  "palmBuilderSha256": "68454d3524b2a678a2d1c712b5fc71bcc897d71e6bbb4df6228e68dd693e1e0d",
+  "probeSha256": "7f273dd54bbd4de50818be311a2ed7e3a5bb587dfb30c777fd5d43de3abc178b",
+  "engineSha256": "89172848acfe91c7575f156366b93d24a441e3290c06665f81e51c16adc40a5e",
+  "note": "Private veg2c combined staging only. Palms use the 5.6 variant builder; scrub/reeds/acacia use veg2c. No public scene loads this combination.",
+  "routes": {
+    "mutah": {
+      "page": "mutah",
+      "sourceSha256": "8bf0b1db864b9eb833b78c4c166fdbb1ab4644e0927e937ae4c840668c9d1107",
+      "rows": [
+        {
+          "shot": "scrub",
+          "viewport": {
+            "id": "desk",
+            "width": 1440,
+            "height": 900,
+            "mobile": false
+          },
+          "plate": "landscape/veg2c-before-mutah-scrub-desk.jpg",
+          "camera": {
+            "p": [
+              -29.4,
+              -0.29392593099950437,
+              -8
+            ],
+            "l": [
+              -31.18,
+              -0.579581600053373,
+              -9.51
+            ]
+          },
+          "render": {
+            "calls": 79,
+            "tris": 4305543,
+            "geoms": 92
+          },
+          "counts": {
+            "palm": 0,
+            "scrub": 110,
+            "reeds": 0,
+            "acacia": 0,
+            "customReeds": 0
+          },
+          "probePositionHash": "9d0db0dbd5353a7d",
+          "palms": {
+            "count": 0,
+            "variantCounts": null,
+            "instancedDraws": null,
+            "trianglesPerTree": null,
+            "materials": null,
+            "textures": null,
+            "stateHash": null,
+            "loadError": null
+          },
+          "veg": null,
+          "probe": {
+            "scrub": 110,
+            "reeds": 0,
+            "acacia": 0,
+            "palms": 0,
+            "customReeds": 0
+          },
+          "staticHash": null,
+          "instancedVeg": [],
+          "consoleErrors": []
+        },
+        {
+          "shot": "field",
+          "viewport": {
+            "id": "desk",
+            "width": 1440,
+            "height": 900,
+            "mobile": false
+          },
+          "plate": "landscape/veg2c-before-mutah-field-desk.jpg",
+          "camera": {
+            "authored": true
+          },
+          "render": {
+            "calls": 90,
+            "tris": 4307055,
+            "geoms": 92
+          },
+          "counts": {
+            "palm": 0,
+            "scrub": 110,
+            "reeds": 0,
+            "acacia": 0,
+            "customReeds": 0
+          },
+          "probePositionHash": "9d0db0dbd5353a7d",
+          "palms": {
+            "count": 0,
+            "variantCounts": null,
+            "instancedDraws": null,
+            "trianglesPerTree": null,
+            "materials": null,
+            "textures": null,
+            "stateHash": null,
+            "loadError": null
+          },
+          "veg": null,
+          "probe": {
+            "scrub": 110,
+            "reeds": 0,
+            "acacia": 0,
+            "palms": 0,
+            "customReeds": 0
+          },
+          "staticHash": null,
+          "instancedVeg": [],
+          "consoleErrors": []
+        },
+        {
+          "shot": "scrub",
+          "viewport": {
+            "id": "phone",
+            "width": 390,
+            "height": 844,
+            "mobile": true
+          },
+          "plate": "landscape/veg2c-before-mutah-scrub-phone.jpg",
+          "camera": {
+            "p": [
+              -29.4,
+              -0.29392593099950437,
+              -8
+            ],
+            "l": [
+              -31.18,
+              -0.579581600053373,
+              -9.51
+            ]
+          },
+          "render": {
+            "calls": 79,
+            "tris": 4297983,
+            "geoms": 90
+          },
+          "counts": {
+            "palm": 0,
+            "scrub": 70,
+            "reeds": 0,
+            "acacia": 0,
+            "customReeds": 0
+          },
+          "probePositionHash": "0fedc8792069b375",
+          "palms": {
+            "count": 0,
+            "variantCounts": null,
+            "instancedDraws": null,
+            "trianglesPerTree": null,
+            "materials": null,
+            "textures": null,
+            "stateHash": null,
+            "loadError": null
+          },
+          "veg": null,
+          "probe": {
+            "scrub": 70,
+            "reeds": 0,
+            "acacia": 0,
+            "palms": 0,
+            "customReeds": 0
+          },
+          "staticHash": null,
+          "instancedVeg": [],
+          "consoleErrors": []
+        },
+        {
+          "shot": "field",
+          "viewport": {
+            "id": "phone",
+            "width": 390,
+            "height": 844,
+            "mobile": true
+          },
+          "plate": "landscape/veg2c-before-mutah-field-phone.jpg",
+          "camera": {
+            "authored": true
+          },
+          "render": {
+            "calls": 87,
+            "tris": 4299111,
+            "geoms": 90
+          },
+          "counts": {
+            "palm": 0,
+            "scrub": 70,
+            "reeds": 0,
+            "acacia": 0,
+            "customReeds": 0
+          },
+          "probePositionHash": "0fedc8792069b375",
+          "palms": {
+            "count": 0,
+            "variantCounts": null,
+            "instancedDraws": null,
+            "trianglesPerTree": null,
+            "materials": null,
+            "textures": null,
+            "stateHash": null,
+            "loadError": null
+          },
+          "veg": null,
+          "probe": {
+            "scrub": 70,
+            "reeds": 0,
+            "acacia": 0,
+            "palms": 0,
+            "customReeds": 0
+          },
+          "staticHash": null,
+          "instancedVeg": [],
+          "consoleErrors": []
+        }
+      ]
+    }
+  }
+}

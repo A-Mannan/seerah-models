@@ -1,0 +1,88 @@
+{
+  "candidateSha256": "facc48a9ededcbe5d306149df9de6600ef71bda35c5b70d7cdf7c903b8d6b0f2",
+  "publicSha256": "698ce83e35d080dddc775de8f7e3b9618e82456fe059d9cc80a7b8c5edc2b8dc",
+  "engineSha256": "89172848acfe91c7575f156366b93d24a441e3290c06665f81e51c16adc40a5e",
+  "part": "reduced",
+  "rows": [],
+  "checks": {
+    "reducedMotion": {
+      "held": true,
+      "a": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          18.7,
+          3.7,
+          -29.5
+        ],
+        "l": [
+          11.1,
+          2,
+          -35
+        ],
+        "mode": "orbit",
+        "tgt": [
+          11.1,
+          2,
+          -35
+        ],
+        "r": 9.6,
+        "az": 0.62,
+        "pol": 1.39,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "b": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          18.7,
+          3.7,
+          -29.5
+        ],
+        "l": [
+          11.1,
+          2,
+          -35
+        ],
+        "mode": "orbit",
+        "tgt": [
+          11.1,
+          2,
+          -35
+        ],
+        "r": 9.6,
+        "az": 0.62,
+        "pol": 1.39,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4.5,
+          "rMax": 300,
+          "pan": 120,
+          "yClear": 0.8
+        }
+      },
+      "beats": {
+        "reduce": true,
+        "volleyArrows": 0,
+        "dustVisible": true,
+        "station": {
+          "mule": true,
+          "white": true
+        }
+      },
+      "errors": []
+    }
+  }
+}

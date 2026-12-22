@@ -15,6 +15,7 @@
   - 2026-11-20 self-review: head candidates improved, complete clothed walk **rejected**. Measured penetration and rejected alternatives are retained in [self-review](evidence/self-review.md); no visual completion claim is made.
   - 2026-11-20 occlusion experiment: masking the leg with `depthWrite=false` + `renderOrder=1` was tested and rejected — it exposes the leg's shadow as a stain, breaks leg-versus-leg ordering, and cannot be baked into the instanced formation. Reverted; see the same review.
   - 2026-11-20 owner review: the existing wound turban is **accepted as it stands**. Turban and crown geometry are closed; do not rework them.
+  - 2026-11-29 owner direction: retain the original **long, static qamīṣ**. Short-flare and contact-deformed cloth experiments were rejected; dynamic garment work is deferred to a separate later task. The builder was restored byte-for-byte to the accepted-turban revision, and this walking-cloth item remains open.
 
 ## 3. Sword, spear and shield craft
 

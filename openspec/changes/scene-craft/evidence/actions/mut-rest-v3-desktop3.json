@@ -1,0 +1,1059 @@
+{
+  "tag": "mut-rest-v3-desktop3",
+  "ledger": [
+    "MUT-011",
+    "MUT-012",
+    "MUT-013",
+    "MUT-014",
+    "MUT-016",
+    "MUT-017",
+    "MUT-018",
+    "MUT-023"
+  ],
+  "publicMutahSha256": "8bf0b1db864b9eb833b78c4c166fdbb1ab4644e0927e937ae4c840668c9d1107",
+  "publicEngineSha256": "89172848acfe91c7575f156366b93d24a441e3290c06665f81e51c16adc40a5e",
+  "candidateMutahSha256": "63a53ab3859fbfe1e1e225e9544e7dba780853e23b4fe9eb135096b30aedddd5",
+  "candidateEngineSha256": "10212f1b03c0c40e6c0f422811838acaff639c8ddfb1813535ef43774cfe2219",
+  "candidate": "retained seating/static-cloth/seek-reset + row-aware succession shots + phased MUT-017 band choreography + MUT-023 return beat + swords two-beat shot",
+  "rows": [],
+  "grids": [
+    {
+      "kind": "sword-grid",
+      "id": "A-se-high",
+      "phase": 4,
+      "t": 0.48,
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "actions/mut-rest-v3-desktop3-swordgrid-A-se-high-desktop.jpg",
+      "sitesInFrame": 9,
+      "siteProj": [
+        {
+          "base": [
+            -0.164,
+            -0.243
+          ],
+          "top": [
+            -0.168,
+            -0.119
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            -0.25,
+            -0.172
+          ],
+          "top": [
+            -0.255,
+            -0.056
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            -0.154,
+            -0.043
+          ],
+          "top": [
+            -0.157,
+            0.062
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.036,
+            -0.084
+          ],
+          "top": [
+            0.037,
+            0.032
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.217,
+            -0.044
+          ],
+          "top": [
+            0.222,
+            0.073
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.423,
+            -0.153
+          ],
+          "top": [
+            0.433,
+            -0.026
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.13,
+            -0.249
+          ],
+          "top": [
+            0.133,
+            -0.12
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.038,
+            -0.419
+          ],
+          "top": [
+            0.039,
+            -0.281
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            -0.273,
+            -0.502
+          ],
+          "top": [
+            -0.281,
+            -0.363
+          ],
+          "inFrame": true
+        }
+      ],
+      "projected": {
+        "minX": -0.5580980258322408,
+        "maxX": 0.45400927548593384,
+        "minY": -0.8558700583640926,
+        "maxY": 0.36442525491164995
+      },
+      "camera": [
+        26,
+        9,
+        -20
+      ],
+      "consoleErrors": []
+    },
+    {
+      "kind": "sword-grid",
+      "id": "B-s-low",
+      "phase": 4,
+      "t": 0.48,
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "actions/mut-rest-v3-desktop3-swordgrid-B-s-low-desktop.jpg",
+      "sitesInFrame": 9,
+      "siteProj": [
+        {
+          "base": [
+            -0.216,
+            -0.355
+          ],
+          "top": [
+            -0.219,
+            -0.177
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            -0.298,
+            -0.326
+          ],
+          "top": [
+            -0.302,
+            -0.167
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            -0.153,
+            -0.254
+          ],
+          "top": [
+            -0.155,
+            -0.116
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.062,
+            -0.243
+          ],
+          "top": [
+            0.063,
+            -0.084
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.291,
+            -0.203
+          ],
+          "top": [
+            0.295,
+            -0.042
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.552,
+            -0.276
+          ],
+          "top": [
+            0.561,
+            -0.092
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.156,
+            -0.347
+          ],
+          "top": [
+            0.159,
+            -0.156
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.012,
+            -0.486
+          ],
+          "top": [
+            0.012,
+            -0.271
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            -0.421,
+            -0.548
+          ],
+          "top": [
+            -0.43,
+            -0.33
+          ],
+          "inFrame": true
+        }
+      ],
+      "projected": {
+        "minX": -0.6489215388474353,
+        "maxX": 0.5893863487289572,
+        "minY": -1.0616312115062956,
+        "maxY": 0.19447753329674647
+      },
+      "camera": [
+        24,
+        4.5,
+        -19
+      ],
+      "consoleErrors": []
+    },
+    {
+      "kind": "sword-grid",
+      "id": "D-sw-high",
+      "phase": 4,
+      "t": 0.48,
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "actions/mut-rest-v3-desktop3-swordgrid-D-sw-high-desktop.jpg",
+      "sitesInFrame": 9,
+      "siteProj": [
+        {
+          "base": [
+            -0.105,
+            -0.165
+          ],
+          "top": [
+            -0.107,
+            -0.034
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.004,
+            -0.134
+          ],
+          "top": [
+            0.004,
+            -0.013
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.243,
+            -0.186
+          ],
+          "top": [
+            0.247,
+            -0.068
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.173,
+            -0.261
+          ],
+          "top": [
+            0.176,
+            -0.126
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.288,
+            -0.369
+          ],
+          "top": [
+            0.294,
+            -0.222
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.182,
+            -0.553
+          ],
+          "top": [
+            0.187,
+            -0.384
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            -0.07,
+            -0.327
+          ],
+          "top": [
+            -0.071,
+            -0.177
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            -0.294,
+            -0.3
+          ],
+          "top": [
+            -0.3,
+            -0.15
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            -0.418,
+            -0.145
+          ],
+          "top": [
+            -0.426,
+            -0.009
+          ],
+          "inFrame": true
+        }
+      ],
+      "projected": {
+        "minX": -0.5214168524489342,
+        "maxX": 0.5334833520213607,
+        "minY": -0.8768028510708449,
+        "maxY": 0.27438568543788405
+      },
+      "camera": [
+        10,
+        7,
+        -20
+      ],
+      "consoleErrors": []
+    },
+    {
+      "kind": "sword-grid",
+      "id": "E-s-top",
+      "phase": 4,
+      "t": 0.48,
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "actions/mut-rest-v3-desktop3-swordgrid-E-s-top-desktop.jpg",
+      "sitesInFrame": 9,
+      "siteProj": [
+        {
+          "base": [
+            -0.14,
+            -0.083
+          ],
+          "top": [
+            -0.144,
+            0.004
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            -0.149,
+            0.041
+          ],
+          "top": [
+            -0.153,
+            0.125
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            -0.005,
+            0.153
+          ],
+          "top": [
+            -0.005,
+            0.234
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.086,
+            0
+          ],
+          "top": [
+            0.088,
+            0.086
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.239,
+            -0.045
+          ],
+          "top": [
+            0.246,
+            0.043
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.334,
+            -0.269
+          ],
+          "top": [
+            0.344,
+            -0.179
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.054,
+            -0.229
+          ],
+          "top": [
+            0.056,
+            -0.14
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            -0.09,
+            -0.354
+          ],
+          "top": [
+            -0.093,
+            -0.264
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            -0.328,
+            -0.294
+          ],
+          "top": [
+            -0.338,
+            -0.204
+          ],
+          "inFrame": true
+        }
+      ],
+      "projected": {
+        "minX": -0.35406981235045787,
+        "maxX": 0.35750139976405504,
+        "minY": -0.5644111785220394,
+        "maxY": 0.4492327562103491
+      },
+      "camera": [
+        20,
+        14,
+        -22
+      ],
+      "consoleErrors": []
+    },
+    {
+      "kind": "sword-grid",
+      "id": "G-se-med",
+      "phase": 4,
+      "t": 0.48,
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "actions/mut-rest-v3-desktop3-swordgrid-G-se-med-desktop.jpg",
+      "sitesInFrame": 9,
+      "siteProj": [
+        {
+          "base": [
+            -0.144,
+            -0.254
+          ],
+          "top": [
+            -0.147,
+            -0.144
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            -0.219,
+            -0.195
+          ],
+          "top": [
+            -0.223,
+            -0.092
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            -0.133,
+            -0.086
+          ],
+          "top": [
+            -0.136,
+            0.008
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.034,
+            -0.121
+          ],
+          "top": [
+            0.035,
+            -0.018
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.195,
+            -0.088
+          ],
+          "top": [
+            0.198,
+            0.016
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.37,
+            -0.182
+          ],
+          "top": [
+            0.378,
+            -0.07
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.111,
+            -0.261
+          ],
+          "top": [
+            0.114,
+            -0.146
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            0.028,
+            -0.4
+          ],
+          "top": [
+            0.029,
+            -0.279
+          ],
+          "inFrame": true
+        },
+        {
+          "base": [
+            -0.24,
+            -0.465
+          ],
+          "top": [
+            -0.246,
+            -0.343
+          ],
+          "inFrame": true
+        }
+      ],
+      "projected": {
+        "minX": -0.48686806448750164,
+        "maxX": 0.3960001302658064,
+        "minY": -0.7708212854519888,
+        "maxY": 0.2758558076719639
+      },
+      "camera": [
+        27,
+        10,
+        -22
+      ],
+      "consoleErrors": []
+    },
+    {
+      "kind": "return-grid",
+      "id": "east",
+      "phase": 6,
+      "t": 0.71,
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "actions/mut-rest-v3-desktop3-returngrid-east-desktop.jpg",
+      "bands": [
+        {
+          "idx": 0,
+          "side": 0,
+          "home": [
+            -30,
+            -112
+          ],
+          "pos": [
+            -30,
+            0.01,
+            -105.6
+          ]
+        },
+        {
+          "idx": 1,
+          "side": 0,
+          "home": [
+            0,
+            -112
+          ],
+          "pos": [
+            0,
+            0.01,
+            -105.6
+          ]
+        },
+        {
+          "idx": 2,
+          "side": 0,
+          "home": [
+            30,
+            -112
+          ],
+          "pos": [
+            30,
+            0.01,
+            -105.6
+          ]
+        },
+        {
+          "idx": 3,
+          "side": 1,
+          "home": [
+            -40,
+            36
+          ],
+          "pos": [
+            -40,
+            0.01,
+            51.44
+          ]
+        },
+        {
+          "idx": 4,
+          "side": 1,
+          "home": [
+            0,
+            36
+          ],
+          "pos": [
+            0,
+            0.01,
+            51.44
+          ]
+        },
+        {
+          "idx": 5,
+          "side": 1,
+          "home": [
+            40,
+            36
+          ],
+          "pos": [
+            40,
+            0.02,
+            51.44
+          ]
+        }
+      ],
+      "camera": [
+        52,
+        20,
+        -92
+      ],
+      "consoleErrors": []
+    },
+    {
+      "kind": "return-grid",
+      "id": "south",
+      "phase": 6,
+      "t": 0.71,
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "actions/mut-rest-v3-desktop3-returngrid-south-desktop.jpg",
+      "bands": [
+        {
+          "idx": 0,
+          "side": 0,
+          "home": [
+            -30,
+            -112
+          ],
+          "pos": [
+            -30,
+            0.01,
+            -105.6
+          ]
+        },
+        {
+          "idx": 1,
+          "side": 0,
+          "home": [
+            0,
+            -112
+          ],
+          "pos": [
+            0,
+            0.01,
+            -105.6
+          ]
+        },
+        {
+          "idx": 2,
+          "side": 0,
+          "home": [
+            30,
+            -112
+          ],
+          "pos": [
+            30,
+            0.01,
+            -105.6
+          ]
+        },
+        {
+          "idx": 3,
+          "side": 1,
+          "home": [
+            -40,
+            36
+          ],
+          "pos": [
+            -40,
+            0.01,
+            51.44
+          ]
+        },
+        {
+          "idx": 4,
+          "side": 1,
+          "home": [
+            0,
+            36
+          ],
+          "pos": [
+            0,
+            0.01,
+            51.44
+          ]
+        },
+        {
+          "idx": 5,
+          "side": 1,
+          "home": [
+            40,
+            36
+          ],
+          "pos": [
+            40,
+            0.02,
+            51.44
+          ]
+        }
+      ],
+      "camera": [
+        6,
+        16,
+        -150
+      ],
+      "consoleErrors": []
+    },
+    {
+      "kind": "return-grid",
+      "id": "se-high",
+      "phase": 6,
+      "t": 0.71,
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "plate": "actions/mut-rest-v3-desktop3-returngrid-se-high-desktop.jpg",
+      "bands": [
+        {
+          "idx": 0,
+          "side": 0,
+          "home": [
+            -30,
+            -112
+          ],
+          "pos": [
+            -30,
+            0.01,
+            -105.6
+          ]
+        },
+        {
+          "idx": 1,
+          "side": 0,
+          "home": [
+            0,
+            -112
+          ],
+          "pos": [
+            0,
+            0.01,
+            -105.6
+          ]
+        },
+        {
+          "idx": 2,
+          "side": 0,
+          "home": [
+            30,
+            -112
+          ],
+          "pos": [
+            30,
+            0.01,
+            -105.6
+          ]
+        },
+        {
+          "idx": 3,
+          "side": 1,
+          "home": [
+            -40,
+            36
+          ],
+          "pos": [
+            -40,
+            0.01,
+            51.44
+          ]
+        },
+        {
+          "idx": 4,
+          "side": 1,
+          "home": [
+            0,
+            36
+          ],
+          "pos": [
+            0,
+            0.01,
+            51.44
+          ]
+        },
+        {
+          "idx": 5,
+          "side": 1,
+          "home": [
+            40,
+            36
+          ],
+          "pos": [
+            40,
+            0.02,
+            51.44
+          ]
+        }
+      ],
+      "camera": [
+        38,
+        30,
+        -135
+      ],
+      "consoleErrors": []
+    }
+  ],
+  "transport": [
+    {
+      "viewport": "desktop",
+      "deterministic": true,
+      "repeatOK": true,
+      "speedChecks": [
+        {
+          "rate": 0.5,
+          "repeat": true,
+          "sameStoryTime": true
+        },
+        {
+          "rate": 1,
+          "repeat": true,
+          "sameStoryTime": true
+        },
+        {
+          "rate": 1.5,
+          "repeat": true,
+          "sameStoryTime": true
+        },
+        {
+          "rate": 2,
+          "repeat": true,
+          "sameStoryTime": true
+        }
+      ],
+      "consoleErrors": []
+    }
+  ],
+  "denseContactWorst": {
+    "desktop": [
+      {
+        "phase": 4,
+        "t": 0.02,
+        "swords": true,
+        "clearance": -0.11978625950725497
+      },
+      {
+        "phase": 4,
+        "t": 0.2,
+        "swords": true,
+        "clearance": -0.11978625950725497
+      },
+      {
+        "phase": 4,
+        "t": 0.32,
+        "swords": true,
+        "clearance": -0.11978625950725497
+      },
+      {
+        "phase": 4,
+        "t": 0.52,
+        "swords": true,
+        "clearance": -0.11978625950725497
+      },
+      {
+        "phase": 4,
+        "t": 0.8,
+        "swords": true,
+        "clearance": -0.11978625950725497
+      },
+      {
+        "phase": 4,
+        "t": 0.95,
+        "swords": true,
+        "clearance": -0.11978625950725497
+      },
+      {
+        "phase": 3,
+        "t": 0.74,
+        "std": 1,
+        "clearance": -1.734723475976807e-17
+      },
+      {
+        "phase": 3,
+        "t": 0.82,
+        "std": 1,
+        "clearance": -1.734723475976807e-17
+      },
+      {
+        "phase": 3,
+        "t": 0.9,
+        "std": 1,
+        "clearance": -1.734723475976807e-17
+      },
+      {
+        "phase": 3,
+        "t": 0.98,
+        "std": 1,
+        "clearance": -1.734723475976807e-17
+      },
+      {
+        "phase": 4,
+        "t": 0.02,
+        "std": 1,
+        "clearance": -1.734723475976807e-17
+      },
+      {
+        "phase": 4,
+        "t": 0.2,
+        "std": 1,
+        "clearance": -1.734723475976807e-17
+      }
+    ]
+  }
+}

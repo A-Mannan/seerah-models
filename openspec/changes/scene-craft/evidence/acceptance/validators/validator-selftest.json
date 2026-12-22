@@ -1,0 +1,96 @@
+{
+  "generatedAt": "2026-12-11T19:06:40.340806+05:00",
+  "method": "Corrupted copies of camel-runtime-glb and goat STL written to a temp dir (prefix validator-selftest-), validated through the same code paths as the real targets; repo files untouched.",
+  "allExpectationsMet": true,
+  "results": [
+    {
+      "name": "glb-control",
+      "kind": "GLB",
+      "tempCopy": "validator-selftest-glb-control.glb",
+      "expectedErrorCodes": [],
+      "observedErrorCodes": [],
+      "errorCount": 0,
+      "expectationMet": true
+    },
+    {
+      "name": "glb-truncated",
+      "kind": "GLB",
+      "tempCopy": "validator-selftest-glb-truncated.glb",
+      "expectedErrorCodes": [
+        "GLB_LENGTH"
+      ],
+      "observedErrorCodes": [
+        "ACCESSOR_DATA_UNREADABLE",
+        "GLB_BIN_MISSING",
+        "GLB_CHUNK_OVERRUNS_FILE",
+        "GLB_LENGTH",
+        "IMAGE_DATA_UNREADABLE"
+      ],
+      "errorCount": 695,
+      "expectationMet": true
+    },
+    {
+      "name": "glb-nan-position",
+      "kind": "GLB",
+      "tempCopy": "validator-selftest-glb-nan-position.glb",
+      "expectedErrorCodes": [
+        "ACCESSOR_NONFINITE_FLOAT"
+      ],
+      "observedErrorCodes": [
+        "ACCESSOR_MINMAX_MISMATCH",
+        "ACCESSOR_NONFINITE_FLOAT",
+        "NONFINITE_FLOAT_TOTAL"
+      ],
+      "errorCount": 3,
+      "expectationMet": true
+    },
+    {
+      "name": "glb-bad-index",
+      "kind": "GLB",
+      "tempCopy": "validator-selftest-glb-bad-index.glb",
+      "expectedErrorCodes": [
+        "PRIMITIVE_INDEX_OUT_OF_RANGE"
+      ],
+      "observedErrorCodes": [
+        "PRIMITIVE_INDEX_OUT_OF_RANGE"
+      ],
+      "errorCount": 1,
+      "expectationMet": true
+    },
+    {
+      "name": "stl-control",
+      "kind": "STL",
+      "tempCopy": "validator-selftest-stl-control.stl",
+      "expectedErrorCodes": [],
+      "observedErrorCodes": [],
+      "errorCount": 0,
+      "expectationMet": true
+    },
+    {
+      "name": "stl-truncated",
+      "kind": "STL",
+      "tempCopy": "validator-selftest-stl-truncated.stl",
+      "expectedErrorCodes": [
+        "STL_SIZE_VS_COUNT"
+      ],
+      "observedErrorCodes": [
+        "STL_SIZE_VS_COUNT"
+      ],
+      "errorCount": 1,
+      "expectationMet": true
+    },
+    {
+      "name": "stl-nan-vertex",
+      "kind": "STL",
+      "tempCopy": "validator-selftest-stl-nan-vertex.stl",
+      "expectedErrorCodes": [
+        "STL_NONFINITE_COORDINATES"
+      ],
+      "observedErrorCodes": [
+        "STL_NONFINITE_COORDINATES"
+      ],
+      "errorCount": 1,
+      "expectationMet": true
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+Promise.all([window.SCENE_CRAFT_TREES ? SCENE_CRAFT_TREES.ready : Promise.resolve(true), window.VEG2C_PLANTS ? VEG2C_PLANTS.ready : Promise.resolve(true), window.__mountsReady ? __mountsReady : Promise.resolve(true)]).then(function(){
 /* Muʿtah · the expedition in 3D — the Muʿtah scene module.
    The stony Balqāʾ upland, the village on its low tell, the dry wādī between
    the two hosts, the olive groves and the road north. Seven phases: the
@@ -9,6 +10,7 @@
    Claims: data/ledger/mutah.json (MUT-001 … MUT-024). */
 (function () {
   'use strict';
+  var __vegRandomState=123456789; window.SCENE_CRAFT_RANDOM=function(){__vegRandomState=(Math.imul(1664525,__vegRandomState)+1013904223)>>>0;return __vegRandomState/4294967296;};
   var U = ENGINE.util;
   var easeIO = U.easeIO, clamp01 = U.clamp01, smoothN = U.smoothN, fbm = ENGINE.fbm;
   var ctx = ENGINE.boot({
@@ -18,6 +20,14 @@
   if (!ctx) return;
   var canvas = ctx.canvas, labelBox = ctx.labelBox, reduce = ctx.reduce, MOBILE = ctx.MOBILE;
   var renderer = ctx.renderer, scene = ctx.scene, camera = ctx.camera;
+  function sceneCraftEnginePalm(x,z,h,lean,simple) {
+    var g = window.SCENE_CRAFT_TREES && SCENE_CRAFT_TREES.enginePalm(ctx,heightAt,x,z,h,lean,simple);
+    return g || props['palm'](x,z,h,lean,simple);
+  }
+  function sceneCraftPalmGrove(x,z,w,d,n,opts) {
+    var g = window.SCENE_CRAFT_TREES && SCENE_CRAFT_TREES.palmGrove(ctx,heightAt,x,z,w,d,n,opts);
+    return g || props['palmGrove'](x,z,w,d,n,opts);
+  }
 
   /* ------------------------------ a hard, pale Balqāʾ morning.
      The sun is high and south-east: the limestone takes a bleached light, the
@@ -134,6 +144,9 @@
      Two instanced batches: pale trunks and three silver-green canopy blobs a
      tree. Olive country is the quiet signature of the Balqāʾ; no palms here. */
   function oliveGrove(x0, z0, w, d, n, seed) {
+    return VEG2C_PLANTS.oliveGrove(ctx, heightAt, x0, z0, w, d, n, seed);
+  }
+  function proceduralOliveGrove(x0, z0, w, d, n, seed) {
     var trunks = new THREE.InstancedMesh(
       new THREE.CylinderGeometry(0.13, 0.21, 2.0, 6),
       new THREE.MeshLambertMaterial({ color: 0x5b4d3a }), n
@@ -446,7 +459,7 @@
     cloth.castShadow = true;
     cloth.userData.keep = true;
     g.add(cloth);
-    cast.wavers.push({ mesh: cloth, base: geo.attributes.position.array.slice(0), w: 1.62, phase: Math.random() * 6.28 });
+    cast.wavers.push({ mesh: cloth, base: geo.attributes.position.array.slice(0), w: 1.62, phase: SCENE_CRAFT_RANDOM() * 6.28 });
     /* a standard's base is a weapon mass, never a body */
     [[-0.55, 0.1, 0.28], [0.55, -0.12, -0.22], [0.1, 0.5, 0.34]].forEach(function (p, i) {
       var sp = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.03, 1.9, 5), cast.mats.ironM);
@@ -474,6 +487,26 @@
   var khalidStd = commandStandard(18, -8, 0xece2cc, 0x3a3124);
   khalidStd.group.rotation.z = 1.34;
   khalidStd.group.visible = false;
+  var standardSeatV = new THREE.Vector3();
+  function seatCommandStandard(s) {
+    var g = s.group;
+    g.position.y = s.baseY;
+    g.updateWorldMatrix(true, true);
+    var minClearance = Infinity;
+    var inv0 = new THREE.Matrix4().copy(g.matrixWorld).invert();
+    g.traverse(function (o) {
+      if (!o.isMesh || !o.geometry.attributes.position) return;
+      var pos = o.geometry.attributes.position;
+      for (var n = 0; n < pos.count; n++) {
+        standardSeatV.fromBufferAttribute(pos, n).applyMatrix4(o.matrixWorld);
+        var lv = standardSeatV.clone().applyMatrix4(inv0);
+        if (Math.abs(lv.x) > 0.3 || Math.abs(lv.z) > 0.3) continue; /* pole/shoe only: cloth and spears must not lift the standard */
+        minClearance = Math.min(minClearance, standardSeatV.y - heightAt(standardSeatV.x, standardSeatV.z));
+      }
+    });
+    if (isFinite(minClearance)) g.position.y -= minClearance;
+    g.updateWorldMatrix(true, true);
+  }
   zaydStd.k = 'zaydStd'; zaydStd.label = 'Zayd (RA)';
   jafarStd.k = 'jafarStd'; jafarStd.label = 'Jaʿfar (RA)';
   rawahahStd.k = 'rawahahStd'; rawahahStd.label = 'ʿAbdullāh ibn Rawāḥah (RA)';
@@ -482,11 +515,12 @@
   /* ------------------------------ the nine swords (MUT-016).
      Nine broken blades in the ground around the rising banner; weapon-masses,
      never a figure. */
+  var SWORD_SITES = [];
   var swordsGroup = new THREE.Group();
   swordsGroup.userData.dynamicRoot = true;
   swordsGroup.visible = false;
   (function nineSwords() {
-    var steel = new THREE.MeshLambertMaterial({ color: 0xc9c4b6 });
+    var steel = new THREE.MeshLambertMaterial({ color: 0xdcd6c4 });
     var guardM = new THREE.MeshLambertMaterial({ color: 0xc39a33 });
     var gripM = new THREE.MeshLambertMaterial({ color: 0x4a3a28 });
     for (var i = 0; i < 9; i++) {
@@ -494,22 +528,23 @@
       var a = (i / 9) * Math.PI * 2 + 0.3;
       var r = 1.5 + (i % 3) * 1.1;
       var px = 18 + Math.cos(a) * r, pz = -8 + Math.sin(a) * r;
-      var blade = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.78, 0.014), steel);
-      blade.position.y = 0.42;
-      if (i % 3 === 0) { blade.scale.y = 0.52; blade.position.y = 0.28; }
+      var blade = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.86, 0.03), steel);
+      blade.position.y = 0.46;
+      if (i % 3 === 0) { blade.scale.y = 0.72; blade.position.y = 0.34; }
       blade.castShadow = true; g.add(blade);
-      var guard = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.03, 0.05), guardM);
+      var guard = new THREE.Mesh(new THREE.BoxGeometry(0.27, 0.045, 0.07), guardM);
       guard.position.y = 0.04; g.add(guard);
       var grip = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.03, 0.16, 5), gripM);
       grip.position.y = -0.05; g.add(grip);
       if (i % 3 === 0) {
-        var shard = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.3, 0.013), steel);
+        var shard = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.38, 0.03), steel);
         shard.position.set(0.16, 0.08, 0.18);
         shard.rotation.z = 1.1;
         shard.castShadow = true; g.add(shard);
       }
       g.position.set(px, heightAt(px, pz) + 0.02, pz);
-      g.rotation.set(0.22 + (i % 2) * 0.1, a, 0.18 + (i % 3) * 0.08);
+      SWORD_SITES.push([px, g.position.y, pz]);
+      g.rotation.set(0.22 + (i % 2) * 0.1, 2.5 + ((i % 3) - 1) * 0.18, 0.18 + (i % 3) * 0.08);
       g.traverse(function (o) { if (o.isMesh) o.castShadow = true; });
       swordsGroup.add(g);
     }
@@ -782,26 +817,34 @@
         portrait: { p0: [34, 74, -204], p1: [16, 46, -146], l0: [0, 5, -30], l1: [0, 4, -10] } }
     ],
     standards: [
-      { t0: 0, t1: 0.55, p0: [8, 14, -50], p1: [6, 11, -38], l0: [0, 3, -14], l1: [0, 2, -12],
-        /* portrait: in on the three standards, seen along the row so the
-           cloths stack into depth instead of shrinking to three distant tags */
-        portrait: { p0: [-27, 7.2, -1], p1: [-24, 6.8, -2], l0: [-2.5, 3.0, -13], l1: [-2.5, 3.0, -13] } },
-      /* low behind the standards: the host the reports speak of bears down */
-      { t0: 0.55, t1: 1.001, p0: [-7.5, 2.8, -24], p1: [-5.5, 2.4, -21], l0: [2.5, 2.8, -12], l1: [3.5, 2.6, -9.5],
-        portrait: { p0: [-9, 6.5, -32], p1: [-6.5, 5.5, -28], l0: [2.5, 3, -12], l1: [3.5, 2.8, -9.5] } }
+      { t0: 0, t1: 0.34, p0: [-6, 7, -34], p1: [-7, 6, -30], l0: [-3, 2.2, -13], l1: [-4, 1.9, -13],
+        portrait: { p0: [-16, 6.5, -31], p1: [-17, 6, -28], l0: [-10.5, 2.2, -13], l1: [-10.5, 1.9, -13] } },
+      { t0: 0.34, t1: 0.70, p0: [2, 6.5, -35], p1: [1, 5.5, -31], l0: [0, 2.2, -13], l1: [0, 1.9, -13],
+        portrait: { p0: [-6, 6.5, -32], p1: [-7, 6, -29], l0: [-1, 2, -13], l1: [-1, 1.9, -13] } },
+      { t0: 0.70, t1: 0.84, p0: [9, 6, -32], p1: [10, 5.4, -28], l0: [5, 2, -13], l1: [5, 1.9, -13],
+        portrait: { p0: [5.5, 6, -32], p1: [6.5, 5.6, -29], l0: [7.5, 2, -13], l1: [7.5, 1.9, -13] } },
+      { t0: 0.84, t1: 1.001, p0: [20, 7.5, -34], p1: [21, 7, -30], l0: [12, 2, -11], l1: [13, 1.9, -10],
+        portrait: { p0: [15, 6.5, -32], p1: [16, 6, -29], l0: [16.5, 2, -10], l1: [16.5, 1.9, -10] } }
     ],
     swords: [
-      { t0: 0, t1: 1.001, p0: [22, 9, -30], p1: [18, 7, -20], l0: [17, 2, -9], l1: [17, 1.6, -7],
-        /* portrait: Khalid at the banner, close enough for the swords to read */
-        portrait: { p0: [31, 7.4, -21], p1: [28.5, 7.0, -22], l0: [18, 1.6, -5], l1: [18, 1.6, -4.6] } }
+      { t0: 0, t1: 0.55, p0: [27, 10, -22], p1: [26, 9, -21], l0: [18, 1.2, -8], l1: [18, 1.1, -8],
+        portrait: { p0: [32, 11, -19], p1: [31, 10, -18], l0: [18, 1, -8], l1: [18, 1, -8] } },
+      { t0: 0.55, t1: 1.001, p0: [25.5, 7.5, -18.5], p1: [24.5, 7, -18], l0: [18, 0.9, -8.5], l1: [18, 0.9, -8.5],
+        portrait: { p0: [31, 9.5, -17], p1: [30, 9, -16], l0: [18, 0.9, -8.5], l1: [18, 0.9, -8.5] } }
     ],
     withdrawal: [
-      { t0: 0, t1: 1.001, p0: [0, 30, -160], p1: [0, 24, -140], l0: [0, 4, -70], l1: [0, 4, -62],
-        portrait: { p0: [0, 24, -96], p1: [0, 20, -78], l0: [0, 3.4, -48], l1: [0, 3.2, -42] } }
+      { t0: 0, t1: 0.44, p0: [52, 26, -118], p1: [46, 20, -104], l0: [0, 3, -28], l1: [0, 3, -18],
+        portrait: { p0: [38, 32, -118], p1: [32, 28, -106], l0: [0, 3, -30], l1: [0, 3, -22] } },
+      { t0: 0.44, t1: 1.001, p0: [12, 24, -138], p1: [0, 20, -122], l0: [0, 3, -52], l1: [0, 3, -66],
+        portrait: { p0: [24, 30, -118], p1: [18, 28, -108], l0: [0, 3, -55], l1: [0, 3, -65] } }
     ],
     reckoning: [
-      { t0: 0, t1: 1.001, p0: [8, 20, -80], p1: [4, 12, -52], l0: [0, 3, -24], l1: [1, 2.5, -18],
-        portrait: { p0: [8, 22, -64], p1: [5, 18, -48], l0: [0, 2.2, -26], l1: [1, 2, -20] } }
+      { t0: 0, t1: 0.60, p0: [10, 18, -74], p1: [6, 13, -58], l0: [-1, 3, -22], l1: [0, 2.5, -18],
+        portrait: { p0: [10, 20, -66], p1: [7, 16, -54], l0: [-1, 2.5, -24], l1: [0, 2.2, -20] } },
+      { t0: 0.60, t1: 0.82, p0: [52, 20, -92], p1: [44, 23, -104], l0: [0, 2, -84], l1: [0, 2, -92],
+        portrait: { p0: [6, 16, -150], p1: [4, 18, -138], l0: [0, 3, -95], l1: [0, 3, -98] } },
+      { t0: 0.82, t1: 1.001, p0: [16, 22, -120], p1: [8, 18, -105], l0: [0, 3, -45], l1: [2, 3, -30],
+        portrait: { p0: [14, 24, -96], p1: [10, 20, -86], l0: [0, 3, -45], l1: [0, 3, -35] } }
     ]
   };
   var IMPACTS = [
@@ -833,7 +876,7 @@
     if (t < 0.08) return 0;
     if (t < 0.32) return 0.72 * easeIO((t - 0.08) / 0.24);
     if (t < 0.44) return 0.72;
-    return 0.72 * (1 - easeIO((t - 0.44) / 0.18));
+    return 0.72 * (1 - easeIO(clamp01((t - 0.44) / 0.18)));
   }
   function applyNight(n) {
     sky.dome.material.color.setRGB(1 - 0.50 * n, 1 - 0.47 * n, 1 - 0.38 * n);
@@ -848,14 +891,40 @@
     particles.smoke.list.forEach(function (s) { s.pts.material.opacity = 0.13 * (1 - 0.55 * n); });
   }
 
-  function moveBand(u, i, t, k) {
+  function bandXZ(u, i, t) {
     var start = i === 0 ? u.plan[0] : u.plan[i - 1];
     var end = u.plan[i];
+    if (i === 5 && u.side === 0) {
+      var ns = easeIO(clamp01((t - 0.10) / 0.30));
+      var wd = easeIO(clamp01((t - 0.52) / 0.32));
+      var xo = start[0] === 0 ? 0 : (start[0] < 0 ? -7 : 7) * ns;
+      var zc = start[0] === 0 ? 4 * ns : 0;
+      return [start[0] + xo, (start[1] + zc) * (1 - wd) + end[1] * wd];
+    }
+    if (i === 5 && u.side === 1) {
+      var bk = easeIO(clamp01((t - 0.62) / 0.22));
+      return [start[0], start[1] * (1 - bk) + end[1] * bk];
+    }
+    if (i === 6 && u.side === 0) {
+      var decay = 1 - easeIO(clamp01((t - 0.08) / 0.52));
+      var xo6 = start[0] === 0 ? 0 : (start[0] < 0 ? -7 : 7) * decay;
+      var mm6 = easeIO(clamp01((t - 0.08) / 0.76));
+      return [start[0] + xo6, start[1] + (end[1] - start[1]) * mm6];
+    }
     var w0 = i === 0 ? 0.06 : 0.08;
     var mm = easeIO(clamp01((t - w0) / (0.84 - w0)));
-    var wk = ENGINE.crowd.walkK(start, end, t, PHASES[i].dur, w0);
-    u.group.position.x = start[0] + (end[0] - start[0]) * mm;
-    u.group.position.z = start[1] + (end[1] - start[1]) * mm;
+    return [start[0] + (end[0] - start[0]) * mm, start[1] + (end[1] - start[1]) * mm];
+  }
+  function bandSpeed(u, i, t) {
+    var e = 0.01, t1 = Math.min(1, t + e), t0 = Math.max(0, t - e);
+    var a = bandXZ(u, i, t0), b = bandXZ(u, i, t1);
+    return Math.hypot(b[0] - a[0], b[1] - a[1]) / ((t1 - t0) * PHASES[i].dur || 1);
+  }
+  function moveBand(u, i, t, k) {
+    var xz = bandXZ(u, i, t);
+    var wk = clamp01(bandSpeed(u, i, t) / 2.2);
+    u.group.position.x = xz[0];
+    u.group.position.z = xz[1];
     /* weight: the Muslims face +z here, the enemy host faces -z */
     u.group.position.y = Math.abs(Math.sin(clock.frac * TOTAL * 7 + k * 1.13)) * 0.045 * wk;
     u.group.rotation.x = (u.side ? -0.05 : 0.05) * wk;
@@ -870,11 +939,19 @@
     for (var e = 0; e < eBands.length; e++) moveBand(eBands[e], i, t, e);
 
     /* the horse rides with its side; the flanks shift with the night ruse */
-    var ecz = i === 0 ? 34 : i === 1 ? 32 : i === 2 ? 26 : i <= 4 ? 18 : i === 5 ? 24 : 42;
+    var ecz;
+    if (i === 0) ecz = 34; else if (i === 1) ecz = 32; else if (i === 2) ecz = 26; else if (i <= 4) ecz = 18;
+    else if (i === 5) ecz = 18 + 6 * easeIO(clamp01((t - 0.62) / 0.22));
+    else ecz = 24 + 18 * easeIO(clamp01((t - 0.08) / 0.76));
     var cavPhase = clock.frac * TOTAL * 7.0;
     ENGINE.cavalry.update(eCavL, -78, ecz, Math.PI / 2, 0.25, cavPhase, heightAt, clock.dt);
     ENGINE.cavalry.update(eCavR, 78, ecz, Math.PI / 2, 0.25, cavPhase + 1.3, heightAt, clock.dt);
-    var mcz = i === 0 ? -50 : i === 1 ? -48 : i === 2 ? -44 : i <= 4 ? -36 : i === 5 ? -60 : -70;
+    var mcz;
+    if (i === 0) mcz = -50; else if (i === 1) mcz = -48; else if (i === 2) mcz = -44;
+    else if (i === 3) mcz = -44 + 4 * easeIO(clamp01(t / 0.5));
+    else if (i === 4) mcz = -40;
+    else if (i === 5) mcz = -40 - 44 * easeIO(clamp01((t - 0.52) / 0.32));
+    else mcz = -84 - 16 * easeIO(clamp01((t - 0.08) / 0.76));
     ENGINE.cavalry.update(mCav, 70, mcz, -Math.PI / 2, 0.2, cavPhase + 2.6, heightAt, clock.dt);
 
     /* the three standards fall in sequence (MUT-011 … MUT-014) */
@@ -885,15 +962,16 @@
     zaydStd.group.rotation.z = 1.34 * zk;
     jafarStd.group.rotation.z = 1.34 * jk;
     rawahahStd.group.rotation.z = 1.34 * rk;
-    zaydStd.group.position.y = zaydStd.baseY + 0.10 * zk;
-    jafarStd.group.position.y = jafarStd.baseY + 0.10 * jk;
-    rawahahStd.group.position.y = rawahahStd.baseY + 0.10 * rk;
+    zaydStd.group.position.y = zaydStd.baseY;
+    jafarStd.group.position.y = jafarStd.baseY;
+    rawahahStd.group.position.y = rawahahStd.baseY;
 
     /* Khalid's banner rises after the third fall (MUT-016) */
     var kOn = i > 3 || (i === 3 && t > 0.82);
     khalidStd.group.visible = kOn;
     var kr = i > 3 ? 1 : clamp01((t - 0.82) / 0.12);
     khalidStd.group.rotation.z = 1.34 * (1 - kr);
+    [zaydStd, jafarStd, rawahahStd, khalidStd].forEach(seatCommandStandard);
 
     swordsGroup.visible = i === 4 || i === 5;
     memorialGroup.visible = i === 6 && t > 0.10;
@@ -910,10 +988,17 @@
   function crowdEnv() {
     var ph = curPhaseIdx;
     var marching = ph === 1 || ph === 2 || ph === 5 || ph === 6;
-    var marchK = Math.max(
-      ENGINE.crowd.marchK(mBands, ph, curPhaseT, PHASES[ph] ? PHASES[ph].dur : 10),
-      ENGINE.crowd.marchK(eBands, ph, curPhaseT, PHASES[ph] ? PHASES[ph].dur : 10)
-    );
+    var marchK;
+    if (ph === 5 || ph === 6) {
+      marchK = 0;
+      mBands.concat(eBands).forEach(function (u) { marchK = Math.max(marchK, bandSpeed(u, ph, curPhaseT)); });
+      marchK = clamp01(marchK / 0.9);
+    } else {
+      marchK = Math.max(
+        ENGINE.crowd.marchK(mBands, ph, curPhaseT, PHASES[ph] ? PHASES[ph].dur : 10),
+        ENGINE.crowd.marchK(eBands, ph, curPhaseT, PHASES[ph] ? PHASES[ph].dur : 10)
+      );
+    }
     return {
       ph: ph,
       frac: clock.frac,
@@ -952,6 +1037,7 @@
 
   updateMass();
 
+  window.__mutRest = { camera:camera, zaydStd:zaydStd, jafarStd:jafarStd, rawahahStd:rawahahStd, khalidStd:khalidStd, swordsGroup:swordsGroup, swordSites:SWORD_SITES, cavs:[eCavL,eCavR,mCav], bands:mBands.concat(eBands), memorialGroup:memorialGroup, particles:particles, reduce:reduce, heightAt:heightAt, nightK:nightK };
   ENGINE.runner(ctx, {
     phases: PHASES, shots: SHOTS, impacts: IMPACTS, presets: PRESETS,
     director: director,
@@ -964,18 +1050,17 @@
     frame: function (f) {
       var now = f.now;
       if (!reduce && !MOBILE) {
-        updateCloth(now / 1000);
-        particles.smoke.update(f.dt, now);
+        /* identity cloth stays static; only the event standards move */
       } else if (MOBILE && (Math.floor(now / 140) % 2 === 0)) {
-        updateCloth(now / 2500);
+        /* identity cloth stays static on mobile too */
       }
       var volley = (curPhaseIdx === 3 && curPhaseT > 0.18 && curPhaseT < 0.92) ||
         (curPhaseIdx === 4 && curPhaseT < 0.55);
       if (volley && !reduce) {
         particles.arrows.spawn(f.dt, 1.0, function (ar) {
-          var ax = -54 + Math.random() * 108;
-          ar.from.set(ax, 2.2, 16 + Math.random() * 8);
-          ar.to.set(ax + (Math.random() - 0.5) * 6, 1.5, -8 + Math.random() * 10);
+          var ax = -54 + SCENE_CRAFT_RANDOM() * 108;
+          ar.from.set(ax, 2.2, 16 + SCENE_CRAFT_RANDOM() * 8);
+          ar.to.set(ax + (SCENE_CRAFT_RANDOM() - 0.5) * 6, 1.5, -8 + SCENE_CRAFT_RANDOM() * 10);
         });
       }
       particles.arrows.setAllVisible(true);
@@ -1012,3 +1097,5 @@
     }
   });
 })();
+
+});

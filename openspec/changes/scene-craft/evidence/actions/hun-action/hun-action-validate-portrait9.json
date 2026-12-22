@@ -1,0 +1,784 @@
+{
+  "candidateSha256": "facc48a9ededcbe5d306149df9de6600ef71bda35c5b70d7cdf7c903b8d6b0f2",
+  "publicSha256": "698ce83e35d080dddc775de8f7e3b9618e82456fe059d9cc80a7b8c5edc2b8dc",
+  "engineSha256": "89172848acfe91c7575f156366b93d24a441e3290c06665f81e51c16adc40a5e",
+  "part": "portrait9",
+  "rows": [
+    {
+      "beat": "ambush-arrows",
+      "ledger": "HUN-012",
+      "phase": 2,
+      "t": 0.22,
+      "viewport": "portrait",
+      "plate": "hun-action/hun-action-validate-ambush-arrows-field-portrait.jpg",
+      "metrics": {
+        "cam": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            9.2,
+            9.8,
+            -39.2
+          ],
+          "l": [
+            -0.8,
+            4.4,
+            16.8
+          ],
+          "mode": "orbit",
+          "tgt": [
+            -0.8,
+            4.4,
+            16.8
+          ],
+          "r": 57.1,
+          "az": -1.39,
+          "pol": 1.48,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "dist": 29.66,
+        "focal": {
+          "name": "arrows",
+          "p": [
+            -0.2778177492003753,
+            5.514049082048212,
+            -11.399228116850193
+          ],
+          "live": 26,
+          "from": [
+            -10.563732264741702,
+            9.667431533720446,
+            18.917400235543028
+          ],
+          "to": [
+            -13.817817948252923,
+            1.35,
+            -64.52583257330116
+          ],
+          "ndc": {
+            "x": 0.671,
+            "y": -0.106,
+            "z": 0.993
+          },
+          "inFrame": true
+        },
+        "labels": [
+          "Hawāzin and Thaqīf · no count",
+          "arrows shower on the Muslims · 9:25"
+        ],
+        "phaseNow": {
+          "i": 2,
+          "t": 0.21999999999999995
+        },
+        "counts": {
+          "muslims": 12000,
+          "enemyStaged": 5000,
+          "rally": 100,
+          "arrowsLive": 26
+        },
+        "paths": {
+          "m": [
+            [
+              -22.8,
+              0.04,
+              -86.8
+            ],
+            [
+              0.05,
+              0,
+              -87.05
+            ],
+            [
+              22.8,
+              0.04,
+              -86.7
+            ]
+          ],
+          "e": [
+            [
+              -22.35,
+              0.02,
+              39.25
+            ],
+            [
+              0,
+              0,
+              39.25
+            ],
+            [
+              22.35,
+              0.02,
+              39.25
+            ]
+          ],
+          "rally": [
+            10,
+            0,
+            -24
+          ]
+        },
+        "contacts": {
+          "mule": 0,
+          "white": 0,
+          "ansar": -0.0028,
+          "malik": -0.0007,
+          "cairn": 1.4841,
+          "mFoot": {
+            "min": -0.0537,
+            "max": 0.0274,
+            "n": 12
+          },
+          "eFoot": {
+            "min": -0.0029,
+            "max": 0.0542,
+            "n": 12
+          },
+          "rFoot": {
+            "min": -0.0241,
+            "max": 0.0332,
+            "n": 12
+          }
+        },
+        "station": {
+          "muleVisible": true,
+          "whiteVisible": true,
+          "ridden": false
+        },
+        "visible": {
+          "siege": false,
+          "awtas": true,
+          "cairn": false,
+          "depot": false,
+          "dust": false
+        },
+        "render": {
+          "calls": 91,
+          "tris": 7581363,
+          "geoms": 92
+        }
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "enemy-break",
+      "ledger": "HUN-019",
+      "phase": 4,
+      "t": 0.1,
+      "viewport": "portrait",
+      "plate": "hun-action/hun-action-validate-enemy-break-field-portrait.jpg",
+      "metrics": {
+        "cam": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            20.7,
+            11.3,
+            -28
+          ],
+          "l": [
+            -2,
+            4.3,
+            4.7
+          ],
+          "mode": "orbit",
+          "tgt": [
+            -2,
+            4.3,
+            4.7
+          ],
+          "r": 40.4,
+          "az": -0.96,
+          "pol": 1.4,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "dist": 32.24,
+        "focal": {
+          "name": "eCentre",
+          "p": [
+            0,
+            0.0004693313196463498,
+            -5.997375710745007
+          ],
+          "visible": true,
+          "ndc": {
+            "x": 0.627,
+            "y": -0.391,
+            "z": 0.994
+          },
+          "inFrame": true
+        },
+        "labels": [
+          "Hawāzin and Thaqīf · no count"
+        ],
+        "phaseNow": {
+          "i": 4,
+          "t": 0.0999999999999999
+        },
+        "counts": {
+          "muslims": 12000,
+          "enemyStaged": 5000,
+          "rally": 100,
+          "arrowsLive": 0
+        },
+        "paths": {
+          "m": [
+            [
+              -26,
+              0,
+              -124
+            ],
+            [
+              0,
+              0,
+              -118
+            ],
+            [
+              26,
+              0,
+              -124
+            ]
+          ],
+          "e": [
+            [
+              -30,
+              0,
+              -6
+            ],
+            [
+              0,
+              0,
+              -6
+            ],
+            [
+              30,
+              0,
+              -6
+            ]
+          ],
+          "rally": [
+            10,
+            0,
+            -24
+          ]
+        },
+        "contacts": {
+          "mule": 0,
+          "white": 0,
+          "ansar": 0.0993,
+          "malik": -0.0007,
+          "cairn": 1.4841,
+          "mFoot": {
+            "min": -0.0461,
+            "max": 0.0274,
+            "n": 12
+          },
+          "eFoot": {
+            "min": 0.0208,
+            "max": 0.0542,
+            "n": 12
+          },
+          "rFoot": {
+            "min": -0.0158,
+            "max": 0.0332,
+            "n": 12
+          }
+        },
+        "station": {
+          "muleVisible": true,
+          "whiteVisible": true,
+          "ridden": false
+        },
+        "visible": {
+          "siege": false,
+          "awtas": true,
+          "cairn": true,
+          "depot": false,
+          "dust": false
+        },
+        "render": {
+          "calls": 73,
+          "tris": 7634371,
+          "geoms": 101
+        }
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "awtas-force",
+      "ledger": "HUN-021",
+      "phase": 4,
+      "t": 0.56,
+      "viewport": "portrait",
+      "plate": "hun-action/hun-action-validate-awtas-force-field-portrait.jpg",
+      "metrics": {
+        "cam": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            71.8,
+            12.2,
+            2.7
+          ],
+          "l": [
+            106.1,
+            4.2,
+            7.5
+          ],
+          "mode": "orbit",
+          "tgt": [
+            106.1,
+            4.2,
+            7.5
+          ],
+          "r": 35.6,
+          "az": -3,
+          "pol": 1.34,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "dist": 38.97,
+        "focal": {
+          "name": "camp",
+          "p": [
+            109.97676255539454,
+            4.624962066235432,
+            3.2451006378915936
+          ],
+          "visible": true,
+          "cairn": true,
+          "ndc": {
+            "x": -0.544,
+            "y": 0.061,
+            "z": 0.995
+          },
+          "inFrame": true
+        },
+        "labels": [
+          "Awtas · the families · reported"
+        ],
+        "phaseNow": {
+          "i": 4,
+          "t": 0.5600000000000003
+        },
+        "counts": {
+          "muslims": 12000,
+          "enemyStaged": 5000,
+          "rally": 100,
+          "arrowsLive": 0
+        },
+        "paths": {
+          "m": [
+            [
+              -29.2,
+              0.04,
+              -108
+            ],
+            [
+              0,
+              0.04,
+              -102
+            ],
+            [
+              29.2,
+              0.01,
+              -108
+            ]
+          ],
+          "e": [
+            [
+              -34.8,
+              0.04,
+              19.6
+            ],
+            [
+              0,
+              0.04,
+              22.8
+            ],
+            [
+              38,
+              0.01,
+              16.4
+            ]
+          ],
+          "rally": [
+            10,
+            0,
+            -24
+          ]
+        },
+        "contacts": {
+          "mule": 0,
+          "white": 0,
+          "ansar": 0.0993,
+          "malik": -0.0007,
+          "cairn": 1.4841,
+          "mFoot": {
+            "min": -0.0461,
+            "max": 0.0103,
+            "n": 12
+          },
+          "eFoot": {
+            "min": -0.0029,
+            "max": 0.0302,
+            "n": 12
+          },
+          "rFoot": {
+            "min": -0.0158,
+            "max": 0.0264,
+            "n": 12
+          }
+        },
+        "station": {
+          "muleVisible": true,
+          "whiteVisible": true,
+          "ridden": false
+        },
+        "visible": {
+          "siege": false,
+          "awtas": true,
+          "cairn": true,
+          "depot": false,
+          "dust": false
+        },
+        "render": {
+          "calls": 171,
+          "tris": 7640639,
+          "geoms": 192
+        }
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "taif-rope",
+      "ledger": "HUN-024",
+      "phase": 5,
+      "t": 0.37,
+      "viewport": "portrait",
+      "plate": "hun-action/hun-action-validate-taif-rope-field-portrait.jpg",
+      "metrics": {
+        "cam": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            96.4,
+            31.1,
+            114.9
+          ],
+          "l": [
+            122.4,
+            24.9,
+            139.2
+          ],
+          "mode": "orbit",
+          "tgt": [
+            122.4,
+            24.9,
+            139.2
+          ],
+          "r": 36.2,
+          "az": -2.39,
+          "pol": 1.4,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "dist": 34.96,
+        "focal": {
+          "name": "rope",
+          "p": [
+            118.02222521132795,
+            29.58667882334536,
+            142.33542864692438
+          ],
+          "ndc": {
+            "x": 0.685,
+            "y": 0.267,
+            "z": 0.994
+          },
+          "inFrame": true
+        },
+        "labels": [
+          "Ṭā’if · the walled town"
+        ],
+        "phaseNow": {
+          "i": 5,
+          "t": 0.36999999999999983
+        },
+        "counts": {
+          "muslims": 12000,
+          "enemyStaged": 5000,
+          "rally": 100,
+          "arrowsLive": 0
+        },
+        "paths": {
+          "m": [
+            [
+              -27.78,
+              0.04,
+              -89.78
+            ],
+            [
+              0,
+              0.03,
+              -83.78
+            ],
+            [
+              27.78,
+              0.02,
+              -89.78
+            ]
+          ],
+          "e": [
+            [
+              -37.78,
+              0.04,
+              32.22
+            ],
+            [
+              0,
+              0.03,
+              35.33
+            ],
+            [
+              40.89,
+              0.02,
+              29.11
+            ]
+          ],
+          "rally": [
+            10,
+            0,
+            -24
+          ]
+        },
+        "contacts": {
+          "mule": 0,
+          "white": 0,
+          "ansar": 0.0993,
+          "malik": -0.0007,
+          "cairn": 1.4841,
+          "mFoot": {
+            "min": -0.0397,
+            "max": 0.0103,
+            "n": 12
+          },
+          "eFoot": {
+            "min": -0.0221,
+            "max": 0.0302,
+            "n": 12
+          },
+          "rFoot": {
+            "min": -0.0295,
+            "max": 0.0264,
+            "n": 12
+          }
+        },
+        "station": {
+          "muleVisible": false,
+          "whiteVisible": false,
+          "ridden": false
+        },
+        "visible": {
+          "siege": true,
+          "awtas": true,
+          "cairn": true,
+          "depot": false,
+          "dust": false
+        },
+        "render": {
+          "calls": 37,
+          "tris": 5255928,
+          "geoms": 195
+        }
+      },
+      "consoleErrors": []
+    },
+    {
+      "beat": "taif-gate",
+      "ledger": "HUN-025",
+      "phase": 5,
+      "t": 0.52,
+      "viewport": "portrait",
+      "plate": null,
+      "metrics": {
+        "cam": {
+          "fov": 52,
+          "aspect": 0.462,
+          "p": [
+            97.4,
+            30.9,
+            116.8
+          ],
+          "l": [
+            123.4,
+            24.9,
+            139.7
+          ],
+          "mode": "orbit",
+          "tgt": [
+            123.4,
+            24.9,
+            139.7
+          ],
+          "r": 35.2,
+          "az": -2.42,
+          "pol": 1.4,
+          "goal": null,
+          "playing": false,
+          "limits": {
+            "polMin": 0.04,
+            "polMax": 1.545,
+            "rMin": 4.5,
+            "rMax": 300,
+            "pan": 120,
+            "yClear": 0.8
+          }
+        },
+        "dist": 36.39,
+        "focal": {
+          "name": "gate",
+          "p": [
+            128.01111260566398,
+            24.012172306685773,
+            135.12733326669562
+          ],
+          "ndc": {
+            "x": -0.804,
+            "y": -0.048,
+            "z": 0.995
+          },
+          "inFrame": true
+        },
+        "labels": [
+          "Ṭā’if · the walled town"
+        ],
+        "phaseNow": {
+          "i": 5,
+          "t": 0.5199999999999998
+        },
+        "counts": {
+          "muslims": 12000,
+          "enemyStaged": 5000,
+          "rally": 100,
+          "arrowsLive": 0
+        },
+        "paths": {
+          "m": [
+            [
+              -22.99,
+              0.04,
+              -59.11
+            ],
+            [
+              0,
+              0.03,
+              -53.11
+            ],
+            [
+              22.99,
+              0.02,
+              -59.11
+            ]
+          ],
+          "e": [
+            [
+              -41.61,
+              0.04,
+              45.64
+            ],
+            [
+              0,
+              0.03,
+              46.83
+            ],
+            [
+              42.81,
+              0.02,
+              44.45
+            ]
+          ],
+          "rally": [
+            10,
+            0,
+            -24
+          ]
+        },
+        "contacts": {
+          "mule": 0,
+          "white": 0,
+          "ansar": 0.0993,
+          "malik": -0.0007,
+          "cairn": 1.4841,
+          "mFoot": {
+            "min": -0.0397,
+            "max": 0.0342,
+            "n": 12
+          },
+          "eFoot": {
+            "min": -0.0221,
+            "max": 0.0298,
+            "n": 12
+          },
+          "rFoot": {
+            "min": -0.0295,
+            "max": 0.0199,
+            "n": 12
+          }
+        },
+        "station": {
+          "muleVisible": false,
+          "whiteVisible": false,
+          "ridden": false
+        },
+        "visible": {
+          "siege": true,
+          "awtas": true,
+          "cairn": true,
+          "depot": false,
+          "dust": false
+        },
+        "render": {
+          "calls": 37,
+          "tris": 5255928,
+          "geoms": 195
+        }
+      },
+      "consoleErrors": []
+    }
+  ],
+  "checks": {}
+}

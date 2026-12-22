@@ -1,3 +1,5 @@
+Promise.all([window.SCENE_CRAFT_TREES ? SCENE_CRAFT_TREES.ready : Promise.resolve(true), window.VEG2C_PLANTS ? VEG2C_PLANTS.ready : Promise.resolve(true), window.__mountsReady ? __mountsReady : Promise.resolve(true)]).then(function(){
+Promise.all([window.SCENE_CRAFT_TREES ? SCENE_CRAFT_TREES.ready : Promise.resolve(true), window.VEG2C_PLANTS ? VEG2C_PLANTS.ready : Promise.resolve(true)]).then(function(){
 /* Makkah · Fatḥ Makkah in 3D — the Makkah scene module.
    The valley city in Ramadan 8 AH: the Ka'bah in the open Ḥaram, the houses
    crowding its edge, the two passes, the camp at Marr al-Ẓahrān with its
@@ -10,6 +12,8 @@
    Claims: data/ledger/makkah.json (MAK-001 … MAK-032). */
 (function () {
   'use strict';
+  var __vegRandomState=123456789; window.SCENE_CRAFT_RANDOM=function(){__vegRandomState=(Math.imul(1664525,__vegRandomState)+1013904223)>>>0;return __vegRandomState/4294967296;};
+  var __vegRandomState=123456789; window.SCENE_CRAFT_RANDOM=function(){__vegRandomState=(Math.imul(1664525,__vegRandomState)+1013904223)>>>0;return __vegRandomState/4294967296;};
   var U = ENGINE.util;
   var easeIO = U.easeIO, clamp01 = U.clamp01, smoothN = U.smoothN, fbm = ENGINE.fbm;
   var ctx = ENGINE.boot({
@@ -19,6 +23,22 @@
   if (!ctx) return;
   var canvas = ctx.canvas, labelBox = ctx.labelBox, reduce = ctx.reduce, MOBILE = ctx.MOBILE;
   var renderer = ctx.renderer, scene = ctx.scene, camera = ctx.camera;
+  function sceneCraftEnginePalm(x,z,h,lean,simple) {
+    var g = window.SCENE_CRAFT_TREES && SCENE_CRAFT_TREES.enginePalm(ctx,heightAt,x,z,h,lean,simple);
+    return g || props['palm'](x,z,h,lean,simple);
+  }
+  function sceneCraftPalmGrove(x,z,w,d,n,opts) {
+    var g = window.SCENE_CRAFT_TREES && SCENE_CRAFT_TREES.palmGrove(ctx,heightAt,x,z,w,d,n,opts);
+    return g || props['palmGrove'](x,z,w,d,n,opts);
+  }
+  function sceneCraftEnginePalm(x,z,h,lean,simple) {
+    var g = window.SCENE_CRAFT_TREES && SCENE_CRAFT_TREES.enginePalm(ctx,heightAt,x,z,h,lean,simple);
+    return g || props['palm'](x,z,h,lean,simple);
+  }
+  function sceneCraftPalmGrove(x,z,w,d,n,opts) {
+    var g = window.SCENE_CRAFT_TREES && SCENE_CRAFT_TREES.palmGrove(ctx,heightAt,x,z,w,d,n,opts);
+    return g || props['palmGrove'](x,z,w,d,n,opts);
+  }
 
   /* ------------------------------ a pre-dawn valley, warming to morning.
      The town sits in a bowl of dark granite; the key is low and east. The camp
@@ -169,11 +189,11 @@
   props.rock(96, 150, 2.0); props.rock(196, 46, 2.6);
 
   /* the palm country of the wadi floor, outside the town core */
-  props.palmGrove(-118, -118, 38, 30, 22);
-  props.palmGrove(102, -116, 36, 28, 20);
-  props.palmGrove(122, 84, 34, 26, 18);
-  props.palmGrove(-132, 88, 30, 26, 16);
-  props.palmGrove(-96, 214, 26, 20, 12);
+  sceneCraftPalmGrove(-118, -118, 38, 30, 22);
+  sceneCraftPalmGrove(102, -116, 36, 28, 20);
+  sceneCraftPalmGrove(122, 84, 34, 26, 18);
+  sceneCraftPalmGrove(-132, 88, 30, 26, 16);
+  sceneCraftPalmGrove(-96, 214, 26, 20, 12);
 
   /* scrub on the slopes that close the valley */
   (function slopeScrub(n, seed) {
@@ -245,9 +265,9 @@
   var pavingTex = canvasTex(256, 256, function (g) {
     g.fillStyle = '#d7c9ad'; g.fillRect(0, 0, 256, 256);
     for (var i = 0; i < 5200; i++) {
-      var v = 160 + Math.random() * 70;
-      g.fillStyle = 'rgba(' + (v + 16) + ',' + (v + 10) + ',' + (v - 8) + ',' + (0.14 + Math.random() * 0.22) + ')';
-      g.fillRect(Math.random() * 256, Math.random() * 256, 1 + Math.random() * 2.2, 1 + Math.random() * 2.2);
+      var v = 160 + SCENE_CRAFT_RANDOM() * 70;
+      g.fillStyle = 'rgba(' + (v + 16) + ',' + (v + 10) + ',' + (v - 8) + ',' + (0.14 + SCENE_CRAFT_RANDOM() * 0.22) + ')';
+      g.fillRect(SCENE_CRAFT_RANDOM() * 256, SCENE_CRAFT_RANDOM() * 256, 1 + SCENE_CRAFT_RANDOM() * 2.2, 1 + SCENE_CRAFT_RANDOM() * 2.2);
     }
     g.strokeStyle = 'rgba(92,84,68,0.20)';
     for (var x = 0; x < 256; x += 32) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 256); g.stroke(); }
@@ -261,10 +281,10 @@
        down each panel, no inscription and no motif invented */
     g.fillStyle = '#171512'; g.fillRect(0, 0, 128, 128);
     for (var i = 0; i < 1400; i++) {
-      var a = 0.025 + Math.random() * 0.05;
+      var a = 0.025 + SCENE_CRAFT_RANDOM() * 0.05;
       g.strokeStyle = 'rgba(170,150,110,' + a + ')';
-      var x = Math.random() * 128, y = Math.random() * 128;
-      g.beginPath(); g.moveTo(x, y); g.lineTo(x + 4 + Math.random() * 6, y); g.stroke();
+      var x = SCENE_CRAFT_RANDOM() * 128, y = SCENE_CRAFT_RANDOM() * 128;
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + 4 + SCENE_CRAFT_RANDOM() * 6, y); g.stroke();
     }
     /* the panel seam and its lit fold */
     g.strokeStyle = 'rgba(0,0,0,0.9)'; g.lineWidth = 3;
@@ -799,7 +819,7 @@
     cloth.castShadow = true;
     cloth.userData.keep = true;
     g.add(cloth);
-    WAVERS.push({ mesh: cloth, base: geo.attributes.position.array.slice(0), w: cw, phase: Math.random() * 6.28 });
+    WAVERS.push({ mesh: cloth, base: geo.attributes.position.array.slice(0), w: cw, phase: SCENE_CRAFT_RANDOM() * 6.28 });
     if (opts.fringe) {
       var fringeM = new THREE.MeshLambertMaterial({ color: 0xc9a24a });
       for (var f = 0; f < 7; f++) {
@@ -845,10 +865,10 @@
   var camGroup = props.camel(HAJUN.x + 10, HAJUN.z - 5, 1.4);
   camGroup.position.y = heightAt(HAJUN.x + 10, HAJUN.z - 5);
   camGroup.userData.dynamicRoot = true;
-  var saddle = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.14, 0.9), new THREE.MeshLambertMaterial({ color: 0xe8dfcb }));
-  saddle.position.set(-0.05, 2.64, 0); camGroup.add(saddle);
-  var blanket = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.07, 1.1), new THREE.MeshLambertMaterial({ color: 0xa3422e }));
-  blanket.position.set(-0.05, 2.5, 0); camGroup.add(blanket);
+  var saddle = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.12, 0.8), new THREE.MeshLambertMaterial({ color: 0xe8dfcb }));
+  saddle.position.set(-0.05, 2.02, 0); camGroup.add(saddle);
+  var blanket = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.06, 0.95), new THREE.MeshLambertMaterial({ color: 0xa3422e }));
+  blanket.position.set(-0.05, 1.94, 0); camGroup.add(blanket);
   var lead = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 2.8, 4), new THREE.MeshLambertMaterial({ color: 0x6a5a40 }));
   lead.position.set(1.82, 1.27, 0.1); lead.rotation.z = 0.43; camGroup.add(lead);
   var stationTent = props.ridgeTent(HAJUN.x - 13, HAJUN.z + 4, true, 5.8, 6.8, 1.8);
@@ -1189,9 +1209,9 @@
     merge.mergeMeshList(merge.collectMergeable(g), g, true);
     scene.add(g);
     /* a few date palms at the gate, the green note against the stone */
-    props.palm(46, -62, 6.4, 0.08);
-    props.palm(8, -62, 5.8, -0.06);
-    props.palm(34, -62, 6.8, 0.05);
+    sceneCraftEnginePalm(46, -62, 6.4, 0.08);
+    sceneCraftEnginePalm(8, -62, 5.8, -0.06);
+    sceneCraftEnginePalm(34, -62, 6.8, 0.05);
   })();
 
   /* ------------------------------ al-Wateer: the breach of the truce (MAK-002).
@@ -1212,13 +1232,13 @@
     var woodM = new THREE.MeshLambertMaterial({ color: 0x5c4f3a });
     [[-114, -151], [-110, -146], [-101, -151], [-108, -157], [-118, -142]].forEach(function (p, i) {
       var sp = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.028, 2.0, 4), woodM);
-      sp.position.set(p[0], heightAt(p[0], p[1]) + 0.72, p[1]);
-      sp.rotation.z = 0.22 + i * 0.05; sp.rotation.x = 0.1 * (i % 2 ? 1 : -1);
+      sp.position.set(p[0], heightAt(p[0], p[1]) + 0.95, p[1]);
+      sp.rotation.z = 0.35 + i * 0.05; sp.rotation.x = 0.1 * (i % 2 ? 1 : -1);
       sp.castShadow = true; g.add(sp);
     });
     var torn = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 0.9), new THREE.MeshLambertMaterial({ color: 0xd9ceb6, side: THREE.DoubleSide }));
-    torn.position.set(-111, heightAt(-111, -150) + 1.1, -150);
-    torn.rotation.set(0.3, 0.8, 0.2); g.add(torn);
+    torn.position.set(-111, heightAt(-111, -150) + 0.06, -150);
+    torn.rotation.set(0.12, 0.8, 0.05); g.add(torn);
     merge.mergeMeshList(merge.collectMergeable(g), g, true);
     scene.add(g);
   })();
@@ -1461,13 +1481,15 @@
     [[132, 36, 0.5], [140, 39, 2.0], [145, 42, 4.0]].forEach(function (p, i) {
       var c = props.camel(p[0], p[1], p[2], roadTrain);
       c.position.y = heightAt(p[0], p[1]);
+      c.userData.baseXZ = [p[0], p[1]];
       var load = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.55, 0.9), new THREE.MeshLambertMaterial({ color: i % 2 ? 0x8d7a5c : 0xb59d78 }));
       load.position.set(0, 1.95, 0); load.castShadow = true; c.add(load);
     });
     var h = props.horse(124, 33, 0.9, false, roadTrain);
     h.position.y = heightAt(124, 33);
+    h.userData.baseXZ = [124, 33];
     roadTrain.updateMatrixWorld(true);
-    merge.mergeMeshList(merge.collectMergeable(roadTrain), roadTrain, true);
+    /* animals stay unmerged so the train reseats on the slope each frame */
   })();
 
   function setMassVisible(M, on) {
@@ -1774,8 +1796,8 @@
     ],
     khandama: [
       /* above the lane roofs, so the band stands clear with the House behind */
-      { t0: 0, t1: 1.001, p0: [5, 11, -126], p1: [11, 15, -104], l0: [12, 2.5, -80], l1: [16, 3, -62],
-        portrait: { p0: [6, 24, -148], p1: [12, 22, -118], l0: [13, 3, -78], l1: [16, 4, -62] } }
+      { t0: 0, t1: 1.001, p0: [-6, 6, -104], p1: [-2, 7, -96], l0: [13, 2, -74], l1: [16, 2.5, -66],
+        portrait: { p0: [-4, 10, -118], p1: [2, 8, -108], l0: [13, 2, -74], l1: [16, 2.5, -66] } }
     ],
     house: [
       { t0: 0, t1: 1.001, p0: [42, 14, 46], p1: [-34, 24, 42], l0: [0, 6, 0], l1: [0, 7, 0],
@@ -1798,8 +1820,8 @@
       { t0: 0.34, t1: 0.62, p0: [120, 8, 20], p1: [132, 12, 30], l0: [146, 5, 38], l1: [154, 5, 42],
         portrait: { p0: [118, 16, 12], p1: [130, 20, 24], l0: [146, 6, 38], l1: [154, 6, 42] } },
       /* ...and a pull-back over the town: the train ahead, the opened city behind */
-      { t0: 0.62, t1: 1.001, p0: [170, 10, 48], p1: [116, 76, -18], l0: [148, 6, 44], l1: [26, 9, 18],
-        portrait: { p0: [176, 20, 54], p1: [112, 92, -30], l0: [148, 6, 44], l1: [28, 10, 18] } }
+      { t0: 0.62, t1: 1.001, p0: [150, 9, 26], p1: [196, 26, 66], l0: [162, 5, 46], l1: [90, 8, 26],
+        portrait: { p0: [176, 20, 54], p1: [200, 38, 70], l0: [160, 6, 45], l1: [105, 8, 30] } }
     ]
   };
   var IMPACTS = [];
@@ -1923,6 +1945,9 @@
       var rk = easeIO(t);
       roadTrain.position.x = 22 * rk;
       roadTrain.position.z = 6 * rk;
+      roadTrain.children.forEach(function (c) {
+        if (c.userData && c.userData.baseXZ) c.position.y = heightAt(c.userData.baseXZ[0] + roadTrain.position.x, c.userData.baseXZ[1] + roadTrain.position.z);
+      });
     } else {
       roadTrain.position.x = 0;
       roadTrain.position.z = 0;
@@ -2003,12 +2028,7 @@
     setLang: setLang,
     frame: function (f) {
       var now = f.now;
-      if (!reduce && !MOBILE) {
-        updateCloth(now / 1000);
-        particles.smoke.update(f.dt, now);
-      } else if (MOBILE && (Math.floor(now / 140) % 2 === 0)) {
-        updateCloth(now / 2600);
-      }
+      /* ambient cloth/leaf/smoke motion removed */
       var flick = 0.92 + Math.sin(now / 240) * 0.05 + Math.sin(now / 90) * 0.03;
       fireMat.opacity = (0.42 + 0.54 * nightK(curPhaseIdx, curPhaseT)) * flick;
       fireMatIn.opacity = (0.46 + 0.5 * nightK(curPhaseIdx, curPhaseT)) * flick;
@@ -2043,3 +2063,7 @@
     }
   });
 })();
+
+});
+
+});

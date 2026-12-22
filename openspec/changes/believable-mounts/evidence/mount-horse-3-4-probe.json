@@ -310,7 +310,20 @@
                 0.39859
               ],
               "handSpread": 0.22,
-              "reinLength": 0.79711,
+              "reinLength": 0.84148,
+              "reinLengths": {
+                "R": 0.84148,
+                "L": 0.84115
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.01271,
                 1.66899,
@@ -701,7 +714,20 @@
                 0.39859
               ],
               "handSpread": 0.22,
-              "reinLength": 0.79711,
+              "reinLength": 0.84148,
+              "reinLengths": {
+                "R": 0.84148,
+                "L": 0.84115
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.01271,
                 1.66899,
@@ -812,7 +838,20 @@
                 0.39859
               ],
               "handSpread": 0.22,
-              "reinLength": 0.79711,
+              "reinLength": 0.84148,
+              "reinLengths": {
+                "R": 0.84148,
+                "L": 0.84115
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.01271,
                 1.66899,
@@ -849,7 +888,20 @@
                 0.39859
               ],
               "handSpread": 0.22,
-              "reinLength": 0.79711,
+              "reinLength": 0.84148,
+              "reinLengths": {
+                "R": 0.84148,
+                "L": 0.84115
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.01271,
                 1.66899,
@@ -886,7 +938,20 @@
                 0.39859
               ],
               "handSpread": 0.22,
-              "reinLength": 0.79711,
+              "reinLength": 0.84148,
+              "reinLengths": {
+                "R": 0.84148,
+                "L": 0.84115
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.01271,
                 1.66899,
@@ -909,13 +974,13 @@
           "penetration": {
             "cellSize": 0.05,
             "hideCells": 815,
-            "hits": 52,
+            "hits": 31,
             "deep": 0,
             "reinHits": 0,
             "reinMaxRun": 0,
             "reinSamples": [],
             "tested": 2129,
-            "hitRatio": 0.02442,
+            "hitRatio": 0.01456,
             "samples": []
           },
           "state": {
@@ -1235,7 +1300,20 @@
                 0.40252
               ],
               "handSpread": 0.22,
-              "reinLength": 0.80579,
+              "reinLength": 0.84956,
+              "reinLengths": {
+                "R": 0.84956,
+                "L": 0.84935
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.00853,
                 1.65331,
@@ -1626,7 +1704,20 @@
                 0.40252
               ],
               "handSpread": 0.22,
-              "reinLength": 0.80579,
+              "reinLength": 0.84956,
+              "reinLengths": {
+                "R": 0.84956,
+                "L": 0.84935
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.00853,
                 1.65331,
@@ -1737,7 +1828,20 @@
                 0.40252
               ],
               "handSpread": 0.22,
-              "reinLength": 0.80579,
+              "reinLength": 0.84956,
+              "reinLengths": {
+                "R": 0.84956,
+                "L": 0.84935
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.00853,
                 1.65331,
@@ -1774,7 +1878,20 @@
                 0.40252
               ],
               "handSpread": 0.22,
-              "reinLength": 0.80579,
+              "reinLength": 0.84956,
+              "reinLengths": {
+                "R": 0.84956,
+                "L": 0.84935
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.00853,
                 1.65331,
@@ -1811,7 +1928,20 @@
                 0.40252
               ],
               "handSpread": 0.22,
-              "reinLength": 0.80579,
+              "reinLength": 0.84956,
+              "reinLengths": {
+                "R": 0.84956,
+                "L": 0.84935
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.00853,
                 1.65331,
@@ -1834,13 +1964,13 @@
           "penetration": {
             "cellSize": 0.05,
             "hideCells": 824,
-            "hits": 42,
+            "hits": 22,
             "deep": 0,
             "reinHits": 0,
             "reinMaxRun": 0,
             "reinSamples": [],
             "tested": 2129,
-            "hitRatio": 0.01973,
+            "hitRatio": 0.01033,
             "samples": []
           },
           "state": {
@@ -2160,7 +2290,20 @@
                 0.39697
               ],
               "handSpread": 0.22,
-              "reinLength": 0.95103,
+              "reinLength": 0.97374,
+              "reinLengths": {
+                "R": 0.97374,
+                "L": 0.97364
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.00539,
                 1.61591,
@@ -2551,7 +2694,20 @@
                 0.39697
               ],
               "handSpread": 0.22,
-              "reinLength": 0.95103,
+              "reinLength": 0.97374,
+              "reinLengths": {
+                "R": 0.97374,
+                "L": 0.97364
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.00539,
                 1.61591,
@@ -2662,7 +2818,20 @@
                 0.39697
               ],
               "handSpread": 0.22,
-              "reinLength": 0.95103,
+              "reinLength": 0.97374,
+              "reinLengths": {
+                "R": 0.97374,
+                "L": 0.97364
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.00539,
                 1.61591,
@@ -2699,7 +2868,20 @@
                 0.39697
               ],
               "handSpread": 0.22,
-              "reinLength": 0.95103,
+              "reinLength": 0.97374,
+              "reinLengths": {
+                "R": 0.97374,
+                "L": 0.97364
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.00539,
                 1.61591,
@@ -2736,7 +2918,20 @@
                 0.39697
               ],
               "handSpread": 0.22,
-              "reinLength": 0.95103,
+              "reinLength": 0.97374,
+              "reinLengths": {
+                "R": 0.97374,
+                "L": 0.97364
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.00539,
                 1.61591,
@@ -2759,13 +2954,13 @@
           "penetration": {
             "cellSize": 0.05,
             "hideCells": 795,
-            "hits": 32,
+            "hits": 24,
             "deep": 0,
             "reinHits": 0,
             "reinMaxRun": 0,
             "reinSamples": [],
             "tested": 2129,
-            "hitRatio": 0.01503,
+            "hitRatio": 0.01127,
             "samples": []
           },
           "state": {
@@ -3085,7 +3280,20 @@
                 0.40106
               ],
               "handSpread": 0.22,
-              "reinLength": 0.80676,
+              "reinLength": 0.85027,
+              "reinLengths": {
+                "R": 0.85027,
+                "L": 0.85041
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 0.00547,
                 1.65235,
@@ -3476,7 +3684,20 @@
                 0.40106
               ],
               "handSpread": 0.22,
-              "reinLength": 0.80676,
+              "reinLength": 0.85027,
+              "reinLengths": {
+                "R": 0.85027,
+                "L": 0.85041
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 0.00547,
                 1.65235,
@@ -3587,7 +3808,20 @@
                 0.40106
               ],
               "handSpread": 0.22,
-              "reinLength": 0.80676,
+              "reinLength": 0.85027,
+              "reinLengths": {
+                "R": 0.85027,
+                "L": 0.85041
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 0.00547,
                 1.65235,
@@ -3624,7 +3858,20 @@
                 0.40106
               ],
               "handSpread": 0.22,
-              "reinLength": 0.80676,
+              "reinLength": 0.85027,
+              "reinLengths": {
+                "R": 0.85027,
+                "L": 0.85041
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 0.00547,
                 1.65235,
@@ -3661,7 +3908,20 @@
                 0.40106
               ],
               "handSpread": 0.22,
-              "reinLength": 0.80676,
+              "reinLength": 0.85027,
+              "reinLengths": {
+                "R": 0.85027,
+                "L": 0.85041
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 0.00547,
                 1.65235,
@@ -3684,13 +3944,13 @@
           "penetration": {
             "cellSize": 0.05,
             "hideCells": 806,
-            "hits": 56,
+            "hits": 32,
             "deep": 0,
             "reinHits": 0,
             "reinMaxRun": 0,
             "reinSamples": [],
             "tested": 2129,
-            "hitRatio": 0.0263,
+            "hitRatio": 0.01503,
             "samples": []
           },
           "state": {
@@ -4010,7 +4270,20 @@
                 0.37882
               ],
               "handSpread": 0.22,
-              "reinLength": 0.97511,
+              "reinLength": 0.99594,
+              "reinLengths": {
+                "R": 0.99594,
+                "L": 0.99583
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.00583,
                 1.63723,
@@ -4401,7 +4674,20 @@
                 0.37882
               ],
               "handSpread": 0.22,
-              "reinLength": 0.97511,
+              "reinLength": 0.99594,
+              "reinLengths": {
+                "R": 0.99594,
+                "L": 0.99583
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.00583,
                 1.63723,
@@ -4512,7 +4798,20 @@
                 0.37882
               ],
               "handSpread": 0.22,
-              "reinLength": 0.97511,
+              "reinLength": 0.99594,
+              "reinLengths": {
+                "R": 0.99594,
+                "L": 0.99583
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.00583,
                 1.63723,
@@ -4549,7 +4848,20 @@
                 0.37882
               ],
               "handSpread": 0.22,
-              "reinLength": 0.97511,
+              "reinLength": 0.99594,
+              "reinLengths": {
+                "R": 0.99594,
+                "L": 0.99583
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.00583,
                 1.63723,
@@ -4586,7 +4898,20 @@
                 0.37882
               ],
               "handSpread": 0.22,
-              "reinLength": 0.97511,
+              "reinLength": 0.99594,
+              "reinLengths": {
+                "R": 0.99594,
+                "L": 0.99583
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.00583,
                 1.63723,
@@ -4609,13 +4934,13 @@
           "penetration": {
             "cellSize": 0.05,
             "hideCells": 792,
-            "hits": 27,
+            "hits": 20,
             "deep": 0,
             "reinHits": 0,
             "reinMaxRun": 0,
             "reinSamples": [],
             "tested": 2129,
-            "hitRatio": 0.01268,
+            "hitRatio": 0.00939,
             "samples": []
           },
           "state": {
@@ -4940,7 +5265,20 @@
                 0.39859
               ],
               "handSpread": 0.22,
-              "reinLength": 0.79711,
+              "reinLength": 0.84148,
+              "reinLengths": {
+                "R": 0.84148,
+                "L": 0.84115
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.01271,
                 1.66899,
@@ -5331,7 +5669,20 @@
                 0.39859
               ],
               "handSpread": 0.22,
-              "reinLength": 0.79711,
+              "reinLength": 0.84148,
+              "reinLengths": {
+                "R": 0.84148,
+                "L": 0.84115
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.01271,
                 1.66899,
@@ -5442,7 +5793,20 @@
                 0.39859
               ],
               "handSpread": 0.22,
-              "reinLength": 0.79711,
+              "reinLength": 0.84148,
+              "reinLengths": {
+                "R": 0.84148,
+                "L": 0.84115
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.01271,
                 1.66899,
@@ -5479,7 +5843,20 @@
                 0.39859
               ],
               "handSpread": 0.22,
-              "reinLength": 0.79711,
+              "reinLength": 0.84148,
+              "reinLengths": {
+                "R": 0.84148,
+                "L": 0.84115
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.01271,
                 1.66899,
@@ -5516,7 +5893,20 @@
                 0.39859
               ],
               "handSpread": 0.22,
-              "reinLength": 0.79711,
+              "reinLength": 0.84148,
+              "reinLengths": {
+                "R": 0.84148,
+                "L": 0.84115
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.01271,
                 1.66899,
@@ -5539,13 +5929,13 @@
           "penetration": {
             "cellSize": 0.05,
             "hideCells": 815,
-            "hits": 52,
+            "hits": 31,
             "deep": 0,
             "reinHits": 0,
             "reinMaxRun": 0,
             "reinSamples": [],
             "tested": 2129,
-            "hitRatio": 0.02442,
+            "hitRatio": 0.01456,
             "samples": []
           },
           "state": {
@@ -5865,7 +6255,20 @@
                 0.40252
               ],
               "handSpread": 0.22,
-              "reinLength": 0.80579,
+              "reinLength": 0.84956,
+              "reinLengths": {
+                "R": 0.84956,
+                "L": 0.84935
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.00853,
                 1.65331,
@@ -6256,7 +6659,20 @@
                 0.40252
               ],
               "handSpread": 0.22,
-              "reinLength": 0.80579,
+              "reinLength": 0.84956,
+              "reinLengths": {
+                "R": 0.84956,
+                "L": 0.84935
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.00853,
                 1.65331,
@@ -6367,7 +6783,20 @@
                 0.40252
               ],
               "handSpread": 0.22,
-              "reinLength": 0.80579,
+              "reinLength": 0.84956,
+              "reinLengths": {
+                "R": 0.84956,
+                "L": 0.84935
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.00853,
                 1.65331,
@@ -6404,7 +6833,20 @@
                 0.40252
               ],
               "handSpread": 0.22,
-              "reinLength": 0.80579,
+              "reinLength": 0.84956,
+              "reinLengths": {
+                "R": 0.84956,
+                "L": 0.84935
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.00853,
                 1.65331,
@@ -6441,7 +6883,20 @@
                 0.40252
               ],
               "handSpread": 0.22,
-              "reinLength": 0.80579,
+              "reinLength": 0.84956,
+              "reinLengths": {
+                "R": 0.84956,
+                "L": 0.84935
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.00853,
                 1.65331,
@@ -6464,13 +6919,13 @@
           "penetration": {
             "cellSize": 0.05,
             "hideCells": 824,
-            "hits": 42,
+            "hits": 22,
             "deep": 0,
             "reinHits": 0,
             "reinMaxRun": 0,
             "reinSamples": [],
             "tested": 2129,
-            "hitRatio": 0.01973,
+            "hitRatio": 0.01033,
             "samples": []
           },
           "state": {
@@ -6790,7 +7245,20 @@
                 0.39697
               ],
               "handSpread": 0.22,
-              "reinLength": 0.95103,
+              "reinLength": 0.97374,
+              "reinLengths": {
+                "R": 0.97374,
+                "L": 0.97364
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.00539,
                 1.61591,
@@ -7181,7 +7649,20 @@
                 0.39697
               ],
               "handSpread": 0.22,
-              "reinLength": 0.95103,
+              "reinLength": 0.97374,
+              "reinLengths": {
+                "R": 0.97374,
+                "L": 0.97364
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.00539,
                 1.61591,
@@ -7292,7 +7773,20 @@
                 0.39697
               ],
               "handSpread": 0.22,
-              "reinLength": 0.95103,
+              "reinLength": 0.97374,
+              "reinLengths": {
+                "R": 0.97374,
+                "L": 0.97364
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.00539,
                 1.61591,
@@ -7329,7 +7823,20 @@
                 0.39697
               ],
               "handSpread": 0.22,
-              "reinLength": 0.95103,
+              "reinLength": 0.97374,
+              "reinLengths": {
+                "R": 0.97374,
+                "L": 0.97364
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.00539,
                 1.61591,
@@ -7366,7 +7873,20 @@
                 0.39697
               ],
               "handSpread": 0.22,
-              "reinLength": 0.95103,
+              "reinLength": 0.97374,
+              "reinLengths": {
+                "R": 0.97374,
+                "L": 0.97364
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.00539,
                 1.61591,
@@ -7389,13 +7909,13 @@
           "penetration": {
             "cellSize": 0.05,
             "hideCells": 795,
-            "hits": 32,
+            "hits": 24,
             "deep": 0,
             "reinHits": 0,
             "reinMaxRun": 0,
             "reinSamples": [],
             "tested": 2129,
-            "hitRatio": 0.01503,
+            "hitRatio": 0.01127,
             "samples": []
           },
           "state": {
@@ -7715,7 +8235,20 @@
                 0.40106
               ],
               "handSpread": 0.22,
-              "reinLength": 0.80676,
+              "reinLength": 0.85027,
+              "reinLengths": {
+                "R": 0.85027,
+                "L": 0.85041
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 0.00547,
                 1.65235,
@@ -8106,7 +8639,20 @@
                 0.40106
               ],
               "handSpread": 0.22,
-              "reinLength": 0.80676,
+              "reinLength": 0.85027,
+              "reinLengths": {
+                "R": 0.85027,
+                "L": 0.85041
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 0.00547,
                 1.65235,
@@ -8217,7 +8763,20 @@
                 0.40106
               ],
               "handSpread": 0.22,
-              "reinLength": 0.80676,
+              "reinLength": 0.85027,
+              "reinLengths": {
+                "R": 0.85027,
+                "L": 0.85041
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 0.00547,
                 1.65235,
@@ -8254,7 +8813,20 @@
                 0.40106
               ],
               "handSpread": 0.22,
-              "reinLength": 0.80676,
+              "reinLength": 0.85027,
+              "reinLengths": {
+                "R": 0.85027,
+                "L": 0.85041
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 0.00547,
                 1.65235,
@@ -8291,7 +8863,20 @@
                 0.40106
               ],
               "handSpread": 0.22,
-              "reinLength": 0.80676,
+              "reinLength": 0.85027,
+              "reinLengths": {
+                "R": 0.85027,
+                "L": 0.85041
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 0.00547,
                 1.65235,
@@ -8314,13 +8899,13 @@
           "penetration": {
             "cellSize": 0.05,
             "hideCells": 806,
-            "hits": 56,
+            "hits": 32,
             "deep": 0,
             "reinHits": 0,
             "reinMaxRun": 0,
             "reinSamples": [],
             "tested": 2129,
-            "hitRatio": 0.0263,
+            "hitRatio": 0.01503,
             "samples": []
           },
           "state": {
@@ -8640,7 +9225,20 @@
                 0.37882
               ],
               "handSpread": 0.22,
-              "reinLength": 0.97511,
+              "reinLength": 0.99594,
+              "reinLengths": {
+                "R": 0.99594,
+                "L": 0.99583
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.00583,
                 1.63723,
@@ -9031,7 +9629,20 @@
                 0.37882
               ],
               "handSpread": 0.22,
-              "reinLength": 0.97511,
+              "reinLength": 0.99594,
+              "reinLengths": {
+                "R": 0.99594,
+                "L": 0.99583
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.00583,
                 1.63723,
@@ -9142,7 +9753,20 @@
                 0.37882
               ],
               "handSpread": 0.22,
-              "reinLength": 0.97511,
+              "reinLength": 0.99594,
+              "reinLengths": {
+                "R": 0.99594,
+                "L": 0.99583
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.00583,
                 1.63723,
@@ -9179,7 +9803,20 @@
                 0.37882
               ],
               "handSpread": 0.22,
-              "reinLength": 0.97511,
+              "reinLength": 0.99594,
+              "reinLengths": {
+                "R": 0.99594,
+                "L": 0.99583
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.00583,
                 1.63723,
@@ -9216,7 +9853,20 @@
                 0.37882
               ],
               "handSpread": 0.22,
-              "reinLength": 0.97511,
+              "reinLength": 0.99594,
+              "reinLengths": {
+                "R": 0.99594,
+                "L": 0.99583
+              },
+              "reinCount": 2,
+              "bit": {
+                "mouthRoot": [
+                  0,
+                  1.552,
+                  1.105
+                ],
+                "ringRadius": 0.03
+              },
               "groupLocal": [
                 -0.00583,
                 1.63723,
@@ -9239,13 +9889,13 @@
           "penetration": {
             "cellSize": 0.05,
             "hideCells": 792,
-            "hits": 27,
+            "hits": 20,
             "deep": 0,
             "reinHits": 0,
             "reinMaxRun": 0,
             "reinSamples": [],
             "tested": 2129,
-            "hitRatio": 0.01268,
+            "hitRatio": 0.00939,
             "samples": []
           },
           "state": {

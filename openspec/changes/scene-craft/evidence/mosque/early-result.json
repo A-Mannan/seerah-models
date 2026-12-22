@@ -1,0 +1,3866 @@
+{
+  "mode": "masjid-early",
+  "date": "2026-12-08",
+  "engineSha256": "f642a1421e77436d3615ccb259639b47a96a2b923e827efb5dd766e14cc59b85",
+  "sceneSha256": "63ec0b971ac11377902400750cae44990d68f77b953687048e6a55f177b2410c",
+  "expected": {
+    "eras": 3,
+    "doors": 3,
+    "rooms": 6,
+    "chamber": "closed, no opening",
+    "extents": [
+      [
+        -15.25,
+        15.25,
+        -17.5,
+        17.5
+      ],
+      [
+        -15.25,
+        15.25,
+        -17.5,
+        17.5
+      ],
+      [
+        -34.75,
+        15.25,
+        -17.5,
+        32.5
+      ]
+    ]
+  },
+  "rows": [
+    {
+      "era": 1,
+      "id": "first",
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "phaseT": 0.45,
+      "matchedPlate": "mosque/early-era1-desktop.jpg",
+      "detailPlate": "mosque/early-era1-detail-desktop.jpg",
+      "qiblaPlate": "mosque/early-era1-qibla-desktop.jpg",
+      "northDoorPlate": null,
+      "featurePlate": "mosque/early-era1-households-desktop.jpg",
+      "camera": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          49,
+          17.5,
+          -35.8
+        ],
+        "l": [
+          0,
+          2.5,
+          0.9
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          2.5,
+          0.9
+        ],
+        "r": 63,
+        "az": -0.64,
+        "pol": 1.33,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4,
+          "rMax": 99.5,
+          "pan": 160,
+          "yClear": 0.9
+        }
+      },
+      "cost": {
+        "calls": 23,
+        "tris": 146378,
+        "geoms": 20
+      },
+      "extents": [
+        -15.25,
+        15.25,
+        -17.5,
+        17.5
+      ],
+      "doors": {
+        "era": 1,
+        "total": 3,
+        "north": 0,
+        "east": 1,
+        "west": 1,
+        "south": 1
+      },
+      "early": {
+        "era": 1,
+        "id": "first",
+        "columns": [
+          {
+            "x": -14.05,
+            "z": 7.7,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -14.05,
+            "z": 12,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -14.05,
+            "z": 16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -10.036,
+            "z": 7.7,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -10.036,
+            "z": 12,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -10.036,
+            "z": 16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -6.021,
+            "z": 7.7,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -6.021,
+            "z": 12,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -6.021,
+            "z": 16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -2.007,
+            "z": 7.7,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -2.007,
+            "z": 12,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -2.007,
+            "z": 16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 2.007,
+            "z": 7.7,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 2.007,
+            "z": 12,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 2.007,
+            "z": 16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 6.021,
+            "z": 7.7,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 6.021,
+            "z": 12,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 6.021,
+            "z": 16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 10.036,
+            "z": 7.7,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 10.036,
+            "z": 12,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 10.036,
+            "z": 16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 14.05,
+            "z": 7.7,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 14.05,
+            "z": 12,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 14.05,
+            "z": 16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          }
+        ],
+        "roof": [
+          {
+            "x0": -15.25,
+            "x1": 15.25,
+            "z0": 6.5,
+            "z1": 17.5,
+            "wallTop": 2.6,
+            "beamBottom": 2.6,
+            "beamTop": 2.78,
+            "deckBottom": 2.76,
+            "deckTop": 2.84,
+            "frondTop": 2.915,
+            "fringeTop": 2.78
+          }
+        ],
+        "doors": [
+          {
+            "axis": "x",
+            "at": -17.5,
+            "doorAt": 0,
+            "w": 2.4,
+            "bottom": 0.1,
+            "top": 2.26
+          },
+          {
+            "axis": "z",
+            "at": -15.25,
+            "doorAt": 0,
+            "w": 2.2,
+            "bottom": 0.1,
+            "top": 2.26
+          },
+          {
+            "axis": "z",
+            "at": 15.25,
+            "doorAt": 0,
+            "w": 2.2,
+            "bottom": 0.1,
+            "top": 2.26
+          }
+        ],
+        "suffah": null,
+        "rooms": [
+          {
+            "x0": 15.25,
+            "x1": 19.55,
+            "z0": -6,
+            "z1": -2.1,
+            "roofTop": 3.02,
+            "doorTop": 1.98
+          },
+          {
+            "x0": 15.25,
+            "x1": 19.55,
+            "z0": -2,
+            "z1": 1.9,
+            "roofTop": 3.02,
+            "doorTop": 1.98
+          },
+          {
+            "x0": 15.25,
+            "x1": 19.55,
+            "z0": 2,
+            "z1": 5.9,
+            "roofTop": 3.02,
+            "doorTop": 1.98
+          },
+          {
+            "x0": 15.25,
+            "x1": 19.55,
+            "z0": 6,
+            "z1": 9.9,
+            "roofTop": 3.02,
+            "doorTop": 1.98
+          },
+          {
+            "x0": 15.25,
+            "x1": 19.55,
+            "z0": 10,
+            "z1": 13.9,
+            "roofTop": 3.02,
+            "doorTop": 1.98
+          },
+          {
+            "x0": 15.25,
+            "x1": 19.55,
+            "z0": -14,
+            "z1": -6.4,
+            "roofTop": 3.02,
+            "doorTop": 1.98
+          }
+        ],
+        "chamber": {
+          "closed": true,
+          "opening": false,
+          "x0": 15.25,
+          "x1": 19.75,
+          "z0": -14,
+          "z1": -6,
+          "height": 2.9
+        },
+        "qibla": {
+          "side": "n",
+          "at": 17.5,
+          "face": 17.015,
+          "width": 3,
+          "height": 2,
+          "recess": false,
+          "solidPanel": true
+        }
+      },
+      "parts": {
+        "floor": {
+          "vis": true,
+          "y": 0,
+          "sig": "120|-1501.9500"
+        },
+        "court": {
+          "vis": true,
+          "y": 0,
+          "sig": "24|-472.9000"
+        },
+        "halls": {
+          "vis": true,
+          "y": 0,
+          "sig": "24|598.1000"
+        },
+        "wall-s": {
+          "vis": true,
+          "y": 0,
+          "sig": "240|-9330.1100"
+        },
+        "wall-n": {
+          "vis": true,
+          "y": 0,
+          "sig": "264|11086.6679"
+        },
+        "wall-w": {
+          "vis": true,
+          "y": 0,
+          "sig": "240|-4129.6500"
+        },
+        "wall-e": {
+          "vis": true,
+          "y": 0,
+          "sig": "240|3190.3500"
+        },
+        "arcade": {
+          "vis": true,
+          "y": 0,
+          "sig": "13632|414711.2833"
+        },
+        "chamber": {
+          "vis": true,
+          "y": 0,
+          "sig": "264|-976.8000"
+        },
+        "hujurat": {
+          "vis": true,
+          "y": 0,
+          "sig": "1440|40337.7999"
+        },
+        "palmtrunk": {
+          "vis": true,
+          "y": 0,
+          "sig": "364|11138.3365"
+        },
+        "roof": {
+          "vis": true,
+          "y": 0,
+          "sig": "24720|799555.6215"
+        },
+        "misc": {
+          "vis": true,
+          "y": 0,
+          "sig": "264|-699.7201"
+        }
+      },
+      "chamber": {
+        "inside": false,
+        "at": [
+          49.01,
+          17.5,
+          -35.81
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          0,
+          2.5,
+          0.9
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "detailChamber": {
+        "inside": false,
+        "at": [
+          10,
+          3.4,
+          -10
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          0,
+          2.3,
+          12.5
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "qiblaChamber": {
+        "inside": false,
+        "at": [
+          0,
+          1.95,
+          13.41
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          0,
+          1.9,
+          17.2
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "northDoorChamber": null,
+      "featureChamber": {
+        "inside": false,
+        "at": [
+          23,
+          4.2,
+          -17
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          17.5,
+          2,
+          2
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "labelsVisible": [
+        "1 AH / 622 · the first build",
+        "the qibla · facing Bayt al-Maqdis",
+        "the open courtyard (ṣaḥn)",
+        "three doors",
+        "the chambers (ḥujurāt)",
+        "the burial chamber"
+      ],
+      "labelsExpectedMissing": [],
+      "honorifics": {
+        "ra": true,
+        "pbuh": true
+      },
+      "issues": [],
+      "consoleErrors": []
+    },
+    {
+      "era": 2,
+      "id": "turning",
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "phaseT": 0.45,
+      "matchedPlate": "mosque/early-era2-desktop.jpg",
+      "detailPlate": "mosque/early-era2-detail-desktop.jpg",
+      "qiblaPlate": "mosque/early-era2-qibla-desktop.jpg",
+      "northDoorPlate": "mosque/early-era2-northdoor-desktop.jpg",
+      "featurePlate": "mosque/early-era2-suffah-desktop.jpg",
+      "camera": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          36.2,
+          14.1,
+          30.2
+        ],
+        "l": [
+          0,
+          2.6,
+          3
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          2.6,
+          3
+        ],
+        "r": 46.7,
+        "az": 0.64,
+        "pol": 1.32,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4,
+          "rMax": 99.5,
+          "pan": 160,
+          "yClear": 0.9
+        }
+      },
+      "cost": {
+        "calls": 26,
+        "tris": 160312,
+        "geoms": 35
+      },
+      "extents": [
+        -15.25,
+        15.25,
+        -17.5,
+        17.5
+      ],
+      "doors": {
+        "era": 2,
+        "total": 3,
+        "north": 1,
+        "east": 1,
+        "west": 1,
+        "south": 0
+      },
+      "early": {
+        "era": 2,
+        "id": "turning",
+        "columns": [
+          {
+            "x": -14.05,
+            "z": 10.2,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -14.05,
+            "z": 16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -10.036,
+            "z": 10.2,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -10.036,
+            "z": 16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -6.021,
+            "z": 10.2,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -6.021,
+            "z": 16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -2.007,
+            "z": 10.2,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -2.007,
+            "z": 16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 2.007,
+            "z": 10.2,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 2.007,
+            "z": 16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 6.021,
+            "z": 10.2,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 6.021,
+            "z": 16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 10.036,
+            "z": 10.2,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 10.036,
+            "z": 16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 14.05,
+            "z": 10.2,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 14.05,
+            "z": 16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -14.05,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -14.05,
+            "z": -10.2,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -10.036,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -10.036,
+            "z": -10.2,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -6.021,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -6.021,
+            "z": -10.2,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -2.007,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -2.007,
+            "z": -10.2,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 2.007,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 2.007,
+            "z": -10.2,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 6.021,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 6.021,
+            "z": -10.2,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 10.036,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 10.036,
+            "z": -10.2,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 14.05,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 14.05,
+            "z": -10.2,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          }
+        ],
+        "roof": [
+          {
+            "x0": -15.25,
+            "x1": 15.25,
+            "z0": 9,
+            "z1": 17.5,
+            "wallTop": 2.6,
+            "beamBottom": 2.6,
+            "beamTop": 2.78,
+            "deckBottom": 2.76,
+            "deckTop": 2.84,
+            "frondTop": 2.915,
+            "fringeTop": 2.78
+          },
+          {
+            "x0": -15.25,
+            "x1": 15.25,
+            "z0": -17.5,
+            "z1": -9,
+            "wallTop": 2.6,
+            "beamBottom": 2.6,
+            "beamTop": 2.78,
+            "deckBottom": 2.76,
+            "deckTop": 2.84,
+            "frondTop": 2.915,
+            "fringeTop": 2.78
+          }
+        ],
+        "doors": [
+          {
+            "axis": "x",
+            "at": 17.5,
+            "doorAt": 0,
+            "w": 2.6,
+            "bottom": 0.1,
+            "top": 2.26
+          },
+          {
+            "axis": "z",
+            "at": -15.25,
+            "doorAt": 0,
+            "w": 2.2,
+            "bottom": 0.1,
+            "top": 2.26
+          },
+          {
+            "axis": "z",
+            "at": 15.25,
+            "doorAt": 0,
+            "w": 2.2,
+            "bottom": 0.1,
+            "top": 2.26
+          }
+        ],
+        "suffah": {
+          "platformBottom": 0,
+          "platformTop": 0.45,
+          "postTop": 2.05,
+          "canopyBottom": 2.17,
+          "canopyTop": 2.23,
+          "posts": 4
+        },
+        "rooms": [
+          {
+            "x0": 15.25,
+            "x1": 19.55,
+            "z0": -6,
+            "z1": -2.1,
+            "roofTop": 3.02,
+            "doorTop": 1.98
+          },
+          {
+            "x0": 15.25,
+            "x1": 19.55,
+            "z0": -2,
+            "z1": 1.9,
+            "roofTop": 3.02,
+            "doorTop": 1.98
+          },
+          {
+            "x0": 15.25,
+            "x1": 19.55,
+            "z0": 2,
+            "z1": 5.9,
+            "roofTop": 3.02,
+            "doorTop": 1.98
+          },
+          {
+            "x0": 15.25,
+            "x1": 19.55,
+            "z0": 6,
+            "z1": 9.9,
+            "roofTop": 3.02,
+            "doorTop": 1.98
+          },
+          {
+            "x0": 15.25,
+            "x1": 19.55,
+            "z0": 10,
+            "z1": 13.9,
+            "roofTop": 3.02,
+            "doorTop": 1.98
+          },
+          {
+            "x0": 15.25,
+            "x1": 19.55,
+            "z0": -14,
+            "z1": -6.4,
+            "roofTop": 3.02,
+            "doorTop": 1.98
+          }
+        ],
+        "chamber": {
+          "closed": true,
+          "opening": false,
+          "x0": 15.25,
+          "x1": 19.75,
+          "z0": -14,
+          "z1": -6,
+          "height": 2.9
+        },
+        "qibla": {
+          "side": "s",
+          "at": -17.5,
+          "face": -17.015,
+          "width": 3,
+          "height": 2,
+          "recess": false,
+          "solidPanel": false
+        }
+      },
+      "parts": {
+        "floor": {
+          "vis": true,
+          "y": 0,
+          "sig": "120|-1501.9500"
+        },
+        "court": {
+          "vis": true,
+          "y": 0,
+          "sig": "24|-122.9000"
+        },
+        "halls": {
+          "vis": true,
+          "y": 0,
+          "sig": "48|-112.8000"
+        },
+        "trace": {
+          "vis": true,
+          "y": 0,
+          "sig": "96|-478.4800"
+        },
+        "wall-s": {
+          "vis": true,
+          "y": 0,
+          "sig": "408|-15503.5253"
+        },
+        "wall-n": {
+          "vis": true,
+          "y": 0,
+          "sig": "240|10269.8900"
+        },
+        "wall-w": {
+          "vis": true,
+          "y": 0,
+          "sig": "240|-4129.6500"
+        },
+        "wall-e": {
+          "vis": true,
+          "y": 0,
+          "sig": "240|3190.3500"
+        },
+        "arcade": {
+          "vis": true,
+          "y": 0,
+          "sig": "18176|44434.7948"
+        },
+        "chamber": {
+          "vis": true,
+          "y": 0,
+          "sig": "264|-976.8000"
+        },
+        "hujurat": {
+          "vis": true,
+          "y": 0,
+          "sig": "1440|40337.7999"
+        },
+        "suffah": {
+          "vis": true,
+          "y": 0,
+          "sig": "4144|107824.1685"
+        },
+        "palmtrunk": {
+          "vis": true,
+          "y": 0,
+          "sig": "364|-4489.8635"
+        },
+        "roof": {
+          "vis": true,
+          "y": 0,
+          "sig": "42192|194528.7610"
+        },
+        "misc": {
+          "vis": true,
+          "y": 0,
+          "sig": "264|-699.7201"
+        }
+      },
+      "chamber": {
+        "inside": false,
+        "at": [
+          36.17,
+          14.09,
+          30.2
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          0,
+          2.6,
+          3
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "detailChamber": {
+        "inside": false,
+        "at": [
+          8,
+          2.48,
+          6.5
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          0,
+          2.2,
+          -15.5
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "qiblaChamber": {
+        "inside": false,
+        "at": [
+          0,
+          1.95,
+          -13.41
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          0,
+          1.9,
+          -17.2
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "northDoorChamber": {
+        "inside": false,
+        "at": [
+          0,
+          1.95,
+          13.36
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          0,
+          1.9,
+          17.2
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "featureChamber": {
+        "inside": false,
+        "at": [
+          7.5,
+          2,
+          13.5
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          0,
+          1.6,
+          9.8
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "labelsVisible": [
+        "2 AH / 624 · the turning",
+        "the open courtyard (ṣaḥn)",
+        "the chambers (ḥujurāt)",
+        "the burial chamber",
+        "Q 2:144 · the qiblah turns to the Kaʿbah",
+        "the rectangle is unchanged · the south wall becomes the qibla"
+      ],
+      "labelsExpectedMissing": [],
+      "honorifics": {
+        "ra": true,
+        "pbuh": true
+      },
+      "issues": [],
+      "consoleErrors": []
+    },
+    {
+      "era": 3,
+      "id": "enlargement",
+      "viewport": {
+        "id": "desktop",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "phaseT": 0.45,
+      "matchedPlate": "mosque/early-era3-desktop.jpg",
+      "detailPlate": "mosque/early-era3-detail-desktop.jpg",
+      "qiblaPlate": "mosque/early-era3-qibla-desktop.jpg",
+      "northDoorPlate": "mosque/early-era3-northdoor-desktop.jpg",
+      "featurePlate": "mosque/early-era3-suffah-desktop.jpg",
+      "camera": {
+        "fov": 36,
+        "aspect": 1.6,
+        "p": [
+          85.9,
+          30.5,
+          -62.3
+        ],
+        "l": [
+          -7.8,
+          2.7,
+          4.9
+        ],
+        "mode": "orbit",
+        "tgt": [
+          -7.8,
+          2.7,
+          4.9
+        ],
+        "r": 118.6,
+        "az": -0.62,
+        "pol": 1.33,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4,
+          "rMax": 125,
+          "pan": 160,
+          "yClear": 0.9
+        }
+      },
+      "cost": {
+        "calls": 26,
+        "tris": 188868,
+        "geoms": 50
+      },
+      "extents": [
+        -34.75,
+        15.25,
+        -17.5,
+        32.5
+      ],
+      "doors": {
+        "era": 3,
+        "total": 3,
+        "north": 1,
+        "east": 1,
+        "west": 1,
+        "south": 0
+      },
+      "early": {
+        "era": 3,
+        "id": "enlargement",
+        "columns": [
+          {
+            "x": -33.55,
+            "z": 23.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -33.55,
+            "z": 31.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -28.79,
+            "z": 23.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -28.79,
+            "z": 31.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -24.03,
+            "z": 23.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -24.03,
+            "z": 31.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -19.27,
+            "z": 23.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -19.27,
+            "z": 31.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -14.51,
+            "z": 23.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -14.51,
+            "z": 31.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -9.75,
+            "z": 23.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -9.75,
+            "z": 31.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -4.99,
+            "z": 23.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -4.99,
+            "z": 31.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -0.23,
+            "z": 23.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -0.23,
+            "z": 31.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": 4.53,
+            "z": 23.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": 4.53,
+            "z": 31.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": 9.29,
+            "z": 23.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": 9.29,
+            "z": 31.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": 14.05,
+            "z": 23.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": 14.05,
+            "z": 31.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -33.55,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -33.55,
+            "z": -10.5,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -33.55,
+            "z": -4.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -28.79,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -28.79,
+            "z": -10.5,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -28.79,
+            "z": -4.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -24.03,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -24.03,
+            "z": -10.5,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -24.03,
+            "z": -4.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -19.27,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -19.27,
+            "z": -10.5,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -19.27,
+            "z": -4.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -14.51,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -14.51,
+            "z": -10.5,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -14.51,
+            "z": -4.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -9.75,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -9.75,
+            "z": -10.5,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -9.75,
+            "z": -4.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -4.99,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -4.99,
+            "z": -10.5,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -4.99,
+            "z": -4.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -0.23,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -0.23,
+            "z": -10.5,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -0.23,
+            "z": -4.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": 4.53,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": 4.53,
+            "z": -10.5,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": 4.53,
+            "z": -4.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": 9.29,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": 9.29,
+            "z": -10.5,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": 9.29,
+            "z": -4.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": 14.05,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": 14.05,
+            "z": -4.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          }
+        ],
+        "roof": [
+          {
+            "x0": -34.75,
+            "x1": 15.25,
+            "z0": 22.5,
+            "z1": 32.5,
+            "wallTop": 3.2,
+            "beamBottom": 3.2,
+            "beamTop": 3.38,
+            "deckBottom": 3.36,
+            "deckTop": 3.44,
+            "frondTop": 3.515,
+            "fringeTop": 3.38
+          },
+          {
+            "x0": -34.75,
+            "x1": 15.25,
+            "z0": -17.5,
+            "z1": -3.5,
+            "wallTop": 3.2,
+            "beamBottom": 3.2,
+            "beamTop": 3.38,
+            "deckBottom": 3.36,
+            "deckTop": 3.44,
+            "frondTop": 3.515,
+            "fringeTop": 3.38
+          }
+        ],
+        "doors": [
+          {
+            "axis": "x",
+            "at": 32.5,
+            "doorAt": 0,
+            "w": 2.6,
+            "bottom": 0.1,
+            "top": 2.76
+          },
+          {
+            "axis": "z",
+            "at": -34.75,
+            "doorAt": 0,
+            "w": 2.2,
+            "bottom": 0.1,
+            "top": 2.76
+          },
+          {
+            "axis": "z",
+            "at": 15.25,
+            "doorAt": 0,
+            "w": 2.2,
+            "bottom": 0.1,
+            "top": 2.76
+          }
+        ],
+        "suffah": {
+          "platformBottom": 0,
+          "platformTop": 0.45,
+          "postTop": 2.05,
+          "canopyBottom": 2.17,
+          "canopyTop": 2.23,
+          "posts": 4
+        },
+        "rooms": [
+          {
+            "x0": 15.25,
+            "x1": 19.55,
+            "z0": -6,
+            "z1": -2.1,
+            "roofTop": 3.02,
+            "doorTop": 1.98
+          },
+          {
+            "x0": 15.25,
+            "x1": 19.55,
+            "z0": -2,
+            "z1": 1.9,
+            "roofTop": 3.02,
+            "doorTop": 1.98
+          },
+          {
+            "x0": 15.25,
+            "x1": 19.55,
+            "z0": 2,
+            "z1": 5.9,
+            "roofTop": 3.02,
+            "doorTop": 1.98
+          },
+          {
+            "x0": 15.25,
+            "x1": 19.55,
+            "z0": 6,
+            "z1": 9.9,
+            "roofTop": 3.02,
+            "doorTop": 1.98
+          },
+          {
+            "x0": 15.25,
+            "x1": 19.55,
+            "z0": 10,
+            "z1": 13.9,
+            "roofTop": 3.02,
+            "doorTop": 1.98
+          },
+          {
+            "x0": 15.25,
+            "x1": 19.55,
+            "z0": -14,
+            "z1": -6.4,
+            "roofTop": 3.02,
+            "doorTop": 1.98
+          }
+        ],
+        "chamber": {
+          "closed": true,
+          "opening": false,
+          "x0": 15.25,
+          "x1": 19.75,
+          "z0": -14,
+          "z1": -6,
+          "height": 2.9
+        },
+        "qibla": {
+          "side": "s",
+          "at": -17.5,
+          "face": -17.015,
+          "width": 3,
+          "height": 2,
+          "recess": false,
+          "solidPanel": true
+        }
+      },
+      "parts": {
+        "floor": {
+          "vis": true,
+          "y": 0,
+          "sig": "120|-1420.9500"
+        },
+        "court": {
+          "vis": true,
+          "y": 0,
+          "sig": "24|119.1000"
+        },
+        "halls": {
+          "vis": true,
+          "y": 0,
+          "sig": "48|322.2000"
+        },
+        "trace": {
+          "vis": true,
+          "y": 0,
+          "sig": "192|-956.9599"
+        },
+        "wall-s": {
+          "vis": true,
+          "y": 0,
+          "sig": "264|-10952.8280"
+        },
+        "wall-n": {
+          "vis": true,
+          "y": 0,
+          "sig": "240|17856.3899"
+        },
+        "wall-w": {
+          "vis": true,
+          "y": 0,
+          "sig": "240|-7427.1500"
+        },
+        "wall-e": {
+          "vis": true,
+          "y": 0,
+          "sig": "240|4572.8500"
+        },
+        "arcade": {
+          "vis": true,
+          "y": 0,
+          "sig": "30672|136142.5465"
+        },
+        "chamber": {
+          "vis": true,
+          "y": 0,
+          "sig": "264|-976.8000"
+        },
+        "hujurat": {
+          "vis": true,
+          "y": 0,
+          "sig": "1440|40337.7999"
+        },
+        "suffah": {
+          "vis": true,
+          "y": 0,
+          "sig": "4144|252934.1685"
+        },
+        "palmtrunk": {
+          "vis": true,
+          "y": 0,
+          "sig": "364|-4306.8635"
+        },
+        "roof": {
+          "vis": true,
+          "y": 0,
+          "sig": "84216|886535.3937"
+        },
+        "misc": {
+          "vis": true,
+          "y": 0,
+          "sig": "264|-699.7201"
+        }
+      },
+      "chamber": {
+        "inside": false,
+        "at": [
+          85.89,
+          30.5,
+          -62.29
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          -7.8,
+          2.7,
+          4.9
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "detailChamber": {
+        "inside": false,
+        "at": [
+          8,
+          2.69,
+          7
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          0,
+          2.4,
+          -15.5
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "qiblaChamber": {
+        "inside": false,
+        "at": [
+          3.2,
+          1.96,
+          -13.2
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          0,
+          1.9,
+          -17.2
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "northDoorChamber": {
+        "inside": false,
+        "at": [
+          3,
+          1.96,
+          28.5
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          0,
+          1.9,
+          32.2
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "featureChamber": {
+        "inside": false,
+        "at": [
+          7.5,
+          2.1,
+          28.5
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          0,
+          1.7,
+          24.8
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "labelsVisible": [
+        "7 AH / 628 · the enlargement",
+        "the chambers (ḥujurāt)",
+        "the burial chamber",
+        "the earlier footprint, traced on the floor"
+      ],
+      "labelsExpectedMissing": [],
+      "honorifics": {
+        "ra": true,
+        "pbuh": true
+      },
+      "issues": [],
+      "consoleErrors": []
+    },
+    {
+      "era": 1,
+      "id": "first",
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "phaseT": 0.45,
+      "matchedPlate": "mosque/early-era1-portrait.jpg",
+      "detailPlate": "mosque/early-era1-detail-portrait.jpg",
+      "qiblaPlate": "mosque/early-era1-qibla-portrait.jpg",
+      "northDoorPlate": null,
+      "featurePlate": "mosque/early-era1-households-portrait.jpg",
+      "camera": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          60.3,
+          25.7,
+          -43.9
+        ],
+        "l": [
+          0,
+          2.5,
+          0.9
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          2.5,
+          0.9
+        ],
+        "r": 78.6,
+        "az": -0.64,
+        "pol": 1.27,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4,
+          "rMax": 99.5,
+          "pan": 160,
+          "yClear": 0.9
+        }
+      },
+      "cost": {
+        "calls": 21,
+        "tris": 146374,
+        "geoms": 20
+      },
+      "extents": [
+        -15.25,
+        15.25,
+        -17.5,
+        17.5
+      ],
+      "doors": {
+        "era": 1,
+        "total": 3,
+        "north": 0,
+        "east": 1,
+        "west": 1,
+        "south": 1
+      },
+      "early": {
+        "era": 1,
+        "id": "first",
+        "columns": [
+          {
+            "x": -14.05,
+            "z": 7.7,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -14.05,
+            "z": 12,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -14.05,
+            "z": 16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -10.036,
+            "z": 7.7,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -10.036,
+            "z": 12,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -10.036,
+            "z": 16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -6.021,
+            "z": 7.7,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -6.021,
+            "z": 12,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -6.021,
+            "z": 16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -2.007,
+            "z": 7.7,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -2.007,
+            "z": 12,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -2.007,
+            "z": 16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 2.007,
+            "z": 7.7,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 2.007,
+            "z": 12,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 2.007,
+            "z": 16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 6.021,
+            "z": 7.7,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 6.021,
+            "z": 12,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 6.021,
+            "z": 16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 10.036,
+            "z": 7.7,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 10.036,
+            "z": 12,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 10.036,
+            "z": 16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 14.05,
+            "z": 7.7,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 14.05,
+            "z": 12,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 14.05,
+            "z": 16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          }
+        ],
+        "roof": [
+          {
+            "x0": -15.25,
+            "x1": 15.25,
+            "z0": 6.5,
+            "z1": 17.5,
+            "wallTop": 2.6,
+            "beamBottom": 2.6,
+            "beamTop": 2.78,
+            "deckBottom": 2.76,
+            "deckTop": 2.84,
+            "frondTop": 2.915,
+            "fringeTop": 2.78
+          }
+        ],
+        "doors": [
+          {
+            "axis": "x",
+            "at": -17.5,
+            "doorAt": 0,
+            "w": 2.4,
+            "bottom": 0.1,
+            "top": 2.26
+          },
+          {
+            "axis": "z",
+            "at": -15.25,
+            "doorAt": 0,
+            "w": 2.2,
+            "bottom": 0.1,
+            "top": 2.26
+          },
+          {
+            "axis": "z",
+            "at": 15.25,
+            "doorAt": 0,
+            "w": 2.2,
+            "bottom": 0.1,
+            "top": 2.26
+          }
+        ],
+        "suffah": null,
+        "rooms": [
+          {
+            "x0": 15.25,
+            "x1": 19.55,
+            "z0": -6,
+            "z1": -2.1,
+            "roofTop": 3.02,
+            "doorTop": 1.98
+          },
+          {
+            "x0": 15.25,
+            "x1": 19.55,
+            "z0": -2,
+            "z1": 1.9,
+            "roofTop": 3.02,
+            "doorTop": 1.98
+          },
+          {
+            "x0": 15.25,
+            "x1": 19.55,
+            "z0": 2,
+            "z1": 5.9,
+            "roofTop": 3.02,
+            "doorTop": 1.98
+          },
+          {
+            "x0": 15.25,
+            "x1": 19.55,
+            "z0": 6,
+            "z1": 9.9,
+            "roofTop": 3.02,
+            "doorTop": 1.98
+          },
+          {
+            "x0": 15.25,
+            "x1": 19.55,
+            "z0": 10,
+            "z1": 13.9,
+            "roofTop": 3.02,
+            "doorTop": 1.98
+          },
+          {
+            "x0": 15.25,
+            "x1": 19.55,
+            "z0": -14,
+            "z1": -6.4,
+            "roofTop": 3.02,
+            "doorTop": 1.98
+          }
+        ],
+        "chamber": {
+          "closed": true,
+          "opening": false,
+          "x0": 15.25,
+          "x1": 19.75,
+          "z0": -14,
+          "z1": -6,
+          "height": 2.9
+        },
+        "qibla": {
+          "side": "n",
+          "at": 17.5,
+          "face": 17.015,
+          "width": 3,
+          "height": 2,
+          "recess": false,
+          "solidPanel": true
+        }
+      },
+      "parts": {
+        "floor": {
+          "vis": true,
+          "y": 0,
+          "sig": "120|-1501.9500"
+        },
+        "court": {
+          "vis": true,
+          "y": 0,
+          "sig": "24|-472.9000"
+        },
+        "halls": {
+          "vis": true,
+          "y": 0,
+          "sig": "24|598.1000"
+        },
+        "wall-s": {
+          "vis": true,
+          "y": 0,
+          "sig": "240|-9330.1100"
+        },
+        "wall-n": {
+          "vis": true,
+          "y": 0,
+          "sig": "264|11086.6679"
+        },
+        "wall-w": {
+          "vis": true,
+          "y": 0,
+          "sig": "240|-4129.6500"
+        },
+        "wall-e": {
+          "vis": true,
+          "y": 0,
+          "sig": "240|3190.3500"
+        },
+        "arcade": {
+          "vis": true,
+          "y": 0,
+          "sig": "13632|414711.2833"
+        },
+        "chamber": {
+          "vis": true,
+          "y": 0,
+          "sig": "264|-976.8000"
+        },
+        "hujurat": {
+          "vis": true,
+          "y": 0,
+          "sig": "1440|40337.7999"
+        },
+        "palmtrunk": {
+          "vis": true,
+          "y": 0,
+          "sig": "364|11138.3365"
+        },
+        "roof": {
+          "vis": true,
+          "y": 0,
+          "sig": "24720|799555.6215"
+        },
+        "misc": {
+          "vis": true,
+          "y": 0,
+          "sig": "264|-699.7201"
+        }
+      },
+      "chamber": {
+        "inside": false,
+        "at": [
+          60.31,
+          25.71,
+          -43.91
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          0,
+          2.5,
+          0.9
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "detailChamber": {
+        "inside": false,
+        "at": [
+          4.5,
+          3.2,
+          -7
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          0,
+          2.3,
+          12.5
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "qiblaChamber": {
+        "inside": false,
+        "at": [
+          0,
+          1.97,
+          13.31
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          0,
+          1.9,
+          17.2
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "northDoorChamber": null,
+      "featureChamber": {
+        "inside": false,
+        "at": [
+          23,
+          4.2,
+          -17
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          17.5,
+          2,
+          2
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "labelsVisible": [
+        "1 AH / 622 · the first build",
+        "the open courtyard (ṣaḥn)",
+        "three doors",
+        "the chambers (ḥujurāt)",
+        "the burial chamber"
+      ],
+      "labelsExpectedMissing": [
+        "the qibla · facing Bayt al-Maqdis"
+      ],
+      "honorifics": {
+        "ra": true,
+        "pbuh": true
+      },
+      "issues": [],
+      "consoleErrors": []
+    },
+    {
+      "era": 2,
+      "id": "turning",
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "phaseT": 0.45,
+      "matchedPlate": "mosque/early-era2-portrait.jpg",
+      "detailPlate": "mosque/early-era2-detail-portrait.jpg",
+      "qiblaPlate": "mosque/early-era2-qibla-portrait.jpg",
+      "northDoorPlate": "mosque/early-era2-northdoor-portrait.jpg",
+      "featurePlate": "mosque/early-era2-suffah-portrait.jpg",
+      "camera": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          44.2,
+          21.1,
+          37.2
+        ],
+        "l": [
+          0,
+          2.6,
+          3
+        ],
+        "mode": "orbit",
+        "tgt": [
+          0,
+          2.6,
+          3
+        ],
+        "r": 58.9,
+        "az": 0.66,
+        "pol": 1.25,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4,
+          "rMax": 99.5,
+          "pan": 160,
+          "yClear": 0.9
+        }
+      },
+      "cost": {
+        "calls": 20,
+        "tris": 160040,
+        "geoms": 35
+      },
+      "extents": [
+        -15.25,
+        15.25,
+        -17.5,
+        17.5
+      ],
+      "doors": {
+        "era": 2,
+        "total": 3,
+        "north": 1,
+        "east": 1,
+        "west": 1,
+        "south": 0
+      },
+      "early": {
+        "era": 2,
+        "id": "turning",
+        "columns": [
+          {
+            "x": -14.05,
+            "z": 10.2,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -14.05,
+            "z": 16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -10.036,
+            "z": 10.2,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -10.036,
+            "z": 16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -6.021,
+            "z": 10.2,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -6.021,
+            "z": 16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -2.007,
+            "z": 10.2,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -2.007,
+            "z": 16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 2.007,
+            "z": 10.2,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 2.007,
+            "z": 16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 6.021,
+            "z": 10.2,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 6.021,
+            "z": 16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 10.036,
+            "z": 10.2,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 10.036,
+            "z": 16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 14.05,
+            "z": 10.2,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 14.05,
+            "z": 16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -14.05,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -14.05,
+            "z": -10.2,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -10.036,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -10.036,
+            "z": -10.2,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -6.021,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -6.021,
+            "z": -10.2,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -2.007,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": -2.007,
+            "z": -10.2,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 2.007,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 2.007,
+            "z": -10.2,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 6.021,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 6.021,
+            "z": -10.2,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 10.036,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 10.036,
+            "z": -10.2,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 14.05,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          },
+          {
+            "x": 14.05,
+            "z": -10.2,
+            "base": 0.1,
+            "top": 2.6,
+            "radius": 0.29
+          }
+        ],
+        "roof": [
+          {
+            "x0": -15.25,
+            "x1": 15.25,
+            "z0": 9,
+            "z1": 17.5,
+            "wallTop": 2.6,
+            "beamBottom": 2.6,
+            "beamTop": 2.78,
+            "deckBottom": 2.76,
+            "deckTop": 2.84,
+            "frondTop": 2.915,
+            "fringeTop": 2.78
+          },
+          {
+            "x0": -15.25,
+            "x1": 15.25,
+            "z0": -17.5,
+            "z1": -9,
+            "wallTop": 2.6,
+            "beamBottom": 2.6,
+            "beamTop": 2.78,
+            "deckBottom": 2.76,
+            "deckTop": 2.84,
+            "frondTop": 2.915,
+            "fringeTop": 2.78
+          }
+        ],
+        "doors": [
+          {
+            "axis": "x",
+            "at": 17.5,
+            "doorAt": 0,
+            "w": 2.6,
+            "bottom": 0.1,
+            "top": 2.26
+          },
+          {
+            "axis": "z",
+            "at": -15.25,
+            "doorAt": 0,
+            "w": 2.2,
+            "bottom": 0.1,
+            "top": 2.26
+          },
+          {
+            "axis": "z",
+            "at": 15.25,
+            "doorAt": 0,
+            "w": 2.2,
+            "bottom": 0.1,
+            "top": 2.26
+          }
+        ],
+        "suffah": {
+          "platformBottom": 0,
+          "platformTop": 0.45,
+          "postTop": 2.05,
+          "canopyBottom": 2.17,
+          "canopyTop": 2.23,
+          "posts": 4
+        },
+        "rooms": [
+          {
+            "x0": 15.25,
+            "x1": 19.55,
+            "z0": -6,
+            "z1": -2.1,
+            "roofTop": 3.02,
+            "doorTop": 1.98
+          },
+          {
+            "x0": 15.25,
+            "x1": 19.55,
+            "z0": -2,
+            "z1": 1.9,
+            "roofTop": 3.02,
+            "doorTop": 1.98
+          },
+          {
+            "x0": 15.25,
+            "x1": 19.55,
+            "z0": 2,
+            "z1": 5.9,
+            "roofTop": 3.02,
+            "doorTop": 1.98
+          },
+          {
+            "x0": 15.25,
+            "x1": 19.55,
+            "z0": 6,
+            "z1": 9.9,
+            "roofTop": 3.02,
+            "doorTop": 1.98
+          },
+          {
+            "x0": 15.25,
+            "x1": 19.55,
+            "z0": 10,
+            "z1": 13.9,
+            "roofTop": 3.02,
+            "doorTop": 1.98
+          },
+          {
+            "x0": 15.25,
+            "x1": 19.55,
+            "z0": -14,
+            "z1": -6.4,
+            "roofTop": 3.02,
+            "doorTop": 1.98
+          }
+        ],
+        "chamber": {
+          "closed": true,
+          "opening": false,
+          "x0": 15.25,
+          "x1": 19.75,
+          "z0": -14,
+          "z1": -6,
+          "height": 2.9
+        },
+        "qibla": {
+          "side": "s",
+          "at": -17.5,
+          "face": -17.015,
+          "width": 3,
+          "height": 2,
+          "recess": false,
+          "solidPanel": false
+        }
+      },
+      "parts": {
+        "floor": {
+          "vis": true,
+          "y": 0,
+          "sig": "120|-1501.9500"
+        },
+        "court": {
+          "vis": true,
+          "y": 0,
+          "sig": "24|-122.9000"
+        },
+        "halls": {
+          "vis": true,
+          "y": 0,
+          "sig": "48|-112.8000"
+        },
+        "trace": {
+          "vis": true,
+          "y": 0,
+          "sig": "96|-478.4800"
+        },
+        "wall-s": {
+          "vis": true,
+          "y": 0,
+          "sig": "408|-15503.5253"
+        },
+        "wall-n": {
+          "vis": true,
+          "y": 0,
+          "sig": "240|10269.8900"
+        },
+        "wall-w": {
+          "vis": true,
+          "y": 0,
+          "sig": "240|-4129.6500"
+        },
+        "wall-e": {
+          "vis": true,
+          "y": 0,
+          "sig": "240|3190.3500"
+        },
+        "arcade": {
+          "vis": true,
+          "y": 0,
+          "sig": "18176|44434.7948"
+        },
+        "chamber": {
+          "vis": true,
+          "y": 0,
+          "sig": "264|-976.8000"
+        },
+        "hujurat": {
+          "vis": true,
+          "y": 0,
+          "sig": "1440|40337.7999"
+        },
+        "suffah": {
+          "vis": true,
+          "y": 0,
+          "sig": "4144|107824.1685"
+        },
+        "palmtrunk": {
+          "vis": true,
+          "y": 0,
+          "sig": "364|-4489.8635"
+        },
+        "roof": {
+          "vis": true,
+          "y": 0,
+          "sig": "42192|194528.7610"
+        },
+        "misc": {
+          "vis": true,
+          "y": 0,
+          "sig": "264|-699.7201"
+        }
+      },
+      "chamber": {
+        "inside": false,
+        "at": [
+          44.22,
+          21.11,
+          37.2
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          0,
+          2.6,
+          3
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "detailChamber": {
+        "inside": false,
+        "at": [
+          3.8,
+          2.65,
+          4.49
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          0,
+          2.2,
+          -15.5
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "qiblaChamber": {
+        "inside": false,
+        "at": [
+          0,
+          1.97,
+          -13.31
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          0,
+          1.9,
+          -17.2
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "northDoorChamber": {
+        "inside": false,
+        "at": [
+          0,
+          1.97,
+          13.29
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          0,
+          1.9,
+          17.2
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "featureChamber": {
+        "inside": false,
+        "at": [
+          7.5,
+          2,
+          13.5
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          0,
+          1.6,
+          9.8
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "labelsVisible": [
+        "2 AH / 624 · the turning",
+        "the open courtyard (ṣaḥn)",
+        "the chambers (ḥujurāt)"
+      ],
+      "labelsExpectedMissing": [
+        "Q 2:144 · the qiblah turns to the Kaʿbah",
+        "the rectangle is unchanged · the south wall becomes the qibla"
+      ],
+      "honorifics": {
+        "ra": true,
+        "pbuh": true
+      },
+      "issues": [],
+      "consoleErrors": []
+    },
+    {
+      "era": 3,
+      "id": "enlargement",
+      "viewport": {
+        "id": "portrait",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "phaseT": 0.45,
+      "matchedPlate": "mosque/early-era3-portrait.jpg",
+      "detailPlate": "mosque/early-era3-detail-portrait.jpg",
+      "qiblaPlate": "mosque/early-era3-qibla-portrait.jpg",
+      "northDoorPlate": "mosque/early-era3-northdoor-portrait.jpg",
+      "featurePlate": "mosque/early-era3-suffah-portrait.jpg",
+      "camera": {
+        "fov": 52,
+        "aspect": 0.462,
+        "p": [
+          88.7,
+          38.8,
+          -66.3
+        ],
+        "l": [
+          -7.8,
+          2.7,
+          4.9
+        ],
+        "mode": "orbit",
+        "tgt": [
+          -7.8,
+          2.7,
+          4.9
+        ],
+        "r": 125,
+        "az": -0.64,
+        "pol": 1.28,
+        "goal": null,
+        "playing": false,
+        "limits": {
+          "polMin": 0.04,
+          "polMax": 1.545,
+          "rMin": 4,
+          "rMax": 125,
+          "pan": 160,
+          "yClear": 0.9
+        }
+      },
+      "cost": {
+        "calls": 24,
+        "tris": 188864,
+        "geoms": 50
+      },
+      "extents": [
+        -34.75,
+        15.25,
+        -17.5,
+        32.5
+      ],
+      "doors": {
+        "era": 3,
+        "total": 3,
+        "north": 1,
+        "east": 1,
+        "west": 1,
+        "south": 0
+      },
+      "early": {
+        "era": 3,
+        "id": "enlargement",
+        "columns": [
+          {
+            "x": -33.55,
+            "z": 23.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -33.55,
+            "z": 31.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -28.79,
+            "z": 23.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -28.79,
+            "z": 31.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -24.03,
+            "z": 23.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -24.03,
+            "z": 31.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -19.27,
+            "z": 23.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -19.27,
+            "z": 31.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -14.51,
+            "z": 23.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -14.51,
+            "z": 31.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -9.75,
+            "z": 23.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -9.75,
+            "z": 31.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -4.99,
+            "z": 23.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -4.99,
+            "z": 31.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -0.23,
+            "z": 23.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -0.23,
+            "z": 31.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": 4.53,
+            "z": 23.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": 4.53,
+            "z": 31.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": 9.29,
+            "z": 23.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": 9.29,
+            "z": 31.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": 14.05,
+            "z": 23.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": 14.05,
+            "z": 31.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -33.55,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -33.55,
+            "z": -10.5,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -33.55,
+            "z": -4.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -28.79,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -28.79,
+            "z": -10.5,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -28.79,
+            "z": -4.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -24.03,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -24.03,
+            "z": -10.5,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -24.03,
+            "z": -4.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -19.27,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -19.27,
+            "z": -10.5,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -19.27,
+            "z": -4.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -14.51,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -14.51,
+            "z": -10.5,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -14.51,
+            "z": -4.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -9.75,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -9.75,
+            "z": -10.5,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -9.75,
+            "z": -4.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -4.99,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -4.99,
+            "z": -10.5,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -4.99,
+            "z": -4.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -0.23,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -0.23,
+            "z": -10.5,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": -0.23,
+            "z": -4.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": 4.53,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": 4.53,
+            "z": -10.5,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": 4.53,
+            "z": -4.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": 9.29,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": 9.29,
+            "z": -10.5,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": 9.29,
+            "z": -4.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": 14.05,
+            "z": -16.3,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          },
+          {
+            "x": 14.05,
+            "z": -4.7,
+            "base": 0.1,
+            "top": 3.2,
+            "radius": 0.31
+          }
+        ],
+        "roof": [
+          {
+            "x0": -34.75,
+            "x1": 15.25,
+            "z0": 22.5,
+            "z1": 32.5,
+            "wallTop": 3.2,
+            "beamBottom": 3.2,
+            "beamTop": 3.38,
+            "deckBottom": 3.36,
+            "deckTop": 3.44,
+            "frondTop": 3.515,
+            "fringeTop": 3.38
+          },
+          {
+            "x0": -34.75,
+            "x1": 15.25,
+            "z0": -17.5,
+            "z1": -3.5,
+            "wallTop": 3.2,
+            "beamBottom": 3.2,
+            "beamTop": 3.38,
+            "deckBottom": 3.36,
+            "deckTop": 3.44,
+            "frondTop": 3.515,
+            "fringeTop": 3.38
+          }
+        ],
+        "doors": [
+          {
+            "axis": "x",
+            "at": 32.5,
+            "doorAt": 0,
+            "w": 2.6,
+            "bottom": 0.1,
+            "top": 2.76
+          },
+          {
+            "axis": "z",
+            "at": -34.75,
+            "doorAt": 0,
+            "w": 2.2,
+            "bottom": 0.1,
+            "top": 2.76
+          },
+          {
+            "axis": "z",
+            "at": 15.25,
+            "doorAt": 0,
+            "w": 2.2,
+            "bottom": 0.1,
+            "top": 2.76
+          }
+        ],
+        "suffah": {
+          "platformBottom": 0,
+          "platformTop": 0.45,
+          "postTop": 2.05,
+          "canopyBottom": 2.17,
+          "canopyTop": 2.23,
+          "posts": 4
+        },
+        "rooms": [
+          {
+            "x0": 15.25,
+            "x1": 19.55,
+            "z0": -6,
+            "z1": -2.1,
+            "roofTop": 3.02,
+            "doorTop": 1.98
+          },
+          {
+            "x0": 15.25,
+            "x1": 19.55,
+            "z0": -2,
+            "z1": 1.9,
+            "roofTop": 3.02,
+            "doorTop": 1.98
+          },
+          {
+            "x0": 15.25,
+            "x1": 19.55,
+            "z0": 2,
+            "z1": 5.9,
+            "roofTop": 3.02,
+            "doorTop": 1.98
+          },
+          {
+            "x0": 15.25,
+            "x1": 19.55,
+            "z0": 6,
+            "z1": 9.9,
+            "roofTop": 3.02,
+            "doorTop": 1.98
+          },
+          {
+            "x0": 15.25,
+            "x1": 19.55,
+            "z0": 10,
+            "z1": 13.9,
+            "roofTop": 3.02,
+            "doorTop": 1.98
+          },
+          {
+            "x0": 15.25,
+            "x1": 19.55,
+            "z0": -14,
+            "z1": -6.4,
+            "roofTop": 3.02,
+            "doorTop": 1.98
+          }
+        ],
+        "chamber": {
+          "closed": true,
+          "opening": false,
+          "x0": 15.25,
+          "x1": 19.75,
+          "z0": -14,
+          "z1": -6,
+          "height": 2.9
+        },
+        "qibla": {
+          "side": "s",
+          "at": -17.5,
+          "face": -17.015,
+          "width": 3,
+          "height": 2,
+          "recess": false,
+          "solidPanel": true
+        }
+      },
+      "parts": {
+        "floor": {
+          "vis": true,
+          "y": 0,
+          "sig": "120|-1420.9500"
+        },
+        "court": {
+          "vis": true,
+          "y": 0,
+          "sig": "24|119.1000"
+        },
+        "halls": {
+          "vis": true,
+          "y": 0,
+          "sig": "48|322.2000"
+        },
+        "trace": {
+          "vis": true,
+          "y": 0,
+          "sig": "192|-956.9599"
+        },
+        "wall-s": {
+          "vis": true,
+          "y": 0,
+          "sig": "264|-10952.8280"
+        },
+        "wall-n": {
+          "vis": true,
+          "y": 0,
+          "sig": "240|17856.3899"
+        },
+        "wall-w": {
+          "vis": true,
+          "y": 0,
+          "sig": "240|-7427.1500"
+        },
+        "wall-e": {
+          "vis": true,
+          "y": 0,
+          "sig": "240|4572.8500"
+        },
+        "arcade": {
+          "vis": true,
+          "y": 0,
+          "sig": "30672|136142.5465"
+        },
+        "chamber": {
+          "vis": true,
+          "y": 0,
+          "sig": "264|-976.8000"
+        },
+        "hujurat": {
+          "vis": true,
+          "y": 0,
+          "sig": "1440|40337.7999"
+        },
+        "suffah": {
+          "vis": true,
+          "y": 0,
+          "sig": "4144|252934.1685"
+        },
+        "palmtrunk": {
+          "vis": true,
+          "y": 0,
+          "sig": "364|-4306.8635"
+        },
+        "roof": {
+          "vis": true,
+          "y": 0,
+          "sig": "84216|886535.3937"
+        },
+        "misc": {
+          "vis": true,
+          "y": 0,
+          "sig": "264|-699.7201"
+        }
+      },
+      "chamber": {
+        "inside": false,
+        "at": [
+          88.66,
+          38.78,
+          -66.29
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          -7.8,
+          2.7,
+          4.9
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "detailChamber": {
+        "inside": false,
+        "at": [
+          3.8,
+          2.86,
+          4.99
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          0,
+          2.4,
+          -15.5
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "qiblaChamber": {
+        "inside": false,
+        "at": [
+          3.2,
+          1.99,
+          -13.2
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          0,
+          1.9,
+          -17.2
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "northDoorChamber": {
+        "inside": false,
+        "at": [
+          3,
+          1.99,
+          28.5
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          0,
+          1.9,
+          32.2
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "featureChamber": {
+        "inside": false,
+        "at": [
+          7.5,
+          2.1,
+          28.5
+        ],
+        "centre": [
+          17.5,
+          2,
+          -10
+        ],
+        "look": [
+          0,
+          1.7,
+          24.8
+        ],
+        "mode": "orbit",
+        "keepOut": 5
+      },
+      "labelsVisible": [
+        "7 AH / 628 · the enlargement",
+        "the chambers (ḥujurāt)",
+        "the burial chamber",
+        "the earlier footprint, traced on the floor"
+      ],
+      "labelsExpectedMissing": [],
+      "honorifics": {
+        "ra": true,
+        "pbuh": true
+      },
+      "issues": [],
+      "consoleErrors": []
+    }
+  ],
+  "summary": {
+    "rows": 6,
+    "cleanRows": 6,
+    "issues": [],
+    "checked": [
+      "era 1, 2, 3 desktop and portrait",
+      "matched phase plates",
+      "close detail plates",
+      "door count 3",
+      "chamber closed",
+      "plan extents",
+      "support/contact log",
+      "labels",
+      "honorifics",
+      "console errors"
+    ]
+  }
+}

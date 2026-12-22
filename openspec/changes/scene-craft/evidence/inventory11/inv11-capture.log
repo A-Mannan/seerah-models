@@ -1,0 +1,211 @@
+phase hijrah desk 1 / 8 night
+phase hijrah desk 2 / 8 cave
+phase hijrah desk 3 / 8 road
+phase hijrah desk 4 / 8 suraqah
+phase hijrah desk 5 / 8 tent
+phase hijrah desk 6 / 8 quba
+phase hijrah desk 7 / 8 entry
+phase hijrah desk 8 / 8 madinah
+close hijrah desk goats-thawr-close
+close hijrah desk goats-thawr-field
+close hijrah desk goats-umm-close
+close hijrah desk sheep-noon-close
+close hijrah desk sheep-noon-field
+close hijrah desk noon-vessels-close
+close hijrah desk umm-vessels-close
+phase hijrah phone 1 / 8 night
+phase hijrah phone 2 / 8 cave
+phase hijrah phone 3 / 8 road
+route failed hijrah attempt 1 CDP timeout: Runtime.evaluate
+route failed hijrah attempt 2 CDP timeout: Target.createTarget
+route UNRESOLVED after retry hijrah
+route failed badr attempt 1 CDP timeout: Target.createTarget
+route failed badr attempt 2 CDP timeout: Target.createTarget
+route UNRESOLVED after retry badr
+phase hijrah desk 1 / 8 night
+phase hijrah desk 2 / 8 cave
+phase hijrah desk 3 / 8 road
+phase hijrah desk 4 / 8 suraqah
+phase hijrah desk 5 / 8 tent
+phase hijrah desk 6 / 8 quba
+phase hijrah desk 7 / 8 entry
+phase hijrah desk 8 / 8 madinah
+close hijrah desk goats-thawr-close
+close hijrah desk goats-thawr-field
+close hijrah desk goats-umm-close
+close hijrah desk sheep-noon-close
+close hijrah desk sheep-noon-field
+close hijrah desk noon-vessels-close
+close hijrah desk umm-vessels-close
+phase hijrah phone 1 / 8 night
+phase hijrah phone 2 / 8 cave
+phase hijrah phone 3 / 8 road
+phase hijrah phone 4 / 8 suraqah
+phase hijrah phone 5 / 8 tent
+phase hijrah phone 6 / 8 quba
+phase hijrah phone 7 / 8 entry
+phase hijrah phone 8 / 8 madinah
+close hijrah phone goats-thawr-close
+close hijrah phone goats-thawr-field
+close hijrah phone goats-umm-close
+close hijrah phone sheep-noon-close
+close hijrah phone sheep-noon-field
+close hijrah phone noon-vessels-close
+close hijrah phone umm-vessels-close
+hijrah done phases 16 close 14 attempts 1
+phase badr desk 1 / 7 ground
+phase badr desk 2 / 7 duel
+phase badr desk 3 / 7 advance
+phase badr desk 4 / 7 clash
+phase badr desk 5 / 7 turn
+phase badr desk 6 / 7 rout
+phase badr desk 7 / 7 quiet
+close badr desk std-musab
+close badr desk std-pennants-walk
+close badr desk std-pennants-close
+phase badr phone 1 / 7 ground
+phase badr phone 2 / 7 duel
+phase badr phone 3 / 7 advance
+phase badr phone 4 / 7 clash
+phase badr phone 5 / 7 turn
+phase badr phone 6 / 7 rout
+phase badr phone 7 / 7 quiet
+close badr phone std-musab
+close badr phone std-pennants-walk
+close badr phone std-pennants-close
+badr done phases 14 close 6 attempts 1
+phase uhud desk 1 / 7 ground
+phase uhud desk 2 / 7 archers
+phase uhud desk 3 / 7 charge
+phase uhud desk 4 / 7 spoils
+phase uhud desk 5 / 7 flank
+phase uhud desk 6 / 7 turn
+phase uhud desk 7 / 7 reckoning
+close uhud desk std-musab-wing
+close uhud desk std-qcentre
+close uhud desk std-abddar
+close uhud desk std-raised
+close uhud desk tents-muslim
+close uhud desk tents-quraysh
+close uhud desk palms
+phase uhud phone 1 / 7 ground
+phase uhud phone 2 / 7 archers
+phase uhud phone 3 / 7 charge
+phase uhud phone 4 / 7 spoils
+phase uhud phone 5 / 7 flank
+phase uhud phone 6 / 7 turn
+phase uhud phone 7 / 7 reckoning
+close uhud phone std-musab-wing
+close uhud phone std-qcentre
+close uhud phone std-abddar
+close uhud phone std-raised
+close uhud phone tents-muslim
+close uhud phone tents-quraysh
+close uhud phone palms
+uhud done phases 14 close 14 attempts 1
+phase khandaq desk 1 / 7 ground
+phase khandaq desk 2 / 7 trench
+phase khandaq desk 3 / 7 siege
+phase khandaq desk 4 / 7 crossing
+phase khandaq desk 5 / 7 covenant
+phase khandaq desk 6 / 7 storm
+phase khandaq desk 7 / 7 reckoning
+close khandaq desk tents-camp
+close khandaq desk tents-storm
+close khandaq desk palms
+phase khandaq phone 1 / 7 ground
+phase khandaq phone 2 / 7 trench
+phase khandaq phone 3 / 7 siege
+phase khandaq phone 4 / 7 crossing
+phase khandaq phone 5 / 7 covenant
+phase khandaq phone 6 / 7 storm
+phase khandaq phone 7 / 7 reckoning
+close khandaq phone tents-camp
+close khandaq phone tents-storm
+close khandaq phone palms
+khandaq done phases 14 close 6 attempts 1
+phase khaybar desk 1 / 6 ground
+phase khaybar desk 2 / 6 march
+phase khaybar desk 3 / 6 forts
+phase khaybar desk 4 / 6 qamus
+phase khaybar desk 5 / 6 duel
+phase khaybar desk 6 / 6 reckoning
+close khaybar desk std-champions
+close khaybar desk std-fortflags
+phase khaybar phone 1 / 6 ground
+phase khaybar phone 2 / 6 march
+phase khaybar phone 3 / 6 forts
+phase khaybar phone 4 / 6 qamus
+phase khaybar phone 5 / 6 duel
+phase khaybar phone 6 / 6 reckoning
+close khaybar phone std-champions
+close khaybar phone std-fortflags
+khaybar done phases 12 close 4 attempts 1
+phase mutah desk 1 / 7 ground
+phase mutah desk 2 / 7 march
+phase mutah desk 3 / 7 field
+phase mutah desk 4 / 7 standards
+phase mutah desk 5 / 7 swords
+phase mutah desk 6 / 7 withdrawal
+phase mutah desk 7 / 7 reckoning
+close mutah desk tents-muslim
+close mutah desk well-village
+phase mutah phone 1 / 7 ground
+phase mutah phone 2 / 7 march
+phase mutah phone 3 / 7 field
+phase mutah phone 4 / 7 standards
+phase mutah phone 5 / 7 swords
+phase mutah phone 6 / 7 withdrawal
+phase mutah phone 7 / 7 reckoning
+close mutah phone tents-muslim
+close mutah phone well-village
+mutah done phases 14 close 4 attempts 1
+phase makkah desk 1 / 8 city
+phase makkah desk 2 / 8 truce
+phase makkah desk 3 / 8 camp
+phase makkah desk 4 / 8 entry
+phase makkah desk 5 / 8 khandama
+phase makkah desk 6 / 8 house
+phase makkah desk 7 / 8 call
+phase makkah desk 8 / 8 road
+close makkah desk std-hajun
+close makkah desk std-safa
+close makkah desk std-breach
+close makkah desk std-roof-adhan
+close makkah desk tents-meeting
+close makkah desk well-zamzam
+close makkah desk palms
+close makkah desk camp-clutter
+phase makkah phone 1 / 8 city
+phase makkah phone 2 / 8 truce
+phase makkah phone 3 / 8 camp
+phase makkah phone 4 / 8 entry
+phase makkah phone 5 / 8 khandama
+phase makkah phone 6 / 8 house
+phase makkah phone 7 / 8 call
+phase makkah phone 8 / 8 road
+close makkah phone std-hajun
+close makkah phone std-safa
+close makkah phone std-breach
+close makkah phone std-roof-adhan
+close makkah phone tents-meeting
+close makkah phone well-zamzam
+close makkah phone palms
+close makkah phone camp-clutter
+makkah done phases 16 close 16 attempts 1
+route failed hunayn attempt 1 CDP timeout: Page.captureScreenshot
+route failed hunayn attempt 2 CDP timeout: Page.captureScreenshot
+route UNRESOLVED after retry hunayn
+phase masjid desk 1 / 11 first
+phase masjid desk 2 / 11 turning
+phase masjid desk 3 / 11 enlargement
+phase masjid desk 4 / 11 umar
+phase masjid desk 5 / 11 uthman
+phase masjid desk 6 / 11 umayyad
+phase masjid desk 7 / 11 abbasid
+phase masjid desk 8 / 11 dome
+phase masjid desk 9 / 11 ottoman
+phase masjid desk 10 / 11 saudi
+phase masjid desk 11 / 11 present
+close masjid desk present-wide-authored
+close masjid desk present-dome-authored
