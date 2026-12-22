@@ -616,7 +616,7 @@
     var gallopTimes = times5(kind === 'horse' ? .68 : .62);
     var idlePos = [bodyRest, [0, S.bodyY - .006, 0], [0, S.bodyY - .002, 0], [0, S.bodyY - .006, 0], bodyRest];
     var walkPos = [bodyRest, [0, S.bodyY - .018, 0], [0, S.bodyY - .004, 0], [0, S.bodyY - .018, 0], bodyRest];
-    var gallopPos = [[0, S.bodyY - .02, 0], [0, S.bodyY - .05, 0], [0, S.bodyY - .015, 0], [0, S.bodyY - .05, 0], [0, S.bodyY - .02, 0]];
+    var gallopPos = [[0, S.bodyY - .08, 0], [0, S.bodyY - .11, 0], [0, S.bodyY - .075, 0], [0, S.bodyY - .11, 0], [0, S.bodyY - .08, 0]];
     var clips = [
       addClip('idle', 4.2, [
         quatTrack(names.neck, idleTimes, idleNeck),
@@ -1256,10 +1256,9 @@
      fetlock extension every pace needs; contact stays on the terrain. */
   function poseLeg(rec, L, dz, lift, root, body) {
     var S = rec.template.spec;
-    var cy = Math.cos(root.rotation.y), sy = Math.sin(root.rotation.y);
     var hx = L.x, hz = L.z;
-    var fx = root.position.x + hx * cy + (hz + dz) * sy;
-    var fz = root.position.z - hx * sy + (hz + dz) * cy;
+    var targetWorld = root.localToWorld(v(hx, 0, hz + dz));
+    var fx = targetWorld.x, fz = targetWorld.z;
     var gy = rec._heightAt ? rec._heightAt(fx, fz) : 0;
     var pad = S.leg.pad;
     var target = body.worldToLocal(v(fx, gy + pad + (lift || 0), fz));
@@ -1302,19 +1301,30 @@
     var x = st.x || 0, z = st.z || 0;
     var root = rec.root;
     var heading = st.heading === undefined ? 0 : st.heading;
+    var terrainPitch = 0;
     if (!st.local) {
-      root.position.set(x, (st.heightAt ? st.heightAt(x, z) : 0), z);
-      root.rotation.y = heading;
+      var groundY = st.heightAt ? st.heightAt(x, z) : 0;
+      root.position.set(x, groundY, z);
+      if (st.heightAt) {
+        var forwardX = Math.sin(heading), forwardZ = Math.cos(heading);
+        var aheadY = st.heightAt(x + forwardX * 1.05, z + forwardZ * 1.05);
+        var behindY = st.heightAt(x - forwardX * 1.05, z - forwardZ * 1.05);
+        terrainPitch = Math.atan2(aheadY - behindY, 2.10);
+      }
+      root.rotation.set(-terrainPitch, heading, 0);
     }
     var time = st.time || 0, distance = st.distance || 0, speed = st.speed || 0;
+    var reduced = !!st.reducedMotion;
     var isRest = st.clip === 'kneel' || st.clip === 'sink' || st.clip === 'rest';
-    var clipName = st.clip || (speed > .04 ? (speed > 1.5 ? 'gallop' : 'walk') : 'idle');
+    var moving = speed > .04 && !isRest && !reduced;
+    var clipName = st.clip || (reduced ? 'idle' : (moving ? (speed > 1.5 ? 'gallop' : 'walk') : 'idle'));
     if (!rec.actions[clipName]) clipName = 'idle';
+    var runGait = clipName === 'gallop' || clipName === 'run';
     setClip(rec, clipName);
-    var stride = speed > 1.5 ? S.leg.gallop : S.leg.stride;
-    var moving = speed > .04 && !isRest;
+    var stride = runGait ? S.leg.gallop : S.leg.stride;
     var mixTime;
-    if (isRest) mixTime = rec.actions[clipName].getClip().duration;
+    if (reduced) mixTime = (rec.actions[clipName].getClip().duration || 1) * .18;
+    else if (isRest) mixTime = rec.actions[clipName].getClip().duration;
     else if (moving) mixTime = (distance / stride) * (rec.actions[clipName].getClip().duration || 1);
     else mixTime = time * (clipName === 'idle' ? .19 : .35);
     rec.mixer.setTime(mixTime);
@@ -1338,9 +1348,9 @@
     } else {
       var phase = moving ? distance / stride : time * .10;
       var offsets = rec.kind === 'horse'
-        ? (speed > 1.5 ? { HL: 0, HR: .12, FL: .45, FR: .57 } : { HL: 0, FL: .25, HR: .5, FR: .75 })
+        ? (runGait ? { HL: 0, HR: .12, FL: .45, FR: .57 } : { HL: 0, FL: .25, HR: .5, FR: .75 })
         : { HL: 0, FL: .025, HR: .5, FR: .525 };
-      var duty = rec.kind === 'horse' ? (speed > 1.5 ? .36 : .62) : .64;
+      var duty = rec.kind === 'horse' ? (runGait ? .36 : .62) : (runGait ? .40 : .64);
       Object.keys(rec.legs).forEach(function (ln) {
         var L = rec.legs[ln];
         var p = (phase + (offsets[ln] || 0)) % 1;
@@ -1353,12 +1363,12 @@
         } else {
           var u = (p - duty) / (1 - duty);
           dz = stride * duty * (-.5 + u);
-          lift = Math.sin(Math.PI * u) * (speed > 1.5 ? .14 : .060);
+          lift = Math.sin(Math.PI * u) * (runGait ? .14 : .060);
         }
         rec.contacts.push(Object.assign({ leg: ln }, poseLeg(rec, L, dz, lift, root, rec.body)));
       });
     }
-    rec.state = { time: time, distance: distance, speed: speed, clip: clipName, x: x, z: z, heading: heading };
+    rec.state = { time: time, distance: distance, speed: speed, clip: clipName, x: x, z: z, heading: heading, terrainPitch: terrainPitch, reducedMotion: reduced };
     if (rec.rider && rec.reins && rec.reins.length === 2) {
       var anchors = rec.bridle.anchors;
       [anchors.L, anchors.R].forEach(function (anchor, i) {
@@ -1398,6 +1408,7 @@
       bones: rec.mesh.skeleton.bones.length,
       clips: Object.keys(rec.actions), active: rec.active,
       time: +(s.time || 0).toFixed(4), distance: +(s.distance || 0).toFixed(4), speed: +(s.speed || 0).toFixed(3),
+      terrainPitch: +(s.terrainPitch || 0).toFixed(5),
       contacts: rec.contacts, reachedAll: reached, maxContactErr: +maxErr.toFixed(4),
       rest: rec.active === 'kneel' || rec.active === 'sink' || rec.active === 'rest',
       rider: !!rec.rider, tack: !!rec.tack, reins: rec.reins ? rec.reins.length : 0,
@@ -1435,7 +1446,7 @@
     horse: {
       targetLength: 2.45,
       contactRadius: .12,
-      hide: ['Object_21', 'Object_18'],
+      hide: ['Object_21', 'Object_18', 'Object_19'],
       seatBones: ['Spine.002_05', 'Spine.003_020', 'Spine.001_04'],
       packBones: ['Spine.002_05', 'Spine.003_020'],
       headBone: 'Head_024',
@@ -1921,7 +1932,8 @@
       if (sole.getWorldPosition(new T.Vector3()).distanceTo(target) < .006) break;
     }
     var endError = sole.getWorldPosition(new T.Vector3()).distanceTo(target);
-    rec.contactCorrection = rec.contactCorrection || { attempted:0, corrected:0, failed:0, maxError:0 };
+    rec.contactCorrection = rec.contactCorrection || { attempted:0, corrected:0, failed:0, maxError:0, feet:{} };
+    if (!rec.contactCorrection.feet) rec.contactCorrection.feet = {};
     rec.contactCorrection.attempted++;
     rec.contactCorrection.maxError = Math.max(rec.contactCorrection.maxError, +startError.toFixed(4));
     if (endError < .025) rec.contactCorrection.corrected++;
@@ -1929,11 +1941,10 @@
     return { attempted:true, startError:+startError.toFixed(4), error:+endError.toFixed(4), corrected:endError < .025 };
   }
 
-  /* Rejected default: the per-leg IK solve below was measured on the bench and
-     made stance slip worse (walk 0.248 m -> 0.361 m, gallop 1.074 m -> 1.316 m)
-     because the selected clips' front and hind stance excursions differ by up
-     to 5.6x. It stays opt-in for further experimentation and must not be
-     enabled to hide a contact defect. Evidence: evidence/mount-horse-slip-probe.json */
+  /* Rejected default: current-sole IK does not repair the imported clips.
+     Corrected world-space probes measure horse walk 0.2706 m -> 0.2853 m and
+     gallop 0.7686 m -> 0.9558 m of stance travel, with solver failures. It
+     stays opt-in and off. Evidence: evidence/mount-horse-slip-probe.json */
   function poseImportedContact(rec, st, cycle, clipName) {
     rec.contactCorrection = null;
     if (st.correctContact !== true) return;
@@ -2129,15 +2140,19 @@
     rootTop.y -= rider.originLift || 0;
     rider.group.position.copy(rootTop);
     rider.group.updateMatrixWorld(true);
-    /* A rein from the right hand to the bridle node, rebuilt every pose. */
-    var reinGeo = new T.BufferGeometry().setFromPoints([new T.Vector3(), new T.Vector3()]);
-    var rein = new T.Line(reinGeo, new T.LineBasicMaterial({ color: 0x3a2b1c }));
-    rein.name = 'Rider.Rein';
-    rein.frustumCulled = false;
-    rein.userData.keep = true;
-    rein.userData.dynamicRoot = true;
-    rec.root.add(rein);
+    /* Two dark leather reins, one per hand and bit ring. The right-hand line
+       remains rider.rein for compatibility with the original probe. */
+    var reinMaterial = new T.LineBasicMaterial({ color:new T.Color(0x3a2b1c).convertSRGBToLinear() });
+    function makeRein(name) {
+      var line = new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(),new T.Vector3()]),reinMaterial);
+      line.name = name; line.frustumCulled = false; line.userData.keep = true; line.userData.dynamicRoot = true;
+      rec.root.add(line); return line;
+    }
+    var rein = makeRein('Rider.Rein.R'), reinL = makeRein('Rider.Rein.L');
     rider.rein = rein;
+    rider.reinL = reinL;
+    rider.reins = [rein,reinL];
+    rider.reinMaterial = reinMaterial;
     rider.saddleTop = found;
     rec.rider = rider;
     /* the source's Metal bit belongs to the rejected stretched rein geometry;
@@ -2317,48 +2332,54 @@
   function updateImportedReins(rec) {
     var rider = rec.rider;
     if (!rider || !rider.rein) return null;
-    var bridle = rec.bit ? (rec.bit.group.getObjectByName('Bridle.Bit.Ring.R') || rec.bit.group) : rec.attachments.head;
-    if (!bridle) return null;
-    var a = rider.handR.getWorldPosition(new T.Vector3());
-    var b = bridle.getWorldPosition(new T.Vector3());
-    var localA = rec.root.worldToLocal(a.clone());
-    var localB = rec.root.worldToLocal(b.clone());
-    /* A straight hand-to-bit chord cuts through the neck. Lift the middle of
-       the rein over the neck's near face so it reads as a rein, not a wire
-       buried in the animal. */
-    var mid = localA.clone().lerp(localB, .45);
-    /* along the near side of the neck, below the mane, not over the crest;
-       the seat sits lower than the old rider, so the chord needs more stand-off
-       to clear the cheek */
-    mid.x += .29; mid.y += .06;
-    /* The bit sits on the head's centreline, so a two-control curve still
-       enters the cheek on its last stretch. A third control just short of the
-       bit holds the rein outboard until it turns in. */
-    var near = localB.clone().add(new T.Vector3(.20, .025, -.04));
-    var N = 14, pts = [];
-    for (var i = 0; i <= N; i++) {
-      var t = i / N, u = 1 - t;
-      var w0 = u*u*u, w1 = 3*u*u*t, w2 = 3*u*t*t, w3 = t*t*t;
-      pts.push(new T.Vector3(
-        w0*localA.x + w1*mid.x + w2*near.x + w3*localB.x,
-        w0*localA.y + w1*mid.y + w2*near.y + w3*localB.y,
-        w0*localA.z + w1*mid.z + w2*near.z + w3*localB.z));
+    var sides = [
+      { key:'R', hand:rider.handR, line:rider.rein, sign:1 },
+      { key:'L', hand:rider.handL, line:rider.reinL, sign:-1 }
+    ];
+    rider.reinLengths = {};
+    for (var s = 0; s < sides.length; s++) {
+      var side = sides[s];
+      if (!side.hand || !side.line) continue;
+      var bridle = rec.bit ? (rec.bit.group.getObjectByName('Bridle.Bit.Ring.' + side.key) || rec.bit.group) : rec.attachments.head;
+      if (!bridle) continue;
+      var a = side.hand.getWorldPosition(new T.Vector3());
+      var b = bridle.getWorldPosition(new T.Vector3());
+      var localA = rec.root.worldToLocal(a.clone());
+      var localB = rec.root.worldToLocal(b.clone());
+      /* Stand off along the corresponding cheek, then let the middle fall a
+         little under gravity. The last control turns into the mouth corner
+         instead of leaving a taut wire at the front of the nose. */
+      var mid = localA.clone().lerp(localB,.42);
+      mid.x += side.sign * .24; mid.y -= .055;
+      var near = localB.clone().add(new T.Vector3(side.sign * .14,.018,-.035));
+      var N = 14, pts = [], curveLength = 0;
+      for (var i = 0; i <= N; i++) {
+        var t = i / N, u = 1 - t;
+        var w0 = u*u*u, w1 = 3*u*u*t, w2 = 3*u*t*t, w3 = t*t*t;
+        var point = new T.Vector3(
+          w0*localA.x + w1*mid.x + w2*near.x + w3*localB.x,
+          w0*localA.y + w1*mid.y + w2*near.y + w3*localB.y,
+          w0*localA.z + w1*mid.z + w2*near.z + w3*localB.z);
+        if (pts.length) curveLength += point.distanceTo(pts[pts.length-1]);
+        pts.push(point);
+      }
+      side.line.geometry.setFromPoints(pts);
+      rider.reinLengths[side.key] = +curveLength.toFixed(5);
     }
-    var geo = rider.rein.geometry;
-    geo.setFromPoints(pts);
-    rider.reinLength = +a.distanceTo(b).toFixed(5);
+    rider.reinLength = rider.reinLengths.R === undefined ? null : rider.reinLengths.R;
     return rider.reinLength;
   }
 
-  /* A neutral metal bit, not a period reconstruction. Placed at the mouth
-     from the measured deformed muzzle (y 1.49, z 1.12) and parented to the
-     head bone so animation moves it with the mouth, not with world pitch. */
+  /* A neutral metal bit, not a period reconstruction. Deformed idle geometry
+     places the lip band at y 1.51–1.64 and z 1.10–1.20; the bar centre below
+     is inside that band at z 1.105, with ±0.09 rings just outside the corners.
+     The head-bone parent carries the small assembly through the clip. */
   function createHorseBit(rec) {
     if (rec.bit || !rec.attachments.head) return rec.bit || null;
     var head = rec.attachments.head;
     rec.root.updateMatrixWorld(true);
     head.updateMatrixWorld(true);
-    var mouthRoot = new T.Vector3(0, 1.49, 1.12);
+    var mouthRoot = new T.Vector3(0, 1.552, 1.105);
     var mouthWorld = rec.root.localToWorld(mouthRoot.clone());
     var group = new T.Group();
     group.name = 'Bridle.Bit';
@@ -2366,22 +2387,26 @@
     group.userData.dynamicRoot = true;
     head.add(group);
     group.position.copy(head.worldToLocal(mouthWorld));
+    /* Geometry is authored in root axes (X across the mouth). Convert that
+       frame into the current head-bone frame; parenting then carries the whole
+       mouth assembly with the animation without twisting the rings. */
+    group.quaternion.copy(head.getWorldQuaternion(new T.Quaternion()).invert().multiply(rec.root.getWorldQuaternion(new T.Quaternion())));
     var metal = new T.MeshStandardMaterial({
-      color:new T.Color(0x8c8b83).convertSRGBToLinear(), metalness:.65, roughness:.38
+      color:new T.Color(0x6f706a).convertSRGBToLinear(), metalness:.55, roughness:.48
     });
     metal.name = 'Private bit metal';
-    var bar = new T.Mesh(new T.CylinderGeometry(.010, .010, .23, 8), metal);
+    var bar = new T.Mesh(new T.CylinderGeometry(.007, .007, .19, 8), metal);
     bar.rotation.z = Math.PI / 2;
     group.add(bar);
     [-1, 1].forEach(function (side) {
-      var ring = new T.Mesh(new T.TorusGeometry(.041, .007, 6, 12), metal);
-      ring.position.x = side * .11;
+      var ring = new T.Mesh(new T.TorusGeometry(.030, .0045, 6, 12), metal);
+      ring.position.x = side * .09;
       ring.rotation.y = Math.PI / 2;
       ring.name = side < 0 ? 'Bridle.Bit.Ring.L' : 'Bridle.Bit.Ring.R';
       group.add(ring);
     });
     group.traverse(function (o) { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-    rec.bit = { group:group, metal:metal };
+    rec.bit = { group:group, metal:metal, mouthRoot:mouthRoot.toArray(), ringRadius:.030 };
     return rec.bit;
   }
 
@@ -2405,6 +2430,9 @@
       seatWorld: rel(seatWorld), handR: rel(handR), handL: rel(handL),
       handSpread: +handR.distanceTo(handL).toFixed(5),
       reinLength: rider.reinLength === undefined ? null : rider.reinLength,
+      reinLengths:rider.reinLengths || null,
+      reinCount:rider.reins ? rider.reins.length : (rider.rein ? 1 : 0),
+      bit:rec.bit ? { mouthRoot:rec.bit.mouthRoot, ringRadius:rec.bit.ringRadius } : null,
       groupLocal: rider.group.position.toArray().map(function (n) { return +n.toFixed(5); }),
       parent: rider.group.parent ? rider.group.parent.name : null,
       rootName: rec.root.name, seatLocal: rider.seatLocal || null
@@ -2423,6 +2451,11 @@
     rec.state = { time:time, distance:distance, speed:speed, x:x, z:z,
       heading:st.heading || 0, clip:st.clip || null, reducedMotion:reduced };
     var clipName = chooseImportedClipName(rec, st.clip || (moving ? (speed > 1.5 ? 'gallop' : 'walk') : 'idle'));
+    /* a standing horse must stand square on four hooves. The imported idle clip
+       cocks the right fore leg forward; a still frame of the walk cycle at
+       phase .85 is a square four-hoof stance, so standing uses that frame. */
+    var standing = !moving && !isRest && !reduced && (clipName === 'idle' || clipName === rec.spec.clips.idle) && st.standFrame !== false && rec.actions[rec.spec.clips.walk];
+    if (standing) clipName = rec.spec.clips.walk;
     var action = setImportedClip(rec, clipName);
     var duration = action.getClip().duration || 1;
     var measuredCycle = strideForImportedClip(rec, clipName);
@@ -2431,6 +2464,7 @@
     if (reduced) clipTime = rec.clipOffset + duration * .18;
     else if (moving && cycle > 0) clipTime = rec.clipOffset + (distance / cycle) * duration;
     else if (isRest) clipTime = rec.clipOffset + duration * .42;
+    else if (standing) clipTime = rec.clipOffset + duration * .85;
     else clipTime = rec.clipOffset + time * (rec.spec.idleRate || .18);
     clipTime = ((clipTime % duration) + duration) % duration;
     action.time = clipTime;
@@ -2465,6 +2499,30 @@
     }
     rec.groundLift = +groundLift.toFixed(5);
     poseImportedContact(rec, st, cycle, clipName);
+    /* A standing horse must stand on all four hooves. The imported idle clip
+       carries one front leg cocked forward; left alone the right front hoof
+       hovers above the sand. When the animal is not moving and not resting,
+       solve each sole straight down to its ground and release the cocked
+       leg. Never runs while walking/galloping (contact correction owns that). */
+    if (!moving && !isRest && !reduced && (clipName === 'idle' || clipName === rec.spec.clips.idle) && st.plantIdle !== false && rec.soles) {
+      /* stand all four hooves squarely under their hips: the imported idle
+         clip cocks the right fore leg forward. Solve each leg down to the
+         ground directly under its own hip joint, not under the cocked hoof. */
+      Object.keys(rec.soles).forEach(function (leg) {
+        var sole = rec.soles[leg];
+        var foot = rec.attachments.contacts[leg];
+        var hip = foot ? foot.parent : null;
+        for (var hk = 0; hk < 3 && hip && hip.parent && hip.parent.isBone; hk++) hip = hip.parent;
+        var sp0 = sole.getWorldPosition(new T.Vector3());
+        var hipP = hip ? hip.getWorldPosition(new T.Vector3()) : sp0.clone();
+        var target = new T.Vector3(hipP.x, typeof st.heightAt === 'function' ? st.heightAt(hipP.x, hipP.z) : 0, hipP.z);
+        for (var pk = 0; pk < 24; pk++) {
+          var pres = solveImportedLeg(rec, leg, target);
+          if (!pres || !pres.attempted || pres.error < .006) break;
+        }
+      });
+      rec.root.updateMatrixWorld(true);
+    }
     rec.root.updateMatrixWorld(true);
     rec.contacts = [];
     rec._heightAt = st.heightAt;

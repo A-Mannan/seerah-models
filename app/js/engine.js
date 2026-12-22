@@ -1676,8 +1676,9 @@
      same code and model as the 3v3 champions and the ʿarīsh guard. Frames are
      baked once per kit and instanced (one InstancedMesh per frame). */
   var FIG_FRAME_CACHE = {};
-  function figureFrames(kit) {
-    if (FIG_FRAME_CACHE[kit]) return FIG_FRAME_CACHE[kit];
+  function figureFrames(kit, unarmed) {
+    var cacheKey = kit + (unarmed ? ':idle' : '');
+    if (FIG_FRAME_CACHE[cacheKey]) return FIG_FRAME_CACHE[cacheKey];
     if (!window.FIGURE || !FIGURE.make || !FIGURE.pose || !FIGURE.bakeRig) return null;
     var fig = FIGURE.make({ kit: kit });
     var flat = function () { return 0; };
@@ -1687,6 +1688,13 @@
       var g = b.geometry || b;
       g.computeVertexNormals();
       return g;
+    }
+    if (unarmed) {
+      /* the peaceful crowds (Qubāʾ, Madīnah's welcome) are the same crafted
+         FIGURE with no equipment: one idle frame, not a soldier's pose */
+      var idle = { idle: [bake('idle', 0, 0)], N: 1, BOW_N: 1, unarmed: true };
+      FIG_FRAME_CACHE[cacheKey] = idle;
+      return idle;
     }
     var N = 6, BOW_N = 8;
     /* every frame carries the weapon: stand frames are the combat rest pose
@@ -1708,12 +1716,12 @@
     for (var bi2 = 0; bi2 < BOW_N; bi2++) out.bow.push(bake('bow', (bi2 / BOW_N) * 2.4, 0));
     out.N = N;
     out.BOW_N = BOW_N;
-    FIG_FRAME_CACHE[kit] = out;
+    FIG_FRAME_CACHE[cacheKey] = out;
     return out;
   }
   function updateFigureCrowd(M, env, anchorX, anchorZ, now, gaitPh, march, fight, disp, enemyFront) {
     var B = M.figBatches, N = B.N, BOW_N = B.BOW_N || 8;
-    var acts = ['standSword', 'standSpear', 'standBow', 'walkSword', 'walkSpear', 'walkBow', 'sword', 'spear', 'bow'];
+    var acts = M.unarmed ? ['idle'] : ['standSword', 'standSpear', 'standBow', 'walkSword', 'walkSpear', 'walkBow', 'sword', 'spear', 'bow'];
     var a, k;
     for (a = 0; a < acts.length; a++) {
       var list = B[acts[a]];
@@ -1827,7 +1835,9 @@
       }
       var manX = px, manZ = pz;
       var act, fi;
-      if (march > 0.01 && fight < 0.5) {
+      if (M.unarmed) {
+        act = 'idle'; fi = 0;
+      } else if (march > 0.01 && fight < 0.5) {
         /* advancing / routing: the men walk with their weapons carried */
         act = rec.bow ? 'walkBow' : (rec.sw ? 'walkSword' : 'walkSpear');
         var wp = (sqPhase[rec.s] + rec.fp / (Math.PI * 2)) % 1;
@@ -2118,12 +2128,15 @@
       /* the sword slots: exactly the men who draw one — nothing more */
       var swords = new THREE.InstancedMesh(swordGeo, new THREE.MeshLambertMaterial({ vertexColors: true }), swIdx);
       swords.castShadow = castCrowd;
+      var unarmed = !!opts.unarmed;
       var figBatches = null;
-      try { figBatches = window.FIGURE ? figureFrames(side ? 'mailed' : 'none') : null; } catch (e) { figBatches = null; }
+      try { figBatches = window.FIGURE ? figureFrames(side ? 'mailed' : 'none', unarmed) : null; } catch (e) { figBatches = null; }
       if (figBatches) {
         var figMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.96, metalness: 0, flatShading: true, side: THREE.DoubleSide });
-        var batches = { standSword: [], standSpear: [], standBow: [], walkSword: [], walkSpear: [], walkBow: [], sword: [], spear: [], bow: [], N: figBatches.N, BOW_N: figBatches.BOW_N };
-        ['standSword', 'standSpear', 'standBow', 'walkSword', 'walkSpear', 'walkBow', 'sword', 'spear', 'bow'].forEach(function (act) {
+        var acts = unarmed ? ['idle'] : ['standSword', 'standSpear', 'standBow', 'walkSword', 'walkSpear', 'walkBow', 'sword', 'spear', 'bow'];
+        var batches = { N: figBatches.N, BOW_N: figBatches.BOW_N };
+        acts.forEach(function (act) { batches[act] = []; });
+        acts.forEach(function (act) {
           figBatches[act].forEach(function (geo, fi) {
             var im = new THREE.InstancedMesh(geo, figMat, count);
             im.frustumCulled = false;
@@ -2148,7 +2161,7 @@
       /* flipFront: the kit offsets (front shields, helm rack, sword) were
          authored on Badr's axis, enemy at -z. A scene whose enemy stands on
          +z flips the front so the shield wall faces its actual enemy. */
-      var M = { men: men, legsL: legsL, legsR: legsR, spears: spears, arms: arms, swords: swords, shields: shields, rims: rims, helms: helms, shieldsPer: shieldsPer, sq: sq, recs: recs, blocks: blocks, h: h, side: side, lite: lite, flipFront: !!opts.flipFront, full: false, /* sheathe on the first calm pass: fresh instances sit at identity */ swordsDrawn: true, figBatches: batches, heightAt: opts.heightAt || null,
+      var M = { men: men, legsL: legsL, legsR: legsR, spears: spears, arms: arms, swords: swords, shields: shields, rims: rims, helms: helms, shieldsPer: shieldsPer, sq: sq, recs: recs, blocks: blocks, h: h, side: side, lite: lite, flipFront: !!opts.flipFront, full: false, /* sheathe on the first calm pass: fresh instances sit at identity */ swordsDrawn: true, figBatches: batches, unarmed: unarmed, heightAt: opts.heightAt || null,
         hipY: FIGC ? FIGC.hipY : 0.56, shY: FIGC ? FIGC.shY : 1.16, legX: FIGC ? FIGC.legX : 0.08, armX: FIGC ? FIGC.armX : 0.185, figCrowd: !!FIGC };
       if (FIGC) helms.visible = false; /* helm rack balls read as eggs at the front rank */
       MASS.push(M);

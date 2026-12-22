@@ -30,6 +30,7 @@
       city: { en: 'Madinah', ur: 'مدینہ', x: 246, y: 232, anchor: 'end' }, hitW: 142 },
     { key: 'makkah',  x: 280, y: 492, lx: 292, ly: 530, lead: 'M282,496 L289,520', en: 'Makkah',  ar: 'مكة',    ur: 'مکہ' },
     { key: 'hunayn',  x: 312, y: 476, lx: 330, ly: 462, lead: 'M318,470 L326,464', en: 'Hunayn', ar: 'حنين', ur: 'حنین' },
+    { key: 'kaaba',   x: 256, y: 500, lx: 176, ly: 502, lead: 'M248,500 L232,501', en: 'The Kaaba', ar: 'الكعبة', ur: 'کعبہ' },
     { key: 'mutah',   x: 790, y: 120, lx: 804, ly: 116, en: 'Muʿtah', ar: 'مؤتة',   ur: 'مؤتہ', inset: true }
   ];
 
@@ -43,6 +44,7 @@
     masjid:  { cx: 268, cy: 242, s: 2.3 },
     makkah:  { cx: 292, cy: 486, s: 2.4 },
     hunayn:  { cx: 300, cy: 482, s: 2.8 },
+    kaaba:   { cx: 268, cy: 492, s: 2.7 },
     mutah:   { cx: 786, cy: 126, s: 2.7 }
   };
 
@@ -69,6 +71,10 @@
       ' data-en="' + en + '" data-ur="' + ur + '">' + en + '</text>';
   }
 
+  /* every field but Badr, Hijrah and the Kaaba is locked while the lane is rebuilt */
+  var LOCKED_FIELDS = ['uhud', 'khandaq', 'khaybar', 'mutah', 'makkah', 'hunayn', 'masjid'];
+  FIELDS.forEach(function (f) { f.locked = LOCKED_FIELDS.indexOf(f.key) >= 0; });
+
   function fieldMarker(f, link) {
     var lx = f.lx === undefined ? f.x + 13 : f.lx;
     var ly = f.ly === undefined ? f.y - 4 : f.ly;
@@ -79,8 +85,8 @@
     var spoken = (f.city ? f.city.en + ' · ' : '') + f.en;
     /* the whole name is the door, not just the 14 px diamond: the two clear
        pads are inert on a pointer device and take over on a phone */
-    return '<g class="hmap-m hmap-field" data-key="' + f.key + '">' +
-      '<a class="hmap-hit" href="' + link + '" tabindex="0" role="link" draggable="false" aria-label="' + spoken + ', ' + T.en.ariaFocus + '">' +
+    return '<g class="hmap-m hmap-field' + (f.locked ? ' is-locked' : '') + '" data-key="' + f.key + '">' +
+      '<a class="hmap-hit" href="' + link + '" tabindex="0" role="link" draggable="false" aria-label="' + spoken + (f.locked ? ', under rebuild' : '') + ', ' + T.en.ariaFocus + '">' +
       (f.lead ? '<path class="hmap-leader" d="' + f.lead + '"/>' : '') +
       '<circle class="hmap-tap" cx="' + f.x + '" cy="' + f.y + '" r="18"/>' +
       '<path class="hmap-g" d="' + glyph + '"/>' +

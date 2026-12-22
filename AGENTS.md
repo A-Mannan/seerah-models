@@ -1,12 +1,13 @@
 # AGENTS.md — seerah-models
 
 ## What this is
-A pure-visual, interactive 3D seerah series. **The Hijrah, Badr, Uhud, Khandaq, Khaybar, Muʿtah, Makkah, Ḥunayn, Masjid an-Nabawī and the Kaaba** are live model pages on the shared engine; the Hijrah, Uhud, Khandaq, Khaybar, Muʿtah, Makkah, Ḥunayn, Masjid an-Nabawī and Kaaba ledgers still await owner review. No article, narration, captions, info cards, references, or scholar's mode. The model speaks for itself.
+A pure-visual, interactive 3D seerah series. Ten fields sit on the shared engine: **the Hijrah, Badr, Uhud, Khandaq, Khaybar, Muʿtah, Makkah, Ḥunayn, Masjid an-Nabawī and the Kaaba**. In the staged rebuild **Badr, Hijrah and the Kaaba are open**; the other seven wait behind lock pages until their upgrade passes run. The ledgers for all ten still await owner review. No article, narration, captions, info cards, references, or scholar's mode. The model speaks for itself.
 
 ## Stack / run
 - Static site, no build step: `python3 -m http.server 8000` → `/app/index.html`.
 - Vanilla JS + Three.js r128; no npm, no bundler, no React in the shipped app.
 - `app/js/engine.js` — the shared engine: renderer, sky, heightfield, props, merge, crowd, labels, camera director, runner.
+- `app/js/figure-craft.js`, `app/js/figure-crowd.js` — the crafted faceless FIGURE puppets and the instanced FIGURE crowd batches; `app/js/mounts.js`, `app/js/mounts-preload.js` — the decided imported horse/camel mounts, riders and packs; `app/js/veg-trees.js`, `app/js/veg-plants.js`, `app/js/livestock-geometry.js` — the approved scene-craft trees, plants and livestock.
 - `app/js/hijrah.js`, `app/js/badr.js`, `app/js/uhud.js`, `app/js/khandaq.js`, `app/js/khaybar.js`, `app/js/mutah.js`, `app/js/makkah.js`, `app/js/hunayn.js`, `app/js/masjid.js`, `app/js/kaaba.js` — scene modules on that engine (the Hijrah is the road journey; the battles are fields; the mosque is eleven eras of one building; the Kaaba is seven eras of the House and its Ḥaram).
 - `app/js/shell.js`, `app/js/*-page.js` — the shared UI shell and per-page descriptors. Sound is removed from the models (no sound button or `audio.js` loaded; the CC0 recordings under `app/assets/audio/` remain unused).
 - Pages `app/hijrah.html`, `app/index.html`, `app/uhud.html`, `app/khandaq.html`, `app/khaybar.html`, `app/mutah.html`, `app/makkah.html`, `app/hunayn.html`, `app/masjid.html`, `app/kaaba.html`; generated routes `hijrah/`, `badr/`, `uhud/`, `khandaq/`, `khaybar/`, `mutah/`, `makkah/`, `hunayn/`, `masjid/`, `kaaba/`; ledgers in `data/ledger/*.json`, bundled to `app/assets/data.js`.
@@ -18,6 +19,7 @@ A pure-visual, interactive 3D seerah series. **The Hijrah, Badr, Uhud, Khandaq, 
 
 ## Non-negotiable depiction rules
 - The Prophet ﷺ is never depicted, in any form.
+- Imported rigged GLBs are for animals and scenery only (horse, camel, palms, acacias, livestock). Never import a human figure with a face; human figures are always the crafted faceless FIGURE puppets.
 - No facial features on any figure. Named Companions may appear as stylized, faceless action figures only where explicitly approved (the Badr Abu Jahl vignette); otherwise use standards/weapons as markers.
 - Honorifics in labels: (RA), (PBUH), ﷺ. Full English + Urdu (Nastaliq, RTL, Urdu numerals).
 - No Qur'anic text or Arabic letterforms are simulated on the Kaaba's cloth. Its gold ḥizām is abstract geometry only; a single wrong glyph would be disrespectful, so the real calligraphy is not approximated or copied from an image.
@@ -40,8 +42,8 @@ A pure-visual, interactive 3D seerah series. **The Hijrah, Badr, Uhud, Khandaq, 
 
 ## Visual quality (current)
 - The owner rejected the primitive “Minecraft” look. Direction: **hybrid carved maquette** — sculpted matte forms, one dawn key, haze and a restrained post grade.
-- The rigged-GLTF experiment was rejected (chibi, exposed faces); the approved figure language is the faceless procedural maquette. The hero-rig hook stays dormant in the engine.
-- Crowd and field stay procedural/instanced; the crowd must have a gait/thrust, not slide.
+- The rejected rigged-GLTF experiment was chibi human figures with exposed faces. The approved human language remains the faceless procedural maquette, now in the richer FIGURE puppets (Suraqah, the Badr ranks, searchers, watchers and crowds). Imported rigged GLBs are approved for animals and scenery only.
+- Crowd and field stay instanced. Armed masses use the crafted FIGURE batches; peaceful crowds use `ENGINE.crowd.build({ unarmed: true })` (an idle FIGURE set with no equipment). A scene's `setMassVisible` must gate both the legacy meshes and `M.figBatches`; the crowd still needs a gait/thrust and must not slide.
 - Portrait framing is part of the look: a scene may cap the shared portrait pull and supply per-shot portrait endpoints. Every phase must be re-shot at 390×844, not assumed from desktop.
 - Builds are local; no push.
 
@@ -58,8 +60,8 @@ A pure-visual, interactive 3D seerah series. **The Hijrah, Badr, Uhud, Khandaq, 
 
 ## Architecture / next battles
 - Split done (build r): `app/js/engine.js` is the shared engine (renderer boot, dawn sky, heightfield, props, merge, crowd, labels, camera director with clock/orbit/shots, particles, runner, `ENGINE.built` keep-outs and `ENGINE.interior`); `hijrah.js`, `badr.js`, `uhud.js`, `khandaq.js`, `khaybar.js`, `mutah.js`, `makkah.js`, `hunayn.js`, `masjid.js` and `kaaba.js` are scene modules supplying layout, plans, choreography, shots and copy. A new field is a data/scene module on the same engine. React/R3F is optional for the UI shell only — not the instanced 3D engine.
-- The Hijrah, Badr, Uhud, Khandaq, Khaybar, Muʿtah, Makkah, Ḥunayn, Masjid an-Nabawī and the Kaaba are live on the shared engine; every later ledger, the mosque and the Kaaba included, remains `awaiting_owner_review`.
+- All ten fields share the engine. In the staged rebuild Badr, Hijrah and the Kaaba are open; the other seven routes stay locked until their upgrade passes run. Every ledger, the mosque and the Kaaba included, remains `awaiting_owner_review`.
 - OpenSpec: planning artifacts live in `openspec/changes/<change>/`; implement through the apply workflow; archive when accepted.
 
 ## Current focus
-All ten fields are live on the shared engine; the Hijrah, the six later battle ledgers, the mosque ledger and the Kaaba ledger await owner review.
+The Hijrah upgrade shipped in build `bh` (2026-12-22) and the field is open again. The next pass is Uhud, then the remaining fields one by one; Badr, Hijrah and the Kaaba are open while the other seven wait at their lock pages. All ledgers await owner review.

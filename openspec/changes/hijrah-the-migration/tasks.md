@@ -85,3 +85,14 @@
 
 - Archive this change after the owner has reviewed the ledger and accepted the field.
 - Verify the archived spec reads as a standing contract for the Hijrah and for the two mapping surfaces.
+
+## 10. Field upgrade pass (2026-12-22, build bh)
+
+- [x] 10.1 Restore the full live page and retire the lock: `app/hijrah.html` with the current runtime (figures, imported mounts, scene-craft trees/plants, livestock), sound removed, and stale guide copy removed. Verify it boots at `/hijrah/` and `/app/hijrah.html` over HTTP and from disk. — Zero console errors, no banner; three.js 128, eight phases.
+- [x] 10.2 Put the decided imported mounts into the field: walking camels with `MOUNTS.pack` soft packs/bedrolls, the gate camel seated low with its pack, the search troop on imported horses with crafted FIGURE riders, and the watcher, Qubāʾ, welcome and Anṣār/Abū Buraydah masses on crafted FIGURE crowds. Verify the old primitive camel, horse, box-pack and figure paths are gone from the delivered frames. — `heroCamel` imported branch, `MOUNTS` cavalry and the FIGURE crowd; `Take 001_3` remains rejected.
+- [x] 10.3 Extend the shared crowd for peaceful masses: `ENGINE.crowd.build({ unarmed: true })` bakes an idle faceless FIGURE set without equipment; armed masses keep the weapon batches. Make Hijrah's `setMassVisible` gate the new `figBatches`. Verify crowd visibility per phase, no always-on masses, and no Badr regression. — First-load 92 calls / 552.9k tris; Madinah peak 117 / 832.9k; Badr boot 174 / 4.19M, clean.
+- [x] 10.4 Rebuild Surāqah: imported horse, FIGURE seated rider, reins via `MOUNTS.rider`, drift following real terrain, rig lowering through the sink beat, one close north three-quarter push, label heights re-anchored and the pair label retired from the phase. Verify the final stills at desktop and phone. — Evidence stills in `.taste-skill/inspect/hijrah-suraqah-up-*.png`; zero console errors at the sampled beats.
+- [x] 10.5 Reopen the gate surfaces and refresh the plate: remove Hijrah from the shell and drawn-sheet lock lists, unlock the root door, recapture `hijrah-field` at 1400×875 and 800×500, cache-bust the URLs. Verify the gate door opens the route and the Atlas shows the field open. — Gate click resolves to `/hijrah/index.html`; image URLs carry the new stamp.
+- [x] 10.6 Cut the build: bump all page descriptors to `bh` and every `?v=` query to `20261222h`, regenerate routes, add the PROGRESS entry and update README/AGENTS for the crafted FIGURE + imported mount rules. — Route and app copies match; build stamp present on all ten pages and the gate.
+- [x] 10.7 Verify: node checks, lint/inspect, HTTP and direct-file boots, all eight phases, sampled labels in English/Urdu at both viewports, and the Badr boot after the shared engine change. — Perf and console readings recorded in `PROGRESS.md` and `verification.md`.
+- [ ] 10.8 Owner review of the upgraded Hijrah; then the Uhud upgrade pass.

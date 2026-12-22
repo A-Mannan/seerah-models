@@ -56,9 +56,13 @@ The source pages remain at `app/hijrah.html`, `app/index.html`, `app/uhud.html`,
 - The Atlas gate: ten doors, each with a window onto its field, so every model is identifiable
   on touch without hover. One screen at 1440×900, 768×1024, 390×844, 320×640 and landscape
   phones.
+- Staged rebuild: Badr, Hijrah and the Kaaba are open now; Uhud, Khandaq, Khaybar, Muʿtah,
+  Makkah, Ḥunayn and Masjid an-Nabawī wait behind lock pages until their upgrade passes run.
 - Hijrah: live model on the shared engine — one continuous Makkah-to-Madīnah road, the cave bench
   left empty, the sea-shore road, Surāqah, the tent, Qubāʾ, the entry and Madīnah; its eight
-  phases, 1,159-unit road, 3D survey and drawn-sheet door; its ledger is
+  phases, 1,159-unit road, 3D survey and drawn-sheet door. The upgraded field now carries the
+  imported camel and horse mounts with soft packs, crafted faceless FIGURE riders and crowds,
+  imported date palms and acacias, and the farm-livestock set; its ledger is
   `awaiting_owner_review`.
 - Badr: live model on the shared engine.
 - Uhud: live model; its ledger is `awaiting_owner_review`.

@@ -1,3 +1,4 @@
+Promise.all([window.SCENE_CRAFT_TREES ? SCENE_CRAFT_TREES.ready : Promise.resolve(true), window.VEG2C_PLANTS ? VEG2C_PLANTS.ready : Promise.resolve(true), window.__mountsReady ? __mountsReady : Promise.resolve(true)]).then(function(){
 /* Hijrah · the migration in 3D — the Hijrah scene module.
    Eight phases on the shared ENGINE: the lane at Makkah by night; the cave of
    Thawr and the search below; the road and the noon halt; Suraqah at the crest;
@@ -10,6 +11,7 @@
    Claims: data/ledger/hijrah.json (HIJ-001 … HIJ-032). */
 (function () {
   'use strict';
+  var __vegRandomState=123456789; window.SCENE_CRAFT_RANDOM=function(){__vegRandomState=(Math.imul(1664525,__vegRandomState)+1013904223)>>>0;return __vegRandomState/4294967296;};
   var U = ENGINE.util;
   var easeIO = U.easeIO, clamp01 = U.clamp01, smoothN = U.smoothN, fbm = ENGINE.fbm;
   var ctx = ENGINE.boot({
@@ -36,7 +38,7 @@
   var CREST = { x: -204, z: 132 };
   var TENT = { x: -264, z: 46 };
   var CARAVAN = { x: -226, z: 67 };
-  var LANCE = { x: -238, z: 52 };
+  var LANCE = { x: -242, z: 47 }; /* roadside, clear of the caravan track */
   var QUBA = { x: 68, z: -262 };
   var HOUSEQ = { x: 80, z: -276 };
   var HARRA = { x: -30, z: -296 };
@@ -312,8 +314,8 @@
     g.fillStyle = '#f3e9d6'; g.fillRect(0, 0, S, S);
     /* mottling: each blot drawn at its eight wrapped positions, so no edge shows */
     for (var i = 0; i < 300; i++) {
-      var x = Math.random() * S, y = Math.random() * S, r = 26 + Math.random() * 120;
-      var tone = Math.random() < 0.5 ? 'rgba(150,132,104,0.05)' : 'rgba(255,251,238,0.07)';
+      var x = SCENE_CRAFT_RANDOM() * S, y = SCENE_CRAFT_RANDOM() * S, r = 26 + SCENE_CRAFT_RANDOM() * 120;
+      var tone = SCENE_CRAFT_RANDOM() < 0.5 ? 'rgba(150,132,104,0.05)' : 'rgba(255,251,238,0.07)';
       for (var ox = -1; ox <= 1; ox++) {
         for (var oy = -1; oy <= 1; oy++) {
           var cx = x + ox * S, cy = y + oy * S;
@@ -327,7 +329,7 @@
     }
     var img = g.getImageData(0, 0, S, S), d = img.data;
     for (var k = 0; k < d.length; k += 4) {
-      var n = (Math.random() - 0.5) * 13;
+      var n = (SCENE_CRAFT_RANDOM() - 0.5) * 13;
       d[k] += n; d[k + 1] += n; d[k + 2] += n;
     }
     g.putImageData(img, 0, 0);
@@ -335,12 +337,12 @@
     /* wind scoring: a whole number of sine periods across the tile, repeated
        above and below, so the streak leaves one edge and re-enters the other */
     for (var s = 0; s < 30; s++) {
-      var yy = Math.random() * S;
-      var a1 = 9 + Math.random() * 9, a2 = 18 + Math.random() * 16;
-      var k1 = 2 + Math.floor(Math.random() * 3), k2 = 5 + Math.floor(Math.random() * 3);
-      var ph = Math.random() * 6.283;
+      var yy = SCENE_CRAFT_RANDOM() * S;
+      var a1 = 9 + SCENE_CRAFT_RANDOM() * 9, a2 = 18 + SCENE_CRAFT_RANDOM() * 16;
+      var k1 = 2 + Math.floor(SCENE_CRAFT_RANDOM() * 3), k2 = 5 + Math.floor(SCENE_CRAFT_RANDOM() * 3);
+      var ph = SCENE_CRAFT_RANDOM() * 6.283;
       g.strokeStyle = s % 2 ? 'rgba(255,248,232,0.10)' : 'rgba(122,106,82,0.06)';
-      g.lineWidth = 2 + Math.random() * 5;
+      g.lineWidth = 2 + SCENE_CRAFT_RANDOM() * 5;
       for (var oy2 = -1; oy2 <= 1; oy2++) {
         g.beginPath();
         for (var xx = 0; xx <= S; xx += 24) {
@@ -730,7 +732,7 @@
     return m;
   }
 
-  function acaciaAt(x, z, s, seed) {
+  function proceduralAcaciaAt(x, z, s, seed) {
     var g = new THREE.Group();
     g.position.set(x, heightAt(x, z), z);
     var lx = (U.hash2(seed, 1.3) - 0.5) * 0.5;
@@ -795,7 +797,7 @@
     }
   }
 
-  function datePalm(x, z, h, lean, seed, lod) {
+  function proceduralDatePalm(x, z, h, lean, seed, lod) {
     lod = lod || 0;
     var g = new THREE.Group();
     g.position.set(x, heightAt(x, z), z);
@@ -848,6 +850,12 @@
     return g;
   }
 
+  function datePalm(x, z, h, lean, seed, lod) {
+    return (window.SCENE_CRAFT_TREES && SCENE_CRAFT_TREES.datePalm(ctx, heightAt, x, z, h, lean, seed, lod)) || proceduralDatePalm(x, z, h, lean, seed, lod);
+  }
+  function acaciaAt(x, z, s, seed) {
+    return (window.VEG2C_PLANTS && VEG2C_PLANTS.acacia(ctx, heightAt, x, z, s, seed)) || proceduralAcaciaAt(x, z, s, seed);
+  }
   function palmGroveAt(cx, cz, w, d, n, lod) {
     for (var i = 0; i < n; i++) {
       var px = cx + (U.hash2(i, cz * 0.01 + 3.1) - 0.5) * w;
@@ -860,6 +868,40 @@
      (neck and legs on pivots); every other camel is baked to one mesh. */
   function heroCamel(opts) {
     opts = opts || {};
+    if (window.MOUNTS && MOUNTS.ready && MOUNTS.ready('camel')) {
+      var mHolder = new THREE.Group();
+      var mRig = new THREE.Group();
+      mHolder.add(mRig);
+      var mInst = MOUNTS.make('camel', { source: 'imported', rider: false });
+      mRig.add(mInst.root);
+      if (opts.laden && MOUNTS.pack) {
+        /* the decided soft panniers and bedroll; they ride the packed hump
+           anchor and are updated with every gait pose */
+        MOUNTS.pack(mInst, {});
+      } else if (opts.laden) {
+        var packM = lam(0x6f5439), packM2 = lam(0x8a7355);
+        var blanket = new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.1, 1.15), packM2);
+        blanket.position.set(0, 1.93, -0.1); blanket.castShadow = true; mRig.add(blanket);
+        [-0.44, 0.44].forEach(function (px) {
+          var pan = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.58, 0.72), packM);
+          pan.position.set(px, 1.58, -0.1); pan.castShadow = true; mRig.add(pan);
+        });
+        var roll = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 1.0, 8), packM2);
+        roll.rotation.x = Math.PI / 2; roll.position.set(0, 2.04, -0.1); roll.castShadow = true; mRig.add(roll);
+      }
+      var mRec = { holder: mHolder, rig: mRig, neck: mRig, legs: [], bob: 0, animated: !!opts.animated && !opts.kneel, mount: mInst };
+      if (opts.kneel) {
+        /* The source rest clip rolls the camel on its side (Take 001_3 is
+           rejected); seat the imported camel low with its legs below the
+           sand and keep the loaded pack. */
+        mRig.position.y = -0.92;
+      }
+      MOUNTS.pose(mInst, {
+        x: 0, z: 0, heading: 0, time: 0, distance: 0, speed: 0,
+        heightAt: function () { return 0; }, clip: 'idle'
+      });
+      return mRec;
+    }
     var holder = new THREE.Group();
     var rig = new THREE.Group();
     holder.add(rig);
@@ -1045,7 +1087,13 @@
   /* the pace: the two legs of one side swing together, the body rolls, and the
      stride is matched to the ground speed so the planted foot never slides */
   function camelAnimate(rec, t, walkK, speed) {
-    if (!rec || !rec.animated) return;
+    if (!rec) return;
+    if (rec.mount && window.MOUNTS) {
+      var mw = Math.max(0, Math.min(1, walkK === undefined ? 0 : walkK));
+      MOUNTS.pose(rec.mount, { x: 0, z: 0, heading: 0, time: t, distance: t * speed * mw, speed: speed * mw, heightAt: function () { return 0; } });
+      return;
+    }
+    if (!rec.animated) return;
     var ph = rec.bob || 0;
     var idle = Math.sin(t * 1.3 + ph) * 0.5 + Math.sin(t * 0.47 + ph * 1.7) * 0.5;
     var w = Math.max(0, Math.min(1, walkK === undefined ? 0 : walkK));
@@ -1360,13 +1408,16 @@
     cliff(11.8, 3.0, -0.7, 4.8, 4.2, 3.4, 0x867b69, 24.1, 2, 0, -0.05);
     /* the cavity set back behind the shoulders: only the gap shows, and the
        gap is a person's height, so the mountain keeps its scale */
-    boxAt(g, 3.4, 3.6, 5.6, 0x0a0806, 0, 1.8, -1.3);
+    boxAt(g, 3.2, 3.4, 0.4, 0x0a0806, 0, 1.7, -3.4);
+    boxAt(g, 0.35, 3.4, 3.4, 0x14100b, -1.55, 1.7, -1.8, 0, -0.18);
+    boxAt(g, 0.35, 3.4, 3.4, 0x14100b, 1.55, 1.7, -1.8, 0, 0.18);
     boxAt(g, 4.0, 0.18, 5.0, 0x2b251d, 0, 0.05, -1.4);
-    /* splinters at the mouth's edge, so the opening is a break, not a door */
-    cliff(-1.42, 0.55, 1.6, 0.72, 0.85, 0.6, 0x847962, 41, 1, 0, 0.2);
-    cliff(1.16, 0.38, 1.65, 0.62, 0.7, 0.55, 0x8d826c, 43, 1, 0, -0.15);
-    cliff(-0.95, 2.55, 1.35, 0.66, 0.55, 0.55, 0x8a7f68, 45, 1, 0.2, 0.1);
-    cliff(0.72, 2.72, 1.3, 0.58, 0.48, 0.5, 0x938875, 47, 1, -0.15, -0.1);
+    /* lintel stone over the mouth, jambs at its sides, fallen rocks at the base */
+    cliff(0, 3.35, 0.9, 4.4, 0.8, 1.2, 0x968b78, 49, 2, 0.02, 0);
+    cliff(-1.85, 1.5, 0.9, 0.85, 3.0, 1.1, 0x8a7f68, 51, 2, 0, 0.05);
+    cliff(1.85, 1.5, 0.9, 0.85, 3.0, 1.1, 0x8d826c, 53, 2, 0, -0.05);
+    cliff(-2.3, 0.3, 1.7, 0.9, 0.6, 0.8, 0x847962, 41, 1, 0, 0.2);
+    cliff(2.4, 0.28, 1.8, 0.8, 0.55, 0.75, 0x8d826c, 43, 1, 0, -0.15);
     /* the shelf, and the spill of stones below it */
     var shelf = new THREE.Mesh(warpGeo(new THREE.BoxGeometry(9.6, 0.5, 3.8, 6, 2, 2), 18.8, 0.55, 0.62), lam(0x9d917c));
     shelf.position.set(-0.9, 0.14, 2.9);
@@ -1384,6 +1435,7 @@
     var g = new THREE.Group();
     g.position.set(x, heightAt(x, z), z);
     g.rotation.y = ry;
+    g.userData.sceneCraftSpecies = 'goat';
     var body = new THREE.Mesh(new THREE.SphereGeometry(1, 10, 8), lam(0x7d7059));
     body.position.set(0, 0.52, 0); body.scale.set(0.34, 0.23, 0.2);
     body.castShadow = true; g.add(body);
@@ -1475,6 +1527,7 @@
       var s = new THREE.Group();
       s.position.set(x, heightAt(x, z), z);
       s.rotation.y = spots[i][2];
+      s.userData.sceneCraftSpecies = 'sheep';
       var body = new THREE.Mesh(new THREE.SphereGeometry(1, 10, 8), lam(0xb3a381));
       body.position.set(0, 0.55, 0); body.scale.set(0.42, 0.3, 0.28);
       body.castShadow = true; s.add(body);
@@ -1499,7 +1552,11 @@
   })();
   acaciaAt(NOON.x - 13, NOON.z + 7, 1.15, 4.2);
 
-  /* --- Suraqah: the horse down to the chest, faceless rider (HIJ-018) */
+  /* --- Suraqah: the horse down to the chest, faceless rider (HIJ-018).
+     The decided assets: the finalized imported horse (MOUNTS, cloned with
+     SkeletonUtils) and the crafted seated rider (FIGURE.poseSeated) attached
+     by MOUNTS.rider(). The old merged maquette horse is gone; the drift and
+     the fallen lance keep the staged sinking. */
   var suraqah = null;
   (function () {
     var holder = new THREE.Group();
@@ -1507,217 +1564,20 @@
     holder.rotation.y = 2.36;
     holder.userData.dynamicRoot = true;
     scene.add(holder);
-    /* the horse is built here, not borrowed from the crowd prop: this one is
-       read at five metres, and the forelegs are in the ground */
-    var coat = 0x6b5036, coatL = 0x785a3c, coatD = 0x4a3826, hair = 0x2c2118;
-    var tackC = 0x5d4329, tackD = 0x3a2b1c;
     var rig = new THREE.Group();
     holder.add(rig);
-    function hm(geo, c, parent) {
-      var m = new THREE.Mesh(geo, lam(c));
-      m.castShadow = true; m.receiveShadow = true;
-      (parent || rig).add(m);
-      return m;
+    var mount = null;
+    if (window.MOUNTS && MOUNTS.ready && MOUNTS.ready('horse')) {
+      mount = MOUNTS.make('horse', { source: 'imported' });
+      if (MOUNTS.rider) MOUNTS.rider(mount, {});
+      rig.add(mount.root);
+    } else if (window.MOUNTS) {
+      /* fallback only: the generated mount with its own faceless rider */
+      mount = MOUNTS.make('horse', { rider: true });
+      rig.add(mount.root);
+    } else {
+      props.horse(0, 0, 0, false, rig, {});
     }
-    function blob(x, y, z, sx, sy, sz, c, seg) {
-      var m = hm(new THREE.SphereGeometry(1, seg || 14, Math.max(6, Math.round((seg || 14) * 0.7))), c || coat);
-      m.position.set(x, y, z);
-      m.scale.set(sx, sy, sz);
-      return m;
-    }
-    /* barrel, chest, haunch: three masses a hand apart, so the back reads long
-       and the flank has a hollow instead of an egg */
-    blob(0, 1.50, 0, 0.72, 0.35, 0.31, coat, 18);
-    blob(0.50, 1.53, 0, 0.40, 0.33, 0.29, coat);
-    blob(-0.60, 1.55, 0, 0.43, 0.34, 0.30, coat);
-    blob(-0.32, 1.61, 0, 0.34, 0.28, 0.27, coat);
-    blob(0.56, 1.34, 0, 0.27, 0.25, 0.25, coatL);
-    blob(0.18, 1.78, 0, 0.30, 0.13, 0.19, coat);
-    /* the neck comes out of the withers and arches, the head carried high
-       against the rein — a horse's neck, not a camel's reach */
-    var neck = new THREE.Group();
-    neck.position.set(0.4, 1.78, 0);
-    neck.rotation.z = -0.42;
-    rig.add(neck);
-    hm(tubeGeo([
-      new THREE.Vector3(0, -0.08, 0), new THREE.Vector3(0.03, 0.2, 0),
-      new THREE.Vector3(0.13, 0.44, 0.01), new THREE.Vector3(0.24, 0.64, 0.02)
-    ], [0.3, 0.22, 0.16, 0.11], 9, 5), coat, neck);
-    /* the crest: a thin dark fin, the mane read as a line not a fringe */
-    hm(tubeGeo([
-      new THREE.Vector3(-0.08, 0, 0), new THREE.Vector3(-0.05, 0.22, 0),
-      new THREE.Vector3(0.03, 0.46, 0), new THREE.Vector3(0.13, 0.66, 0)
-    ], [0.05, 0.045, 0.038, 0.026], 5, 4), hair, neck);
-    var head = new THREE.Group();
-    head.position.set(0.3, 0.66, 0.02);
-    head.rotation.z = 0.28;
-    head.rotation.y = -0.1;
-    neck.add(head);
-    var skull = hm(new THREE.SphereGeometry(1, 12, 9), coat, head);
-    skull.scale.set(0.205, 0.175, 0.135);
-    var cheek = hm(new THREE.SphereGeometry(1, 10, 8), coat, head);
-    cheek.position.set(-0.03, -0.1, 0);
-    cheek.scale.set(0.13, 0.14, 0.105);
-    /* the forehead and the nasal line, straight to the muzzle */
-    hm(tubeGeo([
-      new THREE.Vector3(0.02, 0.02, 0), new THREE.Vector3(0.16, -0.03, 0),
-      new THREE.Vector3(0.3, -0.09, 0), new THREE.Vector3(0.42, -0.14, 0)
-    ], [0.15, 0.13, 0.105, 0.072], 8, 4), coat, head);
-    /* the jaw, deep under the cheek */
-    hm(tubeGeo([
-      new THREE.Vector3(-0.05, -0.12, 0), new THREE.Vector3(0.14, -0.18, 0),
-      new THREE.Vector3(0.3, -0.19, 0)
-    ], [0.085, 0.075, 0.055], 7, 3), coatD, head);
-    var lip = hm(new THREE.SphereGeometry(1, 8, 6), coatD, head);
-    lip.position.set(0.43, -0.15, 0);
-    lip.scale.set(0.06, 0.055, 0.055);
-    for (var e2 = -1; e2 <= 1; e2 += 2) {
-      var earH = hm(new THREE.ConeGeometry(0.045, 0.17, 5), coatD, head);
-      earH.position.set(-0.09, 0.19, e2 * 0.07);
-      earH.rotation.x = e2 * 0.2;
-      earH.rotation.z = 0.18;
-    }
-    /* the forelock lies down the face, not up off the poll */
-    hm(tubeGeo([
-      new THREE.Vector3(-0.13, 0.17, 0), new THREE.Vector3(-0.05, 0.04, 0),
-      new THREE.Vector3(0.04, -0.13, 0)
-    ], [0.055, 0.05, 0.03], 6, 3), hair, head);
-    /* bridle: browband, cheek, noseband, bit */
-    var brow = hm(new THREE.BoxGeometry(0.07, 0.03, 0.28), tackD, head);
-    brow.position.set(-0.02, 0.08, 0);
-    brow.rotation.z = 0.16;
-    var noseband = hm(new THREE.BoxGeometry(0.06, 0.028, 0.24), tackD, head);
-    noseband.position.set(0.3, -0.1, 0);
-    noseband.rotation.z = 0.2;
-    var cheekS = hm(new THREE.BoxGeometry(0.29, 0.026, 0.032), tackD, head);
-    cheekS.position.set(0.08, -0.02, 0.12);
-    cheekS.rotation.z = 0.22;
-    var bit = hm(new THREE.CylinderGeometry(0.018, 0.018, 0.22, 6), 0x9a9382, head);
-    bit.rotation.x = Math.PI / 2;
-    bit.position.set(0.36, -0.16, 0);
-    /* legs: hind braced on the ground, front gone into the drift */
-    function legTube(pts, radii, p) {
-      hm(tubeGeo(pts.map(function (q) { return new THREE.Vector3(q[0], q[1], q[2]); }),
-        radii, 7, 4), coat, p);
-    }
-    for (var sd = -1; sd <= 1; sd += 2) {
-      legTube([[0, 0.06, 0], [-0.12, -0.3, sd * 0.02], [-0.06, -0.56, sd * 0.04], [0, -0.72, sd * 0.05]], [0.115, 0.09, 0.06, 0.045], (function () {
-        var p = new THREE.Group(); p.position.set(-0.6, 1.34, sd * 0.16); rig.add(p); return p;
-      })());
-      var hock = hm(new THREE.SphereGeometry(0.07, 8, 6), coatD);
-      hock.position.set(-0.66, 0.8, sd * 0.19);
-      var hoofB = hm(new THREE.CylinderGeometry(0.062, 0.075, 0.09, 6), hair);
-      hoofB.position.set(-0.6, 0.6, sd * 0.2);
-      /* the near front leg is still above the drift; the off foreleg is gone */
-      if (sd > 0) {
-        legTube([[0, 0.06, 0], [0.02, -0.34, 0], [0.04, -0.64, 0.01], [0.03, -0.9, 0.01]], [0.1, 0.075, 0.055, 0.045], (function () {
-          var p = new THREE.Group(); p.position.set(0.48, 1.36, 0.15); rig.add(p); return p;
-        })());
-        var knee = hm(new THREE.SphereGeometry(0.06, 8, 6), coatD);
-        knee.position.set(0.53, 0.76, 0.16);
-      }
-    }
-    /* tail: a loose fall, not a post */
-    hm(tubeGeo([
-      new THREE.Vector3(-0.98, 1.6, 0), new THREE.Vector3(-1.14, 1.38, -0.03),
-      new THREE.Vector3(-1.22, 1.12, -0.05), new THREE.Vector3(-1.24, 0.92, -0.06)
-    ], [0.075, 0.06, 0.04, 0.018], 7, 4), hair);
-    var tailTuft = hm(new THREE.SphereGeometry(1, 8, 6), hair);
-    tailTuft.position.set(-1.24, 0.82, -0.06);
-    tailTuft.scale.set(0.05, 0.12, 0.05);
-    /* tack */
-    var blanket = hm(new THREE.BoxGeometry(0.86, 0.045, 0.46), 0x6e4a30);
-    blanket.position.set(-0.04, 1.84, 0);
-    blanket.rotation.z = 0.02;
-    var seat = hm(new THREE.BoxGeometry(0.52, 0.09, 0.32), tackC);
-    seat.position.set(-0.02, 1.93, 0);
-    var pommel = hm(new THREE.BoxGeometry(0.09, 0.17, 0.1), tackD);
-    pommel.position.set(0.26, 2.02, 0);
-    pommel.rotation.z = -0.2;
-    var cantle = hm(new THREE.BoxGeometry(0.1, 0.14, 0.14), tackD);
-    cantle.position.set(-0.3, 2.0, 0);
-    cantle.rotation.z = 0.25;
-    var girth = hm(new THREE.BoxGeometry(0.07, 0.55, 0.34), tackD);
-    girth.position.set(0.08, 1.56, 0);
-    for (var st = -1; st <= 1; st += 2) {
-      var strap = hm(new THREE.BoxGeometry(0.035, 0.38, 0.02), tackD);
-      strap.position.set(0.16, 1.66, st * 0.3);
-      var iron = hm(new THREE.TorusGeometry(0.07, 0.014, 4, 10), 0x6a6357);
-      iron.position.set(0.26, 1.42, st * 0.34);
-      iron.rotation.x = Math.PI / 2;
-    }
-    /* Suraqah astride: seated in the carved language — no face, headcloth
-       bound, right hand out on the rein, left hand at the pommel */
-    var robe = 0x8a6a4c, robeD = 0x624a33, skin = 0x9a7a5c, cloth = 0x4a3a28;
-    function rp(geo, c, x, y, z, rx, rz, ry) {
-      var m = hm(geo, c);
-      m.position.set(x, y, z);
-      if (rx) m.rotation.x = rx;
-      if (rz) m.rotation.z = rz;
-      if (ry) m.rotation.y = ry;
-      return m;
-    }
-    /* the robe rides over the saddle and falls behind the cantle */
-    rp(tubeGeo([
-      new THREE.Vector3(0, -0.02, 0), new THREE.Vector3(0, 0.2, 0),
-      new THREE.Vector3(0.01, 0.42, 0), new THREE.Vector3(0.01, 0.6, 0)
-    ], [0.27, 0.23, 0.2, 0.175], 9, 5), robe, 0.02, 2.0, 0, 0, -0.1);
-    /* the cloak falls over the cantle: he sits in cloth, not on a cone */
-    rp(tubeGeo([
-      new THREE.Vector3(0, 0, 0), new THREE.Vector3(-0.18, -0.26, 0.01),
-      new THREE.Vector3(-0.3, -0.52, 0.02), new THREE.Vector3(-0.38, -0.74, 0.02)
-    ], [0.2, 0.25, 0.29, 0.26], 9, 4), robeD, 0.0, 2.62, 0, 0, 0.12);
-    var skirt = rp(tubeGeo([
-      new THREE.Vector3(0, 0, 0), new THREE.Vector3(-0.1, -0.2, 0.02),
-      new THREE.Vector3(-0.16, -0.42, 0.03)
-    ], [0.27, 0.23, 0.17], 9, 4), robeD, 0.0, 2.02, 0, 0, 0.2);
-    skirt.rotation.y = 0.2;
-    var shoulders = rp(new THREE.SphereGeometry(1, 10, 7), robe, 0.02, 2.64, 0);
-    shoulders.scale.set(0.2, 0.1, 0.17);
-    var neckR = rp(new THREE.CylinderGeometry(0.06, 0.075, 0.12, 7), skin, 0.03, 2.73, 0);
-    var headR = rp(new THREE.SphereGeometry(0.108, 10, 8), skin, 0.03, 2.84, 0);
-    rp(new THREE.SphereGeometry(0.12, 10, 8, 0, Math.PI * 2, 0, Math.PI / 2), cloth, 0.02, 2.85, 0);
-    rp(new THREE.CylinderGeometry(0.124, 0.124, 0.05, 9), cloth, 0.02, 2.8, 0);
-    /* the headcloth's tail down the back */
-    rp(tubeGeo([
-      new THREE.Vector3(0, 0, 0), new THREE.Vector3(-0.06, -0.16, 0.02),
-      new THREE.Vector3(-0.1, -0.32, 0.03)
-    ], [0.09, 0.08, 0.05], 7, 3), cloth, -0.03, 2.81, -0.06, 0, 0.3);
-    /* thighs along the barrel, shins to the irons */
-    for (var lg = -1; lg <= 1; lg += 2) {
-      rp(tubeGeo([
-        new THREE.Vector3(0, 0, 0), new THREE.Vector3(0.14, -0.1, lg * 0.12),
-        new THREE.Vector3(0.24, -0.24, lg * 0.24)
-      ], [0.1, 0.09, 0.075], 7, 3), robe, 0.0, 2.02, lg * 0.1, 0, 0, lg * 0.4);
-      rp(tubeGeo([
-        new THREE.Vector3(0, 0, 0), new THREE.Vector3(0.02, -0.2, lg * 0.03),
-        new THREE.Vector3(0.03, -0.36, lg * 0.04)
-      ], [0.065, 0.055, 0.04], 7, 3), robeD, 0.28, 1.8, lg * 0.33, 0, 0);
-      rp(new THREE.BoxGeometry(0.1, 0.05, 0.14), cloth, 0.33, 1.42, lg * 0.34);
-    }
-    /* right arm hauls the rein, left braces on the pommel */
-    rp(tubeGeo([
-      new THREE.Vector3(0, 0, 0), new THREE.Vector3(0.16, -0.06, 0.05),
-      new THREE.Vector3(0.3, -0.12, 0.08)
-    ], [0.065, 0.055, 0.045], 7, 3), robe, 0.1, 2.6, 0.12, 0, -0.2);
-    rp(tubeGeo([
-      new THREE.Vector3(0, 0, 0), new THREE.Vector3(0.12, -0.05, 0.01),
-      new THREE.Vector3(0.22, -0.12, 0.02)
-    ], [0.045, 0.04, 0.034], 6, 3), skin, 0.42, 2.5, 0.2, 0, -0.12);
-    rp(tubeGeo([
-      new THREE.Vector3(0, 0, 0), new THREE.Vector3(0.08, -0.16, -0.02),
-      new THREE.Vector3(0.18, -0.34, -0.04)
-    ], [0.065, 0.055, 0.045], 7, 3), robe, -0.02, 2.6, -0.14, 0, 0.3);
-    rp(new THREE.SphereGeometry(0.04, 7, 5), skin, 0.2, 2.24, -0.18);
-    /* rein from the bit to the right hand, drawn taut */
-    hm(tubeGeo([
-      new THREE.Vector3(1.34, 2.22, 0.08), new THREE.Vector3(1.08, 2.28, 0.12),
-      new THREE.Vector3(0.85, 2.34, 0.17), new THREE.Vector3(0.63, 2.38, 0.22)
-    ], [0.012, 0.011, 0.011, 0.01], 5, 4), tackD);
-    /* the horse is down to the chest: the sand itself cuts it, and a low
-       rim is thrown up where the body went in */
-    rig.position.y = -0.7;
-    rig.rotation.z = -0.05;
     for (var cl = 0; cl < 7; cl++) {
       var ca = U.hash2(cl, 71) * 6.283, cr = 2.3 + U.hash2(cl, 73) * 1.5;
       var clod = new THREE.Mesh(new THREE.SphereGeometry(1, 7, 5), lam(cl % 2 ? 0x7d6749 : 0x877150));
@@ -1739,7 +1599,6 @@
     lanceG.rotation.x = 0.1;
     holder.add(lanceG);
     holder.updateMatrixWorld(true);
-    merge.mergeMeshList(merge.collectMergeable(holder), holder, true);
     /* the drift the horse ploughed into — a real low swell riding the ground
        material, so it is coloured, grained and lit as the same sand */
     var driftGeo = new THREE.PlaneGeometry(6.0, 4.6, 40, 32);
@@ -1764,9 +1623,13 @@
       hh *= smoothN(lx, -1.65, -0.1);
       var spill = Math.max(0, 1 - Math.hypot((lx - 1.5) / 1.4, (lz + 1.15) / 1.05));
       hh += 0.18 * spill * spill;
-      dp.setY(di, hh - 0.03);
+      if (rr > 0.8) hh -= (rr - 0.8) * 2.5; /* sink the rectangular border under the sand */
       var wx = holder.position.x + lx * dCos + lz * dSin;
       var wz = holder.position.z - lx * dSin + lz * dCos;
+      /* drape the drift on the real ground instead of letting the slope cut
+         a straight seam through a flat patch: each vertex carries the local
+         terrain height plus its own swell. */
+      dp.setY(di, heightAt(wx, wz) - holder.position.y + hh * 0.9 - 0.02);
       duv.setXY(di, wx / 1040 + 0.5, wz / 1040 + 0.5);
       var vv = fbm(wx * 0.07 + 3, wz * 0.07 + 5, 3);
       var tt = Math.max(0, Math.min(1, Math.max(0, hh) * 0.3 + 0.32 + (vv - 0.5) * 0.4));
@@ -1784,6 +1647,21 @@
     var drift = new THREE.Mesh(driftGeo, driftMat);
     drift.receiveShadow = true;
     holder.add(drift);
+    /* the horse is down to the chest: the sand itself cuts it and the rig
+       lowers through the sink beat in applyFrac. A full gallop approach or a
+       180° turn of the sunk rig stays rejected (HIJ-018). */
+    rig.position.y = -0.72;
+    rig.rotation.z = -0.05;
+    if (mount) {
+      MOUNTS.pose(mount, {
+        x: 0, z: 0, heading: mount.imported ? Math.PI / 2 : 0,
+        time: 0, distance: 0, speed: 0, heightAt: function () { return 0; },
+        clip: 'idle', standFrame: false
+      });
+    }
+    holder.userData.drift = drift;
+    holder.userData.rig = rig;
+    holder.userData.mount = mount;
     suraqah = holder;
   })();
 
@@ -1798,8 +1676,11 @@
     }
     props.ridgeTent(TENT.x - 10.5, TENT.z + 4.0, true, 4.2, 3.4, 2.0);
     var g = new THREE.Group();
-    g.position.set(TENT.x + 2.6, heightAt(TENT.x + 2.6, TENT.z + 0.4), TENT.z + 0.4);
-    var mat = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 2.8), new THREE.MeshLambertMaterial({ color: 0xb9a37e, side: THREE.DoubleSide }));
+    /* the mat group sat straddling the tent's east slope (the vessel under
+       the cloth, the skin poking through it): shifted 3 m east so the mat
+       lies beside the tent, as its contents were staged to be seen */
+    g.position.set(TENT.x + 5.6, heightAt(TENT.x + 5.6, TENT.z + 0.4), TENT.z + 0.4);
+    var mat = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 2.8), new THREE.MeshLambertMaterial({ color: 0x8f7350, side: THREE.DoubleSide }));
     mat.rotation.x = -Math.PI / 2;
     mat.position.y = 0.07;
     mat.receiveShadow = true;
@@ -1808,24 +1689,37 @@
       new THREE.Vector3(0, -0.34, 0), new THREE.Vector3(0, -0.16, 0),
       new THREE.Vector3(0, 0.14, 0), new THREE.Vector3(0, 0.3, 0)
     ], [0.3, 0.42, 0.34, 0.2], 11, 4), 0xe6ddc6);
-    vessel.position.set(-1.2, 0.34, 1.5);
+    vessel.position.set(0.9, 0.34, 1.5);
     vessel.castShadow = true;
     g.add(vessel);
     var bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.24, 0.2, 10), lam(0xd9cfb6));
-    bowl.position.set(-0.4, 0.1, 1.8);
+    bowl.position.set(1.5, 0.1, 1.8);
     g.add(bowl);
-    var skin = new THREE.Mesh(new THREE.SphereGeometry(1, 10, 8), lam(0x6b4f36));
+    var skin = new THREE.Mesh(tubeGeo([
+      new THREE.Vector3(0, -0.3, 0), new THREE.Vector3(0, -0.05, 0),
+      new THREE.Vector3(0, 0.22, 0), new THREE.Vector3(0, 0.34, 0)
+    ], [0.3, 0.38, 0.3, 0.13], 11, 4), lam(0x6b4f36));
     skin.position.set(0.4, 0.34, 0.9);
-    skin.scale.set(0.38, 0.3, 0.26);
+    var skinKnot = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.035, 5, 10), lam(0x4a3826));
+    skinKnot.position.set(0.4, 0.72, 0.9); skinKnot.rotation.x = Math.PI / 2; g.add(skinKnot);
     skin.castShadow = true;
     g.add(skin);
     var saddle = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.16, 0.7), lam(0x6f5439));
     saddle.position.set(-2.2, 0.2, -0.4);
     saddle.rotation.z = 0.12;
     g.add(saddle);
-    goatAt(g, 1.9, 1.6, 2.1);
-    goatAt(g, 2.6, 0.6, 2.6);
-    goatAt(g, 2.2, 2.6, 1.2);
+    /* goatAt seats with WORLD heightAt(x,z), which is correct only for the
+       Thawr flock (parent at the scene origin, world coords). Called with
+       mat-local coords it put these three goats at heightAt(1.9,1.6)=17.36
+       inside a group already at y=3.24 — ~17 m in the air, invisible in
+       every mat close-up (measured public defect, main-session inventory).
+       Reseat locally on the mat group at each goat's own world XZ,
+       preserving authored local XZ/ry and the count of three. */
+    var ummGoats = [[1.9, 1.6, 2.1], [2.6, 0.6, 2.6], [2.2, 2.6, 1.2]];
+    for (var ug = 0; ug < ummGoats.length; ug++) {
+      var ugoat = goatAt(g, ummGoats[ug][0], ummGoats[ug][1], ummGoats[ug][2]);
+      ugoat.position.y = heightAt(g.position.x + ummGoats[ug][0], g.position.z + ummGoats[ug][1]) - g.position.y;
+    }
     scene.add(g);
     /* the fire, and a tripod over it */
     var f = new THREE.Group();
@@ -1873,27 +1767,35 @@
 
   /* --- the caravan of az-Zubayr (RA): three camels northbound (HIJ-021) */
   var caravanHolder = null;
+  var CARAVAN_CAMELS = [];
   (function caravan() {
     var g = new THREE.Group();
     g.userData.dynamicRoot = true;
     scene.add(g);
     var spots = [[0, 0, 0.02], [-4.2, -3.2, -0.08], [3.4, -5.0, 0.1]];
     for (var i = 0; i < spots.length; i++) {
-      var c = heroCamel({ laden: true });
-      /* each camel is already one baked mesh; keep the group merge off it */
+      /* animated rigs on the desktop builder path; MOBILE keeps the baked
+         legs inside heroCamel (recorded tradeoff, not hidden) */
+      var c = heroCamel({ laden: true, animated: true });
       c.holder.userData.dynamicRoot = true;
-      c.holder.position.set(spots[i][0], heightAt(CARAVAN.x + spots[i][0], CARAVAN.z + spots[i][1]), spots[i][1]);
+      /* local seating only: the holder carries no world height of its own.
+         The per-frame pass seats each camel on its own XZ. The old builder
+         baked heightAt(spot) into the holder and the group then added the
+         anchor height again, so the caravan floated and slid. */
+      c.holder.position.set(spots[i][0], 0, spots[i][1]);
       c.holder.rotation.y = Math.PI / 2 + spots[i][2];
+      c.bob = i * 1.93;
       g.add(c.holder);
+      CARAVAN_CAMELS.push({ rec: c, x: spots[i][0], z: spots[i][1] });
       if (i === 1) {
-        /* the two white garments: one folded on the pack, one hung over the flank */
-        boxAt(g, 1.3, 0.2, 0.74, 0xd9cfb4, spots[i][0], 2.18, spots[i][1] - 0.12, 0.06);
-        boxAt(g, 1.06, 0.16, 0.62, 0xe2d9bf, spots[i][0] + 0.05, 2.36, spots[i][1] - 0.2, -0.05);
+        /* the two white garments ride camel 2's rig: one folded on the pack,
+           one laid over it (HIJ-021) */
+        boxAt(c.rig, 1.3, 0.2, 0.74, 0xd9cfb4, 0, 1.97, -0.35, 0.06);
+        boxAt(c.rig, 1.06, 0.16, 0.62, 0xe2d9bf, 0.04, 2.13, -0.42, -0.05);
       }
     }
-    g.updateMatrixWorld(true);
-    merge.mergeMeshList(merge.collectMergeable(g), g, true);
-    g.position.set(CARAVAN.x, heightAt(CARAVAN.x, CARAVAN.z), CARAVAN.z);
+    /* no group merge: the holders stay unmerged so each camel can be seated
+       and paced on its own ground every frame */
     caravanHolder = g;
   })();
 
@@ -2481,10 +2383,10 @@
   }
   var PAIR_A = camelUnit(CAMEL0.x, CAMEL0.z, 0.55, { animated: true });
   var PAIR_B = camelUnit(CAMEL1.x, CAMEL1.z, 0.58, { animated: true });
-  var TRUST_C = camelUnit(44, -246, Math.PI / 2 + 0.2);
+  var TRUST_C = camelUnit(50, -255, Math.PI / 2 + 0.2, { animated: true });
   var GATE_C = camelUnit(GATE.x, GATE.z + 2.2, 0.02, { kneel: true });
-  var HOUSE_A = camelUnit(6, -306, Math.PI / 2 + 0.1);
-  var HOUSE_B = camelUnit(11, -309, Math.PI / 2 - 0.06);
+  var HOUSE_A = camelUnit(6, -306, Math.PI / 2 + 0.1, { animated: true });
+  var HOUSE_B = camelUnit(11, -309, Math.PI / 2 - 0.06, { animated: true });
   /* the pair is re-homed each phase; the trust camel, the gate camel and the
      household's pair have fixed roles */
   var PAIR = [PAIR_A, PAIR_B];
@@ -2498,40 +2400,58 @@
     scene.add(g);
     return g;
   }
+  /* static-block crowds: the engine anchors squads relative to the block's
+     build-time position, which for pre-positioned blocks puts men at the
+     origin. Re-base lx/lz to block-local so anchors land on the block. */
+  function fixStaticCrowd(M) {
+    M.sq.forEach(function (s) {
+      var a = M.blocks[s.block].group.position;
+      s.lx += a.x; s.lz += a.z;
+    });
+    return M;
+  }
   var watchBlock = block(WATCH.x, WATCH.z);
-  var watchMass = ENGINE.crowd.build({
+  var watchMass = fixStaticCrowd(ENGINE.crowd.build({
     side: 1, count: 12, cols: 2, dxS: 2.6, dzS: 0, z0: 0, h: 1.9,
-    blocks: [{ group: watchBlock }], scene: scene, flipFront: true
-  });
+    blocks: [{ group: watchBlock }], scene: scene, flipFront: true, unarmed: true
+  }));
   var qubaBlock = block(46, -252);
-  var qubaMass = ENGINE.crowd.build({
+  var qubaMass = fixStaticCrowd(ENGINE.crowd.build({
     side: 0, count: 14, cols: 2, dxS: 2.4, dzS: 0, z0: 0, h: 1.9,
-    blocks: [{ group: qubaBlock }], scene: scene, flipFront: true
-  });
+    blocks: [{ group: qubaBlock }], scene: scene, flipFront: true, unarmed: true
+  }));
   /* the Anṣār line the last of the lane: two files bracketing the way in,
      so the gate and the camel are framed by people, not by empty sand */
   var escortL = block(28, -309);
   var escortR = block(44, -309);
-  var escortMass = ENGINE.crowd.build({
+  var escortMass = fixStaticCrowd(ENGINE.crowd.build({
     side: 0, count: MOBILE ? 40 : 64, cols: 6, dxS: 1.65, dzS: 1.6, z0: 0, h: 2.0,
     blocks: [{ group: escortL }, { group: escortR }], scene: scene, flipFront: true
-  });
+  }));
   /* the people of Madīnah wait on either side of the gate */
   var welcomeL = block(8, -318);
   var welcomeR = block(26, -318);
-  var welcomeMass = ENGINE.crowd.build({
+  var welcomeMass = fixStaticCrowd(ENGINE.crowd.build({
     side: 0, count: MOBILE ? 56 : 90, cols: 6, dxS: 1.9, dzS: 1.9, z0: 0, h: 1.9,
-    blocks: [{ group: welcomeL }, { group: welcomeR }], scene: scene, flipFront: true
-  });
+    blocks: [{ group: welcomeL }, { group: welcomeR }], scene: scene, flipFront: true, unarmed: true
+  }));
   var burBlock = block(LANCE.x + 4, LANCE.z - 7);
-  var burMass = ENGINE.crowd.build({
+  var burMass = fixStaticCrowd(ENGINE.crowd.build({
     side: 0, count: 18, cols: 3, dxS: 1.9, dzS: 1.7, z0: 0, h: 2.2,
     blocks: [{ group: burBlock }], scene: scene, flipFront: true
-  });
+  }));
 
   function setMassVisible(M, on) {
     var keys = ['men', 'legsL', 'legsR', 'spears', 'arms', 'swords', 'shields', 'rims', 'helms', 'guards'];
     for (var i = 0; i < keys.length; i++) if (M[keys[i]]) M[keys[i]].visible = on;
+    /* when FIGURE_CROWD is present the rendered crowd is a set of InstancedMeshes
+       held in figBatches; those must follow the same phase gate. */
+    if (M.figBatches) {
+      Object.keys(M.figBatches).forEach(function (k) {
+        var list = M.figBatches[k];
+        if (Array.isArray(list)) list.forEach(function (im) { im.visible = on; });
+      });
+    }
   }
   function setMassKit(M, kit) {
     var keys = ['spears', 'swords', 'shields', 'rims', 'helms'];
@@ -2565,8 +2485,8 @@
     var base = new Float32Array(n * 3);
     var gy = heightAt(x, z);
     for (var i = 0; i < n; i++) {
-      var a = Math.random() * 6.283, r = Math.sqrt(Math.random()) * spread;
-      var px = x + Math.cos(a) * r, pz = z + Math.sin(a) * r, py = gy + 0.25 + Math.random() * 1.5;
+      var a = SCENE_CRAFT_RANDOM() * 6.283, r = Math.sqrt(SCENE_CRAFT_RANDOM()) * spread;
+      var px = x + Math.cos(a) * r, pz = z + Math.sin(a) * r, py = gy + 0.25 + SCENE_CRAFT_RANDOM() * 1.5;
       pos[i * 3] = px; pos[i * 3 + 1] = py; pos[i * 3 + 2] = pz;
       base[i * 3] = px; base[i * 3 + 1] = py; base[i * 3 + 2] = pz;
     }
@@ -2581,7 +2501,7 @@
         var p = pts.geometry.attributes.position;
         for (var k = 0; k < n; k++) {
           var yy = p.getY(k) + dt * 0.28;
-          if (yy > gy + 3.2) yy = gy + 0.2 + Math.random() * 0.5;
+          if (yy > gy + 3.2) yy = gy + 0.2 + SCENE_CRAFT_RANDOM() * 0.5;
           p.setY(k, yy);
           p.setX(k, p.getX(k) + dt * drift * 0.6 + Math.sin(yy * 3 + k) * 0.004);
         }
@@ -2592,9 +2512,9 @@
   var dustLane = dustCloud(222, 330, MOBILE ? 26 : 44, 5.0, 0.9, 0xcdbb9d, 0.24);
   var dustCrest = dustCloud(CREST.x, CREST.z, MOBILE ? 34 : 60, 3.4, 1.5, 0xbfae90, 0.32);
   var dustLine = [
-    dustCloud(-158, 236, MOBILE ? 20 : 34, 6.0, 1.6, 0xc9b99c, 0.26),
-    dustCloud(-182, 246, MOBILE ? 20 : 34, 6.5, 1.7, 0xc9b99c, 0.24),
-    dustCloud(-206, 234, MOBILE ? 20 : 34, 5.6, 1.5, 0xc9b99c, 0.22)
+    dustCloud(-158, 236, MOBILE ? 20 : 34, 6.0, 2.6, 0xc9b99c, 0.42),
+    dustCloud(-182, 246, MOBILE ? 20 : 34, 6.5, 2.7, 0xc9b99c, 0.40),
+    dustCloud(-206, 234, MOBILE ? 20 : 34, 5.6, 2.5, 0xc9b99c, 0.38)
   ];
   var dustRoad = dustCloud(0, 0, MOBILE ? 22 : 36, 3.0, 0.9, 0xcdbb9d, 0.2);
   dustLane.pts.visible = false;
@@ -2643,7 +2563,7 @@
   });
 
   var UNIT_DEFS = [
-    { u: PAIR_A.holder, side: 0, labelY: 3.6, priority: 6, ph: [2, 3, 4, 5], labelAlways: true, k: 'pair' },
+    { u: PAIR_A.holder, side: 0, labelY: 3.6, priority: 6, ph: [2, 4, 5], labelAlways: true, k: 'pair' },
     { u: watchBlock, side: 1, labelY: 3.4, priority: 5, ph: [0], labelAlways: true, k: 'watchers' },
     { u: searchers.group, side: 1, labelY: 4.6, priority: 5, ph: [1], labelAlways: true, k: 'searchers' },
     { u: escortMass.blocks[0].group, side: 0, labelY: 5.4, priority: 5, ph: [6], labelAlways: true, k: 'escort' },
@@ -2687,12 +2607,12 @@
     { key: 'evShore', label: 'the sea-shore · ways hardly trodden', e: 'HIJ-015', x: -212, y: 14, z: 112, ph: [2], tRange: [0.60, 0.82], priority: 5 },
     { key: 'evGuide', label: 'the guide · ʿAbdullāh ibn Urayqiṭ', e: 'HIJ-011', x: -206, y: 9, z: 124, ph: [2], tRange: [0.80, 0.99], priority: 4 },
     /* Suraqah */
-    { key: 'evSuraqah', label: 'Surāqah (RA) · the pursuer', e: 'HIJ-018', x: CREST.x, y: 9, z: CREST.z, ph: [3], tRange: [0.04, 0.28], priority: 5 },
+    { key: 'evSuraqah', label: 'Surāqah (RA) · the pursuer', e: 'HIJ-018', x: CREST.x, y: 2.8, z: CREST.z, ph: [3], tRange: [0.04, 0.28], priority: 5 },
     /* the slip marks the crest; it appears only once the horse is actually at
        it, so it never hovers over empty dune ahead of the rider */
-    { key: 'evSink', label: 'the horse sinks to its chest', e: 'HIJ-018', x: CREST.x, y: 4, z: CREST.z + 2, ph: [3], tRange: [0.44, 0.50], priority: 5 },
-    { key: 'evAsk', label: 'he asks for safety · and is forgiven', e: 'HIJ-018', x: CREST.x + 2, y: 12, z: CREST.z - 2, ph: [3], tRange: [0.48, 0.70], priority: 5 },
-    { key: 'evScreen', label: 'he turns back · and screens them', e: 'HIJ-018', x: CREST.x + 6, y: 8, z: CREST.z + 4, ph: [3], tRange: [0.68, 0.97], priority: 5 },
+    { key: 'evSink', label: 'the horse sinks to its chest', e: 'HIJ-018', x: CREST.x, y: 2.1, z: CREST.z + 2, ph: [3], tRange: [0.44, 0.50], priority: 5 },
+    { key: 'evAsk', label: 'he asks for safety · and is forgiven', e: 'HIJ-018', x: CREST.x + 2, y: 2.7, z: CREST.z - 2, ph: [3], tRange: [0.48, 0.70], priority: 5 },
+    { key: 'evScreen', label: 'he turns back · and screens them', e: 'HIJ-018', x: CREST.x + 6, y: 2.7, z: CREST.z + 4, ph: [3], tRange: [0.68, 0.97], priority: 5 },
     /* the tent */
     { key: 'evTent', label: 'the milk at Umm Maʿbad’s tent', e: 'HIJ-019', x: TENT.x, y: 8, z: TENT.z, ph: [4], tRange: [0.03, 0.24], priority: 5 },
     { key: 'evVessel', label: 'the goat gives milk · a full vessel left', e: 'HIJ-019', x: TENT.x + 3, y: 5, z: TENT.z + 1, ph: [4], tRange: [0.22, 0.42], priority: 5 },
@@ -2896,7 +2816,7 @@
     cloth.castShadow = true;
     cloth.userData.keep = true;
     g.add(cloth);
-    WAVERS.push({ mesh: cloth, base: geo.attributes.position.array.slice(0), w: cw, phase: Math.random() * 6.28 });
+    WAVERS.push({ mesh: cloth, base: geo.attributes.position.array.slice(0), w: cw, phase: SCENE_CRAFT_RANDOM() * 6.28 });
     g.position.set(x, heightAt(x, z), z);
     g.traverse(function (o) { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
     scene.add(g);
@@ -2943,45 +2863,71 @@
         portrait: { p0: [244, 24, 364], p1: [262, 44, 374], l0: [214, 6, 312], l1: [214, 7, 304] } }
     ],
     cave: [
-      /* outside the massif, below the bench: the mouth is a break in the cliff */
-      { t0: 0, t1: 0.5, p0: [101, 7.0, 363], p1: [107, 8.0, 366], l0: [148, 2.0, 380], l1: [148, 2.2, 380],
-        portrait: { p0: [92, 10, 357], p1: [99, 11, 361], l0: [148, 2.6, 380], l1: [148, 2.8, 380] } },
-      /* the whole shoulder of Thawr, and the searchers crossing the plain */
-      { t0: 0.5, t1: 1.001, p0: [74, 12, 334], p1: [88, 16, 344], l0: [150, 3.0, 382], l1: [156, 6.0, 390],
-        portrait: { p0: [64, 16, 326], p1: [79, 21, 337], l0: [150, 3.6, 382], l1: [156, 6.6, 390] } }
+      /* A: mouth/bench near-axis on the shelf (stations2 thawr-bench camera),
+         looking WNW-out of the mouth's own axis from the bench side */
+      { t0: 0, t1: 0.36, p0: [132.6, 3.5, 382.9], p1: [134, 4.2, 384], l0: [146.6, 2.0, 379.5], l1: [147, 2.4, 379.8],
+        portrait: { p0: [132, 3.8, 384], p1: [133, 4.0, 385], l0: [146.6, 2.2, 379.5], l1: [147, 2.4, 379.8] } },
+      /* B: goats below NW wide — goats foreground, bench/cave background on
+         the same NW→SE axis, pulled back enough that the flock and the
+         shelf share the vertical span */
+      /* on the road corridor west of the flock: off-road the shoulder crest
+         hid the goats; the graded road sightline clears it */
+      { t0: 0.36, t1: 0.60, p0: [98, 3.5, 336], p1: [102, 4.0, 340], l0: [130, 1.2, 360], l1: [140, 2.0, 373],
+        portrait: { p0: [94, 6.5, 332], p1: [98, 7.0, 336], l0: [130, 1.8, 360], l1: [140, 2.6, 373] } },
+      /* C: searchers plain wide from W looking E/SE — riders cross the frame
+         with the massif behind them; from the west the Makkah houses stay
+         background beyond the plain instead of filling the foreground */
+      { t0: 0.60, t1: 1.001, p0: [95, 12, 335], p1: [118, 13, 340], l0: [146, 3.0, 372], l1: [190, 2.0, 360],
+        portrait: { p0: [88, 17, 328], p1: [111, 18, 333], l0: [146, 3.6, 372], l1: [190, 2.6, 360] } }
     ],
     road: [
-      /* the pair on the coast road, the sea behind them */
-      { t0: 0, t1: 0.5, p0: [-158, 5.5, 160], p1: [-166, 6.0, 156], l0: [-174, 1.6, 150], l1: [-183, 1.6, 137],
-        portrait: { p0: [-150, 8.5, 168], p1: [-159, 9.0, 163], l0: [-174, 2.2, 150], l1: [-183, 2.2, 137] } },
-      /* the road runs north along the shore, the dunes on the right hand */
-      { t0: 0.5, t1: 1.001, p0: [-150, 24, 196], p1: [-172, 32, 186], l0: [-196, 1.6, 132], l1: [-214, 1.6, 108],
-        portrait: { p0: [-140, 32, 204], p1: [-164, 42, 194], l0: [-196, 2.2, 132], l1: [-214, 2.2, 108] } }
+      /* elevated SE hold on the noon station (cloak/bowl/sheep/rock); the
+         pair walks through the frame toward it, over the foreground */
+      { t0: 0, t1: 0.42, p0: [-160, 13, 176], p1: [-166, 14, 170], l0: [-186, 1.5, 146], l1: [-188, 1.5, 140],
+        portrait: { p0: [-154, 18, 184], p1: [-160, 19, 178], l0: [-186, 2.1, 146], l1: [-188, 2.1, 140] } },
+      /* tightened on the pair along the shore, sea behind to the west */
+      { t0: 0.42, t1: 0.82, p0: [-162, 9, 170], p1: [-170, 9, 154], l0: [-179, 1.5, 145], l1: [-189, 1.5, 129],
+        portrait: { p0: [-156, 13, 178], p1: [-164, 13, 162], l0: [-179, 2.1, 145], l1: [-189, 2.1, 129] } },
+      /* look-back from ahead of the pair on the road, SE at the dust line
+         (pair foreground-right, dust beyond the road pass) */
+      { t0: 0.82, t1: 1.001, p0: [-212, 20, 102], p1: [-219, 22, 93], l0: [-178, 3, 185], l1: [-184, 4.5, 232],
+        portrait: { p0: [-222, 25, 92], p1: [-229, 27, 83], l0: [-178, 3.4, 185], l1: [-184, 5, 232] } }
     ],
     suraqah: [
-      /* the horse down to its chest, the pair already past the crest */
-      /* close on the sinking horse above the local dune (ground-relative y):
-         the pair already past at left, the pursuit down to its chest at right */
-      { t0: 0, t1: 0.52, p0: [-216, 5.0, 142], p1: [-213, 4.8, 139.5], l0: [-204, 1.4, 132], l1: [-203, 1.4, 131],
-        portrait: { p0: [-214, 5.4, 140], p1: [-212.5, 5.1, 138.5], l0: [-204, 1.3, 132], l1: [-203.5, 1.3, 131.5] } },
-      { t0: 0.52, t1: 1.001, p0: [-220, 14, 158], p1: [-212, 9, 148], l0: [-204, 1.5, 132], l1: [-200, 1.5, 130],
-        portrait: { p0: [-226, 18, 166], p1: [-217, 12, 154], l0: [-204, 2.1, 132], l1: [-200, 2.1, 130] } }
+      /* one continuous push on the sunk horse and its FIGURE rider. The old
+         two-shot framing kept them at thirty metres and at a target ten
+         metres above their heads; the close north three-quarter now holds
+         the rider, the reins and the drift while the labels tell the beats. */
+      { t0: 0, t1: 1.001, p0: [-209.8, 1.8, 119.5], p1: [-206.6, 1.35, 124.0],
+        l0: [-204.45, 0.12, 131.4], l1: [-204.2, 0.10, 131.2],
+        portrait: { p0: [-218, 5.3, 108], p1: [-214, 4.8, 113], l0: [-204.45, 0.5, 131.4], l1: [-204.2, 0.45, 131.2] } }
     ],
     tent: [
-      /* the tent in its hollow, the fire, the flock */
-      { t0: 0, t1: 0.46, p0: [-248, 4.2, 62], p1: [-254, 4.8, 56], l0: [-264, 1.6, 44], l1: [-264, 1.6, 44],
-        portrait: { p0: [-243, 7.0, 69], p1: [-249, 7.6, 62], l0: [-264, 2.2, 44], l1: [-264, 2.2, 44] } },
-      /* the caravan northbound, the turbaned lance at the roadside */
-      { t0: 0.46, t1: 1.001, p0: [-214, 9, 96], p1: [-226, 11, 80], l0: [-238, 1.8, 64], l1: [-252, 1.6, 40],
-        portrait: { p0: [-208, 13, 102], p1: [-221, 16, 85], l0: [-238, 2.4, 64], l1: [-252, 2.2, 40] } }
+      /* SE mat camera (stations2 umm-mat): with the mat group beside the
+         tent (see builder), mat/vessel/bowl/goats are in front and the tent
+         behind-left; the look target bisects the vessel's old and new XZ */
+      { t0: 0, t1: 0.46, p0: [-254, 2.5, 57], p1: [-255.5, 2.7, 55], l0: [-259, 0.5, 47.5], l1: [-259.2, 0.7, 47.3],
+        portrait: { p0: [-249, 4.0, 65], p1: [-250.5, 4.2, 63], l0: [-260, 1.2, 47.5], l1: [-260.2, 1.4, 47.3] } },
+      /* lower side-on pan: northbound caravan profile → lance. (Ending
+         angles that put Buraydah's men in frame were tried from W, NW and
+         SE: the men stay behind the caravan camels or the crest in every
+         one — recorded limit, lance focal is clean from here.) */
+      { t0: 0.46, t1: 1.001, p0: [-250, 4.0, 80], p1: [-248, 3.5, 68], l0: [-235, 2.0, 60], l1: [-236, 2.2, 48],
+        portrait: { p0: [-258, 6.0, 86], p1: [-256, 5.5, 74], l0: [-235, 2.6, 60], l1: [-236, 2.8, 48] } }
     ],
     quba: [
       /* the palm village from the north-west, the first mosque at its heart */
       { t0: 0, t1: 0.5, p0: [36, 10, -232], p1: [42, 9, -238], l0: [68, 2.6, -262], l1: [68, 2.8, -264],
         portrait: { p0: [28, 14, -226], p1: [35, 13, -233], l0: [68, 3.2, -262], l1: [68, 3.4, -264] } },
-      /* low through the grove, under the eave: the columns and the open front */
-      { t0: 0.5, t1: 1.001, p0: [58, 2.8, -240], p1: [61, 2.6, -244], l0: [68, 1.4, -264], l1: [70, 1.4, -268],
-        portrait: { p0: [52, 4.6, -236], p1: [56, 4.2, -241], l0: [68, 1.8, -264], l1: [70, 1.8, -268] } }
+      /* the trust camel's entry (HIJ-024) with the mosque (HIJ-023) behind:
+         SW camera, the camel crossing the shot cut into this frame */
+      { t0: 0.5, t1: 0.68, p0: [29, 9.5, -227], p1: [37, 9, -233], l0: [50, 1.8, -255], l1: [56, 1.8, -262],
+        portrait: { p0: [23, 13, -221], p1: [31, 12, -227], l0: [50, 2.4, -255], l1: [56, 2.4, -262] } },
+      /* cut east of the mosque to the frond-knot house (HIJ-025): from the
+         SW pan the house hides behind the mosque roof, from SE of the
+         mosque its door faces the camera */
+      { t0: 0.68, t1: 1.001, p0: [78, 5.0, -252], p1: [76, 5.5, -256], l0: [80, 1.8, -276], l1: [79, 2.0, -275],
+        portrait: { p0: [82, 8.0, -246], p1: [80, 8.5, -250], l0: [80, 2.4, -276], l1: [79, 2.6, -275] } }
     ],
     entry: [
       /* over the palms toward the gate, the Ansar line beyond */
@@ -2995,9 +2941,10 @@
       /* the oasis and the city, the household's camels coming in at dusk */
       { t0: 0, t1: 0.44, p0: [56, 20, -294], p1: [44, 26, -302], l0: [16, 2.6, -336], l1: [12, 2.8, -338],
         portrait: { p0: [64, 28, -286], p1: [50, 35, -296], l0: [16, 3.2, -336], l1: [12, 3.4, -338] } },
-      /* the mosque of adobe, the roof on palm trunks, the rooms along the east */
-      { t0: 0.44, t1: 0.78, p0: [38, 9, -312], p1: [40, 8.6, -314], l0: [16, 2, -336], l1: [16, 2.2, -338],
-        portrait: { p0: [42, 12, -306], p1: [44, 11.5, -308], l0: [16, 2.6, -336], l1: [16, 2.8, -338] } },
+      /* the household's camels arriving in the foreground (HIJ-030) with the
+         adobe mosque behind them: retargeted so both read in one frame */
+      { t0: 0.44, t1: 0.78, p0: [49, 10, -287], p1: [43, 9, -297], l0: [8, 2, -320], l1: [14, 2, -330],
+        portrait: { p0: [63, 20, -259], p1: [59, 19, -269], l0: [6, 2.6, -318], l1: [14, 2.6, -330] } },
       /* the pull-up: the whole city in its palms */
       { t0: 0.78, t1: 1.001, p0: [50, 44, -284], p1: [38, 62, -294], l0: [14, 2.4, -338], l1: [10, 2.4, -342],
         portrait: { p0: [58, 56, -274], p1: [44, 78, -286], l0: [14, 3.0, -338], l1: [10, 3.0, -342] } }
@@ -3081,14 +3028,17 @@
       var a2 = onRoute(s2, 1.05, 0), b2 = onRoute(s2 - 0.0028, -1.05, 0);
       ax = a2.x; az = a2.z; ary = a2.ry;
       bx = b2.x; bz = b2.z; bry = b2.ry;
-      walkK = 1; speed = 1.18;
+      /* gait matched to measured ground speed: 0.018·1159 m / 13 s = 1.60 m/s */
+      walkK = 1; speed = 1.60;
     } else if (i === 3) {
       on.a = on.b = true;
-      var s3 = STATION.suraqah + 0.002 + t * 0.004;
+      /* the pair is already past the crest when the phase opens, walking on
+         at 0.010·1159 / 12 s = 0.97 m/s, gait matched */
+      var s3 = STATION.suraqah + 0.020 + t * 0.010;
       var a3 = onRoute(s3, 1.05, 0), b3 = onRoute(s3 - 0.0028, -1.05, 0);
       ax = a3.x; az = a3.z; ary = a3.ry;
       bx = b3.x; bz = b3.z; bry = b3.ry;
-      walkK = 0.55; speed = 0.55;
+      walkK = 1; speed = 0.97;
     } else if (i === 4) {
       on.a = on.b = true;
       ax = TENT.x - 6.6; az = TENT.z + 3.2; ary = Math.atan2(TENT.x - ax, TENT.z - az);
@@ -3099,24 +3049,29 @@
       var a5 = onRoute(s5, 1.05, 0), b5 = onRoute(s5 - 0.0028, -1.05, 0);
       ax = a5.x; az = a5.z; ary = a5.ry;
       bx = b5.x; bz = b5.z; bry = b5.ry;
-      walkK = 1; speed = 1.05;
+      /* 0.014·1159 / 14 s = 1.16 m/s */
+      walkK = 1; speed = 1.16;
     } else if (i === 6) {
       on.a = on.b = true;
       var s6 = STATION.entry - 0.014 + t * 0.014;
       var a6 = onRoute(s6, 1.05, 0), b6 = onRoute(s6 - 0.0028, -1.05, 0);
       ax = a6.x; az = a6.z; ary = a6.ry;
       bx = b6.x; bz = b6.z; bry = b6.ry;
-      walkK = 1; speed = 0.95;
+      /* 0.014·1159 / 13 s = 1.25 m/s */
+      walkK = 1; speed = 1.25;
     } else if (i === 7) {
       on.a = on.b = true;
       var s7 = STATION.madinah - 0.010 + t * 0.009;
       var a7 = onRoute(s7, 1.05, 0), b7 = onRoute(s7 - 0.0028, -1.05, 0);
       ax = a7.x; az = a7.z; ary = a7.ry;
       bx = b7.x; bz = b7.z; bry = b7.ry;
-      walkK = 1; speed = 0.85;
+      /* 0.009·1159 / 16 s = 0.65 m/s */
+      walkK = 1; speed = 0.65;
     }
     if (i === 4) on.caravan = true;
-    if (i === 5 && t > 0.34) on.trust = true;
+    /* the trust camel's slower entry is timed across the Qubāʾ shot cut:
+       it starts walking just before the cut and crosses it in shot 2 */
+    if (i === 5 && t > 0.42) on.trust = true;
     if (i === 6) on.gate = true;
     if (i === 7 && t > 0.44) on.house = true;
 
@@ -3126,11 +3081,21 @@
       PAIR_A.holder.position.set(ax, heightAt(ax, az), az);
       PAIR_A.holder.rotation.y = ary;
       camelAnimate(PAIR_A, clock.frac * TOTAL, walkK, speed);
+    } else {
+      /* canonical hidden pose (home XZ + neutral rig): a seek to the same
+         story time must not depend on the last visible phase */
+      PAIR_A.holder.position.set(CAMEL0.x, heightAt(CAMEL0.x, CAMEL0.z), CAMEL0.z);
+      PAIR_A.holder.rotation.y = 0.55;
+      camelAnimate(PAIR_A, clock.frac * TOTAL, 0, 0);
     }
     if (on.b) {
       PAIR_B.holder.position.set(bx, heightAt(bx, bz), bz);
       PAIR_B.holder.rotation.y = bry;
       camelAnimate(PAIR_B, clock.frac * TOTAL, walkK, speed);
+    } else {
+      PAIR_B.holder.position.set(CAMEL1.x, heightAt(CAMEL1.x, CAMEL1.z), CAMEL1.z);
+      PAIR_B.holder.rotation.y = 0.58;
+      camelAnimate(PAIR_B, clock.frac * TOTAL, 0, 0);
     }
     caravanHolder.visible = on.caravan;
     if (on.caravan) {
@@ -3138,28 +3103,64 @@
       var cp = routeAt(clamp01(cs));
       caravanHolder.position.set(cp.x - 1.8, heightAt(cp.x - 1.8, cp.z), cp.z);
       caravanHolder.rotation.y = Math.atan2(cp.tx, cp.tz) - Math.PI / 2;
+      /* seat each camel on its own ground (fixes the float) and pace the
+         animated rigs to the caravan's measured 1.08 m/s */
+      var cRot = caravanHolder.rotation.y, cCos = Math.cos(cRot), cSin = Math.sin(cRot);
+      for (var ci = 0; ci < CARAVAN_CAMELS.length; ci++) {
+        var cc2 = CARAVAN_CAMELS[ci];
+        var wx2 = caravanHolder.position.x + cc2.x * cCos + cc2.z * cSin;
+        var wz2 = caravanHolder.position.z - cc2.x * cSin + cc2.z * cCos;
+        cc2.rec.holder.position.y = heightAt(wx2, wz2) - caravanHolder.position.y;
+        camelAnimate(cc2.rec, clock.frac * TOTAL, 1, 1.08);
+      }
+    } else {
+      caravanHolder.position.set(CARAVAN.x, heightAt(CARAVAN.x, CARAVAN.z), CARAVAN.z);
+      caravanHolder.rotation.y = 0;
+      for (var ci2 = 0; ci2 < CARAVAN_CAMELS.length; ci2++) {
+        CARAVAN_CAMELS[ci2].rec.holder.position.y = 0;
+        camelAnimate(CARAVAN_CAMELS[ci2].rec, clock.frac * TOTAL, 0, 0);
+      }
     }
     TRUST_C.holder.visible = on.trust;
     if (on.trust) {
-      var trustK = clamp01((t - 0.34) / 0.4);
-      var tx = 44 + trustK * 12, tz = -246 - trustK * 18;
+      /* 12.0 m over 0.50×14 s = 1.72 m/s, gait matched on the animated rig */
+      var trustK = clamp01((t - 0.42) / 0.50);
+      var tx = 50 + trustK * 8, tz = -255 - trustK * 9;
       TRUST_C.holder.position.set(tx, heightAt(tx, tz), tz);
-      TRUST_C.holder.rotation.y = Math.atan2(12, -18) + 0.2;
+      TRUST_C.holder.rotation.y = Math.atan2(8, -9) + 0.2;
+      camelAnimate(TRUST_C, clock.frac * TOTAL, 1, 1.72);
+    } else {
+      TRUST_C.holder.position.set(50, heightAt(50, -255), -255);
+      TRUST_C.holder.rotation.y = Math.atan2(8, -9) + 0.2;
+      camelAnimate(TRUST_C, clock.frac * TOTAL, 0, 0);
     }
     GATE_C.holder.visible = on.gate;
     if (on.gate) {
       GATE_C.holder.rotation.y = 1.92;
       GATE_C.holder.position.set(GATE.x + 2.0, heightAt(GATE.x + 2.0, GATE.z + 4.3), GATE.z + 4.3);
+    } else {
+      GATE_C.holder.rotation.y = 0.02;
+      GATE_C.holder.position.set(GATE.x, heightAt(GATE.x, GATE.z + 2.2), GATE.z + 2.2);
     }
     HOUSE_A.holder.visible = on.house;
     HOUSE_B.holder.visible = on.house;
     if (on.house) {
-      var hk = clamp01((t - 0.44) / 0.36);
+      /* 11.3 m over 0.52×16 s = 1.36 m/s, gait matched on the animated rigs */
+      var hk = clamp01((t - 0.44) / 0.52);
       var hx = 6 + hk * 8, hz = -306 - hk * 8;
       HOUSE_A.holder.position.set(hx, heightAt(hx, hz), hz);
       HOUSE_A.holder.rotation.y = Math.atan2(8, -8) + 0.1;
+      camelAnimate(HOUSE_A, clock.frac * TOTAL, 1, 1.36);
       HOUSE_B.holder.position.set(hx - 3.0, heightAt(hx - 3.0, hz + 1.6), hz + 1.6);
       HOUSE_B.holder.rotation.y = Math.atan2(8, -8) - 0.06;
+      camelAnimate(HOUSE_B, clock.frac * TOTAL, 1, 1.36);
+    } else {
+      HOUSE_A.holder.position.set(6, heightAt(6, -306), -306);
+      HOUSE_A.holder.rotation.y = Math.PI / 2 + 0.1;
+      camelAnimate(HOUSE_A, clock.frac * TOTAL, 0, 0);
+      HOUSE_B.holder.position.set(11, heightAt(11, -309), -309);
+      HOUSE_B.holder.rotation.y = Math.PI / 2 - 0.06;
+      camelAnimate(HOUSE_B, clock.frac * TOTAL, 0, 0);
     }
   }
 
@@ -3182,26 +3183,53 @@
     setMassVisible(burMass, i === 4 && t > 0.66);
     if (i === 4) setMassKit(burMass, { spears: true });
 
-    /* the searchers cross the plain below Thawr */
-    searchers.group.visible = i === 1 && t > 0.44;
+    /* the searchers cross the plain below Thawr, timed to their own shot
+       (C): appearing at t .44 put the column on top of the goats station
+       during the goats shot, whose path crosses the same compressed ground */
+    searchers.group.visible = i === 1 && t > 0.58;
     if (searchers.group.visible) {
-      var sk = clamp01((t - 0.44) / 0.56);
+      var sk = clamp01((t - 0.58) / 0.42);
       ENGINE.cavalry.update(searchers, 118 + sk * 96, 356 + Math.sin(sk * 3.1) * 6, 0, 0.55, clock.frac * TOTAL, heightAt, clock.dt);
+    } else {
+      /* canonical hidden pose: a pure function of story time, so a seek
+         round-trip never depends on the last visible pose */
+      ENGINE.cavalry.update(searchers, 118, 356, 0, 0.55, clock.frac * TOTAL, heightAt, 0);
     }
 
     setCamels(i, t);
 
     /* the horse at the crest exists only for its own phase, and it shivers
-       against the rein while the sand holds it */
+       against the rein while the sand holds it. The sink is the drift
+       swelling scale.y 0.35 → 1 over t .30–.47 around the planted legs,
+       with a slight rig pitch. A gallop approach and a 180° turn of the
+       sunk rig are REJECTED by design: both would slide the planted feet
+       and rotate the sand patch with the horse (HIJ-018 partial). */
     if (suraqah) {
       suraqah.visible = i === 3;
       if (i === 3) {
+        if (suraqah.userData.mount && window.MOUNTS) {
+          var mount = suraqah.userData.mount;
+          MOUNTS.pose(mount, {
+            x: 0, z: 0, heading: mount.imported ? Math.PI / 2 : 0,
+            time: clock.frac * TOTAL, distance: 0, speed: 0,
+            heightAt: function () { return 0; }, clip: 'idle', standFrame: false
+          });
+        }
         var sh = Math.sin(clock.frac * TOTAL * 6.7) * 0.6 + Math.sin(clock.frac * TOTAL * 11.3) * 0.4;
         suraqah.rotation.z = sh * 0.006;
         suraqah.rotation.x = Math.sin(clock.frac * TOTAL * 4.9) * 0.004;
+        var sinkK = smoothN(clamp01((t - 0.30) / 0.17), 0, 1);
+        if (suraqah.userData.rig) {
+          suraqah.userData.rig.position.y = -0.72 - 0.24 * sinkK;
+          suraqah.userData.rig.rotation.z = -0.05 - 0.045 * sinkK;
+        }
       } else {
         suraqah.rotation.z = 0;
         suraqah.rotation.x = 0;
+        if (suraqah.userData.rig) {
+          suraqah.userData.rig.position.y = -0.72;
+          suraqah.userData.rig.rotation.z = -0.05;
+        }
       }
     }
 
@@ -3303,10 +3331,7 @@
       sky.sun.target.position.copy(foc);
 
       if (MAP.on && MAP.tick) MAP.tick(f.dt);
-      if (!reduce) {
-        updateCloth(now / 1000);
-        particles.smoke.update(f.dt, now);
-      }
+      /* ambient cloth/smoke motion removed */
       if (dustLane.pts.visible) dustLane.update(f.dt, 0.25);
       if (dustCrest.pts.visible) dustCrest.update(f.dt, 0.4);
       if (dustRoad.pts.visible) dustRoad.update(f.dt, 0.3);
@@ -3595,7 +3620,7 @@
       if (i === 0) return STATION.makkah + t * 0.0012;
       if (i === 1) return STATION.thawr;
       if (i === 2) return STATION.noon - 0.008 + t * 0.018;
-      if (i === 3) return STATION.suraqah + 0.002 + t * 0.004;
+      if (i === 3) return STATION.suraqah + 0.020 + t * 0.010;
       if (i === 4) return STATION.tent;
       if (i === 5) return STATION.quba - 0.008 + t * 0.014;
       if (i === 6) return STATION.entry - 0.014 + t * 0.014;
@@ -3764,3 +3789,6 @@
     };
   })();
 })();
+
+;if(window.SCENE_CRAFT_INSTANCES&&window.BATTLE){try{SCENE_CRAFT_INSTANCES.stamp(BATTLE.scene,BATTLE.groundAt);}catch(e){console.warn('livestock stamp failed',e);}}
+});
